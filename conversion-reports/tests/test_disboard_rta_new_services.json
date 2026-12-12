@@ -22,7 +22,7 @@
    "src": "tests/test_disboard_rta_new_services.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): author_id, title, description, fields, user_id"
+   "reason": "function `make_message` has unannotated parameter(s): author_id, title, description"
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:58:16",

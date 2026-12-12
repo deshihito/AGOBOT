@@ -297,15 +297,16 @@ pub const PASSIVE_TODO: &str =
 
 pub const PHASES: &[(&str, (&str, &str))] = &[("night", ("🌙 夜のフェーズ", "・時間は 1 分です。ネット民以外は発言できません。\n・能力がある人は「夜のアクション」ボタンから対象を選びます。結果はあなたにだけ届きます。\n・人狼は 1 人を襲います。朝になると、夜に起きたことが発表されます。")), ("day", ("☀️ 昼の議論", "・全員で話し合って、人狼だと思う人を探します（ネット民は発言できません）。\n・占い師などは、結果を言うかどうか作戦を考えましょう。\n・議長は「スキップ」で議論を終えたり、1 回だけ「強制投票」ができます。\n・時間が来ると投票に移ります。")), ("vote", ("🗳️ 投票フェーズ", "・生きている人は、追放したい人を 1 人選びます。時間は 40 秒です。\n・いちばん票が多かった人が追放されます。投票がなければ追放はありません。\n・ハゲは追放されると勝ち。よく考えて投票しましょう。"))];
 
-pub fn __data__roles() -> &'static HashMap<String, (String, String)> {
-    static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
+pub fn __global__roles() -> &'static std::sync::Mutex<HashMap<String, (String, String)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, (String, String)>>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data_ROLE_IDS() -> &'static HashMap<String, String> {
-    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_ROLE_IDS() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 // UNIMPLEMENTED: function `register_roles` has unannotated parameter(s): help_roles (core/game/jinrou/jinrou_guide.py:73:0)
@@ -318,8 +319,18 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
     })
     .is_some()
     {
-        if (__data_ROLE_IDS().get(&role).cloned()).is_some() {
-            return __data_ROLE_IDS()
+        if (__global_ROLE_IDS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&role)
+            .cloned())
+        .is_some()
+        {
+            return __global_ROLE_IDS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get(&role)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role)))
                 .clone();
@@ -341,7 +352,10 @@ pub fn role_url(role: Option<String>) -> String {
 }
 
 pub fn team_of(role: String) -> String {
-    (__data__roles()
+    (__global__roles()
+        .lock()
+        .unwrap()
+        .clone()
         .get(&role)
         .cloned()
         .unwrap_or(("不明".to_string(), "".to_string())))
@@ -376,10 +390,16 @@ pub fn night_todo(role: String) -> String {
 }
 
 pub fn guide_fields(role: String) -> Vec<(String, String)> {
-    let (mut team, mut desc) = __data__roles().get(&role).cloned().unwrap_or((
-        "不明".to_string(),
-        "この役職の説明はまだありません。下のリンクを見てください。".to_string(),
-    ));
+    let (mut team, mut desc) = __global__roles()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&role)
+        .cloned()
+        .unwrap_or((
+            "不明".to_string(),
+            "この役職の説明はまだありません。下のリンクを見てください。".to_string(),
+        ));
     vec![
         ("陣営".to_string(), team),
         ("能力".to_string(), desc),
@@ -390,7 +410,7 @@ pub fn guide_fields(role: String) -> Vec<(String, String)> {
 }
 
 pub fn guide_text(role: String) -> String {
-    guide_fields(role)
+    (guide_fields(role)
         .iter()
         .cloned()
         .filter_map(|__comp_item| {
@@ -400,8 +420,9 @@ pub fn guide_text(role: String) -> String {
                 name,
                 __xlate_slice_str(&value, None, Some(3900 as i64), None)
             ))
-        })
-        .join("\n")
+        }))
+    .collect::<Vec<_>>()
+    .join("\n")
 }
 
 pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {

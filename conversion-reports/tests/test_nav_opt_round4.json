@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_round4.py",
  "from": "python",
  "to": "rust",
- "total": 222,
- "full": 176,
+ "total": 220,
+ "full": 174,
  "partial": 19,
  "unsupported": [
   {

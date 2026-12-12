@@ -2428,8 +2428,9 @@ pub use crate::core::general::miq::miq::_miq_emoji_font_path;
 pub use crate::core::general::miq::miq::_miq_fallback_fonts;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
+pub use crate::core::general::miq::miq::_miq_units_width;
 pub use crate::core::general::miq::miq::MIQ_GIF_MAX_FRAMES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _MIQ_ASSET_FONTS, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_units_width, _miq_wrap, render_miq_frames (core/general/miq/miq_styles.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_wrap, render_miq_frames (core/general/miq/miq_styles.py:6:0)
 
 pub fn render_miq_gif(
     avatar_bytes: Option<Vec<u8>>,
@@ -2588,13 +2589,15 @@ pub fn render_miq_manga_png(
                 d,
                 cx,
                 ty,
-                line.chars()
+                (line
+                    .chars()
                     .map(|__c| __c.to_string())
                     .filter_map(|__comp_item| {
                         let (u, _w) = __comp_item.clone();
                         Some(u)
-                    })
-                    .join(""),
+                    }))
+                .collect::<Vec<_>>()
+                .join(""),
                 _size,
                 (0, 0, 0),
                 0,
@@ -3217,7 +3220,31 @@ pub fn render_miq_rpg_png(
 
 // UNIMPLEMENTED: function `_miq_date_str` has unannotated parameter(s): created_at (core/general/miq/miq_styles.py:397:0)
 
-// UNIMPLEMENTED: function `_miq_rng` has unannotated parameter(s): text (core/general/miq/miq_styles.py:413:0)
+pub fn _miq_rng(text: String, salt: String) -> __XlateRandom {
+    let mut seed = int.from_bytes(
+        __xlate_slice_vec(
+            &__XlateHash::new(
+                "md5",
+                &format!("{}:{}", salt, {
+                    let __v = (text).clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        "".to_string()
+                    }
+                })
+                .as_bytes()
+                .to_vec(),
+            )
+            .digest(),
+            None,
+            Some(8 as i64),
+            None,
+        ),
+        "big",
+    );
+    random.Random(seed)
+}
 
 // UNIMPLEMENTED: function `_miq_hash_int` has unannotated parameter(s): text (core/general/miq/miq_styles.py:419:0)
 
@@ -3239,19 +3266,19 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
     }
 }
 
-// UNIMPLEMENTED: function `_miq_circle_avatar` has unannotated parameter(s): avatar_bytes (core/general/miq/miq_styles.py:444:0)
+// UNIMPLEMENTED: return type of `_miq_circle_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq_styles.py:444:0)
 
-// UNIMPLEMENTED: function `_miq_rounded_avatar` has unannotated parameter(s): avatar_bytes (core/general/miq/miq_styles.py:455:0)
+// UNIMPLEMENTED: return type of `_miq_rounded_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq_styles.py:455:0)
 
-// UNIMPLEMENTED: function `_miq_star4` has unannotated parameter(s): draw, cx, cy, r, fill, outline, width (core/general/miq/miq_styles.py:466:0)
+// UNIMPLEMENTED: function `_miq_star4` has unannotated parameter(s): draw, cx, cy, r, fill, outline (core/general/miq/miq_styles.py:466:0)
 
 // UNIMPLEMENTED: function `_miq_star5` has unannotated parameter(s): draw, cx, cy, r, fill (core/general/miq/miq_styles.py:478:0)
 
-// UNIMPLEMENTED: function `_miq_heart` has unannotated parameter(s): draw, cx, cy, size, fill (core/general/miq/miq_styles.py:488:0)
+// UNIMPLEMENTED: function `_miq_heart` has unannotated parameter(s): cx (core/general/miq/miq_styles.py:488:0)
 
-// UNIMPLEMENTED: function `_miq_glow_lines` has unannotated parameter(s): img, lines, x, y, lh, font, core, glow, blur (core/general/miq/miq_styles.py:498:0)
+// UNIMPLEMENTED: function `_miq_glow_lines` has unannotated parameter(s): img, lines, x, y, lh, font, core, glow (core/general/miq/miq_styles.py:498:0)
 
-// UNIMPLEMENTED: function `_miq_glow_lines_units` has unannotated parameter(s): img, lines, x, y, lh, size, primary_path, core, glow, blur (core/general/miq/miq_styles.py:522:0)
+// UNIMPLEMENTED: function `_miq_glow_lines_units` has unannotated parameter(s): img, lines, x, y, lh, size, primary_path, core, glow (core/general/miq/miq_styles.py:522:0)
 
 // UNIMPLEMENTED: function `_miq_truncate` has unannotated parameter(s): draw, font (core/general/miq/miq_styles.py:553:0)
 
@@ -3533,7 +3560,7 @@ pub fn render_miq_pixel_png(
 
 // UNIMPLEMENTED: return type of `_miq_fit_vertical` cannot be determined uniquely from its return statements (core/general/miq/miq_styles.py:739:0)
 
-// UNIMPLEMENTED: function `_miq_draw_vertical` has unannotated parameter(s): img, draw, columns, primary_path, fill (core/general/miq/miq_styles.py:764:0)
+// UNIMPLEMENTED: function `_miq_draw_vertical` has unannotated parameter(s): columns (core/general/miq/miq_styles.py:764:0)
 
 pub fn render_miq_luxury_png(
     avatar_bytes: Option<Vec<u8>>,

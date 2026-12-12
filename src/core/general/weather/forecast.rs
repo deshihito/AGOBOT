@@ -17,6 +17,9 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
     v.get(k)
         .and_then(|x| x.as_str())
@@ -817,6 +820,11 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/weather/forecast.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.weather.forecast"))
+}
+
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -1200,7 +1208,61 @@ pub fn _parse_dt(iso: &Value) -> Option<__XlateDatetime> {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `_series_with` has unannotated parameter(s): report (core/general/weather/forecast.py:107:0)
+pub fn _series_with(report: &Value, key: String) -> Option<Value> {
+    for series in {
+        let __v = (__get_or(
+            &report,
+            "timeSeries",
+            serde_json::to_value(&(vec![])).unwrap(),
+        ));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        let mut areas = {
+            let __v = (__get(&series, "areas")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        };
+        if __truthy(
+            &({
+                let __v = (areas).clone();
+                if __truthy(&__v) {
+                    serde_json::to_value(
+                        &((areas)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                            .get(&key)
+                            .is_some()),
+                    )
+                    .unwrap()
+                } else {
+                    __v
+                }
+            }),
+        ) {
+            return Some(series);
+        }
+    }
+    {
+        None
+    }
+}
 
 pub fn _area_by_code(series: Option<Value>, code: String) -> Option<Value> {
     if !((series).is_some()) {
@@ -1338,7 +1400,7 @@ pub fn parse_forecast(
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
-    let mut weather_series = _series_with(short, "weatherCodes".to_string());
+    let mut weather_series = _series_with(&(short), "weatherCodes".to_string());
     if weather_series.is_none() || !(weather_series.get("areas")) {
         __xlate_raise(
             "WeatherFetchError|RuntimeError|Exception",
@@ -1373,8 +1435,8 @@ pub fn parse_forecast(
             serde_json::Value::String(("").to_string())
         }
     });
-    let mut pops = _daily_pops(_series_with(short, "pops".to_string()), area_code);
-    let mut temps_series = _series_with(short, "temps".to_string());
+    let mut pops = _daily_pops(_series_with(&(short), "pops".to_string()), area_code);
+    let mut temps_series = _series_with(&(short), "temps".to_string());
     let mut _defines = weather_series.get("timeDefines") || !(vec![]).is_empty();
     let mut _today = if _defines {
         Some(_date_of(_defines[0 as usize]))
@@ -1554,14 +1616,100 @@ pub fn parse_forecast(
     )
 }
 
-// UNIMPLEMENTED: function `_parse_weekly` has unannotated parameter(s): report (core/general/weather/forecast.py:254:0)
+pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
+    let mut weather_series = _series_with(report, "weatherCodes".to_string());
+    let mut temps_series = _series_with(report, "tempsMin".to_string());
+    let mut weather_area = _area_by_code(weather_series, area_code);
+    if weather_series.is_none() || weather_area.is_none() {
+        return vec![];
+    }
+    let mut temps_area = ();
+    if (temps_series).is_some() && temps_series.get("areas") {
+        temps_area = (temps_series["areas"])
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+    }
+    let mut codes = weather_area.get("weatherCodes") || !(vec![]).is_empty();
+    let mut pops = weather_area.get("pops") || !(vec![]).is_empty();
+    let mut reliabilities = weather_area.get("reliabilities") || !(vec![]).is_empty();
+    let mut temps_min = {
+        let __v = (__get(
+            &{
+                let __v = (temps_area).clone();
+                if false {
+                    {
+                        let _ = (__v);
+                        serde_json::Value::Null
+                    }
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            },
+            "tempsMin",
+        ))
+        .clone();
+        if __truthy(&__v) {
+            (__v).clone()
+        } else {
+            serde_json::to_value(&(vec![])).unwrap()
+        }
+    };
+    let mut temps_max = {
+        let __v = (__get(
+            &{
+                let __v = (temps_area).clone();
+                if false {
+                    {
+                        let _ = (__v);
+                        serde_json::Value::Null
+                    }
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            },
+            "tempsMax",
+        ))
+        .clone();
+        if __truthy(&__v) {
+            (__v).clone()
+        } else {
+            serde_json::to_value(&(vec![])).unwrap()
+        }
+    };
+    // UNIMPLEMENTED: function `_at` has unannotated parameter(s): values (core/general/weather/forecast.py:269:4)
+    let mut result: Vec<WeeklyDay> = vec![];
+    for (index, iso) in weather_series
+        .get("timeDefines", vec![])
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        result.push(WeeklyDay::new(
+            _date_of(iso),
+            if index < ((codes).len() as i64) {
+                format!("{}", codes[index as usize])
+            } else {
+                "".to_string()
+            },
+            _at(pops, index),
+            _at(temps_min, index),
+            _at(temps_max, index),
+            if index < ((reliabilities).len() as i64) {
+                format!("{}", reliabilities[index as usize])
+            } else {
+                "".to_string()
+            },
+        ));
+    }
+    result
+}
 
 // UNIMPLEMENTED: function `fetch_forecast` has unannotated parameter(s): session (core/general/weather/forecast.py:285:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.weather.forecast");
         let mut TIMEOUT = aiohttp.ClientTimeout();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

@@ -5016,6 +5016,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: from unittest import mock is unsupported (tests/test_earthquake.py:15:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_earthquake.py:21:0)
 
 // project import `core.support` resolved via crate::
@@ -5028,14 +5043,14 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| feed.JST)
+    DATA.get_or_init(|| crate::core::support::earthquake::feed::__data_JST())
 }
 
 pub fn _fmt(dt: __XlateDatetime) -> String {
     dt.strftime(&"%Y/%m/%d %H:%M:%S")
 }
 
-// UNIMPLEMENTED: function `make_report` has unannotated parameter(s): name, magnitude, depth, max_scale, tsunami, points, code (tests/test_earthquake.py:35:0)
+// UNIMPLEMENTED: function `make_report` has unannotated parameter(s): magnitude, points (tests/test_earthquake.py:35:0)
 
 pub const REAL_DETAIL_SCALE: &[(&str, i64)] = &[
     ("code", 551),
@@ -5174,11 +5189,11 @@ impl ParseTest {
             now,
             now,
             "Foreign".to_string(),
-            "橘湾",
+            "橘湾".to_string(),
             3.3,
             10,
             20,
-            "None",
+            "None".to_string(),
             (),
             552,
         );
@@ -5204,11 +5219,11 @@ impl ParseTest {
             now,
             now,
             "ScalePrompt".to_string(),
-            "橘湾",
+            "橘湾".to_string(),
             -1,
             -1,
             30,
-            "None",
+            "None".to_string(),
             (),
             551,
         );
@@ -5550,11 +5565,11 @@ impl PlanPostsTest {
             occurred,
             ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
             "DetailScale".to_string(),
-            "橘湾",
+            "橘湾".to_string(),
             3.3,
             10,
             20,
-            "None",
+            "None".to_string(),
             (),
             551,
         )]);
@@ -5571,11 +5586,11 @@ impl PlanPostsTest {
             self.occurred,
             self.now,
             "ScaleAndDestination".to_string(),
-            "橘湾",
+            "橘湾".to_string(),
             3.3,
             10,
             -1,
-            "None",
+            "None".to_string(),
             (),
             551,
         )]);
@@ -5687,11 +5702,11 @@ impl GroupPointsTest {
             now,
             now,
             "DetailScale".to_string(),
-            "橘湾",
+            "橘湾".to_string(),
             3.3,
             10,
             20,
-            "None",
+            "None".to_string(),
             (),
             551,
         ));
@@ -5942,11 +5957,11 @@ impl RenderTest {
                     ((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
                     now,
                     "DetailScale".to_string(),
-                    "橘湾",
+                    "橘湾".to_string(),
                     3.3,
                     10,
                     20,
-                    "Watch",
+                    "Watch".to_string(),
                     (),
                     551,
                 ))),
@@ -6065,19 +6080,10 @@ impl FakeSettingsStore {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

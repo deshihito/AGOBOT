@@ -1116,7 +1116,7 @@ pub const COIN_COLOR: i64 = 15844367;
 
 // UNIMPLEMENTED: function fetch_all_balances: return type annotation has no Rust equivalent in v1 (core/general/wallet/cog.py:37:0)
 
-// UNIMPLEMENTED: function `compute_asset_ranking` has unannotated parameter(s): balances, token_balances (core/general/wallet/cog.py:53:0)
+// UNIMPLEMENTED: function `compute_asset_ranking` has unannotated parameter(s): balances (core/general/wallet/cog.py:53:0)
 
 pub fn coin_embed(title: String, description: Option<String>) -> (__XlateEmbed, Value) {
     let mut embed = __XlateEmbed::new(

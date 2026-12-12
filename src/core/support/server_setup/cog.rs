@@ -11,6 +11,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -3258,11 +3262,11 @@ pub const FIELD_VALUE_LIMIT: i64 = 1024;
 
 // UNIMPLEMENTED: function `channel_list_text` has unannotated parameter(s): channel_ids (core/support/server_setup/cog.py:35:0)
 
-// UNIMPLEMENTED: function `can_post` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:61:0)
+// UNIMPLEMENTED: function `can_post` has unannotated parameter(s): channel (core/support/server_setup/cog.py:61:0)
 
 // UNIMPLEMENTED: function `pick_welcome_channel` has unannotated parameter(s): guild (core/support/server_setup/cog.py:71:0)
 
-// UNIMPLEMENTED: function `can_post_v2` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:83:0)
+// UNIMPLEMENTED: function `can_post_v2` has unannotated parameter(s): channel (core/support/server_setup/cog.py:83:0)
 
 // UNIMPLEMENTED: function `pick_welcome_channel_v2` has unannotated parameter(s): guild (core/support/server_setup/cog.py:93:0)
 
@@ -3607,11 +3611,31 @@ pub fn build_welcome_view(
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
-// UNIMPLEMENTED: function `_welcomed_recently` has unannotated parameter(s): onboarding (core/support/server_setup/cog.py:277:0)
+pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> bool {
+    let mut raw = __get(
+        &{
+            let __v = (onboarding).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        },
+        "welcomed_at",
+    );
+    if !(raw.is_string()) {
+        return false;
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (welcomed_at) escape into enclosing scope (core/support/server_setup/cog.py:282:4)
+    if welcomed_at.tzinfo.is_none() {
+        let mut welcomed_at = welcomed_at.replace();
+    }
+    todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), None) is unsupported") < __data_WELCOME_RESEND_GUARD()
+}
 
-// UNIMPLEMENTED: function `_missing` has unannotated parameter(s): perms, names (core/support/server_setup/cog.py:292:0)
+// UNIMPLEMENTED: function `_missing` has unannotated parameter(s): perms (core/support/server_setup/cog.py:292:0)
 
-// UNIMPLEMENTED: function `_channel_missing` has unannotated parameter(s): channel, me, names (core/support/server_setup/cog.py:296:0)
+// UNIMPLEMENTED: function `_channel_missing` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:296:0)
 
 // UNIMPLEMENTED: function `check_permissions` has unannotated parameter(s): guild, channel, auth, global_channel_ids (core/support/server_setup/cog.py:305:0)
 
@@ -3781,7 +3805,10 @@ impl ServerSetup {
     }
     pub fn mute_cog(&self) -> Option<Value> {
         let mut cog = self.bot.get_cog_meta("Muted");
-        if cog.is_some() && hasattr(cog, "admin_roles") && callable(getattr(cog, "save", ())) {
+        if cog.is_some() && hasattr(cog, "admin_roles") && {
+            let _ = &getattr(cog, "save", ());
+            false
+        } {
             cog
         } else {
             {

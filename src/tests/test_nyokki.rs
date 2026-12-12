@@ -2622,7 +2622,7 @@ pub use crate::core::game::nyokki::nyokki::WINDOW_SECONDS;
 
 // UNIMPLEMENTED: function `types_of` has unannotated parameter(s): events (tests/test_nyokki.py:27:0)
 
-// UNIMPLEMENTED: function `make_session` has unannotated parameter(s): players, cpus, seed, start (tests/test_nyokki.py:31:0)
+// UNIMPLEMENTED: function `make_session` has unannotated parameter(s): players (tests/test_nyokki.py:31:0)
 
 pub struct ParseDeclarationTest {
     pub __base: __XlateTestCase,

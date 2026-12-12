@@ -2,9 +2,9 @@
  "source": "tests/test_cipher.py",
  "from": "python",
  "to": "rust",
- "total": 406,
- "full": 396,
- "partial": 6,
+ "total": 429,
+ "full": 418,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_cipher.py:4:0",
@@ -13,22 +13,10 @@
    "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES"
   },
   {
-   "src": "tests/test_cipher.py:15:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `wrong_code` has unannotated parameter(s): actual"
-  },
-  {
    "src": "tests/test_cipher.py:19:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `play_round` has unannotated parameter(s): game, decode0, decode1, intercept0, intercept1"
-  },
-  {
-   "src": "tests/test_cipher.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "function `play_round` has unannotated parameter(s): intercept0"
   }
  ],
  "partial_notes": [
@@ -37,6 +25,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `make_game` inferred as `CipherGame`"
+  },
+  {
+   "src": "tests/test_cipher.py:15:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `wrong_code` inferred from same-module call sites/defaults: actual: Value"
+  },
+  {
+   "src": "tests/test_cipher.py:15:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `wrong_code` inferred as `Vec<i64>`"
+  },
+  {
+   "src": "tests/test_cipher.py:16:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "tests/test_cipher.py:35:8",

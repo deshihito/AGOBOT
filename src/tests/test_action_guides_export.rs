@@ -1963,21 +1963,10 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
-pub use crate::core::general::action_registry::default_registry;
-
-// UNIMPLEMENTED: project import `tools.export_action_guides` has unresolved symbol(s): build_action_guides (tests/test_action_guides_export.py:20:0)
-
-pub fn __data_COMMITTED() -> &'static PathBuf {
+pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ROOT.join("web").join("data").join("action-guides.json"))
-}
-
-// UNIMPLEMENTED: class ActionGuidesExportTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_guides_export.py:25:0)
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
+    DATA.get_or_init(|| {
+        __xlate_index(
             &std::env::current_exe()
                 .unwrap()
                 .ancestors()
@@ -1985,11 +1974,33 @@ pub fn main() {
                 .map(|__p| __p.to_path_buf())
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        )
+    })
+}
+
+pub use crate::core::general::action_registry::default_registry;
+
+// UNIMPLEMENTED: project import `tools.export_action_guides` has unresolved symbol(s): build_action_guides (tests/test_action_guides_export.py:20:0)
+
+pub fn __data_COMMITTED() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __data_ROOT()
+            .join("web")
+            .join("data")
+            .join("action-guides.json")
+    })
+}
+
+// UNIMPLEMENTED: class ActionGuidesExportTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_guides_export.py:25:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 82,
+ "full": 83,
  "partial": 10,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "cogs/support.py:83:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, guild_list_messages"
+   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): TARGET_DIR, run_interactive_terminal, guild_list_messages"
   },
   {
    "src": "cogs/support.py:114:0",
@@ -46,19 +46,13 @@
    "src": "cogs/support.py:124:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler"
+   "reason": "project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, app_has_local_handler"
   },
   {
    "src": "cogs/support.py:141:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog"
-  },
-  {
-   "src": "cogs/support.py:158:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.log_viewer.cog` has unresolved symbol(s): VALID_LEVELS"
   },
   {
    "src": "cogs/support.py:167:0",
@@ -70,13 +64,13 @@
    "src": "cogs/support.py:172:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, PlayPanel, PlayView"
+   "reason": "project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayPanel, PlayView"
   },
   {
    "src": "cogs/support.py:197:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_recovery.cog` has unresolved symbol(s): KNOWN_ROOTS, build_panel"
+   "reason": "project import `core.support.panel_recovery.cog` has unresolved symbol(s): build_panel"
   },
   {
    "src": "cogs/support.py:208:0",
@@ -100,19 +94,19 @@
    "src": "cogs/support.py:234:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, _missing, check_permissions, check_onboarding_permissions"
+   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, _missing, check_permissions, check_onboarding_permissions"
   },
   {
    "src": "cogs/support.py:265:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.status_updater.cog` has unresolved symbol(s): TARGET_GUILD_ID, _ACTIVITY_TYPES, StatusUpdater"
+   "reason": "project import `core.support.status_updater.cog` has unresolved symbol(s): StatusUpdater"
   },
   {
    "src": "cogs/support.py:280:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, get_ticket_settings"
+   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): get_ticket_settings"
   },
   {
    "src": "cogs/support.py:358:8",
@@ -149,8 +143,8 @@
   {
    "src": "cogs/support.py:54:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `FAILED_FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "cogs/support.py:54:34",

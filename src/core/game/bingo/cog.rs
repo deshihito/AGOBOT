@@ -636,7 +636,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/bingo/cog.py:20:0)
 
-// UNIMPLEMENTED: project import `core.support.emojis` has unresolved symbol(s): POYOPOYO (core/game/bingo/cog.py:22:0)
+// project import `core.support.emojis` resolved via crate::
 
 // project import `core.game.hub` resolved via crate::
 

@@ -844,7 +844,6 @@ impl __XlateLogger {
 // typing import (Any) (erased)
 
 pub use crate::core::general::items::items::ItemError;
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/circulation/steal.py:37:0)
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 41,
- "full": 24,
- "partial": 1,
+ "full": 23,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/general/quick/cog.py:22:0",
@@ -64,7 +64,7 @@
    "src": "core/general/quick/cog.py:138:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `missing_required_params` has unannotated parameter(s): spec"
+   "reason": "function missing_required_params: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/quick/cog.py:147:0",
@@ -109,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/quick/cog.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

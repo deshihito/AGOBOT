@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 273,
- "full": 216,
+ "full": 217,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "core/game/chess/cog.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
-  },
   {
    "src": "core/game/chess/cog.py:10:0",
    "node": "Import",
@@ -34,7 +28,7 @@
    "src": "core/game/chess/cog.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `record_win` has unannotated parameter(s): g, winner_side"
+   "reason": "function `record_win` has unannotated parameter(s): g"
   },
   {
    "src": "core/game/chess/cog.py:44:0",
@@ -52,7 +46,7 @@
    "src": "core/game/chess/cog.py:90:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `inside` has unannotated parameter(s): r, c"
+   "reason": "function `inside` has unannotated parameter(s): c"
   },
   {
    "src": "core/game/chess/cog.py:94:0",
@@ -70,7 +64,7 @@
    "src": "core/game/chess/cog.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `pseudo_moves` has unannotated parameter(s): board, row, col, ep"
+   "reason": "function `pseudo_moves` has unannotated parameter(s): board, ep"
   },
   {
    "src": "core/game/chess/cog.py:152:0",
@@ -82,7 +76,7 @@
    "src": "core/game/chess/cog.py:157:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `attacked` has unannotated parameter(s): board, square, by_side"
+   "reason": "function `attacked` has unannotated parameter(s): board, square"
   },
   {
    "src": "core/game/chess/cog.py:172:0",
@@ -136,7 +130,7 @@
    "src": "core/game/chess/cog.py:313:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_minimax` has unannotated parameter(s): board, side_to_move, ai_side, depth, alpha, beta, castling, ep"
+   "reason": "function `_minimax` has unannotated parameter(s): board, side_to_move, ai_side, depth, castling, ep"
   },
   {
    "src": "core/game/chess/cog.py:340:0",
@@ -202,13 +196,13 @@
    "src": "core/game/chess/cog.py:487:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_select` has unannotated parameter(s): interaction, g, labels, stage, value, page"
+   "reason": "function `handle_select` has unannotated parameter(s): interaction, g, labels, stage, value"
   },
   {
    "src": "core/game/chess/cog.py:517:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/chess/cog.py:558:4",

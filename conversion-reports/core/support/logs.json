@@ -2,9 +2,9 @@
  "source": "core/support/logs.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 36,
- "partial": 2,
+ "total": 70,
+ "full": 39,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/logs.py:11:0",
@@ -79,10 +79,10 @@
    "reason": "function `_send_activity` has unannotated parameter(s): guild"
   },
   {
-   "src": "core/support/logs.py:289:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clip` has unannotated parameter(s): value, limit"
+   "src": "core/support/logs.py:290:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `self_clip` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/logs.py:294:4",
@@ -181,6 +181,18 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/logs.py:289:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_clip` inferred from same-module call sites/defaults: value: String, limit: i64"
+  },
+  {
+   "src": "core/support/logs.py:289:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_clip` inferred as `String`"
   }
  ],
  "llm_filled": 0,

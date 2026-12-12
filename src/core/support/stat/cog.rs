@@ -501,7 +501,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/stat/cog.py:2:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/stat/cog.py:4:0)
+// project import `cogs.support` resolved via crate::
 
 // import sys (mapped)
 
@@ -577,7 +577,7 @@ impl SystemInfoCog {
         "".to_string()
     }
     pub async fn check_api(&self, ctx: __XlateContext) {
-        if !ALLOWED_USER_IDS.contains(
+        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(
             &todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id,
         ) {
             return;

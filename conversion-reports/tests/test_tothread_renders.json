@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 207,
- "full": 158,
- "partial": 21,
+ "full": 157,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_tothread_renders.py:15:0",
@@ -211,6 +211,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_tothread_renders.py:22:0",

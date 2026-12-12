@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3377,
- "full": 3119,
- "partial": 112,
+ "total": 3375,
+ "full": 3115,
+ "partial": 115,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:44:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:49:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:51:0",
@@ -987,6 +981,12 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:125:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:294:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -1301,8 +1301,8 @@
   {
    "src": "core/support/server_assist/features/luna_ai.py:1811:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_webhook_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1811:33",
@@ -1313,8 +1313,8 @@
   {
    "src": "core/support/server_assist/features/luna_ai.py:1852:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_custom_icon_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1852:46",

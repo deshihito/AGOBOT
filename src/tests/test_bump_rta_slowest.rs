@@ -2599,9 +2599,39 @@ impl FakeDb {
     // UNIMPLEMENTED: function `run_rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_slowest.py:112:4)
 }
 
-// UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): db (tests/test_bump_rta_slowest.py:157:0)
+pub fn make_cog(db: FakeDb) -> BumpRta {
+    let mut bot = __XlateNamespace::new(vec![
+        ("db_api".to_string(), serde_json::to_value(&(db)).unwrap()),
+        (
+            "get_user".to_string(),
+            serde_json::to_value(
+                &(|uid| {
+                    __XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
+                        (
+                            "name".to_string(),
+                            serde_json::to_value(&(format!("user-{}", uid))).unwrap(),
+                        ),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&(format!("user-{}", uid))).unwrap(),
+                        ),
+                        (
+                            "global_name".to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                    ])
+                }),
+            )
+            .unwrap(),
+        ),
+    ]);
+    let mut cog = BumpRta(bot);
+    cog._send_timed = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+    cog
+}
 
-// UNIMPLEMENTED: function `seed_pending` has unannotated parameter(s): db, bump_at, message_id, user_id (tests/test_bump_rta_slowest.py:168:0)
+// UNIMPLEMENTED: function `seed_pending` has unannotated parameter(s): db, bump_at, message_id (tests/test_bump_rta_slowest.py:168:0)
 
 pub fn make_message() -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -2954,7 +2984,9 @@ impl WorstRecordingTest {
     }
 }
 
-// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id (tests/test_bump_rta_slowest.py:213:0)
+pub fn make_interaction(user_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(456)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("get_member".to_string(), serde_json::to_value(&(|uid| ())).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())])
+}
 
 // UNIMPLEMENTED: function `board_rows` has unannotated parameter(s): cog (tests/test_bump_rta_slowest.py:222:0)
 

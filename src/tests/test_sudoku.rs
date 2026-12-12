@@ -2628,10 +2628,11 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
+pub use crate::core::game::sudoku::sudoku::count_solutions;
 pub use crate::core::game::sudoku::sudoku::daily_puzzle;
 pub use crate::core::game::sudoku::sudoku::generate;
 pub use crate::core::game::sudoku::sudoku::DIFFICULTIES;
-// UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): count_solutions, is_complete_and_valid, solve (tests/test_sudoku.py:6:0)
+// UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): is_complete_and_valid, solve (tests/test_sudoku.py:6:0)
 
 // UNIMPLEMENTED: function `givens_count` has unannotated parameter(s): grid (tests/test_sudoku.py:9:0)
 
@@ -2677,7 +2678,7 @@ impl GenerateTest {
     }
     pub fn test_difficulties_remove_expected_counts(&mut self) {
         for (key, (_, removed)) in DIFFICULTIES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (puzzle, r, c, solution) escape into enclosing scope (tests/test_sudoku.py:16:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (r, c, puzzle, solution) escape into enclosing scope (tests/test_sudoku.py:16:12)
         }
     }
     pub fn test_generated_puzzles_have_unique_solution(&mut self) {

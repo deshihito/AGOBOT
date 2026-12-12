@@ -3362,7 +3362,7 @@ pub fn __data_NG_CHARS() -> &'static Vec<String> {
 }
 
 pub fn normalize_kana(text: String) -> String {
-    let mut out = {
+    let mut out = ({
         let __v = (text).clone();
         if !__v.is_empty() {
             __v
@@ -3381,7 +3381,8 @@ pub fn normalize_kana(text: String) -> String {
         } else {
             c
         }
-    })
+    }))
+    .collect::<Vec<_>>()
     .join("");
     out.translate(_SMALL)
 }

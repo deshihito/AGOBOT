@@ -3523,7 +3523,18 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 pub fn __data_NEW_EFFECT_ITEMS() -> &'static Value {
@@ -3729,7 +3740,10 @@ impl _FakeBot {
 
 // UNIMPLEMENTED: function _economy_store: return type annotation has no Rust equivalent in v1 (tests/test_items_expansion.py:133:0)
 
-// UNIMPLEMENTED: function `_activate` has unannotated parameter(s): store (tests/test_items_expansion.py:137:0)
+pub fn _activate(store: ItemStore, user: String, item_id: String, when: Option<__XlateDatetime>) {
+    store.add(user, item_id, 1, (), { None });
+    store.use_item(user, item_id, when);
+}
 
 pub struct EconomyPoolTest {
     pub __base: __XlateTestCase,
@@ -4102,8 +4116,7 @@ impl NewItemDefinitionTest {
         }
     }
     pub fn test_box_drops_and_ev(&mut self) {
-        let mut drop_ids = items
-            .BOX_DROPS
+        let mut drop_ids = crate::core::general::items::items::__data_BOX_DROPS()
             .iter()
             .filter(|row| {
                 (**row)
@@ -5410,8 +5423,9 @@ impl WorkshopHasteTest {
             .unwrap(),
         );
         let mut cog = WorkshopCog::new(bot, workshop_store, item_store);
-        let mut anchor = ((__XlateDatetime::now(Some(items.JST)))
-            - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
+        let mut anchor =
+            ((__XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())))
+                - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
         workshop_store.add_machine("1".to_string(), "small".to_string(), Some(anchor));
         let mut message = cog.execute_claim(1);
         __xlate_assert_in(

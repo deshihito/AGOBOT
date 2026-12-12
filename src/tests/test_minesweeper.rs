@@ -95,6 +95,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -2768,21 +2882,106 @@ impl BigBoardTest {
         __errs
     }
     pub fn test_sizes_and_mine_counts(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES (tests/test_minesweeper.py:59:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        // project import `core.game.minesweeper.minesweeper` resolved via crate::
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(__xlate_slice_value(
+                    &(crate::core::game::minesweeper::minesweeper::__data_DIFFICULTIES())
+                        .get("wide")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wide")))
+                        .clone(),
+                    Some(1 as i64),
+                    None,
+                    None,
+                )),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((10) as i128),
+                __XlatePyVal::Int((9) as i128),
+                __XlatePyVal::Int((9) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(__xlate_slice_value(
+                    &(crate::core::game::minesweeper::minesweeper::__data_DIFFICULTIES())
+                        .get("expert")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "expert")))
+                        .clone(),
+                    Some(1 as i64),
+                    None,
+                    None,
+                )),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((35) as i128),
+                __XlatePyVal::Int((12) as i128),
+                __XlatePyVal::Int((16) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(__xlate_slice_value(
+                    &(crate::core::game::minesweeper::minesweeper::__data_DIFFICULTIES())
+                        .get("easy")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "easy")))
+                        .clone(),
+                    Some(1 as i64),
+                    None,
+                    None,
+                )),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((5) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(__xlate_slice_value(
+                    &(crate::core::game::minesweeper::minesweeper::__data_DIFFICULTIES())
+                        .get("normal")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "normal")))
+                        .clone(),
+                    Some(1 as i64),
+                    None,
+                    None,
+                )),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((6) as i128),
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((5) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(__xlate_slice_value(
+                    &(crate::core::game::minesweeper::minesweeper::__data_DIFFICULTIES())
+                        .get("hard")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hard")))
+                        .clone(),
+                    Some(1 as i64),
+                    None,
+                    None,
+                )),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((8) as i128),
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((5) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_first_open_safe_on_big_boards(&mut self) {

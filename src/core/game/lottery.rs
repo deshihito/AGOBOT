@@ -1409,7 +1409,6 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 // project import `core.support` resolved via crate::
 
 pub use crate::core::general::items::items::ItemError;
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/lottery.py:41:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -1436,7 +1435,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn next_draw_time(after: __XlateDatetime) -> __XlateDatetime {
-    after = after.astimezone(JST);
+    after = after.astimezone(crate::core::general::items::items::__data_JST());
     let mut candidate = after.replace();
     if candidate <= after {
         candidate += __XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0);

@@ -2710,7 +2710,7 @@ pub const MODELS_PAYLOAD: &[(&str, &[&[(&str, &str)]])] = &[(
     ],
 )];
 
-// UNIMPLEMENTED: function `load_cog` has unannotated parameter(s): name (tests/test_ai_deepai_code.py:36:0)
+// UNIMPLEMENTED: return type of `load_cog` cannot be determined uniquely from its return statements (tests/test_ai_deepai_code.py:36:0)
 
 #[derive(Clone, Debug)]
 pub struct Typing {}
@@ -2868,17 +2868,18 @@ impl DeepAICodeUnitTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        ai_deepai_code._lane_version = {
-            let _ = (());
-            None
-        };
-        ai_deepai_code._models_cache = {
-            let __src: Vec<String> = (vec![]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        };
+        {
+            let __v = ();
+            *crate::core::general::ai::ai_deepai_code::__global__lane_version()
+                .lock()
+                .unwrap() = __v;
+        }
+        {
+            let __v = vec![];
+            *crate::core::general::ai::ai_deepai_code::__global__models_cache()
+                .lock()
+                .unwrap() = __v;
+        }
         let mut env = todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)");
         env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -3666,17 +3667,18 @@ impl DeepAICodeAsyncTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        ai_deepai_code._lane_version = {
-            let _ = (());
-            None
-        };
-        ai_deepai_code._models_cache = {
-            let __src: Vec<String> = (vec![]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        };
+        {
+            let __v = ();
+            *crate::core::general::ai::ai_deepai_code::__global__lane_version()
+                .lock()
+                .unwrap() = __v;
+        }
+        {
+            let __v = vec![];
+            *crate::core::general::ai::ai_deepai_code::__global__models_cache()
+                .lock()
+                .unwrap() = __v;
+        }
         let mut env = todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)");
         env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -4114,28 +4116,33 @@ impl DeepAICodeAsyncTest {
         request.assert_not_called();
     }
     pub async fn test_chat_blocks_model_flagged_not_free_in_cache(&mut self) {
-        ai_deepai_code._models_cache = vec![serde_json::Value::Object(
-            vec![
-                (
-                    ("id").to_string(),
-                    serde_json::to_value(&("claude-opus-5-5")).unwrap(),
-                ),
-                (
-                    ("name").to_string(),
-                    serde_json::to_value(&("Claude Opus 5.5")).unwrap(),
-                ),
-                (
-                    ("free").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("supports_images").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )];
+        {
+            let __v = vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(&("claude-opus-5-5")).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("Claude Opus 5.5")).unwrap(),
+                    ),
+                    (
+                        ("free").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("supports_images").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )];
+            *crate::core::general::ai::ai_deepai_code::__global__models_cache()
+                .lock()
+                .unwrap() = __v;
+        }
         let mut request = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:293:8)
         fetch.assert_not_called();
@@ -4148,7 +4155,7 @@ impl DeepAICodeAsyncTest {
         request.assert_not_called();
     }
     pub async fn test_ai_command_routes_to_deepai_code(&mut self) {
-        let mut ai = load_cog("ai");
+        let mut ai = load_cog("ai".to_string());
         let mut ctx = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("reference".to_string(), serde_json::to_value(&(())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(vec![])).unwrap())]))).unwrap()), ("typing".to_string(), serde_json::to_value(&(|| Typing::new())).unwrap()), ("reply".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:322:8)
         todo!(
@@ -4167,7 +4174,7 @@ impl DeepAICodeAsyncTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_ai_command_rejects_premier_deepai_code_model(&mut self) {
-        let mut ai = load_cog("ai");
+        let mut ai = load_cog("ai".to_string());
         let mut ctx = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("reference".to_string(), serde_json::to_value(&(())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(vec![])).unwrap())]))).unwrap()), ("typing".to_string(), serde_json::to_value(&(|| Typing::new())).unwrap()), ("reply".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut error = crate::core::general::ai::ai_deepai_code::DeepAICodeModelNotAllowedError::new("モデル `claude-opus-5-5` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:345:8)
@@ -4176,7 +4183,7 @@ impl DeepAICodeAsyncTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_general_picker_includes_deepai_code_models(&mut self) {
-        let mut general = load_cog("general");
+        let mut general = load_cog("general".to_string());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:358:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -652,16 +652,19 @@ pub fn _unauthorized(authorization: Option<String>) {
 
 pub const _SCHEMA_TTL_SECONDS: f64 = 120.0;
 
-pub fn __data__columns_cache() -> &'static HashMap<String, (f64, HashMap<String, String>)> {
-    static DATA: std::sync::OnceLock<HashMap<String, (f64, HashMap<String, String>)>> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__columns_cache(
+) -> &'static std::sync::Mutex<HashMap<String, (f64, HashMap<String, String>)>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<String, (f64, HashMap<String, String>)>>,
+    > = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__primary_key_cache() -> &'static HashMap<String, (f64, Vec<String>)> {
-    static DATA: std::sync::OnceLock<HashMap<String, (f64, Vec<String>)>> =
+pub fn __global__primary_key_cache(
+) -> &'static std::sync::Mutex<HashMap<String, (f64, Vec<String>)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, (f64, Vec<String>)>>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 // UNIMPLEMENTED: function `_columns` has unannotated parameter(s): conn (api/app.py:115:0)
@@ -682,7 +685,7 @@ pub fn _adapt(value: &Value, column: String, types: HashMap<String, String>) -> 
 
 // UNIMPLEMENTED: function _where: return type annotation has no Rust equivalent in v1 (api/app.py:169:0)
 
-// UNIMPLEMENTED: function `_selected_columns` has unannotated parameter(s): value (api/app.py:210:0)
+// UNIMPLEMENTED: function _selected_columns: return type annotation has no Rust equivalent in v1 (api/app.py:210:0)
 
 // UNIMPLEMENTED: function `_execute_query` has unannotated parameter(s): conn (api/app.py:220:0)
 

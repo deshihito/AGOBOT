@@ -4096,6 +4096,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_jinrou_v2.py:13:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_jinrou_v2.py:20:0)
 
 // project import `game_fakes` resolved via crate::
@@ -4121,7 +4136,7 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 // UNIMPLEMENTED: function `view_text` has unannotated parameter(s): view (tests/test_jinrou_v2.py:37:0)
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): guild, channel, n (tests/test_jinrou_v2.py:43:0)
+// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): guild, channel (tests/test_jinrou_v2.py:43:0)
 
 pub struct AllViewsAreV2Test {
     pub __base: __XlateTestCase,
@@ -4438,17 +4453,8 @@ impl VotePanelCleanupTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         for p in {
-            let __t = ((ROOT, ROOT.join("tests")));
+            let __t = ((__data_ROOT(), __data_ROOT().join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {

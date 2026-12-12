@@ -2000,7 +2000,7 @@ impl ReadyBot {
 
 // UNIMPLEMENTED: function `completed_future` has unannotated parameter(s): coroutine, loop (tests/test_coder_endpoint.py:19:0)
 
-// UNIMPLEMENTED: function `signed_headers` has unannotated parameter(s): secret, body, nonce (tests/test_coder_endpoint.py:26:0)
+// UNIMPLEMENTED: function `signed_headers` has unannotated parameter(s): nonce (tests/test_coder_endpoint.py:26:0)
 
 // UNIMPLEMENTED: function `test_coder_endpoint_requires_a_valid_signature` has unannotated parameter(s): monkeypatch (tests/test_coder_endpoint.py:42:0)
 

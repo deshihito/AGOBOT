@@ -2002,7 +2002,12 @@ impl HeatmapImage {
     }
 }
 
-// UNIMPLEMENTED: function `_period_text` has unannotated parameter(s): start, end (core/support/server_analytics/render.py:111:0)
+pub fn _period_text(start: __XlateDate, end: __XlateDate) -> String {
+    format!(
+        "{}/{} – {}/{}（直近14日）",
+        start.month, start.day, end.month, end.day
+    )
+}
 
 pub fn _started_text(started_at: String) -> String {
     if !(!(started_at).is_empty()) {
@@ -2029,12 +2034,13 @@ pub fn _draw_header(
         BOARD_W - MARGIN * 2,
     );
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut sub = subtexts
+    let mut sub = (subtexts
         .iter()
         .cloned()
         .filter(|text| !(text).is_empty())
-        .map(|text| text)
-        .join(" · ");
+        .map(|text| text))
+    .collect::<Vec<_>>()
+    .join(" · ");
     if !(sub).is_empty() {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
@@ -2325,7 +2331,26 @@ pub fn _draw_rank_list(
     }
 }
 
-// UNIMPLEMENTED: function `_named_rows` has unannotated parameter(s): pairs (core/support/server_analytics/render.py:286:0)
+pub fn _named_rows(
+    pairs: Vec<(i64, i64)>,
+    names: HashMap<i64, String>,
+    suffix: String,
+) -> Vec<(String, String)> {
+    // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): fallback_name (core/support/server_analytics/render.py:287:4)
+    pairs
+        .iter()
+        .filter_map(|__comp_item| {
+            let (uid, count) = __comp_item.clone();
+            Some((
+                board_safe_name(
+                    names.get(&uid).cloned().unwrap_or(fallback_name(uid)),
+                    "不明",
+                ),
+                format!("{}{}", fmt_int(count), suffix),
+            ))
+        })
+        .collect::<Vec<_>>()
+}
 
 pub fn _draw_lists(draw: __XlateImageDraw, img: __XlateImage, data: OverviewImage, y: i64) -> i64 {
     let mut ov = data.overview;

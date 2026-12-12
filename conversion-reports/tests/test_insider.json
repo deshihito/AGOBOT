@@ -2,16 +2,10 @@
  "source": "tests/test_insider.py",
  "from": "python",
  "to": "rust",
- "total": 218,
- "full": 205,
- "partial": 9,
+ "total": 231,
+ "full": 217,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_insider.py:8:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_game` has unannotated parameter(s): seed"
-  },
   {
    "src": "tests/test_insider.py:21:8",
    "node": "Call",
@@ -37,6 +31,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_insider.py:8:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_game` inferred from same-module call sites/defaults: seed: i64"
+  },
+  {
+   "src": "tests/test_insider.py:8:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_game` inferred as `InsiderGame`"
   },
   {
    "src": "tests/test_insider.py:15:42",

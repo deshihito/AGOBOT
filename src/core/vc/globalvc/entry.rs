@@ -658,10 +658,9 @@ pub use crate::core::vc::globalvc::audio::_JoinRefused;
 pub use crate::core::vc::globalvc::audio::_Track;
 pub use crate::core::vc::globalvc::audio::_start_room_playback;
 pub use crate::core::vc::globalvc::audio::mix_pcm_frames;
-// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback (core/vc/globalvc/entry.py:27:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback (core/vc/globalvc/entry.py:27:0)
 
 pub use crate::core::vc::globalvc::chat::ChatMixin;
-// UNIMPLEMENTED: project import `core.vc.globalvc.chat` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:28:0)
 
 pub use crate::core::vc::globalvc::common::CHANNELS;
 pub use crate::core::vc::globalvc::common::DISCORD_SAMPLE_RATE;
@@ -674,17 +673,13 @@ pub use crate::core::vc::globalvc::common::SAMPLE_WIDTH;
 pub use crate::core::vc::globalvc::common::STALE_VC_GRACE_SECONDS;
 pub use crate::core::vc::globalvc::common::TAIL_FLUSH_SECONDS;
 pub use crate::core::vc::globalvc::common::TRACK_IDLE_SECONDS;
-// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): logger, FRAME_SIZE, FRAME_BYTE_SIZE (core/vc/globalvc/entry.py:29:0)
 
 pub use crate::core::vc::globalvc::connect::ConnectMixin;
-// UNIMPLEMENTED: project import `core.vc.globalvc.connect` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:30:0)
 
 pub use crate::core::support::legacy::Responder;
 pub use crate::core::vc::globalvc::manage::ManageMixin;
-// UNIMPLEMENTED: project import `core.vc.globalvc.manage` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:31:0)
 
 pub use crate::core::vc::globalvc::restore::RestoreMixin;
-// UNIMPLEMENTED: project import `core.vc.globalvc.restore` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:32:0)
 
 pub use crate::core::vc::globalvc::rooms::_clear_join;
 pub use crate::core::vc::globalvc::rooms::_load_rooms;
@@ -696,12 +691,12 @@ pub use crate::core::vc::globalvc::rooms::_watchdog_interval_seconds;
 pub use crate::core::vc::globalvc::rooms::ensure_official_rooms;
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
 pub use crate::core::vc::globalvc::rooms::_WEBHOOK_BANNED_WORDS;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): logger, ROOMS, GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members (core/vc/globalvc/entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members (core/vc/globalvc/entry.py:33:0)
 
 pub use crate::core::vc::globalvc::themes::pool_for;
 pub use crate::core::vc::globalvc::themes::theme_day;
 pub use crate::core::vc::globalvc::themes::theme_for;
-// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOL, THEME_POOLS (core/vc/globalvc/entry.py:34:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOLS (core/vc/globalvc/entry.py:34:0)
 
 pub use crate::core::vc::globalvc::lang::effective_filter_lang;
 pub use crate::core::vc::globalvc::lang::locale_label;
@@ -714,10 +709,10 @@ pub use crate::core::vc::globalvc::lang::LOCALE_LABELS;
 pub use crate::core::vc::globalvc::textlink::_persist_text_links;
 pub use crate::core::vc::globalvc::textlink::_remove_text_link;
 pub use crate::core::vc::globalvc::textlink::TextLink;
-// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links (core/vc/globalvc/entry.py:36:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): _text_link_to_dict, _restore_text_links (core/vc/globalvc/entry.py:36:0)
 
 pub use crate::core::vc::globalvc::ui::_RoomJoinButton;
-// UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/entry.py:37:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/entry.py:37:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 244,
- "full": 200,
- "partial": 31,
+ "full": 198,
+ "partial": 33,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -109,6 +109,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `COG` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "scripts/export_jinrou_roles.py:24:0",

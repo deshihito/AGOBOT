@@ -40,7 +40,7 @@
    "src": "tests/test_blackjack_image.py:138:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_session` has unannotated parameter(s): player, dealer, bet"
+   "reason": "function `_session` has unannotated parameter(s): player"
   },
   {
    "src": "tests/test_blackjack_image.py:144:4",

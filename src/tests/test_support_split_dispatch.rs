@@ -2034,8 +2034,23 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_support_split_dispatch.py:7:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub use crate::core::support::common::SUPPORT_GENRES;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_support_split_dispatch.py:13:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_support_split_dispatch.py:13:0)
 
 pub fn __data_NEW_VALUES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
@@ -2102,7 +2117,13 @@ pub fn make_interaction() -> __XlateNamespace {
     __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_channels".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_messages".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(10)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())])
 }
 
-// UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): cogs (tests/test_support_split_dispatch.py:46:0)
+pub fn make_cog(cogs: HashMap<String, __XlateNamespace>) -> SupportCog {
+    let mut bot = __XlateNamespace::new(vec![(
+        "get_cog".to_string(),
+        serde_json::to_value(&(|name| cogs.get(&name).cloned())).unwrap(),
+    )]);
+    SupportCog(bot)
+}
 
 pub struct RegistryShapeTest {
     pub __base: __XlateTestCase,
@@ -2143,7 +2164,9 @@ impl RegistryShapeTest {
     }
     pub fn test_counts(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((SUPPORT_ACTIONS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::support::common::__data_SUPPORT_ACTIONS()).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((86) as i128),
             self.__base.long_message,
             None,
@@ -2163,7 +2186,7 @@ impl RegistryShapeTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut values = SUPPORT_ACTIONS
+        let mut values = crate::core::support::common::__data_SUPPORT_ACTIONS()
             .iter()
             .map(|choice| (*choice).value)
             .collect::<std::collections::HashSet<_>>();
@@ -2226,7 +2249,7 @@ impl RegistryShapeTest {
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
-        for choice in SUPPORT_ACTIONS {
+        for choice in crate::core::support::common::__data_SUPPORT_ACTIONS() {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2494,7 +2517,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_sns_platform_dispatch(&mut self) {
-        let mut cog = make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut cog = make_cog(HashMap::new());
         cog.show_sns_notify_settings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sns_youtube".to_string())).await;
@@ -2510,7 +2533,7 @@ impl DispatchTest {
             .assert_awaited_once_with(interaction);
     }
     pub async fn test_bot_fixer_presets(&mut self) {
-        let mut cog = make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut cog = make_cog(HashMap::new());
         cog.show_bot_fixer_settings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bot_fixer_bots".to_string())).await;
@@ -2871,19 +2894,10 @@ impl PresetUnitTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

@@ -2691,7 +2691,7 @@ impl _FakeCog {
     }
 }
 
-// UNIMPLEMENTED: function `_session` has unannotated parameter(s): player, dealer, bet (tests/test_blackjack_image.py:138:0)
+// UNIMPLEMENTED: function `_session` has unannotated parameter(s): player (tests/test_blackjack_image.py:138:0)
 
 pub struct BlackjackViewBoardTest {
     pub __base: __XlateTestCase,

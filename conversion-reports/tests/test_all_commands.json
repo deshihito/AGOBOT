@@ -273,8 +273,8 @@
   {
    "src": "tests/test_all_commands.py:221:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `method` has unannotated parameter `name`"
+   "rule": "py-fn-def",
+   "reason": "return type of `method` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_all_commands.py:236:0",
@@ -292,7 +292,7 @@
    "src": "tests/test_all_commands.py:253:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fake_member` has unannotated parameter(s): user_id, guild, recorder, name"
+   "reason": "function `fake_member` has unannotated parameter(s): guild"
   },
   {
    "src": "tests/test_all_commands.py:275:0",

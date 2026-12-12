@@ -165,6 +165,11 @@ pub fn __data_FONTS_DIR() -> &'static PathBuf {
     DATA.get_or_init(|| __data_SHARED_ASSETS_DIR().join("fonts"))
 }
 
+pub fn __data_DEFAULT_FONT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| REPO_ROOT.join("font.ttf"))
+}
+
 pub fn data_path(filename: String) -> PathBuf {
     __data_DATA_DIR().join(&filename)
 }
@@ -189,7 +194,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut REPO_ROOT = repo_root();
-        let mut DEFAULT_FONT_PATH = REPO_ROOT.join("font.ttf");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

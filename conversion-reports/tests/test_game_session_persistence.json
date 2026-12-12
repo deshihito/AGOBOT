@@ -2,9 +2,9 @@
  "source": "tests/test_game_session_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 49,
- "partial": 6,
+ "total": 99,
+ "full": 76,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_game_session_persistence.py:18:0",
@@ -13,22 +13,10 @@
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, real_sleep"
   },
   {
-   "src": "tests/test_game_session_persistence.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color"
-  },
-  {
    "src": "tests/test_game_session_persistence.py:34:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeChannel is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_session_persistence.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_world` has unannotated parameter(s): channel_id, guild_id, user_ids"
   },
   {
    "src": "tests/test_game_session_persistence.py:81:4",
@@ -115,6 +103,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:54:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_world` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64, user_ids: (i64, i64)"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:54:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_world` inferred as `(FakeBot, FakeGuild, FetchChannel, HashMap<i64, FakeMember>)`"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:57:14",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_game_session_persistence.py:64:19",

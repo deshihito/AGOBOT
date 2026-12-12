@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 51,
  "full": 26,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/globalvc/ui.py:2:0",
@@ -58,13 +58,7 @@
    "src": "core/vc/globalvc/ui.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS"
-  },
-  {
-   "src": "core/vc/globalvc/ui.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS"
   },
   {
    "src": "core/vc/globalvc/ui.py:38:0",
@@ -157,6 +151,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

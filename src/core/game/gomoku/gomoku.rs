@@ -36,7 +36,7 @@ pub fn opponent(player: String) -> String {
 
 // UNIMPLEMENTED: function `is_full` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:63:0)
 
-// UNIMPLEMENTED: function `_pattern_score` has unannotated parameter(s): board, player, r, c (core/game/gomoku/gomoku.py:67:0)
+// UNIMPLEMENTED: function `_pattern_score` has unannotated parameter(s): board, r, c (core/game/gomoku/gomoku.py:67:0)
 
 // UNIMPLEMENTED: function `candidates` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:91:0)
 

@@ -2,9 +2,9 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 105,
- "partial": 10,
+ "total": 128,
+ "full": 108,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_guild_list.py:13:0",
@@ -16,13 +16,7 @@
    "src": "tests/test_guild_list.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS, guild_list_messages"
-  },
-  {
-   "src": "tests/test_guild_list.py:18:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `g` has unannotated parameter(s): i, name, n"
+   "reason": "project import `cogs.support` has unresolved symbol(s): guild_list_messages"
   },
   {
    "src": "tests/test_guild_list.py:37:4",
@@ -69,10 +63,34 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_guild_list.py:8:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_guild_list.py:12:0",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_list.py:18:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `g` inferred from same-module call sites/defaults: i: i64, name: String, n: i64"
+  },
+  {
+   "src": "tests/test_guild_list.py:18:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `g` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_guild_list.py:19:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_guild_list.py:30:34",

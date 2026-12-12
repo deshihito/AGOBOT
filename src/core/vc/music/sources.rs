@@ -1462,7 +1462,7 @@ impl __XlatePattern {
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/sources.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/sources.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/sources.py:30:0)
 
@@ -1489,7 +1489,8 @@ impl SourcesMixin {
     }
     // UNIMPLEMENTED: function `get_yt_info` has unannotated parameter(s): url_or_search (core/vc/music/sources.py:41:4)
     pub fn _spotify_playlist_id(value: String) -> Option<String> {
-        let mut r#match = SPOTIFY_PLAYLIST_RE.search(&value.trim().to_string());
+        let mut r#match = crate::core::vc::music::common::__data_SPOTIFY_PLAYLIST_RE()
+            .search(&value.trim().to_string());
         if (r#match).is_some() {
             Some(r#match.as_ref().unwrap().group(1))
         } else {

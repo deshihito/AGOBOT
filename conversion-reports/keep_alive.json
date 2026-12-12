@@ -2,9 +2,9 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 677,
- "full": 562,
- "partial": 48,
+ "total": 671,
+ "full": 550,
+ "partial": 54,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -515,8 +515,8 @@
   {
    "src": "keep_alive.py:34:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_used_nonces` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "keep_alive.py:34:33",
@@ -527,8 +527,8 @@
   {
    "src": "keep_alive.py:42:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_hls_last_access` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "keep_alive.py:42:37",
@@ -539,8 +539,8 @@
   {
    "src": "keep_alive.py:43:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_video_status` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "keep_alive.py:43:32",
@@ -551,8 +551,8 @@
   {
    "src": "keep_alive.py:44:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_video_errors` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "keep_alive.py:44:46",

@@ -253,13 +253,30 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/common.py:25:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
+
 pub const DISCORD_SAMPLE_RATE: i64 = 48000;
 
 pub const CHANNELS: i64 = 2;
 
 pub const SAMPLE_WIDTH: i64 = 2;
 
+pub fn __data_FRAME_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
+}
+
 pub const FRAME_DURATION: f64 = 0.02;
+
+pub fn __data_FRAME_BYTE_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        ((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * (__data_FRAME_SIZE() as f64) as i64)
+    })
+}
 
 pub const MAX_BUFFER_FRAMES: i64 = 50;
 
@@ -274,6 +291,16 @@ pub const PLAYBACK_WATCHDOG_SECONDS: f64 = 2.0;
 pub const PLAYBACK_WATCHDOG_IDLE_SECONDS: f64 = 30.0;
 
 pub const STALE_VC_GRACE_SECONDS: f64 = 15.0;
+
+pub fn __data_GLOBAL_MUSIC_SOURCE_NAMES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from(["music".to_string()])
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+    })
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -327,14 +354,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
-        let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
-        let mut FRAME_BYTE_SIZE =
-            ((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * (FRAME_SIZE as f64) as i64);
-        let mut GLOBAL_MUSIC_SOURCE_NAMES = std::collections::HashSet::from(["music".to_string()])
-            .iter()
-            .cloned()
-            .collect::<std::collections::HashSet<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

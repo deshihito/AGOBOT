@@ -152,12 +152,14 @@ pub use crate::core::vc::voicechanger::common::CHANNELS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_FADE_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_MAX_BUFFER_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): BYTES_PER_SECOND, CHUNK_BYTES, FRAME_SIZE (core/vc/voicechanger/source.py:18:0)
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (core/vc/voicechanger/source.py:19:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger")))
+}
+
 // UNIMPLEMENTED: class WaitAndConnectAudioSource: inheritance from discord.AudioSource is not supported in v1 (core/vc/voicechanger/source.py:24:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));
-}
+fn main() {}

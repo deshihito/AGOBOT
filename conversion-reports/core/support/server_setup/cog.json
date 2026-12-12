@@ -2,9 +2,9 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 387,
- "full": 328,
- "partial": 12,
+ "total": 415,
+ "full": 353,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/server_setup/cog.py:16:0",
@@ -40,7 +40,7 @@
    "src": "core/support/server_setup/cog.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `can_post` has unannotated parameter(s): channel, me"
+   "reason": "function `can_post` has unannotated parameter(s): channel"
   },
   {
    "src": "core/support/server_setup/cog.py:71:0",
@@ -52,7 +52,7 @@
    "src": "core/support/server_setup/cog.py:83:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `can_post_v2` has unannotated parameter(s): channel, me"
+   "reason": "function `can_post_v2` has unannotated parameter(s): channel"
   },
   {
    "src": "core/support/server_setup/cog.py:93:0",
@@ -175,22 +175,40 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_setup/cog.py:277:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_welcomed_recently` has unannotated parameter(s): onboarding"
+   "src": "core/support/server_setup/cog.py:282:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (welcomed_at) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:287:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:287:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:288:11",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (Some(\"__XlateDatetime\"), None) is unsupported"
   },
   {
    "src": "core/support/server_setup/cog.py:292:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_missing` has unannotated parameter(s): perms, names"
+   "reason": "function `_missing` has unannotated parameter(s): perms"
   },
   {
    "src": "core/support/server_setup/cog.py:296:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_channel_missing` has unannotated parameter(s): channel, me, names"
+   "reason": "function `_channel_missing` has unannotated parameter(s): channel, me"
   },
   {
    "src": "core/support/server_setup/cog.py:305:0",
@@ -221,12 +239,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:432:74",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_setup/cog.py:432:83",
@@ -331,6 +343,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:277:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_welcomed_recently` inferred from same-module call sites/defaults: onboarding: Value"
   },
   {
    "src": "core/support/server_setup/cog.py:368:4",

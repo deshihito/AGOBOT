@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 498,
- "full": 469,
- "partial": 20,
+ "full": 468,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/serverlog.py:7:0",
@@ -73,6 +73,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/serverlog.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/serverlog.py:62:12",

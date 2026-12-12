@@ -255,7 +255,6 @@ pub use crate::core::vc::globalvc::common::*;
 
 pub use crate::core::vc::globalvc::rooms::_clear_join;
 pub use crate::core::vc::globalvc::rooms::_load_rooms;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS (core/vc/globalvc/restore.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): _restore_text_links (core/vc/globalvc/restore.py:30:0)
 

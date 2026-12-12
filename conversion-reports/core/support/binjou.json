@@ -10,7 +10,7 @@
    "src": "core/support/binjou.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_binjou_settings` has unannotated parameter(s): store"
+   "reason": "function get_binjou_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/binjou.py:29:0",

@@ -3395,8 +3395,10 @@ impl LocalizationCatalogTest {
     pub fn test_key_catalogs_are_loaded(&mut self) {
         __xlate_assert_true(
             __XlatePyVal::Dict(
-                (localization
-                    ._KEY_CATALOGS
+                (crate::core::support::localization::localization::__global__KEY_CATALOGS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("en")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                     .clone())
@@ -3414,8 +3416,10 @@ impl LocalizationCatalogTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Dict(
-                (localization
-                    ._KEY_CATALOGS
+                (crate::core::support::localization::localization::__global__KEY_CATALOGS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("ja")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
                     .clone())
@@ -3534,15 +3538,16 @@ impl AllStatsGateTest {
     }
     pub async fn test_allowed_user_ids_check(&mut self) {
         use crate::core::support::allstats::cog::is_all_stats_allowed;
-        // UNIMPLEMENTED: project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog (tests/test_safety_misc.py:59:8)
+        // UNIMPLEMENTED: project import `core.support.allstats.cog` has unresolved symbol(s): SystemStatsCog (tests/test_safety_misc.py:59:8)
         let mut allowed = __XlateNamespace::new(vec![(
             "author".to_string(),
             serde_json::to_value(
                 &(__XlateNamespace::new(vec![(
                     "id".to_string(),
                     serde_json::to_value(
-                        &(ALLOWED_USER_IDS
-                            .into_iter()
+                        &(crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS()
+                            .iter()
+                            .cloned()
                             .next()
                             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
                     )
@@ -3929,7 +3934,30 @@ impl MainLoaderLoggingTest {
     }
 }
 
-// UNIMPLEMENTED: function `_vc` has unannotated parameter(s): member_ids (tests/test_safety_misc.py:173:0)
+pub fn _vc(member_ids: Vec<i64>) -> __XlateNamespace {
+    let mut channel = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(900)).unwrap()),
+        (
+            "members".to_string(),
+            serde_json::to_value(
+                &(member_ids
+                    .iter()
+                    .map(|i| {
+                        __XlateNamespace::new(vec![(
+                            "id".to_string(),
+                            serde_json::to_value(&(*i)).unwrap(),
+                        )])
+                    })
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        ),
+    ]);
+    __XlateNamespace::new(vec![(
+        "channel".to_string(),
+        serde_json::to_value(&(channel)).unwrap(),
+    )])
+}
 
 pub struct MusicVoiceCheckTest {
     pub __base: __XlateTestCase,
@@ -4907,13 +4935,16 @@ impl AIToolsRiskTest {
             .filter(|spec| {
                 (**spec).surfaces.contains(&"aitools")
                     && (**spec).risk.as_str() != "blocked"
-                    && !action_registry
-                        .MESSAGE_SHORTCUT_BLOCKED_IDS
+                    && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
                         .contains(&(**spec).id)
             })
             .map(|spec| (*spec).id)
             .collect::<std::collections::HashSet<_>>();
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
+        for action_id in
+            crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
+                .iter()
+                .cloned()
+        {
             __xlate_assert_not_in(
                 __XlatePyVal::Str((action_id).to_string()),
                 __XlatePyVal::Set(
@@ -4985,10 +5016,31 @@ impl SystemRandomTest {
         __errs
     }
     pub fn test_poker_and_wordwolf_use_system_random(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.poker.cog` has unresolved symbol(s): _SHUFFLE_RNG (tests/test_safety_misc.py:509:8)
-        // UNIMPLEMENTED: project import `core.game.wordwolf.cog` has unresolved symbol(s): _RNG (tests/test_safety_misc.py:510:8)
-        todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+        // project import `core.game.poker.cog` resolved via crate::
+        // project import `core.game.wordwolf.cog` resolved via crate::
+        __xlate_assert_is_instance(
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    (crate::core::game::poker::cog::__data__SHUFFLE_RNG())
+                ),
+                "SystemRandom".to_string(),
+            ),
+            &["SystemRandom"],
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_is_instance(
+            __XlatePyVal::Repr(
+                format!("{:?}", (crate::core::game::wordwolf::cog::__data__RNG())),
+                "SystemRandom".to_string(),
+            ),
+            &["SystemRandom"],
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_lottery_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `core.game.lottery` has unresolved symbol(s): LotteryStore (tests/test_safety_misc.py:516:8)
@@ -5095,7 +5147,7 @@ impl RefundFailureTest {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_safety_misc.py:573:8)
         let __td_16 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_16.name();
-        let mut price = ((workshop_core.MACHINE_TIERS)
+        let mut price = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
             .clone())

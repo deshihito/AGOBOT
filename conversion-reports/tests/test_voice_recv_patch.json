@@ -2,9 +2,9 @@
  "source": "tests/test_voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 298,
- "full": 256,
- "partial": 12,
+ "total": 291,
+ "full": 244,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_voice_recv_patch.py:14:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_voice_recv_patch.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_make_client` has unannotated parameter(s): session, connection_attrs"
+   "reason": "return type of `_make_client` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_voice_recv_patch.py:57:4",
@@ -205,6 +205,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_recv_patch.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_voice_recv_patch.py:49:0",

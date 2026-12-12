@@ -2542,7 +2542,7 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: function `msg` has unannotated parameter(s): author, channel, content (tests/test_shiritori_flow.py:11:0)
+// UNIMPLEMENTED: function `msg` has unannotated parameter(s): author, channel (tests/test_shiritori_flow.py:11:0)
 
 pub struct KanaLogicTest {
     pub __base: __XlateTestCase,

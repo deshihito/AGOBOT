@@ -2,9 +2,9 @@
  "source": "tests/test_v2_embed_guard.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 67,
- "partial": 12,
+ "total": 165,
+ "full": 134,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_v2_embed_guard.py:17:0",
@@ -25,16 +25,64 @@
    "reason": "function `_builds_v2_view` has unannotated parameter(s): expr"
   },
   {
-   "src": "tests/test_v2_embed_guard.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_violations_in_source` has unannotated parameter(s): src, label"
+   "src": "tests/test_v2_embed_guard.py:48:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.walk` has no rule"
   },
   {
-   "src": "tests/test_v2_embed_guard.py:66:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_violations` has unannotated parameter(s): path"
+   "src": "tests/test_v2_embed_guard.py:48:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.parse` has no rule"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:49:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:52:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:55:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:55:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:58:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:67:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:67:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:68:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `relative_to` has no rule"
   }
  ],
  "partial_notes": [
@@ -79,6 +127,42 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:46:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_violations_in_source` inferred from same-module call sites/defaults: src: String, label: String"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:46:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_violations_in_source` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:48:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:54:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:66:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_violations` inferred from same-module call sites/defaults: path: PathBuf"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:66:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_violations` inferred as `Vec<String>`"
   },
   {
    "src": "tests/test_v2_embed_guard.py:74:8",

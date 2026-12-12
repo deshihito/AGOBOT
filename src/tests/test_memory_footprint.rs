@@ -2867,7 +2867,12 @@ impl _FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: function `_member` has unannotated parameter(s): uid (tests/test_memory_footprint.py:89:0)
+pub fn _member(uid: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![(
+        "id".to_string(),
+        serde_json::to_value(&(uid)).unwrap(),
+    )])
+}
 
 pub struct ListAllMembersTest {
     pub __base: __XlateTestCase,
@@ -3151,7 +3156,9 @@ impl GetOrFetchMemberTest {
     }
 }
 
-// UNIMPLEMENTED: function `_async_value` has unannotated parameter(s): value (tests/test_memory_footprint.py:136:0)
+pub async fn _async_value(value: __XlateNamespace) -> __XlateNamespace {
+    value
+}
 
 pub async fn _async_raise() {
     __xlate_raise("RuntimeError", format!("{}", "not found"));

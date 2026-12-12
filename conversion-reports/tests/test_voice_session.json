@@ -2,9 +2,9 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 1107,
- "full": 938,
- "partial": 31,
+ "total": 1113,
+ "full": 943,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:18:0",
@@ -103,10 +103,10 @@
    "reason": "method `__call__` has unannotated parameter `reason`"
   },
   {
-   "src": "tests/test_voice_session.py:201:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `settle` has unannotated parameter(s): times"
+   "src": "tests/test_voice_session.py:203:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "tests/test_voice_session.py:209:8",
@@ -949,6 +949,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_voice_session.py:201:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `settle` inferred from same-module call sites/defaults: times: i64"
   },
   {
    "src": "tests/test_voice_session.py:273:8",

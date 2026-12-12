@@ -4322,7 +4322,7 @@ pub fn __data__SINGLE_BRACE() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `_emoji_names` has unannotated parameter(s): tree (tests/test_emoji_component_guard.py:33:0)
 
-// UNIMPLEMENTED: function `_value_uses_emoji` has unannotated parameter(s): node, emoji_names (tests/test_emoji_component_guard.py:52:0)
+// UNIMPLEMENTED: function `_value_uses_emoji` has unannotated parameter(s): node (tests/test_emoji_component_guard.py:52:0)
 
 // UNIMPLEMENTED: function `_violations` has unannotated parameter(s): path (tests/test_emoji_component_guard.py:63:0)
 

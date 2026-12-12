@@ -7,6 +7,8 @@
 //! ページング機構そのものは合成ジャンルで固定し、実ジャンル側は
 //! 「全ジャンル25件以下・1ページ」を固定する。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 #[derive(Debug, Clone)]
@@ -4083,9 +4085,32 @@ pub use crate::core::general::common::GENERAL_GENRES;
 
 // UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel, general_action_pages (tests/test_nav_opt_round4_paging.py:14:0)
 
-// UNIMPLEMENTED: function `_action_select` has unannotated parameter(s): panel (tests/test_nav_opt_round4_paging.py:21:0)
+pub fn _action_select(panel: GeneralPanel) -> __XlateUiItem {
+    panel
+        .clone()
+        .get_children()
+        .iter()
+        .cloned()
+        .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+        .map(|c| c)
+        .iter()
+        .cloned()
+        .next()
+        .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
+}
 
-// UNIMPLEMENTED: function `_buttons` has unannotated parameter(s): panel (tests/test_nav_opt_round4_paging.py:25:0)
+pub fn _buttons(panel: GeneralPanel) -> HashMap<Option<String>, __XlateUiItem> {
+    panel
+        .clone()
+        .get_children()
+        .iter()
+        .filter(|c| {
+            let _ = (getattr(**c, "custom_id", ()));
+            false
+        })
+        .map(|c| (*c.clone().get_custom_id(), *c))
+        .collect::<std::collections::HashMap<_, _>>()
+}
 
 pub fn __data__OLD_MONEY_VALUES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
@@ -4299,24 +4324,60 @@ impl EconomyGenreSplitTest {
         }
     }
     pub fn test_money_panel_has_no_pager(&mut self) {
-        // UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES (tests/test_nav_opt_round4_paging.py:70:8)
+        // project import `core.general.panel` resolved via crate::
         let mut panel = GeneralPanel::new((), "money", false, (), (), ());
         let mut select = _action_select(panel);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut ids = _buttons(panel)
+        let mut ids = (_buttons(panel))
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
             .into_iter()
             .copied()
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("panel:general:action_prev").to_string()),
+            __XlatePyVal::Set(
+                (ids)
+                    .iter()
+                    .map(|__pyv_6| match (__pyv_6) {
+                        Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("panel:general:action_next").to_string()),
+            __XlatePyVal::Set(
+                (ids)
+                    .iter()
+                    .map(|__pyv_10| match (__pyv_10) {
+                        Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("panel:general:action_indicator").to_string()),
+            __XlatePyVal::Set(
+                (ids)
+                    .iter()
+                    .map(|__pyv_14| match (__pyv_14) {
+                        Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_money_genre_shortcut_mode_keeps_full_catalog(&mut self) {
@@ -4463,7 +4524,7 @@ impl PagingMachineryTest {
                     .map(|p| ((p).len() as i64))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
+                .map(|__pyv_17| __XlatePyVal::Int((*(__pyv_17)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4490,7 +4551,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("1/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -4508,7 +4569,7 @@ impl PagingMachineryTest {
                     .map(|o| (*o).value)
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(
@@ -4518,7 +4579,7 @@ impl PagingMachineryTest {
                     .map(|i| format!("v{}", *i))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
                 .collect(),
             ),
             self.__base.long_message,
@@ -4527,7 +4588,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("2/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -4537,20 +4598,80 @@ impl PagingMachineryTest {
     pub fn test_panel_pager_buttons(&mut self) {
         let mut panel = GeneralPanel::new((), PagingMachineryTest::GENRE, false, (), (), ());
         let mut buttons = _buttons(panel);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (buttons
+                    .get("panel:general:action_prev")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))
+                    })
+                    .clone()
+                    .get_disabled()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (buttons
+                    .get("panel:general:action_next")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))
+                    })
+                    .clone()
+                    .get_disabled()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(buttons
+                .get("panel:general:action_indicator")
+                .unwrap_or_else(|| {
+                    __xlate_raise(
+                        "KeyError",
+                        format!("{:?}", "panel:general:action_indicator"),
+                    )
+                })
+                .clone()
+                .get_label())
+            {
+                Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("1 / 2ページ").to_string()),
+            self.__base.long_message,
+            None,
         );
         panel.action_page = 1;
         panel.refresh();
         buttons = _buttons(panel);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (buttons
+                    .get("panel:general:action_prev")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))
+                    })
+                    .clone()
+                    .get_disabled()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (buttons
+                    .get("panel:general:action_next")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))
+                    })
+                    .clone()
+                    .get_disabled()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_saved_action_opens_its_page(&mut self) {
         let mut panel = GeneralPanel::new(

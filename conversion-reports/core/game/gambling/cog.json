@@ -2,7 +2,7 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 811,
+ "total": 809,
  "full": 751,
  "partial": 12,
  "unsupported": [
@@ -73,12 +73,6 @@
    "reason": "function panel_files: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:185:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/gambling/cog.py:186:8",
    "node": "Try",
    "rule": "py-try-await",
@@ -95,12 +89,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/gambling/cog.py:222:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/gambling/cog.py:223:12",

@@ -2,27 +2,27 @@
  "source": "tests/test_vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 824,
- "full": 757,
- "partial": 35,
+ "total": 838,
+ "full": 769,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_vc_auto_start.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings, plan_auto_start"
+   "reason": "project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings"
   },
   {
    "src": "tests/test_vc_auto_start.py:41:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `set` has unannotated parameter(s): key, value, wait"
+   "reason": "function `set` has unannotated parameter(s): key, value"
   },
   {
    "src": "tests/test_vc_auto_start.py:44:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `delete` has unannotated parameter(s): key, wait"
+   "reason": "function `delete` has unannotated parameter(s): key"
   },
   {
    "src": "tests/test_vc_auto_start.py:55:19",
@@ -43,46 +43,22 @@
    "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_vc_auto_start.py:86:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:91:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:96:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:100:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:105:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_vc_auto_start.py:115:8",
    "node": "Assign",
    "rule": "py-assign-chained",
    "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
-   "src": "tests/test_vc_auto_start.py:127:0",
+   "src": "tests/test_vc_auto_start.py:131:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_view_text` has unannotated parameter(s): view"
+   "reason": "function `walk` has unannotated parameter(s): item"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:139:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `walk` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_vc_auto_start.py:150:4",
@@ -231,6 +207,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_vc_auto_start.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_vc_auto_start.py:35:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -295,6 +277,24 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:127:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_view_text` inferred from same-module call sites/defaults: view: Value"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:127:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_view_text` inferred as `String`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:138:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_vc_auto_start.py:143:0",

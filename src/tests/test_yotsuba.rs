@@ -2733,7 +2733,7 @@ impl YotsubaGameTest {
     }
     pub fn test_perfect_placement_scores_four(&mut self) {
         let mut game = make_game();
-        let mut owner = game.current_board_owner;
+        let mut owner = game.current_board_owner();
         let mut card_index = game
             .pool
             .into_iter()
@@ -2776,7 +2776,7 @@ impl YotsubaGameTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((game.total_score) as i128),
+            __XlatePyVal::Int((game.total_score()) as i128),
             __XlatePyVal::Int((4) as i128),
             self.__base.long_message,
             None,
@@ -2784,7 +2784,7 @@ impl YotsubaGameTest {
     }
     pub fn test_rotated_placement_partial_score(&mut self) {
         let mut game = make_game();
-        let mut owner = game.current_board_owner;
+        let mut owner = game.current_board_owner();
         let mut card_index = game
             .pool
             .into_iter()
@@ -2823,7 +2823,7 @@ impl YotsubaGameTest {
     }
     pub fn test_wrong_card_scores_zero(&mut self) {
         let mut game = make_game();
-        let mut owner = game.current_board_owner;
+        let mut owner = game.current_board_owner();
         let mut card_index = game
             .pool
             .into_iter()
@@ -2862,7 +2862,7 @@ impl YotsubaGameTest {
     }
     pub fn test_owner_cannot_place_own_board(&mut self) {
         let mut game = make_game();
-        let mut owner = game.current_board_owner;
+        let mut owner = game.current_board_owner();
         let mut card_index = __xlate_index(&game.available_cards(), 0 as i64);
         {
             let __v = match &(game.place((owner).unwrap(), card_index, 0)) {
@@ -2881,7 +2881,7 @@ impl YotsubaGameTest {
     pub fn test_skip_and_finish(&mut self) {
         let mut game = make_game();
         __xlate_assert_eq(
-            __XlatePyVal::Int((game.max_score) as i128),
+            __XlatePyVal::Int((game.max_score()) as i128),
             __XlatePyVal::Int((12) as i128),
             self.__base.long_message,
             None,
@@ -2890,12 +2890,12 @@ impl YotsubaGameTest {
             game.skip_board();
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((game.total_score) as i128),
+            __XlatePyVal::Int((game.total_score()) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,

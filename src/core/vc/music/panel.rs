@@ -2088,7 +2088,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/panel.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/panel.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/panel.py:30:0)
 
@@ -2254,7 +2254,7 @@ impl PanelMixin {
     // UNIMPLEMENTED: function `apply_immediate_setting` has unannotated parameter(s): ctx_or_interaction (core/vc/music/panel.py:133:4)
     // UNIMPLEMENTED: function `_eq_impl` has unannotated parameter(s): interaction (core/vc/music/panel.py:173:4)
     pub fn _eq_choices(current: String) -> Vec<__XlateChoice> {
-        let mut choices = EQ_SETTINGS
+        let mut choices = crate::core::vc::music::common::__data_EQ_SETTINGS()
             .as_object()
             .unwrap()
             .keys()
@@ -2315,7 +2315,7 @@ impl PanelMixin {
         if queue_items {
             let mut requesters = state.get("queue_requesters") || !(vec![]).is_empty();
             // UNIMPLEMENTED: function `_queue_line` has unannotated parameter(s): i, item (core/vc/music/panel.py:277:12)
-            let mut q_desc = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, item) = __comp_item.clone(); Some(_queue_line(i, item)) }).join("\n");
+            let mut q_desc = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, item) = __comp_item.clone(); Some(_queue_line(i, item)) })).collect::<Vec<_>>().join("\n");
             if ((queue_items).len() as i64) > 10 {
                 q_desc.push_str(&format!("\n…ほか {} 曲", ((queue_items).len() as i64) - 10));
             }

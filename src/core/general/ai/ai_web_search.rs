@@ -255,7 +255,7 @@ pub async fn answer_with_web_search(
     fn message_content(message: &Value) -> String {
         let mut content = __get(&message, "content");
         if (content.is_array()) {
-            return {
+            return ({
                 let __v = (content);
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
@@ -278,7 +278,8 @@ pub async fn answer_with_web_search(
                     ])
                     .contains(&__get(&part, "type"))
             })
-            .map(|part| format!("{}", __get_str(&part, "text", "")))
+            .map(|part| format!("{}", __get_str(&part, "text", ""))))
+            .collect::<Vec<_>>()
             .join("\n")
             .trim()
             .to_string();

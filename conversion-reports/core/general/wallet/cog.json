@@ -52,7 +52,7 @@
    "src": "core/general/wallet/cog.py:53:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `compute_asset_ranking` has unannotated parameter(s): balances, token_balances"
+   "reason": "function `compute_asset_ranking` has unannotated parameter(s): balances"
   },
   {
    "src": "core/general/wallet/cog.py:86:27",

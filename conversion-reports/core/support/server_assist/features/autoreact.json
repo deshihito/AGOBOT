@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autoreact.py",
  "from": "python",
  "to": "rust",
- "total": 343,
- "full": 298,
- "partial": 22,
+ "total": 342,
+ "full": 296,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autoreact.py:10:0",
@@ -39,8 +39,8 @@
   {
    "src": "core/support/server_assist/features/autoreact.py:68:4",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-global",
+   "reason": "subscript assignment to a shared data global is unsupported"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:70:8",
@@ -107,12 +107,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:124:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:133:11",
@@ -189,6 +183,12 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/support/server_assist/features/autoreact.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/autoreact.py:33:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -203,8 +203,8 @@
   {
    "src": "core/support/server_assist/features/autoreact.py:34:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_tasks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:34:28",

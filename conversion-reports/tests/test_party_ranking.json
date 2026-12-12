@@ -2,9 +2,9 @@
  "source": "tests/test_party_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 281,
- "full": 261,
- "partial": 4,
+ "total": 278,
+ "full": 256,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_party_ranking.py:24:4",

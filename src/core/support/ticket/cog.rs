@@ -10,6 +10,9 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -4141,7 +4144,7 @@ pub fn format_ticket_types(types: Vec<Value>) -> String {
         } else {
             "".to_string()
         };
-        let mut roles = {
+        let mut roles = ({
             let __v = ({
                 let __v = (__get(&item, "operator_role_ids")).clone();
                 if __truthy(&__v) {
@@ -4163,10 +4166,11 @@ pub fn format_ticket_types(types: Vec<Value>) -> String {
             }
             __items.into_iter()
         }
-        .map(|role_id| __str_of(&role_id))
+        .map(|role_id| __str_of(&role_id)))
+        .collect::<Vec<_>>()
         .join(",");
         lines.push(
-            (
+            ((
                 (item)
                     .get("name")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
@@ -4175,8 +4179,9 @@ pub fn format_ticket_types(types: Vec<Value>) -> String {
                 roles,
             )
                 .into_iter()
-                .map(|part| part)
-                .join(" | "),
+                .map(|part| part))
+            .collect::<Vec<_>>()
+            .join(" | "),
         );
     }
     lines.join("\n")
@@ -4307,11 +4312,12 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                 } else {
                     "".to_string()
                 },
-                attachments
+                (attachments
                     .iter()
                     .cloned()
-                    .map(|url| format!("[添付: {}]", url))
-                    .join(" ")
+                    .map(|url| format!("[添付: {}]", url)))
+                .collect::<Vec<_>>()
+                .join(" ")
             );
         }
         lines.push(format!("[{}] {}: {}", stamp, name, content));
@@ -4319,7 +4325,121 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
     lines.join("\n")
 }
 
-// UNIMPLEMENTED: function `get_ticket_settings` has unannotated parameter(s): store (core/support/ticket/cog.py:143:0)
+pub fn get_ticket_settings(store: GuildSettings, guild_id: i64) -> Value {
+    let mut raw = store.get(guild_id, TICKET_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut mode = if std::collections::HashSet::from([
+        TICKET_MODE_THREAD.to_string(),
+        TICKET_MODE_CHANNEL.to_string(),
+    ])
+    .contains(&__get(&raw, "mode"))
+    {
+        (__get(&raw, "mode")).clone()
+    } else {
+        serde_json::Value::String((TICKET_MODE_THREAD).to_string())
+    };
+    let mut panel_channel_id = __get(&raw, "panel_channel_id");
+    let mut category_id = __get(&raw, "category_id");
+    for key in {
+        let __t = (("panel_channel_id".to_string(), "category_id".to_string()));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut value = __get(&raw, &key);
+        if !(value.is_i64() || value.is_u64()) || (value.is_boolean()) || value <= 0 {
+            if key.as_str() == "panel_channel_id" {
+                panel_channel_id = ();
+            } else {
+                category_id = ();
+            }
+        }
+    }
+    let mut delete_after = __get_or(&raw, "delete_after", serde_json::to_value(&(0)).unwrap());
+    if !__data_TICKET_DELETE_OPTIONS().contains(&delete_after) {
+        delete_after = serde_json::to_value(&(0)).unwrap();
+    }
+    let mut transcript_channel_id = __get(&raw, "transcript_channel_id");
+    if !(transcript_channel_id.is_i64() || transcript_channel_id.is_u64())
+        || (transcript_channel_id.is_boolean())
+        || transcript_channel_id <= 0
+    {
+        transcript_channel_id = ();
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
+                )
+                .unwrap(),
+            ),
+            (("panel_channel_id").to_string(), (panel_channel_id).clone()),
+            (
+                ("panel_message_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "panel_message_id").is_i64()
+                        || __get(&raw, "panel_message_id").is_u64())
+                    {
+                        (__get(&raw, "panel_message_id")).clone()
+                    } else {
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (("mode").to_string(), (mode).clone()),
+            (("category_id").to_string(), (category_id).clone()),
+            (
+                ("viewer_role_ids").to_string(),
+                serde_json::to_value(&(_int_list(__get(&raw, "viewer_role_ids"), 25))).unwrap(),
+            ),
+            (
+                ("viewer_user_ids").to_string(),
+                serde_json::to_value(&(_int_list(__get(&raw, "viewer_user_ids"), 25))).unwrap(),
+            ),
+            (
+                ("operator_role_ids").to_string(),
+                serde_json::to_value(&(_int_list(__get(&raw, "operator_role_ids"), 25))).unwrap(),
+            ),
+            (
+                ("operator_user_ids").to_string(),
+                serde_json::to_value(&(_int_list(__get(&raw, "operator_user_ids"), 25))).unwrap(),
+            ),
+            (("delete_after").to_string(), (delete_after).clone()),
+            (
+                ("user_manage").to_string(),
+                serde_json::to_value(
+                    &(__truthy(
+                        &(__get_or(&raw, "user_manage", serde_json::to_value(&(false)).unwrap())),
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("types").to_string(),
+                serde_json::to_value(&(_normalize_types(__get(&raw, "types")))).unwrap(),
+            ),
+            (
+                ("transcript_channel_id").to_string(),
+                (transcript_channel_id).clone(),
+            ),
+            (
+                ("assignments").to_string(),
+                serde_json::to_value(&(_normalize_assignments(__get(&raw, "assignments"))))
+                    .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
     let mut mode = if (settings)
@@ -4379,7 +4499,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
         "なし".to_string()
     };
     let mut viewer_roles = {
-        let __v = ({
+        let __v = (({
             let __v = ((settings)
                 .get("viewer_role_ids")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "viewer_role_ids")))
@@ -4397,7 +4517,8 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
             }
             __items.into_iter()
         }
-        .map(|x| format!("<@&{}>", __str_of(&x)))
+        .map(|x| format!("<@&{}>", __str_of(&x))))
+        .collect::<Vec<_>>()
         .join(", "))
         .clone();
         if !__v.is_empty() {
@@ -4407,7 +4528,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
         }
     };
     let mut operator_roles = {
-        let __v = ({
+        let __v = (({
             let __v = ((settings)
                 .get("operator_role_ids")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "operator_role_ids")))
@@ -4425,7 +4546,8 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
             }
             __items.into_iter()
         }
-        .map(|x| format!("<@&{}>", __str_of(&x)))
+        .map(|x| format!("<@&{}>", __str_of(&x))))
+        .collect::<Vec<_>>()
         .join(", "))
         .clone();
         if !__v.is_empty() {
@@ -4550,7 +4672,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                     )
                 ),
                 format!("種別: {}\n", {
-                    let __v = ({
+                    let __v = (({
                         let __v = ({
                             let __v = (__get(&settings, "types")).clone();
                             if __truthy(&__v) {
@@ -4577,7 +4699,8 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                             .get("name")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                             .clone()
-                    })
+                    }))
+                    .collect::<Vec<_>>()
                     .join(", "))
                     .clone();
                     if !__v.is_empty() {
@@ -5608,7 +5731,7 @@ impl TicketIdsModal {
         };
         __this.parent_view = parent.clone();
         __this.key = key.clone();
-        let mut current = {
+        let mut current = ({
             let __v = ((parent.settings)
                 .get(key.as_str())
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
@@ -5626,7 +5749,8 @@ impl TicketIdsModal {
             }
             __items.into_iter()
         }
-        .map(|x| __str_of(&x))
+        .map(|x| __str_of(&x)))
+        .collect::<Vec<_>>()
         .join(" ");
         __this.ids = {
             let __ui_37 = Some(label.clone());

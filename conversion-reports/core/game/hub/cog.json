@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 859,
- "full": 789,
+ "full": 790,
  "partial": 20,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hub/cog.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
    "src": "core/game/hub/cog.py:29:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 744,
- "full": 680,
- "partial": 31,
+ "total": 742,
+ "full": 676,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:16:0",
@@ -40,7 +40,7 @@
    "src": "tests/test_safety_jinrou.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_member` has unannotated parameter(s): uid, guild"
+   "reason": "function `_member` has unannotated parameter(s): guild"
   },
   {
    "src": "tests/test_safety_jinrou.py:47:8",
@@ -229,6 +229,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_safety_jinrou.py:46:19",

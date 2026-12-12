@@ -1053,7 +1053,7 @@ impl WebApp {
         cfg
     }
     // UNIMPLEMENTED: function `repo_units` has unannotated parameter(s): project (code-harness/harness/web/app.py:144:4)
-    // UNIMPLEMENTED: function `submit_job` has unannotated parameter(s): user, project (code-harness/harness/web/app.py:166:4)
+    // UNIMPLEMENTED: function `submit_job` has unannotated parameter(s): user (code-harness/harness/web/app.py:166:4)
     // UNIMPLEMENTED: function `_start_job` has unannotated parameter(s): job (code-harness/harness/web/app.py:172:4)
     pub fn _poll_jobs(&self) {
         for (jid, proc) in self

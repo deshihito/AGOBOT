@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 53,
- "full": 38,
- "partial": 11,
+ "full": 32,
+ "partial": 17,
  "unsupported": [
   {
    "src": "config.py:4:0",
@@ -43,6 +43,42 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "config.py:10:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TOKEN` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "config.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BOT_API_BASE_URL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "config.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `GROQ_API_KEY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "config.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `GEMINI_API_KEY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "config.py:41:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `LIBRETRANSLATE_URL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "config.py:42:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `LIBRETRANSLATE_API_KEY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "config.py:45:0",

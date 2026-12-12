@@ -2,8 +2,8 @@
  "source": "core/game/gacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 187,
- "full": 167,
+ "total": 183,
+ "full": 163,
  "partial": 8,
  "unsupported": [
   {

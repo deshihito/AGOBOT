@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 314,
- "full": 293,
+ "full": 294,
  "partial": 17,
  "unsupported": [
-  {
-   "src": "core/game/lottery.py:41:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/game/lottery.py:80:16",
    "node": "Call",

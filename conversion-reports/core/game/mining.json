@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 170,
- "full": 155,
+ "full": 156,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "core/game/mining.py:44:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/game/mining.py:141:0",
    "node": "Class",

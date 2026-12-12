@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 593,
- "full": 547,
+ "full": 548,
  "partial": 38,
  "unsupported": [
-  {
-   "src": "tests/test_prison_jailbreak.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "tests/test_prison_jailbreak.py:33:4",
    "node": "Function",

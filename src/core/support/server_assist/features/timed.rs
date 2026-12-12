@@ -3747,6 +3747,20 @@ pub const REMINDER_STALE_DAYS: i64 = 7;
 
 pub const CATCHUP_MINUTES: i64 = 2;
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "タイマー告知".to_string(),
+            "毎日決まった時刻の告知と、「10分後」などの一回限りのリマインダーを投稿します。"
+                .to_string(),
+            100,
+            "core.support.server_assist.features.timed".to_string(),
+        )
+    })
+}
+
 pub fn parse_time(value: String) -> Option<(i64, i64)> {
     let mut r#match = __data_TIME_RE().fullmatch(
         &{
@@ -5071,14 +5085,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         // UNIMPLEMENTED: except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:32:0)
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "タイマー告知".to_string(),
-            "毎日決まった時刻の告知と、「10分後」などの一回限りのリマインダーを投稿します。"
-                .to_string(),
-            100,
-            "core.support.server_assist.features.timed".to_string(),
-        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

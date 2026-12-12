@@ -2,9 +2,9 @@
  "source": "tests/test_bump_rta_slowest.py",
  "from": "python",
  "to": "rust",
- "total": 1099,
- "full": 982,
- "partial": 30,
+ "total": 1132,
+ "full": 1004,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_slowest.py:4:0",
@@ -91,16 +91,22 @@
    "reason": "function `run_rpc` has unannotated parameter(s): name, params"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:157:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_cog` has unannotated parameter(s): db"
+   "src": "tests/test_bump_rta_slowest.py:163:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:164:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:168:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `seed_pending` has unannotated parameter(s): db, bump_at, message_id, user_id"
+   "reason": "function `seed_pending` has unannotated parameter(s): db, bump_at, message_id"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:181:4",
@@ -127,10 +133,10 @@
    "reason": "method `assert_awaited` has no rule"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:213:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_interaction` has unannotated parameter(s): user_id"
+   "src": "tests/test_bump_rta_slowest.py:218:38",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:222:0",
@@ -579,6 +585,30 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_bump_rta_slowest.py:157:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_cog` inferred from same-module call sites/defaults: db: FakeDb"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:157:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `BumpRta`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:158:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:160:29",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_bump_rta_slowest.py:175:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -607,6 +637,42 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:213:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_interaction` inferred from same-module call sites/defaults: user_id: i64"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:213:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:214:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:215:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:217:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:218:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": ":0:0",

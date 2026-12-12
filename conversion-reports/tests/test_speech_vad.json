@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 217,
- "full": 206,
+ "full": 207,
  "partial": 0,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_speech_vad.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.transcription.speech_vad` has unresolved symbol(s): FRAME_BYTES"
   },
   {
    "src": "tests/test_speech_vad.py:12:12",

@@ -2033,12 +2033,28 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.support` resolved via crate::
 
 // project import `core.vc` resolved via crate::
 
+pub use crate::core::vc::auto_start::plan_auto_start;
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
-// UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings, plan_auto_start (tests/test_vc_auto_start.py:24:0)
+// UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings (tests/test_vc_auto_start.py:24:0)
 
 #[derive(Clone, Debug)]
 pub struct FakeKV {
@@ -2061,8 +2077,8 @@ impl FakeKV {
     pub async fn load_all(&self) -> Value {
         self.data.clone()
     }
-    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_vc_auto_start.py:41:4)
-    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_vc_auto_start.py:44:4)
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_vc_auto_start.py:41:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_vc_auto_start.py:44:4)
 }
 
 pub fn make_store() -> GuildSettings {
@@ -2383,7 +2399,7 @@ impl PlanTest {
     }
     pub fn test_all_off_plans_nothing(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::Value::Object(vec![].into_iter().collect())),
+            &(self.base(serde_json::Value::Object(vec![].into_iter().collect()))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -2417,11 +2433,11 @@ impl PlanTest {
     }
     pub fn test_active_feature_is_skipped_idempotently(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::Value::Object(
+            &(self.base(serde_json::Value::Object(
                 vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
                     .into_iter()
                     .collect(),
-            )),
+            ))),
             std::collections::HashSet::from(["tts".to_string()]),
         );
         __xlate_assert_eq(
@@ -2455,14 +2471,14 @@ impl PlanTest {
     }
     pub fn test_music_panel_planned_even_when_music_is_owner(&mut self) {
         let (mut start, _) = plan_auto_start(
-            self.base(serde_json::Value::Object(
+            &(self.base(serde_json::Value::Object(
                 vec![(
                     ("music_panel").to_string(),
                     serde_json::to_value(&(true)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            )),
+            ))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -2479,14 +2495,14 @@ impl PlanTest {
     }
     pub fn test_global_without_room_is_reported_not_started(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::Value::Object(
+            &(self.base(serde_json::Value::Object(
                 vec![(
                     ("global").to_string(),
                     serde_json::to_value(&(true)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            )),
+            ))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -2523,7 +2539,7 @@ impl PlanTest {
     }
     pub fn test_global_with_room_is_planned(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::Value::Object(
+            &(self.base(serde_json::Value::Object(
                 vec![
                     (
                         ("global").to_string(),
@@ -2536,7 +2552,7 @@ impl PlanTest {
                 ]
                 .into_iter()
                 .collect(),
-            )),
+            ))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -2617,7 +2633,18 @@ impl FakeVoiceChannel {
     }
 }
 
-// UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_vc_auto_start.py:127:0)
+pub fn _view_text(view: &Value) -> String {
+    let mut out = vec![];
+    // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_vc_auto_start.py:131:4)
+    for top in view
+        .get("children")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+    {
+        walk(top);
+    }
+    out.join("\n")
+}
 
 #[derive(Debug)]
 pub struct FakeTextChannel {
@@ -2644,10 +2671,8 @@ impl FakeTextChannel {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn text(&mut self) -> String {
-        self.sent
-            .iter()
-            .cloned()
-            .map(|x| format!("{}", x))
+        (self.sent.iter().cloned().map(|x| format!("{}", x)))
+            .collect::<Vec<_>>()
             .join("\n")
     }
 }
@@ -3072,7 +3097,12 @@ impl RunnerTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        auto_start._SELF_STARTED.clear();
+        {
+            let mut __g = crate::core::vc::auto_start::__global__SELF_STARTED()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.store = Some(serde_json::to_value(&(make_store())).unwrap());
         crate::core::support::guild_settings::set_store(self.store);
         self.guild = FakeGuild::new(42);
@@ -3553,19 +3583,10 @@ impl AcquireHookTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

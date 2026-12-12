@@ -255,7 +255,7 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::vc::globalvc::common::*;
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS (core/vc/globalvc/textlink.py:29:0)
+// project import `core.vc.globalvc.rooms` resolved via crate::
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -292,14 +292,16 @@ impl TextLink {
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/globalvc/textlink.py:38:4)
 }
 
-pub fn __data_ROOM_TEXT_LINKS() -> &'static HashMap<String, Vec<TextLink>> {
-    static DATA: std::sync::OnceLock<HashMap<String, Vec<TextLink>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_ROOM_TEXT_LINKS() -> &'static std::sync::Mutex<HashMap<String, Vec<TextLink>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Vec<TextLink>>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data_CHANNEL_TO_ROOM() -> &'static HashMap<i64, String> {
-    static DATA: std::sync::OnceLock<HashMap<i64, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_CHANNEL_TO_ROOM() -> &'static std::sync::Mutex<HashMap<i64, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<i64, String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 // UNIMPLEMENTED: function _text_link_to_dict: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/textlink.py:47:0)
@@ -315,7 +317,10 @@ pub fn _persist_text_links() {
                 store.set_section(
                     "gvc_text_links".to_string(),
                     serde_json::Value::Object(
-                        __data_ROOM_TEXT_LINKS()
+                        __global_ROOM_TEXT_LINKS()
+                            .lock()
+                            .unwrap()
+                            .clone()
                             .iter()
                             .map(|(__k, __v)| (__k.clone(), __v.clone()))
                             .collect::<Vec<_>>()
@@ -399,17 +404,19 @@ pub fn _persist_text_links() {
 // UNIMPLEMENTED: function `_restore_text_links` has unannotated parameter(s): bot (core/vc/globalvc/textlink.py:75:0)
 
 pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<String> {
-    let mut room_name = __data_CHANNEL_TO_ROOM()
-        .remove(&channel_id)
-        .map(|__v| Some(__v))
-        .unwrap_or({
-            let _ = (());
-            None
-        });
+    let mut room_name = {
+        let __ga0 = channel_id;
+        let __ga1 = ();
+        let mut __g = __global_CHANNEL_TO_ROOM().lock().unwrap();
+        __g.remove(&__ga0).unwrap_or(__ga1)
+    };
     if room_name.is_none() {
         return { None };
     }
-    let mut links = __data_ROOM_TEXT_LINKS()
+    let mut links = __global_ROOM_TEXT_LINKS()
+        .lock()
+        .unwrap()
+        .clone()
         .get(&room_name)
         .cloned()
         .unwrap_or(vec![]);
@@ -422,13 +429,12 @@ pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<
         }
     }
     if !(links) {
-        __data_ROOM_TEXT_LINKS()
-            .remove(&room_name)
-            .map(|__v| Some(__v))
-            .unwrap_or({
-                let _ = (());
-                None
-            });
+        {
+            let __ga0 = (room_name).unwrap();
+            let __ga1 = ();
+            let mut __g = __global_ROOM_TEXT_LINKS().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
     }
     _persist_text_links();
     room_name

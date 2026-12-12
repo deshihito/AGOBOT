@@ -378,11 +378,10 @@ pub use crate::core::vc::globalvc::common::JITTER_PREFILL_FRAMES;
 pub use crate::core::vc::globalvc::common::MAX_BUFFER_FRAMES;
 pub use crate::core::vc::globalvc::common::TAIL_FLUSH_SECONDS;
 pub use crate::core::vc::globalvc::common::TRACK_IDLE_SECONDS;
-// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): FRAME_BYTE_SIZE, FRAME_SIZE (core/vc/globalvc/audio.py:29:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS (core/vc/globalvc/audio.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS (core/vc/globalvc/audio.py:30:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): GLOBAL_MUSIC_SOURCE_NAMES (core/vc/globalvc/audio.py:31:0)
+// project import `core.vc.globalvc.common` resolved via crate::
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -395,7 +394,7 @@ pub fn __data__SILENCE() -> &'static Vec<u8> {
     static DATA: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         let __seq = (vec![0u8]);
-        let __n = (FRAME_BYTE_SIZE).max(0) as usize;
+        let __n = (crate::core::vc::globalvc::common::__data_FRAME_BYTE_SIZE()).max(0) as usize;
         __seq
             .iter()
             .cloned()
@@ -523,7 +522,71 @@ pub fn _start_room_playback(room_name: String) {
     }
 }
 
-// UNIMPLEMENTED: function `_request_playback` has unannotated parameter(s): vc (core/vc/globalvc/audio.py:249:0)
+pub fn _request_playback(vc: &Value) {
+    let mut now = __xlate_monotonic();
+    if now
+        - vc.get("_gvc_last_kick")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(0.0)).unwrap())
+        < 0.5
+    {
+        return;
+    }
+    vc._gvc_last_kick = now;
+    let mut r#loop = vc
+        .get("loop")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if r#loop.is_none() {
+        return;
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                r#loop.call_soon_threadsafe(_ensure_playing, vc);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "RuntimeError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> { None },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
+}
 
 #[derive(Clone, Debug)]
 pub struct _JoinRefused {
@@ -551,17 +614,17 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/audio.py:24:4)
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
@@ -569,32 +632,32 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     let mut np = ();
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_7 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_6 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_5 {
                 return;
             }
         }

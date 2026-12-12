@@ -2913,9 +2913,7 @@ impl Recorder {
         __this.replies = vec![];
         __this
     }
-    pub fn method<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `method` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: return type of `method` cannot be determined uniquely from its return statements (tests/test_all_commands.py:221:4)
 }
 
 // UNIMPLEMENTED: function `fake_message` has unannotated parameter(s): recorder (tests/test_all_commands.py:236:0)
@@ -2926,7 +2924,7 @@ pub async fn _no_history(args: Vec<Value>, kwargs: HashMap<String, Value>) {
     }
 }
 
-// UNIMPLEMENTED: function `fake_member` has unannotated parameter(s): user_id, guild, recorder, name (tests/test_all_commands.py:253:0)
+// UNIMPLEMENTED: function `fake_member` has unannotated parameter(s): guild (tests/test_all_commands.py:253:0)
 
 // UNIMPLEMENTED: function `fake_env` has unannotated parameter(s): bot (tests/test_all_commands.py:275:0)
 

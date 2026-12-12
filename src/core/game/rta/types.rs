@@ -213,6 +213,11 @@ impl __XlateLogger {
 
 pub use crate::core::game::rta::common::*;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct _Reminder {
     pub message_id: String,
@@ -282,7 +287,9 @@ impl _Reminder {
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/game/rta/types.py:27:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-    let mut _GONE = __XlateObject::new();
+pub fn __data__GONE() -> &'static __XlateObject {
+    static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateObject::new())
 }
+
+fn main() {}

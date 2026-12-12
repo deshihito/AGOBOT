@@ -674,14 +674,39 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const KEY: &str = "invites";
 
-pub fn __data__invites() -> &'static HashMap<String, i64> {
-    static DATA: std::sync::OnceLock<HashMap<String, i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "招待トラッカー".to_string(),
+            "新しいメンバーがどの招待リンクから参加したかを記録します。".to_string(),
+            110,
+            "core.support.server_assist.features.invites".to_string(),
+        )
+    })
+}
+
+pub fn __global__invites() -> &'static std::sync::Mutex<HashMap<String, i64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn __global__primed() -> &'static std::sync::Mutex<HashSet<i64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<i64>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
 pub fn reset_cache() {
-    __data__invites().clear();
-    _primed.clear();
+    {
+        let mut __g = __global__invites().lock().unwrap();
+        __g.clear()
+    };
+    {
+        let mut __g = __global__primed().lock().unwrap();
+        __g.clear()
+    };
 }
 
 pub fn _key(guild_id: i64, code: String) -> String {
@@ -740,9 +765,9 @@ pub fn _remember(invites: Vec<Value>) {
         {
             continue;
         }
-        __data__invites().insert(
-            _key(guild.id, code),
-            ({
+        {
+            let __k = _key(guild.id, code);
+            let __v = ({
                 let __v = (invite
                     .get("uses")
                     .cloned()
@@ -753,8 +778,9 @@ pub fn _remember(invites: Vec<Value>) {
                 } else {
                     0
                 }
-            } as i64),
-        );
+            } as i64);
+            __global__invites().lock().unwrap().insert(__k, __v);
+        }
     }
 }
 
@@ -775,7 +801,9 @@ pub async fn prime(cog: &Value) {
         // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/invites.py:60:8)
         _remember(invites.into_iter().collect::<Vec<_>>());
         {
-            _primed.insert(guild.id);
+            let __ga0 = guild.id;
+            let mut __g = __global__primed().lock().unwrap();
+            __g.add(__ga0)
         };
     }
 }
@@ -814,13 +842,12 @@ pub async fn on_invite_delete(cog: &Value, invite: &Value) {
     })
     .is_some()
     {
-        __data__invites()
-            .remove(&_key(guild.id, code))
-            .map(|__v| Some(__v))
-            .unwrap_or({
-                let _ = (());
-                None
-            });
+        {
+            let __ga0 = _key(guild.id, code);
+            let __ga1 = ();
+            let mut __g = __global__invites().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
     }
 }
 
@@ -937,7 +964,11 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     }
     let mut fetched = true;
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/invites.py:119:4)
-    let mut primed = _primed.contains(&guild.id);
+    let mut primed = __global__primed()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains(&guild.id);
     let mut used = ();
     let mut best = 0;
     if primed && fetched {
@@ -949,7 +980,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
             }) {
                 continue;
             }
-            let mut old = __data__invites()
+            let mut old = __global__invites()
+                .lock()
+                .unwrap()
+                .clone()
                 .get(&_key(guild.id, code))
                 .cloned()
                 .unwrap_or(0);
@@ -969,7 +1003,9 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     _remember(invites);
     if fetched {
         {
-            _primed.insert(guild.id);
+            let __ga0 = guild.id;
+            let mut __g = __global__primed().lock().unwrap();
+            __g.add(__ga0)
         };
     }
     let mut channel = guild.get_channel(
@@ -990,26 +1026,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> InviteSettingsView {
     InviteSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "招待トラッカー".to_string(),
-            "新しいメンバーがどの招待リンクから参加したかを記録します。".to_string(),
-            110,
-            "core.support.server_assist.features.invites".to_string(),
-        );
-        let mut _primed: HashSet<i64> = std::collections::HashSet::new();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

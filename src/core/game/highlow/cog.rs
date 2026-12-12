@@ -1111,7 +1111,7 @@ pub use crate::core::game::highlow::highlow::HighLowGame;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/highlow/cog.py:21:0)
 
-// UNIMPLEMENTED: function `_edit_panel` has unannotated parameter(s): interaction, panel, file (core/game/highlow/cog.py:24:0)
+// UNIMPLEMENTED: function `_edit_panel` has unannotated parameter(s): interaction, file (core/game/highlow/cog.py:24:0)
 
 pub const GAME_ID: &str = "highlow";
 

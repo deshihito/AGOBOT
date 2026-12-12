@@ -2,9 +2,9 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1316,
- "full": 1139,
- "partial": 40,
+ "total": 1323,
+ "full": 1145,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_seizon.py:10:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_seizon.py:28:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_named_exception` has unannotated parameter(s): name, message"
+   "reason": "return type of `_named_exception` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_seizon.py:34:24",
@@ -142,13 +142,7 @@
    "src": "tests/test_seizon.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_cog` has unannotated parameter(s): users"
-  },
-  {
-   "src": "tests/test_seizon.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_record` has unannotated parameter(s): signal"
+   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_seizon.py:91:8",
@@ -853,6 +847,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_seizon.py:80:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_record` inferred from same-module call sites/defaults: signal: String"
+  },
+  {
+   "src": "tests/test_seizon.py:80:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_record` inferred as `Value`"
   },
   {
    "src": "tests/test_seizon.py:95:18",

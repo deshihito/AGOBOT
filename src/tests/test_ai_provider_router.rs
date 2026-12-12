@@ -2225,11 +2225,11 @@ impl AiProviderRouterTest {
         self.base_url = format!("http://127.0.0.1:{}", port);
         self.env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.env.start();
-        router._cooldown_until.clear();
+        crate::core::general::ai::ai_provider_router::__data__cooldown_until().clear();
     }
     pub async fn asyncTearDown(&mut self) {
         self.env.stop();
-        router._cooldown_until.clear();
+        crate::core::general::ai::ai_provider_router::__data__cooldown_until().clear();
         (self.runner.cleanup()).await;
     }
     pub async fn test_rate_limit_switches_to_same_model_and_cools_down(&mut self) {

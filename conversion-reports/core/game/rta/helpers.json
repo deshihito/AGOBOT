@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 32,
- "full": 4,
- "partial": 8,
+ "full": 3,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/rta/helpers.py:4:0",
@@ -175,6 +175,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/game/rta/helpers.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

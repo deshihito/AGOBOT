@@ -2,9 +2,9 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 377,
- "full": 315,
- "partial": 33,
+ "total": 376,
+ "full": 312,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:12:0",
@@ -211,6 +211,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/game_fakes.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/game_fakes.py:34:0",

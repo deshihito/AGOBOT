@@ -3653,7 +3653,6 @@ pub use crate::core::support::emojis::TICKET;
 pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::general::wallet::cog::coin_embed;
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/game/giveaway/cog.py:24:0)
 
 pub fn __data_log() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -3667,6 +3666,11 @@ pub const JOIN_PREFIX: &str = "giveaway:join:";
 pub const MANAGE_PREFIX: &str = "giveaway:manage:";
 
 pub const MAX_WINNERS: i64 = 20;
+
+pub fn __data_MAX_MINUTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 60 * 24 * 14)
+}
 
 pub const MAX_COST: i64 = 100000;
 
@@ -3813,7 +3817,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
             format!(
                 "{}{}",
                 "当選: ",
-                {
+                ({
                     let __v = (winners);
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
@@ -3828,7 +3832,8 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
                     }
                     __items.into_iter()
                 }
-                .map(|u| format!("<@{}>", __str_of(&u)))
+                .map(|u| format!("<@{}>", __str_of(&u))))
+                .collect::<Vec<_>>()
                 .join(" ")
             )
         } else {
@@ -3983,7 +3988,6 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MAX_MINUTES = 60 * 24 * 14;
         let (mut RUNNING, mut ENDED, mut CANCELLED) = (
             "running".to_string(),
             "ended".to_string(),

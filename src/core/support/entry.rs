@@ -694,16 +694,15 @@ pub use crate::core::support::worldbox::link_panel::WorldBoxLinkSupportMixin;
 // import html (mapped)
 
 pub use crate::core::support::common::_support_actions;
-// UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): _SUPPORT_ACTION_BY_VALUE, _support_int (core/support/entry.py:52:0)
+// UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): _support_int (core/support/entry.py:52:0)
 
 pub use crate::core::support::quest::_quest_feed_url;
-// UNIMPLEMENTED: project import `core.support.quest` has unresolved symbol(s): _ORBS_RE, _QUEST_LANG_RE, _quest_country, _quest_from_discord, _quest_http_url (core/support/entry.py:53:0)
+// UNIMPLEMENTED: project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_from_discord, _quest_http_url (core/support/entry.py:53:0)
 
 pub use crate::core::support::sns::_sns_env_int;
 pub use crate::core::support::sns::_sns_github_token;
 pub use crate::core::support::sns::_sns_text;
 pub use crate::core::support::sns::_SNS_NS;
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): _GH_OWNER_RE, _GH_REPO_RE, _X_USER_RE, _YT_ID_RE (core/support/entry.py:61:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

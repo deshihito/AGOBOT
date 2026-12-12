@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/polls.py",
  "from": "python",
  "to": "rust",
- "total": 513,
- "full": 466,
- "partial": 26,
+ "total": 510,
+ "full": 459,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/polls.py:9:0",
@@ -159,6 +159,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/server_assist/features/polls.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/polls.py:35:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -173,8 +179,8 @@
   {
    "src": "core/support/server_assist/features/polls.py:38:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_create` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/polls.py:38:45",
@@ -185,8 +191,8 @@
   {
    "src": "core/support/server_assist/features/polls.py:39:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_vote` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/polls.py:39:43",
@@ -197,8 +203,8 @@
   {
    "src": "core/support/server_assist/features/polls.py:40:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_refresh` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/polls.py:40:34",

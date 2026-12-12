@@ -22,7 +22,7 @@
    "src": "core/game/trpg/cog.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): PACKS, get_pack"
+   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): get_pack"
   },
   {
    "src": "core/game/trpg/cog.py:23:0",

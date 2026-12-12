@@ -3109,6 +3109,19 @@ pub const REFRESH_COOLDOWN: f64 = 2.0;
 
 pub const CHOICES: (&str, &str, &str) = ("yes", "no", "maybe");
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "イベント".to_string(),
+            "日時と場所を添えて、参加・不参加・未定を受け付けます。".to_string(),
+            120,
+            "core.support.server_assist.features.events".to_string(),
+        )
+    })
+}
+
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
@@ -3120,19 +3133,22 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
-    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_create() -> &'static std::sync::Mutex<HashMap<(i64, i64), f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__last_rsvp() -> &'static HashMap<(i64, i64), f64> {
-    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_rsvp() -> &'static std::sync::Mutex<HashMap<(i64, i64), f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
-    static DATA: std::sync::OnceLock<HashMap<i64, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_refresh() -> &'static std::sync::Mutex<HashMap<i64, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<i64, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn reset_cache() {
@@ -3141,9 +3157,18 @@ pub fn reset_cache() {
     {
         (_locks).as_object_mut().unwrap().clear();
     };
-    __data__last_create().clear();
-    __data__last_rsvp().clear();
-    __data__last_refresh().clear();
+    {
+        let mut __g = __global__last_create().lock().unwrap();
+        __g.clear()
+    };
+    {
+        let mut __g = __global__last_rsvp().lock().unwrap();
+        __g.clear()
+    };
+    {
+        let mut __g = __global__last_refresh().lock().unwrap();
+        __g.clear()
+    };
 }
 
 pub fn _store() -> KVStore {
@@ -4046,13 +4071,6 @@ pub fn build_view(cog: &Value, guild_id: i64) -> EventSettingsView {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "イベント".to_string(),
-            "日時と場所を添えて、参加・不参加・未定を受け付けます。".to_string(),
-            120,
-            "core.support.server_assist.features.events".to_string(),
-        );
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/events.py:38:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

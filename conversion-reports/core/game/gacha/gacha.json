@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 649,
- "full": 621,
- "partial": 25,
+ "full": 620,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/game/gacha/gacha.py:155:13",
@@ -79,6 +79,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/gacha/gacha.py:81:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_EMOJI_BY_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/gacha/gacha.py:145:0",

@@ -607,10 +607,10 @@ impl std::fmt::Display for __XlateInteraction {
 
 pub const FIELD_VALUE_LIMIT: i64 = 1024;
 
-// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/allstats/cog.py:15:0)
+// project import `core.support.terminal.cog` resolved via crate::
 
 pub async fn is_all_stats_allowed(ctx: __XlateContext) -> bool {
-    ALLOWED_USER_IDS
+    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS()
         .contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id)
 }
 

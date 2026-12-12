@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 86,
+ "full": 87,
  "partial": 17,
  "unsupported": [
   {
@@ -34,19 +34,13 @@
    "src": "core/support/entry.py:52:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.common` has unresolved symbol(s): _SUPPORT_ACTION_BY_VALUE, _support_int"
+   "reason": "project import `core.support.common` has unresolved symbol(s): _support_int"
   },
   {
    "src": "core/support/entry.py:53:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.quest` has unresolved symbol(s): _ORBS_RE, _QUEST_LANG_RE, _quest_country, _quest_from_discord, _quest_http_url"
-  },
-  {
-   "src": "core/support/entry.py:61:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.sns` has unresolved symbol(s): _GH_OWNER_RE, _GH_REPO_RE, _X_USER_RE, _YT_ID_RE"
+   "reason": "project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_from_discord, _quest_http_url"
   },
   {
    "src": "core/support/entry.py:126:0",

@@ -2,8 +2,8 @@
  "source": "tests/test_market.py",
  "from": "python",
  "to": "rust",
- "total": 736,
- "full": 681,
+ "total": 726,
+ "full": 671,
  "partial": 38,
  "unsupported": [
   {

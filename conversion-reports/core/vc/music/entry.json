@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 55,
- "full": 10,
- "partial": 12,
+ "full": 19,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/music/entry.py:1:0",
@@ -94,7 +94,7 @@
    "src": "core/vc/music/entry.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/music/entry.py:30:0",
@@ -112,85 +112,25 @@
    "src": "core/vc/music/entry.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): logger, YTDL_COOKIE_FILE, BASE62, SPOTIFY_PLAYLIST_RE, SOUNDCLOUD_URL_RE, NICOVIDEO_URL_RE, LOOP_CHOICES, PLAYLIST_ACTION_CHOICES, PLAYLIST_SCOPE_CHOICES, SAFE_CUSTOM_AUDIO_FILTERS, EQ_SETTINGS, FFMPEG_REALTIME_PRESETS, FFmpegPCMAudioDiagnostics"
-  },
-  {
-   "src": "core/vc/music/entry.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.autoplay` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:36:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.connection` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:37:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.loader` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:38:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.panel` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:39:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.playback` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:40:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.playlists` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:41:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.restore` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/music/entry.py:42:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.search` has unresolved symbol(s): logger"
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): BASE62, FFmpegPCMAudioDiagnostics"
   },
   {
    "src": "core/vc/music/entry.py:43:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.music.sink` has unresolved symbol(s): logger, BYTES_PER_SECOND, FRAME_SIZE, AudioSink"
-  },
-  {
-   "src": "core/vc/music/entry.py:44:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.sources` has unresolved symbol(s): logger"
+   "reason": "project import `core.vc.music.sink` has unresolved symbol(s): AudioSink"
   },
   {
    "src": "core/vc/music/entry.py:45:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.music.spatial` has unresolved symbol(s): logger, PythonSpatialAudioSource, SpatialControlView"
-  },
-  {
-   "src": "core/vc/music/entry.py:46:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.state` has unresolved symbol(s): logger"
+   "reason": "project import `core.vc.music.spatial` has unresolved symbol(s): PythonSpatialAudioSource, SpatialControlView"
   },
   {
    "src": "core/vc/music/entry.py:47:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.music.ui` has unresolved symbol(s): logger, SearchModal, CustomEQModal, VoiceControlView, AutoplayToggleButton, build_music_panel_layout, PlaylistNameModal, PlaylistLibraryView"
+   "reason": "project import `core.vc.music.ui` has unresolved symbol(s): SearchModal, CustomEQModal, VoiceControlView, AutoplayToggleButton, build_music_panel_layout, PlaylistNameModal, PlaylistLibraryView"
   },
   {
    "src": "core/vc/music/entry.py:52:0",
@@ -277,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/entry.py:49:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

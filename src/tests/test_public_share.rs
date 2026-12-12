@@ -4149,7 +4149,17 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.support.public_share` has unresolved symbol(s): PublicShareView (tests/test_public_share.py:14:0)
 
-// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): user_id, with_channel (tests/test_public_share.py:17:0)
+pub fn fake_interaction(
+    user_id: i64,
+    with_channel: bool,
+) -> (__XlateNamespace, Value, Vec<String>) {
+    let mut sent = serde_json::Value::Object(vec![].into_iter().collect());
+    let mut channel_sent = vec![];
+    // UNIMPLEMENTED: function `send_message` has unannotated parameter(s): content (tests/test_public_share.py:21:4)
+    // UNIMPLEMENTED: function `channel_send` has unannotated parameter(s): content (tests/test_public_share.py:25:4)
+    let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(if with_channel { Some(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])) } else { { let _ = (()); None } })).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+    (interaction, sent, channel_sent)
+}
 
 pub struct PublicShareViewTest {
     pub __base: __XlateTestCase,

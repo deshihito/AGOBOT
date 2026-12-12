@@ -1245,11 +1245,11 @@ pub fn _medal(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64, rank: i64) {
 
 // UNIMPLEMENTED: function `render_leaderboard_png` has unannotated parameter(s): sections, accent, highlight_user_id, avatars (core/leaderboard_image.py:230:0)
 
-// UNIMPLEMENTED: function `_draw_leaderboard` has unannotated parameter(s): title, sections, accent, subtitle, podium, highlight_user_id, avatars, empty_text (core/leaderboard_image.py:250:0)
+// UNIMPLEMENTED: function `_draw_leaderboard` has unannotated parameter(s): sections, accent, highlight_user_id, avatars (core/leaderboard_image.py:250:0)
 
-// UNIMPLEMENTED: function `_draw_podium` has unannotated parameter(s): draw, img, top_rows, y, avatars, highlight_user_id, accent (core/leaderboard_image.py:305:0)
+// UNIMPLEMENTED: function `_draw_podium` has unannotated parameter(s): top_rows, avatars, highlight_user_id, accent (core/leaderboard_image.py:305:0)
 
-// UNIMPLEMENTED: function `_draw_row` has unannotated parameter(s): draw, img, row, rank, y, avatars, highlight_user_id, accent (core/leaderboard_image.py:347:0)
+// UNIMPLEMENTED: function `_draw_row` has unannotated parameter(s): row, rank, avatars, highlight_user_id, accent (core/leaderboard_image.py:347:0)
 
 // UNIMPLEMENTED: function `fetch_avatar_bytes` has unannotated parameter(s): bot, user_ids (core/leaderboard_image.py:383:0)
 

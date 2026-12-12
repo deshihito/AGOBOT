@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 364,
- "full": 320,
- "partial": 34,
+ "full": 321,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/general/commentgacha/cog.py:34:0",
@@ -19,22 +19,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/general/commentgacha/cog.py:83:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/commentgacha/cog.py:88:4",
    "node": "AsyncFor",
    "rule": null,
    "reason": "statement AsyncFor is not supported in v1"
-  },
-  {
-   "src": "core/general/commentgacha/cog.py:116:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/commentgacha/cog.py:124:8",
@@ -103,6 +91,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:48:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `COOLDOWN_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/commentgacha/cog.py:140:0",

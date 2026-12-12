@@ -2031,7 +2031,7 @@ impl FakeReceiveSink {
     }
 }
 
-// UNIMPLEMENTED: function `pcm` has unannotated parameter(s): value (tests/test_voice_media.py:55:0)
+// UNIMPLEMENTED: return type of `pcm` cannot be determined uniquely from its return statements (tests/test_voice_media.py:55:0)
 
 pub struct SharedAudioSourceTest {
     pub __base: __XlateTestCase,

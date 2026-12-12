@@ -503,9 +503,22 @@ pub fn __data__seen() -> &'static OrderedDict {
     DATA.get_or_init(|| Vec::new())
 }
 
-pub fn __data__tasks() -> &'static HashSet<Value> {
-    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::new())
+pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
+}
+
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "自動スレッド".to_string(),
+            "指定したチャンネルの各メッセージにスレッドを作ります。".to_string(),
+            80,
+            "core.support.server_assist.features.autothread".to_string(),
+        )
+    })
 }
 
 pub fn settings(guild_id: i64) -> Value {
@@ -598,7 +611,7 @@ pub fn _remember(message_id: i64) -> bool {
     if __data__seen().contains(&message_id) {
         return false;
     }
-    // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autothread.py:70:4)
+    // UNIMPLEMENTED: subscript assignment to a shared data global is unsupported (core/support/server_assist/features/autothread.py:70:4)
     while ((__data__seen()).len() as i64) > SEEN_LIMIT {
         __data__seen().popitem();
     }
@@ -606,13 +619,19 @@ pub fn _remember(message_id: i64) -> bool {
 }
 
 pub async fn drain() {
-    if !(__data__tasks()).is_empty() {
+    if !(__global__tasks().lock().unwrap().clone()).is_empty() {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
 }
 
 pub async fn shutdown(cog: &Value) {
-    let mut tasks = __data__tasks().iter().cloned().collect::<Vec<_>>();
+    let mut tasks = __global__tasks()
+        .lock()
+        .unwrap()
+        .clone()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
     for task in tasks {
         task.cancel();
     }
@@ -755,10 +774,13 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("create_thread")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if !(callable(create_thread)) {
+    if !({
+        let _ = &create_thread;
+        false
+    }) {
         return;
     }
-    if ((__data__tasks()).len() as i64) >= MAX_PENDING_TASKS {
+    if ((__global__tasks().lock().unwrap().clone()).len() as i64) >= MAX_PENDING_TASKS {
         __data_logger().debug(&format!(
             "自動スレッドの待ちタスクが上限に達しました: guild={} channel={}",
             {
@@ -774,9 +796,11 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     {
-        __data__tasks().insert(task);
+        let __ga0 = task;
+        let mut __g = __global__tasks().lock().unwrap();
+        __g.add(__ga0)
     };
-    task.add_done_callback(__data__tasks().discard);
+    task.add_done_callback(__global__tasks().lock().unwrap().clone().discard);
 }
 
 // UNIMPLEMENTED: class AutoThreadArchiveSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/autothread.py:149:0)
@@ -787,25 +811,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> AutoThreadSettingsView {
     AutoThreadSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "自動スレッド".to_string(),
-            "指定したチャンネルの各メッセージにスレッドを作ります。".to_string(),
-            80,
-            "core.support.server_assist.features.autothread".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -1498,8 +1498,8 @@ impl DaifugoGame {
         __this.auto_ended = false;
         __this
     }
-    pub fn is_bot<__T0>(&mut self, __arg0: __T0) -> bool {
-        todo!("UNIMPLEMENTED: method `is_bot` has unannotated parameter `uid`")
+    pub fn is_bot(&mut self, uid: Option<Value>) -> bool {
+        __data_BOT_IDS().contains(&uid)
     }
     pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
@@ -1533,7 +1533,7 @@ impl DaifugoGame {
         let mut active = self.active();
         let mut humans = active
             .iter()
-            .filter(|u| !(self.is_bot(**u)))
+            .filter(|u| !(self.is_bot(Some(**u))))
             .map(|u| *u)
             .collect::<Vec<_>>();
         if !(!(humans).is_empty()) {
@@ -1690,7 +1690,7 @@ impl Daifugo {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/daifugo/cog.py:360:4)
     pub fn counts_text(&self, g: DaifugoGame) -> String {
-        {
+        ({
             let __v = (g.players);
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
@@ -1719,7 +1719,8 @@ impl Daifugo {
                     ""
                 }
             )
-        })
+        }))
+        .collect::<Vec<_>>()
         .join("\n")
     }
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/daifugo/cog.py:400:4)

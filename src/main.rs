@@ -663,11 +663,21 @@ pub const VC_FEATURE_COG_NAMES: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: class MyBot: inheritance from commands.Bot is not supported in v1 (main.py:57:0)
 
+pub fn __data_bot() -> &'static MyBot {
+    static DATA: std::sync::OnceLock<MyBot> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| MyBot::new())
+}
+
 // UNIMPLEMENTED: return type of `sync_application_commands` cannot be determined uniquely from its return statements (main.py:221:0)
 
 // UNIMPLEMENTED: decorator `@bot.command()` is unsupported by default (main.py:242:0)
 // UNIMPLEMENTED: decorator `@commands.is_owner()` is unsupported by default (main.py:242:0)
 // UNIMPLEMENTED: function `sync` has unannotated parameter(s): ctx (main.py:242:0)
+
+pub fn __data_log_buffer() -> &'static LogBuffer {
+    static DATA: std::sync::OnceLock<LogBuffer> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| LogBuffer::new(100))
+}
 
 pub fn __global_logger() -> &'static std::sync::Mutex<__XlateLogger> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<__XlateLogger>> = std::sync::OnceLock::new();
@@ -684,10 +694,8 @@ pub fn main() {
                 format!("{}", "BOT_API_BASE_URL と BOT_API_KEYを設定してください。"),
             );
         }
-        let mut bot = MyBot::new();
-        bot.db_api = db_api;
-        let mut log_buffer = LogBuffer::new(100);
-        log_buffer.setFormatter(
+        __data_bot().db_api = db_api;
+        __data_log_buffer().setFormatter(
             logging.Formatter("[%(levelname)s] %(asctime)s | %(message)s", "%H:%M:%S"),
         );
         __global_logger().lock().unwrap().clone().set_level(30i64);
@@ -695,10 +703,10 @@ pub fn main() {
             .lock()
             .unwrap()
             .clone()
-            .addHandler(log_buffer);
+            .addHandler(__data_log_buffer());
         __XlateLogger::new("main").set_level(20i64);
-        bot.log_buffer = log_buffer;
-        configure_coder(bot);
+        __data_bot().log_buffer = __data_log_buffer();
+        configure_coder(__data_bot());
         keep_alive();
         println!("{}", "DEBUG: Keep-alive server initiated.");
         {
@@ -707,7 +715,7 @@ pub fn main() {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    bot.run(config.TOKEN);
+                    __data_bot().run(crate::config::__data_TOKEN());
                     None
                 }));
             match __try_res_0 {

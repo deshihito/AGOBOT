@@ -2,9 +2,9 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 456,
- "full": 379,
- "partial": 25,
+ "total": 484,
+ "full": 401,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_music_panel_v2.py:8:0",
@@ -37,10 +37,22 @@
    "reason": "function `container_of` has unannotated parameter(s): layout"
   },
   {
-   "src": "tests/test_music_panel_v2.py:37:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `structure_signature` has unannotated parameter(s): layout"
+   "src": "tests/test_music_panel_v2.py:41:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:43:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:43:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_panel_v2.py:53:8",
@@ -337,6 +349,30 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:37:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `structure_signature` inferred from same-module call sites/defaults: layout: __XlateView"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:37:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `structure_signature` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:40:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:42:29",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   },
   {
    "src": "tests/test_music_panel_v2.py:100:0",

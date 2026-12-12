@@ -174,13 +174,43 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::PAUSE;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
+}
+
 pub const SAMPLE_RATE: i64 = 48000;
 
 pub const CHANNELS: i64 = 2;
 
 pub const SAMPLE_WIDTH: i64 = 2;
 
+pub fn __data_FRAME_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
+}
+
+pub fn __data_BYTES_PER_SECOND() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| SAMPLE_RATE * __data_FRAME_SIZE())
+}
+
+pub fn __data_MIN_SAVE_BYTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (0.2 * (__data_BYTES_PER_SECOND() as f64) as i64))
+}
+
 pub const STATUS_UPDATE_INTERVAL: f64 = 5.0;
+
+pub fn __data_RECORD_LIMIT_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 30 * 60)
+}
+
+pub fn __data_RESYNC_THRESHOLD_BYTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 5 * __data_BYTES_PER_SECOND())
+}
 
 pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
 
@@ -195,11 +225,5 @@ pub const NOTE_NAMES_FLAT: &[&str] = &[
 ];
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
-    let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
-    let mut BYTES_PER_SECOND = SAMPLE_RATE * FRAME_SIZE;
-    let mut MIN_SAVE_BYTES = (0.2 * (BYTES_PER_SECOND as f64) as i64);
-    let mut RECORD_LIMIT_SECONDS = 30 * 60;
-    let mut RESYNC_THRESHOLD_BYTES = 5 * BYTES_PER_SECOND;
     patch_voice_recv_client();
 }

@@ -5081,6 +5081,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_person_analysis.py:14:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_person_analysis.py:20:0)
 
 // project import `core.support.person_analysis` resolved via crate::
@@ -5089,9 +5104,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets (tests/test_person_analysis.py:24:0)
 
-// UNIMPLEMENTED: function `make_user` has unannotated parameter(s): user_id, bot (tests/test_person_analysis.py:33:0)
+pub fn __data_UTC_10AM() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(2026, 11, 9, 10, 0, 0, 0, Some(__XlateTimezone::utc()))
+    })
+}
 
-// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, reply_author, mentions, created_at (tests/test_person_analysis.py:37:0)
+pub fn make_user(user_id: i64, bot: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+        ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+    ])
+}
+
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): msg_type, created_at (tests/test_person_analysis.py:37:0)
 
 pub struct MessageTargetsTest {
     pub __base: __XlateTestCase,
@@ -5797,24 +5824,30 @@ impl RegistrationTest {
     }
     pub fn test_action_registered_in_analysis_genre(&mut self) {
         use crate::core::support::common::SUPPORT_GENRES;
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE (tests/test_person_analysis.py:252:8)
-        let mut names = SUPPORT_ACTIONS
-            .into_iter()
-            .map(|choice| (choice.value, choice.name))
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_person_analysis.py:252:8)
+        let mut names = crate::core::support::common::__data_SUPPORT_ACTIONS()
+            .iter()
+            .map(|choice| ((*choice).value, (*choice).name))
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(names.get("person_analysis").cloned()) {
+                Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("人物分析").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_36 = (SUPPORT_GENRES
+                let __pyt_38 = (SUPPORT_GENRES
                     .iter()
                     .find(|(__k, _)| *__k == "analysis")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "analysis"))));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_36.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_36.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_38.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_38.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5849,8 +5882,8 @@ impl RegistrationTest {
             .get("support:person_analysis".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_38) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_38)), "ActionSpec".to_string())
+                Some(__pyv_40) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_40)), "ActionSpec".to_string())
                 }
                 None => __XlatePyVal::Null,
             };
@@ -6069,8 +6102,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (admin_ids)
                     .iter()
-                    .map(|__pyv_40| {
-                        let _ = (__pyv_40);
+                    .map(|__pyv_42| {
+                        let _ = (__pyv_42);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6083,8 +6116,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (admin_ids)
                     .iter()
-                    .map(|__pyv_42| {
-                        let _ = (__pyv_42);
+                    .map(|__pyv_44| {
+                        let _ = (__pyv_44);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6108,8 +6141,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (member_ids)
                     .iter()
-                    .map(|__pyv_44| {
-                        let _ = (__pyv_44);
+                    .map(|__pyv_46| {
+                        let _ = (__pyv_46);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6134,8 +6167,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_46| {
-                        let _ = (__pyv_46);
+                    .map(|__pyv_48| {
+                        let _ = (__pyv_48);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6148,8 +6181,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_48| {
-                        let _ = (__pyv_48);
+                    .map(|__pyv_50| {
+                        let _ = (__pyv_50);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6167,23 +6200,12 @@ impl ViewTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        let mut UTC_10AM =
-            __XlateDatetime::new(2026, 11, 9, 10, 0, 0, 0, Some(__XlateTimezone::utc()));
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

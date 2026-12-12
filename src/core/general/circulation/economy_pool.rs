@@ -371,7 +371,7 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/circulation/economy_pool.py:50:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

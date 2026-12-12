@@ -930,6 +930,11 @@ pub const MAX_REDIRECTS: i64 = 5;
 
 pub const MAX_BODY_BYTES: i64 = 2000000;
 
+pub fn __data_BODY_CHUNK_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 64 * 1024)
+}
+
 pub fn __data_ALLOWED_PORTS() -> &'static HashSet<Option<i64>> {
     static DATA: std::sync::OnceLock<HashSet<Option<i64>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::collections::HashSet::from([(), 80, 443]))
@@ -1182,7 +1187,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut TIMEOUT = aiohttp.ClientTimeout();
-        let mut BODY_CHUNK_SIZE = 64 * 1024;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

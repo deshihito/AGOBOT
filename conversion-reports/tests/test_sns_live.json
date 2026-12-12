@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 341,
- "full": 317,
+ "full": 323,
  "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_sns_live.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings, sns_youtube_kind_allowed"
+   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings"
   },
   {
    "src": "tests/test_sns_live.py:61:11",
@@ -23,42 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `format` has no rule"
-  },
-  {
-   "src": "tests/test_sns_live.py:83:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sns_youtube_kind_allowed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_live.py:84:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sns_youtube_kind_allowed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_live.py:88:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sns_youtube_kind_allowed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_live.py:89:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sns_youtube_kind_allowed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_live.py:93:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sns_youtube_kind_allowed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_live.py:94:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sns_youtube_kind_allowed` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sns_live.py:101:4",

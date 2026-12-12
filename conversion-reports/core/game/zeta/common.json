@@ -2,9 +2,9 @@
  "source": "core/game/zeta/common.py",
  "from": "python",
  "to": "rust",
- "total": 81,
- "full": 66,
- "partial": 10,
+ "total": 138,
+ "full": 121,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/zeta/common.py:1:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `validate_custom_fields` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/game/zeta/common.py:48:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `PRESETS` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -85,6 +79,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/common.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/zeta/common.py:48:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PRESETS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/zeta/common.py:48:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

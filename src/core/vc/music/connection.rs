@@ -1720,7 +1720,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/connection.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/connection.py:30:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/connection.py:31:0)
 
@@ -1759,7 +1759,7 @@ impl ConnectionMixin {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/connection.py:106:8)
     }
     pub async fn _ensure_music_connection(&self, r: Responder) -> Option<String> {
-        let mut guild = r.guild;
+        let mut guild = r.guild();
         if guild.is_none() {
             return Some("サーバーの中で実行してください。".to_string());
         }
@@ -1778,7 +1778,7 @@ impl ConnectionMixin {
             return { None };
         }
         let mut voice = {
-            let _ = &r.user;
+            let _ = &r.user();
             ()
         };
         let mut channel = {

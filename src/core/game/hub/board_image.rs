@@ -933,6 +933,96 @@ impl __XlateBytesIO {
         target as i64
     }
 }
+fn __xlate_repr_str(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_repr_vec_str(__xs: &[String]) -> String {
+    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
+    format!("[{}]", __parts.join(", "))
+}
+fn __xlate_py_repr_debug(__s: &str) -> String {
+    // Rust Debug of a container -> Python repr shape: single
+    // quotes, True/False/None. Partial for strings containing
+    // escaped quotes.
+    let mut __out = String::new();
+    let mut __chars = __s.chars().peekable();
+    let mut __in_str = false;
+    while let Some(__c) = __chars.next() {
+        if __in_str {
+            if __c == '\\' {
+                if let Some(__n) = __chars.next() {
+                    if __n == '"' {
+                        __out.push('"');
+                    } else {
+                        __out.push('\\');
+                        __out.push(__n);
+                    }
+                }
+            } else if __c == '"' {
+                __out.push('\'');
+                __in_str = false;
+            } else if __c == '\'' {
+                __out.push_str("\\'");
+            } else {
+                __out.push(__c);
+            }
+        } else if __c == '"' {
+            __out.push('\'');
+            __in_str = true;
+        } else if __c.is_alphabetic() {
+            let mut __word = String::new();
+            __word.push(__c);
+            while let Some(&__n) = __chars.peek() {
+                if __n.is_alphanumeric() || __n == '_' {
+                    __word.push(__chars.next().unwrap());
+                } else {
+                    break;
+                }
+            }
+            match __word.as_str() {
+                "true" => __out.push_str("True"),
+                "false" => __out.push_str("False"),
+                "None" => __out.push_str("None"),
+                "Some" => {}
+                _ => __out.push_str(&__word),
+            }
+        } else {
+            __out.push(__c);
+        }
+    }
+    __out
+}
+fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
+    let __parts: Vec<&str> = __xs
+        .iter()
+        .map(|__b| if *__b { "True" } else { "False" })
+        .collect();
+    format!("[{}]", __parts.join(", "))
+}
 
 // import io (mapped)
 
@@ -940,13 +1030,13 @@ impl __XlateBytesIO {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/hub/board_image.py:23:0)
+// project import `core.paths` resolved via crate::
 
 // PIL import (subset mapped)
 
 pub fn __data_FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| DEFAULT_FONT_PATH)
+    DATA.get_or_init(|| crate::core::paths::__data_DEFAULT_FONT_PATH())
 }
 
 pub const TILE: i64 = 64;
@@ -970,7 +1060,7 @@ pub fn __data__render_cache() -> &'static OrderedDict {
 
 // UNIMPLEMENTED: function `render_cached` has unannotated parameter(s): key, producer (core/game/hub/board_image.py:55:0)
 
-// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill (core/game/hub/board_image.py:67:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): cx, cy, text, font, fill (core/game/hub/board_image.py:67:0)
 
 pub fn render_tiles(
     rows: Vec<Vec<(String, (i64, i64, i64))>>,
@@ -1114,9 +1204,9 @@ pub const MS_HIDDEN_DARK: (i64, i64, i64) = (100, 110, 128);
 
 pub const MS_OPEN_BG: (i64, i64, i64) = (224, 227, 232);
 
-// UNIMPLEMENTED: function `_ms_flag` has unannotated parameter(s): draw, x, y, tile (core/game/hub/board_image.py:164:0)
+// UNIMPLEMENTED: function `_ms_flag` has unannotated parameter(s): x, y (core/game/hub/board_image.py:164:0)
 
-// UNIMPLEMENTED: function `_ms_mine` has unannotated parameter(s): draw, x, y, tile (core/game/hub/board_image.py:176:0)
+// UNIMPLEMENTED: function `_ms_mine` has unannotated parameter(s): x, y (core/game/hub/board_image.py:176:0)
 
 // UNIMPLEMENTED: function `render_minesweeper` has unannotated parameter(s): states, selected (core/game/hub/board_image.py:186:0)
 
@@ -1205,17 +1295,39 @@ pub const CARD_H: i64 = 146;
 
 // UNIMPLEMENTED: function `card_hand_file` has unannotated parameter(s): specs (core/game/hub/board_image.py:508:0)
 
-// UNIMPLEMENTED: function `card_spec` has unannotated parameter(s): rank, suit (core/game/hub/board_image.py:519:0)
+pub fn card_spec(rank: String, suit: String) -> (String, String) {
+    rank = format!("{}", rank);
+    suit = format!("{}", suit).to_uppercase();
+    if !CARD_RANKS.contains(&rank) || !CARD_SUITS.contains(&suit) {
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!(
+                    "不正なカード: rank={} suit={}",
+                    __xlate_repr_str(&rank),
+                    __xlate_repr_str(&suit)
+                )
+            ),
+        );
+    }
+    (rank, suit)
+}
 
-// UNIMPLEMENTED: function `_draw_suit` has unannotated parameter(s): draw, suit, cx, cy, size, color (core/game/hub/board_image.py:528:0)
+// UNIMPLEMENTED: function `_draw_suit` has unannotated parameter(s): suit (core/game/hub/board_image.py:528:0)
 
-// UNIMPLEMENTED: function `_card_stem` has unannotated parameter(s): draw, cx, cy, size, color (core/game/hub/board_image.py:560:0)
+pub fn _card_stem(draw: __XlateImageDraw, cx: f64, cy: f64, size: f64, color: (i64, i64, i64)) {
+    let mut top = cy + size * 0.08;
+    let mut bottom = cy + size * 0.5;
+    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+}
 
-// UNIMPLEMENTED: function `_draw_star` has unannotated parameter(s): draw, cx, cy, r, color (core/game/hub/board_image.py:570:0)
+// UNIMPLEMENTED: function `_draw_star` has unannotated parameter(s): cx, cy (core/game/hub/board_image.py:570:0)
 
-// UNIMPLEMENTED: function `_card_corner` has unannotated parameter(s): spec, w, h (core/game/hub/board_image.py:581:0)
+// UNIMPLEMENTED: function `_card_corner` has unannotated parameter(s): spec (core/game/hub/board_image.py:581:0)
 
-// UNIMPLEMENTED: function `_paint_card` has unannotated parameter(s): canvas, x, y, w, h, spec (core/game/hub/board_image.py:600:0)
+// UNIMPLEMENTED: function `_paint_card` has unannotated parameter(s): spec (core/game/hub/board_image.py:600:0)
 
 // UNIMPLEMENTED: function `render_card` has unannotated parameter(s): spec (core/game/hub/board_image.py:652:0)
 
@@ -1392,7 +1504,7 @@ pub fn __data__HANA_MOTIFS() -> &'static Value {
     })
 }
 
-// UNIMPLEMENTED: function `_paint_hanafuda` has unannotated parameter(s): canvas, x, y, w, h, card_id (core/game/hub/board_image.py:1302:0)
+// UNIMPLEMENTED: function `_paint_hanafuda` has unannotated parameter(s): x, w, h, card_id (core/game/hub/board_image.py:1302:0)
 
 pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
     (
@@ -1407,7 +1519,7 @@ pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
 
 // UNIMPLEMENTED: function `render_hanafuda_rows` has unannotated parameter(s): rows (core/game/hub/board_image.py:1420:0)
 
-// UNIMPLEMENTED: function `_fit_font` has unannotated parameter(s): draw, text, max_w, start_size, min_size (core/game/hub/board_image.py:1468:0)
+// UNIMPLEMENTED: function `_fit_font` has unannotated parameter(s): text, max_w (core/game/hub/board_image.py:1468:0)
 
 pub const CODENAMES_COLORS: &[(&str, (i64, i64, i64))] = &[
     ("red", (198, 52, 60)),

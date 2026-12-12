@@ -4078,7 +4078,7 @@ impl WordleGame {
         };
         let mut st = self.letter_status();
         let mut used = {
-            let __v = ({
+            let __v = (({
                 let mut __v = st.clone();
                 __v.sort();
                 if false {
@@ -4099,7 +4099,8 @@ impl WordleGame {
                             .clone()
                     )
                 )
-            })
+            }))
+            .collect::<Vec<_>>()
             .join(" "))
             .clone();
             if !__v.is_empty() {

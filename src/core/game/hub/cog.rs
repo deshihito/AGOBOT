@@ -2879,7 +2879,6 @@ pub use crate::core::game::hub::game_guides::is_preview_game;
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 pub use crate::core::game::hub::game_guides::PREVIEW_LABEL;
 pub use crate::core::game::hub::game_guides::PREVIEW_NOTICE;
-// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/game/hub/cog.py:21:0)
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/hub/cog.py:29:0)
 
@@ -2974,10 +2973,13 @@ pub const GAME_GENRES: &[(&str, (&str, &str))] = &[
 ];
 
 pub fn select_label(game_id: String) -> String {
-    let mut name = ((GAME_GUIDES)
-        .get(game_id.as_str())
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+    let mut name = ((crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+        .lock()
+        .unwrap()
         .clone())
+    .get(game_id.as_str())
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+    .clone())
     .get("name")
     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
     .clone();
@@ -3003,10 +3005,13 @@ pub fn hub_embed() -> __XlateEmbed {
 }
 
 pub fn detail_embed(game_id: String) -> __XlateEmbed {
-    let mut guide = (GAME_GUIDES)
-        .get(game_id.as_str())
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
-        .clone();
+    let mut guide = (crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+        .lock()
+        .unwrap()
+        .clone())
+    .get(game_id.as_str())
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+    .clone();
     let mut embed = __XlateEmbed::new(
         Some(__str_of(
             &(guide)
@@ -3051,10 +3056,13 @@ pub fn detail_embed(game_id: String) -> __XlateEmbed {
 }
 
 pub fn rules_embed(game_id: String) -> __XlateEmbed {
-    let mut guide = (GAME_GUIDES)
-        .get(game_id.as_str())
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
-        .clone();
+    let mut guide = (crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+        .lock()
+        .unwrap()
+        .clone())
+    .get(game_id.as_str())
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+    .clone();
     let mut embed = __XlateEmbed::new(
         Some(format!(
             "{} のルール",
@@ -3092,7 +3100,7 @@ pub fn rules_embed(game_id: String) -> __XlateEmbed {
     );
     embed.add_field(
         "個別コマンド".to_string(),
-        {
+        ({
             let __v = ((guide)
                 .get("commands")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
@@ -3110,7 +3118,8 @@ pub fn rules_embed(game_id: String) -> __XlateEmbed {
             }
             __items.into_iter()
         }
-        .map(|c| format!("`{}`", __str_of(&c)))
+        .map(|c| format!("`{}`", __str_of(&c))))
+        .collect::<Vec<_>>()
         .join(" / "),
         false,
     );

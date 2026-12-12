@@ -566,14 +566,15 @@ pub fn build_state_lines(
         }
     }
     top.sort_by_cached_key(|kv| -(*kv).1);
-    let mut top_text = __xlate_slice_vec(&top, None, Some(5 as i64), None)
+    let mut top_text = (__xlate_slice_vec(&top, None, Some(5 as i64), None)
         .iter()
         .cloned()
         .filter_map(|__comp_item| {
             let (item_id, count) = __comp_item.clone();
             Some(format!("{}×{}", item_id, count))
-        })
-        .join("、");
+        }))
+    .collect::<Vec<_>>()
+    .join("、");
     lines.push(format!(
         "{}{}",
         format!("所持品: 計 {} 個", total),

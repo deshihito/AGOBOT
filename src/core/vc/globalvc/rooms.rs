@@ -701,9 +701,10 @@ impl RoomConfig {
     }
 }
 
-pub fn __data_ROOMS() -> &'static HashMap<String, RoomConfig> {
-    static DATA: std::sync::OnceLock<HashMap<String, RoomConfig>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_ROOMS() -> &'static std::sync::Mutex<HashMap<String, RoomConfig>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, RoomConfig>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 // UNIMPLEMENTED: function _room_to_dict: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:59:0)
@@ -798,12 +799,12 @@ pub fn ensure_official_rooms() -> Vec<String> {
             (theme_name, theme_desc, true),
             (free_name, free_desc, false),
         ) {
-            if __data_ROOMS().contains_key(&name) {
+            if __global_ROOMS().lock().unwrap().clone().contains_key(&name) {
                 continue;
             }
-            __data_ROOMS().insert(
-                name,
-                RoomConfig::new(
+            {
+                let __k = name;
+                let __v = RoomConfig::new(
                     name,
                     0,
                     0,
@@ -820,8 +821,9 @@ pub fn ensure_official_rooms() -> Vec<String> {
                     auto,
                     false,
                     code,
-                ),
-            );
+                );
+                __global_ROOMS().lock().unwrap().insert(__k, __v);
+            }
             created.push(name);
         }
     }
@@ -848,7 +850,10 @@ pub fn _persist_rooms() {
                 store.set_section(
                     "gvc_rooms".to_string(),
                     serde_json::Value::Object(
-                        __data_ROOMS()
+                        __global_ROOMS()
+                            .lock()
+                            .unwrap()
+                            .clone()
                             .iter()
                             .map(|(__k, __v)| (__k.clone(), __v.clone()))
                             .collect::<Vec<_>>()
@@ -912,8 +917,18 @@ pub fn _load_rooms() {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (saved) escape into enclosing scope (core/vc/globalvc/rooms.py:180:4)
     for (name, data) in saved.iter() {
         let mut room = _room_from_dict(data);
-        if room.is_some() && !__data_ROOMS().contains_key(&room.name) {
-            __data_ROOMS().insert(room.name, (room).unwrap());
+        if room.is_some()
+            && !__global_ROOMS()
+                .lock()
+                .unwrap()
+                .clone()
+                .contains_key(&room.name)
+        {
+            {
+                let __k = room.name;
+                let __v = (room).unwrap();
+                __global_ROOMS().lock().unwrap().insert(__k, __v);
+            }
         }
     }
 }

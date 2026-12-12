@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1092,
- "full": 933,
- "partial": 35,
+ "total": 1109,
+ "full": 950,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/support/sns.py:6:0",
@@ -209,12 +209,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:241:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `sns_youtube_kind_allowed` has unannotated parameter(s): settings"
   },
   {
    "src": "core/support/sns.py:250:4",
@@ -817,6 +811,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:241:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `sns_youtube_kind_allowed` inferred from same-module call sites/defaults: settings: Value"
   },
   {
    "src": "core/support/sns.py:257:4",

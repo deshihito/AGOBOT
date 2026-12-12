@@ -763,10 +763,8 @@ pub fn board_rows(game: HoshiGame) -> Vec<Value> {
                 ),
                 (
                     ("active").to_string(),
-                    serde_json::to_value(
-                        &(game.phase.as_str() != "done" && getattr(game, "current", ()) == uid),
-                    )
-                    .unwrap(),
+                    serde_json::to_value(&(game.phase.as_str() != "done" && game.current() == uid))
+                        .unwrap(),
                 ),
             ]
             .into_iter()

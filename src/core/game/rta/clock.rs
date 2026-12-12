@@ -243,19 +243,24 @@ pub use crate::core::game::rta::common::CLOCK_STALE_AFTER;
 pub use crate::core::game::rta::common::CLOCK_WINDOW;
 pub use crate::core::game::rta::common::NTP_FRESH_SECONDS;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 // UNIMPLEMENTED: class _BoundedSet: field `_limit` has no usable type annotation (from the __init__ parameter) (core/game/rta/clock.py:23:0)
 
 // UNIMPLEMENTED: class DiscordClock: field `_mono` has no usable type annotation (from the __init__ parameter) (core/game/rta/clock.py:40:0)
 
 pub const _NTP_EPOCH_OFFSET: i64 = 2208988800;
 
-// UNIMPLEMENTED: function `_unix_to_ntp_bytes` has unannotated parameter(s): ts (core/game/rta/clock.py:135:0)
+// UNIMPLEMENTED: return type of `_unix_to_ntp_bytes` cannot be determined uniquely from its return statements (core/game/rta/clock.py:135:0)
 
 // UNIMPLEMENTED: function `_ntp_bytes_to_unix` has unannotated parameter(s): raw (core/game/rta/clock.py:141:0)
 
-// UNIMPLEMENTED: function `_ntp_offset_and_delay` has unannotated parameter(s): t1, t2, t3, t4 (core/game/rta/clock.py:146:0)
+// UNIMPLEMENTED: function `_ntp_offset_and_delay` has unannotated parameter(s): t2, t3 (core/game/rta/clock.py:146:0)
 
-// UNIMPLEMENTED: function `_query_ntp_once` has unannotated parameter(s): addr, timeout (core/game/rta/clock.py:151:0)
+// UNIMPLEMENTED: function `_query_ntp_once` has unannotated parameter(s): addr (core/game/rta/clock.py:151:0)
 
 pub fn _query_ntp_offset() {
     let mut errors: Vec<String> = Vec::new();
@@ -278,19 +283,4 @@ pub fn _query_ntp_offset() {
     );
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

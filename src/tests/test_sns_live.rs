@@ -2054,8 +2054,9 @@ fn __xlate_assert_count_eq(
 // import unittest (mapped)
 
 pub use crate::core::support::sns::parse_youtube_feed;
+pub use crate::core::support::sns::sns_youtube_kind_allowed;
 pub use crate::core::support::sns::SnsItem;
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings, sns_youtube_kind_allowed (tests/test_sns_live.py:12:0)
+// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings (tests/test_sns_live.py:12:0)
 
 pub const FEED_TEMPLATE: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:media=\"http://search.yahoo.com/mrss/\">\n  <title>テストチャンネル</title>\n  <author><name>テストチャンネル</name></author>\n  {entries}\n</feed>\n";
 
@@ -2213,7 +2214,7 @@ impl KindFilterTest {
                         { None },
                         (),
                     ),
-                    settings,
+                    &(settings),
                 )),
             ),
             self.__base.long_message,
@@ -2235,7 +2236,7 @@ impl KindFilterTest {
                         { None },
                         (),
                     ),
-                    settings,
+                    &(settings),
                 )),
             ),
             self.__base.long_message,
@@ -2273,7 +2274,7 @@ impl KindFilterTest {
                         { None },
                         (),
                     ),
-                    settings,
+                    &(settings),
                 )),
             ),
             self.__base.long_message,
@@ -2295,7 +2296,7 @@ impl KindFilterTest {
                         { None },
                         (),
                     ),
-                    settings,
+                    &(settings),
                 )),
             ),
             self.__base.long_message,
@@ -2333,7 +2334,7 @@ impl KindFilterTest {
                         { None },
                         (),
                     ),
-                    settings,
+                    &(settings),
                 )),
             ),
             self.__base.long_message,
@@ -2355,7 +2356,7 @@ impl KindFilterTest {
                         { None },
                         (),
                     ),
-                    settings,
+                    &(settings),
                 )),
             ),
             self.__base.long_message,

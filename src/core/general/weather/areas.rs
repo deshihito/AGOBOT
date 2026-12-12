@@ -149,6 +149,26 @@ pub fn __data_BLOCKS() -> &'static Vec<(String, String, Vec<(String, String)>)> 
     })
 }
 
+pub fn __data_MAJOR_CITIES() -> &'static Vec<(String, String)> {
+    static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            ("016000".to_string(), "札幌".to_string()),
+            ("040000".to_string(), "仙台".to_string()),
+            ("150000".to_string(), "新潟".to_string()),
+            ("130000".to_string(), "東京".to_string()),
+            ("170000".to_string(), "金沢".to_string()),
+            ("230000".to_string(), "名古屋".to_string()),
+            ("270000".to_string(), "大阪".to_string()),
+            ("340000".to_string(), "広島".to_string()),
+            ("390000".to_string(), "高知".to_string()),
+            ("400000".to_string(), "福岡".to_string()),
+            ("460100".to_string(), "鹿児島".to_string()),
+            ("471000".to_string(), "那覇".to_string()),
+        )
+    })
+}
+
 pub fn offices_of_block(block_code: String) -> Vec<(String, String)> {
     for (block, _label, offices) in __data_BLOCKS() {
         if block == block_code {
@@ -207,18 +227,4 @@ pub fn main() {
             Some((block, label))
         })
         .collect::<std::collections::HashMap<_, _>>();
-    let mut MAJOR_CITIES: Vec<(String, String)> = (
-        ("016000".to_string(), "札幌".to_string()),
-        ("040000".to_string(), "仙台".to_string()),
-        ("150000".to_string(), "新潟".to_string()),
-        ("130000".to_string(), "東京".to_string()),
-        ("170000".to_string(), "金沢".to_string()),
-        ("230000".to_string(), "名古屋".to_string()),
-        ("270000".to_string(), "大阪".to_string()),
-        ("340000".to_string(), "広島".to_string()),
-        ("390000".to_string(), "高知".to_string()),
-        ("400000".to_string(), "福岡".to_string()),
-        ("460100".to_string(), "鹿児島".to_string()),
-        ("471000".to_string(), "那覇".to_string()),
-    );
 }

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 406,
- "full": 368,
- "partial": 17,
+ "full": 367,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/reactionroles.py:9:0",
@@ -151,6 +151,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/reactionroles.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:32:31",

@@ -2,15 +2,15 @@
  "source": "core/game/hub/game_panels.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 4,
- "partial": 2,
+ "total": 19,
+ "full": 10,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "core/game/hub/game_panels.py:10:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete` has unannotated parameter(s): message"
+   "src": "core/game/hub/game_panels.py:13:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/game/hub/game_panels.py:20:0",
@@ -55,6 +55,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/game_panels.py:10:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_delete` inferred from same-module call sites/defaults: message: Value"
   }
  ],
  "llm_filled": 0,

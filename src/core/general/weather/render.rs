@@ -1634,7 +1634,7 @@ pub fn _header(draw: __XlateImageDraw, title: String, subtitle: String) -> i64 {
 
 // UNIMPLEMENTED: function `_temp_text` has unannotated parameter(s): temp_max, temp_min (core/general/weather/render.py:183:0)
 
-// UNIMPLEMENTED: function `_draw_temp_line` has unannotated parameter(s): draw, day, font (core/general/weather/render.py:194:0)
+// UNIMPLEMENTED: function `_draw_temp_line` has unannotated parameter(s): day, font (core/general/weather/render.py:194:0)
 
 // UNIMPLEMENTED: function `_draw_forecast` has unannotated parameter(s): forecast (core/general/weather/render.py:201:0)
 

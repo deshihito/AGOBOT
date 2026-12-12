@@ -2777,7 +2777,7 @@ impl LiarDiceGameTest {
             );
         }
         __xlate_assert_eq(
-            __XlatePyVal::Int((game.total_dice) as i128),
+            __XlatePyVal::Int((game.total_dice()) as i128),
             __XlatePyVal::Int((15) as i128),
             self.__base.long_message,
             None,
@@ -2785,14 +2785,14 @@ impl LiarDiceGameTest {
     }
     pub fn test_bid_turn_rotation(&mut self) {
         let mut game = self.make();
-        let mut first = game.current;
+        let mut first = game.current();
         __xlate_assert_true(
             __XlatePyVal::Bool((game.place_bid(first, 1, 2))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_ne(
-            __XlatePyVal::Int((game.current) as i128),
+            __XlatePyVal::Int((game.current()) as i128),
             __XlatePyVal::Int((first) as i128),
             self.__base.long_message,
             None,
@@ -2827,23 +2827,23 @@ impl LiarDiceGameTest {
     }
     pub fn test_illegal_bid_rejected(&mut self) {
         let mut game = self.make();
-        game.place_bid(game.current, 3, 4);
+        game.place_bid(game.current(), 3, 4);
         __xlate_assert_false(
-            __XlatePyVal::Bool((game.place_bid(game.current, 3, 4))),
+            __XlatePyVal::Bool((game.place_bid(game.current(), 3, 4))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((game.place_bid(game.current, 2, 4))),
+            __XlatePyVal::Bool((game.place_bid(game.current(), 2, 4))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_challenge_true_bid_challenger_loses(&mut self) {
         let mut game = self.make();
-        let mut bidder = game.current;
+        let mut bidder = game.current();
         game.place_bid(bidder, 1, 6);
-        let mut challenger = game.current;
+        let mut challenger = game.current();
         let mut result = game.challenge(challenger);
         {
             let __v = match &(result) {
@@ -2893,11 +2893,11 @@ impl LiarDiceGameTest {
     }
     pub fn test_challenge_impossible_bid_bidder_loses(&mut self) {
         let mut game = self.make();
-        let mut bidder = game.current;
-        game.bid = Some((game.total_dice + 1, 6));
+        let mut bidder = game.current();
+        game.bid = Some((game.total_dice() + 1, 6));
         game.bidder = Some(bidder);
         game._set_turn_to(game._next_alive(bidder));
-        let mut challenger = game.current;
+        let mut challenger = game.current();
         let mut result = game.challenge(challenger);
         __xlate_assert_false(
             __xlate_py_from_json(&(result["bid_true"])),
@@ -2944,7 +2944,7 @@ impl LiarDiceGameTest {
             }
         };
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );

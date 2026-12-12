@@ -40,7 +40,7 @@
    "src": "tests/test_voice_media.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `pcm` has unannotated parameter(s): value"
+   "reason": "return type of `pcm` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_voice_media.py:62:25",

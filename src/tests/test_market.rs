@@ -3597,7 +3597,16 @@ impl RateEngineTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = _store(tmp, __XlateRandom::new_seeded(42));
-        let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(market.JST));
+        let mut now = __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            Some(crate::core::general::market::market::__data_JST()),
+        );
         let mut rates = vec![];
         for i in 0..30 * 24 * 12 {
             rates.push(store.tick(Some(
@@ -3637,7 +3646,7 @@ impl RateEngineTest {
             0,
             0,
             0,
-            Some(market.JST),
+            Some(crate::core::general::market::market::__data_JST()),
         )));
         // import math (mapped)
         __xlate_assert_cmp(
@@ -3663,7 +3672,7 @@ impl RateEngineTest {
             0,
             0,
             0,
-            Some(market.JST),
+            Some(crate::core::general::market::market::__data_JST()),
         )));
         __xlate_assert_cmp(
             __XlatePyVal::Float((after)),
@@ -3732,7 +3741,16 @@ impl RateEngineTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut store = _store(tmp, _QuietRandom::new());
-        let mut now = __XlateDatetime::new(2026, 1, 2, 12, 0, 0, 0, Some(market.JST));
+        let mut now = __XlateDatetime::new(
+            2026,
+            1,
+            2,
+            12,
+            0,
+            0,
+            0,
+            Some(crate::core::general::market::market::__data_JST()),
+        );
         store._state["history"] = serde_json::to_value(
             &(vec![
                 serde_json::Value::Object(
@@ -4059,9 +4077,10 @@ impl TradeTest {
         )
         .unwrap();
         {
-            let __v = match &(store
-                .side_halt("buy".to_string(), __XlateDatetime::now(Some(market.JST))))
-            {
+            let __v = match &(store.side_halt(
+                "buy".to_string(),
+                __XlateDatetime::now(Some(crate::core::general::market::market::__data_JST())),
+            )) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -4081,9 +4100,10 @@ impl TradeTest {
         )
         .unwrap();
         {
-            let __v = match &(store
-                .side_halt("sell".to_string(), __XlateDatetime::now(Some(market.JST))))
-            {
+            let __v = match &(store.side_halt(
+                "sell".to_string(),
+                __XlateDatetime::now(Some(crate::core::general::market::market::__data_JST())),
+            )) {
                 Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -4110,7 +4130,7 @@ impl TradeTest {
             0,
             0,
             0,
-            Some(market.JST),
+            Some(crate::core::general::market::market::__data_JST()),
         )));
         store.flush();
         let mut loaded = _store(tmp, ());
@@ -4167,7 +4187,16 @@ impl ChartMathTest {
         __errs
     }
     pub fn test_ohlc_and_moving_average(&mut self) {
-        let mut now = __XlateDatetime::new(2026, 1, 1, 12, 0, 0, 0, Some(market.JST));
+        let mut now = __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            12,
+            0,
+            0,
+            0,
+            Some(crate::core::general::market::market::__data_JST()),
+        );
         let mut history = vec![
             serde_json::Value::Object(
                 vec![

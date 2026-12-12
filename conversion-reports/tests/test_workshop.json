@@ -2,8 +2,8 @@
  "source": "tests/test_workshop.py",
  "from": "python",
  "to": "rust",
- "total": 1674,
- "full": 1570,
+ "total": 1651,
+ "full": 1547,
  "partial": 69,
  "unsupported": [
   {
@@ -160,7 +160,7 @@
    "src": "tests/test_workshop.py:274:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_raw_store` has unannotated parameter(s): machines"
+   "reason": "function _raw_store: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tests/test_workshop.py:302:12",

@@ -665,27 +665,27 @@ pub use crate::core::vc::rec::common::OPUS_SILENCE;
 pub use crate::core::vc::rec::common::SAMPLE_RATE;
 pub use crate::core::vc::rec::common::SAMPLE_WIDTH;
 pub use crate::core::vc::rec::common::STATUS_UPDATE_INTERVAL;
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger, FRAME_SIZE, BYTES_PER_SECOND, MIN_SAVE_BYTES, RECORD_LIMIT_SECONDS, RESYNC_THRESHOLD_BYTES (core/vc/rec/entry.py:25:0)
+// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:25:0)
 
 pub use crate::core::vc::rec::deliver::_pcm_to_wav;
 pub use crate::core::vc::rec::deliver::DeliverMixin;
-// UNIMPLEMENTED: project import `core.vc.rec.deliver` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger (core/vc/rec/entry.py:26:0)
+// UNIMPLEMENTED: project import `core.vc.rec.deliver` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:26:0)
 
 pub use crate::core::vc::rec::echo::EchoMixin;
-// UNIMPLEMENTED: project import `core.vc.rec.echo` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger (core/vc/rec/entry.py:27:0)
+// UNIMPLEMENTED: project import `core.vc.rec.echo` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:27:0)
 
 pub use crate::core::vc::rec::pitch::analyze_pitch_layers;
 pub use crate::core::vc::rec::pitch::format_notes;
 pub use crate::core::vc::rec::pitch::freq_to_notes;
 pub use crate::core::vc::rec::pitch::midi_to_freq;
 pub use crate::core::vc::rec::pitch::PitchMixin;
-// UNIMPLEMENTED: project import `core.vc.rec.pitch` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger (core/vc/rec/entry.py:28:0)
+// UNIMPLEMENTED: project import `core.vc.rec.pitch` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:28:0)
 
 pub use crate::core::vc::rec::restore::RestoreMixin;
-// UNIMPLEMENTED: project import `core.vc.rec.restore` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger (core/vc/rec/entry.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.rec.restore` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:29:0)
 
 pub use crate::core::vc::rec::session::SessionMixin;
-// UNIMPLEMENTED: project import `core.vc.rec.session` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger (core/vc/rec/entry.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.rec.session` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:30:0)
 
 pub use crate::core::support::emojis::CLOCK;
 pub use crate::core::support::emojis::FAILED;
@@ -694,7 +694,12 @@ pub use crate::core::support::emojis::PAUSE;
 pub use crate::core::support::legacy::Responder;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, logger, RecordingSink, _EchoAudioSource (core/vc/rec/entry.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, VOICE_NOT_JOINED, voice_connection_failed, RecordingSink, _EchoAudioSource (core/vc/rec/entry.py:31:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
+}
 
 pub fn ensure_opus() -> bool {
     if discord.opus.is_loaded() {
@@ -770,19 +775,4 @@ pub async fn setup(bot: __XlateBot) {
     todo!("UNIMPLEMENTED: discord transport method .add_cog() is unsupported");
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

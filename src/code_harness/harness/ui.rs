@@ -697,9 +697,11 @@ pub use crate::code_harness::harness::config::HarnessConfig;
 pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
 
-pub fn __data__RUNS() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![].into_iter().collect()))
+pub fn __global__RUNS() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
+    })
 }
 
 pub fn __data__RUNS_LOCK() -> &'static std::sync::Arc<__XlateLock> {
@@ -736,7 +738,11 @@ pub fn _start_run(
         __l.acquire();
         __XlateLockGuard { lock: __l }
     };
-    __data__RUNS()[run_id] = serde_json::to_value(&(state)).unwrap();
+    {
+        let __k = run_id;
+        let __v = state;
+        __global__RUNS().lock().unwrap()[__k as usize] = __v;
+    }
     drop(__lock_0);
     fn _log(line: String) {
         (state)

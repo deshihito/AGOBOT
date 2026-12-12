@@ -1,5 +1,29 @@
 //! MIQ 設定パネルの UI。元 cogs/general.py から分割。
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +118,107 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2231,7 +2356,7 @@ pub use crate::core::general::common::*;
 pub use crate::core::general::miq::miq::_miq_available_fonts;
 pub use crate::core::general::miq::miq::MIQ_MAX_CHARS;
 pub use crate::core::general::miq::miq::MIQ_THEMES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_DEFAULT_PREFS, MIQ_FORMATS, miq_get_prefs, miq_resolve_format, miq_save_prefs (core/general/miq/miq_ui.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): miq_get_prefs, miq_resolve_format, miq_save_prefs (core/general/miq/miq_ui.py:6:0)
 
 pub use crate::core::general::meme::MEME_MAX_TEXT;
 
@@ -2271,7 +2396,7 @@ impl MiqToggleButton {
         let mut __this = Self { __base };
         // UNIMPLEMENTED: assignment to discord UI .parent_view attribute is unsupported (core/general/miq/miq_ui.py:23:8)
         // UNIMPLEMENTED: assignment to discord UI .field attribute is unsupported (core/general/miq/miq_ui.py:23:8)
-        let mut on = parent.prefs.get(field);
+        let mut on = __truthy(&(__get(&parent.prefs, &field)));
         if on {
             let mut style = if danger { 4i64 } else { 1i64 };
         } else {
@@ -2347,15 +2472,719 @@ impl MiqToggleButton {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:31:4)
 }
 
-// UNIMPLEMENTED: class MiqFontSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/miq/miq_ui.py:37:0)
+#[derive(Clone)]
+pub struct MiqFontSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: MiqSettingsView,
+}
+impl MiqFontSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: MiqSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        let mut current = parent.current_font_key();
+        __this.__base = {
+            let __ui_1 = Some("フォントを選択".to_string());
+            let __ui_2 = parent
+                .fonts
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (key, label, _path) = __comp_item.clone();
+                    Some(__XlateSelectOption::new(
+                        __xlate_slice_str(
+                            &format!("{} ({})", label, key),
+                            None,
+                            Some(100 as i64),
+                            None,
+                        ),
+                        key,
+                        None,
+                        None,
+                        key == current,
+                    ))
+                })
+                .collect::<Vec<_>>();
+            let __ui_3 = Some(1);
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_1,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_2,
+                Vec::new(),
+                Vec::new(),
+                __ui_3,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:48:4)
+}
 
-// UNIMPLEMENTED: class MiqThemeSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/miq/miq_ui.py:54:0)
+#[derive(Clone)]
+pub struct MiqThemeSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: MiqSettingsView,
+}
+impl MiqThemeSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: MiqSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        let mut current = __get(&parent.prefs, "theme");
+        __this.__base = {
+            let __ui_4 = Some("配色を選択".to_string());
+            let __ui_5 = MIQ_THEMES
+                .to_vec()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (key, (label, emoji, _bg, _fg)) = __comp_item.clone();
+                    Some(__XlateSelectOption::new(
+                        format!("{}", label),
+                        format!("{}", key),
+                        None,
+                        Some(serde_json::Value::Object(
+                            vec![
+                                ("id".to_string(), serde_json::Value::Null),
+                                (
+                                    "name".to_string(),
+                                    serde_json::to_value(&(format!("{}", emoji))).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )),
+                        key == current,
+                    ))
+                })
+                .collect::<Vec<_>>();
+            let __ui_6 = Some(2);
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_4,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_5,
+                Vec::new(),
+                Vec::new(),
+                __ui_6,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:65:4)
+}
 
-// UNIMPLEMENTED: class MiqFormatSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/miq/miq_ui.py:71:0)
+#[derive(Clone)]
+pub struct MiqFormatSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: MiqSettingsView,
+}
+impl MiqFormatSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: MiqSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        let mut current = __get(&parent.prefs, "format");
+        __this.__base = {
+            let __ui_7 = Some("フォーマットを選択".to_string());
+            let __ui_8 = crate::core::general::miq::miq::__data_MIQ_FORMATS()
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (key, (label, emoji)) = __comp_item.clone();
+                    Some(__XlateSelectOption::new(
+                        format!("{}", label),
+                        format!("{}", key),
+                        None,
+                        Some(serde_json::Value::Object(
+                            vec![
+                                ("id".to_string(), serde_json::Value::Null),
+                                (
+                                    "name".to_string(),
+                                    serde_json::to_value(&(format!("{}", emoji))).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )),
+                        key == current,
+                    ))
+                })
+                .collect::<Vec<_>>();
+            let __ui_9 = Some(3);
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_7,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_8,
+                Vec::new(),
+                Vec::new(),
+                __ui_9,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:82:4)
+}
 
-// UNIMPLEMENTED: class MiqPreviewButton: inheritance from discord.ui.Button is not supported in v1 (core/general/miq/miq_ui.py:88:0)
+#[derive(Clone)]
+pub struct MiqPreviewButton {
+    pub __base: __XlateButton,
+    pub parent_view: MiqSettingsView,
+}
+impl MiqPreviewButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: MiqSettingsView) -> Self {
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let mut __this = Self {
+            __base,
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_10 = Some("プレビュー".to_string());
+            let __ui_11 = Some(__XlatePartialEmoji::from_str("🖼️".to_string()));
+            let __ui_12 = 3i64;
+            let __ui_13 = Some(4);
+            __XlateButton::new(
+                __ui_12, __ui_10, false, None, None, __ui_11, __ui_13, None, None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:93:4)
+}
 
-// UNIMPLEMENTED: class MiqResetButton: inheritance from discord.ui.Button is not supported in v1 (core/general/miq/miq_ui.py:158:0)
+#[derive(Clone)]
+pub struct MiqResetButton {
+    pub __base: __XlateButton,
+    pub parent_view: MiqSettingsView,
+}
+impl MiqResetButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: MiqSettingsView) -> Self {
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let mut __this = Self {
+            __base,
+            parent_view: MiqSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_14 = Some("見た目を初期化".to_string());
+            let __ui_15 = 2i64;
+            let __ui_16 = Some(4);
+            __XlateButton::new(
+                __ui_15, __ui_14, false, None, None, None, __ui_16, None, None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:163:4)
+}
 
 pub const MIQ_OUTPUT_TIMEOUT: i64 = 3600;
 
@@ -2367,11 +3196,437 @@ pub const MIQ_OUTPUT_TIMEOUT: i64 = 3600;
 
 // UNIMPLEMENTED: class MiqOutputView: inheritance from discord.ui.View is not supported in v1 (core/general/miq/miq_ui.py:215:0)
 
-// UNIMPLEMENTED: class MiqSettingsView: inheritance from discord.ui.View is not supported in v1 (core/general/miq/miq_ui.py:313:0)
+#[derive(Clone)]
+pub struct MiqSettingsView {
+    pub __base: __XlateView,
+    pub prefs: Value,
+    pub fonts: Vec<(String, String, Option<String>)>,
+}
+impl MiqSettingsView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            prefs: serde_json::Value::Null,
+            fonts: Vec::new(),
+        }
+    }
+    pub fn new(cog: GeneralCog, user_id: i64) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            prefs: serde_json::Value::Null,
+            fonts: Vec::new(),
+        };
+        __this.__base = {
+            let __ui_17 = Some(300 as f64);
+            __XlateView::new(__ui_17)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/general/miq/miq_ui.py:318:8)
+        // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/miq/miq_ui.py:318:8)
+        __this.prefs = miq_get_prefs(user_id);
+        __this.fonts = _miq_available_fonts();
+        __this.refresh();
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:323:4)
+    pub fn current_font_key(&self) -> String {
+        let mut keys = self
+            .fonts
+            .iter()
+            .filter_map(|__comp_item| {
+                let (key, _label, _path) = __comp_item.clone();
+                Some(key)
+            })
+            .collect::<Vec<_>>();
+        if keys.contains(&__get(&self.prefs, "font")) {
+            __get(&self.prefs, "font")
+        } else {
+            keys[0 as usize]
+        }
+    }
+    pub fn refresh(&self) {
+        self.clone().clear_items();
+        for (field, label) in {
+            let __t = (MIQ_TOGGLES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            self.clone().add_item(
+                MiqToggleButton::new(
+                    self,
+                    field.to_string(),
+                    label.to_string(),
+                    0,
+                    ((false) as i64),
+                )
+                .into_item(),
+            );
+        }
+        self.clone().add_item(MiqFontSelect::new(self).into_item());
+        self.clone().add_item(MiqThemeSelect::new(self).into_item());
+        self.clone()
+            .add_item(MiqFormatSelect::new(self).into_item());
+        self.clone().add_item(
+            MiqToggleButton::new(
+                self,
+                "gif".to_string(),
+                "GIF出力".to_string(),
+                4,
+                ((false) as i64),
+            )
+            .into_item(),
+        );
+        self.clone().add_item(
+            MiqToggleButton::new(
+                self,
+                "refuse".to_string(),
+                "引用を拒否".to_string(),
+                4,
+                ((true) as i64),
+            )
+            .into_item(),
+        );
+        self.clone()
+            .add_item(MiqPreviewButton::new(self).into_item());
+        self.clone().add_item(MiqResetButton::new(self).into_item());
+    }
+    // UNIMPLEMENTED: function `commit` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:345:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        let mut p = self.prefs;
+        // UNIMPLEMENTED: function `onoff` has unannotated parameter(s): value (core/general/miq/miq_ui.py:358:8)
+        let mut font_key = self.current_font_key();
+        let mut font_label = self
+            .fonts
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (key, label, _path) = __comp_item.clone();
+                if key == font_key {
+                    Some(label)
+                } else {
+                    None
+                }
+            })
+            .into_iter()
+            .next()
+            .unwrap_or(font_key);
+        let mut theme_label = __xlate_str_index(
+            &MIQ_THEMES
+                .iter()
+                .find(|(__k, _)| *__k == __get(&p, "theme"))
+                .map(|(_, __v)| *__v)
+                .unwrap_or(
+                    MIQ_THEMES
+                        .iter()
+                        .find(|(__k, _)| *__k == "bw")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bw"))),
+                ),
+            0 as i64,
+        );
+        let mut format_label = (__get_or(
+            &crate::core::general::miq::miq::__data_MIQ_FORMATS(),
+            __get(&p, "format"),
+            (crate::core::general::miq::miq::__data_MIQ_FORMATS())
+                .get("random")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "random")))
+                .clone(),
+        ))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+        let mut lines = vec![
+            "**作り方**".to_string(),
+            ("・メッセージを右クリック(スマホは長押し) → アプリ → **引用画像にする**").to_string(),
+            ("・引用したいメッセージに返信して、`@BOT miq` と送信").to_string(),
+            "".to_string(),
+            "**見た目**（あなたがMIQを作る時に使われます）".to_string(),
+            format!("フォーマット: `{}`", __str_of(&format_label)),
+            format!(
+                "モノクロ: `{}`　文字色連動: `{}`　左右反転: `{}`",
+                onoff(
+                    (p).get("grayscale")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "grayscale")))
+                        .clone()
+                ),
+                onoff(
+                    (p).get("color_text")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "color_text")))
+                        .clone()
+                ),
+                onoff(
+                    (p).get("flip")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "flip")))
+                        .clone()
+                )
+            ),
+            format!(
+                "太字: `{}`　全面レイアウト: `{}`　GIF出力: `{}`",
+                onoff(
+                    (p).get("bold")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bold")))
+                        .clone()
+                ),
+                onoff(
+                    (p).get("full")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full")))
+                        .clone()
+                ),
+                onoff(
+                    (p).get("gif")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gif")))
+                        .clone()
+                )
+            ),
+            format!("フォント: `{}`　配色: `{}`", font_label, theme_label),
+            "".to_string(),
+            "**引用の拒否**".to_string(),
+            format!(
+                "あなたのメッセージの引用を拒否: `{}`",
+                onoff(
+                    (p).get("refuse")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refuse")))
+                        .clone()
+                )
+            ),
+            "ONにすると、他の人はあなたのメッセージをMIQにできません（自分の引用は可能）。"
+                .to_string(),
+        ];
+        __XlateEmbed::new(
+            Some("MIQ設定".to_string()),
+            Some(lines.join("\n")),
+            None,
+            Some(16777215),
+            None,
+        )
+    }
+}
 
-// UNIMPLEMENTED: class MiqRefuseToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/general/miq/miq_ui.py:387:0)
+#[derive(Clone)]
+pub struct MiqRefuseToggleButton {
+    pub __base: __XlateButton,
+    pub parent_view: MiqRefuseView,
+}
+impl MiqRefuseToggleButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+            parent_view: MiqRefuseView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: MiqRefuseView) -> Self {
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let mut __this = Self {
+            __base,
+            parent_view: MiqRefuseView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        let mut on = __truthy(&(__get(&parent.prefs, "refuse")));
+        let mut style = if on { 4i64 } else { 2i64 };
+        __this.__base =
+            todo!("UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable");
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:395:4)
+}
 
-// UNIMPLEMENTED: class MiqRefuseView: inheritance from discord.ui.View is not supported in v1 (core/general/miq/miq_ui.py:404:0)
+#[derive(Clone)]
+pub struct MiqRefuseView {
+    pub __base: __XlateView,
+    pub prefs: Value,
+}
+impl MiqRefuseView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            prefs: serde_json::Value::Null,
+        }
+    }
+    pub fn new(cog: GeneralCog, user_id: i64) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            prefs: serde_json::Value::Null,
+        };
+        __this.__base = {
+            let __ui_19 = Some(300 as f64);
+            __XlateView::new(__ui_19)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/general/miq/miq_ui.py:413:8)
+        // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/miq/miq_ui.py:413:8)
+        __this.prefs = miq_get_prefs(user_id);
+        __this.refresh();
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:417:4)
+    pub fn refresh(&self) {
+        self.clone().clear_items();
+        self.clone()
+            .add_item(MiqRefuseToggleButton::new(self).into_item());
+    }
+    // UNIMPLEMENTED: function `commit` has unannotated parameter(s): interaction (core/general/miq/miq_ui.py:424:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        let mut on = __truthy(&(__get(&self.prefs, "refuse")));
+        let mut lines = vec![
+            format!(
+                "あなたのメッセージの引用を拒否: `{}`",
+                if on { "ON" } else { "OFF" }
+            ),
+            "ONにすると、他の人はあなたのメッセージをMIQにできません（自分の引用は可能）。"
+                .to_string(),
+            "見た目の設定は「MIQ設定（見た目・引用拒否）」から変更できます。".to_string(),
+        ];
+        __XlateEmbed::new(
+            Some("MIQ引用拒否設定".to_string()),
+            Some(lines.join("\n")),
+            None,
+            Some(16777215),
+            None,
+        )
+    }
+}
 
 // UNIMPLEMENTED: class MiqCreateModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/miq/miq_ui.py:447:0)
 

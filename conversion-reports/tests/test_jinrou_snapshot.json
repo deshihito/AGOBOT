@@ -2,21 +2,15 @@
  "source": "tests/test_jinrou_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 109,
- "partial": 4,
+ "total": 175,
+ "full": 154,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_jinrou_snapshot.py:7:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `member` has unannotated parameter(s): uid, name"
-  },
-  {
-   "src": "tests/test_jinrou_snapshot.py:12:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_game` has unannotated parameter(s): n"
   },
   {
    "src": "tests/test_jinrou_snapshot.py:30:8",
@@ -85,6 +79,42 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:12:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_game` inferred from same-module call sites/defaults: n: i64"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:12:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_game` inferred as `JinrouGame`"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:14:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:14:50",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:16:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:18:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_jinrou_snapshot.py:27:8",

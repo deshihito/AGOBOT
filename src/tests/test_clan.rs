@@ -2975,8 +2975,16 @@ impl ContributionHookTest {
             60.0,
         );
         let mut clan = store.create("1".to_string(), "貢献団".to_string(), { None });
-        let mut original = clan_core._shared_store;
-        clan_core._shared_store = Some(store);
+        let mut original = crate::core::game::clan::clan::__global__shared_store()
+            .lock()
+            .unwrap()
+            .clone();
+        {
+            let __v = store;
+            *crate::core::game::clan::clan::__global__shared_store()
+                .lock()
+                .unwrap() = __v;
+        }
         {
             __xlate_install_exc_hook();
             let mut __try_ret_24: Option<()> = None;
@@ -3006,7 +3014,12 @@ impl ContributionHookTest {
                     __try_pend_25 = Some(__payload);
                 }
             }
-            clan_core._shared_store = original;
+            {
+                let __v = original;
+                *crate::core::game::clan::clan::__global__shared_store()
+                    .lock()
+                    .unwrap() = __v;
+            }
             if let Some(__p) = __try_pend_25 {
                 std::panic::resume_unwind(__p);
             }

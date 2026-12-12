@@ -2,39 +2,15 @@
  "source": "core/game/shogi/shogi_engine.py",
  "from": "python",
  "to": "rust",
- "total": 399,
- "full": 369,
- "partial": 14,
+ "total": 388,
+ "full": 358,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "core/game/shogi/shogi_engine.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `enum` has no Rust mapping"
-  },
-  {
-   "src": "core/game/shogi/shogi_engine.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from enum.Enum is not supported in v1"
-  },
-  {
-   "src": "core/game/shogi/shogi_engine.py:14:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from enum.Enum is not supported in v1"
-  },
   {
    "src": "core/game/shogi/shogi_engine.py:39:0",
    "node": "Class",
    "rule": "py-dataclass-dunder",
    "reason": "dataclass with custom __str__/__repr__ cannot emit default Display"
-  },
-  {
-   "src": "core/game/shogi/shogi_engine.py:44:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `__str__` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:105:4",
@@ -117,10 +93,28 @@
    "reason": "Python `copy` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/shogi/shogi_engine.py:8:0",
+   "node": "Import",
+   "rule": "py-enum",
+   "reason": "enum.Enum/IntEnum/StrEnum classes modelled as Rust enums"
+  },
+  {
    "src": "core/game/shogi/shogi_engine.py:24:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `PROMOTED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:24:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:44:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__str__` inferred as `String`"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:52:0",
@@ -139,6 +133,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:55:56",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:56:25",

@@ -150,8 +150,11 @@ pub use crate::core::vc::voicechanger::common::*;
 
 pub use crate::core::vc::voicechanger::common::CHANNELS;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger")))
+}
+
 // UNIMPLEMENTED: class AdaptiveWSOLAPitchShifter: field `prev_tail` has no usable type annotation (from the __init__ parameter) (core/vc/voicechanger/shifter.py:23:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));
-}
+fn main() {}

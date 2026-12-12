@@ -2,16 +2,10 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 851,
- "full": 768,
- "partial": 15,
+ "total": 894,
+ "full": 809,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "core/game/hub/board_image.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
-  },
   {
    "src": "core/game/hub/board_image.py:38:0",
    "node": "Function",
@@ -28,7 +22,7 @@
    "src": "core/game/hub/board_image.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill"
+   "reason": "function `_centered` has unannotated parameter(s): cx, cy, text, font, fill"
   },
   {
    "src": "core/game/hub/board_image.py:84:8",
@@ -112,13 +106,13 @@
    "src": "core/game/hub/board_image.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_ms_flag` has unannotated parameter(s): draw, x, y, tile"
+   "reason": "function `_ms_flag` has unannotated parameter(s): x, y"
   },
   {
    "src": "core/game/hub/board_image.py:176:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_ms_mine` has unannotated parameter(s): draw, x, y, tile"
+   "reason": "function `_ms_mine` has unannotated parameter(s): x, y"
   },
   {
    "src": "core/game/hub/board_image.py:186:0",
@@ -169,40 +163,40 @@
    "reason": "function `card_hand_file` has unannotated parameter(s): specs"
   },
   {
-   "src": "core/game/hub/board_image.py:519:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `card_spec` has unannotated parameter(s): rank, suit"
-  },
-  {
    "src": "core/game/hub/board_image.py:528:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_suit` has unannotated parameter(s): draw, suit, cx, cy, size, color"
+   "reason": "function `_draw_suit` has unannotated parameter(s): suit"
   },
   {
-   "src": "core/game/hub/board_image.py:560:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_card_stem` has unannotated parameter(s): draw, cx, cy, size, color"
+   "src": "core/game/hub/board_image.py:564:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:566:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:570:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_star` has unannotated parameter(s): draw, cx, cy, r, color"
+   "reason": "function `_draw_star` has unannotated parameter(s): cx, cy"
   },
   {
    "src": "core/game/hub/board_image.py:581:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_card_corner` has unannotated parameter(s): spec, w, h"
+   "reason": "function `_card_corner` has unannotated parameter(s): spec"
   },
   {
    "src": "core/game/hub/board_image.py:600:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_paint_card` has unannotated parameter(s): canvas, x, y, w, h, spec"
+   "reason": "function `_paint_card` has unannotated parameter(s): spec"
   },
   {
    "src": "core/game/hub/board_image.py:652:0",
@@ -334,7 +328,7 @@
    "src": "core/game/hub/board_image.py:1302:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_paint_hanafuda` has unannotated parameter(s): canvas, x, y, w, h, card_id"
+   "reason": "function `_paint_hanafuda` has unannotated parameter(s): x, w, h, card_id"
   },
   {
    "src": "core/game/hub/board_image.py:1362:0",
@@ -358,7 +352,7 @@
    "src": "core/game/hub/board_image.py:1468:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_fit_font` has unannotated parameter(s): draw, text, max_w, start_size, min_size"
+   "reason": "function `_fit_font` has unannotated parameter(s): text, max_w"
   },
   {
    "src": "core/game/hub/board_image.py:1488:0",
@@ -487,6 +481,24 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:519:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `card_spec` inferred from same-module call sites/defaults: rank: String, suit: String"
+  },
+  {
+   "src": "core/game/hub/board_image.py:519:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `card_spec` inferred as `(String, String)`"
+  },
+  {
+   "src": "core/game/hub/board_image.py:560:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_card_stem` inferred from same-module call sites/defaults: draw: __XlateImageDraw, cx: f64, cy: f64, size: f64, color: (i64, i64, i64)"
   },
   {
    "src": "core/game/hub/board_image.py:762:4",

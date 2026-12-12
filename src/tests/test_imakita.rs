@@ -2242,7 +2242,7 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_groq_404_and_429_use_generic_user_message(&mut self) {
         for (status, error_type) in ((404, NotFoundError), (429, RateLimitError)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (response, trigger, client, _, cog, error) escape into enclosing scope (tests/test_imakita.py:80:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (client, error, _, response, trigger, cog) escape into enclosing scope (tests/test_imakita.py:80:12)
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {

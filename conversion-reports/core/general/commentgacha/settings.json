@@ -2,16 +2,10 @@
  "source": "core/general/commentgacha/settings.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 125,
- "partial": 4,
+ "total": 139,
+ "full": 133,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/commentgacha/settings.py:79:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_settings` has unannotated parameter(s): store"
-  },
   {
    "src": "core/general/commentgacha/settings.py:86:4",
    "node": "Try",
@@ -43,6 +37,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/commentgacha/settings.py:79:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_settings` inferred from same-module call sites/defaults: store: GuildSettings"
   }
  ],
  "llm_filled": 0,

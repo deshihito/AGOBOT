@@ -16,7 +16,7 @@
    "src": "tests/test_starter.py:65:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `add` has unannotated parameter(s): user_id, item_id, amount"
+   "reason": "function `add` has unannotated parameter(s): user_id, item_id"
   },
   {
    "src": "tests/test_starter.py:74:4",

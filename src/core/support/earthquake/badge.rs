@@ -935,12 +935,13 @@ pub const BADGE_FILENAME: &str = "earthquake_badge.png";
 
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/support/earthquake/badge.py:25:0)
 
-// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font, fill (core/support/earthquake/badge.py:34:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font (core/support/earthquake/badge.py:34:0)
 
 pub fn render_badge_png(max_scale: i64) -> Vec<u8> {
     let mut color = crate::core::support::earthquake::feed::scale_color(max_scale);
     let mut label = crate::core::support::earthquake::feed::scale_label(max_scale);
-    let mut dark = feed.SCALE_DARK_TEXT.contains(&max_scale);
+    let mut dark =
+        crate::core::support::earthquake::feed::__data_SCALE_DARK_TEXT().contains(&max_scale);
     let mut ink = if dark { (27, 31, 42) } else { (255, 255, 255) };
     let mut sub_ink = if dark { (90, 96, 110) } else { (235, 238, 245) };
     let mut image = __XlateImage::new("RGB", (BADGE_SIZE), (BADGE_SIZE), {

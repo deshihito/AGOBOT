@@ -2233,7 +2233,7 @@ impl NormalizeTest {
         );
     }
     pub fn test_newlines_are_removed(&mut self) {
-        let mut with_breaks = {
+        let mut with_breaks = ({
             let __start = 0;
             let __stop = 54;
             let __step = 9;
@@ -2250,7 +2250,8 @@ impl NormalizeTest {
         }
         .iter()
         .cloned()
-        .map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None))
+        .map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None)))
+        .collect::<Vec<_>>()
         .join("\n");
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -2405,7 +2406,7 @@ impl RenderTest {
         );
     }
     pub fn test_render_accepts_newline_separated_input(&mut self) {
-        let mut with_breaks = {
+        let mut with_breaks = ({
             let __start = 0;
             let __stop = 54;
             let __step = 9;
@@ -2422,7 +2423,8 @@ impl RenderTest {
         }
         .iter()
         .cloned()
-        .map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None))
+        .map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None)))
+        .collect::<Vec<_>>()
         .join("\n");
         let mut data = crate::core::general::story54::render_story54_png(with_breaks);
         __xlate_assert_true(
@@ -2635,8 +2637,7 @@ pub fn _ai_candidate_ids() -> HashSet<String> {
         .filter(|spec| {
             (**spec).surfaces.contains(&"aitools")
                 && (**spec).risk.as_str() != "blocked"
-                && !action_registry
-                    .MESSAGE_SHORTCUT_BLOCKED_IDS
+                && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
                     .contains(&(**spec).id)
         })
         .map(|spec| (*spec).id)
@@ -2741,7 +2742,7 @@ impl RegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:story54").to_string()),
             __XlatePyVal::Set(
-                (action_registry.AI_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
                     .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
                     .collect(),

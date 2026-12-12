@@ -125,45 +125,154 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
 
 // import copy (mapped)
 
-// UNIMPLEMENTED: import `enum` has no Rust mapping (core/game/shogi/shogi_engine.py:8:0)
+// import enum (mapped)
 
-// UNIMPLEMENTED: class Color: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:10:0)
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Color {
+    SENTE,
+    GOTE,
+}
+impl Color {
+    pub fn value(&self) -> i64 {
+        match self {
+            Self::SENTE => 1,
+            Self::GOTE => -1,
+        }
+    }
+    pub fn name(&self) -> String {
+        match self {
+            Self::SENTE => "SENTE".to_string(),
+            Self::GOTE => "GOTE".to_string(),
+        }
+    }
+    pub fn __xlate_from_value(__v: i64) -> Self {
+        if __v == 1 {
+            return Self::SENTE;
+        }
+        if __v == -1 {
+            return Self::GOTE;
+        }
+        __xlate_raise("ValueError", format!("{:?} is not a valid Color", __v))
+    }
+    pub fn __xlate_members() -> Vec<Self> {
+        vec![Self::SENTE, Self::GOTE]
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self::SENTE
+    }
+}
+impl std::fmt::Display for Color {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Color.{}", self.name())
+    }
+}
+impl std::fmt::Debug for Color {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Color.{}: {}>", self.name(), self.value())
+    }
+}
 
-// UNIMPLEMENTED: class PieceType: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:14:0)
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub enum PieceType {
+    PAWN,
+    LANCE,
+    KNIGHT,
+    SILVER,
+    GOLD,
+    BISHOP,
+    ROOK,
+    KING,
+}
+impl PieceType {
+    pub fn value(&self) -> String {
+        match self {
+            Self::PAWN => "歩".to_string(),
+            Self::LANCE => "香".to_string(),
+            Self::KNIGHT => "桂".to_string(),
+            Self::SILVER => "銀".to_string(),
+            Self::GOLD => "金".to_string(),
+            Self::BISHOP => "角".to_string(),
+            Self::ROOK => "飛".to_string(),
+            Self::KING => "王".to_string(),
+        }
+    }
+    pub fn name(&self) -> String {
+        match self {
+            Self::PAWN => "PAWN".to_string(),
+            Self::LANCE => "LANCE".to_string(),
+            Self::KNIGHT => "KNIGHT".to_string(),
+            Self::SILVER => "SILVER".to_string(),
+            Self::GOLD => "GOLD".to_string(),
+            Self::BISHOP => "BISHOP".to_string(),
+            Self::ROOK => "ROOK".to_string(),
+            Self::KING => "KING".to_string(),
+        }
+    }
+    pub fn __xlate_from_value(__v: String) -> Self {
+        if __v == "歩".to_string() {
+            return Self::PAWN;
+        }
+        if __v == "香".to_string() {
+            return Self::LANCE;
+        }
+        if __v == "桂".to_string() {
+            return Self::KNIGHT;
+        }
+        if __v == "銀".to_string() {
+            return Self::SILVER;
+        }
+        if __v == "金".to_string() {
+            return Self::GOLD;
+        }
+        if __v == "角".to_string() {
+            return Self::BISHOP;
+        }
+        if __v == "飛".to_string() {
+            return Self::ROOK;
+        }
+        if __v == "王".to_string() {
+            return Self::KING;
+        }
+        __xlate_raise("ValueError", format!("{:?} is not a valid PieceType", __v))
+    }
+    pub fn __xlate_members() -> Vec<Self> {
+        vec![
+            Self::PAWN,
+            Self::LANCE,
+            Self::KNIGHT,
+            Self::SILVER,
+            Self::GOLD,
+            Self::BISHOP,
+            Self::ROOK,
+            Self::KING,
+        ]
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self::PAWN
+    }
+}
+impl std::fmt::Display for PieceType {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PieceType.{}", self.name())
+    }
+}
+impl std::fmt::Debug for PieceType {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<PieceType.{}: '{}'>", self.name(), self.value())
+    }
+}
 
-pub fn __data_PROMOTED() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+pub fn __data_PROMOTED() -> &'static HashMap<PieceType, String> {
+    static DATA: std::sync::OnceLock<HashMap<PieceType, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        serde_json::Value::Object(
-            vec![
-                (
-                    (PieceType::PAWN).to_string(),
-                    serde_json::to_value(&("と")).unwrap(),
-                ),
-                (
-                    (PieceType::LANCE).to_string(),
-                    serde_json::to_value(&("成香")).unwrap(),
-                ),
-                (
-                    (PieceType::KNIGHT).to_string(),
-                    serde_json::to_value(&("成桂")).unwrap(),
-                ),
-                (
-                    (PieceType::SILVER).to_string(),
-                    serde_json::to_value(&("成銀")).unwrap(),
-                ),
-                (
-                    (PieceType::BISHOP).to_string(),
-                    serde_json::to_value(&("馬")).unwrap(),
-                ),
-                (
-                    (PieceType::ROOK).to_string(),
-                    serde_json::to_value(&("龍")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
+        HashMap::from([
+            (PieceType::PAWN, "と".to_string()),
+            (PieceType::LANCE, "成香".to_string()),
+            (PieceType::KNIGHT, "成桂".to_string()),
+            (PieceType::SILVER, "成銀".to_string()),
+            (PieceType::BISHOP, "馬".to_string()),
+            (PieceType::ROOK, "龍".to_string()),
+        ])
     })
 }
 
@@ -174,6 +283,13 @@ pub struct Piece {
     pub promoted: bool,
 }
 impl Piece {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            r#type: PieceType::__xlate_placeholder(),
+            color: Color::__xlate_placeholder(),
+            promoted: false,
+        }
+    }
     pub fn new(r#type: PieceType, color: Color, promoted: bool) -> Self {
         Self {
             r#type,
@@ -181,16 +297,24 @@ impl Piece {
             promoted,
         }
     }
-    // UNIMPLEMENTED: return type of `__str__` cannot be determined uniquely from its return statements (core/game/shogi/shogi_engine.py:44:4)
+    pub fn __str__(&self) -> String {
+        if self.promoted && __data_PROMOTED().contains_key(&self.r#type) {
+            return __data_PROMOTED()
+                .get(&self.r#type)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.r#type)))
+                .clone();
+        }
+        self.r#type.value().clone()
+    }
     pub fn is_promotable(&self) -> bool {
-        !(PieceType::GOLD.to_string(), PieceType::KING.to_string()).contains(&self.r#type)
+        !(PieceType::GOLD, PieceType::KING).contains(&self.r#type)
     }
 }
 
 #[derive(Debug)]
 pub struct ShogiGame {
     pub board: Vec<Vec<()>>,
-    pub hands: Value,
+    pub hands: HashMap<Color, HashMap<PieceType, i64>>,
     pub turn: Color,
     pub move_history: Vec<Value>,
 }
@@ -198,7 +322,7 @@ impl ShogiGame {
     pub fn new() -> Self {
         let mut __this = Self {
             board: Vec::new(),
-            hands: serde_json::Value::Null,
+            hands: std::collections::HashMap::new(),
             turn: Color::new(),
             move_history: Vec::new(),
         };
@@ -213,32 +337,22 @@ impl ShogiGame {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        __this.hands = serde_json::Value::Object(
-            vec![
-                (
-                    (Color::SENTE).to_string(),
-                    serde_json::to_value(
-                        &(PieceType
-                            .into_iter()
-                            .map(|pt| (pt, 0))
-                            .collect::<std::collections::HashMap<_, _>>()),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    (Color::GOTE).to_string(),
-                    serde_json::to_value(
-                        &(PieceType
-                            .into_iter()
-                            .map(|pt| (pt, 0))
-                            .collect::<std::collections::HashMap<_, _>>()),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
+        __this.hands = HashMap::from([
+            (
+                Color::SENTE,
+                PieceType::__xlate_members()
+                    .into_iter()
+                    .map(|pt| (pt, 0))
+                    .collect::<std::collections::HashMap<_, _>>(),
+            ),
+            (
+                Color::GOTE,
+                PieceType::__xlate_members()
+                    .into_iter()
+                    .map(|pt| (pt, 0))
+                    .collect::<std::collections::HashMap<_, _>>(),
+            ),
+        ]);
         __this.turn = Color::SENTE;
         __this.move_history = vec![];
         __this._setup_initial();
@@ -246,15 +360,15 @@ impl ShogiGame {
     }
     pub fn _setup_initial(&mut self) {
         let mut sente_back = vec![
-            PieceType::LANCE.to_string(),
-            PieceType::KNIGHT.to_string(),
-            PieceType::SILVER.to_string(),
-            PieceType::GOLD.to_string(),
-            PieceType::KING.to_string(),
-            PieceType::GOLD.to_string(),
-            PieceType::SILVER.to_string(),
-            PieceType::KNIGHT.to_string(),
-            PieceType::LANCE.to_string(),
+            PieceType::LANCE,
+            PieceType::KNIGHT,
+            PieceType::SILVER,
+            PieceType::GOLD,
+            PieceType::KING,
+            PieceType::GOLD,
+            PieceType::SILVER,
+            PieceType::KNIGHT,
+            PieceType::LANCE,
         ];
         for (f, pt) in sente_back
             .iter()
@@ -270,15 +384,15 @@ impl ShogiGame {
             self.board[6 as usize][f as usize] = Piece::new(PieceType::PAWN, Color::SENTE, false);
         }
         let mut gote_back = vec![
-            PieceType::LANCE.to_string(),
-            PieceType::KNIGHT.to_string(),
-            PieceType::SILVER.to_string(),
-            PieceType::GOLD.to_string(),
-            PieceType::KING.to_string(),
-            PieceType::GOLD.to_string(),
-            PieceType::SILVER.to_string(),
-            PieceType::KNIGHT.to_string(),
-            PieceType::LANCE.to_string(),
+            PieceType::LANCE,
+            PieceType::KNIGHT,
+            PieceType::SILVER,
+            PieceType::GOLD,
+            PieceType::KING,
+            PieceType::GOLD,
+            PieceType::SILVER,
+            PieceType::KNIGHT,
+            PieceType::LANCE,
         ];
         for (f, pt) in gote_back
             .iter()

@@ -22,7 +22,7 @@
    "src": "tests/test_ai_auto_selection.py:14:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `load_cog` has unannotated parameter(s): name"
+   "reason": "return type of `load_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_ai_auto_selection.py:35:58",

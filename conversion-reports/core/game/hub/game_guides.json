@@ -2,9 +2,9 @@
  "source": "core/game/hub/game_guides.py",
  "from": "python",
  "to": "rust",
- "total": 1372,
- "full": 1358,
- "partial": 8,
+ "total": 1342,
+ "full": 1298,
+ "partial": 38,
  "unsupported": [
   {
    "src": "core/game/hub/game_guides.py:1814:16",
@@ -47,8 +47,8 @@
   {
    "src": "core/game/hub/game_guides.py:23:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `GAME_GUIDES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/game/hub/game_guides.py:1790:0",

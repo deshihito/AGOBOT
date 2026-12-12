@@ -10,11 +10,26 @@ pub const FAILED: &str = "<:failed:1490986584676368535>";
 
 pub const LOADING: &str = "<a:POYOPOYO:1490724627805110392>";
 
+pub fn __data_POYOPOYO() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| LOADING)
+}
+
 pub const THINKING: &str = "<:thinking:1561695212814995596>";
 
 pub const COIN: &str = "<:AGO_COIN:1510157386361475082>";
 
+pub fn __data_AGO_COIN() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| COIN)
+}
+
 pub const TICKET: &str = "<:PREMIUM_AGO_TICKET:1559334882809872474>";
+
+pub fn __data_PREMIUM_AGO_TICKET() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| TICKET)
+}
 
 pub const AGO_TICKET: &str = "<:AGO_TICKET:1562021130259275778>";
 
@@ -108,8 +123,4 @@ pub const B_: &str = "<:b_:1563559473422016512>";
 
 pub const G_: &str = "<:g_:1563559471048032376>";
 
-pub fn main() {
-    let mut POYOPOYO = LOADING;
-    let mut AGO_COIN = COIN;
-    let mut PREMIUM_AGO_TICKET = TICKET;
-}
+fn main() {}

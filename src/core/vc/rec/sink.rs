@@ -167,7 +167,6 @@ pub use crate::core::vc::rec::common::*;
 
 pub use crate::core::vc::rec::common::OPUS_SILENCE;
 pub use crate::core::vc::rec::common::STATUS_UPDATE_INTERVAL;
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, RESYNC_THRESHOLD_BYTES (core/vc/rec/sink.py:27:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

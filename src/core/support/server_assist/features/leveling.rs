@@ -2539,6 +2539,19 @@ pub const KEY: &str = "leveling";
 
 pub const MAX_REWARDS: i64 = 10;
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "レベル報酬".to_string(),
+            "既存EXPのレベルに応じて、ロールを自動付与します。".to_string(),
+            40,
+            "core.support.server_assist.features.leveling".to_string(),
+        )
+    })
+}
+
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut rewards: HashMap<String, i64> = HashMap::new();
@@ -2916,25 +2929,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> LevelingSettingsView {
     LevelingSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "レベル報酬".to_string(),
-            "既存EXPのレベルに応じて、ロールを自動付与します。".to_string(),
-            40,
-            "core.support.server_assist.features.leveling".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

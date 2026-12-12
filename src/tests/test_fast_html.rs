@@ -2458,9 +2458,11 @@ fn __xlate_assert_count_eq(
 // project import `core.general` resolved via crate::
 
 pub use crate::core::general::fast_html::create_fast_html_token;
+pub use crate::core::general::fast_html::fast_html_attachment_error;
+pub use crate::core::general::fast_html::fast_html_cdn_url_ok;
 pub use crate::core::general::fast_html::fast_html_public_url;
 pub use crate::core::general::fast_html::FastHtmlMixin;
-// UNIMPLEMENTED: project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, fast_html_attachment_error, fast_html_cdn_url_ok (tests/test_fast_html.py:22:0)
+// UNIMPLEMENTED: project import `core.general.fast_html` has unresolved symbol(s): FastHtmlResultView, _fast_html_attachment (tests/test_fast_html.py:22:0)
 
 pub fn __data_CDN_URL() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
@@ -2651,7 +2653,7 @@ impl AttachmentTest {
         {
             let __v = match &(fast_html_attachment_error(_Att::new(
                 "page.html".to_string(),
-                FAST_HTML_MAX_BYTES,
+                crate::core::general::fast_html::__data_FAST_HTML_MAX_BYTES(),
                 serde_json::to_value(&(__data_CDN_URL())).unwrap(),
             ))) {
                 Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
@@ -2667,7 +2669,7 @@ impl AttachmentTest {
         };
         let mut error = fast_html_attachment_error(_Att::new(
             "page.html".to_string(),
-            FAST_HTML_MAX_BYTES + 1,
+            crate::core::general::fast_html::__data_FAST_HTML_MAX_BYTES() + 1,
             serde_json::to_value(&(__data_CDN_URL())).unwrap(),
         ));
         __xlate_assert_in(
@@ -2701,27 +2703,29 @@ impl AttachmentTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (fast_html_cdn_url_ok("https://example.com/attachments/1/2/a.html")),
+                (fast_html_cdn_url_ok("https://example.com/attachments/1/2/a.html".to_string())),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (fast_html_cdn_url_ok("http://cdn.discordapp.com/attachments/1/2/a.html")),
+                (fast_html_cdn_url_ok(
+                    "http://cdn.discordapp.com/attachments/1/2/a.html".to_string(),
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (fast_html_cdn_url_ok("https://cdn.discordapp.com/other/1/2/a.html")),
+                (fast_html_cdn_url_ok("https://cdn.discordapp.com/other/1/2/a.html".to_string())),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((fast_html_cdn_url_ok(""))),
+            __XlatePyVal::Bool((fast_html_cdn_url_ok("".to_string()))),
             self.__base.long_message,
             None,
         );
@@ -2827,7 +2831,7 @@ impl _FakeInteraction {
 
 // UNIMPLEMENTED: class FlowTest: inheritance from _PinnedKey, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_fast_html.py:212:0)
 
-// UNIMPLEMENTED: function `_find_button` has unannotated parameter(s): view, name (tests/test_fast_html.py:303:0)
+// UNIMPLEMENTED: function `_find_button` has unannotated parameter(s): view (tests/test_fast_html.py:303:0)
 
 #[derive(Debug)]
 pub struct _ButtonInteraction {
@@ -2859,8 +2863,7 @@ pub fn _ai_candidate_ids() -> HashSet<String> {
         .filter(|spec| {
             (**spec).surfaces.contains(&"aitools")
                 && (**spec).risk.as_str() != "blocked"
-                && !action_registry
-                    .MESSAGE_SHORTCUT_BLOCKED_IDS
+                && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
                     .contains(&(**spec).id)
         })
         .map(|spec| (*spec).id)
@@ -2976,7 +2979,7 @@ impl RegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:fast_html").to_string()),
             __XlatePyVal::Set(
-                (action_registry.AI_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
                     .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                     .collect(),

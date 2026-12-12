@@ -3504,10 +3504,8 @@ pub fn history_text(game: CipherGame) -> String {
                 "{}{}",
                 format!("　{}番: ", digit),
                 if !(hints).is_empty() {
-                    hints
-                        .iter()
-                        .cloned()
-                        .map(|h| format!("「{}」", h))
+                    (hints.iter().cloned().map(|h| format!("「{}」", h)))
+                        .collect::<Vec<_>>()
                         .join("、")
                 } else {
                     "―".to_string()

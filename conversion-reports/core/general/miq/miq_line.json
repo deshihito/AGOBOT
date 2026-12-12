@@ -2,21 +2,15 @@
  "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 97,
- "partial": 11,
+ "total": 222,
+ "full": 174,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/general/miq/miq_line.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `meme` has unresolved symbol(s): MEME_MAX_IMAGE_BYTES"
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_wrap, miq_render_options, miq_resolve_format"
   },
   {
    "src": "core/general/miq/miq_line.py:19:0",
@@ -40,7 +34,7 @@
    "src": "core/general/miq/miq_line.py:156:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_line_field` has unannotated parameter(s): entry, key, default"
+   "reason": "function `_miq_line_field` has unannotated parameter(s): entry, default"
   },
   {
    "src": "core/general/miq/miq_line.py:162:0",
@@ -73,28 +67,22 @@
    "reason": "function `_miq_line_entry_atoms` has unannotated parameter(s): entry"
   },
   {
-   "src": "core/general/miq/miq_line.py:294:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_line_atom_width` has unannotated parameter(s): atom, draw, chain, emoji_path"
+   "src": "core/general/miq/miq_line.py:302:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_unit_width` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_line.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_line_wrap_atoms` has unannotated parameter(s): atoms, draw, chain, emoji_path"
+   "reason": "function _miq_line_wrap_atoms: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/miq/miq_line.py:325:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_line_draw_atoms` has unannotated parameter(s): img, draw, line_atoms, chain, emoji_path, fill"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:352:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_line_fit_media` has unannotated parameter(s): image"
+   "reason": "function `_miq_line_draw_atoms` has unannotated parameter(s): img, line_atoms"
   },
   {
    "src": "core/general/miq/miq_line.py:362:0",
@@ -219,6 +207,30 @@
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
+   "src": "core/general/miq/miq_line.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_FORMAT_RENDERERS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:54:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_DATED_FORMATS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:54:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:54:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/miq/miq_line.py:61:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -243,6 +255,24 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/miq/miq_line.py:294:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_line_atom_width` inferred from same-module call sites/defaults: atom: String, draw: __XlateImageDraw, chain: Vec<String>, emoji_path: Option<String>"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:352:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_line_fit_media` inferred from same-module call sites/defaults: image: String"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:352:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_miq_line_fit_media` inferred as `(i64, i64)`"
+  },
+  {
    "src": "core/general/miq/miq_line.py:839:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -253,18 +283,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:54:21",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:54:31",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

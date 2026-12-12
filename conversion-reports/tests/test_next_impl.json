@@ -2,8 +2,8 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 2750,
- "full": 2568,
+ "total": 2749,
+ "full": 2569,
  "partial": 131,
  "unsupported": [
   {
@@ -166,7 +166,7 @@
    "src": "tests/test_next_impl.py:509:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `choices` has unannotated parameter(s): population, weights, cum_weights, k"
+   "reason": "function `choices` has unannotated parameter(s): population, weights, cum_weights"
   },
   {
    "src": "tests/test_next_impl.py:512:4",
@@ -277,12 +277,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:884:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES"
-  },
-  {
    "src": "tests/test_next_impl.py:887:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -290,12 +284,6 @@
   },
   {
    "src": "tests/test_next_impl.py:888:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:889:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

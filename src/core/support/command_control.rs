@@ -308,6 +308,26 @@ pub const IMAKITA_ACTION_ID: &str = "general:imakita";
 
 pub const COMMENTGACHA_ACTION_ID: &str = "general:commentgacha";
 
+pub fn __data_MESSAGE_ONLY_ACTION_LABELS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (IMAKITA_ACTION_ID).to_string(),
+                    serde_json::to_value(&("今北産業")).unwrap(),
+                ),
+                (
+                    (COMMENTGACHA_ACTION_ID).to_string(),
+                    serde_json::to_value(&("コメントガチャ")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub const MODE_OFF: &str = "off";
 
 pub const MODE_DENY: &str = "deny";
@@ -321,6 +341,30 @@ pub fn __data_MODES() -> &'static (String, String, String) {
             MODE_OFF.to_string(),
             MODE_DENY.to_string(),
             MODE_ALLOW.to_string(),
+        )
+    })
+}
+
+pub fn __data_MODE_LABELS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (MODE_OFF).to_string(),
+                    serde_json::to_value(&("制限なし")).unwrap(),
+                ),
+                (
+                    (MODE_DENY).to_string(),
+                    serde_json::to_value(&("禁止リスト")).unwrap(),
+                ),
+                (
+                    (MODE_ALLOW).to_string(),
+                    serde_json::to_value(&("許可リストのみ")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
         )
     })
 }
@@ -461,7 +505,9 @@ pub fn normalize_settings(raw: &Value) -> Value {
     )
 }
 
-// UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/support/command_control.py:104:0)
+pub fn get_settings(store: GuildSettings, guild_id: i64) -> Value {
+    normalize_settings(&(store.get(guild_id, COMMAND_CONTROL_SECTION.to_string())))
+}
 
 pub fn is_manager(user: &Value) -> bool {
     let mut perms = user
@@ -552,6 +598,11 @@ impl RateCounter {
     }
 }
 
+pub fn __data__DEFAULT_COUNTER() -> &'static RateCounter {
+    static DATA: std::sync::OnceLock<RateCounter> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| RateCounter::new(serde_json::to_value(&(time.monotonic)).unwrap()))
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Verdict {
     pub allowed: bool,
@@ -622,7 +673,7 @@ pub fn check(
             if __v.is_some() {
                 __v.unwrap()
             } else {
-                _DEFAULT_COUNTER
+                __data__DEFAULT_COUNTER()
             }
         });
         let mut retry = counter.check_and_record(
@@ -660,52 +711,4 @@ pub fn format_retry_after(seconds: f64) -> String {
 
 // UNIMPLEMENTED: function `guard_message` has unannotated parameter(s): message (core/support/command_control.py:238:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MESSAGE_ONLY_ACTION_LABELS = serde_json::Value::Object(
-            vec![
-                (
-                    (IMAKITA_ACTION_ID).to_string(),
-                    serde_json::to_value(&("今北産業")).unwrap(),
-                ),
-                (
-                    (COMMENTGACHA_ACTION_ID).to_string(),
-                    serde_json::to_value(&("コメントガチャ")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
-        let mut MODE_LABELS = serde_json::Value::Object(
-            vec![
-                (
-                    (MODE_OFF).to_string(),
-                    serde_json::to_value(&("制限なし")).unwrap(),
-                ),
-                (
-                    (MODE_DENY).to_string(),
-                    serde_json::to_value(&("禁止リスト")).unwrap(),
-                ),
-                (
-                    (MODE_ALLOW).to_string(),
-                    serde_json::to_value(&("許可リストのみ")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
-        let mut _DEFAULT_COUNTER =
-            RateCounter::new(serde_json::to_value(&(time.monotonic)).unwrap());
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

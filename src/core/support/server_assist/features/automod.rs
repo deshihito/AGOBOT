@@ -2678,6 +2678,11 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const KEY: &str = "automod";
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| Feature::new(KEY.to_string(), "AutoMod".to_string(), "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。".to_string(), 70, "core.support.server_assist.features.automod".to_string()))
+}
+
 pub const SPAM_WINDOW_SECONDS: f64 = 10.0;
 
 pub const SPAM_DUP_WINDOW_SECONDS: f64 = 60.0;
@@ -4051,7 +4056,6 @@ pub fn build_view(cog: &Value, guild_id: i64) -> AutoModSettingsView {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(KEY.to_string(), "AutoMod".to_string(), "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。".to_string(), 70, "core.support.server_assist.features.automod".to_string());
         // UNIMPLEMENTED: annotated assignment `_spam_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:36:0)
         // UNIMPLEMENTED: annotated assignment `_cross_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:46:0)
     })) {

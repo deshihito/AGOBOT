@@ -2,9 +2,9 @@
  "source": "core/general/user_names.py",
  "from": "python",
  "to": "rust",
- "total": 74,
- "full": 64,
- "partial": 6,
+ "total": 71,
+ "full": 58,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/general/user_names.py:27:0",
@@ -41,8 +41,8 @@
   {
    "src": "core/general/user_names.py:18:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_CACHE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/general/user_names.py:18:39",

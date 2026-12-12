@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 215,
- "full": 174,
+ "full": 175,
  "partial": 15,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): MIN_SAVE_BYTES"
   },
   {
    "src": "core/vc/rec/deliver.py:28:0",

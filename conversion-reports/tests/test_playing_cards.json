@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 394,
- "full": 331,
+ "full": 340,
  "partial": 12,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "tests/test_playing_cards.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_rows"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_card, render_card_hand, render_card_rows"
   },
   {
    "src": "tests/test_playing_cards.py:27:0",
@@ -47,60 +47,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:51:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:53:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:53:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:57:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:59:50",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:60:46",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:65:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:67:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:69:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_playing_cards.py:74:36",

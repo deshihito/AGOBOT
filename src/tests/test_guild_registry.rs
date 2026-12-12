@@ -2169,7 +2169,17 @@ impl FakeKV {
     }
 }
 
-// UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): guild_id, name, member_count (tests/test_guild_registry.py:34:0)
+pub fn fake_guild(guild_id: i64, name: String, member_count: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(guild_id)).unwrap()),
+        ("name".to_string(), serde_json::to_value(&(name)).unwrap()),
+        (
+            "member_count".to_string(),
+            serde_json::to_value(&(member_count)).unwrap(),
+        ),
+        ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+    ])
+}
 
 #[derive(Debug)]
 pub struct _ChannelType {
@@ -2183,7 +2193,101 @@ impl _ChannelType {
     }
 }
 
-// UNIMPLEMENTED: function `rich_guild` has unannotated parameter(s): guild_id (tests/test_guild_registry.py:43:0)
+pub fn rich_guild(guild_id: i64) -> __XlateNamespace {
+    let mut text = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(9001)).unwrap()),
+        ("name".to_string(), serde_json::to_value(&("雑談")).unwrap()),
+        (
+            "type".to_string(),
+            serde_json::to_value(&(_ChannelType::new(serde_json::to_value(&(0)).unwrap())))
+                .unwrap(),
+        ),
+        ("position".to_string(), serde_json::to_value(&(2)).unwrap()),
+    ]);
+    let mut voice = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(9002)).unwrap()),
+        ("name".to_string(), serde_json::to_value(&("通話")).unwrap()),
+        (
+            "type".to_string(),
+            serde_json::to_value(&(_ChannelType::new(serde_json::to_value(&(2)).unwrap())))
+                .unwrap(),
+        ),
+        ("position".to_string(), serde_json::to_value(&(1)).unwrap()),
+    ]);
+    let mut role_admin = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(8001)).unwrap()),
+        (
+            "name".to_string(),
+            serde_json::to_value(&("管理者")).unwrap(),
+        ),
+        ("position".to_string(), serde_json::to_value(&(5)).unwrap()),
+    ]);
+    let mut role_member = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(8002)).unwrap()),
+        (
+            "name".to_string(),
+            serde_json::to_value(&("メンバー")).unwrap(),
+        ),
+        ("position".to_string(), serde_json::to_value(&(1)).unwrap()),
+    ]);
+    let mut me = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(7001)).unwrap()),
+        (
+            "name".to_string(),
+            serde_json::to_value(&("AGOBOT")).unwrap(),
+        ),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&("AGOBOT")).unwrap(),
+        ),
+    ]);
+    let mut other_bot = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(7002)).unwrap()),
+        (
+            "name".to_string(),
+            serde_json::to_value(&("他のBot")).unwrap(),
+        ),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&("他のBot")).unwrap(),
+        ),
+        ("bot".to_string(), serde_json::to_value(&(true)).unwrap()),
+    ]);
+    let mut human = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(7003)).unwrap()),
+        ("name".to_string(), serde_json::to_value(&("人間")).unwrap()),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&("人間")).unwrap(),
+        ),
+        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+    ]);
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(guild_id)).unwrap()),
+        (
+            "name".to_string(),
+            serde_json::to_value(&("構造つき鯖")).unwrap(),
+        ),
+        (
+            "member_count".to_string(),
+            serde_json::to_value(&(10)).unwrap(),
+        ),
+        ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+        (
+            "channels".to_string(),
+            serde_json::to_value(&(vec![text, voice])).unwrap(),
+        ),
+        (
+            "roles".to_string(),
+            serde_json::to_value(&(vec![role_member, role_admin])).unwrap(),
+        ),
+        (
+            "members".to_string(),
+            serde_json::to_value(&(vec![other_bot, human])).unwrap(),
+        ),
+        ("me".to_string(), serde_json::to_value(&(me)).unwrap()),
+    ])
+}
 
 pub struct GuildRegistryTest {
     pub __base: __XlateTestCase,
@@ -2306,7 +2410,7 @@ impl GuildRegistryTest {
     pub async fn test_record_writes_summary(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(kv, { None });
-        (registry.record(fake_guild(123, "テスト鯖", 7))).await;
+        (registry.record(fake_guild(123, "テスト鯖".to_string(), 7))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((kv.set_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2501,7 +2605,7 @@ impl GuildRegistryTest {
     pub async fn test_record_without_structure_attributes_is_safe(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(kv, { None });
-        (registry.record(fake_guild(456, "サーバー", 42))).await;
+        (registry.record(fake_guild(456, "サーバー".to_string(), 42))).await;
         let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
             .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
@@ -2611,8 +2715,8 @@ impl GuildRegistryTest {
         ));
         let mut registry = GuildRegistry::new(kv, { None });
         (registry.sync_all(vec![
-            fake_guild(111, "サーバー", 42),
-            fake_guild(222, "サーバー", 42),
+            fake_guild(111, "サーバー".to_string(), 42),
+            fake_guild(222, "サーバー".to_string(), 42),
         ]))
         .await;
         __xlate_assert_in(
@@ -2665,7 +2769,7 @@ impl GuildRegistryTest {
                 ),
                 ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
             ]),
-            fake_guild(333, "サーバー", 42),
+            fake_guild(333, "サーバー".to_string(), 42),
         ]))
         .await;
         __xlate_assert_eq(

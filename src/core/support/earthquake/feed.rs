@@ -957,6 +957,11 @@ pub fn __data_SCALE_LABELS() -> &'static HashMap<i64, String> {
     })
 }
 
+pub fn __data_SCALE_CHOICES() -> &'static Vec<i64> {
+    static DATA: std::sync::OnceLock<Vec<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (10, 20, 30, 40, 45, 50, 55, 60, 70))
+}
+
 pub fn __data_SCALE_COLORS() -> &'static HashMap<i64, (i64, i64, i64)> {
     static DATA: std::sync::OnceLock<HashMap<i64, (i64, i64, i64)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -971,6 +976,16 @@ pub fn __data_SCALE_COLORS() -> &'static HashMap<i64, (i64, i64, i64)> {
             (20, (0, 170, 255)),
             (10, (242, 242, 255)),
         ])
+    })
+}
+
+pub fn __data_SCALE_DARK_TEXT() -> &'static HashSet<i64> {
+    static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([10, 40, 45, 50])
+            .iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
     })
 }
 
@@ -1334,20 +1349,4 @@ pub fn format_depth(depth_km: Option<i64>) -> String {
     format!("{}km", depth_km)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SCALE_CHOICES: Vec<i64> = (10, 20, 30, 40, 45, 50, 55, 60, 70);
-        // UNIMPLEMENTED: annotated assignment `SCALE_DARK_TEXT` has an unsupported type annotation (core/support/earthquake/feed.py:61:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

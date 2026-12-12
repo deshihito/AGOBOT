@@ -2,21 +2,15 @@
  "source": "tests/test_loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 782,
- "full": 753,
- "partial": 21,
+ "total": 825,
+ "full": 793,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_loveletter.py:7:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): build_deck"
-  },
-  {
-   "src": "tests/test_loveletter.py:10:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_game` has unannotated parameter(s): hands, deck, players, turn"
   },
   {
    "src": "tests/test_loveletter.py:26:17",
@@ -67,6 +61,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_loveletter.py:10:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_game` inferred from same-module call sites/defaults: hands: HashMap<i64, i64>, deck: Vec<i64>, players: (i64, i64), turn: i64"
+  },
+  {
+   "src": "tests/test_loveletter.py:10:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_game` inferred as `LoveLetterGame`"
+  },
+  {
+   "src": "tests/test_loveletter.py:14:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_loveletter.py:16:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_loveletter.py:43:25",

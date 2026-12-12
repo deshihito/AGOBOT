@@ -83,8 +83,8 @@
   {
    "src": "core/general/action_usage.py:138:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_background_tasks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/general/action_usage.py:138:39",

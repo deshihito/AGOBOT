@@ -322,7 +322,8 @@ pub fn test_poll_cleans_broken_and_expired() {
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        - (chat.ENTRY_MAX_AGE_SECONDS as f64)
+        - (crate::core::general::circulation::worldbox_chat::__data_ENTRY_MAX_AGE_SECONDS()
+            as f64)
         - 60.0)
         * 1000.0 as i64);
     let mut kv = FakeKV::new(serde_json::Value::Object(

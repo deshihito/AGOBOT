@@ -2,6 +2,10 @@
 //!
 //! bot.log_buffer のフェイクで、行数指定・重要度フィルタ・エラー分岐を固定する。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -370,6 +374,69 @@ fn __xlate_casefold(__s: &str) -> String {
         }
     }
     __out
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
 }
 
 #[allow(dead_code)]
@@ -2097,7 +2164,35 @@ pub const LOGS: &[&str] = &[
     "[ERROR] また壊れた",
 ];
 
-// UNIMPLEMENTED: function `_make_cog` has unannotated parameter(s): logs, with_buffer (tests/test_log_viewer.py:21:0)
+pub fn _make_cog(
+    logs: Vec<String>,
+    with_buffer: bool,
+) -> (LogViewer, __XlateNamespace, Vec<String>) {
+    if with_buffer {
+        let mut bot = __XlateNamespace::new(vec![(
+            "log_buffer".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "logs".to_string(),
+                    serde_json::to_value(&(logs.iter().cloned().collect::<Vec<_>>())).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        )]);
+    } else {
+        let mut bot = __XlateNamespace::new(vec![]);
+    }
+    let mut cog = LogViewer::new(bot);
+    let mut sent = vec![];
+    async fn _send(args: Vec<Value>, kwargs: HashMap<String, Value>) {
+        sent.push((args, kwargs));
+    }
+    let mut ctx = __XlateNamespace::new(vec![(
+        "send".to_string(),
+        serde_json::to_value(&(_send)).unwrap(),
+    )]);
+    (cog, ctx, sent)
+}
 
 pub struct LogsCommandTests {
     pub __base: __XlateTestCase,

@@ -2,8 +2,8 @@
  "source": "tests/test_weather.py",
  "from": "python",
  "to": "rust",
- "total": 350,
- "full": 310,
+ "total": 348,
+ "full": 308,
  "partial": 22,
  "unsupported": [
   {

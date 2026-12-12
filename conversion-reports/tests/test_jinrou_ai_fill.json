@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 659,
- "full": 594,
- "partial": 25,
+ "total": 772,
+ "full": 708,
+ "partial": 31,
  "unsupported": [
   {
    "src": "tests/test_jinrou_ai_fill.py:12:0",
@@ -23,18 +23,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_ai_game` has unannotated parameter(s): humans, seed"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `role_of` has unannotated parameter(s): game, role"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:61:8",
@@ -104,36 +92,6 @@
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:132:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:145:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:146:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -277,6 +235,42 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:34:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_ai_game` inferred from same-module call sites/defaults: humans: i64, seed: i64"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:34:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_ai_game` inferred as `JinrouGame`"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:45:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:53:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `role_of` inferred from same-module call sites/defaults: game: JinrouGame, role: String"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:53:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `role_of` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:54:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:67:16",

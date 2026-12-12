@@ -147,12 +147,10 @@ pub use crate::core::game::rta::common::DEFAULT_SEND_LEAD;
 pub use crate::core::game::rta::common::MAX_SEND_ATTEMPTS;
 pub use crate::core::game::rta::common::PREP_LEAD;
 pub use crate::core::game::rta::common::SEND_MARGIN;
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): COOLDOWN, PERMANENT_HTTP_STATUS, STALE_SECONDS (core/game/rta/reminder.py:18:0)
 
 // UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _timing_summary (core/game/rta/reminder.py:19:0)
 
 pub use crate::core::game::rta::types::_Reminder;
-// UNIMPLEMENTED: project import `core.game.rta.types` has unresolved symbol(s): _GONE (core/game/rta/reminder.py:20:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -169,7 +167,7 @@ impl ReminderMixin {
     // UNIMPLEMENTED: function `_observe_send` has unannotated parameter(s): source, started, message (core/game/rta/reminder.py:35:4)
     // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)
     // UNIMPLEMENTED: function `_register` has unannotated parameter(s): rem (core/game/rta/reminder.py:51:4)
-    // UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): mid, mark_done (core/game/rta/reminder.py:61:4)
+    // UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): mid (core/game/rta/reminder.py:61:4)
     // UNIMPLEMENTED: function `_cancel_guild` has unannotated parameter(s): guild_id (core/game/rta/reminder.py:70:4)
     // UNIMPLEMENTED: function `_register_reminder` has unannotated parameter(s): message, user_id, kind, event_at, due_at (core/game/rta/reminder.py:76:4)
     // UNIMPLEMENTED: function `_persist_reminder` has unannotated parameter(s): rem, superseded (core/game/rta/reminder.py:98:4)

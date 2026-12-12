@@ -165,7 +165,7 @@ pub use crate::core::support::emojis::PAUSE;
 
 pub use crate::core::vc::rec::common::*;
 
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): RECORD_LIMIT_SECONDS (core/vc/rec/restore.py:27:0)
+// project import `core.vc.rec.common` resolved via crate::
 
 // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (core/vc/rec/restore.py:28:0)
 

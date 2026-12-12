@@ -648,17 +648,17 @@ pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 pub use crate::core::vc::voicechanger::common::OPUS_SILENCE;
 pub use crate::core::vc::voicechanger::common::SAMPLE_RATE;
 pub use crate::core::vc::voicechanger::common::SAMPLE_WIDTH;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, _partial, we (core/vc/voicechanger/entry.py:16:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, we (core/vc/voicechanger/entry.py:16:0)
 
 pub use crate::core::vc::voicechanger::restore::RestoreMixin;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.restore` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger (core/vc/voicechanger/entry.py:17:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.restore` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial (core/vc/voicechanger/entry.py:17:0)
 
 pub use crate::core::vc::voicechanger::session::SessionMixin;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.session` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger (core/vc/voicechanger/entry.py:18:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.session` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial (core/vc/voicechanger/entry.py:18:0)
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger, AdaptiveWSOLAPitchShifter (core/vc/voicechanger/entry.py:19:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, AdaptiveWSOLAPitchShifter (core/vc/voicechanger/entry.py:19:0)
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.sink` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger, VoiceChangerSink (core/vc/voicechanger/entry.py:20:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.sink` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, VoiceChangerSink (core/vc/voicechanger/entry.py:20:0)
 
 pub use crate::core::support::emojis::CLOCK;
 pub use crate::core::support::emojis::FAILED;
@@ -667,7 +667,12 @@ pub use crate::core::support::emojis::PAUSE;
 pub use crate::core::support::emojis::THU;
 pub use crate::core::support::legacy::Responder;
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.source` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger, WaitAndConnectAudioSource (core/vc/voicechanger/entry.py:21:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.source` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, WaitAndConnectAudioSource (core/vc/voicechanger/entry.py:21:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger")))
+}
 
 // UNIMPLEMENTED: class VoiceChangerCog: inheritance from SessionMixin, RestoreMixin, commands.Cog is not supported in v1 (core/vc/voicechanger/entry.py:26:0)
 
@@ -675,6 +680,4 @@ pub async fn setup(bot: __XlateBot) {
     todo!("UNIMPLEMENTED: discord transport method .add_cog() is unsupported");
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));
-}
+fn main() {}

@@ -16,7 +16,7 @@
    "src": "tests/test_connect4.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `drop_many` has unannotated parameter(s): board, cols, players"
+   "reason": "function `drop_many` has unannotated parameter(s): board, players"
   },
   {
    "src": "tests/test_connect4.py:20:16",

@@ -2,16 +2,10 @@
  "source": "tests/test_shogi_self_drawn.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 165,
- "partial": 13,
+ "total": 174,
+ "full": 158,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_shogi_self_drawn.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType"
-  },
   {
    "src": "tests/test_shogi_self_drawn.py:25:0",
    "node": "Function",
@@ -43,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_shogi_self_drawn.py:44:8",

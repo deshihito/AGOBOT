@@ -22,7 +22,7 @@
    "src": "cogs/general.py:72:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH"
+   "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, COIN_PATH"
   },
   {
    "src": "cogs/general.py:122:8",
@@ -59,8 +59,8 @@
   {
    "src": "cogs/general.py:66:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `FAILED_FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "cogs/general.py:66:34",

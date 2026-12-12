@@ -2,9 +2,9 @@
  "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total": 183,
- "full": 157,
- "partial": 18,
+ "total": 180,
+ "full": 151,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_game_records.py:26:0",
@@ -79,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_records.py:13:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_game_records.py:82:19",

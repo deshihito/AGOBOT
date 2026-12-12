@@ -4770,7 +4770,6 @@ pub use crate::core::game::hub::game_guides::preview_notice_line;
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 pub use crate::core::game::hub::game_guides::PREVIEW_LABEL;
 pub use crate::core::game::hub::game_guides::PREVIEW_NOTICE;
-// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES, PREVIEW_GAMES (tests/test_game_preview.py:20:0)
 
 pub use crate::core::game::hub::game_v2::GamePanelView;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView (tests/test_game_preview.py:24:0)
@@ -4841,7 +4840,7 @@ impl PreviewSourceTest {
     pub fn test_initial_set(&mut self) {
         __xlate_assert_eq(
             __xlate_py_set_of(__XlatePyVal::Set(
-                (PREVIEW_GAMES)
+                (crate::core::game::hub::game_guides::__data_PREVIEW_GAMES())
                     .iter()
                     .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
                     .collect(),
@@ -4857,10 +4856,18 @@ impl PreviewSourceTest {
         );
     }
     pub fn test_flagged_games_are_registered(&mut self) {
-        for game_id in PREVIEW_GAMES.iter().cloned() {
+        for game_id in crate::core::game::hub::game_guides::__data_PREVIEW_GAMES()
+            .iter()
+            .cloned()
+        {
             __xlate_assert_in(
                 __XlatePyVal::Str((game_id).to_string()),
-                __xlate_py_from_json(&(GAME_GUIDES)),
+                __xlate_py_from_json(
+                    &(crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                        .lock()
+                        .unwrap()
+                        .clone()),
+                ),
                 self.__base.long_message,
                 None,
             );
@@ -5111,13 +5118,16 @@ impl HubDisplayTest {
                         (format!(
                             "{}（{}）",
                             __str_of(
-                                &((GAME_GUIDES)
-                                    .get(game_id)
-                                    .unwrap_or_else(|| __xlate_raise(
-                                        "KeyError",
-                                        format!("'{}'", game_id)
-                                    ))
+                                &((crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                                    .lock()
+                                    .unwrap()
                                     .clone())
+                                .get(game_id)
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", game_id)
+                                ))
+                                .clone())
                                 .get("name")
                                 .unwrap_or_else(|| __xlate_raise(
                                     "KeyError",
@@ -5136,10 +5146,13 @@ impl HubDisplayTest {
                 __xlate_assert_eq(
                     __xlate_py_from_json((label)),
                     __xlate_py_from_json(
-                        &(((GAME_GUIDES)
-                            .get(game_id)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id)))
+                        &(((crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                            .lock()
+                            .unwrap()
                             .clone())
+                        .get(game_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id)))
+                        .clone())
                         .get("name")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                         .clone()),

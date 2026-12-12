@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 427,
- "full": 408,
+ "full": 409,
  "partial": 13,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): fast_time"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "tests/test_janken_escrow.py:25:4",

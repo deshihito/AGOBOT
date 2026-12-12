@@ -264,7 +264,7 @@ pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<()> {
 
 // UNIMPLEMENTED: function _exp_lock: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:83:0)
 
-// UNIMPLEMENTED: function `_store_fetch` has unannotated parameter(s): store (core/general/exp/exp.py:91:0)
+// UNIMPLEMENTED: return type of `_store_fetch` cannot be determined uniquely from its return statements (core/general/exp/exp.py:91:0)
 
 // UNIMPLEMENTED: function _read_exp_file: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:129:0)
 

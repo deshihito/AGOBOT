@@ -1641,7 +1641,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/seizon/analysis.py:25:0)
+// project import `core.paths` resolved via crate::
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
@@ -1656,7 +1656,7 @@ pub const ANALYSIS_MIN_DAYS: i64 = 3;
 
 pub fn __data__FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| DEFAULT_FONT_PATH)
+    DATA.get_or_init(|| crate::core::paths::__data_DEFAULT_FONT_PATH())
 }
 
 pub const _BG: (i64, i64, i64) = (24, 26, 32);

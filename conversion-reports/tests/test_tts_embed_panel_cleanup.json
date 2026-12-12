@@ -2,9 +2,9 @@
  "source": "tests/test_tts_embed_panel_cleanup.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 222,
- "partial": 9,
+ "total": 299,
+ "full": 244,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_tts_embed_panel_cleanup.py:10:0",
@@ -25,10 +25,10 @@
    "reason": "project import `core.vc.tts` has unresolved symbol(s): TTSCog"
   },
   {
-   "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_ctx` has unannotated parameter(s): send_result"
+   "src": "tests/test_tts_embed_panel_cleanup.py:26:13",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_tts_embed_panel_cleanup.py:30:0",
@@ -118,13 +118,7 @@
    "src": "tests/test_tts_embed_panel_cleanup.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_panel_cog` has unannotated parameter(s): events"
-  },
-  {
-   "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_panel_message` has unannotated parameter(s): mid, events, fail"
+   "reason": "return type of `_panel_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_tts_embed_panel_cleanup.py:129:16",
@@ -237,10 +231,70 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_ctx` inferred from same-module call sites/defaults: send_result: Option<__XlateNamespace>"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_ctx` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:22:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:23:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:24:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:25:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_tts_embed_panel_cleanup.py:74:28",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_panel_message` inferred from same-module call sites/defaults: mid: i64, events: Option<Vec<String>>, fail: bool"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_panel_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:121:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tts_embed_panel_cleanup.py:122:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_tts_embed_panel_cleanup.py:160:18",

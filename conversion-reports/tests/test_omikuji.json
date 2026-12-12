@@ -2,9 +2,9 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1489,
- "full": 1375,
- "partial": 60,
+ "total": 1482,
+ "full": 1366,
+ "partial": 65,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:18:0",
@@ -26,18 +26,6 @@
   },
   {
    "src": "tests/test_omikuji.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_omikuji.py:162:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.omikuji.store` has unresolved symbol(s): UNLIMITED_USER_IDS"
-  },
-  {
-   "src": "tests/test_omikuji.py:164:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -83,12 +71,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_omikuji.py:237:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fake_message` has unannotated parameter(s): guild_id, user_id, content, bot, webhook_id, dm"
   },
   {
    "src": "tests/test_omikuji.py:254:0",
@@ -505,6 +487,36 @@
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "tests/test_omikuji.py:237:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_fake_message` inferred from same-module call sites/defaults: guild_id: i64, user_id: i64, content: String, bot: bool, webhook_id: Option<i64>, dm: bool"
+  },
+  {
+   "src": "tests/test_omikuji.py:237:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_fake_message` inferred as `(__XlateNamespace, Vec<String>)`"
+  },
+  {
+   "src": "tests/test_omikuji.py:244:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_omikuji.py:245:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_omikuji.py:246:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_omikuji.py:337:14",

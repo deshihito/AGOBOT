@@ -640,6 +640,11 @@ impl std::fmt::Display for __XlateInteraction {
 
 pub use crate::core::general::prompt_view::OwnerPromptView;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.quick.cog"))
+}
+
 pub const AUTOCOMPLETE_LIMIT: i64 = 25;
 
 #[derive(Clone, Debug)]
@@ -669,7 +674,7 @@ impl std::fmt::Display for QuickError {
 
 // UNIMPLEMENTED: function `dispatch_action` has unannotated parameter(s): bot, interaction, spec (core/general/quick/cog.py:94:0)
 
-// UNIMPLEMENTED: function `missing_required_params` has unannotated parameter(s): spec (core/general/quick/cog.py:138:0)
+// UNIMPLEMENTED: function missing_required_params: return type annotation has no Rust equivalent in v1 (core/general/quick/cog.py:138:0)
 
 // UNIMPLEMENTED: function `_convert_param_input` has unannotated parameter(s): param (core/general/quick/cog.py:147:0)
 
@@ -773,19 +778,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.quick.cog");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -2,9 +2,9 @@
  "source": "tests/test_ticket_upgrades.py",
  "from": "python",
  "to": "rust",
- "total": 323,
- "full": 304,
- "partial": 7,
+ "total": 329,
+ "full": 308,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_ticket_upgrades.py:6:0",
@@ -31,10 +31,10 @@
    "reason": "method `get` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_ticket_upgrades.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_settings` has unannotated parameter(s): raw"
+   "src": "tests/test_ticket_upgrades.py:30:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_ticket_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ticket_upgrades.py:75:4",
@@ -97,6 +97,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:29:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_settings` inferred from same-module call sites/defaults: raw: Value"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:29:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_settings` inferred as `Value`"
   },
   {
    "src": "tests/test_ticket_upgrades.py:36:25",

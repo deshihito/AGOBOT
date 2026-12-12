@@ -142,12 +142,15 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // UNIMPLEMENTED: project import `board` has unresolved symbol(s): render_board_png (core/general/server_ranking/ui.py:24:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.server_ranking.ui"))
+}
+
 pub const BOARD_FILENAME: &str = "server_ranking_board.png";
 
 // UNIMPLEMENTED: function `_fetch_icon` has unannotated parameter(s): guild (core/general/server_ranking/ui.py:31:0)
 
 // UNIMPLEMENTED: class ServerRankingView: inheritance from discord.ui.View is not supported in v1 (core/general/server_ranking/ui.py:42:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.server_ranking.ui");
-}
+fn main() {}

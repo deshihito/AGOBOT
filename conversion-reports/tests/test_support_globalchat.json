@@ -2,9 +2,9 @@
  "source": "tests/test_support_globalchat.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 136,
- "partial": 23,
+ "total": 221,
+ "full": 164,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_support_globalchat.py:14:0",
@@ -22,19 +22,13 @@
    "src": "tests/test_support_globalchat.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SupportCog"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
   },
   {
    "src": "tests/test_support_globalchat.py:28:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_gc_cog` has unannotated parameter(s): channels"
-  },
-  {
-   "src": "tests/test_support_globalchat.py:32:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_guild` has unannotated parameter(s): channel_ids"
   },
   {
    "src": "tests/test_support_globalchat.py:49:8",
@@ -163,6 +157,66 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:32:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_guild` inferred from same-module call sites/defaults: channel_ids: (i64)"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:32:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_guild` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:33:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:34:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:34:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:37:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:38:14",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:38:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:39:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_support_globalchat.py:48:17",

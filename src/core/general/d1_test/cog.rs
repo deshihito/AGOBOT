@@ -521,7 +521,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/d1_test/cog.py:4:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS (core/general/d1_test/cog.py:6:0)
+// project import `cogs.support` resolved via crate::
 
 pub use crate::core::game::hub::autoplay::DEFAULT_D1_ENDPOINT;
 
@@ -694,7 +694,7 @@ impl D1TestCog {
         proc.returncode == 0
     }
     pub async fn d1ping(&self, ctx: __XlateContext) {
-        if !ALLOWED_USER_IDS.contains(
+        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(
             &todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id,
         ) {
             return;

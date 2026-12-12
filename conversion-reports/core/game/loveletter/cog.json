@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 52,
  "full": 35,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/loveletter/cog.py:13:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
-  },
-  {
-   "src": "core/game/loveletter/cog.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): NEEDS_TARGET"
   },
   {
    "src": "core/game/loveletter/cog.py:33:0",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

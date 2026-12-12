@@ -2,9 +2,9 @@
  "source": "tests/test_sarashina_ai.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 112,
- "partial": 21,
+ "total": 162,
+ "full": 128,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_sarashina_ai.py:9:0",
@@ -35,12 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `next_response` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_sarashina_ai.py:82:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `form_fields` has unannotated parameter(s): form"
   },
   {
    "src": "tests/test_sarashina_ai.py:119:0",
@@ -109,6 +103,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:82:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `form_fields` inferred from same-module call sites/defaults: form: Value"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:82:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `form_fields` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:85:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_sarashina_ai.py:98:33",

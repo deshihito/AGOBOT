@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 303,
- "full": 261,
+ "full": 262,
  "partial": 26,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:71:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/__init__.py:75:12",

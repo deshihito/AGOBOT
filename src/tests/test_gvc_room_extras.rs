@@ -2505,6 +2505,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_gvc_room_extras.py:17:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.vc` resolved via crate::
 
 // project import `core.vc.globalvc` resolved via crate::
@@ -2517,15 +2532,71 @@ pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView (tests/test_gvc_room_extras.py:31:0)
 
-// UNIMPLEMENTED: function `_walk_items` has unannotated parameter(s): item (tests/test_gvc_room_extras.py:34:0)
+pub fn _walk_items(item: String) {
+    // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_gvc_room_extras.py:35:4)
+    for child in {
+        let __v = ({
+            let _ = &item;
+            ()
+        })
+        .clone();
+        if false {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        // UNIMPLEMENTED: expression YieldFrom is not supported in v1 (tests/test_gvc_room_extras.py:37:8)
+    }
+}
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_gvc_room_extras.py:40:0)
 
 // UNIMPLEMENTED: function `_media_urls` has unannotated parameter(s): view (tests/test_gvc_room_extras.py:51:0)
 
-// UNIMPLEMENTED: function `fake_member` has unannotated parameter(s): user_id, name, bot (tests/test_gvc_room_extras.py:63:0)
+pub fn fake_member(user_id: i64, name: String, bot: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&(name)).unwrap(),
+        ),
+        ("name".to_string(), serde_json::to_value(&(name)).unwrap()),
+        ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+    ])
+}
 
-// UNIMPLEMENTED: function `fake_client` has unannotated parameter(s): guild_id, guild_name, members (tests/test_gvc_room_extras.py:67:0)
+pub fn fake_client(
+    guild_id: i64,
+    guild_name: String,
+    members: Vec<__XlateNamespace>,
+) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "guild".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(guild_id)).unwrap()),
+                    (
+                        "name".to_string(),
+                        serde_json::to_value(&(guild_name)).unwrap(),
+                    ),
+                ])),
+            )
+            .unwrap(),
+        ),
+        (
+            "channel".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "members".to_string(),
+                    serde_json::to_value(&(members)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
 pub struct RoomStateTestCase {
     pub __base: __XlateTestCase,
@@ -2586,21 +2657,59 @@ impl RoomStateTestCase {
             )
             .unwrap(),
         );
-        self._rooms = rooms_mod.ROOMS.clone();
+        self._rooms = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
         self._global =
             serde_json::to_value(&(rooms_mod.GLOBAL_ROOMS)).unwrap_or(serde_json::Value::Null);
-        self._links = textlink_mod.ROOM_TEXT_LINKS.clone();
-        self._chan = textlink_mod.CHANNEL_TO_ROOM.clone();
-        rooms_mod.ROOMS.clear();
+        self._links = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._chan = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         {
             (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
         };
-        textlink_mod.ROOM_TEXT_LINKS.clear();
-        textlink_mod.CHANNEL_TO_ROOM.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
-        rooms_mod.ROOMS.extend(self._rooms);
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._rooms;
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
         {
             (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
         };
@@ -2615,10 +2724,32 @@ impl RoomStateTestCase {
                 }
             }
         };
-        textlink_mod.ROOM_TEXT_LINKS.clear();
-        textlink_mod.ROOM_TEXT_LINKS.extend(self._links);
-        textlink_mod.CHANNEL_TO_ROOM.clear();
-        textlink_mod.CHANNEL_TO_ROOM.extend(self._chan);
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._links;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._chan;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
         self.tmp.cleanup();
     }
 }
@@ -2841,19 +2972,10 @@ impl MembersWiringTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

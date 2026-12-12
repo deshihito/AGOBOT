@@ -16,6 +16,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -2514,6 +2524,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_vc_feature_resume.py:21:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_vc_feature_resume.py:30:0)
 
 // project import `core.general.ai` resolved via crate::
@@ -2690,7 +2715,47 @@ impl FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: function `make_bot` has unannotated parameter(s): guilds, channels (tests/test_vc_feature_resume.py:130:0)
+pub fn make_bot(
+    guilds: Option<HashMap<i64, FakeGuild>>,
+    channels: Option<HashMap<i64, FakeTextChannel>>,
+) -> __XlateNamespace {
+    guilds = {
+        let __v = (guilds).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    channels = {
+        let __v = (channels).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    __XlateNamespace::new(vec![
+        (
+            "user".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "get_guild".to_string(),
+            serde_json::to_value(&(|guild_id| guilds.get(guild_id))).unwrap(),
+        ),
+        (
+            "get_channel".to_string(),
+            serde_json::to_value(&(|channel_id| channels.get(channel_id))).unwrap(),
+        ),
+    ])
+}
 
 pub struct StoreTestCase {
     pub __base: __XlateTestCase,
@@ -2749,9 +2814,80 @@ impl StoreTestCase {
     }
 }
 
-// UNIMPLEMENTED: function `make_world` has unannotated parameter(s): humans (tests/test_vc_feature_resume.py:151:0)
+pub fn make_world(
+    humans: bool,
+) -> (
+    __XlateNamespace,
+    FakeGuild,
+    FakeMember,
+    FakeVoiceChannel,
+    FakeTextChannel,
+    FakeTextChannel,
+) {
+    let mut guild = FakeGuild::new(10);
+    let mut alice = FakeMember::new(110, "alice", false);
+    let mut members = if humans {
+        vec![alice]
+    } else {
+        vec![FakeMember::new(1, "bot", true)]
+    };
+    let mut voice = FakeVoiceChannel::new(
+        serde_json::to_value(&(guild)).unwrap(),
+        serde_json::to_value(&(910)).unwrap(),
+        serde_json::to_value(&(members)).unwrap(),
+    );
+    guild.channels[voice.id] = serde_json::to_value(&(voice)).unwrap();
+    guild.members[alice.id] = serde_json::to_value(&(alice)).unwrap();
+    let mut text = FakeTextChannel::new(serde_json::to_value(&(guild)).unwrap(), 510);
+    let mut target = FakeTextChannel::new(serde_json::to_value(&(guild)).unwrap(), 520);
+    let mut bot = make_bot(
+        Some(HashMap::from([(10, guild)])),
+        Some(HashMap::from([(510, text), (520, target)])),
+    );
+    (bot, guild, alice, voice, text, target)
+}
 
-// UNIMPLEMENTED: function `entry` has unannotated parameter(s): settings, voice_channel_id, text_channel_id, user_id (tests/test_vc_feature_resume.py:164:0)
+pub fn entry(
+    settings: Option<Value>,
+    voice_channel_id: i64,
+    text_channel_id: i64,
+    user_id: i64,
+) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("voice_channel_id").to_string(),
+                serde_json::to_value(&(voice_channel_id)).unwrap(),
+            ),
+            (
+                ("text_channel_id").to_string(),
+                serde_json::to_value(&(text_channel_id)).unwrap(),
+            ),
+            (
+                ("user_id").to_string(),
+                serde_json::to_value(&(user_id)).unwrap(),
+            ),
+            (
+                ("user_name").to_string(),
+                serde_json::to_value(&("alice")).unwrap(),
+            ),
+            (
+                ("settings").to_string(),
+                ({
+                    let __v = (settings).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                })
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 // UNIMPLEMENTED: class FeatureStoreTest: inheritance from StoreTestCase is not supported in v1 (tests/test_vc_feature_resume.py:175:0)
 
@@ -2768,19 +2904,10 @@ impl StoreTestCase {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

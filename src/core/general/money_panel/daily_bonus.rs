@@ -809,7 +809,7 @@ impl std::fmt::Display for __XlateDatetime {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/money_panel/daily_bonus.py:23:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -1099,10 +1099,12 @@ impl DailyBonusStore {
             if __v.is_some() {
                 __v.unwrap()
             } else {
-                __XlateDatetime::now(Some(JST))
+                __XlateDatetime::now(Some(crate::core::general::items::items::__data_JST()))
             }
         });
-        now.astimezone(JST).date().isoformat()
+        now.astimezone(crate::core::general::items::items::__data_JST())
+            .date()
+            .isoformat()
     }
     pub fn claimed_today(&self, user_id: String, now: Option<__XlateDatetime>) -> bool {
         let __lock_11 = {

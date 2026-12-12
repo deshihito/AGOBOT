@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 107,
- "full": 83,
- "partial": 13,
+ "total": 120,
+ "full": 95,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_server_assist_reactionroles.py:9:0",
@@ -61,12 +61,6 @@
    "reason": "method `get_role` has unannotated parameter `role_id`"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:79:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_member` has unannotated parameter `user_id`"
-  },
-  {
    "src": "tests/test_server_assist_reactionroles.py:83:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -121,6 +115,18 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:79:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_member` inferred from same-module call sites/defaults: user_id: i64"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:79:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `get_member` inferred as `FakeMember`"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:12:15",

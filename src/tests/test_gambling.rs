@@ -5505,7 +5505,7 @@ pub use crate::core::game::gambling::cog::_fmt_multiplier;
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_gambling.py:32:0)
 
-// UNIMPLEMENTED: function `_store` has unannotated parameter(s): rng (tests/test_gambling.py:63:0)
+// UNIMPLEMENTED: function _store: return type annotation has no Rust equivalent in v1 (tests/test_gambling.py:63:0)
 
 // UNIMPLEMENTED: function _user_state: return type annotation has no Rust equivalent in v1 (tests/test_gambling.py:70:0)
 
@@ -5721,7 +5721,7 @@ impl SlotStoreTest {
     pub fn test_start_validation_and_conflict(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = _store(tmp, (), { None });
+        let mut store = _store(tmp, { None }, { None });
         let __ut_res_1 = __xlate_catch(|| {
             store.start_slot(
                 "1".to_string(),
@@ -5779,7 +5779,7 @@ impl SlotStoreTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_eq(
@@ -5842,7 +5842,7 @@ impl SlotStoreTest {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_eq(
@@ -5904,7 +5904,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
             __XlatePyVal::Str(("pity").to_string()),
@@ -5945,7 +5945,7 @@ impl SlotStoreTest {
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![7, 7, 7, 1, 2, 3, 4]], (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
@@ -6034,7 +6034,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut first = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
             __XlatePyVal::Str(("kakuhen_multiplier").to_string()),
@@ -6140,7 +6140,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
             __XlatePyVal::Str(("kakuhen_decrease").to_string()),
@@ -6223,7 +6223,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
             __XlatePyVal::Str(("kakuhen_extend").to_string()),
@@ -6295,7 +6295,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
             __XlatePyVal::Str(("super_jackpot").to_string()),
@@ -6328,7 +6328,7 @@ impl SlotStoreTest {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 1, 2, 3, 4, 5]], (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
@@ -6362,7 +6362,7 @@ impl SlotStoreTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(
@@ -6434,7 +6434,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -6501,7 +6501,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_true(
             __xlate_py_from_json(
@@ -6597,7 +6597,7 @@ impl DoubleStoreTest {
     pub fn test_start_validation_and_conflict(&mut self) {
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_19.name();
-        let mut store = _store(tmp, (), { None });
+        let mut store = _store(tmp, { None }, { None });
         let __ut_res_20 = __xlate_catch(|| {
             store.start_double("1".to_string(), 0);
         });
@@ -6638,7 +6638,7 @@ impl DoubleStoreTest {
         let __td_23 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_23.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
         let mut result = store.double_go("1".to_string());
         __xlate_assert_true(
@@ -6692,7 +6692,7 @@ impl DoubleStoreTest {
         let __td_24 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_24.name();
         let mut rng = _ScriptedRandom::new(vec![0.99], (), (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
         let mut result = store.double_go("1".to_string());
         __xlate_assert_false(
@@ -6780,7 +6780,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), Some(state));
+        let mut store = _store(tmp, { None }, Some(state));
         __xlate_assert_eq(
             __XlatePyVal::Float((store.internal_rate("1".to_string()))),
             __XlatePyVal::Float((crate::core::game::gambling::gambling::DOUBLE_RATE_FEVER)),
@@ -6825,7 +6825,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         store.start_double("1".to_string(), 100);
         __xlate_assert_true(
             __xlate_py_from_json(
@@ -6869,7 +6869,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         store.start_double("1".to_string(), 100);
         store.double_go("1".to_string());
         __xlate_assert_eq(
@@ -6921,7 +6921,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         store.start_double("1".to_string(), 100);
         store.double_go("1".to_string());
         let mut state_after = store.user_state("1".to_string());
@@ -6989,7 +6989,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, Some(state));
+        let mut store = _store(tmp, Some(rng), Some(state));
         store.start_double("1".to_string(), 100);
         store.double_go("1".to_string());
         __xlate_assert_eq(
@@ -7027,7 +7027,7 @@ impl DoubleStoreTest {
             (),
             (),
         );
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         for _ in 0..3 {
             store.start_double("1".to_string(), 100);
             store.double_go("1".to_string());
@@ -7062,7 +7062,7 @@ impl DoubleStoreTest {
         let __td_33 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_33.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
         store.double_go("1".to_string());
         let mut result = store.double_cashout("1".to_string());
@@ -7106,7 +7106,7 @@ impl DoubleStoreTest {
     pub fn test_cashout_small_payout_keeps_mode(&mut self) {
         let __td_36 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_36.name();
-        let mut store = _store(tmp, (), { None });
+        let mut store = _store(tmp, { None }, { None });
         store.start_double("1".to_string(), 100);
         let mut result = store.double_cashout("1".to_string());
         __xlate_assert_eq(
@@ -7185,7 +7185,7 @@ impl BlackjackStoreTest {
         let __td_37 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_37.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9], ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         let __ut_res_38 = __xlate_catch(|| {
             store.start_blackjack(
                 "1".to_string(),
@@ -7246,7 +7246,7 @@ impl BlackjackStoreTest {
         let __td_40 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_40.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9, 3], ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
         let mut result = store.blackjack_hit("1".to_string());
         __xlate_assert_false(
@@ -7289,7 +7289,7 @@ impl BlackjackStoreTest {
         let __td_43 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_43.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 9, 5], ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
         let mut result = store.blackjack_hit("1".to_string());
         __xlate_assert_true(
@@ -7332,7 +7332,7 @@ impl BlackjackStoreTest {
         let __td_46 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_46.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
         let mut result = store.blackjack_stand("1".to_string());
         __xlate_assert_eq(
@@ -7391,7 +7391,7 @@ impl BlackjackStoreTest {
         let __td_49 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_49.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 8, 10, 9, 10, 9, 10, 9], ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
         let mut lose = store.blackjack_stand("1".to_string());
         __xlate_assert_eq(
@@ -7485,7 +7485,7 @@ impl DiceStoreTest {
         let __td_50 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_50.name();
         let mut rng = _ScriptedRandom::new((), (), (), vec![7, 3]);
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         __xlate_assert_true(
             __xlate_py_from_json(
                 &((store.play_dice(100, 7))
@@ -7523,7 +7523,7 @@ impl DiceStoreTest {
     pub fn test_validation(&mut self) {
         let __td_51 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_51.name();
-        let mut store = _store(tmp, (), { None });
+        let mut store = _store(tmp, { None }, { None });
         let __ut_res_52 = __xlate_catch(|| {
             store.play_dice(crate::core::game::gambling::gambling::DICE_MIN_MAX - 1, 1);
         });
@@ -7613,7 +7613,7 @@ impl PersistenceTest {
         let __td_56 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_56.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = _store(tmp, rng, { None });
+        let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
         store.double_go("1".to_string());
         store.flush();
@@ -7747,7 +7747,7 @@ impl PersistenceTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), Some(state));
+        let mut store = _store(tmp, { None }, Some(state));
         let mut refunds = store.orphaned_refunds();
         let mut by_user = refunds
             .iter()
@@ -8490,7 +8490,7 @@ impl CogFlowTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), Some(state));
+        let mut store = _store(tmp, { None }, Some(state));
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -9048,7 +9048,7 @@ impl ViewEditTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), Some(state));
+        let mut store = _store(tmp, { None }, Some(state));
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -9649,7 +9649,7 @@ impl RegistryTest {
             __xlate_assert_in(
                 __XlatePyVal::Str((format!("general:{}", value)).to_string()),
                 __XlatePyVal::Set(
-                    (action_registry.AI_BLOCKED_IDS)
+                    (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                         .iter()
                         .map(|__pyv_197| __XlatePyVal::Str((__pyv_197).to_string()))
                         .collect(),

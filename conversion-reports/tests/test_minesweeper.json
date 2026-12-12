@@ -2,9 +2,9 @@
  "source": "tests/test_minesweeper.py",
  "from": "python",
  "to": "rust",
- "total": 242,
- "full": 227,
- "partial": 5,
+ "total": 287,
+ "full": 273,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_minesweeper.py:30:20",
@@ -14,42 +14,6 @@
   },
   {
    "src": "tests/test_minesweeper.py:32:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:59:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES"
-  },
-  {
-   "src": "tests/test_minesweeper.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:65:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -91,6 +55,36 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_minesweeper.py:60:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "tests/test_minesweeper.py:61:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "tests/test_minesweeper.py:63:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "tests/test_minesweeper.py:64:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "tests/test_minesweeper.py:65:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "tests/test_minesweeper.py:68:8",

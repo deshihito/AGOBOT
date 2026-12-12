@@ -1222,7 +1222,7 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 // project import `core.game.trpg` resolved via crate::
 
 pub use crate::core::game::trpg::packs::PACK_ORDER;
-// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): PACKS, get_pack (core/game/trpg/cog.py:22:0)
+// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): get_pack (core/game/trpg/cog.py:22:0)
 
 pub use crate::core::game::trpg::session::MAX_PLAYERS;
 // UNIMPLEMENTED: project import `core.game.trpg.session` has unresolved symbol(s): TrpgSession (core/game/trpg/cog.py:23:0)

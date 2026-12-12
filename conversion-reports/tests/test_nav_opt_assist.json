@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_assist.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 27,
+ "total": 29,
+ "full": 26,
  "partial": 2,
  "unsupported": [
   {

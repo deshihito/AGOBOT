@@ -29,6 +29,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -3769,19 +3774,18 @@ pub const TOPICS: &[(&str, &[&str])] = &[
 ];
 
 pub fn to_hiragana(text: String) -> String {
-    text.chars()
-        .map(|__c| __c.to_string())
-        .map(|c| {
-            if {
-                let __cmp_0 = c;
-                ("ァ" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "ヶ")
-            } {
-                __xlate_chr(__xlate_ord(&c) - 96)
-            } else {
-                c
-            }
-        })
-        .join("")
+    (text.chars().map(|__c| __c.to_string()).map(|c| {
+        if {
+            let __cmp_0 = c;
+            ("ァ" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "ヶ")
+        } {
+            __xlate_chr(__xlate_ord(&c) - 96)
+        } else {
+            c
+        }
+    }))
+    .collect::<Vec<_>>()
+    .join("")
 }
 
 pub fn is_kana_word(text: String) -> bool {
@@ -3846,12 +3850,13 @@ pub fn normalize(text: String) -> String {
 pub fn loose(c: String) -> String {
     __xlate_unicode_normalize(
         &"NFC",
-        &__xlate_unicode_normalize(&"NFD", &c)
+        &(__xlate_unicode_normalize(&"NFD", &c)
             .chars()
             .map(|__c| __c.to_string())
             .filter(|ch| !("゙".to_string(), "゚".to_string()).contains(&ch))
-            .map(|ch| ch)
-            .join(""),
+            .map(|ch| ch))
+        .collect::<Vec<_>>()
+        .join(""),
     )
 }
 
@@ -3957,11 +3962,47 @@ impl ShiritoriGame {
         );
         Some(uid)
     }
-    pub fn eliminate<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `eliminate` has unannotated parameter `uid`")
+    pub fn eliminate(&mut self, uid: Option<Value>) {
+        let mut alive = self.alive();
+        let mut idx = {
+            let __v = (uid).unwrap();
+            match alive.iter().position(|__x| __x == &__v) {
+                Some(__p) => __p as i64,
+                None => __xlate_raise("ValueError", "value is not in list".to_string()),
+            }
+        };
+        self.out.push((uid.clone()).unwrap());
+        if idx < __pymod(self.turn_index, ((alive).len() as i64)) {
+            // UNIMPLEMENTED: augmented assignment to dynamically typed field `turn_index` is unsupported (core/game/shiritori/cog.py:153:12)
+        }
+        let mut remaining = ((self.alive()).len() as i64);
+        if (remaining != 0) {
+            // UNIMPLEMENTED: augmented assignment to dynamically typed field `turn_index` is unsupported (core/game/shiritori/cog.py:156:12)
+        }
     }
-    pub fn accept<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `accept` has unannotated parameter `uid`")
+    pub fn accept(&mut self, uid: Option<Value>, word: Option<Value>) {
+        self.last_word = word;
+        {
+            self.used
+                .insert(serde_json::to_value(&(normalize(__str_of(&((word).unwrap()))))).unwrap());
+        };
+        self.history
+            .push(serde_json::to_value(&((uid, word))).unwrap());
+        self.turn_index = Some(
+            serde_json::to_value(
+                &(__pymod(
+                    {
+                        let __v = (uid).unwrap();
+                        match self.alive().iter().position(|__x| __x == &__v) {
+                            Some(__p) => __p as i64,
+                            None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                        }
+                    } + 1,
+                    ((self.alive()).len() as i64),
+                )),
+            )
+            .unwrap(),
+        );
     }
 }
 

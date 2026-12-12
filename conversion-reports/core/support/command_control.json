@@ -2,21 +2,15 @@
  "source": "core/support/command_control.py",
  "from": "python",
  "to": "rust",
- "total": 376,
- "full": 348,
- "partial": 20,
+ "total": 384,
+ "full": 353,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/command_control.py:94:12",
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/command_control.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_settings` has unannotated parameter(s): store"
   },
   {
    "src": "core/support/command_control.py:137:4",
@@ -111,10 +105,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/support/command_control.py:55:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MESSAGE_ONLY_ACTION_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/command_control.py:63:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `MODES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/command_control.py:64:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MODE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/command_control.py:70:0",
@@ -147,6 +153,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/command_control.py:104:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+  },
+  {
    "src": "core/support/command_control.py:130:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -157,6 +169,12 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/command_control.py:163:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_COUNTER` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

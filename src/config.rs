@@ -550,11 +550,53 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: import `dotenv` has no Rust mapping (config.py:4:0)
 
+pub fn __data_TOKEN() -> &'static Option<String> {
+    static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::env::var(&"TOKEN").ok())
+}
+
 pub const PREFIX: &str = "!";
+
+pub fn __data_BOT_API_BASE_URL() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        let __chars = "/";
+        std::env::var(&"BOT_API_BASE_URL")
+            .unwrap_or_else(|_| "".to_string())
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    })
+}
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_GROQ_API_KEY() -> &'static Option<String> {
+    static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::env::var(&"GROQ_API_KEY").ok())
+}
+
+pub fn __data_GEMINI_API_KEY() -> &'static Option<String> {
+    static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::env::var(&"GEMINI_API_KEY").ok())
+}
+
 // UNIMPLEMENTED: function _parse_bot_admin_ids: return type annotation has no Rust equivalent in v1 (config.py:27:0)
+
+pub fn __data_LIBRETRANSLATE_URL() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        let __chars = "/";
+        std::env::var(&"LIBRETRANSLATE_URL")
+            .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    })
+}
+
+pub fn __data_LIBRETRANSLATE_API_KEY() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string()))
+}
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
@@ -569,14 +611,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         load_dotenv();
-        let mut TOKEN = std::env::var(&"TOKEN").ok();
-        let mut BOT_API_BASE_URL = {
-            let __chars = "/";
-            std::env::var(&"BOT_API_BASE_URL")
-                .unwrap_or_else(|_| "".to_string())
-                .trim_end_matches(|__c: char| __chars.contains(__c))
-                .to_string()
-        };
         let mut db_api = crate::core::support::api_client::get_client();
         if db_api.is_none() {
             println!(
@@ -584,20 +618,9 @@ pub fn main() {
                 "WARNING: BOT_API_BASE_URL and BOT_API_KEY are not configured."
             );
         }
-        let mut GROQ_API_KEY = std::env::var(&"GROQ_API_KEY").ok();
-        let mut GEMINI_API_KEY = std::env::var(&"GEMINI_API_KEY").ok();
         let mut BOT_ADMIN_IDS = _parse_bot_admin_ids(
             std::env::var(&"BOT_ADMIN_IDS").unwrap_or_else(|_| "".to_string()),
         );
-        let mut LIBRETRANSLATE_URL = {
-            let __chars = "/";
-            std::env::var(&"LIBRETRANSLATE_URL")
-                .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
-                .trim_end_matches(|__c: char| __chars.contains(__c))
-                .to_string()
-        };
-        let mut LIBRETRANSLATE_API_KEY =
-            std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

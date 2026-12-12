@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 157,
- "partial": 8,
+ "full": 156,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/transcription/dsp.py:3:0",
@@ -349,6 +349,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:33:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

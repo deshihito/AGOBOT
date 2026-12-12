@@ -2597,7 +2597,53 @@ pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-// UNIMPLEMENTED: function `reply` has unannotated parameter(s): trigger, match, reaction, rid (tests/test_server_assist_customreplies_match.py:21:0)
+pub fn reply(
+    trigger: String,
+    r#match: String,
+    reaction: Option<String>,
+    rid: Option<String>,
+) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("id").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (rid).clone();
+                        if __v.is_some() {
+                            __v.unwrap()
+                        } else {
+                            trigger
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("trigger").to_string(),
+                serde_json::to_value(&(trigger)).unwrap(),
+            ),
+            (
+                ("response").to_string(),
+                serde_json::to_value(&(format!("{} への返信", trigger))).unwrap(),
+            ),
+            (
+                ("role_id").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("match").to_string(),
+                serde_json::to_value(&(r#match)).unwrap(),
+            ),
+            (
+                ("reaction").to_string(),
+                serde_json::to_value(&(reaction)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub struct MatchReplyTest {
     pub __base: __XlateTestCase,
@@ -2649,7 +2695,12 @@ impl MatchReplyTest {
         __errs
     }
     pub fn test_contains_matches_substring(&mut self) {
-        let mut replies = vec![reply("おはよう", "contains", (), ())];
+        let mut replies = vec![reply(
+            "おはよう".to_string(),
+            "contains".to_string(),
+            { None },
+            { None },
+        )];
         {
             let __v =
                 match &(crate::core::support::server_assist::features::customreplies::match_reply(
@@ -2686,7 +2737,12 @@ impl MatchReplyTest {
         };
     }
     pub fn test_exact_still_requires_full_match(&mut self) {
-        let mut replies = vec![reply("おはよう", "exact", (), ())];
+        let mut replies = vec![reply(
+            "おはよう".to_string(),
+            "exact".to_string(),
+            { None },
+            { None },
+        )];
         {
             let __v =
                 match &(crate::core::support::server_assist::features::customreplies::match_reply(
@@ -2724,8 +2780,18 @@ impl MatchReplyTest {
     }
     pub fn test_exact_wins_over_contains(&mut self) {
         let mut replies = vec![
-            reply("おはよう", "contains", (), "c"),
-            reply("おはよう", "exact", (), "e"),
+            reply(
+                "おはよう".to_string(),
+                "contains".to_string(),
+                { None },
+                Some("c".to_string()),
+            ),
+            reply(
+                "おはよう".to_string(),
+                "exact".to_string(),
+                { None },
+                Some("e".to_string()),
+            ),
         ];
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -2741,8 +2807,18 @@ impl MatchReplyTest {
     }
     pub fn test_longest_contains_trigger_wins(&mut self) {
         let mut replies = vec![
-            reply("おは", "contains", (), "s"),
-            reply("おはよう", "contains", (), "l"),
+            reply(
+                "おは".to_string(),
+                "contains".to_string(),
+                { None },
+                Some("s".to_string()),
+            ),
+            reply(
+                "おはよう".to_string(),
+                "contains".to_string(),
+                { None },
+                Some("l".to_string()),
+            ),
         ];
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -2757,7 +2833,9 @@ impl MatchReplyTest {
         );
     }
     pub fn test_one_char_contains_trigger_never_matches(&mut self) {
-        let mut replies = vec![reply("あ", "contains", (), ())];
+        let mut replies = vec![reply("あ".to_string(), "contains".to_string(), { None }, {
+            None
+        })];
         {
             let __v =
                 match &(crate::core::support::server_assist::features::customreplies::match_reply(
@@ -2777,7 +2855,12 @@ impl MatchReplyTest {
         };
     }
     pub fn test_contains_is_case_and_space_insensitive(&mut self) {
-        let mut replies = vec![reply("Hello World", "contains", (), ())];
+        let mut replies = vec![reply(
+            ("Hello World").to_string(),
+            "contains".to_string(),
+            { None },
+            { None },
+        )];
         {
             let __v =
                 match &(crate::core::support::server_assist::features::customreplies::match_reply(

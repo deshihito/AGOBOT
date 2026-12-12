@@ -867,6 +867,11 @@ pub fn __data_JST() -> &'static __XlateTimezone {
     })
 }
 
+pub fn __data_SAMPLES_PER_DAY() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 24 * 12)
+}
+
 pub const HISTORY_DAYS: i64 = 30;
 
 pub const CMD_HOURS_KEEP: i64 = 48;
@@ -1505,19 +1510,4 @@ pub async fn write_snapshot(
     snapshot
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SAMPLES_PER_DAY = 24 * 12;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

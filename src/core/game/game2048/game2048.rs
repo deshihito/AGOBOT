@@ -1288,7 +1288,7 @@ impl Game2048 {
     pub fn text(&mut self) -> String {
         let mut rows: Vec<String> = Vec::new();
         for row in self.board.into_iter() {
-            rows.push(row.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>5` on a value whose type is not statically known is unsupported")) } else { ("    ·").to_string() }).join(" "));
+            rows.push((row.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>5` on a value whose type is not statically known is unsupported")) } else { ("    ·").to_string() })).collect::<Vec<_>>().join(" "));
         }
         rows.join("\n")
     }

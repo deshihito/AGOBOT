@@ -4213,9 +4213,55 @@ impl FakeStore {
     }
 }
 
-// UNIMPLEMENTED: function `fake_channel` has unannotated parameter(s): cid, view, send, attach (tests/test_levelup_notify.py:53:0)
+pub fn fake_channel(cid: i64, view: bool, send: bool, attach: bool) -> __XlateNamespace {
+    let mut perms = __XlateNamespace::new(vec![
+        (
+            "view_channel".to_string(),
+            serde_json::to_value(&(view)).unwrap(),
+        ),
+        (
+            "send_messages".to_string(),
+            serde_json::to_value(&(send)).unwrap(),
+        ),
+        (
+            "send_messages_in_threads".to_string(),
+            serde_json::to_value(&(send)).unwrap(),
+        ),
+        (
+            "attach_files".to_string(),
+            serde_json::to_value(&(attach)).unwrap(),
+        ),
+    ]);
+    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(cid)).unwrap()), ("mention".to_string(), serde_json::to_value(&(format!("<#{}>", cid))).unwrap()), ("permissions_for".to_string(), serde_json::to_value(&(|me, _p| _p)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+}
 
-// UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): channels (tests/test_levelup_notify.py:68:0)
+pub fn fake_guild(channels: Option<HashMap<i64, __XlateNamespace>>) -> __XlateNamespace {
+    channels = {
+        let __v = (channels).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(GUILD_ID)).unwrap()),
+        (
+            "me".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(999)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "get_channel_or_thread".to_string(),
+            serde_json::to_value(&(|cid, _c| _c.get(cid))).unwrap(),
+        ),
+    ])
+}
 
 pub fn fake_user() -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -4581,7 +4627,7 @@ impl NotifyLevelupRoutingTests {
     }
     pub async fn test_unset_sends_to_fallback_only(&mut self) {
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(());
+        let mut guild = fake_guild({ None });
         (self._notify(FakeStore::new(serde_json::Value::Null), guild, fallback)).await;
         fallback.get_attr("send").assert_awaited_once();
         let mut content = fallback.get_attr("send").await_args.kwargs["content"];
@@ -4590,7 +4636,7 @@ impl NotifyLevelupRoutingTests {
     pub async fn test_off_sends_nothing(&mut self) {
         let mut custom = fake_channel(555, true, true, false);
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(HashMap::from([(555, custom)]));
+        let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         let mut store = store_with(serde_json::Value::Object(
             vec![
                 (
@@ -4612,7 +4658,7 @@ impl NotifyLevelupRoutingTests {
     pub async fn test_custom_channel_receives_only(&mut self) {
         let mut custom = fake_channel(555, true, true, false);
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(HashMap::from([(555, custom)]));
+        let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         (self._notify(
             store_with(serde_json::Value::Object(
                 vec![(
@@ -4631,7 +4677,7 @@ impl NotifyLevelupRoutingTests {
     }
     pub async fn test_deleted_custom_channel_falls_back_with_warning(&mut self) {
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(());
+        let mut guild = fake_guild({ None });
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_0 = __xlate_catch_future(async {
             (self._notify(
@@ -4683,7 +4729,7 @@ impl NotifyLevelupRoutingTests {
     pub async fn test_unpostable_custom_channel_falls_back_with_warning(&mut self) {
         let mut custom = fake_channel(555, true, false, false);
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(HashMap::from([(555, custom)]));
+        let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_2 = __xlate_catch_future(async {
             (self._notify(
@@ -4726,7 +4772,7 @@ impl NotifyLevelupRoutingTests {
     pub async fn test_no_postable_channel_sends_nothing_and_warns(&mut self) {
         let mut custom = fake_channel(555, true, false, false);
         let mut fallback = fake_channel(200, true, false, false);
-        let mut guild = fake_guild(HashMap::from([(555, custom)]));
+        let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_4 = __xlate_catch_future(async {
             (self._notify(
@@ -4768,7 +4814,7 @@ impl NotifyLevelupRoutingTests {
     }
     pub async fn test_unset_without_postable_fallback_sends_nothing_silently(&mut self) {
         let mut fallback = fake_channel(200, true, false, false);
-        let mut guild = fake_guild(());
+        let mut guild = fake_guild({ None });
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_6 = __xlate_catch_future(async {
             (self._notify(FakeStore::new(serde_json::Value::Null), guild, fallback)).await;

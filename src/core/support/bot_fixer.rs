@@ -24,7 +24,6 @@ pub use crate::core::support::command_control::MODE_ALLOW;
 pub use crate::core::support::command_control::MODE_DENY;
 pub use crate::core::support::command_control::MODE_OFF;
 pub use crate::core::support::command_control::SELF_ACTION_ID;
-// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, MODE_LABELS, MODES, SELF_ACTION_IDS (core/support/bot_fixer.py:15:0)
 
 pub const PAGE_SIZE: i64 = 25;
 
@@ -52,7 +51,7 @@ pub fn _action_labels() -> HashMap<String, String> {
             .lock()
             .unwrap()
             .clone()
-            .update(MESSAGE_ONLY_ACTION_LABELS);
+            .update(crate::core::support::command_control::__data_MESSAGE_ONLY_ACTION_LABELS());
     }
     (__global__label_cache().lock().unwrap().clone()).unwrap()
 }

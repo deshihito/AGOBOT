@@ -922,7 +922,6 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub use crate::core::general::news::feeds::NewsItem;
 pub use crate::core::general::news::feeds::SITE_URL;
-// UNIMPLEMENTED: project import `feeds` has unresolved symbol(s): TOPICS (core/general/news/cog.py:38:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -940,18 +939,19 @@ pub const RATE_LIMIT_BACKOFF_SECONDS: i64 = 1800;
 pub const CUSTOM_FETCH_SPACING_SECONDS: i64 = 2;
 
 pub fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
-    let mut labels = topic_keys
+    let mut labels = (topic_keys
         .iter()
         .cloned()
-        .filter(|key| TOPICS.contains_key(&key))
+        .filter(|key| crate::core::general::news::feeds::__data_TOPICS().contains_key(&key))
         .map(|key| {
-            (TOPICS
+            (crate::core::general::news::feeds::__data_TOPICS()
                 .get(&key)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
                 .clone())
             .0
-        })
-        .join("・");
+        }))
+    .collect::<Vec<_>>()
+    .join("・");
     let mut lines = vec![format!("📰 **ニュース（{}）**", labels)];
     for item in items {
         let mut title = item.title.replace(&"[", &"［").replace(&"]", &"］");

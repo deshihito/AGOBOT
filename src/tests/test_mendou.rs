@@ -2192,7 +2192,7 @@ impl MendouGameTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.chain_active)),
+            __XlatePyVal::Bool((game.chain_active())),
             self.__base.long_message,
             None,
         );
@@ -2582,13 +2582,13 @@ impl MendouGameTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (game.winners)
+                (game.winners())
                     .iter()
                     .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
                     .collect(),

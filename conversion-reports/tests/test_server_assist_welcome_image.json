@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_welcome_image.py",
  "from": "python",
  "to": "rust",
- "total": 300,
- "full": 268,
+ "total": 290,
+ "full": 255,
  "partial": 21,
  "unsupported": [
   {
@@ -23,6 +23,24 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "tests/test_server_assist_welcome_image.py:107:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_welcome_image.py:111:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_welcome_image.py:132:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:153:12",

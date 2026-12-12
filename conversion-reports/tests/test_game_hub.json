@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 674,
- "full": 595,
+ "full": 596,
  "partial": 17,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, press, real_sleep"
-  },
-  {
-   "src": "tests/test_game_hub.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
    "src": "tests/test_game_hub.py:30:0",
@@ -76,7 +70,7 @@
    "src": "tests/test_game_hub.py:105:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (heading, key, command) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (heading, command, key) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:122:8",
@@ -124,7 +118,7 @@
    "src": "tests/test_game_hub.py:142:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (back, labels, back_panel, message, inter, rules) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (back, labels, message, back_panel, inter, rules) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:164:59",
@@ -220,7 +214,7 @@
    "src": "tests/test_game_hub.py:206:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (g, message, user) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:221:14",

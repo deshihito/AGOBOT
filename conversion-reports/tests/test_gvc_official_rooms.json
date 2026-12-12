@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_official_rooms.py",
  "from": "python",
  "to": "rust",
- "total": 283,
- "full": 268,
- "partial": 14,
+ "total": 261,
+ "full": 241,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_gvc_official_rooms.py:72:8",
@@ -37,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_official_rooms.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_gvc_official_rooms.py:31:19",

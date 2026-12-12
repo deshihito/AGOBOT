@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta_notify_flow.py",
  "from": "python",
  "to": "rust",
- "total": 563,
- "full": 480,
- "partial": 35,
+ "total": 592,
+ "full": 501,
+ "partial": 45,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_notify_flow.py:20:0",
@@ -25,22 +25,10 @@
    "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _snowflake_ts"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_snowflake` has unannotated parameter(s): dt"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:44:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_embed` has unannotated parameter(s): title, description, url, footer, fields"
-  },
-  {
    "src": "tests/test_disboard_rta_notify_flow.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_service_message` has unannotated parameter(s): kind, at, channel"
+   "reason": "function `_service_message` has unannotated parameter(s): kind, channel"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:124:4",
@@ -313,6 +301,66 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:40:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_snowflake` inferred from same-module call sites/defaults: dt: __XlateDatetime"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:40:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_snowflake` inferred as `i64`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:41:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive timestamp modelled in UTC"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:44:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_embed` inferred from same-module call sites/defaults: title: Option<String>, description: Option<String>, url: Option<String>, footer: Option<String>, fields: ((String, String))"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:44:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_embed` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:45:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:49:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:50:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:51:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:51:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:108:0",

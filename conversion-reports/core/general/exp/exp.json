@@ -34,7 +34,7 @@
    "src": "core/general/exp/exp.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_store_fetch` has unannotated parameter(s): store"
+   "reason": "return type of `_store_fetch` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/exp/exp.py:129:0",

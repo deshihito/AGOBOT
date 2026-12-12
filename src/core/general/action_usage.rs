@@ -171,9 +171,9 @@ pub async fn record_safely(
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/action_usage.py:125:4)
 }
 
-pub fn __data__background_tasks() -> &'static HashSet<Value> {
-    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::new())
+pub fn __global__background_tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
 // UNIMPLEMENTED: function record_safely_in_background: return type annotation has no Rust equivalent in v1 (core/general/action_usage.py:141:0)

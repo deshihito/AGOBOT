@@ -10,7 +10,7 @@
    "src": "core/general/story54.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font"
+   "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font"
   },
   {
    "src": "core/general/story54.py:99:11",

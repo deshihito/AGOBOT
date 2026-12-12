@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 358,
- "full": 314,
- "partial": 24,
+ "total": 357,
+ "full": 310,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/applications.py:10:0",
@@ -153,6 +153,12 @@
    "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/server_assist/features/applications.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/applications.py:22:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -163,6 +169,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/applications.py:32:0",
@@ -179,8 +191,8 @@
   {
    "src": "core/support/server_assist/features/applications.py:37:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_apply` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/applications.py:37:44",

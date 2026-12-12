@@ -2101,7 +2101,9 @@ impl FakeTextChannel {
         ()
     }
     pub fn text(&mut self) -> String {
-        self.sent.into_iter().map(|x| format!("{}", x)).join("\n")
+        (self.sent.into_iter().map(|x| format!("{}", x)))
+            .collect::<Vec<_>>()
+            .join("\n")
     }
 }
 
@@ -2287,7 +2289,11 @@ impl Recorder {
     }
 }
 
-// UNIMPLEMENTED: function `settle` has unannotated parameter(s): times (tests/test_voice_session.py:201:0)
+pub async fn settle(times: i64) {
+    for _ in 0..times {
+        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+}
 
 pub struct ManagerTest {
     pub __base: __XlateTestCase,
@@ -2818,7 +2824,7 @@ impl ManagerTest {
     }
     pub async fn test_auto_leave_applies_to_every_feature(&mut self) {
         self.manager.auto_leave_seconds = 0.02;
-        for (index, feature) in (vs.FEATURES)
+        for (index, feature) in (crate::core::vc::voice_session::__data_FEATURES())
             .keys()
             .cloned()
             .collect::<Vec<_>>()

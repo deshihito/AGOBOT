@@ -1209,7 +1209,6 @@ impl std::fmt::Display for __XlateInteraction {
 // import pathlib (mapped)
 
 pub use crate::core::paths::asset_path;
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/othello/cog.py:7:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/othello/cog.py:9:0)
 
@@ -1265,7 +1264,7 @@ pub const SELECT_PAGE_SIZE: i64 = 25;
 
 // UNIMPLEMENTED: function `_ai_score` has unannotated parameter(s): board, player (core/game/othello/cog.py:150:0)
 
-// UNIMPLEMENTED: function `_ai_minimax` has unannotated parameter(s): board, turn, ai_color, depth, alpha, beta (core/game/othello/cog.py:160:0)
+// UNIMPLEMENTED: function `_ai_minimax` has unannotated parameter(s): board, turn, ai_color, depth (core/game/othello/cog.py:160:0)
 
 // UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): board, player, difficulty (core/game/othello/cog.py:181:0)
 
@@ -1370,7 +1369,7 @@ impl Othello {
         "".to_string()
     }
     // UNIMPLEMENTED: function `player_label` has unannotated parameter(s): game, color (core/game/othello/cog.py:267:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty (core/game/othello/cog.py:272:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/othello/cog.py:272:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/othello/cog.py:313:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, g (core/game/othello/cog.py:324:4)
     // UNIMPLEMENTED: function `_save_snapshot` has unannotated parameter(s): g (core/game/othello/cog.py:390:4)

@@ -2,15 +2,15 @@
  "source": "core/general/miq/miq_ui.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 37,
- "partial": 1,
+ "total": 398,
+ "full": 355,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/miq/miq_ui.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): MIQ_DEFAULT_PREFS, MIQ_FORMATS, miq_get_prefs, miq_resolve_format, miq_save_prefs"
+   "reason": "project import `miq` has unresolved symbol(s): miq_get_prefs, miq_resolve_format, miq_save_prefs"
   },
   {
    "src": "core/general/miq/miq_ui.py:23:8",
@@ -25,12 +25,6 @@
    "reason": "assignment to discord UI .field attribute is unsupported"
   },
   {
-   "src": "core/general/miq/miq_ui.py:24:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_ui.py:21:0",
    "node": "Call",
    "rule": "py-discord-ui",
@@ -43,34 +37,34 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/miq/miq_ui.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:48:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/miq/miq_ui.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:65:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/miq/miq_ui.py:71:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:82:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/miq/miq_ui.py:88:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:93:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/miq/miq_ui.py:158:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:163:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/miq/miq_ui.py:181:0",
@@ -97,22 +91,124 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/miq/miq_ui.py:313:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:318:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:318:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .user_id attribute is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:319:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `miq_get_prefs` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:323:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:345:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `commit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:358:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `onoff` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:372:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:372:75",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:372:118",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:373:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:373:70",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:373:104",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:377:63",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `onoff` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_ui.py:387:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'style' type is not provable"
   },
   {
-   "src": "core/general/miq/miq_ui.py:404:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/miq/miq_ui.py:395:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:413:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:413:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .user_id attribute is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:414:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `miq_get_prefs` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:417:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:424:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `commit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/miq/miq_ui.py:447:0",
@@ -127,6 +223,42 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:43:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:60:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:77:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:328:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:333:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:362:21",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

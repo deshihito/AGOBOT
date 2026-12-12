@@ -2,8 +2,8 @@
  "source": "tests/test_ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 743,
- "full": 695,
+ "total": 741,
+ "full": 693,
  "partial": 16,
  "unsupported": [
   {

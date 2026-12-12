@@ -2,8 +2,8 @@
  "source": "tests/test_worldbox_chat.py",
  "from": "python",
  "to": "rust",
- "total": 606,
- "full": 562,
+ "total": 605,
+ "full": 561,
  "partial": 23,
  "unsupported": [
   {

@@ -2783,7 +2783,7 @@ pub const FACE_EMOJI: &[(i64, &str)] =
     &[(1, "⚀"), (2, "⚁"), (3, "⚂"), (4, "⚃"), (5, "⚄"), (6, "⚅")];
 
 pub fn dice_text(dice: Vec<i64>) -> String {
-    {
+    ({
         let mut __v = dice.clone();
         __v.sort();
         if false {
@@ -2802,7 +2802,8 @@ pub fn dice_text(dice: Vec<i64>) -> String {
                 .map(|(_, __v)| *__v)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", d)))
         )
-    })
+    }))
+    .collect::<Vec<_>>()
     .join(" ")
 }
 
@@ -2830,8 +2831,8 @@ pub fn status_text(game: LiarDiceGame) -> String {
     } else {
         lines.push("\nまだ宣言がありません。".to_string());
     }
-    if !(game.finished) {
-        lines.push(format!("手番は <@{}> です。", game.current));
+    if !(game.finished()) {
+        lines.push(format!("手番は <@{}> です。", game.current()));
     }
     lines.join("\n")
 }
@@ -2877,7 +2878,7 @@ impl BidView {
             let _ = (());
             None
         };
-        let mut count_options = (1..game.total_dice + 1)
+        let mut count_options = (1..game.total_dice() + 1)
             .collect::<Vec<i64>>()
             .iter()
             .map(|n| {

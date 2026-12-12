@@ -2534,7 +2534,7 @@ pub use crate::core::game::onenight::onenight::VILLAGER;
 pub use crate::core::game::onenight::onenight::WOLF;
 // UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession, build_deck (tests/test_onenight.py:6:0)
 
-// UNIMPLEMENTED: function `session_with` has unannotated parameter(s): roles, center (tests/test_onenight.py:9:0)
+// UNIMPLEMENTED: return type of `session_with` cannot be determined uniquely from its return statements (tests/test_onenight.py:9:0)
 
 pub struct DeckTest {
     pub __base: __XlateTestCase,

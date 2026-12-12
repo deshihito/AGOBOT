@@ -35,8 +35,33 @@ pub fn __data_FEATURES() -> &'static (String, String) {
     })
 }
 
+pub fn __data_FEATURE_LABELS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (FEATURE_COMMENTGACHA).to_string(),
+                    serde_json::to_value(&("コメントガチャで掘り返さない")).unwrap(),
+                ),
+                (
+                    (FEATURE_IMAKITA).to_string(),
+                    serde_json::to_value(&("今北産業の要約に使わない")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
+pub fn __global__store() -> &'static std::sync::Mutex<KVStore> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<KVStore>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")))
+}
+
 pub async fn ensure_loaded() {
-    (_store.load_all()).await;
+    (__global__store().lock().unwrap().clone().load_all()).await;
 }
 
 // UNIMPLEMENTED: function `_raw` has unannotated parameter(s): store (core/general/optout.py:41:0)
@@ -49,20 +74,4 @@ pub async fn ensure_loaded() {
 
 // UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/optout.py:80:0)
 
-pub fn main() {
-    let mut FEATURE_LABELS = serde_json::Value::Object(
-        vec![
-            (
-                (FEATURE_COMMENTGACHA).to_string(),
-                serde_json::to_value(&("コメントガチャで掘り返さない")).unwrap(),
-            ),
-            (
-                (FEATURE_IMAKITA).to_string(),
-                serde_json::to_value(&("今北産業の要約に使わない")).unwrap(),
-            ),
-        ]
-        .into_iter()
-        .collect(),
-    );
-    let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-}
+fn main() {}

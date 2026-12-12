@@ -6,6 +6,19 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1141,7 +1154,24 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     (name, items)
 }
 
-// UNIMPLEMENTED: function `sns_youtube_kind_allowed` has unannotated parameter(s): settings (core/support/sns.py:241:0)
+pub fn sns_youtube_kind_allowed(item: SnsItem, settings: &Value) -> bool {
+    if item.live {
+        return __truthy(
+            &(__get_or(
+                &settings,
+                "live_enabled",
+                serde_json::to_value(&(true)).unwrap(),
+            )),
+        );
+    }
+    __truthy(
+        &(__get_or(
+            &settings,
+            "uploads_enabled",
+            serde_json::to_value(&(true)).unwrap(),
+        )),
+    )
+}
 
 pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:250:4)
@@ -1706,7 +1736,8 @@ impl SnsSupportMixin {
     }
     // UNIMPLEMENTED: decorator `@sns_poll.error` is unsupported by default (core/support/sns.py:1310:4)
     pub async fn _sns_poll_error(&self, error: BaseException) {
-        logger.error("SNS通知の巡回ループが異常終了しました");
+        crate::core::support::common::__data_logger()
+            .error("SNS通知の巡回ループが異常終了しました");
     }
     // UNIMPLEMENTED: function `_sns_poll_guild` has unannotated parameter(s): guild, store, cache (core/support/sns.py:1314:4)
 }

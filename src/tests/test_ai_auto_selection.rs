@@ -2041,7 +2041,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
     })
 }
 
-// UNIMPLEMENTED: function `load_cog` has unannotated parameter(s): name (tests/test_ai_auto_selection.py:14:0)
+// UNIMPLEMENTED: return type of `load_cog` cannot be determined uniquely from its return statements (tests/test_ai_auto_selection.py:14:0)
 
 #[derive(Clone, Debug)]
 pub struct Typing {}
@@ -2126,7 +2126,7 @@ impl AiAutoSelectionTest {
         __errs
     }
     pub async fn test_ai_uses_router_for_auto_selection(&mut self) {
-        let mut ai = load_cog("ai");
+        let mut ai = load_cog("ai".to_string());
         let mut ctx = make_ctx();
         let mut answer = ai.ai_provider_router.Answer("回答", "second", "same-model");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_auto_selection.py:43:8)
@@ -2142,7 +2142,7 @@ impl AiAutoSelectionTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_ai_defaults_to_deepai_code(&mut self) {
-        let mut ai = load_cog("ai");
+        let mut ai = load_cog("ai".to_string());
         let mut ctx = make_ctx();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_auto_selection.py:59:8)
         todo!(
@@ -2161,7 +2161,7 @@ impl AiAutoSelectionTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_ai_bare_saved_model_falls_back_to_deepai_default(&mut self) {
-        let mut ai = load_cog("ai");
+        let mut ai = load_cog("ai".to_string());
         let mut ctx = make_ctx();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_auto_selection.py:78:8)
         todo!(
@@ -2169,7 +2169,7 @@ impl AiAutoSelectionTest {
         );
     }
     pub async fn test_general_picker_has_one_auto_model(&mut self) {
-        let mut general = load_cog("general");
+        let mut general = load_cog("general".to_string());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_auto_selection.py:89:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2185,7 +2185,7 @@ impl AiAutoSelectionTest {
         );
     }
     pub async fn test_ai_uses_selected_omnirush_cli_model(&mut self) {
-        let mut ai = load_cog("ai");
+        let mut ai = load_cog("ai".to_string());
         let mut ctx = make_ctx();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_auto_selection.py:111:8)
         todo!(
@@ -2207,7 +2207,7 @@ impl AiAutoSelectionTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_general_picker_adds_only_official_omnirush_models_when_cli_exists(&mut self) {
-        let mut general = load_cog("general");
+        let mut general = load_cog("general".to_string());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_auto_selection.py:129:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

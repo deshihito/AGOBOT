@@ -33,6 +33,6 @@ pub use crate::core::support::emojis::BOOK;
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
 pub use crate::core::support::panel_v2::as_panel_v2;
-// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, find_command, registered_commands, visible_commands, COMMAND_META, edit_panel_v2, _category, _permission_note, entry_line, ACTION_CATEGORY_MAP, overview_embed, category_pages, command_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand (cogs/help.py:10:0)
+// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, find_command, registered_commands, visible_commands, edit_panel_v2, _category, _permission_note, entry_line, overview_embed, category_pages, command_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand (cogs/help.py:10:0)
 
 fn main() {}

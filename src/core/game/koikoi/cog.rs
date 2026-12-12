@@ -1229,6 +1229,11 @@ pub use crate::core::game::koikoi::koikoi::card_label;
 pub use crate::core::game::koikoi::koikoi::KoikoiMatch;
 // UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate (core/game/koikoi/cog.py:21:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.koikoi.cog"))
+}
+
 pub const GAME_ID: &str = "koikoi";
 
 pub const COLOR: i64 = 16777215;
@@ -1252,13 +1257,25 @@ pub const _KIND_LABELS: &[(&str, &str)] = &[
     ("kasu", "カス"),
 ];
 
-// UNIMPLEMENTED: function `_cards_text` has unannotated parameter(s): cards (core/game/koikoi/cog.py:39:0)
+pub fn _cards_text(cards: Option<Value>) -> String {
+    {
+        let __v = ((cards.into_iter().map(|c| card_label(c)))
+            .collect::<Vec<_>>()
+            .join("、"))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "なし".to_string()
+        }
+    }
+}
 
 // UNIMPLEMENTED: function `public_board_rows` has unannotated parameter(s): members (core/game/koikoi/cog.py:44:0)
 
 // UNIMPLEMENTED: function `public_board_file` has unannotated parameter(s): members (core/game/koikoi/cog.py:65:0)
 
-// UNIMPLEMENTED: function `hand_image_data` has unannotated parameter(s): hand, field_months (core/game/koikoi/cog.py:77:0)
+// UNIMPLEMENTED: function `hand_image_data` has unannotated parameter(s): field_months (core/game/koikoi/cog.py:77:0)
 
 // UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): pid (core/game/koikoi/cog.py:88:0)
 
@@ -1313,7 +1330,7 @@ impl Koikoi {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty (core/game/koikoi/cog.py:246:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/koikoi/cog.py:246:4)
     // UNIMPLEMENTED: function `_members_for_text` has unannotated parameter(s): session (core/game/koikoi/cog.py:286:4)
     // UNIMPLEMENTED: function `_run_match` has unannotated parameter(s): session (core/game/koikoi/cog.py:296:4)
     // UNIMPLEMENTED: function `_run_turn` has unannotated parameter(s): session (core/game/koikoi/cog.py:329:4)
@@ -1331,7 +1348,6 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.koikoi.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut PanelView = KoikoiPanel;
     })) {

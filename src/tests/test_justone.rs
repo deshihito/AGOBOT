@@ -2165,7 +2165,7 @@ impl JustOneSessionTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.session.guesser) as i128),
+            __XlatePyVal::Int((self.session.guesser()) as i128),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
@@ -2208,7 +2208,7 @@ impl JustOneSessionTest {
         );
         self.session.next_round();
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.session.guesser) as i128),
+            __XlatePyVal::Int((self.session.guesser()) as i128),
             __XlatePyVal::Int((20) as i128),
             self.__base.long_message,
             None,
@@ -2238,7 +2238,7 @@ impl JustOneSessionTest {
             }
         };
         __xlate_assert_true(
-            __XlatePyVal::Bool((self.session.finished)),
+            __XlatePyVal::Bool((self.session.finished())),
             self.__base.long_message,
             None,
         );

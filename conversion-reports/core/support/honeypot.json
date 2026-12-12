@@ -10,7 +10,7 @@
    "src": "core/support/honeypot.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_honeypot_settings` has unannotated parameter(s): store"
+   "reason": "function get_honeypot_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/honeypot.py:45:0",

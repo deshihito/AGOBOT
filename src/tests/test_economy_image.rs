@@ -4342,7 +4342,7 @@ impl RendererBasicsTest {
         };
     }
     pub fn test_chart_png_from_history(&mut self) {
-        let mut base = ((__XlateDatetime::now(Some(config.JST)))
+        let mut base = ((__XlateDatetime::now(Some(crate::config::__data_JST())))
             - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
         let mut history = (0..24)
             .collect::<Vec<i64>>()

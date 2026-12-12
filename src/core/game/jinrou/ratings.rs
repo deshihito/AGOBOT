@@ -832,25 +832,15 @@ pub use crate::core::game::jinrou::common::ELO_BASE_K;
 pub use crate::core::game::jinrou::common::ELO_WOLF_WIN_K;
 // UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): _is_wolf_side (core/game/jinrou/ratings.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 // UNIMPLEMENTED: function `calculate_elo_change` has unannotated parameter(s): winner_rating, loser_rating (core/game/jinrou/ratings.py:25:0)
 
 // UNIMPLEMENTED: function `can_end_game` has unannotated parameter(s): game, user (core/game/jinrou/ratings.py:35:0)
 
 // UNIMPLEMENTED: function `surrender_winner_is_wolf` has unannotated parameter(s): game, user_id (core/game/jinrou/ratings.py:43:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

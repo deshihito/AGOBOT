@@ -260,7 +260,12 @@ pub use crate::core::vc::globalvc::audio::_start_room_playback;
 
 pub use crate::core::vc::globalvc::rooms::_clear_join;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms (core/vc/globalvc/connect.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms (core/vc/globalvc/connect.py:30:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
 
 #[derive(Clone)]
 pub struct ConnectMixin {}
@@ -325,7 +330,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

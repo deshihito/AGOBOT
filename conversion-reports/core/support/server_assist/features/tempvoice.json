@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 548,
- "full": 488,
- "partial": 31,
+ "total": 546,
+ "full": 483,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:8:0",
@@ -201,6 +201,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/server_assist/features/tempvoice.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/tempvoice.py:29:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -215,8 +221,8 @@
   {
    "src": "core/support/server_assist/features/tempvoice.py:36:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_channel_edit_claims` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:36:47",

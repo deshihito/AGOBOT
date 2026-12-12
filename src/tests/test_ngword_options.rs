@@ -4736,7 +4736,22 @@ pub use crate::tests::game_fakes::FakeMessage;
 
 // project import `core.support.ngword` resolved via crate::
 
-// UNIMPLEMENTED: function `msg` has unannotated parameter(s): author, channel, content (tests/test_ngword_options.py:13:0)
+pub fn msg(author: FakeMember, channel: FakeChannel, content: String) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "author".to_string(),
+            serde_json::to_value(&(author)).unwrap(),
+        ),
+        (
+            "channel".to_string(),
+            serde_json::to_value(&(channel)).unwrap(),
+        ),
+        (
+            "content".to_string(),
+            serde_json::to_value(&(content)).unwrap(),
+        ),
+    ])
+}
 
 pub struct CharLogicTest {
     pub __base: __XlateTestCase,
@@ -4861,7 +4876,7 @@ impl CharLogicTest {
         );
     }
     pub fn test_char_pool(&mut self) {
-        let mut pool = ngword.NG_CHARS;
+        let mut pool = crate::core::support::ngword::cog::__data_NG_CHARS();
         __xlate_assert_eq(
             __XlatePyVal::Int(((pool).len() as i64) as i128),
             __XlatePyVal::Int(
@@ -4958,7 +4973,7 @@ impl CharLogicTest {
                 (g.words
                     .values()
                     .into_iter()
-                    .all(|w| ngword.NG_CHARS.contains(&(*w)))),
+                    .all(|w| crate::core::support::ngword::cog::__data_NG_CHARS().contains(&(*w)))),
             ),
             self.__base.long_message,
             None,

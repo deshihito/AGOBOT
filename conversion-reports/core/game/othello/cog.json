@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 156,
- "full": 114,
+ "full": 115,
  "partial": 11,
  "unsupported": [
-  {
-   "src": "core/game/othello/cog.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
-  },
   {
    "src": "core/game/othello/cog.py:9:0",
    "node": "Import",
@@ -100,7 +94,7 @@
    "src": "core/game/othello/cog.py:160:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_ai_minimax` has unannotated parameter(s): board, turn, ai_color, depth, alpha, beta"
+   "reason": "function `_ai_minimax` has unannotated parameter(s): board, turn, ai_color, depth"
   },
   {
    "src": "core/game/othello/cog.py:181:0",
@@ -142,7 +136,7 @@
    "src": "core/game/othello/cog.py:272:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/othello/cog.py:313:4",

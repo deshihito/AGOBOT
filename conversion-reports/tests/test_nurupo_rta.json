@@ -2,9 +2,9 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 716,
- "full": 601,
- "partial": 44,
+ "total": 721,
+ "full": 618,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:16:0",
@@ -28,7 +28,7 @@
    "src": "tests/test_nurupo_rta.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records, _rank_of, is_ga, is_nurupo"
+   "reason": "project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records"
   },
   {
    "src": "tests/test_nurupo_rta.py:47:4",
@@ -58,103 +58,7 @@
    "src": "tests/test_nurupo_rta.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `use_store` has unannotated parameter(s): case, store"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:76:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:79:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:80:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:81:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:82:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:85:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:86:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:87:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:88:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:89:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_ga` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:92:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_nurupo` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:93:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_nurupo` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:94:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_nurupo` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:95:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_nurupo` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:96:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_nurupo` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:97:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_nurupo` (no rule; not defined in this module)"
+   "reason": "function `use_store` has unannotated parameter(s): case"
   },
   {
    "src": "tests/test_nurupo_rta.py:100:25",
@@ -241,10 +145,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:201:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_channel` has unannotated parameter(s): channel_id"
+   "src": "tests/test_nurupo_rta.py:202:53",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_nurupo_rta.py:205:0",
@@ -465,6 +369,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_nurupo_rta.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_nurupo_rta.py:34:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -523,6 +433,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:201:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_channel` inferred from same-module call sites/defaults: channel_id: i64"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:201:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_channel` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:202:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_nurupo_rta.py:405:4",

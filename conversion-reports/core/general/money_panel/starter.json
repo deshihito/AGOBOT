@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 91,
- "full": 74,
+ "full": 75,
  "partial": 15,
  "unsupported": [
-  {
-   "src": "core/general/money_panel/starter.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/general/money_panel/starter.py:69:0",
    "node": "Class",

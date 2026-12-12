@@ -2,8 +2,8 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 328,
- "full": 269,
+ "total": 326,
+ "full": 276,
  "partial": 25,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "tests/test_fast_html.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, fast_html_attachment_error, fast_html_cdn_url_ok"
+   "reason": "project import `core.general.fast_html` has unresolved symbol(s): FastHtmlResultView, _fast_html_attachment"
   },
   {
    "src": "tests/test_fast_html.py:57:13",
@@ -47,60 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_fast_html_attachment` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:93:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_attachment_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:94:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_attachment_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:103:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:104:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:105:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:106:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:107:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:108:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:109:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_fast_html.py:117:20",
@@ -172,7 +118,7 @@
    "src": "tests/test_fast_html.py:303:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_find_button` has unannotated parameter(s): view, name"
+   "reason": "function `_find_button` has unannotated parameter(s): view"
   },
   {
    "src": "tests/test_fast_html.py:318:24",

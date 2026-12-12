@@ -999,6 +999,82 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
+pub fn __data__EMOJI_BY_ID() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("villager").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::AGOMUNI)).unwrap(),
+                ),
+                (
+                    ("seer").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::URANAI)).unwrap(),
+                ),
+                (
+                    ("medium").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::REIBAI)).unwrap(),
+                ),
+                (
+                    ("great-medium").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::REIBAI)).unwrap(),
+                ),
+                (
+                    ("knight").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::KISHI)).unwrap(),
+                ),
+                (
+                    ("nyurou").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::NYUROU)).unwrap(),
+                ),
+                (
+                    ("baker").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::PANYA)).unwrap(),
+                ),
+                (
+                    ("maasai").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::MASAI)).unwrap(),
+                ),
+                (
+                    ("werewolf").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::JINROU)).unwrap(),
+                ),
+                (
+                    ("big-wolf").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::JINROU)).unwrap(),
+                ),
+                (
+                    ("madman").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::KYOJIN)).unwrap(),
+                ),
+                (
+                    ("fanatic").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::KYOJIN)).unwrap(),
+                ),
+                (
+                    ("hage").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::HAGE)).unwrap(),
+                ),
+                (
+                    ("menhera").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::MENHERA)).unwrap(),
+                ),
+                (
+                    ("yandere").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::MENHERA)).unwrap(),
+                ),
+                (
+                    ("agomuni-cannon").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::AGOMUNIMUNI)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub const _CAST: &[(&str, &str, &str, &str, &str)] = &[("villager", "一般通過あごむに", "村人陣営", "空気。", "N"), ("tough-muni", "タフむに", "村人陣営", "殺された時に最後の一撃で相手を道連れにする根性の一般通過。", "N"), ("nyurou", "入狼", "村人陣営", "人狼のような名前の村人。占われると黒判定が出る不幸なやつ。", "N"), ("baker", "パン屋", "村人陣営", "生きていれば朝にパンを配る。飯を食え。", "N"), ("marble-breaker", "ビー玉ブレイカー", "村人陣営", "占い師の判定が30%の確率でひっくり返る。", "N"), ("netizen", "ネット民", "村人陣営", "一般の役職と違い夜に発言でき昼に発言できない。", "N"), ("aho", "アホ", "村人陣営", "役職効果はなく村人陣営。占うと白判定となる。表示上はメンヘラ、ハゲ、狂人のいずれかに偽装されている。", "N"), ("slave", "奴隷", "村人陣営", "貴族とセットで発生。貴族が死ぬと代わりに死ぬ。貴族が誰か分かる。", "N"), ("seer", "占い師", "村人陣営", "毎晩1人を占える。安物のビー玉を使って白か黒かを見抜く。", "R"), ("medium", "霊媒師", "村人陣営", "昨日追放された者が白か黒か分かる。占い師とは商売敵なので中が悪い。", "R"), ("knight", "騎士", "村人陣営", "毎晩1人をつまようじで守る。自分は守れない不器用なやつ。", "R"), ("maasai", "マサイ族", "村人陣営", "夜に1人を観察する。もし対象が人狼なら襲撃を50%で回避する準備を整える。真偽は誰にもわからない。", "R"), ("madman", "狂人", "人狼陣営", "人狼の味方をする人間。人狼が誰かは知らないが、とにかく場を乱す。", "R"), ("hage", "ハゲ", "第三者陣営", "追放されたら勝利。髪の毛が観測できないバグのせいで目立ちすぎる。", "R"), ("noble", "貴族", "村人陣営", "奴隷とセットで発生。死亡判定を自動的に奴隷に肩代わりさせることができる（奴隷が存在する場合）。奴隷が誰か分かる。", "R"), ("lovers", "リア充", "村人陣営", "2人1組で存在し、お互いが誰かを知っている。片方が死ぬともう片方も道連れになる。実は片方が不倫しているが見た目が同じにしか見えないのでどちらかかは分からない", "R"), ("chairman", "議長", "村人陣営", "会議中に『スキップ』で議論を即終了→通常投票へ。ゲーム中一回だけ『強制投票』と発言すると議長専用の投票箱が設置され、議長が直接追放対象を選べる。", "R"), ("party-person", "陽キャ", "村人陣営", "毎晩1人をℳ𝓎𝒽ℴ𝓂ℯに連れ込む。相手が人狼/デカ狼なら陽キャが死ぬ。相手がメンヘラなら2人ともリア充に変化。それ以外は酔い潰してそのプレイヤーの夜のアクションをキャンセルする。", "R"), ("great-medium", "大霊媒師", "村人陣営", "霊媒師の上位職。追放者の白黒を自動通知に加え、夜に死者ならば誰でも調べられ役職まで判明する。", "SR"), ("trapper", "罠師", "村人陣営", "騎士の上位職。対象を守るだけでなく、狼が守った対象を襲撃した場合にその狼を返り討ちにする。", "SR"), ("big-wolf", "デカ狼", "人狼陣営", "占い師を賄賂で黙らせる人狼。占い師に白判定を出させる。霊媒師には黒と出る。", "SR"), ("fanatic", "狂信者", "人狼陣営", "人狼とデカ狼が誰かを知っている熱狂的なファン。人狼陣営の参謀。", "SR"), ("musician", "ミュージシャン", "村人陣営", "陽キャの発展職。ゲーム中1度だけ夜にパーティを開催してランダムに4人を招待できる。招待者は殺されなくなり夜のアクションもキャンセル。ただし人狼/デカ狼が混じっていた場合30%で招待者の中の非狼陣営が1人死亡。", "SR"), ("wankoro", "ワンころ", "第三者陣営", "最初に飼い主を決める。飼い主が死ぬかいない場合は野良化して人狼になる。占うと黒判定が出る。", "SR"), ("bat-muni", "コウモリむに", "第三者陣営", "ハゲの上位職。ただし最後まで生き残れば追加勝利できる。", "SR"), ("mokumoku", "もくもく", "第三者陣営", "ビー玉ブレイカーの発展職。3フェーズ全員の役職構成が非公開になる。死ぬと即時に役職構成が公開される。夜の行動ログももくもくになる", "SR"), ("werewolf", "人狼", "人狼陣営", "村人を食べる。仲間同士は誰が人狼か知っている。", "SSR"), ("menhera", "メンヘラ", "第三者陣営", "自分に関与した（占う、守る、食べる）者を物理的に消去する。占うと黒判定が出る。", "SSR"), ("yandere", "ヤンデレ", "人狼陣営", "メンヘラの発展職、人狼1人をランダムに選びその人狼に夜干渉した人間を殺す。", "SSR"), ("agomuni-cannon", "あごむに破道砲", "第三者陣営", "自爆して対象を道連れにする。さらにもう1人も誤発で巻き込む。（※3日目の夜以降に使用可能）", "SSR")];
 
 pub fn __data_CHARACTER_BY_ID() -> &'static HashMap<Value, Value> {
@@ -1402,76 +1478,6 @@ pub fn default_path() -> PathBuf {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _EMOJI_BY_ID = serde_json::Value::Object(
-            vec![
-                (
-                    ("villager").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::AGOMUNI)).unwrap(),
-                ),
-                (
-                    ("seer").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::URANAI)).unwrap(),
-                ),
-                (
-                    ("medium").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::REIBAI)).unwrap(),
-                ),
-                (
-                    ("great-medium").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::REIBAI)).unwrap(),
-                ),
-                (
-                    ("knight").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::KISHI)).unwrap(),
-                ),
-                (
-                    ("nyurou").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::NYUROU)).unwrap(),
-                ),
-                (
-                    ("baker").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::PANYA)).unwrap(),
-                ),
-                (
-                    ("maasai").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::MASAI)).unwrap(),
-                ),
-                (
-                    ("werewolf").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::JINROU)).unwrap(),
-                ),
-                (
-                    ("big-wolf").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::JINROU)).unwrap(),
-                ),
-                (
-                    ("madman").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::KYOJIN)).unwrap(),
-                ),
-                (
-                    ("fanatic").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::KYOJIN)).unwrap(),
-                ),
-                (
-                    ("hage").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::HAGE)).unwrap(),
-                ),
-                (
-                    ("menhera").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::MENHERA)).unwrap(),
-                ),
-                (
-                    ("yandere").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::MENHERA)).unwrap(),
-                ),
-                (
-                    ("agomuni-cannon").to_string(),
-                    serde_json::to_value(&(crate::core::support::emojis::AGOMUNIMUNI)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
         let mut CHARACTERS: Vec<Value> = (_CAST)
             .iter()
             .cloned()
@@ -1495,7 +1501,8 @@ pub fn main() {
                         ),
                         (
                             ("emoji").to_string(),
-                            serde_json::to_value(&(__get_str(&_EMOJI_BY_ID, char_id, ""))).unwrap(),
+                            serde_json::to_value(&(__get_str(&__data__EMOJI_BY_ID(), char_id, "")))
+                                .unwrap(),
                         ),
                     ]
                     .into_iter()

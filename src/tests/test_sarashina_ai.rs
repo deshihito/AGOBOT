@@ -2070,7 +2070,18 @@ impl FakeHttp {
     }
 }
 
-// UNIMPLEMENTED: function `form_fields` has unannotated parameter(s): form (tests/test_sarashina_ai.py:82:0)
+pub fn form_fields(form: &Value) -> Value {
+    let mut out = serde_json::Value::Object(vec![].into_iter().collect());
+    for (headers, _meta, value) in form._fields {
+        let mut name = headers["name"];
+        if headers.contains(&"filename") {
+            out[name] = serde_json::to_value(&((value, headers["filename"]))).unwrap();
+        } else {
+            out[name] = serde_json::to_value(&(value)).unwrap();
+        }
+    }
+    out
+}
 
 #[derive(Clone, Debug)]
 pub struct SarashinaTestCase {}
@@ -2095,7 +2106,12 @@ impl SarashinaTestCase {
                 }
             };
         }
-        sarashina._key_cooldown_until.clear();
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&self) {
         for (name, value) in self._saved_env.iter() {
@@ -2114,7 +2130,12 @@ impl SarashinaTestCase {
                 std::env::set_var(&name, &value);
             }
         }
-        sarashina._key_cooldown_until.clear();
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn set_env(&self, kwargs: HashMap<String, Value>) {
         for (name, value) in kwargs.iter() {
@@ -2178,15 +2199,16 @@ impl VoiceCatalogTests {
     }
     pub fn test_57_voices_and_default(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((sarashina.VOICES).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::ai::sarashina::__data_VOICES()).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((57) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((sarashina
-                    .VOICES
+                ((crate::core::general::ai::sarashina::__data_VOICES()
                     .iter()
                     .cloned()
                     .collect::<std::collections::HashSet<_>>())
@@ -2197,14 +2219,24 @@ impl VoiceCatalogTests {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((sarashina.DEFAULT_VOICE).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::general::ai::sarashina::__data_DEFAULT_VOICE()).to_string(),
+            ),
             __XlatePyVal::Str(("aiku").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&sarashina.VOICES, 0 as i64)).to_string()),
-            __XlatePyVal::Str((sarashina.DEFAULT_VOICE).to_string()),
+            __XlatePyVal::Str(
+                (__xlate_index(
+                    &crate::core::general::ai::sarashina::__data_VOICES(),
+                    0 as i64,
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::general::ai::sarashina::__data_DEFAULT_VOICE()).to_string(),
+            ),
             self.__base.long_message,
             None,
         );

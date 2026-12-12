@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta_rich_content.py",
  "from": "python",
  "to": "rust",
- "total": 146,
- "full": 113,
- "partial": 13,
+ "total": 195,
+ "full": 149,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_rich_content.py:21:0",
@@ -17,24 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.rta.detect` has unresolved symbol(s): detect_event"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): author_id, embeds, components, content"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_embed` has unannotated parameter(s): description, fields"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:63:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `text_display` has unannotated parameter(s): text"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:76:16",
@@ -151,6 +133,102 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `MESSAGE_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:34:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_message` inferred from same-module call sites/defaults: author_id: i64, embeds: Vec<__XlateNamespace>, components: Vec<__XlateNamespace>, content: String"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:34:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:35:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:37:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:38:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:39:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:42:29",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:44:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:54:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_embed` inferred from same-module call sites/defaults: description: Option<String>, fields: ((String, String), (String, String))"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:54:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_embed` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:55:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:59:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:59:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:63:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `text_display` inferred from same-module call sites/defaults: text: String"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:63:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `text_display` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:64:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:67:0",

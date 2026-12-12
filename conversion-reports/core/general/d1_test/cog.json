@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 96,
- "full": 83,
+ "full": 84,
  "partial": 2,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/general/d1_test/cog.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
    "src": "core/general/d1_test/cog.py:29:12",

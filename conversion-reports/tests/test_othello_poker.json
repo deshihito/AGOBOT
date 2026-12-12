@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 351,
- "full": 289,
- "partial": 16,
+ "full": 288,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_othello_poker.py:11:0",
@@ -301,6 +301,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_othello_poker.py:7:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_othello_poker.py:14:0",

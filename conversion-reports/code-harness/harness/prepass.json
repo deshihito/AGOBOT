@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 417,
- "full": 372,
+ "full": 373,
  "partial": 24,
  "unsupported": [
-  {
-   "src": "code-harness/harness/prepass.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tools` has unresolved symbol(s): SKIP_DIRS"
-  },
   {
    "src": "code-harness/harness/prepass.py:27:4",
    "node": "Try",

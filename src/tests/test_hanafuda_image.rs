@@ -2666,7 +2666,7 @@ pub use crate::core::game::koikoi::koikoi::KoikoiMatch;
 
 // UNIMPLEMENTED: return type of `card_pixel` cannot be determined uniquely from its return statements (tests/test_hanafuda_image.py:29:0)
 
-// UNIMPLEMENTED: function `by_tag` has unannotated parameter(s): tag (tests/test_hanafuda_image.py:36:0)
+// UNIMPLEMENTED: return type of `by_tag` cannot be determined uniquely from its return statements (tests/test_hanafuda_image.py:36:0)
 
 pub struct HanafudaRenderTest {
     pub __base: __XlateTestCase,
@@ -2835,16 +2835,24 @@ impl HanafudaRenderTest {
         );
     }
     pub fn test_tanzaku_strip_colors(&mut self) {
-        let (mut r, mut g, mut b) =
-            card_pixel(render_hanafuda(by_tag("redtan"), 88), 0.125, 0.3, 88);
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        let (mut r, mut g, mut b) = card_pixel(
+            render_hanafuda(by_tag("redtan".to_string()), 88),
+            0.125,
+            0.3,
+            88,
         );
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
-        let (mut r, mut g, mut b) =
-            card_pixel(render_hanafuda(by_tag("bluetan"), 88), 0.125, 0.3, 88);
+        todo!(
+            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        );
+        let (mut r, mut g, mut b) = card_pixel(
+            render_hanafuda(by_tag("bluetan".to_string()), 88),
+            0.125,
+            0.3,
+            88,
+        );
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );

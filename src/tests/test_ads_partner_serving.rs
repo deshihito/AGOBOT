@@ -2539,16 +2539,42 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core` resolved via crate::
+
+pub fn __data_NOW() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(2026, 11, 10, 0, 0, 0, 0, Some(__XlateTimezone::utc()))
+    })
+}
 
 pub fn __data_FUTURE() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ((NOW) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))).isoformat())
+    DATA.get_or_init(|| {
+        ((__data_NOW()) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))).isoformat()
+    })
 }
 
 pub fn __data_PAST() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ((NOW) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))).isoformat())
+    DATA.get_or_init(|| {
+        ((__data_NOW()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))).isoformat()
+    })
 }
 
 pub const REGISTRY: &[(&str, &[(&str, &str)])] =
@@ -2637,18 +2663,37 @@ impl AdsStateMixin {
     }
     pub fn setUp(&self) {
         self._old = (
-            ads._slot_counter,
-            ads._house_counter,
-            ads._partner_counter,
-            ads._partner_creatives,
-            ads._partner_loaded_at,
-            ads._kv_factory,
+            crate::core::ads::__data__slot_counter(),
+            crate::core::ads::__data__house_counter(),
+            crate::core::ads::__data__partner_counter(),
+            crate::core::ads::__global__partner_creatives()
+                .lock()
+                .unwrap()
+                .clone(),
+            crate::core::ads::__global__partner_loaded_at()
+                .lock()
+                .unwrap()
+                .clone(),
+            crate::core::ads::__global__kv_factory()
+                .lock()
+                .unwrap()
+                .clone(),
         );
-        ads._slot_counter = __XlateCount::new(0, 1);
-        ads._house_counter = __XlateCount::new(0, 1);
-        ads._partner_counter = __XlateCount::new(0, 1);
-        ads._partner_creatives = vec![];
-        ads._partner_loaded_at = ads.time.monotonic();
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:69:8)
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:71:8)
+        {
+            let __v = vec![];
+            *crate::core::ads::__global__partner_creatives()
+                .lock()
+                .unwrap() = __v;
+        }
+        {
+            let __v = ads.time.monotonic();
+            *crate::core::ads::__global__partner_loaded_at()
+                .lock()
+                .unwrap() = __v;
+        }
         self.addCleanup(self._restore);
     }
     pub fn _restore(&self) {
@@ -3012,19 +3057,10 @@ impl RecordFilterTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(
@@ -3057,7 +3093,6 @@ pub fn main() {
                 }
             };
         }
-        let mut NOW = __XlateDatetime::new(2026, 11, 10, 0, 0, 0, 0, Some(__XlateTimezone::utc()));
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

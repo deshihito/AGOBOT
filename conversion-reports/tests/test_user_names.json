@@ -2,9 +2,9 @@
  "source": "tests/test_user_names.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 171,
- "partial": 4,
+ "total": 178,
+ "full": 168,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_user_names.py:7:0",

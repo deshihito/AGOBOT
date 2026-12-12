@@ -5012,11 +5012,22 @@ fn __xlate_assert_count_eq(
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (tests/test_prison_jailbreak.py:22:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 6, 12, 0, 0, 0, Some(JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            11,
+            6,
+            12,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 #[derive(Debug)]
@@ -5710,7 +5721,7 @@ impl JailbreakPanelTest {
             30,
             0.0,
             "",
-            __XlateDatetime::now(Some(JST)),
+            __XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())),
         );
         message = __xlate_block_on(cog.attempt_jailbreak(1));
         __xlate_assert_in(
@@ -5742,7 +5753,7 @@ impl JailbreakPanelTest {
             30,
             0.0,
             "",
-            __XlateDatetime::now(Some(JST)),
+            __XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())),
         );
         let mut message = __xlate_block_on(cog.attempt_jailbreak(1));
         __xlate_assert_in(

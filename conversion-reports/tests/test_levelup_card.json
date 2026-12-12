@@ -2,8 +2,8 @@
  "source": "tests/test_levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 275,
- "full": 258,
+ "total": 273,
+ "full": 256,
  "partial": 11,
  "unsupported": [
   {

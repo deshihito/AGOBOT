@@ -1162,6 +1162,69 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2886,6 +2949,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_server_analytics.py:14:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_server_analytics.py:20:0)
 
 // project import `core.support.server_analytics` resolved via crate::
@@ -2915,9 +2993,14 @@ pub fn __data_TUE_00_JST() -> &'static __XlateDatetime {
     })
 }
 
-// UNIMPLEMENTED: function `make_user` has unannotated parameter(s): user_id, bot (tests/test_server_analytics.py:35:0)
+pub fn make_user(user_id: i64, bot: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+        ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+    ])
+}
 
-// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, mentions, content, created_at (tests/test_server_analytics.py:39:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): msg_type, created_at (tests/test_server_analytics.py:39:0)
 
 pub struct ExtractEmojisTest {
     pub __base: __XlateTestCase,
@@ -3574,7 +3657,6 @@ impl RegistrationTest {
     }
     pub fn test_action_registered_and_ai_excluded(&mut self) {
         use crate::core::general::action_registry::default_registry;
-        // UNIMPLEMENTED: project import `core.general.action_registry` has unresolved symbol(s): SUPPORT_AI_EXCLUDED_VALUES (tests/test_server_analytics.py:435:8)
         let mut spec = default_registry().get("support:server_analytics".to_string(), { None });
         {
             let __v = match &(spec) {
@@ -3591,7 +3673,17 @@ impl RegistrationTest {
                 );
             }
         };
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("server_analytics").to_string()),
+            __XlatePyVal::Set(
+                (crate::core::general::action_registry::__data_SUPPORT_AI_EXCLUDED_VALUES())
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_genre_membership(&mut self) {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_server_analytics.py:444:8)
@@ -3609,19 +3701,10 @@ impl RegistrationTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

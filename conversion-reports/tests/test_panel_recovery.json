@@ -2,9 +2,9 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 665,
- "full": 532,
- "partial": 67,
+ "total": 693,
+ "full": 554,
+ "partial": 75,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
@@ -214,7 +214,7 @@
    "src": "tests/test_panel_recovery.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_interaction` has unannotated parameter(s): custom_id, done, type_"
+   "reason": "function `make_interaction` has unannotated parameter(s): custom_id, type_"
   },
   {
    "src": "tests/test_panel_recovery.py:196:0",
@@ -233,18 +233,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeResponse is not supported in v1"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:305:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_store_interaction` has unannotated parameter(s): custom_id, response"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:316:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `live_view` has unannotated parameter(s): finished"
   },
   {
    "src": "tests/test_panel_recovery.py:322:8",
@@ -529,6 +517,54 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `catalog` inferred as `Option<Value>`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:305:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_store_interaction` inferred from same-module call sites/defaults: custom_id: String, response: Option<RaisingResponse>"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:305:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_store_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:306:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:309:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:312:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:316:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `live_view` inferred from same-module call sites/defaults: finished: bool"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:316:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `live_view` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:317:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_panel_recovery.py:325:20",

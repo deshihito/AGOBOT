@@ -16,7 +16,7 @@
    "src": "core/general/exp/levelup.py:11:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_levelup_settings` has unannotated parameter(s): store"
+   "reason": "function get_levelup_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/exp/levelup.py:110:12",
@@ -52,7 +52,7 @@
    "src": "core/general/exp/levelup.py:178:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): d, xy, text, font, fill"
+   "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): xy, font, fill"
   },
   {
    "src": "core/general/exp/levelup.py:258:10",

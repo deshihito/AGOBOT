@@ -22,7 +22,7 @@
    "src": "tests/test_disboard_rta_sabacha.py:12:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): author_id, description, footer, fields, user_id"
+   "reason": "function `make_message` has unannotated parameter(s): author_id, description"
   },
   {
    "src": "tests/test_disboard_rta_sabacha.py:42:16",

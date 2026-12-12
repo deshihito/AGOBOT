@@ -2223,8 +2223,7 @@ impl CoinHelpTest {
         __errs
     }
     pub fn test_coin_category_covers_current_money_features(&mut self) {
-        let mut category = command_meta
-            .CATEGORIES
+        let mut category = crate::core::help::help::command_meta::__data_CATEGORIES()
             .iter()
             .cloned()
             .filter(|c| {

@@ -2438,6 +2438,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.vc` resolved via crate::
 
 // project import `core.vc.globalvc` resolved via crate::
@@ -2508,16 +2523,26 @@ impl EnsureOfficialRoomsTest {
         crate::core::vc::voice_restore::reset_store(
             std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.tmp.cleanup();
     }
     pub fn test_table_covers_all_locales(&mut self) {
         __xlate_assert_eq(
             __xlate_py_set_of(__XlatePyVal::Dict(
-                (rooms_mod.OFFICIAL_ROOMS)
+                (crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS())
                     .iter()
                     .map(|(__pyk_3, __pyv_4)| {
                         (__XlatePyVal::Str((__pyk_3).to_string()), {
@@ -2556,14 +2581,24 @@ impl EnsureOfficialRoomsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((rooms_mod.ROOMS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .len() as i64) as i128,
+            ),
             __XlatePyVal::Int((2 * ((LOCALE_LABELS).len() as i64)) as i128),
             self.__base.long_message,
             None,
         );
-        for (code, (theme_name, _td, free_name, _fd)) in rooms_mod.OFFICIAL_ROOMS.iter() {
-            let mut theme_room = rooms_mod
-                .ROOMS
+        for (code, (theme_name, _td, free_name, _fd)) in
+            crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter()
+        {
+            let mut theme_room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get(&theme_name)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name)))
                 .clone();
@@ -2594,8 +2629,10 @@ impl EnsureOfficialRoomsTest {
                 self.__base.long_message,
                 None,
             );
-            let mut free_room = rooms_mod
-                .ROOMS
+            let mut free_room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get(&free_name)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name)))
                 .clone();
@@ -2638,15 +2675,20 @@ impl EnsureOfficialRoomsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((rooms_mod.ROOMS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .len() as i64) as i128,
+            ),
             __XlatePyVal::Int(((first).len() as i64) as i128),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_existing_room_is_not_overwritten(&mut self) {
-        let mut theme_name = (rooms_mod
-            .OFFICIAL_ROOMS
+        let mut theme_name = (crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS()
             .get("ja")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
             .clone())
@@ -2669,7 +2711,14 @@ impl EnsureOfficialRoomsTest {
             false,
             "".to_string(),
         );
-        rooms_mod.ROOMS.insert(theme_name, custom);
+        {
+            let __k = theme_name;
+            let __v = custom;
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         let mut created = crate::core::vc::globalvc::rooms::ensure_official_rooms();
         __xlate_assert_not_in(
             __XlatePyVal::Str((theme_name).to_string()),
@@ -2684,7 +2733,13 @@ impl EnsureOfficialRoomsTest {
         );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __XlatePyVal::Int(((rooms_mod.ROOMS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .len() as i64) as i128,
+            ),
             __XlatePyVal::Int((2 * ((LOCALE_LABELS).len() as i64)) as i128),
             self.__base.long_message,
             None,
@@ -2700,19 +2755,31 @@ impl EnsureOfficialRoomsTest {
             self.__base.long_message,
             None,
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         crate::core::vc::globalvc::rooms::_load_rooms();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((rooms_mod.ROOMS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .len() as i64) as i128,
+            ),
             __XlatePyVal::Int((2 * ((LOCALE_LABELS).len() as i64)) as i128),
             self.__base.long_message,
             None,
         );
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get(
-                &(rooms_mod
-                    .OFFICIAL_ROOMS
+                &(crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS()
                     .get("en")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                     .clone())
@@ -2723,8 +2790,7 @@ impl EnsureOfficialRoomsTest {
                     "KeyError",
                     format!(
                         "{:?}",
-                        (rooms_mod
-                            .OFFICIAL_ROOMS
+                        (crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS()
                             .get("en")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                             .clone())
@@ -2753,11 +2819,15 @@ impl EnsureOfficialRoomsTest {
     pub fn test_rotation_assigns_theme_only_to_auto_rooms(&mut self) {
         crate::core::vc::globalvc::rooms::ensure_official_rooms();
         crate::core::vc::globalvc::rooms::rotate_room_themes(());
-        for (code, (theme_name, _td, free_name, _fd)) in rooms_mod.OFFICIAL_ROOMS.iter() {
+        for (code, (theme_name, _td, free_name, _fd)) in
+            crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter()
+        {
             __xlate_assert_ne(
                 __XlatePyVal::Str(
-                    (rooms_mod
-                        .ROOMS
+                    (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                        .lock()
+                        .unwrap()
+                        .clone()
                         .get(&theme_name)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name)))
                         .clone()
@@ -2770,8 +2840,10 @@ impl EnsureOfficialRoomsTest {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (rooms_mod
-                        .ROOMS
+                    (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                        .lock()
+                        .unwrap()
+                        .clone()
                         .get(&free_name)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name)))
                         .clone()
@@ -2789,19 +2861,10 @@ impl EnsureOfficialRoomsTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

@@ -2,9 +2,9 @@
  "source": "tests/test_circulation.py",
  "from": "python",
  "to": "rust",
- "total": 2319,
- "full": 2157,
- "partial": 129,
+ "total": 2326,
+ "full": 2161,
+ "partial": 133,
  "unsupported": [
   {
    "src": "tests/test_circulation.py:33:0",
@@ -17,12 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from random.Random is not supported in v1"
-  },
-  {
-   "src": "tests/test_circulation.py:51:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_write_state` has unannotated parameter(s): payload"
   },
   {
    "src": "tests/test_circulation.py:69:4",
@@ -253,6 +247,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_circulation.py:51:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_write_state` inferred from same-module call sites/defaults: payload: Value"
   },
   {
    "src": "tests/test_circulation.py:61:0",

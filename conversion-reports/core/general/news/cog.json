@@ -2,8 +2,8 @@
  "source": "core/general/news/cog.py",
  "from": "python",
  "to": "rust",
- "total": 156,
- "full": 133,
+ "total": 154,
+ "full": 132,
  "partial": 7,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/general/news/cog.py:38:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `feeds` has unresolved symbol(s): TOPICS"
   },
   {
    "src": "core/general/news/cog.py:60:25",

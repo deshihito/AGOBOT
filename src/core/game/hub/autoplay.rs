@@ -1149,10 +1149,15 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     })
 }
 
-// UNIMPLEMENTED: function `_ask_d1` has unannotated parameter(s): payload (core/game/hub/autoplay.py:113:0)
+pub async fn _ask_d1(payload: &Value, timeout: f64) -> Value {
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/game/hub/autoplay.py:114:4)
+}
 
 pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
-    if callable(fallback) {
+    if {
+        let _ = &fallback;
+        false
+    } {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_4: Option<Value> = None;

@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_textlink_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 177,
- "full": 147,
- "partial": 17,
+ "total": 175,
+ "full": 132,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_gvc_textlink_persistence.py:14:0",
@@ -25,46 +25,10 @@
    "reason": "method `delete` has unannotated parameter `reason`"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:43:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_channel` has unannotated parameter(s): channel_id, guild_id"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:51:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_bot` has unannotated parameter(s): channels"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:61:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:64:8",
+   "src": "tests/test_gvc_textlink_persistence.py:53:64",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:69:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:70:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:79:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:83:15",
@@ -117,10 +81,58 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_gvc_textlink_persistence.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_gvc_textlink_persistence.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:43:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_channel` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:43:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_channel` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:44:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:46:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:51:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_bot` inferred from same-module call sites/defaults: channels: Option<HashMap<i64, __XlateNamespace>>"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:51:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_bot` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:53:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:58:19",

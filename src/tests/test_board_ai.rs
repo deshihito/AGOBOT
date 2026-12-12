@@ -2026,9 +2026,10 @@ pub use crate::core::game::shogi::cog::PAGE_NEXT_VALUE;
 pub use crate::core::game::shogi::cog::PAGE_PREV_VALUE;
 // UNIMPLEMENTED: project import `core.game.shogi.cog` has unresolved symbol(s): choose_ai_move, paginate_labels (tests/test_board_ai.py:8:0)
 
+pub use crate::core::game::shogi::shogi_engine::Color;
 pub use crate::core::game::shogi::shogi_engine::Piece;
+pub use crate::core::game::shogi::shogi_engine::PieceType;
 pub use crate::core::game::shogi::shogi_engine::ShogiGame;
-// UNIMPLEMENTED: project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType (tests/test_board_ai.py:9:0)
 
 pub struct BoardAiTest {
     pub __base: __XlateTestCase,
@@ -2130,28 +2131,42 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (game, promote, drop_type, move, dest, source) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (drop_type, move, dest, game, source, promote) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
         let mut renderer = ShogiRenderer();
-        for color in (Color.SENTE, Color.GOTE) {
-            for piece_type in (
-                PieceType.PAWN,
-                PieceType.LANCE,
-                PieceType.KNIGHT,
-                PieceType.SILVER,
-                PieceType.BISHOP,
-                PieceType.ROOK,
-            ) {
+        for color in {
+            let __t = ((Color::SENTE, Color::GOTE));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            for piece_type in {
+                let __t = ((
+                    PieceType::PAWN,
+                    PieceType::LANCE,
+                    PieceType::KNIGHT,
+                    PieceType::SILVER,
+                    PieceType::BISHOP,
+                    PieceType::ROOK,
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                ]
+                .into_iter()
+            } {
                 // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (image) escape into enclosing scope (tests/test_board_ai.py:41:16)
             }
         }
     }
     pub fn test_shogi_promoted_piece_does_not_reuse_unpromoted_image_cache(&mut self) {
         let mut renderer = ShogiRenderer();
-        let mut plain = renderer._piece_img(Piece::new(PieceType.PAWN, Color.SENTE, false));
-        let mut promoted = renderer._piece_img(Piece::new(PieceType.PAWN, Color.SENTE, true));
+        let mut plain = renderer._piece_img(Piece::new(PieceType::PAWN, Color::SENTE, false));
+        let mut promoted = renderer._piece_img(Piece::new(PieceType::PAWN, Color::SENTE, true));
         todo!(
             "UNIMPLEMENTED: assertIsNot: argument type cannot be proven for assertion comparison"
         );
@@ -2169,20 +2184,21 @@ impl BoardAiTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        game.board[3 as usize][3 as usize] = Piece::new(PieceType.PAWN, Color.SENTE, false);
+        game.board[3 as usize][3 as usize] = Piece::new(PieceType::PAWN, Color::SENTE, false);
         __xlate_assert_true(
             __XlatePyVal::Bool((game.make_move((3, 3), (2, 3), true, { None }))),
             self.__base.long_message,
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        game.turn = Color.SENTE;
-        (game.hands)
-            .get((Color.SENTE) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()[PieceType.ROOK] = serde_json::to_value(&(1)).unwrap();
+        game.turn = Color::SENTE;
+        game.hands
+            .get(&Color::SENTE)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", Color::SENTE)))
+            .clone()
+            .insert(PieceType::ROOK, 1);
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.make_move((), (4, 4), false, PieceType.ROOK))),
+            __XlatePyVal::Bool((game.make_move((), (4, 4), false, Some(PieceType::ROOK)))),
             self.__base.long_message,
             None,
         );
@@ -2190,18 +2206,15 @@ impl BoardAiTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __xlate_py_from_json(
-                &(((game.hands)
-                    .get((Color.SENTE) as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone())
-                .get((PieceType.ROOK) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
-                .clone()),
+            __XlatePyVal::Int(
+                (game
+                    .hands
+                    .get(&Color::SENTE)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", Color::SENTE)))
+                    .clone()
+                    .get(&PieceType::ROOK)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", PieceType::ROOK)))
+                    .clone()) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -2210,9 +2223,9 @@ impl BoardAiTest {
     }
     pub fn test_shogi_rejects_a_move_that_leaves_own_king_in_check(&mut self) {
         let mut game = self.empty_shogi();
-        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
-        game.board[7 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.SENTE, false);
-        game.board[0 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
+        game.board[7 as usize][4 as usize] = Piece::new(PieceType::ROOK, Color::SENTE, false);
+        game.board[0 as usize][4 as usize] = Piece::new(PieceType::ROOK, Color::GOTE, false);
         __xlate_assert_false(
             __XlatePyVal::Bool((game.make_move((7, 4), (7, 3), false, { None }))),
             self.__base.long_message,
@@ -2234,10 +2247,10 @@ impl BoardAiTest {
     }
     pub fn test_shogi_legal_destinations_exclude_check_leaving_moves(&mut self) {
         let mut game = self.empty_shogi();
-        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
-        game.board[7 as usize][4 as usize] = Piece::new(PieceType.BISHOP, Color.SENTE, false);
-        game.board[0 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
-        game.board[0 as usize][0 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
+        game.board[7 as usize][4 as usize] = Piece::new(PieceType::BISHOP, Color::SENTE, false);
+        game.board[0 as usize][4 as usize] = Piece::new(PieceType::ROOK, Color::GOTE, false);
+        game.board[0 as usize][0 as usize] = Piece::new(PieceType::KING, Color::GOTE, false);
         __xlate_assert_in(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int((7) as i128),
@@ -2277,7 +2290,7 @@ impl BoardAiTest {
             self.__base.long_message,
             None,
         );
-        game.board[7 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.SENTE, false);
+        game.board[7 as usize][4 as usize] = Piece::new(PieceType::ROOK, Color::SENTE, false);
         let mut destinations = game.legal_destinations(7, 4);
         __xlate_assert_in(
             __XlatePyVal::Tuple(vec![
@@ -2310,9 +2323,9 @@ impl BoardAiTest {
     }
     pub fn test_shogi_ai_candidates_include_promote_and_non_promote(&mut self) {
         let mut game = self.empty_shogi();
-        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
-        game.board[0 as usize][0 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
-        game.board[3 as usize][3 as usize] = Piece::new(PieceType.PAWN, Color.SENTE, false);
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
+        game.board[0 as usize][0 as usize] = Piece::new(PieceType::KING, Color::GOTE, false);
+        game.board[3 as usize][3 as usize] = Piece::new(PieceType::PAWN, Color::SENTE, false);
         let mut candidates = _shogi_candidates(game);
         __xlate_assert_in(
             __XlatePyVal::Tuple(vec![
@@ -2364,17 +2377,17 @@ impl BoardAiTest {
     }
     pub fn test_shogi_detects_checkmate(&mut self) {
         let mut game = self.empty_shogi();
-        game.board[8 as usize][8 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
-        game.board[0 as usize][8 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
-        game.board[8 as usize][0 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
-        game.board[6 as usize][6 as usize] = Piece::new(PieceType.BISHOP, Color.GOTE, false);
+        game.board[8 as usize][8 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
+        game.board[0 as usize][8 as usize] = Piece::new(PieceType::ROOK, Color::GOTE, false);
+        game.board[8 as usize][0 as usize] = Piece::new(PieceType::ROOK, Color::GOTE, false);
+        game.board[6 as usize][6 as usize] = Piece::new(PieceType::BISHOP, Color::GOTE, false);
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.is_in_check(Color.SENTE))),
+            __XlatePyVal::Bool((game.is_in_check(Color::SENTE))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.is_checkmate(Color.SENTE, true))),
+            __XlatePyVal::Bool((game.is_checkmate(Some(Color::SENTE), true))),
             self.__base.long_message,
             None,
         );
@@ -2688,7 +2701,7 @@ impl ShogiMoveFlowTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:209:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:210:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:211:8)
-        game.turn = Color.SENTE;
+        game.turn = Color::SENTE;
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
         (cog.handle_select(
@@ -2815,18 +2828,19 @@ impl ShogiPaginationTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
-        game.board[0 as usize][4 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
-        (game.hands)
-            .get((Color.SENTE) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()[PieceType.ROOK] = serde_json::to_value(&(1)).unwrap();
-        game.turn = Color.SENTE;
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
+        game.board[0 as usize][4 as usize] = Piece::new(PieceType::KING, Color::GOTE, false);
+        game.hands
+            .get(&Color::SENTE)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", Color::SENTE)))
+            .clone()
+            .insert(PieceType::ROOK, 1);
+        game.turn = Color::SENTE;
         game
     }
     pub fn test_drop_destinations_are_all_reachable_across_pages(&mut self) {
         let mut game = self.drop_setup();
-        let mut drops = game.get_drop_squares(PieceType.ROOK);
+        let mut drops = game.get_drop_squares(PieceType::ROOK);
         __xlate_assert_cmp(
             __XlatePyVal::Int(((drops).len() as i64) as i128),
             __XlatePyVal::Int((25) as i128),
@@ -2996,10 +3010,10 @@ impl ShogiPageTurnTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:280:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:281:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:282:8)
-        game.turn = Color.SENTE;
+        game.turn = Color::SENTE;
         session.state = "select_drop_dest".to_string();
-        session.selected_drop = PieceType.ROOK;
-        let mut drops = game.get_drop_squares(PieceType.ROOK);
+        session.selected_drop = PieceType::ROOK;
+        let mut drops = game.get_drop_squares(PieceType::ROOK);
         let mut labels = make_labels(drops);
         #[derive(Clone, Debug)]
         pub struct Response {}

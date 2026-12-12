@@ -2,9 +2,9 @@
  "source": "tests/test_clan.py",
  "from": "python",
  "to": "rust",
- "total": 417,
- "full": 385,
- "partial": 27,
+ "total": 414,
+ "full": 380,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_clan.py:21:4",

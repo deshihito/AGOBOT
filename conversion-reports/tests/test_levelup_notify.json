@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 591,
- "full": 507,
- "partial": 33,
+ "total": 620,
+ "full": 528,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:17:0",
@@ -37,16 +37,16 @@
    "reason": "method `update` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_levelup_notify.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_channel` has unannotated parameter(s): cid, view, send, attach"
+   "src": "tests/test_levelup_notify.py:64:13",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_levelup_notify.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_guild` has unannotated parameter(s): channels"
+   "src": "tests/test_levelup_notify.py:73:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_levelup_notify.py:81:0",
@@ -331,6 +331,54 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:53:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_channel` inferred from same-module call sites/defaults: cid: i64, view: bool, send: bool, attach: bool"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:53:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_channel` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:54:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:60:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:68:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_guild` inferred from same-module call sites/defaults: channels: Option<HashMap<i64, __XlateNamespace>>"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:68:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_guild` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:70:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:72:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_levelup_notify.py:77:0",

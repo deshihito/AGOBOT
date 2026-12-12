@@ -670,6 +670,19 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const KEY: &str = "serverlog";
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "サーバーログ".to_string(),
+            "参加・退出、メッセージ削除、ロール/チャンネルの作成削除を記録します。".to_string(),
+            80,
+            "core.support.server_assist.features.serverlog".to_string(),
+        )
+    })
+}
+
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     serde_json::Value::Object(
@@ -850,14 +863,15 @@ pub fn _member_embed(member: &Value, title: String, color: i64) -> __XlateEmbed 
     if !(roles).is_empty() {
         embed.add_field(
             "ロール".to_string(),
-            __xlate_slice_vec(&roles, None, Some(10 as i64), None)
+            (__xlate_slice_vec(&roles, None, Some(10 as i64), None)
                 .iter()
                 .cloned()
                 .map(|role| {
                     let _ = &role;
                     ""
-                })
-                .join(" "),
+                }))
+            .collect::<Vec<_>>()
+            .join(" "),
             false,
         );
     }
@@ -1170,25 +1184,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> ServerLogSettingsView {
     ServerLogSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "サーバーログ".to_string(),
-            "参加・退出、メッセージ削除、ロール/チャンネルの作成削除を記録します。".to_string(),
-            80,
-            "core.support.server_assist.features.serverlog".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

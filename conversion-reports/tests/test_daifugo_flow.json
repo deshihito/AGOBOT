@@ -2,9 +2,9 @@
  "source": "tests/test_daifugo_flow.py",
  "from": "python",
  "to": "rust",
- "total": 445,
- "full": 419,
- "partial": 12,
+ "total": 475,
+ "full": 446,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_daifugo_flow.py:8:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, real_sleep"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:17:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `game` has unannotated parameter(s): hands, turn"
   },
   {
    "src": "tests/test_daifugo_flow.py:40:8",
@@ -73,12 +67,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daifugo_flow.py:105:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:106:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -127,6 +115,36 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_daifugo_flow.py:17:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `game` inferred from same-module call sites/defaults: hands: HashMap<i64, Vec<String>>, turn: i64"
+  },
+  {
+   "src": "tests/test_daifugo_flow.py:17:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `game` inferred as `DaifugoGame`"
+  },
+  {
+   "src": "tests/test_daifugo_flow.py:19:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_daifugo_flow.py:21:38",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_daifugo_flow.py:21:14",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_daifugo_flow.py:37:16",

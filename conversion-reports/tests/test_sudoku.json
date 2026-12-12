@@ -10,7 +10,7 @@
    "src": "tests/test_sudoku.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): count_solutions, is_complete_and_valid, solve"
+   "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): is_complete_and_valid, solve"
   },
   {
    "src": "tests/test_sudoku.py:9:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_sudoku.py:16:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (puzzle, r, c, solution) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (r, c, puzzle, solution) escape into enclosing scope"
   },
   {
    "src": "tests/test_sudoku.py:28:12",

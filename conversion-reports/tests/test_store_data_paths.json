@@ -2,9 +2,9 @@
  "source": "tests/test_store_data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 591,
- "full": 503,
- "partial": 57,
+ "total": 585,
+ "full": 496,
+ "partial": 58,
  "unsupported": [
   {
    "src": "tests/test_store_data_paths.py:28:0",

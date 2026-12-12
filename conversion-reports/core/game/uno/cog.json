@@ -2,9 +2,9 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 318,
- "full": 270,
- "partial": 13,
+ "total": 326,
+ "full": 275,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:1:0",
@@ -53,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from LobbyView is not supported in v1"
-  },
-  {
-   "src": "core/game/uno/cog.py:169:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_host_ref` has unannotated parameter(s): host_id"
   },
   {
    "src": "core/game/uno/cog.py:174:0",
@@ -283,6 +277,30 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `next_turn_idx` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/uno/cog.py:169:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_host_ref` inferred from same-module call sites/defaults: host_id: Option<Value>"
+  },
+  {
+   "src": "core/game/uno/cog.py:169:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_host_ref` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "core/game/uno/cog.py:170:4",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "core/game/uno/cog.py:171:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "core/game/uno/cog.py:840:8",

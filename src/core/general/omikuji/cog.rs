@@ -648,6 +648,11 @@ pub use crate::core::general::omikuji::render::render_omikuji_image;
 pub use crate::core::general::omikuji::store::is_unlimited_user;
 pub use crate::core::general::omikuji::store::OmikujiStore;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.omikuji")))
+}
+
 pub const TRIGGER_PHRASE: &str = "おみくじ";
 
 pub const COOLDOWN_SECONDS: i64 = 30;
@@ -661,19 +666,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.omikuji"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

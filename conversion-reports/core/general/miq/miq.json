@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1165,
- "full": 1028,
- "partial": 65,
+ "total": 1259,
+ "full": 1120,
+ "partial": 69,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -136,7 +136,7 @@
    "src": "core/general/miq/miq.py:419:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_unit_font` has unannotated parameter(s): chain"
+   "reason": "return type of `_miq_unit_font` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/miq/miq.py:435:15",
@@ -154,7 +154,7 @@
    "src": "core/general/miq/miq.py:447:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_unit_width` has unannotated parameter(s): draw, chain"
+   "reason": "function `_miq_unit_width` has unannotated parameter(s): draw"
   },
   {
    "src": "core/general/miq/miq.py:461:0",
@@ -166,7 +166,7 @@
    "src": "core/general/miq/miq.py:485:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_draw_centered` has unannotated parameter(s): layer, draw, fill"
+   "reason": "function `_miq_draw_centered` has unannotated parameter(s): fill"
   },
   {
    "src": "core/general/miq/miq.py:523:0",
@@ -187,10 +187,10 @@
    "reason": "function `_miq_draw_units_line` has unannotated parameter(s): layer, draw, line, primary_path, fill"
   },
   {
-   "src": "core/general/miq/miq.py:595:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_units_width` has unannotated parameter(s): draw, text, primary_path"
+   "src": "core/general/miq/miq.py:605:25",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq.py:611:0",
@@ -202,7 +202,7 @@
    "src": "core/general/miq/miq.py:641:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill, anchor, stroke_width"
+   "reason": "function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill"
   },
   {
    "src": "core/general/miq/miq.py:710:15",
@@ -214,13 +214,13 @@
    "src": "core/general/miq/miq.py:733:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_wrap` has unannotated parameter(s): draw, font"
+   "reason": "function `_miq_wrap` has unannotated parameter(s): font"
   },
   {
    "src": "core/general/miq/miq.py:760:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_fit` has unannotated parameter(s): draw"
+   "reason": "return type of `_miq_fit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/miq/miq.py:779:0",
@@ -281,18 +281,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_miq_save_png` has unannotated parameter(s): img"
-  },
-  {
-   "src": "core/general/miq/miq.py:940:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_sticker_renderable` has unannotated parameter(s): sticker"
-  },
-  {
-   "src": "core/general/miq/miq.py:947:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_is_image_attachment` has unannotated parameter(s): att"
   },
   {
    "src": "core/general/miq/miq.py:955:0",
@@ -591,6 +579,18 @@
    "reason": "logging exc_info traceback is not reproduced"
   },
   {
+   "src": "core/general/miq/miq.py:595:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_units_width` inferred from same-module call sites/defaults: draw: __XlateImageDraw, text: String, primary_path: Option<String>"
+  },
+  {
+   "src": "core/general/miq/miq.py:607:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/miq/miq.py:687:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -643,6 +643,18 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/miq/miq.py:940:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_sticker_renderable` inferred from same-module call sites/defaults: sticker: String"
+  },
+  {
+   "src": "core/general/miq/miq.py:947:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_is_image_attachment` inferred from same-module call sites/defaults: att: String"
   },
   {
    "src": "core/general/miq/miq.py:974:0",

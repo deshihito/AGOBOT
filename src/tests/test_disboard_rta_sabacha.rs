@@ -2467,7 +2467,7 @@ pub fn __data_EVENT_AT() -> &'static __XlateDatetime {
     })
 }
 
-// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, description, footer, fields, user_id (tests/test_disboard_rta_sabacha.py:12:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, description (tests/test_disboard_rta_sabacha.py:12:0)
 
 pub struct SabachaDetectionTest {
     pub __base: __XlateTestCase,
@@ -2525,7 +2525,7 @@ impl SabachaDetectionTest {
         let mut event = detect_event(make_message(
             SABACHA_BOT_ID,
             "投票ありがとう",
-            "voted",
+            Some("voted".to_string()),
             (),
             123,
         ));
@@ -2552,7 +2552,7 @@ impl SabachaDetectionTest {
         let mut event = detect_event(make_message(
             SABACHA_BOT_ID,
             "x",
-            "voted",
+            Some("voted".to_string()),
             ((
                 "次回".to_string(),
                 format!("<t:{}:R> に投票できます", (due.timestamp() as i64)),
@@ -2671,7 +2671,7 @@ impl TakasumiDetectionTest {
         let mut event = detect_event(make_message(
             TAKASUMI_BOT_ID,
             TakasumiDetectionTest::DESCRIPTION,
-            (),
+            { None },
             (),
             123,
         ));

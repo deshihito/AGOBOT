@@ -2177,7 +2177,7 @@ impl FakeWallet {
             transfer_mode: "ok".to_string(),
         }
     }
-    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_worldbox_economy.py:63:4)
+    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, create_with (tests/test_worldbox_economy.py:63:4)
     // UNIMPLEMENTED: function `_transfer_atomic` has unannotated parameter(s): sender_id, receiver_id, amount (tests/test_worldbox_economy.py:82:4)
 }
 

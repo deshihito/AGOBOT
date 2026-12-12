@@ -53,8 +53,8 @@
   {
    "src": "cogs/game.py:90:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `FAILED_FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "cogs/game.py:90:34",

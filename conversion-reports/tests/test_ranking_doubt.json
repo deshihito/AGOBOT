@@ -2,9 +2,9 @@
  "source": "tests/test_ranking_doubt.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 57,
- "partial": 3,
+ "total": 58,
+ "full": 52,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_ranking_doubt.py:25:8",

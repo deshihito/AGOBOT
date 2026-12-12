@@ -2,7 +2,7 @@
  "source": "tests/test_ruins.py",
  "from": "python",
  "to": "rust",
- "total": 334,
+ "total": 333,
  "full": 314,
  "partial": 11,
  "unsupported": [
@@ -20,12 +20,6 @@
   },
   {
    "src": "tests/test_ruins.py:15:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:19:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

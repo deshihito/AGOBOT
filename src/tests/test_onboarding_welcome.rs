@@ -5012,6 +5012,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_onboarding_welcome.py:10:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_onboarding_welcome.py:16:0)
 
 // project import `core.support` resolved via crate::
@@ -5026,7 +5041,21 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 // UNIMPLEMENTED: function `view_texts` has unannotated parameter(s): view (tests/test_onboarding_welcome.py:25:0)
 
-// UNIMPLEMENTED: function `find_select` has unannotated parameter(s): view (tests/test_onboarding_welcome.py:39:0)
+pub fn find_select(view: WelcomeView) -> Option<String> {
+    let mut found = vec![];
+    // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_onboarding_welcome.py:42:4)
+    for top in view.clone().get_children() {
+        walk(top);
+    }
+    if !(found).is_empty() {
+        Some(__xlate_index(&found, 0 as i64))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
+}
 
 pub struct WelcomeStatsTest {
     pub __base: __XlateTestCase,
@@ -5323,7 +5352,7 @@ impl ResendGuardTest {
 
 // UNIMPLEMENTED: class FakePanel: inheritance from discord.ui.View is not supported in v1 (tests/test_onboarding_welcome.py:125:0)
 
-// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): guild_id, custom_id, values, admin, guild, channel (tests/test_onboarding_welcome.py:134:0)
+// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): guild, channel (tests/test_onboarding_welcome.py:134:0)
 
 // UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): guild_perms, channel_perms (tests/test_onboarding_welcome.py:147:0)
 
@@ -5467,19 +5496,10 @@ impl OnboardingPermissionsTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

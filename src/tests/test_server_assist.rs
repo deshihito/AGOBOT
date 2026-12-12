@@ -4746,7 +4746,7 @@ pub use crate::core::support::server_assist::format_template;
 pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub use crate::core::support::common::SUPPORT_GENRES;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_server_assist.py:20:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_server_assist.py:20:0)
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
@@ -4963,7 +4963,7 @@ impl ServerAssistPanelTest {
         __errs
     }
     pub fn test_support_panel_exposes_assist_features_in_genres(&mut self) {
-        let mut values = SUPPORT_ACTIONS
+        let mut values = crate::core::support::common::__data_SUPPORT_ACTIONS()
             .iter()
             .map(|choice| (*choice).value)
             .collect::<Vec<_>>();
@@ -5111,7 +5111,7 @@ impl ServerAssistPanelTest {
             .iter()
             .map(|feature| ((*feature).key, *feature))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut names = SUPPORT_ACTIONS
+        let mut names = crate::core::support::common::__data_SUPPORT_ACTIONS()
             .iter()
             .map(|choice| ((*choice).value, (*choice).name))
             .collect::<std::collections::HashMap<_, _>>();

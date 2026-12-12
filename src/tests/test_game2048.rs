@@ -2912,7 +2912,7 @@ impl MoveTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((game.max_tile) as i128),
+            __XlatePyVal::Int((game.max_tile()) as i128),
             __XlatePyVal::Int((2048) as i128),
             self.__base.long_message,
             None,

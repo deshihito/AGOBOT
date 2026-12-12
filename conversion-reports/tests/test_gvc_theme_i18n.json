@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_theme_i18n.py",
  "from": "python",
  "to": "rust",
- "total": 252,
- "full": 228,
- "partial": 19,
+ "total": 241,
+ "full": 214,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_gvc_theme_i18n.py:41:8",
@@ -67,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_gvc_theme_i18n.py:29:0",

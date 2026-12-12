@@ -1465,7 +1465,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/autoplay.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/autoplay.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/autoplay.py:30:0)
 
@@ -1591,10 +1591,10 @@ impl AutoplayMixin {
     // UNIMPLEMENTED: function `_autoplay_toggle_impl` has unannotated parameter(s): interaction (core/vc/music/autoplay.py:108:4)
     pub async fn _autoplay_panel_impl(&self, r: Responder) {
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayHistoryView (core/vc/music/autoplay.py:137:8)
-        let mut state = self.get_state(r.guild.id);
+        let mut state = self.get_state(r.guild().id);
         let mut enabled = state.get("autoplay_enabled", false);
         let mut embed = we();
-        let mut view = AutoplayHistoryView(self, r.guild.id, embed);
+        let mut view = AutoplayHistoryView(self, r.guild().id, embed);
         (r.send((), (), wrap_panel_view(view), (), true, false, false, ())).await;
     }
     // UNIMPLEMENTED: function `_history_clear_impl` has unannotated parameter(s): interaction (core/vc/music/autoplay.py:153:4)

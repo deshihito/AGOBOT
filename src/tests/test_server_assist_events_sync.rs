@@ -2984,7 +2984,7 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| events.JST)
+    DATA.get_or_init(|| crate::core::support::server_assist::features::events::__data_JST())
 }
 
 pub fn __data_NOW() -> &'static __XlateDatetime {

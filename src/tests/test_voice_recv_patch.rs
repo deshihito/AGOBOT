@@ -1971,6 +1971,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_voice_recv_patch.py:27:0)
 
 // project import `core.vc` resolved via crate::
@@ -1982,7 +1997,7 @@ pub const SIO_COGS: (&str, &str, &str, &str) = (
     "core.vc.transcription.entry",
 );
 
-// UNIMPLEMENTED: function `_make_client` has unannotated parameter(s): session, connection_attrs (tests/test_voice_recv_patch.py:35:0)
+// UNIMPLEMENTED: return type of `_make_client` cannot be determined uniquely from its return statements (tests/test_voice_recv_patch.py:35:0)
 
 #[derive(Debug)]
 pub struct FakeSession {
@@ -2172,15 +2187,25 @@ impl DaveMethodBehaviorTest {
     }
     pub fn setUp(&mut self) {
         crate::core::vc::voice_recv_patch::patch_voice_recv_client();
-        vrp._media_type_audio = vrp._UNSET;
+        {
+            let __v = crate::core::vc::voice_recv_patch::__data__UNSET();
+            *crate::core::vc::voice_recv_patch::__global__media_type_audio()
+                .lock()
+                .unwrap() = __v;
+        }
         vrp._candidates_cache = vec![];
     }
     pub fn tearDown(&mut self) {
-        vrp._media_type_audio = vrp._UNSET;
+        {
+            let __v = crate::core::vc::voice_recv_patch::__data__UNSET();
+            *crate::core::vc::voice_recv_patch::__global__media_type_audio()
+                .lock()
+                .unwrap() = __v;
+        }
         vrp._candidates_cache = vec![];
     }
     pub fn test_no_session_passthrough(&mut self) {
-        let mut client = _make_client((), ());
+        let mut client = _make_client({ None }, { None });
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2194,7 +2219,7 @@ impl DaveMethodBehaviorTest {
     pub fn test_is_active_and_ready_with_session(&mut self) {
         let mut session =
             FakeSession::new(serde_json::to_value(&(|uid, args| Vec::<u8>::new())).unwrap());
-        let mut client = _make_client(session, ());
+        let mut client = _make_client(Some(session), { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -2202,29 +2227,29 @@ impl DaveMethodBehaviorTest {
         let mut session =
             FakeSession::new(serde_json::to_value(&(|uid, args| Vec::<u8>::new())).unwrap());
         let mut client = _make_client(
-            session,
-            serde_json::Value::Object(
+            Some(session),
+            Some(serde_json::Value::Object(
                 vec![(
                     ("is_e2ee").to_string(),
                     serde_json::to_value(&(false)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         client = _make_client(
-            session,
-            serde_json::Value::Object(
+            Some(session),
+            Some(serde_json::Value::Object(
                 vec![(
                     ("is_e2ee").to_string(),
                     serde_json::to_value(&(|| true)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -2235,7 +2260,7 @@ impl DaveMethodBehaviorTest {
             )
             .unwrap(),
         );
-        let mut client = _make_client(session, ());
+        let mut client = _make_client(Some(session), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2254,7 +2279,7 @@ impl DaveMethodBehaviorTest {
     pub fn test_decrypt_success_caches_media_type(&mut self) {
         // UNIMPLEMENTED: function `behavior` has unannotated parameter(s): uid, args (tests/test_voice_recv_patch.py:126:8)
         let mut session = FakeSession::new(serde_json::to_value(&(behavior)).unwrap());
-        let mut client = _make_client(session, ());
+        let mut client = _make_client(Some(session), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2273,19 +2298,29 @@ impl DaveMethodBehaviorTest {
         );
     }
     pub fn test_cached_type_error_falls_back_to_candidates(&mut self) {
-        vrp._media_type_audio = "stale-type";
+        {
+            let __v = "stale-type";
+            *crate::core::vc::voice_recv_patch::__global__media_type_audio()
+                .lock()
+                .unwrap() = __v;
+        }
         // UNIMPLEMENTED: function `behavior` has unannotated parameter(s): uid, args (tests/test_voice_recv_patch.py:143:8)
         let mut session = FakeSession::new(serde_json::to_value(&(behavior)).unwrap());
-        let mut client = _make_client(session, ());
+        let mut client = _make_client(Some(session), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_cached_other_error_raises_and_keeps_cache(&mut self) {
-        vrp._media_type_audio = "good-type";
+        {
+            let __v = "good-type";
+            *crate::core::vc::voice_recv_patch::__global__media_type_audio()
+                .lock()
+                .unwrap() = __v;
+        }
         // UNIMPLEMENTED: function `behavior` has unannotated parameter(s): uid, args (tests/test_voice_recv_patch.py:157:8)
         let mut session = FakeSession::new(serde_json::to_value(&(behavior)).unwrap());
-        let mut client = _make_client(session, ());
+        let mut client = _make_client(Some(session), { None });
         let __ut_res_2 = __xlate_catch(|| {
             client.dave_decrypt(42, vec![100u8, 97u8, 116u8, 97u8]);
         });
@@ -2299,7 +2334,13 @@ impl DaveMethodBehaviorTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Repr(
-                format!("{:?}", (vrp._media_type_audio)),
+                format!(
+                    "{:?}",
+                    (crate::core::vc::voice_recv_patch::__global__media_type_audio()
+                        .lock()
+                        .unwrap()
+                        .clone())
+                ),
                 "object".to_string(),
             ),
             __XlatePyVal::Str(("good-type").to_string()),
@@ -2316,7 +2357,7 @@ impl DaveMethodBehaviorTest {
     pub fn test_all_candidates_fail_raises_runtime_error(&mut self) {
         // UNIMPLEMENTED: function `behavior` has unannotated parameter(s): uid, args (tests/test_voice_recv_patch.py:170:8)
         let mut session = FakeSession::new(serde_json::to_value(&(behavior)).unwrap());
-        let mut client = _make_client(session, ());
+        let mut client = _make_client(Some(session), { None });
         let __ut_res_3 = __xlate_catch(|| {
             client.dave_decrypt(42, vec![100u8, 97u8, 116u8, 97u8]);
         });
@@ -2334,19 +2375,10 @@ impl DaveMethodBehaviorTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

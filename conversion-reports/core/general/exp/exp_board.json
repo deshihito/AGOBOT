@@ -2,9 +2,9 @@
  "source": "core/general/exp/exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 125,
- "partial": 4,
+ "total": 294,
+ "full": 256,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/exp/exp_board.py:15:0",
@@ -73,10 +73,124 @@
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/exp/exp_board.py:220:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_render_card` has unannotated parameter(s): user_id, name, avatar_bytes, chat_exp, vc_exp, server_rank, global_rank"
+   "src": "core/general/exp/exp_board.py:222:10",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:225:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:227:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:230:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (box shape not proven)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:233:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:234:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:235:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:237:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:238:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:239:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:240:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:248:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:249:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:252:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:253:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `draw_bar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:255:14",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:255:14",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:256:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:260:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:263:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   }
  ],
  "partial_notes": [
@@ -103,6 +217,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:220:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_render_card` inferred from same-module call sites/defaults: user_id: i64, name: String, avatar_bytes: Option<Vec<u8>>, chat_exp: i64, vc_exp: i64, server_rank: Option<i64>, global_rank: Option<i64>"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:251:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:267:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

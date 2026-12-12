@@ -2500,6 +2500,19 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const KEY: &str = "suggestions";
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "提案箱".to_string(),
+            "サーバーへの提案を募集し、賛成・反対の票を集めます。".to_string(),
+            60,
+            "core.support.server_assist.features.suggestions".to_string(),
+        )
+    })
+}
+
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
@@ -3079,25 +3092,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> SuggestionSettingsView {
     SuggestionSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "提案箱".to_string(),
-            "サーバーへの提案を募集し、賛成・反対の票を集めます。".to_string(),
-            60,
-            "core.support.server_assist.features.suggestions".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

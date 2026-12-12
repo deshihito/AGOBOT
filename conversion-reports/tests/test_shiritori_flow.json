@@ -16,7 +16,7 @@
    "src": "tests/test_shiritori_flow.py:11:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `msg` has unannotated parameter(s): author, channel, content"
+   "reason": "function `msg` has unannotated parameter(s): author, channel"
   },
   {
    "src": "tests/test_shiritori_flow.py:38:8",

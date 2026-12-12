@@ -4304,7 +4304,13 @@ fn __xlate_assert_count_eq(
 
 // project import `core` resolved via crate::
 
-// UNIMPLEMENTED: function `make_rows` has unannotated parameter(s): n (tests/test_leaderboard_image.py:18:0)
+pub fn make_rows(n: i64) -> Vec<BoardRow> {
+    (0..n)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| crate::core::leaderboard_image::BoardRow::new())
+        .collect::<Vec<_>>()
+}
 
 pub struct RenderTest {
     pub __base: __XlateTestCase,
@@ -4613,8 +4619,21 @@ impl GameBoardTest {
     pub async fn asyncSetUp(&mut self) {
         // project import `core.game.hub` resolved via crate::
         self.party_ranking = Some(serde_json::to_value(&(party_ranking)).unwrap());
-        self.saved = Some(serde_json::to_value(&(party_ranking._shared)).unwrap());
-        party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+        self.saved = Some(
+            serde_json::to_value(
+                &(crate::core::game::hub::party_ranking::__global__shared()
+                    .lock()
+                    .unwrap()
+                    .clone()),
+            )
+            .unwrap(),
+        );
+        {
+            let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub async fn asyncTearDown(&mut self) {
         self.party_ranking._shared = self.saved;

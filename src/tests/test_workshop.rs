@@ -3501,7 +3501,18 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 // UNIMPLEMENTED: function _item_store: return type annotation has no Rust equivalent in v1 (tests/test_workshop.py:32:0)
@@ -3551,7 +3562,11 @@ impl TierDefinitionTest {
         __errs
     }
     pub fn test_tiers_are_consistent(&mut self) {
-        for (tier_id, tier) in workshop.MACHINE_TIERS.as_object().unwrap().iter() {
+        for (tier_id, tier) in crate::core::general::workshop::workshop::__data_MACHINE_TIERS()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
             __xlate_assert_cmp(
                 __xlate_py_from_json(
                     &((tier)
@@ -3686,7 +3701,7 @@ impl TierDefinitionTest {
     pub fn test_rare_rates_match_spec(&mut self) {
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("small")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
                     .clone())
@@ -3700,7 +3715,7 @@ impl TierDefinitionTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("auto")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
                     .clone())
@@ -3714,7 +3729,7 @@ impl TierDefinitionTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("large")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
                     .clone())
@@ -3729,7 +3744,7 @@ impl TierDefinitionTest {
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __xlate_py_from_json(
-                    &(((workshop.MACHINE_TIERS)
+                    &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                         .get("small")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
                         .clone())
@@ -3738,7 +3753,7 @@ impl TierDefinitionTest {
                     .clone()),
                 ),
                 __xlate_py_from_json(
-                    &(((workshop.MACHINE_TIERS)
+                    &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                         .get("small")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
                         .clone())
@@ -3757,7 +3772,7 @@ impl TierDefinitionTest {
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __xlate_py_from_json(
-                    &(((workshop.MACHINE_TIERS)
+                    &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                         .get("auto")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
                         .clone())
@@ -3766,7 +3781,7 @@ impl TierDefinitionTest {
                     .clone()),
                 ),
                 __xlate_py_from_json(
-                    &(((workshop.MACHINE_TIERS)
+                    &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                         .get("auto")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
                         .clone())
@@ -3785,7 +3800,7 @@ impl TierDefinitionTest {
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __xlate_py_from_json(
-                    &(((workshop.MACHINE_TIERS)
+                    &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                         .get("large")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
                         .clone())
@@ -3794,7 +3809,7 @@ impl TierDefinitionTest {
                     .clone()),
                 ),
                 __xlate_py_from_json(
-                    &(((workshop.MACHINE_TIERS)
+                    &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                         .get("large")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
                         .clone())
@@ -3812,7 +3827,7 @@ impl TierDefinitionTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("large")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
                     .clone())
@@ -3827,7 +3842,7 @@ impl TierDefinitionTest {
     }
     pub fn test_lifetime_value_exceeds_price(&mut self) {
         for tier_id in {
-            let __v = (workshop.MACHINE_TIERS);
+            let __v = (crate::core::general::workshop::workshop::__data_MACHINE_TIERS());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -3844,7 +3859,7 @@ impl TierDefinitionTest {
             let mut total = crate::core::general::workshop::workshop::lifetime_expected_value(
                 __str_of(&(tier_id)),
             );
-            let mut price = ((workshop.MACHINE_TIERS)
+            let mut price = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                 .get((tier_id).as_str().unwrap_or(""))
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id)))
                 .clone())
@@ -4644,7 +4659,7 @@ impl CommissionTest {
     }
 }
 
-// UNIMPLEMENTED: function `_raw_store` has unannotated parameter(s): machines (tests/test_workshop.py:274:0)
+// UNIMPLEMENTED: function _raw_store: return type annotation has no Rust equivalent in v1 (tests/test_workshop.py:274:0)
 
 pub struct DurabilityTest {
     pub __base: __XlateTestCase,
@@ -4694,7 +4709,7 @@ impl DurabilityTest {
         let tmp = __td_20.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(7));
         store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
-        let mut lifespan = ((workshop.MACHINE_TIERS)
+        let mut lifespan = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
             .clone())
@@ -4882,7 +4897,7 @@ impl DurabilityTest {
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
-        let mut lifespan = ((workshop.MACHINE_TIERS)
+        let mut lifespan = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
             .clone())
@@ -5048,7 +5063,7 @@ impl MigrationTest {
                     .clone()),
             ),
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("auto")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
                     .clone())
@@ -5150,7 +5165,7 @@ impl MigrationTest {
                     .clone()),
             ),
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("large")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
                     .clone())
@@ -5377,7 +5392,7 @@ impl BuyMachineFlowTest {
     pub fn test_buy_moves_coins_and_adds_machine(&mut self) {
         let __td_34 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_34.name();
-        let mut price = ((workshop.MACHINE_TIERS)
+        let mut price = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
             .clone())
@@ -5426,7 +5441,7 @@ impl BuyMachineFlowTest {
                     .clone()),
             ),
             __xlate_py_from_json(
-                &(((workshop.MACHINE_TIERS)
+                &(((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
                     .get("small")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
                     .clone())
@@ -5486,7 +5501,7 @@ impl BuyMachineFlowTest {
             "1".to_string(),
             "small".to_string(),
             Some(
-                ((__XlateDatetime::now(Some(items.JST)))
+                ((__XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())))
                     - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0))),
             ),
         );

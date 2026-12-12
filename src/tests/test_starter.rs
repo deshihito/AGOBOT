@@ -4748,7 +4748,7 @@ impl _ItemStore {
     pub fn new() -> Self {
         Self { added: vec![] }
     }
-    // UNIMPLEMENTED: function `add` has unannotated parameter(s): user_id, item_id, amount (tests/test_starter.py:65:4)
+    // UNIMPLEMENTED: function `add` has unannotated parameter(s): user_id, item_id (tests/test_starter.py:65:4)
 }
 
 #[derive(Debug)]

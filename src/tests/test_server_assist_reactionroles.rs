@@ -2721,8 +2721,12 @@ impl FakeGuild {
     pub fn get_role<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
+    pub fn get_member(&mut self, user_id: i64) -> FakeMember {
+        if user_id == self.member.id {
+            self.member
+        } else {
+            FakeMember::new(user_id, false)
+        }
     }
 }
 

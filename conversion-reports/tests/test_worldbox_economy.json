@@ -28,7 +28,7 @@
    "src": "tests/test_worldbox_economy.py:63:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with"
+   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, create_with"
   },
   {
    "src": "tests/test_worldbox_economy.py:82:4",

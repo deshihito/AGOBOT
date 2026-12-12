@@ -16,7 +16,7 @@
    "src": "tests/test_gomoku.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `place` has unannotated parameter(s): board, player, cells"
+   "reason": "function `place` has unannotated parameter(s): board, player"
   },
   {
    "src": "tests/test_gomoku.py:18:22",

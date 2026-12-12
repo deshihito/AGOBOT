@@ -256,6 +256,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -1976,6 +2039,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.support` resolved via crate::
 
 // project import `core.support` resolved via crate::
@@ -1989,7 +2067,7 @@ pub use crate::core::support::command_control::COMMAND_CONTROL_SECTION;
 pub use crate::core::support::command_control::COMMENTGACHA_ACTION_ID;
 pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
-// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, get_settings, guard, guard_message (tests/test_command_control.py:23:0)
+// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): get_settings, guard, guard_message (tests/test_command_control.py:23:0)
 
 #[derive(Clone, Debug)]
 pub struct FakeKV {
@@ -2012,15 +2090,35 @@ impl FakeKV {
     pub async fn load_all(&self) -> Value {
         self.data.clone()
     }
-    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_command_control.py:50:4)
-    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_command_control.py:53:4)
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_command_control.py:50:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_command_control.py:53:4)
 }
 
 pub fn make_store() -> GuildSettings {
     crate::core::support::guild_settings::GuildSettings::new(FakeKV::new())
 }
 
-// UNIMPLEMENTED: function `fake_user` has unannotated parameter(s): user_id, administrator, manage_guild (tests/test_command_control.py:61:0)
+pub fn fake_user(user_id: i64, administrator: bool, manage_guild: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+        (
+            "guild_permissions".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    (
+                        "administrator".to_string(),
+                        serde_json::to_value(&(administrator)).unwrap(),
+                    ),
+                    (
+                        "manage_guild".to_string(),
+                        serde_json::to_value(&(manage_guild)).unwrap(),
+                    ),
+                ])),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
 pub struct SettingsTest {
     pub __base: __XlateTestCase,
@@ -3217,7 +3315,45 @@ impl GuardTest {
     }
 }
 
-// UNIMPLEMENTED: function `fake_message` has unannotated parameter(s): guild_id, user (tests/test_command_control.py:222:0)
+pub fn fake_message(guild_id: Option<i64>, user: Option<__XlateNamespace>) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "guild".to_string(),
+            serde_json::to_value(
+                &(if guild_id.is_none() {
+                    {
+                        let _ = (());
+                        None
+                    }
+                } else {
+                    Some(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(guild_id)).unwrap(),
+                    )]))
+                }),
+            )
+            .unwrap(),
+        ),
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &({
+                    let __v = (user).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        fake_user(7, false, false)
+                    }
+                }),
+            )
+            .unwrap(),
+        ),
+        (
+            "content".to_string(),
+            serde_json::to_value(&("今北産業")).unwrap(),
+        ),
+    ])
+}
 
 pub struct GuardMessageTest {
     pub __base: __XlateTestCase,
@@ -3370,7 +3506,9 @@ impl GuardMessageTest {
     }
     pub async fn test_default_allows(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(((guard_message(fake_message(42, ()), IMAKITA_ACTION_ID)).await)),
+            __XlatePyVal::Bool(
+                ((guard_message(fake_message(Some(42), { None }), IMAKITA_ACTION_ID)).await),
+            ),
             self.__base.long_message,
             None,
         );
@@ -3388,7 +3526,9 @@ impl GuardMessageTest {
             .join(", ");
             let __ut_res_10 = __xlate_catch_future(async {
                 __xlate_assert_false(
-                    __XlatePyVal::Bool(((guard_message(fake_message(42, ()), action_id)).await)),
+                    __XlatePyVal::Bool(
+                        ((guard_message(fake_message(Some(42), { None }), action_id)).await),
+                    ),
                     self.__base.long_message,
                     None,
                 );
@@ -3408,13 +3548,15 @@ impl GuardMessageTest {
     pub async fn test_allow_mode_blocks_unlisted_message_trigger(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
         __xlate_assert_true(
-            __XlatePyVal::Bool(((guard_message(fake_message(42, ()), IMAKITA_ACTION_ID)).await)),
+            __XlatePyVal::Bool(
+                ((guard_message(fake_message(Some(42), { None }), IMAKITA_ACTION_ID)).await),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                ((guard_message(fake_message(42, ()), COMMENTGACHA_ACTION_ID)).await),
+                ((guard_message(fake_message(Some(42), { None }), COMMENTGACHA_ACTION_ID)).await),
             ),
             self.__base.long_message,
             None,
@@ -3422,7 +3564,7 @@ impl GuardMessageTest {
     }
     pub async fn test_manager_not_blocked(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
-        let mut message = fake_message(42, fake_user(7, false, true));
+        let mut message = fake_message(Some(42), Some(fake_user(7, false, true)));
         __xlate_assert_true(
             __XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)),
             self.__base.long_message,
@@ -3432,14 +3574,16 @@ impl GuardMessageTest {
     pub async fn test_dm_allows(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
         __xlate_assert_true(
-            __XlatePyVal::Bool(((guard_message(fake_message((), ()), IMAKITA_ACTION_ID)).await)),
+            __XlatePyVal::Bool(
+                ((guard_message(fake_message({ None }, { None }), IMAKITA_ACTION_ID)).await),
+            ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_rate_blocks_second_trigger(&mut self) {
         (self.store.update(4242, COMMAND_CONTROL_SECTION)).await;
-        let mut message = fake_message(4242, fake_user(777, false, false));
+        let mut message = fake_message(Some(4242), Some(fake_user(777, false, false)));
         __xlate_assert_true(
             __XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)),
             self.__base.long_message,
@@ -3581,7 +3725,9 @@ impl PanelTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_set_of(__xlate_py_from_json(&(MESSAGE_ONLY_ACTION_LABELS))),
+            __xlate_py_set_of(__xlate_py_from_json(
+                &(crate::core::support::command_control::__data_MESSAGE_ONLY_ACTION_LABELS()),
+            )),
             __XlatePyVal::Set(vec![
                 __XlatePyVal::Str((IMAKITA_ACTION_ID).to_string()),
                 __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()),
@@ -3684,19 +3830,10 @@ impl RegistryTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

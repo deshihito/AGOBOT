@@ -2,9 +2,9 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 1106,
- "full": 994,
- "partial": 60,
+ "total": 1125,
+ "full": 1008,
+ "partial": 66,
  "unsupported": [
   {
    "src": "tests/test_safety_money.py:21:0",
@@ -67,22 +67,16 @@
    "reason": "method `send_modal` has unannotated parameter `modal`"
   },
   {
-   "src": "tests/test_safety_money.py:132:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_user` has unannotated parameter(s): user_id, bot, name"
-  },
-  {
-   "src": "tests/test_safety_money.py:138:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_button` has unannotated parameter(s): view, label"
+   "src": "tests/test_safety_money.py:140:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_safety_money.py:145:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store"
+   "reason": "function `_panel_cog` has unannotated parameter(s): tmp"
   },
   {
    "src": "tests/test_safety_money.py:175:12",
@@ -177,8 +171,8 @@
   {
    "src": "tests/test_safety_money.py:344:20",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_safety_money.py:347:8",
@@ -195,8 +189,8 @@
   {
    "src": "tests/test_safety_money.py:354:20",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_safety_money.py:362:15",
@@ -250,7 +244,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (cog, interaction, modal, kwargs, args) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (modal, args, interaction, cog, kwargs) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",
@@ -409,6 +403,42 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `original_response` inferred as `_FakeMessage`"
+  },
+  {
+   "src": "tests/test_safety_money.py:132:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_user` inferred from same-module call sites/defaults: user_id: i64, bot: bool, name: Option<String>"
+  },
+  {
+   "src": "tests/test_safety_money.py:132:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_user` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_safety_money.py:133:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_money.py:138:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_button` inferred from same-module call sites/defaults: view: PayConfirmView, label: String"
+  },
+  {
+   "src": "tests/test_safety_money.py:138:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_button` inferred as `__XlateUiItem`"
+  },
+  {
+   "src": "tests/test_safety_money.py:139:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_safety_money.py:166:8",

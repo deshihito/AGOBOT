@@ -17,8 +17,29 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -331,19 +352,29 @@ pub fn is_restoring() -> bool {
     _RESTORING.get()
 }
 
-pub fn __data__SELF_STARTED() -> &'static HashMap<i64, (String, f64)> {
-    static DATA: std::sync::OnceLock<HashMap<i64, (String, f64)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__SELF_STARTED() -> &'static std::sync::Mutex<HashMap<i64, (String, f64)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<i64, (String, f64)>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub const _SELF_STARTED_TTL: f64 = 60.0;
 
 pub fn note_self_started(guild_id: i64, key: String) {
-    __data__SELF_STARTED().insert(guild_id, (key, __xlate_monotonic()));
+    {
+        let __k = guild_id;
+        let __v = (key, __xlate_monotonic());
+        __global__SELF_STARTED().lock().unwrap().insert(__k, __v);
+    }
 }
 
 pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
-    let mut entry = __data__SELF_STARTED().get(&guild_id).cloned();
+    let mut entry = __global__SELF_STARTED()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&guild_id)
+        .cloned();
     if entry.is_none() {
         return false;
     }
@@ -351,21 +382,112 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
     if noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL {
         return false;
     }
-    __data__SELF_STARTED()
-        .remove(&guild_id)
-        .map(|__v| Some(__v))
-        .unwrap_or({
-            let _ = (());
-            None
-        });
+    {
+        let __ga0 = guild_id;
+        let __ga1 = ();
+        let mut __g = __global__SELF_STARTED().lock().unwrap();
+        __g.remove(&__ga0).unwrap_or(__ga1)
+    };
     true
 }
 
-// UNIMPLEMENTED: function `get_vc_auto_start_settings` has unannotated parameter(s): store (core/vc/auto_start.py:88:0)
+pub fn get_vc_auto_start_settings(store: GuildSettings, guild_id: i64) -> Value {
+    let mut raw = store.get(guild_id, VC_AUTO_START_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut settings: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (key, _label, _session_feature) in __data_AUTO_START_FEATURES() {
+        settings[key] = serde_json::to_value(
+            &(if (__get(&raw, &key).is_boolean()) {
+                (__get(&raw, &key)).clone()
+            } else {
+                serde_json::to_value(&(false)).unwrap()
+            }),
+        )
+        .unwrap();
+    }
+    let mut room = __get(&raw, "global_room");
+    settings["global_room"] = serde_json::to_value(
+        &(if (room.is_string()) && room.strip() {
+            room.strip()
+        } else {
+            ()
+        }),
+    )
+    .unwrap();
+    let mut password = __get(&raw, "global_password");
+    settings["global_password"] = serde_json::to_value(
+        &(if __truthy(
+            &({
+                let __v = (password.is_string()).clone();
+                if __v {
+                    (password).clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            Some((password).clone())
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        }),
+    )
+    .unwrap();
+    settings
+}
 
-// UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings (core/vc/auto_start.py:103:0)
+pub fn plan_auto_start(
+    settings: &Value,
+    active_session_features: HashSet<String>,
+) -> (Vec<String>, Vec<(String, String)>) {
+    let mut start: Vec<String> = vec![];
+    let mut skipped: Vec<(String, String)> = vec![];
+    for (key, _label, session_feature) in __data_AUTO_START_FEATURES() {
+        if !(__truthy(&(__get(&settings, &key)))) {
+            continue;
+        }
+        if key.as_str() != "music_panel" && active_session_features.contains(&session_feature) {
+            continue;
+        }
+        if key.as_str() == "global" && !(__truthy(&(__get(&settings, "global_room")))) {
+            skipped.push((key, "ルーム名が未設定".to_string()));
+            continue;
+        }
+        start.push(key.clone());
+    }
+    (start, skipped)
+}
 
-// UNIMPLEMENTED: function `_flatten_send` has unannotated parameter(s): embed (core/vc/auto_start.py:125:0)
+pub fn _flatten_send(
+    content: &Value,
+    embed: Option<Value>,
+    _kwargs: HashMap<String, Value>,
+) -> String {
+    if __truthy(&(content)) {
+        return __str_of(&content);
+    }
+    if embed.is_some() {
+        let mut parts = vec![
+            getattr(embed, "title", ()),
+            getattr(embed, "description", ()),
+        ];
+        return (parts
+            .iter()
+            .cloned()
+            .filter(|p| {
+                let _ = (p);
+                false
+            })
+            .map(|p| format!("{}", p)))
+        .collect::<Vec<_>>()
+        .join("\n");
+    }
+    "".to_string()
+}
 
 #[derive(Debug)]
 pub struct _CaptureContext {
@@ -405,7 +527,7 @@ impl _CaptureContext {
 
 // UNIMPLEMENTED: function `_start_music_panel` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:185:0)
 
-// UNIMPLEMENTED: function `_start_global` has unannotated parameter(s): bot, ctx, settings (core/vc/auto_start.py:194:0)
+// UNIMPLEMENTED: function `_start_global` has unannotated parameter(s): bot (core/vc/auto_start.py:194:0)
 
 pub fn __data__STARTERS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
@@ -431,7 +553,7 @@ pub fn __data__STARTERS() -> &'static Value {
     })
 }
 
-// UNIMPLEMENTED: function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user, settings (core/vc/auto_start.py:215:0)
+// UNIMPLEMENTED: function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user (core/vc/auto_start.py:215:0)
 
 // UNIMPLEMENTED: function `on_fresh_session` has unannotated parameter(s): bot, session, user, text_channel (core/vc/auto_start.py:236:0)
 

@@ -1344,7 +1344,10 @@ impl Muted {
         let mut member = guild.get_member(user_id);
         if member.is_none() {
             let mut fetch_member = getattr(guild, "fetch_member", ());
-            if callable(fetch_member) {
+            if {
+                let _ = &fetch_member;
+                false
+            } {
                 // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/muted/cog.py:174:16)
             }
         }

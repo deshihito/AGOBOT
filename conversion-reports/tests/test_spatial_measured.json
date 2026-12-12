@@ -2,9 +2,9 @@
  "source": "tests/test_spatial_measured.py",
  "from": "python",
  "to": "rust",
- "total": 630,
- "full": 536,
- "partial": 17,
+ "total": 648,
+ "full": 544,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_spatial_measured.py:5:0",
@@ -45,8 +45,8 @@
   {
    "src": "tests/test_spatial_measured.py:55:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_make_src` has unannotated parameter `state`"
+   "rule": "py-fn-def",
+   "reason": "return type of `_make_src` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_spatial_measured.py:84:8",
@@ -355,10 +355,40 @@
    "reason": "module function `_np.abs` has no rule"
   },
   {
-   "src": "tests/test_spatial_measured.py:327:4",
+   "src": "tests/test_spatial_measured.py:328:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:330:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (_types) and is not erased"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:332:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_types.ModuleType` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:332:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:336:12",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_make_src` has unannotated parameter `state`"
+   "rule": "py-fn-def",
+   "reason": "return type of `read` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:342:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_FakeSource` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_spatial_measured.py:345:8",
@@ -559,6 +589,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:327:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_make_src` inferred from same-module call sites/defaults: state: Value"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:327:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_make_src` inferred as `PythonSpatialAudioSource`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:329:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
   }
  ],
  "llm_filled": 0,

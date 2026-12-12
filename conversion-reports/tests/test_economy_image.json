@@ -2,8 +2,8 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 789,
- "full": 682,
+ "total": 787,
+ "full": 680,
  "partial": 50,
  "unsupported": [
   {

@@ -2,9 +2,9 @@
  "source": "core/general/garden/render.py",
  "from": "python",
  "to": "rust",
- "total": 422,
- "full": 404,
- "partial": 10,
+ "total": 877,
+ "full": 824,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/garden/render.py:47:0",
@@ -16,43 +16,175 @@
    "src": "core/general/garden/render.py:56:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_centered` has unannotated parameter(s): draw, font, fill"
+   "reason": "function `_centered` has unannotated parameter(s): font"
   },
   {
-   "src": "core/general/garden/render.py:61:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_pot` has unannotated parameter(s): draw"
+   "src": "core/general/garden/render.py:63:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/garden/render.py:83:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_seed` has unannotated parameter(s): draw"
+   "src": "core/general/garden/render.py:66:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/garden/render.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_sprout` has unannotated parameter(s): draw"
+   "src": "core/general/garden/render.py:71:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/garden/render.py:97:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_grass` has unannotated parameter(s): draw"
+   "src": "core/general/garden/render.py:74:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/garden/render.py:115:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_tree` has unannotated parameter(s): draw"
+   "src": "core/general/garden/render.py:79:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
-   "src": "core/general/garden/render.py:167:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_bonsai` has unannotated parameter(s): draw"
+   "src": "core/general/garden/render.py:80:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:84:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:85:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:86:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:90:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:93:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:94:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:105:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:106:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:111:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:112:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:119:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:129:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:131:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:134:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `uniform` has no rule"
+  },
+  {
+   "src": "core/general/garden/render.py:137:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:138:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:173:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:180:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:183:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/general/garden/render.py:190:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:201:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/garden/render.py:202:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   }
  ],
  "partial_notes": [
@@ -85,6 +217,72 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `CELL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/render.py:61:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_pot` inferred from same-module call sites/defaults: draw: __XlateImageDraw"
+  },
+  {
+   "src": "core/general/garden/render.py:83:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_seed` inferred from same-module call sites/defaults: draw: __XlateImageDraw"
+  },
+  {
+   "src": "core/general/garden/render.py:89:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_sprout` inferred from same-module call sites/defaults: draw: __XlateImageDraw"
+  },
+  {
+   "src": "core/general/garden/render.py:91:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/render.py:97:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_grass` inferred from same-module call sites/defaults: draw: __XlateImageDraw"
+  },
+  {
+   "src": "core/general/garden/render.py:115:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_tree` inferred from same-module call sites/defaults: draw: __XlateImageDraw"
+  },
+  {
+   "src": "core/general/garden/render.py:127:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/render.py:167:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_bonsai` inferred from same-module call sites/defaults: draw: __XlateImageDraw"
+  },
+  {
+   "src": "core/general/garden/render.py:183:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/garden/render.py:193:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/garden/render.py:197:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/garden/render.py:219:4",

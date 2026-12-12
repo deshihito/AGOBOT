@@ -16,7 +16,7 @@
    "src": "tests/test_onenight.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `session_with` has unannotated parameter(s): roles, center"
+   "reason": "return type of `session_with` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_onenight.py:27:19",

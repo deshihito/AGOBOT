@@ -1449,11 +1449,8 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, y: i64) -> i64 {
     y += SECTION_TITLE_H;
     if !(card.peaks).is_empty() {
         let mut peak_font = _font(30);
-        let mut peak_text = card
-            .peaks
-            .iter()
-            .cloned()
-            .map(|hour| format!("{}時", hour))
+        let mut peak_text = (card.peaks.iter().cloned().map(|hour| format!("{}時", hour)))
+            .collect::<Vec<_>>()
             .join("・");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     } else {

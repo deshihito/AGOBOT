@@ -2,8 +2,8 @@
  "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1391,
- "full": 1185,
+ "total": 1378,
+ "full": 1173,
  "partial": 81,
  "unsupported": [
   {
@@ -46,7 +46,7 @@
    "src": "tests/test_command_catalog.py:48:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `assert_view_ok` has unannotated parameter(s): test, view, label"
+   "reason": "function `assert_view_ok` has unannotated parameter(s): view"
   },
   {
    "src": "tests/test_command_catalog.py:66:4",
@@ -203,12 +203,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:163:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
    "src": "tests/test_command_catalog.py:166:25",

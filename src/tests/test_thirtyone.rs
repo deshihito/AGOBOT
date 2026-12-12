@@ -2087,7 +2087,7 @@ impl BasicTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.current) {
+            match &(game.current()) {
                 Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
                 None => __XlatePyVal::Null,
             },
@@ -2111,7 +2111,7 @@ impl BasicTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.current) {
+            match &(game.current()) {
                 Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
             },
@@ -2211,7 +2211,7 @@ impl EliminationTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.current) {
+            match &(game.current()) {
                 Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
             },

@@ -2,8 +2,8 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 199,
- "full": 160,
+ "total": 191,
+ "full": 152,
  "partial": 12,
  "unsupported": [
   {

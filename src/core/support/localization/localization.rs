@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -170,10 +172,26 @@ pub const LOCALE_FLAGS: &[(&str, &str)] = &[
 
 pub const _TRANSLATIONS: &[(&str, &[(&str, &str)])] = &[("language_settings_title", &[("en", "Language settings"), ("ja", "言語設定"), ("zh", "语言设置"), ("ko", "언어 설정"), ("id", "Pengaturan bahasa"), ("th", "การตั้งค่าภาษา"), ("ar", "إعدادات اللغة"), ("hi", "भाषा सेटिंग्स")]), ("language_settings_description", &[("en", "Choose the language used by AGOBOT in this server. The setting is shared by all members."), ("ja", "このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。"), ("zh", "选择 AGOBOT 在此服务器中使用的语言。设置对所有成员生效。"), ("ko", "이 서버에서 AGOBOT이 사용할 언어를 선택하세요. 모든 멤버에게 적용됩니다."), ("id", "Pilih bahasa yang digunakan AGOBOT di server ini. Pengaturan berlaku untuk semua anggota."), ("th", "เลือกภาษาที่ AGOBOT จะใช้ในเซิร์ฟเวอร์นี้ การตั้งค่านี้มีผลกับสมาชิกทุกคน"), ("ar", "اختر اللغة التي سيستخدمها AGOBOT في هذا الخادم. ينطبق الإعداد على جميع الأعضاء."), ("hi", "इस सर्वर में AGOBOT द्वारा उपयोग की जाने वाली भाषा चुनें। यह सेटिंग सभी सदस्यों पर लागू होगी।")]), ("language_saved", &[("en", "Language changed to {language}."), ("ja", "言語を {language} に変更しました。"), ("zh", "语言已更改为 {language}。"), ("ko", "언어를 {language}(으)로 변경했습니다."), ("id", "Bahasa diubah menjadi {language}."), ("th", "เปลี่ยนภาษาเป็น {language} แล้ว"), ("ar", "تم تغيير اللغة إلى {language}."), ("hi", "भाषा {language} में बदल दी गई है।")]), ("welcome_language", &[("en", "Select a language for this server by reacting below. You can change it later from `/support` → Language settings."), ("ja", "下の国旗にリアクションして、このサーバーの言語を選択してください。後から `/support` → 言語設定で変更できます。"), ("zh", "点击下方国旗为服务器选择语言。之后可以通过 `/support` → 语言设置进行更改。"), ("ko", "아래 국기 리액션으로 서버 언어를 선택하세요. 나중에 `/support` → 언어 설정에서 변경할 수 있습니다."), ("id", "Pilih bahasa server dengan memberikan reaksi bendera di bawah. Anda dapat mengubahnya nanti melalui `/support` → Pengaturan bahasa."), ("th", "เลือกภาษาของเซิร์ฟเวอร์ด้วยการกดรีแอคชันธงด้านล่าง เปลี่ยนภายหลังได้ที่ `/support` → การตั้งค่าภาษา"), ("ar", "اختر لغة الخادم بالتفاعل مع العلم أدناه. يمكنك تغييرها لاحقًا من `/support` ← إعدادات اللغة."), ("hi", "नीचे झंडे पर प्रतिक्रिया देकर सर्वर की भाषा चुनें। बाद में `/support` → भाषा सेटिंग्स से बदल सकते हैं।")])];
 
-pub fn __data__KEY_CATALOGS() -> &'static HashMap<String, HashMap<String, String>> {
-    static DATA: std::sync::OnceLock<HashMap<String, HashMap<String, String>>> =
+pub fn __data__KEY_CATALOG_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| _REPO_ROOT.join("locales"))
+}
+
+pub fn __global__KEY_CATALOGS(
+) -> &'static std::sync::Mutex<HashMap<String, HashMap<String, String>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, HashMap<String, String>>>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn __data__CATALOG_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        _REPO_ROOT
+            .join("core")
+            .join("locales")
+            .join("ja_to_en.json")
+    })
 }
 
 pub fn normalize_locale(value: &Value) -> String {
@@ -209,7 +227,10 @@ pub fn normalize_locale(value: &Value) -> String {
 pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> String {
     locale = normalize_locale(&(serde_json::to_value(&(locale)).unwrap()));
     let mut result = __get(
-        &__data__KEY_CATALOGS()
+        &__global__KEY_CATALOGS()
+            .lock()
+            .unwrap()
+            .clone()
             .get(&locale)
             .cloned()
             .map(|__v| serde_json::to_value(&(__v)).unwrap())
@@ -245,7 +266,10 @@ pub fn tr(
     ));
     let mut result = __truthy(
         &(__get(
-            &__data__KEY_CATALOGS()
+            &__global__KEY_CATALOGS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get(&locale)
                 .cloned()
                 .map(|__v| serde_json::to_value(&(__v)).unwrap())
@@ -254,7 +278,10 @@ pub fn tr(
         )),
     ) || __truthy(
         &(__get(
-            &__data__KEY_CATALOGS()
+            &__global__KEY_CATALOGS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get("en")
                 .cloned()
                 .map(|__v| serde_json::to_value(&(__v)).unwrap())
@@ -263,7 +290,10 @@ pub fn tr(
         )),
     ) || __truthy(
         &(__get(
-            &__data__KEY_CATALOGS()
+            &__global__KEY_CATALOGS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get(DEFAULT_LOCALE)
                 .cloned()
                 .map(|__v| serde_json::to_value(&(__v)).unwrap())
@@ -272,7 +302,10 @@ pub fn tr(
         )),
     ) || __truthy(
         &(__get(
-            &__data__KEY_CATALOGS()
+            &__global__KEY_CATALOGS()
+                .lock()
+                .unwrap()
+                .clone()
                 .get("ja")
                 .cloned()
                 .map(|__v| serde_json::to_value(&(__v)).unwrap())
@@ -601,7 +634,6 @@ pub fn main() {
             })
             .collect::<std::collections::HashMap<_, _>>();
         let mut _REPO_ROOT = crate::core::support::data_paths::repo_root();
-        let mut _KEY_CATALOG_DIR = _REPO_ROOT.join("locales");
         for _locale in {
             let __t = (SUPPORTED_LOCALES);
             vec![
@@ -618,23 +650,20 @@ pub fn main() {
         } {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope (core/support/localization/localization.py:71:4)
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                __data__KEY_CATALOGS().insert(
-                    _locale.to_string(),
-                    _data
+                {
+                    let __k = _locale.to_string();
+                    let __v = _data
                         .items()
                         .into_iter()
                         .filter_map(|__comp_item| {
                             let (k, v) = __comp_item.clone();
                             Some((format!("{}", k), format!("{}", v)))
                         })
-                        .collect::<std::collections::HashMap<_, _>>(),
-                );
+                        .collect::<std::collections::HashMap<_, _>>();
+                    __global__KEY_CATALOGS().lock().unwrap().insert(__k, __v);
+                }
             }
         }
-        let mut _CATALOG_PATH = _REPO_ROOT
-            .join("core")
-            .join("locales")
-            .join("ja_to_en.json");
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope (core/support/localization/localization.py:79:0)
         let mut _ENGLISH_PAIRS = {
             let mut __v = _ENGLISH_CATALOG

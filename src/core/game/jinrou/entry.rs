@@ -1242,7 +1242,6 @@ pub use crate::core::support::emojis::SUCCESS;
 // project import `config` resolved via crate::
 
 pub use crate::core::game::jinrou::autoplay::AutoplayMixin;
-// UNIMPLEMENTED: project import `core.game.jinrou.autoplay` has unresolved symbol(s): logger (core/game/jinrou/entry.py:19:0)
 
 pub use crate::core::game::jinrou::common::reibai_color;
 pub use crate::core::game::jinrou::common::uranai_color;
@@ -1252,26 +1251,23 @@ pub use crate::core::game::jinrou::common::ELO_STARTING_RATING;
 pub use crate::core::game::jinrou::common::ELO_WOLF_WIN_K;
 pub use crate::core::game::jinrou::common::HELP_ROLES;
 pub use crate::core::game::jinrou::common::RATINGS_TABLE;
-// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): logger, db_api, BLACK_ROLES_URANAI, BLACK_ROLES_REIBAI, URA_YAKUSHOKU, _is_wolf_side (core/game/jinrou/entry.py:20:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): db_api, _is_wolf_side (core/game/jinrou/entry.py:20:0)
 
 pub use crate::core::game::jinrou::game::JinrouGame;
-// UNIMPLEMENTED: project import `core.game.jinrou.game` has unresolved symbol(s): logger (core/game/jinrou/entry.py:21:0)
 
 pub use crate::core::game::jinrou::gameloop::GameLoopMixin;
-// UNIMPLEMENTED: project import `core.game.jinrou.gameloop` has unresolved symbol(s): logger, restore_jinrou_sessions (core/game/jinrou/entry.py:22:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.gameloop` has unresolved symbol(s): restore_jinrou_sessions (core/game/jinrou/entry.py:22:0)
 
-// UNIMPLEMENTED: project import `core.game.jinrou.helpers` has unresolved symbol(s): logger, _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku (core/game/jinrou/entry.py:23:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.helpers` has unresolved symbol(s): _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku (core/game/jinrou/entry.py:23:0)
 
 pub use crate::core::game::jinrou::lifecycle::LifecycleMixin;
-// UNIMPLEMENTED: project import `core.game.jinrou.lifecycle` has unresolved symbol(s): logger (core/game/jinrou/entry.py:24:0)
 
-// UNIMPLEMENTED: project import `core.game.jinrou.ratings` has unresolved symbol(s): logger, calculate_elo_change, can_end_game (core/game/jinrou/entry.py:25:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.ratings` has unresolved symbol(s): calculate_elo_change, can_end_game (core/game/jinrou/entry.py:25:0)
 
 pub use crate::core::game::jinrou::results::ResultsMixin;
-// UNIMPLEMENTED: project import `core.game.jinrou.results` has unresolved symbol(s): logger (core/game/jinrou/entry.py:26:0)
 
 pub use crate::core::game::jinrou::views::GlobalChannelProxy;
-// UNIMPLEMENTED: project import `core.game.jinrou.views` has unresolved symbol(s): logger, SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView (core/game/jinrou/entry.py:27:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.views` has unresolved symbol(s): SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView (core/game/jinrou/entry.py:27:0)
 
 pub use crate::core::leaderboard_image::BoardRow;
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png (core/game/jinrou/entry.py:28:0)

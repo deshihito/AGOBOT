@@ -4955,7 +4955,7 @@ pub const LIMITS: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: function `assert_embed_ok` has unannotated parameter(s): test, embed, label (tests/test_command_catalog.py:37:0)
 
-// UNIMPLEMENTED: function `assert_view_ok` has unannotated parameter(s): test, view, label (tests/test_command_catalog.py:48:0)
+// UNIMPLEMENTED: function `assert_view_ok` has unannotated parameter(s): view (tests/test_command_catalog.py:48:0)
 
 #[derive(Debug)]
 pub struct FakeResponse {
@@ -5226,7 +5226,7 @@ impl CommandCatalogTest {
             .collect::<std::collections::HashSet<_>>())
             .difference(
                 &({
-                    let __v = (command_meta.COMMAND_META);
+                    let __v = (crate::core::help::help::command_meta::__data_COMMAND_META());
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -5259,7 +5259,7 @@ impl CommandCatalogTest {
     pub fn test_metadata_refers_to_existing_commands(&mut self) {
         let mut stale = {
             let mut __v = (({
-                let __v = (command_meta.COMMAND_META);
+                let __v = (crate::core::help::help::command_meta::__data_COMMAND_META());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -5413,7 +5413,9 @@ impl CommandCatalogTest {
                 );
                 __xlate_assert_not_in(
                     __XlatePyVal::Str((key).to_string()),
-                    __xlate_py_from_json(&(command_meta.COMMAND_META)),
+                    __xlate_py_from_json(
+                        &(crate::core::help::help::command_meta::__data_COMMAND_META()),
+                    ),
                     self.__base.long_message,
                     None,
                 );
@@ -5536,7 +5538,9 @@ impl CommandCatalogTest {
                 );
                 __xlate_assert_not_in(
                     __XlatePyVal::Str((key).to_string()),
-                    __xlate_py_from_json(&(command_meta.COMMAND_META)),
+                    __xlate_py_from_json(
+                        &(crate::core::help::help::command_meta::__data_COMMAND_META()),
+                    ),
                     self.__base.long_message,
                     None,
                 );
@@ -5575,7 +5579,7 @@ impl CommandCatalogTest {
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("/setup").to_string()),
-            __xlate_py_from_json(&(command_meta.COMMAND_META)),
+            __xlate_py_from_json(&(crate::core::help::help::command_meta::__data_COMMAND_META())),
             self.__base.long_message,
             None,
         );
@@ -5679,7 +5683,7 @@ impl CommandCatalogTest {
         );
     }
     pub fn test_game_hub_duplicates_are_gone(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (tests/test_command_catalog.py:163:8)
+        // project import `core.game.hub.game_guides` resolved via crate::
         let mut removed = vec![
             "/jinrou_help".to_string(),
             "/wordwolf".to_string(),
@@ -5709,7 +5713,13 @@ impl CommandCatalogTest {
         }
         .cloned()
         .collect::<std::collections::HashSet<_>>();
-        let mut guides = serde_json::to_string(&GAME_GUIDES).unwrap();
+        let mut guides = serde_json::to_string(
+            &crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                .lock()
+                .unwrap()
+                .clone(),
+        )
+        .unwrap();
         for key in removed {
             let __ut_label_29 = vec![format!(
                 "command={}",
@@ -5730,7 +5740,9 @@ impl CommandCatalogTest {
                 );
                 __xlate_assert_not_in(
                     __XlatePyVal::Str((key).to_string()),
-                    __xlate_py_from_json(&(command_meta.COMMAND_META)),
+                    __xlate_py_from_json(
+                        &(crate::core::help::help::command_meta::__data_COMMAND_META()),
+                    ),
                     self.__base.long_message,
                     None,
                 );
@@ -5882,8 +5894,7 @@ impl CommandCatalogTest {
         }
     }
     pub fn test_categories_are_valid(&mut self) {
-        let mut ids = command_meta
-            .CATEGORIES
+        let mut ids = crate::core::help::help::command_meta::__data_CATEGORIES()
             .iter()
             .map(|c| {
                 (*c).get("id")
@@ -5909,7 +5920,7 @@ impl CommandCatalogTest {
             self.__base.long_message,
             None,
         );
-        for category in command_meta.CATEGORIES {
+        for category in crate::core::help::help::command_meta::__data_CATEGORIES() {
             __xlate_assert_true(
                 __xlate_py_from_json(
                     &({
@@ -5939,7 +5950,11 @@ impl CommandCatalogTest {
                 )),
             );
         }
-        for (key, meta) in command_meta.COMMAND_META.as_object().unwrap().iter() {
+        for (key, meta) in crate::core::help::help::command_meta::__data_COMMAND_META()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
             let __ut_label_41 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
@@ -6012,7 +6027,7 @@ impl CommandCatalogTest {
             "game".to_string(),
             "voice".to_string(),
         ]);
-        for category in command_meta.CATEGORIES {
+        for category in crate::core::help::help::command_meta::__data_CATEGORIES() {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (entries) escape into enclosing scope (tests/test_command_catalog.py:205:12)
         }
     }
@@ -6208,7 +6223,11 @@ impl CommandCatalogTest {
                 "core/game/hub/game_guides.py がまだありません"
             ));
         }
-        for (key, meta) in command_meta.COMMAND_META.as_object().unwrap().iter() {
+        for (key, meta) in crate::core::help::help::command_meta::__data_COMMAND_META()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
             if __truthy(&(__get(&meta, "guide_key"))) {
                 let __ut_label_51 = vec![format!(
                     "command={}",
@@ -6330,7 +6349,7 @@ impl CommandCatalogTest {
             );
             self.assertIn("今北産業", overview.embed().description);
             assert_embed_ok(self, overview.embed(), "overview");
-            assert_view_ok(self, overview, "overview");
+            assert_view_ok(self, overview, "overview".to_string());
             for category in {
                 let __v = ((CommandCatalogTest::__classvar_catalog())
                     .get("categories")
@@ -6358,7 +6377,9 @@ impl CommandCatalogTest {
                             .clone()),
                     ),
                 );
-                let mut text = pages.into_iter().map(|page| page.description).join("\n");
+                let mut text = (pages.into_iter().map(|page| page.description))
+                    .collect::<Vec<_>>()
+                    .join("\n");
                 for (number, page) in pages
                     .into_iter()
                     .enumerate()

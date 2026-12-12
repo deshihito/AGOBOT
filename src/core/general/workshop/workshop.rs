@@ -864,7 +864,7 @@ impl __XlateLogger {
 // project import `core.general.workshop` resolved via crate::
 
 pub use crate::core::general::items::items::ItemError;
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, JST, ItemStore (core/general/workshop/workshop.py:35:0)
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore (core/general/workshop/workshop.py:35:0)
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 

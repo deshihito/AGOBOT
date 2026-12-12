@@ -2896,16 +2896,38 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support.daily_report` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (tests/test_daily_report.py:24:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub fn __data_T_2100() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 6, 21, 0, 0, 0, Some(JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            11,
+            6,
+            21,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 pub fn __data_T_2059() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 6, 20, 59, 0, 0, Some(JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            11,
+            6,
+            20,
+            59,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 pub struct StoreTest {

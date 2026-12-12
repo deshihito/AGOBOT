@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 921,
- "full": 833,
- "partial": 37,
+ "full": 832,
+ "partial": 38,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -355,6 +355,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MAX_FETCH_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/ai/ai_context.py:32:0",

@@ -239,6 +239,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -1984,9 +2047,30 @@ impl FakeResponse {
 
 // UNIMPLEMENTED: function `walk` has unannotated parameter(s): view (tests/test_support_pager.py:34:0)
 
-// UNIMPLEMENTED: function `find_by_custom_id` has unannotated parameter(s): view, custom_id (tests/test_support_pager.py:47:0)
+// UNIMPLEMENTED: function `find_by_custom_id` has unannotated parameter(s): view (tests/test_support_pager.py:47:0)
 
-// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id, guild_id (tests/test_support_pager.py:54:0)
+pub fn make_interaction(user_id: i64, guild_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "response".to_string(),
+            serde_json::to_value(&(FakeResponse::new())).unwrap(),
+        ),
+        (
+            "user".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(user_id)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "guild_id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        ),
+    ])
+}
 
 // UNIMPLEMENTED: class SupportPagerTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_support_pager.py:62:0)
 

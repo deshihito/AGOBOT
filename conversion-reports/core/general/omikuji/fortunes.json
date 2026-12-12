@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/fortunes.py",
  "from": "python",
  "to": "rust",
- "total": 1033,
- "full": 1002,
- "partial": 27,
+ "total": 1061,
+ "full": 1029,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/general/omikuji/fortunes.py:347:4",
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `from_dict` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:374:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_weighted_pick` has unannotated parameter(s): options, weights"
   },
   {
    "src": "core/general/omikuji/fortunes.py:417:11",
@@ -181,6 +175,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:374:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_weighted_pick` inferred from same-module call sites/defaults: options: Vec<String>, weights: Vec<i64>"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:378:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/omikuji/fortunes.py:408:12",

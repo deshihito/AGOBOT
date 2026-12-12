@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 380,
- "full": 294,
+ "full": 295,
  "partial": 43,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/poker/cog.py:38:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "core/game/poker/cog.py:41:0",
@@ -148,7 +142,7 @@
    "src": "core/game/poker/cog.py:356:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_panel_button` has unannotated parameter(s): label, style, callback"
+   "reason": "function `_panel_button` has unannotated parameter(s): style, callback"
   },
   {
    "src": "core/game/poker/cog.py:362:0",
@@ -196,7 +190,7 @@
    "src": "core/game/poker/cog.py:558:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_round_signature` has unannotated parameter(s): r"
+   "reason": "return type of `_round_signature` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/poker/cog.py:572:4",

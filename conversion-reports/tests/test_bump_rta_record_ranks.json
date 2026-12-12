@@ -2,9 +2,9 @@
  "source": "tests/test_bump_rta_record_ranks.py",
  "from": "python",
  "to": "rust",
- "total": 1268,
- "full": 1209,
- "partial": 19,
+ "total": 1288,
+ "full": 1224,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_record_ranks.py:20:0",
@@ -103,22 +103,28 @@
    "reason": "function `run_rpc` has unannotated parameter(s): name, params"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:229:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_cog` has unannotated parameter(s): db"
+   "src": "tests/test_bump_rta_record_ranks.py:235:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:236:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:240:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `seed_pending` has unannotated parameter(s): db, bump_at, message_id, user_id"
+   "reason": "function `seed_pending` has unannotated parameter(s): db, bump_at, message_id"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:252:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `sent_embed` has unannotated parameter(s): cog"
+   "reason": "return type of `sent_embed` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:257:4",
@@ -295,6 +301,30 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:229:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_cog` inferred from same-module call sites/defaults: db: FakeDb"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:229:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `BumpRta`"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:230:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:232:29",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:247:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 278,
  "full": 255,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/giveaway/cog.py:18:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/giveaway/cog.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "core/game/giveaway/cog.py:41:11",
@@ -127,6 +121,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MAX_MINUTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/giveaway/cog.py:34:0",

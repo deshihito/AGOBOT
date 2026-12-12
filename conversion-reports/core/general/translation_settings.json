@@ -3,9 +3,15 @@
  "from": "python",
  "to": "rust",
  "total": 136,
- "full": 126,
- "partial": 1,
+ "full": 125,
+ "partial": 2,
  "unsupported": [
+  {
+   "src": "core/general/translation_settings.py:16:9",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
   {
    "src": "core/general/translation_settings.py:29:0",
    "node": "Function",
@@ -53,15 +59,16 @@
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "core/general/translation_settings.py:16:9",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/translation_settings.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_store` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

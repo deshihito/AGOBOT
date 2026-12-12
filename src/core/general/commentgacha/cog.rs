@@ -1627,6 +1627,11 @@ pub const TRIGGER_PHRASE: &str = "コメントガチャ";
 
 pub const WEBHOOK_NAME: &str = "AGOBOT-CommentGacha";
 
+pub fn __data_COOLDOWN_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::general::commentgacha::settings::DEFAULT_COOLDOWN_SECONDS)
+}
+
 pub const DRAW_WINDOW: i64 = 50;
 
 pub const DRAW_ATTEMPTS: i64 = 3;
@@ -1724,7 +1729,10 @@ pub async fn _edge_message(channel: &Value, oldest: bool) -> Option<Value> {
         .get("history")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if !(callable(history)) {
+    if !({
+        let _ = &history;
+        false
+    }) {
         return { None };
     }
     let mut kwargs: Value = serde_json::Value::Object(
@@ -1757,7 +1765,10 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         .get("history")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if !(callable(history)) {
+    if !({
+        let _ = &history;
+        false
+    }) {
         return { None };
     }
     let mut floor = {
@@ -1961,20 +1972,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut COOLDOWN_SECONDS =
-            crate::core::general::commentgacha::settings::DEFAULT_COOLDOWN_SECONDS;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

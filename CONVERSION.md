@@ -2,7 +2,7 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `193b764`（PR #32 マージ済み）、
+エンジン：deshihito/code-xlate main `d75166a`（PR #33 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 変換時間：9.76 秒（922 本）
 
@@ -12,51 +12,51 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 254,235 | 76,737 |
-| 変換済みノード | 237,997（93.61%） | 57,646（75.12%） |
-| うち full | 225,092 | 51,489 |
-| うち partial | 12,905 | 6,157 |
-| 未対応ノード | 16,238（6.39%） | 19,091（24.88%） |
+| 総ノード数 | 259,062 | 76,737 |
+| 変換済みノード | 242,985（93.79%） | 57,646（75.12%） |
+| うち full | 229,075 | 51,489 |
+| うち partial | 13,910 | 6,157 |
+| 未対応ノード | 16,077（6.21%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #32 でassert型伝播・PILピクセル一致サブセットを追加。
+PR #33 でE0425名前解決（globals/enum/パラメータ推論）を追加。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
-| Call | 5,938 |
-| Function | 3,168 |
-| Import | 2,602 |
-| MethodCall | 2,347 |
-| Class | 796 |
-| Try | 325 |
+| Call | 5,991 |
+| Function | 3,016 |
+| Import | 2,486 |
+| MethodCall | 2,381 |
+| Class | 786 |
+| Try | 332 |
 | With | 284 |
-| Assign | 229 |
-| Slice | 106 |
-| JoinedStr | 72 |
+| Assign | 241 |
+| Slice | 109 |
+| JoinedStr | 74 |
 | Decorator | 59 |
-| AnnAssign | 58 |
+| AnnAssign | 54 |
 
 ### 未対応の理由 上位
 
 | 件数 | 理由 |
 |---|---|
-| 2,737 | argument type cannot be proven for assertion comparison |
+| 2,698 | argument type cannot be proven for assertion comparison |
+| 401 | keyword arguments are not supported |
 | 401 | import `discord` has no Rust mapping |
-| 396 | keyword arguments are not supported |
-| 324 | method `get` has no rule |
-| 320 | unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model) |
+| 342 | unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model) |
+| 338 | method `get` has no rule |
 | 269 | import `discord.ext` has no Rust mapping |
+| 249 | isinstance target/class is not statically known |
 | 240 | `with` context manager is unsupported |
-| 238 | isinstance target/class is not statically known |
 | 160 | unittest.mock is unsupported (mock patching requires indirection the converter does not model) |
-| 136 | unknown function `getattr` (no rule; not defined in this module) |
-| 116 | assignment target is unsupported |
-| 106 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
-| 101 | `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) |
-| 96 | PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical) |
+| 143 | unknown function `getattr` (no rule; not defined in this module) |
+| 113 | assignment target is unsupported |
+| 109 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
+| 106 | PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical) |
+| 104 | `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) |
 
 ファイル単位の全内訳は `conversion-reports/` と `conversion-summary.json`。
 
@@ -68,7 +68,7 @@ PR #32 でassert型伝播・PILピクセル一致サブセットを追加。
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）18,943、較正推定 約16,200件、エラー密度7.96%。
+- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）19,032、較正推定 約16,300件、エラー密度7.83%。
 - エラーのあるファイル 664 本、エラー 0 は 265 本（前回 198 本）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。

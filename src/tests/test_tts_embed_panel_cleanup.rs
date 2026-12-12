@@ -2028,7 +2028,9 @@ pub use crate::core::vc::music::search::SearchMixin;
 
 pub use crate::core::vc::music::state::StateMixin;
 
-// UNIMPLEMENTED: function `_ctx` has unannotated parameter(s): send_result (tests/test_tts_embed_panel_cleanup.py:21:0)
+pub fn _ctx(send_result: Option<__XlateNamespace>) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("voice_client".to_string(), serde_json::to_value(&(())).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(55)).unwrap())]))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+}
 
 // UNIMPLEMENTED: return type of `_tts_cog` cannot be determined uniquely from its return statements (tests/test_tts_embed_panel_cleanup.py:30:0)
 
@@ -2132,7 +2134,7 @@ impl TTSEmbedTest {
     }
     pub async fn test_start_sends_v2(&mut self) {
         let mut cog = _tts_cog();
-        let mut ctx = _ctx(());
+        let mut ctx = _ctx({ None });
         (cog._start_impl(Responder::new(ctx))).await;
         let mut kwargs = ctx.get_attr("send").call_args.kwargs;
         todo!(
@@ -2163,7 +2165,7 @@ impl TTSEmbedTest {
     pub async fn test_stop_sends_v2(&mut self) {
         let mut cog = _tts_cog();
         cog.read_channels = HashMap::from([(1, 55)]);
-        let mut ctx = _ctx(());
+        let mut ctx = _ctx({ None });
         (cog._stop_impl(Responder::new(ctx))).await;
         let mut kwargs = ctx.get_attr("send").call_args.kwargs;
         todo!(
@@ -2179,7 +2181,7 @@ impl TTSEmbedTest {
     pub async fn test_say_sends_v2(&mut self) {
         let mut cog = _tts_cog();
         cog.enqueue = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut ctx = _ctx(());
+        let mut ctx = _ctx({ None });
         (cog._say_impl(Responder::new(ctx), "こんにちは")).await;
         let mut kwargs = ctx.get_attr("send").call_args.kwargs;
         todo!(
@@ -2202,9 +2204,35 @@ impl TTSEmbedTest {
 
 // UNIMPLEMENTED: class _PanelCog: inheritance from StateMixin, SearchMixin, PanelMixin is not supported in v1 (tests/test_tts_embed_panel_cleanup.py:98:0)
 
-// UNIMPLEMENTED: function `_panel_cog` has unannotated parameter(s): events (tests/test_tts_embed_panel_cleanup.py:102:0)
+// UNIMPLEMENTED: return type of `_panel_cog` cannot be determined uniquely from its return statements (tests/test_tts_embed_panel_cleanup.py:102:0)
 
-// UNIMPLEMENTED: function `_panel_message` has unannotated parameter(s): mid, events, fail (tests/test_tts_embed_panel_cleanup.py:115:0)
+pub fn _panel_message(mid: i64, events: Option<Vec<String>>, fail: bool) -> __XlateNamespace {
+    async fn _delete() {
+        if events.is_some() {
+            events.push("delete");
+        }
+        if fail {
+            __xlate_raise("RuntimeError", format!("{}", "already gone"));
+        }
+    }
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(mid)).unwrap()),
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(999)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "delete".to_string(),
+            serde_json::to_value(&(_delete)).unwrap(),
+        ),
+    ])
+}
 
 pub struct MusicPanelCleanupTest {
     pub __base: __XlateTestCase,
@@ -2319,8 +2347,8 @@ impl MusicPanelCleanupTest {
         let mut state = cog.get_state(1);
         let mut old = _panel_message(100, events, false);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_tts_embed_panel_cleanup.py:131:8)
-        let mut new = _panel_message(200, (), false);
-        let mut ctx = _ctx(new);
+        let mut new = _panel_message(200, { None }, false);
+        let mut ctx = _ctx(Some(new));
         (cog._panel_impl(Responder::new(ctx))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2330,8 +2358,8 @@ impl MusicPanelCleanupTest {
     pub async fn test_first_open_deletes_nothing(&mut self) {
         let mut events = vec![];
         let mut cog = _panel_cog(events);
-        let mut new = _panel_message(200, (), false);
-        let mut ctx = _ctx(new);
+        let mut new = _panel_message(200, { None }, false);
+        let mut ctx = _ctx(Some(new));
         (cog._panel_impl(Responder::new(ctx))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2342,8 +2370,8 @@ impl MusicPanelCleanupTest {
         let mut cog = _panel_cog(events);
         let mut state = cog.get_state(1);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_tts_embed_panel_cleanup.py:151:8)
-        let mut new = _panel_message(200, (), false);
-        let mut ctx = _ctx(new);
+        let mut new = _panel_message(200, { None }, false);
+        let mut ctx = _ctx(Some(new));
         (cog._panel_impl(Responder::new(ctx))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         cog.update_panel.assert_awaited();

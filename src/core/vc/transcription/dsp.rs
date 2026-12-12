@@ -285,6 +285,11 @@ pub use crate::core::vc::transcription::common::TARGET_PEAK;
 pub use crate::core::vc::transcription::common::TRANSCRIPTION_SAMPLE_RATE;
 pub use crate::core::vc::transcription::common::VOICE_BAND_HZ;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
+}
+
 // UNIMPLEMENTED: function _lowpass_taps: return type annotation has no Rust equivalent in v1 (core/vc/transcription/dsp.py:39:0)
 
 // UNIMPLEMENTED: decorator `@functools.lru_cache(maxsize=8)` is unsupported by default (core/vc/transcription/dsp.py:50:0)
@@ -388,7 +393,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
         patch_voice_recv_client();
         let mut _LPF_TAPS = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {

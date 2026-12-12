@@ -2,9 +2,9 @@
  "source": "tests/test_vc_split_entries.py",
  "from": "python",
  "to": "rust",
- "total": 556,
- "full": 459,
- "partial": 37,
+ "total": 554,
+ "full": 455,
+ "partial": 39,
  "unsupported": [
   {
    "src": "tests/test_vc_split_entries.py:18:0",
@@ -94,7 +94,7 @@
    "src": "tests/test_vc_split_entries.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_hub` has unannotated parameter(s): cogs"
+   "reason": "return type of `_hub` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_vc_split_entries.py:123:31",
@@ -385,6 +385,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_split_entries.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_vc_split_entries.py:82:25",

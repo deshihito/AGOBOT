@@ -2660,6 +2660,6 @@ pub fn _page_starts(total: i64) -> Vec<i64> {
     starts
 }
 
-// UNIMPLEMENTED: function `paginate_labels` has unannotated parameter(s): labels, page (core/game/hub/game_v2.py:451:0)
+// UNIMPLEMENTED: function `paginate_labels` has unannotated parameter(s): labels (core/game/hub/game_v2.py:451:0)
 
 fn main() {}

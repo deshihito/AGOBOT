@@ -406,9 +406,13 @@ pub use crate::core::vc::transcription::common::SILENCE_THRESHOLD_SEC;
 pub use crate::core::vc::transcription::common::TAIL_PAD_SEC;
 pub use crate::core::vc::transcription::common::VAD_AGGRESSIVENESS;
 pub use crate::core::vc::transcription::common::VOICE_SNR_RATIO;
-// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, FRAME_SIZE (core/vc/transcription/buffer.py:31:0)
 
 pub use crate::core::vc::transcription::dsp::_frame_features;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
+}
 
 pub struct UserAudioBuffer {
     pub user_id: i64,
@@ -531,7 +535,9 @@ impl UserAudioBuffer {
             self.pre_roll.clear();
             self.voiced_end = ((self.buffer).len() as i64);
         } else if (missing != 0) {
-            self.buffer.extend(bytes(missing * FRAME_SIZE));
+            self.buffer.extend(bytes(
+                missing * crate::core::vc::transcription::common::__data_FRAME_SIZE(),
+            ));
         }
         if is_voice && self.voice_run >= CONFIRM_FRAMES {
             self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
@@ -550,7 +556,9 @@ impl UserAudioBuffer {
         }
         __xlate_monotonic() - self.last_speech_time > SILENCE_THRESHOLD_SEC
             || ((self.buffer).len() as i64)
-                >= DISCORD_SAMPLE_RATE * FRAME_SIZE * MAX_UTTERANCE_SECONDS
+                >= DISCORD_SAMPLE_RATE
+                    * crate::core::vc::transcription::common::__data_FRAME_SIZE()
+                    * MAX_UTTERANCE_SECONDS
     }
     pub fn pop_audio(&mut self) -> Option<(Vec<u8>, i64)> {
         if ((self.buffer).len() as i64) == 0 {
@@ -561,7 +569,9 @@ impl UserAudioBuffer {
         }
         let mut keep = std::cmp::min(
             ((self.buffer).len() as i64),
-            self.voiced_end + (__truediv(TAIL_PAD_SEC, FRAME_SEC) as i64) * BYTES_PER_FRAME,
+            self.voiced_end
+                + (__truediv(TAIL_PAD_SEC, FRAME_SEC) as i64)
+                    * crate::core::vc::transcription::common::__data_BYTES_PER_FRAME(),
         );
         let mut pcm = bytes(__xlate_slice_vec(
             &self.buffer,
@@ -630,7 +640,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

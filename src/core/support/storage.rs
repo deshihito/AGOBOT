@@ -1001,17 +1001,21 @@ pub fn __data__MISSING() -> &'static __XlateObject {
     DATA.get_or_init(|| __XlateObject::new())
 }
 
-pub fn __data__file_locks() -> &'static HashMap<String, std::sync::Arc<__XlateLock>> {
-    static DATA: std::sync::OnceLock<HashMap<String, std::sync::Arc<__XlateLock>>> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__file_locks(
+) -> &'static std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>>,
+    > = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn _lock_for(path: String) -> std::sync::Arc<__XlateLock> {
-    __data__file_locks()
-        .entry(__xlate_abspath(&path))
-        .or_insert(__XlateLock::new())
-        .clone()
+    {
+        let __ga0 = __xlate_abspath(&path);
+        let __ga1 = __XlateLock::new();
+        let mut __g = __global__file_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
 }
 
 pub fn _value_matches(value: &Value, r#match: &Value) -> bool {

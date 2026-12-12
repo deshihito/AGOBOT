@@ -2,8 +2,8 @@
  "source": "tests/test_craft.py",
  "from": "python",
  "to": "rust",
- "total": 680,
- "full": 633,
+ "total": 676,
+ "full": 629,
  "partial": 33,
  "unsupported": [
   {

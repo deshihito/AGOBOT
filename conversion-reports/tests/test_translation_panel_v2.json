@@ -2,9 +2,9 @@
  "source": "tests/test_translation_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 45,
- "full": 30,
- "partial": 3,
+ "total": 68,
+ "full": 46,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_translation_panel_v2.py:21:0",
@@ -37,10 +37,10 @@
    "reason": "project import `core.general.translation` has unresolved symbol(s): TranslationLocaleSelect, TranslationToggleButton, TranslationView"
   },
   {
-   "src": "tests/test_translation_panel_v2.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_interaction` has unannotated parameter(s): user_id, guild_id"
+   "src": "tests/test_translation_panel_v2.py:57:38",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_translation_panel_v2.py:69:0",
@@ -97,6 +97,36 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_done` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:54:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_interaction` inferred from same-module call sites/defaults: user_id: i64, guild_id: i64"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:54:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:55:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:57:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:58:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,

@@ -2404,6 +2404,19 @@ pub const EDIT_TIMEOUT_SECONDS: i64 = 20;
 
 pub const RATE_LIMIT_BLOCK_SECONDS: i64 = 3600;
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "サーバースタッツ".to_string(),
+            "メンバー数・オンライン数・ブースト数をVC名に反映します。".to_string(),
+            90,
+            "core.support.server_assist.features.stats".to_string(),
+        )
+    })
+}
+
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     fn channel_id(name: String) -> Option<i64> {
@@ -2751,25 +2764,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> StatsSettingsView {
     StatsSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "サーバースタッツ".to_string(),
-            "メンバー数・オンライン数・ブースト数をVC名に反映します。".to_string(),
-            90,
-            "core.support.server_assist.features.stats".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 110,
- "full": 93,
- "partial": 7,
+ "full": 92,
+ "partial": 8,
  "unsupported": [
   {
    "src": "scripts/translate_l10n_catalog.py:3:0",
@@ -69,6 +69,18 @@
  ],
  "partial_notes": [
   {
+   "src": "scripts/translate_l10n_catalog.py:86:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `catalog` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "scripts/translate_l10n_catalog.py:86:10",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
    "src": "scripts/translate_l10n_catalog.py:13:0",
    "node": "For",
    "rule": "py-for-iter",
@@ -85,12 +97,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:86:10",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

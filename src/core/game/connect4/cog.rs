@@ -1216,7 +1216,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/connect4/cog.py:12:0)
+// project import `core.paths` resolved via crate::
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/connect4/cog.py:14:0)
 
@@ -1348,7 +1348,7 @@ impl Connect4 {
         "".to_string()
     }
     // UNIMPLEMENTED: function `player_label` has unannotated parameter(s): game, color (core/game/connect4/cog.py:157:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty (core/game/connect4/cog.py:161:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/connect4/cog.py:161:4)
     // UNIMPLEMENTED: function `_teardown` has unannotated parameter(s): channel_id, g (core/game/connect4/cog.py:197:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/connect4/cog.py:203:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, g (core/game/connect4/cog.py:215:4)

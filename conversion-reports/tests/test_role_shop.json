@@ -2,16 +2,10 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 362,
- "full": 321,
+ "total": 373,
+ "full": 336,
  "partial": 23,
  "unsupported": [
-  {
-   "src": "tests/test_role_shop.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "tests/test_role_shop.py:48:4",
    "node": "Function",
@@ -58,7 +52,7 @@
    "src": "tests/test_role_shop.py:130:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_cog` has unannotated parameter(s): tmp, wallet, guild"
+   "reason": "function `_cog` has unannotated parameter(s): tmp"
   },
   {
    "src": "tests/test_role_shop.py:149:8",
@@ -85,18 +79,6 @@
    "reason": "method `grant` has no rule"
   },
   {
-   "src": "tests/test_role_shop.py:271:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:272:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_role_shop.py:273:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -107,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `grant` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:285:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

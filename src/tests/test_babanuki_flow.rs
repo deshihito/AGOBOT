@@ -3012,7 +3012,7 @@ impl LogicTest {
         );
     }
     pub fn test_guide_has_no_emoji(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (tests/test_babanuki_flow.py:64:8)
+        // project import `core.game.hub.game_guides` resolved via crate::
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 43,
- "full": 32,
+ "full": 33,
  "partial": 4,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `psutil` has no Rust mapping"
-  },
-  {
-   "src": "core/support/allstats/cog.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
    "src": "core/support/allstats/cog.py:20:11",

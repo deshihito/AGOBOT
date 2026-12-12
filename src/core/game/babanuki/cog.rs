@@ -1577,7 +1577,7 @@ impl Babanuki {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/babanuki/cog.py:242:4)
     pub fn counts_text(&self, g: BabanukiGame) -> String {
-        {
+        ({
             let __v = (g.players);
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
@@ -1606,7 +1606,8 @@ impl Babanuki {
                     ""
                 }
             )
-        })
+        }))
+        .collect::<Vec<_>>()
         .join("\n")
     }
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/babanuki/cog.py:270:4)

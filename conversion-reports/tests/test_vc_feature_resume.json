@@ -2,9 +2,9 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 199,
- "full": 156,
- "partial": 24,
+ "total": 297,
+ "full": 244,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_vc_feature_resume.py:21:0",
@@ -67,22 +67,16 @@
    "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:130:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
+   "src": "tests/test_vc_feature_resume.py:135:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:151:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_world` has unannotated parameter(s): humans"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:164:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `entry` has unannotated parameter(s): settings, voice_channel_id, text_channel_id, user_id"
+   "src": "tests/test_vc_feature_resume.py:136:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_vc_feature_resume.py:175:0",
@@ -159,6 +153,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_vc_feature_resume.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_vc_feature_resume.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -219,10 +219,70 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_vc_feature_resume.py:130:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_bot` inferred from same-module call sites/defaults: guilds: Option<HashMap<i64, FakeGuild>>, channels: Option<HashMap<i64, FakeTextChannel>>"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:130:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_bot` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:133:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:134:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_vc_feature_resume.py:142:19",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:151:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_world` inferred from same-module call sites/defaults: humans: bool"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:151:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_world` inferred as `(__XlateNamespace, FakeGuild, FakeMember, FakeVoiceChannel, FakeTextChannel, FakeTextChannel)`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:160:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:160:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:164:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `entry` inferred from same-module call sites/defaults: settings: Option<Value>, voice_channel_id: i64, text_channel_id: i64, user_id: i64"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:164:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `entry` inferred as `Value`"
   },
   {
    "src": "tests/test_vc_feature_resume.py:24:20",

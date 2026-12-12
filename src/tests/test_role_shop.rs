@@ -2953,7 +2953,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general.role_shop` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (tests/test_role_shop.py:25:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub use crate::core::support::storage::KVStore;
 
@@ -2961,7 +2961,18 @@ pub use crate::core::support::storage::KVStore;
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 6, 12, 0, 0, 0, Some(JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            11,
+            6,
+            12,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 pub const GID: i64 = 555;
@@ -3060,7 +3071,7 @@ impl _Bot {
 
 // UNIMPLEMENTED: function `_settings` has unannotated parameter(s): tmp (tests/test_role_shop.py:124:0)
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): tmp, wallet, guild (tests/test_role_shop.py:130:0)
+// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): tmp (tests/test_role_shop.py:130:0)
 
 pub struct ProductHelpersTest {
     pub __base: __XlateTestCase,
@@ -3453,7 +3464,7 @@ impl SweepTest {
             serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
-        member.roles.push(role);
+        member.roles.push(role.clone());
         let mut cog = _cog(
             tmp,
             _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
@@ -3471,11 +3482,30 @@ impl SweepTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (member.roles)
+                    .iter()
+                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (member.removed)
+                    .iter()
+                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Repr(
+                format!("{:?}", (role)),
+                "_Role".to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3483,8 +3513,8 @@ impl SweepTest {
         __td_21.exit();
     }
     pub async fn test_sweep_keeps_active_grants(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -3492,7 +3522,7 @@ impl SweepTest {
             serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
-        member.roles.push(role);
+        member.roles.push(role.clone());
         let mut cog = _cog(
             tmp,
             _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
@@ -3509,10 +3539,21 @@ impl SweepTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (member.roles)
+                    .iter()
+                    .map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Repr(
+                format!("{:?}", (role)),
+                "_Role".to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        __td_22.exit();
+        __td_26.exit();
     }
 }
 

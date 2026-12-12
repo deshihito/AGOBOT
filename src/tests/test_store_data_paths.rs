@@ -2835,8 +2835,10 @@ impl DataPathsHelperTest {
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&canon, &"{\"x\": 1}").unwrap();
         std::fs::write(&stray, &"{\"x\": 2}").unwrap();
-        let mut warned_before = data_paths
-            ._warned_strays
+        let mut warned_before = crate::core::support::data_paths::__global__warned_strays()
+            .lock()
+            .unwrap()
+            .clone()
             .iter()
             .cloned()
             .collect::<std::collections::HashSet<_>>();
@@ -2846,7 +2848,14 @@ impl DataPathsHelperTest {
             let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_22 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    __xlate_log_capture_begin(Some(data_paths.logger.name.clone()), 30i64);
+                    __xlate_log_capture_begin(
+                        Some(
+                            crate::core::support::data_paths::__data_logger()
+                                .name
+                                .clone(),
+                        ),
+                        30i64,
+                    );
                     let __ut_res_25 = __xlate_catch(|| {
                         crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                         crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
@@ -2855,7 +2864,9 @@ impl DataPathsHelperTest {
                     let logs = __xlate_check_logs(
                         __ut_res_25,
                         __ut_records_26,
-                        data_paths.logger.name.clone(),
+                        crate::core::support::data_paths::__data_logger()
+                            .name
+                            .clone(),
                         30i64,
                         false,
                         self.__base.long_message,
@@ -2866,7 +2877,14 @@ impl DataPathsHelperTest {
                         self.__base.long_message,
                         None,
                     );
-                    __xlate_log_capture_begin(Some(data_paths.logger.name.clone()), 30i64);
+                    __xlate_log_capture_begin(
+                        Some(
+                            crate::core::support::data_paths::__data_logger()
+                                .name
+                                .clone(),
+                        ),
+                        30i64,
+                    );
                     let __ut_res_27 = __xlate_catch(|| {
                         crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                     });
@@ -2874,7 +2892,9 @@ impl DataPathsHelperTest {
                     let _ = __xlate_check_logs(
                         __ut_res_27,
                         __ut_records_28,
-                        data_paths.logger.name.clone(),
+                        crate::core::support::data_paths::__data_logger()
+                            .name
+                            .clone(),
                         30i64,
                         true,
                         self.__base.long_message,
@@ -2892,9 +2912,16 @@ impl DataPathsHelperTest {
                     __try_pend_24 = Some(__payload);
                 }
             }
-            data_paths._warned_strays.clear();
-            data_paths
-                ._warned_strays
+            {
+                let mut __g = crate::core::support::data_paths::__global__warned_strays()
+                    .lock()
+                    .unwrap();
+                __g.clear()
+            };
+            crate::core::support::data_paths::__global__warned_strays()
+                .lock()
+                .unwrap()
+                .clone()
                 .extend(warned_before.iter().cloned());
             if let Some(__p) = __try_pend_24 {
                 std::panic::resume_unwind(__p);

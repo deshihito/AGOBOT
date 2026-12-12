@@ -2492,6 +2492,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub use crate::tests::game_fakes::FakeChannel;
 pub use crate::tests::game_fakes::FakeGuild;
 pub use crate::tests::game_fakes::FakeInteraction;
@@ -2610,12 +2625,20 @@ impl CogConnectionTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.saved = game_records._shared;
-        game_records._shared = Some(crate::core::game::hub::game_records::GameRecordsStore::new(
-            std::path::PathBuf::from(self.tmp.name()).join("records.json"),
-            20,
-            60.0,
-        ));
+        self.saved = crate::core::game::hub::game_records::__global__shared()
+            .lock()
+            .unwrap()
+            .clone();
+        {
+            let __v = crate::core::game::hub::game_records::GameRecordsStore::new(
+                std::path::PathBuf::from(self.tmp.name()).join("records.json"),
+                20,
+                60.0,
+            );
+            *crate::core::game::hub::game_records::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
         self.guild = FakeGuild::new(7);
         self.channel = FakeChannel::new(
             serde_json::to_value(&(401)).unwrap(),
@@ -2628,7 +2651,12 @@ impl CogConnectionTest {
         });
     }
     pub fn tearDown(&mut self) {
-        game_records._shared = self.saved;
+        {
+            let __v = self.saved;
+            *crate::core::game::hub::game_records::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
         self.tmp.cleanup();
     }
     pub fn test_flash_record_line(&mut self) {
@@ -2703,19 +2731,10 @@ impl CogConnectionTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         if !Vec::<String>::new().contains(

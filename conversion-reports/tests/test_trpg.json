@@ -2,15 +2,15 @@
  "source": "tests/test_trpg.py",
  "from": "python",
  "to": "rust",
- "total": 703,
- "full": 639,
- "partial": 23,
+ "total": 745,
+ "full": 677,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_trpg.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): PACKS, get_pack"
+   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): get_pack"
   },
   {
    "src": "tests/test_trpg.py:7:0",
@@ -166,13 +166,13 @@
    "src": "tests/test_trpg.py:91:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (table, key, scenario, skills, skill) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (table, scenario, skills, skill, key) escape into enclosing scope"
   },
   {
-   "src": "tests/test_trpg.py:102:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_session` has unannotated parameter(s): pack_id"
+   "src": "tests/test_trpg.py:103:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_pack` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_trpg.py:136:8",
@@ -301,6 +301,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_trpg.py:102:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_session` inferred from same-module call sites/defaults: pack_id: String"
+  },
+  {
+   "src": "tests/test_trpg.py:102:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_session` inferred as `TrpgSession`"
+  },
+  {
+   "src": "tests/test_trpg.py:107:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_trpg.py:110:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_trpg.py:185:8",

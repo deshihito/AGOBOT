@@ -2666,15 +2666,12 @@ impl CogLoadingTest {
         os.chdir(CogLoadingTest::__classvar__cwd().lock().unwrap().clone());
     }
     pub fn test_all_cogs_load(&mut self) {
-        let mut detail = self
-            .failures
-            .items()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (k, v) = __comp_item.clone();
-                Some(format!("{}: {}", k, v))
-            })
-            .join("\n");
+        let mut detail = (self.failures.items().into_iter().filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            Some(format!("{}: {}", k, v))
+        }))
+        .collect::<Vec<_>>()
+        .join("\n");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

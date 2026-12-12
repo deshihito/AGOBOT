@@ -2643,8 +2643,14 @@ impl BankTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((picked
-                    .into_iter()
-                    .map(|q| q.into_iter().collect::<Vec<_>>())
+                    .iter()
+                    .map(|q| {
+                        {
+                            let __t = (*q);
+                            vec![__t.0.clone(), __t.1.clone()].into_iter()
+                        }
+                        .collect::<Vec<_>>()
+                    })
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),

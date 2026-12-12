@@ -2542,9 +2542,10 @@ fn __xlate_assert_count_eq(
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::game::hub::board_image::card_spec;
 pub use crate::core::game::hub::board_image::render_card_pile;
 pub use crate::core::game::hub::board_image::CARD_JOKER;
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_rows (tests/test_playing_cards.py:18:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_card, render_card_hand, render_card_rows (tests/test_playing_cards.py:18:0)
 
 // project import `core.game.poker` resolved via crate::
 
@@ -2629,7 +2630,7 @@ impl CardRenderTest {
         }
     }
     pub fn test_deterministic(&mut self) {
-        let mut spec = card_spec("Q", "H");
+        let mut spec = card_spec("Q".to_string(), "H".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Bytes((render_card(spec, 168)).clone()),
             __XlatePyVal::Bytes((render_card(spec, 168)).clone()),
@@ -2637,8 +2638,8 @@ impl CardRenderTest {
             None,
         );
         let mut hand = vec![
-            Some(card_spec("A", "S")),
-            Some(card_spec("10", "D")),
+            Some(card_spec("A".to_string(), "S".to_string())),
+            Some(card_spec("10".to_string(), "D".to_string())),
             Some({
                 let __t = (CARD_JOKER);
                 (__t.0.to_string(), __t.1.to_string())
@@ -2653,18 +2654,20 @@ impl CardRenderTest {
         );
     }
     pub fn test_suits_and_ranks_differ(&mut self) {
-        let mut base = render_card(card_spec("7", "S"), 168);
+        let mut base = render_card(card_spec("7".to_string(), "S".to_string()), 168);
         for suit in "HDC".chars().map(|__c| __c.to_string()) {
             __xlate_assert_ne(
                 __XlatePyVal::Bytes((base).clone()),
-                __XlatePyVal::Bytes((render_card(card_spec("7", suit), 168)).clone()),
+                __XlatePyVal::Bytes((render_card(card_spec("7".to_string(), suit), 168)).clone()),
                 self.__base.long_message,
                 None,
             );
         }
         __xlate_assert_ne(
             __XlatePyVal::Bytes((base).clone()),
-            __XlatePyVal::Bytes((render_card(card_spec("8", "S"), 168)).clone()),
+            __XlatePyVal::Bytes(
+                (render_card(card_spec("8".to_string(), "S".to_string()), 168)).clone(),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2684,7 +2687,7 @@ impl CardRenderTest {
     pub fn test_card_spec_validation(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_1 = (card_spec("10", "d"));
+                let __pyt_1 = (card_spec("10".to_string(), "d".to_string()));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_1.0).to_string()),
                     __XlatePyVal::Str((&__pyt_1.1).to_string()),
@@ -2698,7 +2701,7 @@ impl CardRenderTest {
             None,
         );
         let __ut_res_2 = __xlate_catch(|| {
-            card_spec("1", "S");
+            card_spec("1".to_string(), "S".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_2,
@@ -2709,7 +2712,7 @@ impl CardRenderTest {
             None,
         );
         let __ut_res_3 = __xlate_catch(|| {
-            card_spec("A", "X");
+            card_spec("A".to_string(), "X".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_3,

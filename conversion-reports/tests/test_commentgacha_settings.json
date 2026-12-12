@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 647,
- "full": 551,
- "partial": 41,
+ "total": 662,
+ "full": 564,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:15:0",
@@ -40,19 +40,7 @@
    "src": "tests/test_commentgacha_settings.py:88:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog"
   },
   {
    "src": "tests/test_commentgacha_settings.py:93:8",
@@ -109,12 +97,6 @@
    "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:130:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_author` has unannotated parameter(s): name, bot, user_id"
-  },
-  {
    "src": "tests/test_commentgacha_settings.py:139:20",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -130,7 +112,7 @@
    "src": "tests/test_commentgacha_settings.py:177:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `hist_message` has unannotated parameter(s): msg_id, content, author"
+   "reason": "function `hist_message` has unannotated parameter(s): author"
   },
   {
    "src": "tests/test_commentgacha_settings.py:191:0",
@@ -214,13 +196,13 @@
    "src": "tests/test_commentgacha_settings.py:289:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `set` has unannotated parameter(s): key, value, wait"
+   "reason": "function `set` has unannotated parameter(s): key, value"
   },
   {
    "src": "tests/test_commentgacha_settings.py:292:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `delete` has unannotated parameter(s): key, wait"
+   "reason": "function `delete` has unannotated parameter(s): key"
   },
   {
    "src": "tests/test_commentgacha_settings.py:307:8",
@@ -363,6 +345,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_commentgacha_settings.py:90:38",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_commentgacha_settings.py:91:17",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -400,6 +388,30 @@
   },
   {
    "src": "tests/test_commentgacha_settings.py:122:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:130:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_author` inferred from same-module call sites/defaults: name: String, bot: bool, user_id: i64"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:130:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_author` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:131:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:133:23",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

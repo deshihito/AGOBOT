@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 33,
- "full": 5,
+ "full": 10,
  "partial": 8,
  "unsupported": [
   {
@@ -58,61 +58,31 @@
    "src": "core/game/rta/entry.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.rta.clock` has unresolved symbol(s): logger, _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once"
+   "reason": "project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once"
   },
   {
    "src": "core/game/rta/entry.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.rta.common` has unresolved symbol(s): logger, COOLDOWN, STALE_SECONDS, PERMANENT_HTTP_STATUS, ACTION_CHOICES, EVENT_TYPE_CHOICES, LEADERBOARD_SCOPE_CHOICES, ALLOWED_CHANNEL_TYPES"
+   "reason": "project import `core.game.rta.common` has unresolved symbol(s): ALLOWED_CHANNEL_TYPES"
   },
   {
    "src": "core/game/rta/entry.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.rta.detect` has unresolved symbol(s): logger, _JST, _named_field_next_time, _sabacha_next_time, detect_event"
-  },
-  {
-   "src": "core/game/rta/entry.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.events` has unresolved symbol(s): logger"
+   "reason": "project import `core.game.rta.detect` has unresolved symbol(s): _named_field_next_time, _sabacha_next_time, detect_event"
   },
   {
    "src": "core/game/rta/entry.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): logger, _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary"
-  },
-  {
-   "src": "core/game/rta/entry.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.reminder` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/game/rta/entry.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.settings` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/game/rta/entry.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.types` has unresolved symbol(s): logger, _GONE"
+   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary"
   },
   {
    "src": "core/game/rta/entry.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.rta.views` has unresolved symbol(s): logger, BumpRtaRoleView, RtaBoardView"
-  },
-  {
-   "src": "core/game/rta/entry.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.worker` has unresolved symbol(s): logger"
+   "reason": "project import `core.game.rta.views` has unresolved symbol(s): BumpRtaRoleView, RtaBoardView"
   },
   {
    "src": "core/game/rta/entry.py:30:0",

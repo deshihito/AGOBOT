@@ -701,6 +701,11 @@ pub const ROBBER: &str = "怪盗";
 
 pub const VILLAGER: &str = "村人";
 
+pub fn __data_ROLE_INFO() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![((WOLF).to_string(), serde_json::to_value(&("人狼陣営。仲間の人狼が分かります。正体がばれずに誰か村人側が処刑されれば勝ちです。")).unwrap()), ((SEER).to_string(), serde_json::to_value(&("村人陣営。プレイヤー1人の役職か、中央のカード2枚を見られます。")).unwrap()), ((ROBBER).to_string(), serde_json::to_value(&("村人陣営。プレイヤー1人と自分のカードを交換します。勝敗は交換後の役職で決まります。")).unwrap()), ((VILLAGER).to_string(), serde_json::to_value(&("村人陣営。特別な能力はありません。話し合いで人狼を見つけましょう。")).unwrap())].into_iter().collect()))
+}
+
 pub const MIN_PLAYERS: i64 = 3;
 
 pub const MAX_PLAYERS: i64 = 6;
@@ -709,19 +714,4 @@ pub const MAX_PLAYERS: i64 = 6;
 
 // UNIMPLEMENTED: class OneNightSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/onenight/onenight.py:41:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROLE_INFO = serde_json::Value::Object(vec![((WOLF).to_string(), serde_json::to_value(&("人狼陣営。仲間の人狼が分かります。正体がばれずに誰か村人側が処刑されれば勝ちです。")).unwrap()), ((SEER).to_string(), serde_json::to_value(&("村人陣営。プレイヤー1人の役職か、中央のカード2枚を見られます。")).unwrap()), ((ROBBER).to_string(), serde_json::to_value(&("村人陣営。プレイヤー1人と自分のカードを交換します。勝敗は交換後の役職で決まります。")).unwrap()), ((VILLAGER).to_string(), serde_json::to_value(&("村人陣営。特別な能力はありません。話し合いで人狼を見つけましょう。")).unwrap())].into_iter().collect());
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

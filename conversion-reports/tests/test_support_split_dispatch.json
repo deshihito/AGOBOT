@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 683,
- "full": 561,
- "partial": 57,
+ "total": 693,
+ "full": 565,
+ "partial": 63,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:7:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_support_split_dispatch.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog"
   },
   {
    "src": "tests/test_support_split_dispatch.py:42:52",
@@ -25,10 +25,10 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_cog` has unannotated parameter(s): cogs"
+   "src": "tests/test_support_split_dispatch.py:48:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_support_split_dispatch.py:55:8",
@@ -417,6 +417,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_support_split_dispatch.py:9:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_support_split_dispatch.py:15:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -484,6 +490,24 @@
   },
   {
    "src": "tests/test_support_split_dispatch.py:42:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:46:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_cog` inferred from same-module call sites/defaults: cogs: HashMap<String, __XlateNamespace>"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:46:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `SupportCog`"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:47:10",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
@@ -592,6 +616,18 @@
   },
   {
    "src": "tests/test_support_split_dispatch.py:155:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:162:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:175:23",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

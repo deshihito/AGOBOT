@@ -928,7 +928,7 @@ impl __XlateBytesIO {
 
 pub use crate::core::general::common::*;
 
-// UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font (core/general/story54.py:12:0)
+// UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): _miq_load_font (core/general/story54.py:12:0)
 
 pub const STORY54_REQUIRED: i64 = 54;
 
@@ -971,7 +971,8 @@ pub const _FOOTER_Y: i64 = 1042;
 pub const _PUNCT_TOP_RIGHT: (&str, &str) = ("、", "。");
 
 pub fn _story54_font_path() -> Option<String> {
-    let mut path = _MIQ_ASSET_FONTS.join("ZenOldMincho-Regular.ttf");
+    let mut path =
+        crate::core::general::miq::miq::__data__MIQ_ASSET_FONTS().join("ZenOldMincho-Regular.ttf");
     if path.exists() {
         Some(path.to_string_lossy().into_owned())
     } else {

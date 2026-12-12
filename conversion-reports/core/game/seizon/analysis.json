@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 278,
- "full": 254,
+ "full": 255,
  "partial": 10,
  "unsupported": [
-  {
-   "src": "core/game/seizon/analysis.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
-  },
   {
    "src": "core/game/seizon/analysis.py:42:0",
    "node": "Function",

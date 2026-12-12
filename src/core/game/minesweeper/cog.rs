@@ -583,14 +583,13 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_minesweeper (core/game/minesweeper/cog.py:27:0)
 
-// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/game/minesweeper/cog.py:28:0)
+// project import `core.game.hub.game_guides` resolved via crate::
 
 pub use crate::core::game::hub::game_v2::GamePanelView;
 
 pub use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
 pub use crate::core::game::minesweeper::minesweeper::COLS;
 pub use crate::core::game::minesweeper::minesweeper::ROWS;
-// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES (core/game/minesweeper/cog.py:30:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/minesweeper/cog.py:31:0)
 

@@ -34,7 +34,7 @@
    "src": "tests/test_coordinate_order.py:36:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `owner` has unannotated parameter(s): uid"
+   "reason": "return type of `owner` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_coordinate_order.py:47:31",

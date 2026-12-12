@@ -3091,7 +3091,7 @@ impl RecipeDefinitionTest {
         __errs
     }
     pub fn test_all_references_exist_and_weights_are_positive(&mut self) {
-        for recipe in craft.RECIPES {
+        for recipe in crate::core::general::workshop::craft::__data_RECIPES() {
             let (mut a, mut b) = (recipe)
                 .get("inputs")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inputs")))
@@ -3182,7 +3182,7 @@ impl RecipeDefinitionTest {
         }
     }
     pub fn test_no_duplicate_input_pairs(&mut self) {
-        let mut keys = craft.RECIPES.iter().map(|recipe| todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).collect::<Vec<_>>();
+        let mut keys = crate::core::general::workshop::craft::__data_RECIPES().iter().map(|recipe| todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((keys).len() as i64) as i128),
             __XlatePyVal::Int(
@@ -3289,7 +3289,9 @@ impl RecipeDefinitionTest {
             __XlatePyVal::Int(
                 (((public_keys).len() as i64) + ((hidden_keys).len() as i64)) as i128,
             ),
-            __XlatePyVal::Int(((craft.RECIPES).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::workshop::craft::__data_RECIPES()).len() as i64) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -3315,8 +3317,7 @@ impl RecipeDefinitionTest {
             "computing_unit".to_string(),
             "ago_core".to_string(),
         ]);
-        let mut producers = craft
-            .RECIPES
+        let mut producers = crate::core::general::workshop::craft::__data_RECIPES()
             .iter()
             .filter(|recipe| {
                 {

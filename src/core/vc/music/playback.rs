@@ -1407,7 +1407,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/playback.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/playback.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/playback.py:30:0)
 
@@ -1439,7 +1439,7 @@ impl PlaybackMixin {
         Self {}
     }
     // UNIMPLEMENTED: return type of `check_queue` cannot be determined uniquely from its return statements (core/vc/music/playback.py:42:4)
-    // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction, text, embed (core/vc/music/playback.py:228:4)
+    // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction, text (core/vc/music/playback.py:228:4)
     // UNIMPLEMENTED: function `_make_loop_track` has unannotated parameter(s): state (core/vc/music/playback.py:264:4)
     // UNIMPLEMENTED: function `play_next` has unannotated parameter(s): error (core/vc/music/playback.py:276:4)
     // UNIMPLEMENTED: function `_play_impl` has unannotated parameter(s): interaction, file (core/vc/music/playback.py:355:4)

@@ -3365,6 +3365,19 @@ pub const DEFAULT_WELCOME: &str = "**{user}** さん、{server} へようこそ�
 
 pub const DEFAULT_GOODBYE: &str = "**{name}** さんが退出しました。";
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "参加・退出メッセージ".to_string(),
+            "メンバーの参加・退出を、選んだチャンネルへお知らせします。".to_string(),
+            10,
+            "core.support.server_assist.features.welcome".to_string(),
+        )
+    })
+}
+
 pub const PLACEHOLDERS: &str = "{user} / {name} / {server} / {count} / {id}";
 
 pub fn __data_CARD_THEMES() -> &'static Value {
@@ -4856,13 +4869,6 @@ pub fn build_view(cog: &Value, guild_id: i64) -> WelcomeSettingsView {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "参加・退出メッセージ".to_string(),
-            "メンバーの参加・退出を、選んだチャンネルへお知らせします。".to_string(),
-            10,
-            "core.support.server_assist.features.welcome".to_string(),
-        );
         let (mut CARD_W, mut CARD_H) = (1000, 360);
         let mut _REPO_ROOT = _repo_root();
         // UNIMPLEMENTED: annotated assignment `_CARD_FONT_PATH` has an unsupported type annotation (core/support/server_assist/features/welcome.py:95:0)

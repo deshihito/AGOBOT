@@ -14,14 +14,32 @@ fn __str_of(v: &serde_json::Value) -> String {
 
 pub use crate::core::support::storage::KVStore;
 
+pub fn __global__store() -> &'static std::sync::Mutex<KVStore> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<KVStore>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")))
+}
+
+pub fn __data__image_store() -> &'static KVStore {
+    static DATA: std::sync::OnceLock<KVStore> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))
+}
+
+pub fn __data__reasoning_store() -> &'static KVStore {
+    static DATA: std::sync::OnceLock<KVStore> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))
+}
+
 pub async fn ensure_loaded() {
-    (_store.load_all()).await;
-    (_image_store.load_all()).await;
-    (_reasoning_store.load_all()).await;
+    (__global__store().lock().unwrap().clone().load_all()).await;
+    (__data__image_store().load_all()).await;
+    (__data__reasoning_store().load_all()).await;
 }
 
 pub fn get_model(user_id: i64) -> Option<String> {
-    let mut value = __get(&_store.load_local(), &format!("{}", user_id));
+    let mut value = __get(
+        &__global__store().lock().unwrap().clone().load_local(),
+        &format!("{}", user_id),
+    );
     (if (value.is_string()) && value.strip() {
         Some((value).clone())
     } else {
@@ -34,7 +52,7 @@ pub fn get_model(user_id: i64) -> Option<String> {
 }
 
 pub async fn set_model(user_id: i64, model: String) {
-    (_store.set(
+    (__global__store().lock().unwrap().clone().set(
         format!("{}", user_id),
         &(serde_json::to_value(&(model)).unwrap()),
         true,
@@ -43,7 +61,7 @@ pub async fn set_model(user_id: i64, model: String) {
 }
 
 pub fn get_image_model(user_id: i64) -> Option<String> {
-    let mut value = __get(&_image_store.load_local(), &format!("{}", user_id));
+    let mut value = __get(&__data__image_store().load_local(), &format!("{}", user_id));
     (if (value.is_string()) && value.strip() {
         Some((value).clone())
     } else {
@@ -56,7 +74,7 @@ pub fn get_image_model(user_id: i64) -> Option<String> {
 }
 
 pub async fn set_image_model(user_id: i64, model: String) {
-    (_image_store.set(
+    (__data__image_store().set(
         format!("{}", user_id),
         &(serde_json::to_value(&(model)).unwrap()),
         true,
@@ -65,7 +83,10 @@ pub async fn set_image_model(user_id: i64, model: String) {
 }
 
 pub fn get_reasoning_effort(user_id: i64) -> Option<String> {
-    let mut value = __get(&_reasoning_store.load_local(), &format!("{}", user_id));
+    let mut value = __get(
+        &__data__reasoning_store().load_local(),
+        &format!("{}", user_id),
+    );
     (if (value.is_string()) && value.strip() {
         Some((value).clone())
     } else {
@@ -78,7 +99,7 @@ pub fn get_reasoning_effort(user_id: i64) -> Option<String> {
 }
 
 pub async fn set_reasoning_effort(user_id: i64, effort: String) {
-    (_reasoning_store.set(
+    (__data__reasoning_store().set(
         format!("{}", user_id),
         &(serde_json::to_value(&(effort)).unwrap()),
         true,
@@ -87,13 +108,9 @@ pub async fn set_reasoning_effort(user_id: i64, effort: String) {
 }
 
 pub async fn clear_reasoning_effort(user_id: i64) {
-    (_reasoning_store.delete(format!("{}", user_id), true)).await;
+    (__data__reasoning_store().delete(format!("{}", user_id), true)).await;
 }
 
 // UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/ai/ai_preferences.py:48:0)
 
-pub fn main() {
-    let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    let mut _image_store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    let mut _reasoning_store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-}
+fn main() {}

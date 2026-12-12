@@ -19,6 +19,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2848,6 +2850,11 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/common.py:35:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 pub const DISBOARD_BOT_ID: i64 = 302050872383242240;
 
 pub const DISOKU_BOT_ID: i64 = 761562078095867916;
@@ -2866,49 +2873,11 @@ pub const DSIO_BOT_ID: i64 = 341738423134060544;
 
 pub const DISCOM_BOT_ID: i64 = 1454830591504814100;
 
-pub const REMINDER_ANCHOR: &str = "latest";
-
-pub const PREP_LEAD: f64 = 15.0;
-
-pub const SEND_MARGIN: f64 = 0.03;
-
-pub const DEFAULT_SEND_LEAD: f64 = 0.15;
-
-pub const MAX_SEND_ATTEMPTS: i64 = 3;
-
-pub const RECONCILE_SECONDS: i64 = 30;
-
-pub const CLOCK_WINDOW: f64 = 600.0;
-
-pub const CLOCK_MIN_SAMPLES: i64 = 5;
-
-pub const CLOCK_STALE_AFTER: f64 = 1800.0;
-
-pub const NTP_REFRESH_SECONDS: f64 = 300.0;
-
-pub const NTP_FRESH_SECONDS: f64 = 900.0;
-
-pub const DISCORD_EPOCH_MS: i64 = 1420070400000;
-
-pub const RTA_BOARD_FILENAME: &str = "rta_leaderboard.png";
-
-pub const SERVICE_LABELS: &[(&str, &str)] = &[
-    ("bump", "bump"),
-    ("up", "up"),
-    ("vote", "鯖ちゃんねる"),
-    ("takasumi", "TakasumiBOT"),
-    ("dicoall", "Dicoall"),
-    ("dcafe", "Discord Cafe"),
-    ("sharkbot", "SharkBot"),
-    ("dsio", "DiscordServers.io"),
-    ("discom", "DISCOM"),
-];
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-        let mut COOLDOWN = HashMap::from([
+pub fn __data_COOLDOWN() -> &'static HashMap<String, __XlateTimedelta> {
+    static DATA: std::sync::OnceLock<HashMap<String, __XlateTimedelta>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        HashMap::from([
             (
                 "bump".to_string(),
                 __XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0),
@@ -2945,10 +2914,50 @@ pub fn main() {
                 "discom".to_string(),
                 __XlateTimedelta::from_parts(0, 0, 0, 0, 45, 0, 0),
             ),
-        ]);
-        let mut STALE_SECONDS = 6 * 3600;
-        let mut PERMANENT_HTTP_STATUS = std::collections::HashSet::from([400, 401, 403, 404]);
-        let mut ACTION_CHOICES = vec![
+        ])
+    })
+}
+
+pub const REMINDER_ANCHOR: &str = "latest";
+
+pub const PREP_LEAD: f64 = 15.0;
+
+pub const SEND_MARGIN: f64 = 0.03;
+
+pub const DEFAULT_SEND_LEAD: f64 = 0.15;
+
+pub fn __data_STALE_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 6 * 3600)
+}
+
+pub const MAX_SEND_ATTEMPTS: i64 = 3;
+
+pub fn __data_PERMANENT_HTTP_STATUS() -> &'static HashSet<i64> {
+    static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from([400, 401, 403, 404]))
+}
+
+pub const RECONCILE_SECONDS: i64 = 30;
+
+pub const CLOCK_WINDOW: f64 = 600.0;
+
+pub const CLOCK_MIN_SAMPLES: i64 = 5;
+
+pub const CLOCK_STALE_AFTER: f64 = 1800.0;
+
+pub const NTP_REFRESH_SECONDS: f64 = 300.0;
+
+pub const NTP_FRESH_SECONDS: f64 = 900.0;
+
+pub const DISCORD_EPOCH_MS: i64 = 1420070400000;
+
+pub const RTA_BOARD_FILENAME: &str = "rta_leaderboard.png";
+
+pub fn __data_ACTION_CHOICES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
             __XlateChoice::new(
                 "状態".to_string(),
                 serde_json::to_value(&("status")).unwrap(),
@@ -2965,8 +2974,14 @@ pub fn main() {
                 "メンションロール設定".to_string(),
                 serde_json::to_value(&("role")).unwrap(),
             ),
-        ];
-        let mut EVENT_TYPE_CHOICES = vec![
+        ]
+    })
+}
+
+pub fn __data_EVENT_TYPE_CHOICES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
             __XlateChoice::new("bump".to_string(), serde_json::to_value(&("bump")).unwrap()),
             __XlateChoice::new("up".to_string(), serde_json::to_value(&("up")).unwrap()),
             __XlateChoice::new("vote".to_string(), serde_json::to_value(&("vote")).unwrap()),
@@ -2991,9 +3006,26 @@ pub fn main() {
                 "discom".to_string(),
                 serde_json::to_value(&("discom")).unwrap(),
             ),
-        ];
-        let mut RTA_SERVICE_TYPES = (SERVICE_LABELS).iter().cloned().collect::<Vec<_>>();
-        let mut LEADERBOARD_SCOPE_CHOICES = vec![
+        ]
+    })
+}
+
+pub const SERVICE_LABELS: &[(&str, &str)] = &[
+    ("bump", "bump"),
+    ("up", "up"),
+    ("vote", "鯖ちゃんねる"),
+    ("takasumi", "TakasumiBOT"),
+    ("dicoall", "Dicoall"),
+    ("dcafe", "Discord Cafe"),
+    ("sharkbot", "SharkBot"),
+    ("dsio", "DiscordServers.io"),
+    ("discom", "DISCOM"),
+];
+
+pub fn __data_LEADERBOARD_SCOPE_CHOICES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
             __XlateChoice::new(
                 "自分のベスト".to_string(),
                 serde_json::to_value(&("me")).unwrap(),
@@ -3006,7 +3038,14 @@ pub fn main() {
                 "全サーバー".to_string(),
                 serde_json::to_value(&("global")).unwrap(),
             ),
-        ];
+        ]
+    })
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut RTA_SERVICE_TYPES = (SERVICE_LABELS).iter().cloned().collect::<Vec<_>>();
         let mut ALLOWED_CHANNEL_TYPES =
             std::collections::HashSet::from([0i64, 5i64, 11i64, 12i64, 10i64]);
     })) {

@@ -2894,6 +2894,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.vc` resolved via crate::
 
 // project import `core.vc.globalvc` resolved via crate::
@@ -2981,7 +2996,9 @@ impl ThemePoolsTest {
         for (code, pool) in themes.THEME_POOLS.iter() {
             __xlate_assert_eq(
                 __XlatePyVal::Int(((pool).len() as i64) as i128),
-                __XlatePyVal::Int(((themes.THEME_POOL).len() as i64) as i128),
+                __XlatePyVal::Int(
+                    ((crate::core::vc::globalvc::themes::__data_THEME_POOL()).len() as i64) as i128,
+                ),
                 self.__base.long_message,
                 Some(format!("{}", code)),
             );
@@ -3081,7 +3098,10 @@ impl ThemeForLangTest {
         );
         let mut index = {
             let __v = ja;
-            match themes.THEME_POOL.iter().position(|__x| __x == &__v) {
+            match crate::core::vc::globalvc::themes::__data_THEME_POOL()
+                .iter()
+                .position(|__x| __x == &__v)
+            {
                 Some(__p) => __p as i64,
                 None => __xlate_raise("ValueError", "value is not in list".to_string()),
             }
@@ -3137,7 +3157,7 @@ impl ThemeForLangTest {
                 .to_string(),
             ),
             __XlatePyVal::List(
-                (themes.THEME_POOL)
+                (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                     .iter()
                     .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
                     .collect(),
@@ -3257,10 +3277,20 @@ impl RotateByRoomLanguageTest {
         crate::core::vc::voice_restore::reset_store(
             std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.tmp.cleanup();
     }
     pub fn _add_auto_room<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -3273,8 +3303,10 @@ impl RotateByRoomLanguageTest {
         crate::core::vc::globalvc::rooms::rotate_room_themes(());
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("en-room")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en-room")))
                     .clone()
@@ -3296,8 +3328,10 @@ impl RotateByRoomLanguageTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("ko-room")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko-room")))
                     .clone()
@@ -3319,8 +3353,10 @@ impl RotateByRoomLanguageTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("legacy-room")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "legacy-room")))
                     .clone()
@@ -3328,7 +3364,7 @@ impl RotateByRoomLanguageTest {
                     .to_string(),
             ),
             __XlatePyVal::List(
-                (themes.THEME_POOL)
+                (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                     .iter()
                     .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
                     .collect(),
@@ -3342,19 +3378,10 @@ impl RotateByRoomLanguageTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

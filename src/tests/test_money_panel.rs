@@ -9,6 +9,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -5663,9 +5665,161 @@ impl _FakeInteraction {
     }
 }
 
-// UNIMPLEMENTED: function `_build` has unannotated parameter(s): wallet (tests/test_money_panel.py:119:0)
+pub fn _build(tmp: String, wallet: _FakeWallet) -> __XlateNamespace {
+    let mut item_store = crate::core::general::items::items::ItemStore::new(
+        std::path::PathBuf::from(tmp).join("items.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut market_store = crate::core::general::market::market::MarketStore::new(
+        std::path::PathBuf::from(tmp).join("market.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut workshop_store = crate::core::general::workshop::workshop::WorkshopStore::new(
+        std::path::PathBuf::from(tmp).join("workshop.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut mining_store = crate::core::game::mining::MiningStore::new(
+        std::path::PathBuf::from(tmp).join("mining.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut lottery_store = crate::core::game::lottery::LotteryStore::new(
+        std::path::PathBuf::from(tmp).join("lottery.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut steal_store = crate::core::general::circulation::steal::StealStore::new(
+        std::path::PathBuf::from(tmp).join("steal.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut gambling_store = crate::core::game::gambling::gambling::GamblingStore::new(
+        std::path::PathBuf::from(tmp).join("gambling.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut economy_store = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+        std::path::PathBuf::from(tmp).join("economy_pool.json"),
+        20,
+        60.0,
+        { None },
+    );
+    let mut bot = _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect()));
+    let mut general = _FakeGeneral::new();
+    bot._cogs.update(serde_json::Value::Object(
+        vec![
+            (
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            ),
+            (
+                ("MarketCog").to_string(),
+                serde_json::to_value(&(MarketCog::new(bot, market_store, ()))).unwrap(),
+            ),
+            (
+                ("ItemsCog").to_string(),
+                serde_json::to_value(&(ItemsCog::new(bot, item_store))).unwrap(),
+            ),
+            (
+                ("WorkshopCog").to_string(),
+                serde_json::to_value(&(WorkshopCog::new(bot, workshop_store, item_store))).unwrap(),
+            ),
+            (
+                ("CirculationCog").to_string(),
+                serde_json::to_value(
+                    &(CirculationCog::new(
+                        bot,
+                        mining_store,
+                        lottery_store,
+                        steal_store,
+                        item_store,
+                        |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+                        economy_store,
+                        (),
+                        (),
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("GamblingCog").to_string(),
+                serde_json::to_value(&(GamblingCog::new(bot, gambling_store, (), (), ()))).unwrap(),
+            ),
+            (
+                ("GeneralCog").to_string(),
+                serde_json::to_value(&(general)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ));
+    let mut panel_cog = MoneyPanelCog::new(
+        bot,
+        |uid| {
+            wallet
+                .balances
+                .get(&uid)
+                .cloned()
+                .unwrap_or(crate::core::general::wallet::cog::NEW_USER_BALANCE)
+        },
+        (),
+        (),
+        (),
+    );
+    __XlateNamespace::new(vec![
+        ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+        (
+            "general".to_string(),
+            serde_json::to_value(&(general)).unwrap(),
+        ),
+        (
+            "panel_cog".to_string(),
+            serde_json::to_value(&(panel_cog)).unwrap(),
+        ),
+        (
+            "item_store".to_string(),
+            serde_json::to_value(&(item_store)).unwrap(),
+        ),
+        (
+            "market_store".to_string(),
+            serde_json::to_value(&(market_store)).unwrap(),
+        ),
+        (
+            "workshop_store".to_string(),
+            serde_json::to_value(&(workshop_store)).unwrap(),
+        ),
+        (
+            "lottery_store".to_string(),
+            serde_json::to_value(&(lottery_store)).unwrap(),
+        ),
+        (
+            "mining_store".to_string(),
+            serde_json::to_value(&(mining_store)).unwrap(),
+        ),
+        (
+            "economy_store".to_string(),
+            serde_json::to_value(&(economy_store)).unwrap(),
+        ),
+    ])
+}
 
-// UNIMPLEMENTED: function `_seed` has unannotated parameter(s): env (tests/test_money_panel.py:155:0)
+pub fn _seed(env: __XlateNamespace) {
+    env.get_attr("market_store").apply_buy("1", 1000);
+    env.get_attr("item_store").add("1", "scrap", 3);
+    env.get_attr("item_store").add("1", "treasure_box", 2);
+    env.get_attr("workshop_store").add_machine("1", "small");
+    env.get_attr("lottery_store").add_tickets("1", 3);
+}
 
 pub fn _button(view: MoneyPanelView, label: String) -> __XlateButton {
     for child in view.clone().get_children() {

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 25,
- "full": 11,
- "partial": 7,
+ "full": 10,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/jinrou/ratings.py:7:0",
@@ -91,6 +91,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/game/jinrou/ratings.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

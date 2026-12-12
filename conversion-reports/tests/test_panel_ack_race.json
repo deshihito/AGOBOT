@@ -2,9 +2,9 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 298,
- "full": 236,
- "partial": 24,
+ "total": 307,
+ "full": 238,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_panel_ack_race.py:21:0",
@@ -19,10 +19,22 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_panel_ack_race.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_interaction` has unannotated parameter(s): done"
+   "src": "tests/test_panel_ack_race.py:45:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:46:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:48:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_panel_ack_race.py:56:29",
@@ -253,6 +265,36 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:41:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: done: bool"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:41:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:42:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:43:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:48:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_panel_ack_race.py:97:8",

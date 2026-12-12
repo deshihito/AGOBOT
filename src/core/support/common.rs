@@ -3013,164 +3013,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 // UNIMPLEMENTED: function `report_callback_error` has unannotated parameter(s): interaction (core/support/common.py:48:0)
 
-pub const SUPPORT_GENRES: &[(&str, (&str, &str))] = &[
-    ("moderation", ("モデレーション", "")),
-    ("roles", ("ロール・認証", "")),
-    ("logs", ("履歴・ログ", "")),
-    ("automation", ("自動化", "")),
-    ("notices", ("通知", "")),
-    ("boardnotify", ("boardNotify", "")),
-    ("sns", ("SNS通知", "")),
-    ("analysis", ("分析", "")),
-];
-
-pub const SUPPORT_GENRE_ALIASES: &[(&str, &str)] = &[
-    ("server", "roles"),
-    ("notify", "automation"),
-    ("bumprta", "boardnotify"),
-    ("sokunuke", "boardnotify"),
-    ("rta", "boardnotify"),
-    ("language", "automation"),
-    ("event", "moderation"),
-    ("assist", "automation"),
-];
-
-pub fn support_genre_for_action(value: String) -> Option<String> {
-    for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
-        if {
-            let __v = (items);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .any(|(_label, item_value)| item_value == value)
-        {
-            return Some(genre.to_string());
-        }
-    }
-    {
-        None
-    }
-}
-
-pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Value)> {
-    static DATA: std::sync::OnceLock<HashMap<Value, (String, Value)>> = std::sync::OnceLock::new();
+pub fn __data_SUPPORT_ACTIONS() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        SUPPORT_ACTIONS
-            .iter()
-            .map(|choice| ((*choice).value, ((*choice).name, (*choice).value)))
-            .collect::<std::collections::HashMap<_, _>>()
-    })
-}
-
-pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
-    {
-        let __src: Vec<(String, Value)> = (values
-            .iter()
-            .map(|value| {
-                __data__SUPPORT_ACTION_BY_VALUE()
-                    .get(&*value)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *value)))
-                    .clone()
-            })
-            .collect::<Vec<_>>());
-        __src
-            .into_iter()
-            .map(|__x| {
-                let __t = (__x);
-                (__t.0, __str_of(&(__t.1)))
-            })
-            .collect::<Vec<(String, String)>>()
-    }
-}
-
-pub const THINKING_SECTION: &str = "thinking_reaction";
-
-pub const BINJOU_SECTION: &str = "binjou";
-
-pub const VC_LOG_SECTION: &str = "vc_log";
-
-pub const MESSAGE_LOG_SECTION: &str = "message_log";
-
-pub const MODERATION_LOG_SECTION: &str = "moderation_log";
-
-pub const STICKY_SECTION: &str = "sticky";
-
-pub const AUTH_SECTION: &str = "auth";
-
-pub const ROLE_PANEL_SECTION: &str = "role_panel";
-
-pub const HONEYPOT_SECTION: &str = "honeypot";
-
-pub const AUTO_REACT_SECTION: &str = "auto_react";
-
-pub const COMMENTGACHA_SECTION: &str = "commentgacha";
-
-pub const VOICE_TRIGGER_SETTINGS_SECTION: &str = "voice_trigger";
-
-pub const AUTH_MODE_SIMPLE: &str = "simple";
-
-pub const AUTH_MODE_FORM: &str = "form";
-
-pub const AUTH_MAX_QUESTIONS: i64 = 5;
-
-pub const ROLE_PANEL_MAX_ROLES: i64 = 25;
-
-pub const BINJOU_DEFAULTS: &[(&str, bool)] = &[("thinking", true), ("thumbsup", true)];
-
-pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
-    ("label", "あだ名はなんですか？(20文字以内)"),
-    ("placeholder", "20文字以内で入力"),
-    ("max_length", 20),
-    ("style", "short"),
-    ("required", true),
-]];
-
-// UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/common.py:293:0)
-
-// UNIMPLEMENTED: function `normalize_auth_questions` has unannotated parameter(s): value (core/support/common.py:299:0)
-
-// UNIMPLEMENTED: function `get_auth_settings` has unannotated parameter(s): store (core/support/common.py:336:0)
-
-// UNIMPLEMENTED: function `get_role_panel_settings` has unannotated parameter(s): store (core/support/common.py:367:0)
-
-// UNIMPLEMENTED: function `assignable_role_error` has unannotated parameter(s): guild, role (core/support/common.py:394:0)
-
-// UNIMPLEMENTED: function `can_manage_guild` has unannotated parameter(s): interaction (core/support/common.py:415:0)
-
-// UNIMPLEMENTED: function `can_manage_support_panel` has unannotated parameter(s): interaction (core/support/common.py:424:0)
-
-// UNIMPLEMENTED: function `can_manage_auth_panel` has unannotated parameter(s): interaction (core/support/common.py:430:0)
-
-// UNIMPLEMENTED: function `can_manage_role_panel` has unannotated parameter(s): interaction (core/support/common.py:434:0)
-
-// UNIMPLEMENTED: function `get_sticky_settings` has unannotated parameter(s): store (core/support/common.py:438:0)
-
-// UNIMPLEMENTED: function `self_clip` has unannotated parameter(s): value, limit (core/support/common.py:463:0)
-
-// UNIMPLEMENTED: function `mention_with_id` has unannotated parameter(s): user (core/support/common.py:468:0)
-
-// UNIMPLEMENTED: function `get_vc_log_settings` has unannotated parameter(s): store (core/support/common.py:475:0)
-
-// UNIMPLEMENTED: function `vc_log_embed` has unannotated parameter(s): member, channel (core/support/common.py:490:0)
-
-// UNIMPLEMENTED: function `get_activity_log_settings` has unannotated parameter(s): store (core/support/common.py:507:0)
-
-// UNIMPLEMENTED: function `get_voice_trigger_settings` has unannotated parameter(s): store (core/support/common.py:529:0)
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SUPPORT_ACTIONS = vec![
+        vec![
             __XlateChoice::new(
                 "Muted".to_string(),
                 serde_json::to_value(&("muted")).unwrap(),
@@ -3515,7 +3361,167 @@ pub fn main() {
                 "サーバー分析".to_string(),
                 serde_json::to_value(&("server_analytics")).unwrap(),
             ),
-        ];
+        ]
+    })
+}
+
+pub const SUPPORT_GENRES: &[(&str, (&str, &str))] = &[
+    ("moderation", ("モデレーション", "")),
+    ("roles", ("ロール・認証", "")),
+    ("logs", ("履歴・ログ", "")),
+    ("automation", ("自動化", "")),
+    ("notices", ("通知", "")),
+    ("boardnotify", ("boardNotify", "")),
+    ("sns", ("SNS通知", "")),
+    ("analysis", ("分析", "")),
+];
+
+pub const SUPPORT_GENRE_ALIASES: &[(&str, &str)] = &[
+    ("server", "roles"),
+    ("notify", "automation"),
+    ("bumprta", "boardnotify"),
+    ("sokunuke", "boardnotify"),
+    ("rta", "boardnotify"),
+    ("language", "automation"),
+    ("event", "moderation"),
+    ("assist", "automation"),
+];
+
+pub fn support_genre_for_action(value: String) -> Option<String> {
+    for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
+        if {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .any(|(_label, item_value)| item_value == value)
+        {
+            return Some(genre.to_string());
+        }
+    }
+    {
+        None
+    }
+}
+
+pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Value)> {
+    static DATA: std::sync::OnceLock<HashMap<Value, (String, Value)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __data_SUPPORT_ACTIONS()
+            .iter()
+            .map(|choice| ((*choice).value, ((*choice).name, (*choice).value)))
+            .collect::<std::collections::HashMap<_, _>>()
+    })
+}
+
+pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
+    {
+        let __src: Vec<(String, Value)> = (values
+            .iter()
+            .map(|value| {
+                __data__SUPPORT_ACTION_BY_VALUE()
+                    .get(&*value)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *value)))
+                    .clone()
+            })
+            .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| {
+                let __t = (__x);
+                (__t.0, __str_of(&(__t.1)))
+            })
+            .collect::<Vec<(String, String)>>()
+    }
+}
+
+pub const THINKING_SECTION: &str = "thinking_reaction";
+
+pub const BINJOU_SECTION: &str = "binjou";
+
+pub const VC_LOG_SECTION: &str = "vc_log";
+
+pub const MESSAGE_LOG_SECTION: &str = "message_log";
+
+pub const MODERATION_LOG_SECTION: &str = "moderation_log";
+
+pub const STICKY_SECTION: &str = "sticky";
+
+pub const AUTH_SECTION: &str = "auth";
+
+pub const ROLE_PANEL_SECTION: &str = "role_panel";
+
+pub const HONEYPOT_SECTION: &str = "honeypot";
+
+pub const AUTO_REACT_SECTION: &str = "auto_react";
+
+pub const COMMENTGACHA_SECTION: &str = "commentgacha";
+
+pub const VOICE_TRIGGER_SETTINGS_SECTION: &str = "voice_trigger";
+
+pub const AUTH_MODE_SIMPLE: &str = "simple";
+
+pub const AUTH_MODE_FORM: &str = "form";
+
+pub const AUTH_MAX_QUESTIONS: i64 = 5;
+
+pub const ROLE_PANEL_MAX_ROLES: i64 = 25;
+
+pub const BINJOU_DEFAULTS: &[(&str, bool)] = &[("thinking", true), ("thumbsup", true)];
+
+pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
+    ("label", "あだ名はなんですか？(20文字以内)"),
+    ("placeholder", "20文字以内で入力"),
+    ("max_length", 20),
+    ("style", "short"),
+    ("required", true),
+]];
+
+// UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/common.py:293:0)
+
+// UNIMPLEMENTED: function `normalize_auth_questions` has unannotated parameter(s): value (core/support/common.py:299:0)
+
+// UNIMPLEMENTED: function `get_auth_settings` has unannotated parameter(s): store (core/support/common.py:336:0)
+
+// UNIMPLEMENTED: function `get_role_panel_settings` has unannotated parameter(s): store (core/support/common.py:367:0)
+
+// UNIMPLEMENTED: function `assignable_role_error` has unannotated parameter(s): guild, role (core/support/common.py:394:0)
+
+// UNIMPLEMENTED: function `can_manage_guild` has unannotated parameter(s): interaction (core/support/common.py:415:0)
+
+// UNIMPLEMENTED: function `can_manage_support_panel` has unannotated parameter(s): interaction (core/support/common.py:424:0)
+
+// UNIMPLEMENTED: function `can_manage_auth_panel` has unannotated parameter(s): interaction (core/support/common.py:430:0)
+
+// UNIMPLEMENTED: function `can_manage_role_panel` has unannotated parameter(s): interaction (core/support/common.py:434:0)
+
+// UNIMPLEMENTED: function `get_sticky_settings` has unannotated parameter(s): store (core/support/common.py:438:0)
+
+// UNIMPLEMENTED: function `self_clip` has unannotated parameter(s): value (core/support/common.py:463:0)
+
+// UNIMPLEMENTED: function `mention_with_id` has unannotated parameter(s): user (core/support/common.py:468:0)
+
+// UNIMPLEMENTED: function `get_vc_log_settings` has unannotated parameter(s): store (core/support/common.py:475:0)
+
+// UNIMPLEMENTED: function `vc_log_embed` has unannotated parameter(s): member, channel (core/support/common.py:490:0)
+
+// UNIMPLEMENTED: function `get_activity_log_settings` has unannotated parameter(s): store (core/support/common.py:507:0)
+
+// UNIMPLEMENTED: function `get_voice_trigger_settings` has unannotated parameter(s): store (core/support/common.py:529:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SUPPORT_ACTIONS_BY_GENRE = serde_json::Value::Object(
             vec![
                 (

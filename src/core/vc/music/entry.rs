@@ -1717,7 +1717,7 @@ impl std::fmt::Display for __XlateInteraction {
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/entry.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/entry.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/entry.py:30:0)
 
@@ -1745,45 +1745,40 @@ pub use crate::core::vc::music::common::MIN_PLAYBACK_SPEED;
 pub use crate::core::vc::music::common::PANEL_TIMEOUT_SECONDS;
 pub use crate::core::vc::music::common::SNAPSHOT_INTERVAL_SECONDS;
 pub use crate::core::vc::music::common::YTDL_OPTIONS;
-// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): logger, YTDL_COOKIE_FILE, BASE62, SPOTIFY_PLAYLIST_RE, SOUNDCLOUD_URL_RE, NICOVIDEO_URL_RE, LOOP_CHOICES, PLAYLIST_ACTION_CHOICES, PLAYLIST_SCOPE_CHOICES, SAFE_CUSTOM_AUDIO_FILTERS, EQ_SETTINGS, FFMPEG_REALTIME_PRESETS, FFmpegPCMAudioDiagnostics (core/vc/music/entry.py:34:0)
+// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): BASE62, FFmpegPCMAudioDiagnostics (core/vc/music/entry.py:34:0)
 
 pub use crate::core::vc::music::autoplay::AutoplayMixin;
-// UNIMPLEMENTED: project import `core.vc.music.autoplay` has unresolved symbol(s): logger (core/vc/music/entry.py:35:0)
 
 pub use crate::core::vc::music::connection::ConnectionMixin;
-// UNIMPLEMENTED: project import `core.vc.music.connection` has unresolved symbol(s): logger (core/vc/music/entry.py:36:0)
 
 pub use crate::core::vc::music::loader::LoaderMixin;
-// UNIMPLEMENTED: project import `core.vc.music.loader` has unresolved symbol(s): logger (core/vc/music/entry.py:37:0)
 
 pub use crate::core::vc::music::panel::PanelMixin;
-// UNIMPLEMENTED: project import `core.vc.music.panel` has unresolved symbol(s): logger (core/vc/music/entry.py:38:0)
 
 pub use crate::core::vc::music::playback::PlaybackMixin;
-// UNIMPLEMENTED: project import `core.vc.music.playback` has unresolved symbol(s): logger (core/vc/music/entry.py:39:0)
 
 pub use crate::core::vc::music::playlists::PlaylistsMixin;
-// UNIMPLEMENTED: project import `core.vc.music.playlists` has unresolved symbol(s): logger (core/vc/music/entry.py:40:0)
 
 pub use crate::core::vc::music::restore::RestoreMixin;
-// UNIMPLEMENTED: project import `core.vc.music.restore` has unresolved symbol(s): logger (core/vc/music/entry.py:41:0)
 
 pub use crate::core::vc::music::search::SearchMixin;
-// UNIMPLEMENTED: project import `core.vc.music.search` has unresolved symbol(s): logger (core/vc/music/entry.py:42:0)
 
 pub use crate::core::vc::music::sink::MAX_GAP_SECONDS;
 pub use crate::core::vc::music::sink::RECORDING_ENABLED;
-// UNIMPLEMENTED: project import `core.vc.music.sink` has unresolved symbol(s): logger, BYTES_PER_SECOND, FRAME_SIZE, AudioSink (core/vc/music/entry.py:43:0)
+// UNIMPLEMENTED: project import `core.vc.music.sink` has unresolved symbol(s): AudioSink (core/vc/music/entry.py:43:0)
 
 pub use crate::core::vc::music::sources::SourcesMixin;
-// UNIMPLEMENTED: project import `core.vc.music.sources` has unresolved symbol(s): logger (core/vc/music/entry.py:44:0)
 
-// UNIMPLEMENTED: project import `core.vc.music.spatial` has unresolved symbol(s): logger, PythonSpatialAudioSource, SpatialControlView (core/vc/music/entry.py:45:0)
+// UNIMPLEMENTED: project import `core.vc.music.spatial` has unresolved symbol(s): PythonSpatialAudioSource, SpatialControlView (core/vc/music/entry.py:45:0)
 
 pub use crate::core::vc::music::state::StateMixin;
-// UNIMPLEMENTED: project import `core.vc.music.state` has unresolved symbol(s): logger (core/vc/music/entry.py:46:0)
 
-// UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): logger, SearchModal, CustomEQModal, VoiceControlView, AutoplayToggleButton, build_music_panel_layout, PlaylistNameModal, PlaylistLibraryView (core/vc/music/entry.py:47:0)
+// UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): SearchModal, CustomEQModal, VoiceControlView, AutoplayToggleButton, build_music_panel_layout, PlaylistNameModal, PlaylistLibraryView (core/vc/music/entry.py:47:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
 
 // UNIMPLEMENTED: class VoiceCog: inheritance from StateMixin, LoaderMixin, ConnectionMixin, PanelMixin, SourcesMixin, SearchMixin, PlaybackMixin, PlaylistsMixin, RestoreMixin, AutoplayMixin, commands.Cog is not supported in v1 (core/vc/music/entry.py:52:0)
 
@@ -1791,19 +1786,4 @@ pub async fn setup(bot: __XlateBot) {
     todo!("UNIMPLEMENTED: discord transport method .add_cog() is unsupported");
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

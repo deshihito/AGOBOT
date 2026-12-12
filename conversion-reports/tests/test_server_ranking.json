@@ -2,9 +2,9 @@
  "source": "tests/test_server_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 912,
- "full": 858,
- "partial": 29,
+ "total": 947,
+ "full": 889,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_server_ranking.py:16:0",
@@ -13,16 +13,16 @@
    "reason": "project import `core.general.server_ranking.board` has unresolved symbol(s): render_board_png"
   },
   {
-   "src": "tests/test_server_ranking.py:21:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_day` has unannotated parameter(s): messages, users, vc_seconds"
+   "src": "tests/test_server_ranking.py:24:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_server_ranking.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_snapshot` has unannotated parameter(s): days"
+   "src": "tests/test_server_ranking.py:25:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_ranking.py:138:8",
@@ -169,6 +169,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `TODAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_server_ranking.py:21:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_day` inferred from same-module call sites/defaults: messages: i64, users: Option<HashMap<i64, i64>>, vc_seconds: Option<HashMap<i64, i64>>"
+  },
+  {
+   "src": "tests/test_server_ranking.py:21:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_day` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_server_ranking.py:34:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_snapshot` inferred from same-module call sites/defaults: days: Value"
+  },
+  {
+   "src": "tests/test_server_ranking.py:34:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_snapshot` inferred as `Value`"
   },
   {
    "src": "tests/test_server_ranking.py:45:49",

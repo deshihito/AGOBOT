@@ -94,7 +94,7 @@
    "src": "core/vc/music/playback.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/music/playback.py:30:0",
@@ -124,7 +124,7 @@
    "src": "core/vc/music/playback.py:228:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_send_message` has unannotated parameter(s): ctx_or_interaction, text, embed"
+   "reason": "function `_send_message` has unannotated parameter(s): ctx_or_interaction, text"
   },
   {
    "src": "core/vc/music/playback.py:264:4",

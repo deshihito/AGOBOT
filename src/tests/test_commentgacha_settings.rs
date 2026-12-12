@@ -4582,14 +4582,36 @@ impl RegistrationTest {
         __errs
     }
     pub fn test_registered_in_support_automation(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_commentgacha_settings.py:88:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut labels = SUPPORT_ACTIONS
-            .into_iter()
-            .map(|c| (c.value, c.name))
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_commentgacha_settings.py:88:8)
+        __xlate_assert_in(
+            __XlatePyVal::Str(("commentgacha").to_string()),
+            __XlatePyVal::List(
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
+                    .iter()
+                    .map(|c| (*c).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut labels = crate::core::support::common::__data_SUPPORT_ACTIONS()
+            .iter()
+            .map(|c| ((*c).value, (*c).name))
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (labels
+                    .get("commentgacha")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "commentgacha")))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("コメントガチャ").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4602,8 +4624,8 @@ impl RegistrationTest {
             .get("support:commentgacha".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_1) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "ActionSpec".to_string())
+                Some(__pyv_3) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "ActionSpec".to_string())
                 }
                 None => __XlatePyVal::Null,
             };
@@ -4701,7 +4723,26 @@ impl DispatchTest {
     }
 }
 
-// UNIMPLEMENTED: function `make_author` has unannotated parameter(s): name, bot, user_id (tests/test_commentgacha_settings.py:130:0)
+pub fn make_author(name: String, bot: bool, user_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+        ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&(name)).unwrap(),
+        ),
+        (
+            "display_avatar".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "url".to_string(),
+                    serde_json::to_value(&("https://example.com/avatar.png")).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
 #[derive(Debug)]
 pub struct FakeWebhook {
@@ -4717,7 +4758,7 @@ impl FakeWebhook {
 
 // UNIMPLEMENTED: class FakeChannel: field `_messages` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:142:0)
 
-// UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): msg_id, content, author (tests/test_commentgacha_settings.py:177:0)
+// UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): author (tests/test_commentgacha_settings.py:177:0)
 
 pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -4925,7 +4966,11 @@ impl CogSettingsGateTest {
         todo!("UNIMPLEMENTED: method `run_with` has unannotated parameter `settings`")
     }
     pub async fn test_disabled_guild_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言", ())], 100, "general");
+        let mut channel = FakeChannel::new(
+            vec![hist_message(7, "昔の名言".to_string(), ())],
+            100,
+            "general",
+        );
         (self.run_with(
             settings_dict(HashMap::from([(
                 "enabled".to_string(),
@@ -4937,7 +4982,11 @@ impl CogSettingsGateTest {
         channel.create_webhook.assert_not_awaited();
     }
     pub async fn test_blocked_trigger_channel_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言", ())], 100, "general");
+        let mut channel = FakeChannel::new(
+            vec![hist_message(7, "昔の名言".to_string(), ())],
+            100,
+            "general",
+        );
         (self.run_with(
             settings_dict(HashMap::from([(
                 "blocked_trigger_channel_ids".to_string(),
@@ -4949,7 +4998,11 @@ impl CogSettingsGateTest {
         channel.create_webhook.assert_not_awaited();
     }
     pub async fn test_blocked_source_same_channel_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言", ())], 100, "general");
+        let mut channel = FakeChannel::new(
+            vec![hist_message(7, "昔の名言".to_string(), ())],
+            100,
+            "general",
+        );
         (self.run_with(
             settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
@@ -4962,7 +5015,11 @@ impl CogSettingsGateTest {
     }
     pub async fn test_blocked_source_named_channel_does_not_repost(&mut self) {
         let mut here = FakeChannel::new(vec![], 100, "general");
-        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言", ())], 200, "雑談");
+        let mut there = FakeChannel::new(
+            vec![hist_message(700, "雑談の名発言".to_string(), ())],
+            200,
+            "雑談",
+        );
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
@@ -4981,7 +5038,11 @@ impl CogSettingsGateTest {
     }
     pub async fn test_unblocked_named_channel_still_works(&mut self) {
         let mut here = FakeChannel::new(vec![], 100, "general");
-        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言", ())], 200, "雑談");
+        let mut there = FakeChannel::new(
+            vec![hist_message(700, "雑談の名発言".to_string(), ())],
+            200,
+            "雑談",
+        );
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
@@ -5002,13 +5063,21 @@ impl CogSettingsGateTest {
         );
     }
     pub async fn test_cooldown_preset_applies(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言", ())], 100, "general");
+        let mut channel = FakeChannel::new(
+            vec![hist_message(7, "昔の名言".to_string(), ())],
+            100,
+            "general",
+        );
         let mut now = vec![1000.0];
         let mut cog = self.make_cog(|| __xlate_index(&now, 0 as i64));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_commentgacha_settings.py:254:8)
     }
     pub async fn test_cooldown_zero_allows_immediate_redraw(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言", ())], 100, "general");
+        let mut channel = FakeChannel::new(
+            vec![hist_message(7, "昔の名言".to_string(), ())],
+            100,
+            "general",
+        );
         let mut cog = self.make_cog();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_commentgacha_settings.py:267:8)
         todo!(
@@ -5037,8 +5106,8 @@ impl FakeKV {
     }
     // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:283:4)
     // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_commentgacha_settings.py:286:4)
-    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_commentgacha_settings.py:289:4)
-    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_commentgacha_settings.py:292:4)
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_commentgacha_settings.py:289:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_commentgacha_settings.py:292:4)
 }
 
 pub struct PanelTest {
@@ -5226,7 +5295,7 @@ impl PanelTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("オン").to_string()),
             match &(embed.description) {
-                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -5235,7 +5304,7 @@ impl PanelTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("1秒").to_string()),
             match &(embed.description) {
-                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,

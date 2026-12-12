@@ -1209,7 +1209,6 @@ impl std::fmt::Display for __XlateInteraction {
 // import pathlib (mapped)
 
 pub use crate::core::paths::asset_path;
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/chess/cog.py:7:0)
 
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
@@ -1234,7 +1233,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const GAME_ID: &str = "chess";
 
-// UNIMPLEMENTED: function `record_win` has unannotated parameter(s): g, winner_side (core/game/chess/cog.py:24:0)
+// UNIMPLEMENTED: function `record_win` has unannotated parameter(s): g (core/game/chess/cog.py:24:0)
 
 // UNIMPLEMENTED: function `record_draw` has unannotated parameter(s): g (core/game/chess/cog.py:44:0)
 
@@ -1400,17 +1399,17 @@ pub fn __data_DIRECTIONS() -> &'static Value {
 
 // UNIMPLEMENTED: function `page_options` has unannotated parameter(s): page_labels, page, total_pages (core/game/chess/cog.py:79:0)
 
-// UNIMPLEMENTED: function `inside` has unannotated parameter(s): r, c (core/game/chess/cog.py:90:0)
+// UNIMPLEMENTED: function `inside` has unannotated parameter(s): c (core/game/chess/cog.py:90:0)
 
 // UNIMPLEMENTED: function `color_of` has unannotated parameter(s): piece (core/game/chess/cog.py:94:0)
 
 // UNIMPLEMENTED: function `clone_board` has unannotated parameter(s): board (core/game/chess/cog.py:98:0)
 
-// UNIMPLEMENTED: function `pseudo_moves` has unannotated parameter(s): board, row, col, ep (core/game/chess/cog.py:102:0)
+// UNIMPLEMENTED: function `pseudo_moves` has unannotated parameter(s): board, ep (core/game/chess/cog.py:102:0)
 
 // UNIMPLEMENTED: function `king_pos` has unannotated parameter(s): board, side (core/game/chess/cog.py:152:0)
 
-// UNIMPLEMENTED: function `attacked` has unannotated parameter(s): board, square, by_side (core/game/chess/cog.py:157:0)
+// UNIMPLEMENTED: function `attacked` has unannotated parameter(s): board, square (core/game/chess/cog.py:157:0)
 
 // UNIMPLEMENTED: function `in_check` has unannotated parameter(s): board, side (core/game/chess/cog.py:172:0)
 
@@ -1442,7 +1441,7 @@ pub const PIECE_VALUES: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): board, side, castling, ep (core/game/chess/cog.py:292:0)
 
-// UNIMPLEMENTED: function `_minimax` has unannotated parameter(s): board, side_to_move, ai_side, depth, alpha, beta, castling, ep (core/game/chess/cog.py:313:0)
+// UNIMPLEMENTED: function `_minimax` has unannotated parameter(s): board, side_to_move, ai_side, depth, castling, ep (core/game/chess/cog.py:313:0)
 
 // UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): board, side, difficulty, castling, ep (core/game/chess/cog.py:340:0)
 
@@ -1572,8 +1571,8 @@ impl Chess {
         "".to_string()
     }
     // UNIMPLEMENTED: function `_redraw_stage` has unannotated parameter(s): interaction, g, labels, stage, page (core/game/chess/cog.py:475:4)
-    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, g, labels, stage, value, page (core/game/chess/cog.py:487:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty (core/game/chess/cog.py:517:4)
+    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, g, labels, stage, value (core/game/chess/cog.py:487:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/chess/cog.py:517:4)
     // UNIMPLEMENTED: function `show_turn` has unannotated parameter(s): channel, g (core/game/chess/cog.py:558:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/chess/cog.py:574:4)
     // UNIMPLEMENTED: function `run_cpu_game` has unannotated parameter(s): channel, g (core/game/chess/cog.py:585:4)

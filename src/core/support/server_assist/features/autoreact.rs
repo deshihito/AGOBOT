@@ -2649,14 +2649,27 @@ pub fn __data__SPLIT() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"[,、\\n]+"))
 }
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "自動リアクション".to_string(),
+            "指定チャンネルのメッセージに自動でリアクションを付けます。".to_string(),
+            110,
+            "core.support.server_assist.features.autoreact".to_string(),
+        )
+    })
+}
+
 pub fn __data__seen() -> &'static OrderedDict {
     static DATA: std::sync::OnceLock<OrderedDict> = std::sync::OnceLock::new();
     DATA.get_or_init(|| Vec::new())
 }
 
-pub fn __data__tasks() -> &'static HashSet<Value> {
-    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::new())
+pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
 pub fn reset_state() {
@@ -2747,7 +2760,7 @@ pub fn _remember(message_id: i64) -> bool {
     if __data__seen().contains(&message_id) {
         return false;
     }
-    // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autoreact.py:68:4)
+    // UNIMPLEMENTED: subscript assignment to a shared data global is unsupported (core/support/server_assist/features/autoreact.py:68:4)
     while ((__data__seen()).len() as i64) > SEEN_LIMIT {
         __data__seen().popitem();
     }
@@ -2755,13 +2768,19 @@ pub fn _remember(message_id: i64) -> bool {
 }
 
 pub async fn drain() {
-    if !(__data__tasks()).is_empty() {
+    if !(__global__tasks().lock().unwrap().clone()).is_empty() {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
 }
 
 pub async fn shutdown(cog: &Value) {
-    let mut tasks = __data__tasks().iter().cloned().collect::<Vec<_>>();
+    let mut tasks = __global__tasks()
+        .lock()
+        .unwrap()
+        .clone()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
     for task in tasks {
         task.cancel();
     }
@@ -2893,7 +2912,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("add_reaction")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if !(callable(add_reaction)) {
+    if !({
+        let _ = &add_reaction;
+        false
+    }) {
         return;
     }
     let mut message_id = message
@@ -2903,7 +2925,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if message_id.is_some() && !(_remember(message_id)) {
         return;
     }
-    if ((__data__tasks()).len() as i64) >= MAX_TASKS {
+    if ((__global__tasks().lock().unwrap().clone()).len() as i64) >= MAX_TASKS {
         __data_logger().debug(&format!(
             "自動リアクションの待ちタスクが上限に達しました: guild={}",
             {
@@ -2915,9 +2937,11 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     {
-        __data__tasks().insert(task);
+        let __ga0 = task;
+        let mut __g = __global__tasks().lock().unwrap();
+        __g.add(__ga0)
     };
-    task.add_done_callback(__data__tasks().discard);
+    task.add_done_callback(__global__tasks().lock().unwrap().clone().discard);
 }
 
 #[derive(Clone)]
@@ -3116,25 +3140,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> AutoReactSettingsView {
     AutoReactSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "自動リアクション".to_string(),
-            "指定チャンネルのメッセージに自動でリアクションを付けます。".to_string(),
-            110,
-            "core.support.server_assist.features.autoreact".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

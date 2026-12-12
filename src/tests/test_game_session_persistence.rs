@@ -9,6 +9,8 @@
 //! - ストアの JSON が壊れていても、またエントリの中身が壊れていても、
 //!   復旧処理が例外なく終わり対象エントリが掃除される
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -2433,7 +2435,7 @@ pub use crate::tests::game_fakes::FakeMessage;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color (tests/test_game_session_persistence.py:22:0)
+pub use crate::core::game::shogi::shogi_engine::Color as ShogiColor;
 
 // project import `core.game.babanuki.cog` resolved via crate::
 
@@ -2455,7 +2457,33 @@ pub use crate::tests::game_fakes::FakeMessage;
 
 // UNIMPLEMENTED: class FetchChannel: inheritance from FakeChannel is not supported in v1 (tests/test_game_session_persistence.py:34:0)
 
-// UNIMPLEMENTED: function `make_world` has unannotated parameter(s): channel_id, guild_id, user_ids (tests/test_game_session_persistence.py:54:0)
+pub fn make_world(
+    channel_id: i64,
+    guild_id: i64,
+    user_ids: (i64, i64),
+) -> (FakeBot, FakeGuild, FetchChannel, HashMap<i64, FakeMember>) {
+    let mut guild = FakeGuild::new(guild_id);
+    let mut channel = FetchChannel::new(
+        vec![serde_json::to_value(&(channel_id)).unwrap(), guild],
+        HashMap::new(),
+    );
+    let mut members = {
+        let __t = (user_ids);
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .map(|uid| {
+        (
+            uid,
+            FakeMember::new(serde_json::to_value(&(uid)).unwrap(), guild, {
+                let _ = (());
+                serde_json::Value::Null
+            }),
+        )
+    })
+    .collect::<std::collections::HashMap<_, _>>();
+    let mut bot = FakeBot::new(vec![channel]);
+    (bot, guild, channel, members)
+}
 
 pub struct StoreTestCase {
     pub __base: __XlateTestCase,

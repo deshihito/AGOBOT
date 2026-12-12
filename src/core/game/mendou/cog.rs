@@ -734,7 +734,7 @@ pub fn status_text(game: MendouGame) -> String {
             __str_of(&r["taker"])
         ));
     }
-    if game.chain_active {
+    if game.chain_active() {
         lines.push(format!(
             "\n{} <@{}> が {} <@{}> に「これは『{}』だ」と言ってカードを渡しました。",
             names
@@ -749,7 +749,7 @@ pub fn status_text(game: MendouGame) -> String {
             game.holder,
             game.declaration
         ));
-    } else if !(game.finished) {
+    } else if !(game.finished()) {
         lines.push(format!(
             "\n次にカードを渡すのは {} <@{}> です。",
             names

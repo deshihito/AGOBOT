@@ -125,6 +125,12 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -4172,6 +4178,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_support_worldbox_link.py:14:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.general` resolved via crate::
 
 // project import `core.general.circulation` resolved via crate::
@@ -4182,7 +4203,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support.worldbox` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SupportCog (tests/test_support_worldbox_link.py:25:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportCog (tests/test_support_worldbox_link.py:25:0)
 
 pub const GID: &str = "111111111111111111";
 
@@ -4258,7 +4279,7 @@ impl RegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("worldbox_link").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|c| (*c).value)
                     .collect::<Vec<_>>())
@@ -4269,7 +4290,7 @@ impl RegistryTest {
             self.__base.long_message,
             None,
         );
-        let mut labels = SUPPORT_ACTIONS
+        let mut labels = crate::core::support::common::__data_SUPPORT_ACTIONS()
             .iter()
             .map(|c| ((*c).value, (*c).name))
             .collect::<std::collections::HashMap<_, _>>();
@@ -5283,7 +5304,9 @@ impl FakeKV {
 
 // UNIMPLEMENTED: function `_guild` has unannotated parameter(s): channel_ids (tests/test_support_worldbox_link.py:173:0)
 
-// UNIMPLEMENTED: function `_interaction` has unannotated parameter(s): can_manage (tests/test_support_worldbox_link.py:187:0)
+pub fn _interaction(can_manage: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_guild".to_string(), serde_json::to_value(&(can_manage)).unwrap()), ("administrator".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(__xlate_parse_int(GID))).unwrap())])
+}
 
 pub struct ViewTest {
     pub __base: __XlateTestCase,
@@ -5792,19 +5815,10 @@ impl DispatchTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

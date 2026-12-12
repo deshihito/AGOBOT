@@ -184,19 +184,19 @@
    "src": "core/leaderboard_image.py:250:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_leaderboard` has unannotated parameter(s): title, sections, accent, subtitle, podium, highlight_user_id, avatars, empty_text"
+   "reason": "function `_draw_leaderboard` has unannotated parameter(s): sections, accent, highlight_user_id, avatars"
   },
   {
    "src": "core/leaderboard_image.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_podium` has unannotated parameter(s): draw, img, top_rows, y, avatars, highlight_user_id, accent"
+   "reason": "function `_draw_podium` has unannotated parameter(s): top_rows, avatars, highlight_user_id, accent"
   },
   {
    "src": "core/leaderboard_image.py:347:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_row` has unannotated parameter(s): draw, img, row, rank, y, avatars, highlight_user_id, accent"
+   "reason": "function `_draw_row` has unannotated parameter(s): row, rank, avatars, highlight_user_id, accent"
   },
   {
    "src": "core/leaderboard_image.py:383:0",

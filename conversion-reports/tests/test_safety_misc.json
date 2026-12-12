@@ -2,9 +2,9 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1226,
- "full": 991,
- "partial": 111,
+ "total": 1233,
+ "full": 997,
+ "partial": 117,
  "unsupported": [
   {
    "src": "tests/test_safety_misc.py:24:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_safety_misc.py:59:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog"
+   "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): SystemStatsCog"
   },
   {
    "src": "tests/test_safety_misc.py:69:8",
@@ -155,12 +155,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:173:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_vc` has unannotated parameter(s): member_ids"
   },
   {
    "src": "tests/test_safety_misc.py:181:8",
@@ -503,30 +497,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:509:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.poker.cog` has unresolved symbol(s): _SHUFFLE_RNG"
-  },
-  {
-   "src": "tests/test_safety_misc.py:510:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.wordwolf.cog` has unresolved symbol(s): _RNG"
-  },
-  {
-   "src": "tests/test_safety_misc.py:512:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:513:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:516:8",
@@ -901,6 +871,42 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_misc.py:173:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_vc` inferred from same-module call sites/defaults: member_ids: Vec<i64>"
+  },
+  {
+   "src": "tests/test_safety_misc.py:173:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_vc` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_safety_misc.py:174:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:175:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_misc.py:175:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:176:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_safety_misc.py:183:15",

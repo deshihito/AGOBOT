@@ -4161,6 +4161,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_rta_board.py:15:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub fn make_view(state: HashMap<String, Value>) -> (__XlateNamespace, RtaBoardView) {
     // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_rta_board.py:26:4)
     // UNIMPLEMENTED: project import `core.game.rta.views` has unresolved symbol(s): RtaBoardView (tests/test_rta_board.py:27:4)
@@ -4169,7 +4184,9 @@ pub fn make_view(state: HashMap<String, Value>) -> (__XlateNamespace, RtaBoardVi
     (cog, view)
 }
 
-// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id, name (tests/test_rta_board.py:36:0)
+pub fn make_interaction(user_id: i64, name: String) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap()), ("display_name".to_string(), serde_json::to_value(&(name)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+}
 
 pub struct RtaBoardStructureTest {
     pub __base: __XlateTestCase,
@@ -4351,7 +4368,8 @@ impl RtaBoardSwitchTest {
     }
     pub async fn test_scope_switch_reloads_with_new_state(&mut self) {
         let (mut cog, mut view) = make_view(HashMap::new());
-        ((view._make_scope("global".to_string()))(make_interaction(999, "押した人"))).await;
+        ((view._make_scope("global".to_string()))(make_interaction(999, "押した人".to_string())))
+            .await;
         __xlate_assert_eq(
             __XlatePyVal::Str((view.scope).to_string()),
             __XlatePyVal::Str(("global").to_string()),
@@ -4371,7 +4389,7 @@ impl RtaBoardSwitchTest {
     }
     pub async fn test_speed_switch_reloads_slowest(&mut self) {
         let (mut cog, mut view) = make_view(HashMap::new());
-        ((view._make_speed(true))(make_interaction(999, "押した人"))).await;
+        ((view._make_speed(true))(make_interaction(999, "押した人".to_string()))).await;
         __xlate_assert_true(
             __XlatePyVal::Bool((view.slowest)),
             self.__base.long_message,
@@ -4409,19 +4427,10 @@ impl RtaBoardSwitchTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

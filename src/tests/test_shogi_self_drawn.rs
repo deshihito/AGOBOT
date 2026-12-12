@@ -2604,12 +2604,28 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub use crate::core::game::shogi::cog::_draw_piece;
 pub use crate::core::game::shogi::cog::ShogiRenderer;
 
+pub use crate::core::game::shogi::shogi_engine::Color;
 pub use crate::core::game::shogi::shogi_engine::Piece;
+pub use crate::core::game::shogi::shogi_engine::PieceType;
 pub use crate::core::game::shogi::shogi_engine::ShogiGame;
-// UNIMPLEMENTED: project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType (tests/test_shogi_self_drawn.py:22:0)
 
 // UNIMPLEMENTED: function `_opaque_count` has unannotated parameter(s): img (tests/test_shogi_self_drawn.py:25:0)
 
@@ -2675,7 +2691,10 @@ impl SelfDrawnPieceTest {
                 let __t = ((false, true));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                for color in (Color.SENTE, Color.GOTE) {
+                for color in {
+                    let __t = ((Color::SENTE, Color::GOTE));
+                    vec![__t.0.clone(), __t.1.clone()].into_iter()
+                } {
                     let mut img = self.renderer._piece_img(Piece::new(ptype, color, promoted));
                     __xlate_assert_cmp(
                         __XlatePyVal::Int(((img).width()) as i128),
@@ -2705,10 +2724,10 @@ impl SelfDrawnPieceTest {
     pub fn test_king_faces_differ_by_color(&mut self) {
         let mut sente = self
             .renderer
-            ._piece_img(Piece::new(PieceType.KING, Color.SENTE, false));
+            ._piece_img(Piece::new(PieceType::KING, Color::SENTE, false));
         let mut gote = self
             .renderer
-            ._piece_img(Piece::new(PieceType.KING, Color.GOTE, false));
+            ._piece_img(Piece::new(PieceType::KING, Color::GOTE, false));
         __xlate_assert_eq(
             {
                 let __pyt_1 = ((sente).size());
@@ -2737,10 +2756,10 @@ impl SelfDrawnPieceTest {
     pub fn test_gote_promoted_is_red_sente_is_not(&mut self) {
         let mut gote = self
             .renderer
-            ._piece_img(Piece::new(PieceType.PAWN, Color.GOTE, true));
+            ._piece_img(Piece::new(PieceType::PAWN, Color::GOTE, true));
         let mut sente = self
             .renderer
-            ._piece_img(Piece::new(PieceType.PAWN, Color.SENTE, true));
+            ._piece_img(Piece::new(PieceType::PAWN, Color::SENTE, true));
         __xlate_assert_true(
             __XlatePyVal::Bool((_has_red(gote))),
             self.__base.long_message,
@@ -2781,19 +2800,10 @@ impl SelfDrawnPieceTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

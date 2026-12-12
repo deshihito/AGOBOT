@@ -2058,9 +2058,9 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_voicechanger.py:13:0)
 
-// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): CHUNK_BYTES, FRAME_SIZE, AdaptiveWSOLAPitchShifter, VoiceChangerCog, WaitAndConnectAudioSource (tests/test_voicechanger.py:15:0)
+// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): AdaptiveWSOLAPitchShifter, VoiceChangerCog, WaitAndConnectAudioSource (tests/test_voicechanger.py:15:0)
 
-// UNIMPLEMENTED: function `_pcm` has unannotated parameter(s): frames, value (tests/test_voicechanger.py:24:0)
+// UNIMPLEMENTED: return type of `_pcm` cannot be determined uniquely from its return statements (tests/test_voicechanger.py:24:0)
 
 // UNIMPLEMENTED: class PitchShifterTests: inheritance from unittest.TestCase is not supported in v1 (tests/test_voicechanger.py:28:0)
 
@@ -2143,7 +2143,9 @@ impl WaitAndConnectBufferTests {
         let mut out = src.read();
         __xlate_assert_eq(
             __XlatePyVal::Int(((out).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK_BYTES) as i128),
+            __XlatePyVal::Int(
+                (crate::core::vc::voicechanger::common::__data_CHUNK_BYTES()) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -2175,7 +2177,9 @@ impl WaitAndConnectBufferTests {
         let mut out = src.read();
         __xlate_assert_eq(
             __XlatePyVal::Int(((out).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK_BYTES) as i128),
+            __XlatePyVal::Int(
+                (crate::core::vc::voicechanger::common::__data_CHUNK_BYTES()) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -2189,7 +2193,9 @@ impl WaitAndConnectBufferTests {
         let mut out = src.read();
         __xlate_assert_eq(
             __XlatePyVal::Int(((out).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK_BYTES) as i128),
+            __XlatePyVal::Int(
+                (crate::core::vc::voicechanger::common::__data_CHUNK_BYTES()) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -2216,7 +2222,7 @@ impl WaitAndConnectBufferTests {
             None,
         );
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float((src.buffered_ms)),
+            __XlatePyVal::Float((src.buffered_ms())),
             __XlatePyVal::Float((40.0)),
             Some(1),
             None,
@@ -2236,13 +2242,21 @@ impl WaitAndConnectBufferTests {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((src.target_prebuffer_bytes) as i128),
-            __XlatePyVal::Int(((0.06 * 48000.0 as i64) * FRAME_SIZE) as i128),
+            __XlatePyVal::Int(
+                ((0.06 * 48000.0 as i64)
+                    * crate::core::vc::voicechanger::common::__data_FRAME_SIZE())
+                    as i128,
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((src.max_buffer_bytes) as i128),
-            __XlatePyVal::Int(((0.12 * 48000.0 as i64) * FRAME_SIZE) as i128),
+            __XlatePyVal::Int(
+                ((0.12 * 48000.0 as i64)
+                    * crate::core::vc::voicechanger::common::__data_FRAME_SIZE())
+                    as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -2341,7 +2355,18 @@ impl ResolveBufferTests {
     }
 }
 
-// UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_voicechanger.py:143:0)
+pub fn _view_text(view: &Value) -> String {
+    let mut out = vec![];
+    // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_voicechanger.py:147:4)
+    for top in view
+        .get("children")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+    {
+        walk(top);
+    }
+    out.join("\n")
+}
 
 #[derive(Debug)]
 pub struct _FakeResponder {

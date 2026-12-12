@@ -2,9 +2,9 @@
  "source": "activity_media_worker.py",
  "from": "python",
  "to": "rust",
- "total": 610,
- "full": 507,
- "partial": 56,
+ "total": 598,
+ "full": 483,
+ "partial": 68,
  "unsupported": [
   {
    "src": "activity_media_worker.py:23:0",
@@ -419,8 +419,8 @@
   {
    "src": "activity_media_worker.py:40:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_video_locks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "activity_media_worker.py:40:42",
@@ -431,8 +431,8 @@
   {
    "src": "activity_media_worker.py:42:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_status` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "activity_media_worker.py:42:26",
@@ -443,8 +443,8 @@
   {
    "src": "activity_media_worker.py:43:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_access` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "activity_media_worker.py:43:33",
@@ -455,8 +455,8 @@
   {
    "src": "activity_media_worker.py:44:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_used_nonces` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "activity_media_worker.py:44:33",
@@ -467,8 +467,8 @@
   {
    "src": "activity_media_worker.py:45:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_errors` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "activity_media_worker.py:45:40",

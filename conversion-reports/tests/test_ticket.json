@@ -22,7 +22,7 @@
    "src": "tests/test_ticket.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, get_ticket_settings"
+   "reason": "project import `cogs.support` has unresolved symbol(s): get_ticket_settings"
   },
   {
    "src": "tests/test_ticket.py:28:4",

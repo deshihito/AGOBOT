@@ -2284,9 +2284,12 @@ impl VoiceTriggerLabelTest {
     pub fn test_label_matches_panel(&mut self) {
         // UNIMPLEMENTED: project import `core.general.action_registry` has unresolved symbol(s): build_support_actions (tests/test_nav_opt_genres.py:59:8)
         use crate::core::support::common::SUPPORT_GENRES;
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:60:8)
-        let mut specs =
-            build_support_actions(SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES);
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:60:8)
+        let mut specs = build_support_actions(
+            crate::core::support::common::__data_SUPPORT_ACTIONS(),
+            SUPPORT_ACTIONS_BY_GENRE,
+            SUPPORT_GENRES,
+        );
         let mut spec = specs
             .into_iter()
             .filter(|s| s.value == "voice_trigger")

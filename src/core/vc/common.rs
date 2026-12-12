@@ -812,6 +812,128 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/vc/common.py:55:0)
 
+pub fn __data_CONNECTION_ACTIONS() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new("参加".to_string(), serde_json::to_value(&("join")).unwrap()),
+            __XlateChoice::new(
+                "退出".to_string(),
+                serde_json::to_value(&("leave")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_STUDIO_FEATURES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new(
+                "録音".to_string(),
+                serde_json::to_value(&("record")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "やまびこ".to_string(),
+                serde_json::to_value(&("echo")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "文字起こし".to_string(),
+                serde_json::to_value(&("transcribe")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "カラオケ".to_string(),
+                serde_json::to_value(&("karaoke")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_STUDIO_ACTIONS() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new(
+                "開始".to_string(),
+                serde_json::to_value(&("start")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "停止/終了".to_string(),
+                serde_json::to_value(&("stop")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "音程解析".to_string(),
+                serde_json::to_value(&("pitch")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "遅延変更".to_string(),
+                serde_json::to_value(&("delay")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "採点".to_string(),
+                serde_json::to_value(&("score")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_EFFECT_ACTIONS() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new(
+                "開始".to_string(),
+                serde_json::to_value(&("start")).unwrap(),
+            ),
+            __XlateChoice::new("停止".to_string(), serde_json::to_value(&("stop")).unwrap()),
+            __XlateChoice::new(
+                "状態/設定変更".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_COMMUNITY_NETWORKS() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new(
+                "ランダム通話".to_string(),
+                serde_json::to_value(&("match")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "グローバルVC".to_string(),
+                serde_json::to_value(&("global")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_COMMUNITY_ACTIONS() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new(
+                "開始/参加".to_string(),
+                serde_json::to_value(&("start")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "終了/退出".to_string(),
+                serde_json::to_value(&("stop")).unwrap(),
+            ),
+        ]
+    })
+}
+
 pub const VOICE_GENRES: &[(&str, (&str, &str))] = &[
     ("connection", ("VC接続", "")),
     ("music", ("音楽", "")),
@@ -999,92 +1121,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut CONNECTION_ACTIONS = vec![
-            __XlateChoice::new("参加".to_string(), serde_json::to_value(&("join")).unwrap()),
-            __XlateChoice::new(
-                "退出".to_string(),
-                serde_json::to_value(&("leave")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "状態".to_string(),
-                serde_json::to_value(&("status")).unwrap(),
-            ),
-        ];
-        let mut STUDIO_FEATURES = vec![
-            __XlateChoice::new(
-                "録音".to_string(),
-                serde_json::to_value(&("record")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "やまびこ".to_string(),
-                serde_json::to_value(&("echo")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "文字起こし".to_string(),
-                serde_json::to_value(&("transcribe")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "カラオケ".to_string(),
-                serde_json::to_value(&("karaoke")).unwrap(),
-            ),
-        ];
-        let mut STUDIO_ACTIONS = vec![
-            __XlateChoice::new(
-                "開始".to_string(),
-                serde_json::to_value(&("start")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "停止/終了".to_string(),
-                serde_json::to_value(&("stop")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "状態".to_string(),
-                serde_json::to_value(&("status")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "音程解析".to_string(),
-                serde_json::to_value(&("pitch")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "遅延変更".to_string(),
-                serde_json::to_value(&("delay")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "採点".to_string(),
-                serde_json::to_value(&("score")).unwrap(),
-            ),
-        ];
-        let mut EFFECT_ACTIONS = vec![
-            __XlateChoice::new(
-                "開始".to_string(),
-                serde_json::to_value(&("start")).unwrap(),
-            ),
-            __XlateChoice::new("停止".to_string(), serde_json::to_value(&("stop")).unwrap()),
-            __XlateChoice::new(
-                "状態/設定変更".to_string(),
-                serde_json::to_value(&("status")).unwrap(),
-            ),
-        ];
-        let mut COMMUNITY_NETWORKS = vec![
-            __XlateChoice::new(
-                "ランダム通話".to_string(),
-                serde_json::to_value(&("match")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "グローバルVC".to_string(),
-                serde_json::to_value(&("global")).unwrap(),
-            ),
-        ];
-        let mut COMMUNITY_ACTIONS = vec![
-            __XlateChoice::new(
-                "開始/参加".to_string(),
-                serde_json::to_value(&("start")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "終了/退出".to_string(),
-                serde_json::to_value(&("stop")).unwrap(),
-            ),
-        ];
         let mut VOICE_ACTIONS_BY_GENRE = serde_json::Value::Object(
             vec![
                 (

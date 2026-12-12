@@ -1970,9 +1970,19 @@ pub fn make_game() -> CipherGame {
     game
 }
 
-// UNIMPLEMENTED: function `wrong_code` has unannotated parameter(s): actual (tests/test_cipher.py:15:0)
+pub fn wrong_code(actual: &Value) -> Vec<i64> {
+    ALL_CODES
+        .iter()
+        .cloned()
+        .filter(|c| c != actual)
+        .map(|c| c)
+        .iter()
+        .cloned()
+        .next()
+        .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
+}
 
-// UNIMPLEMENTED: function `play_round` has unannotated parameter(s): game, decode0, decode1, intercept0, intercept1 (tests/test_cipher.py:19:0)
+// UNIMPLEMENTED: function `play_round` has unannotated parameter(s): intercept0 (tests/test_cipher.py:19:0)
 
 pub struct CipherGameTest {
     pub __base: __XlateTestCase,
@@ -2216,9 +2226,39 @@ impl CipherGameTest {
     }
     pub fn test_correct_round_no_tokens(&mut self) {
         let mut game = make_game();
-        let mut events = play_round(game, (), (), (), ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut events = play_round(game, { None }, { None }, (), { None });
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(events)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Dict(vec![
+                        (
+                            __XlatePyVal::Str(("intercepted").to_string()),
+                            __XlatePyVal::Bool((false)),
+                        ),
+                        (
+                            __XlatePyVal::Str(("decoded").to_string()),
+                            __XlatePyVal::Bool((true)),
+                        ),
+                    ]),
+                ),
+                (
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Dict(vec![
+                        (
+                            __XlatePyVal::Str(("intercepted").to_string()),
+                            __XlatePyVal::Bool((false)),
+                        ),
+                        (
+                            __XlatePyVal::Str(("decoded").to_string()),
+                            __XlatePyVal::Bool((true)),
+                        ),
+                    ]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -2249,7 +2289,7 @@ impl CipherGameTest {
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
@@ -2274,7 +2314,13 @@ impl CipherGameTest {
     }
     pub fn test_two_miscommunications_lose(&mut self) {
         let mut game = make_game();
-        play_round(game, wrong_code(game.codes[0 as usize]), (), (), ());
+        play_round(
+            game,
+            Some(wrong_code(&(game.codes[0 as usize]))),
+            { None },
+            (),
+            { None },
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int((__xlate_index(&game.miscom_tokens, 0 as i64)) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2282,9 +2328,15 @@ impl CipherGameTest {
             None,
         );
         game.start_round();
-        play_round(game, wrong_code(game.codes[0 as usize]), (), (), ());
+        play_round(
+            game,
+            Some(wrong_code(&(game.codes[0 as usize]))),
+            { None },
+            (),
+            { None },
+        );
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
@@ -2300,9 +2352,9 @@ impl CipherGameTest {
     }
     pub fn test_two_intercepts_lose(&mut self) {
         let mut game = make_game();
-        play_round(game, (), (), (), ());
+        play_round(game, { None }, { None }, (), { None });
         game.start_round();
-        play_round(game, (), (), (), game.codes[0 as usize]);
+        play_round(game, { None }, { None }, (), Some(game.codes[0 as usize]));
         __xlate_assert_eq(
             __XlatePyVal::Int((__xlate_index(&game.intercept_tokens, 1 as i64)) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2310,9 +2362,9 @@ impl CipherGameTest {
             None,
         );
         game.start_round();
-        play_round(game, (), (), (), game.codes[0 as usize]);
+        play_round(game, { None }, { None }, (), Some(game.codes[0 as usize]));
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
@@ -2329,9 +2381,9 @@ impl CipherGameTest {
     pub fn test_final_round_tiebreak_draw(&mut self) {
         let mut game = make_game();
         game.round_index = MAX_ROUNDS - 1;
-        play_round(game, (), (), (), ());
+        play_round(game, { None }, { None }, (), { None });
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
@@ -2347,7 +2399,13 @@ impl CipherGameTest {
     }
     pub fn test_final_round_tiebreak_by_tokens(&mut self) {
         let mut game = make_game();
-        play_round(game, (), wrong_code(game.codes[1 as usize]), (), ());
+        play_round(
+            game,
+            { None },
+            Some(wrong_code(&(game.codes[1 as usize]))),
+            (),
+            { None },
+        );
         game.round_index = MAX_ROUNDS - 1;
         __xlate_assert_false(
             __XlatePyVal::Bool((game.start_round())),
@@ -2355,7 +2413,7 @@ impl CipherGameTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.finished)),
+            __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
             None,
         );
@@ -2371,7 +2429,7 @@ impl CipherGameTest {
     }
     pub fn test_hint_history_accumulates_by_slot(&mut self) {
         let mut game = make_game();
-        play_round(game, (), (), (), ());
+        play_round(game, { None }, { None }, (), { None });
         let mut hist = game.hints_by_slot(0);
         __xlate_assert_eq(
             __XlatePyVal::Int(

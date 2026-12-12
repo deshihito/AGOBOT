@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 47,
- "full": 22,
- "partial": 10,
+ "full": 21,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/rta/clock.py:4:0",
@@ -70,7 +70,7 @@
    "src": "core/game/rta/clock.py:135:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_unix_to_ntp_bytes` has unannotated parameter(s): ts"
+   "reason": "return type of `_unix_to_ntp_bytes` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/rta/clock.py:141:0",
@@ -82,13 +82,13 @@
    "src": "core/game/rta/clock.py:146:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_ntp_offset_and_delay` has unannotated parameter(s): t1, t2, t3, t4"
+   "reason": "function `_ntp_offset_and_delay` has unannotated parameter(s): t2, t3"
   },
   {
    "src": "core/game/rta/clock.py:151:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_query_ntp_once` has unannotated parameter(s): addr, timeout"
+   "reason": "function `_query_ntp_once` has unannotated parameter(s): addr"
   },
   {
    "src": "core/game/rta/clock.py:187:8",
@@ -145,6 +145,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/game/rta/clock.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/rta/clock.py:179:0",

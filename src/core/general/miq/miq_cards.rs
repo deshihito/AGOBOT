@@ -1427,7 +1427,8 @@ pub use crate::core::general::miq::miq::_miq_emoji_font_path;
 pub use crate::core::general::miq::miq::_miq_fallback_fonts;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
+pub use crate::core::general::miq::miq::_miq_units_width;
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
 
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
 // UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
@@ -2538,9 +2539,9 @@ pub fn render_miq_note_png(
     })
 }
 
-// UNIMPLEMENTED: function `_miq_glass_wrap` has unannotated parameter(s): draw, text, chain, emoji_path (core/general/miq/miq_cards.py:515:0)
+// UNIMPLEMENTED: function `_miq_glass_wrap` has unannotated parameter(s): emoji_path (core/general/miq/miq_cards.py:515:0)
 
-// UNIMPLEMENTED: function `_miq_glass_draw_line` has unannotated parameter(s): img, draw, line, chain, emoji_path, fill (core/general/miq/miq_cards.py:537:0)
+// UNIMPLEMENTED: function `_miq_glass_draw_line` has unannotated parameter(s): img, emoji_path (core/general/miq/miq_cards.py:537:0)
 
 pub fn render_miq_glass_png(
     avatar_bytes: Option<Vec<u8>>,
@@ -2654,7 +2655,7 @@ pub fn render_miq_glass_png(
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<u8>> {
-                                logger.debug(&format!(
+                                crate::core::general::common::__data_logger().debug(&format!(
                                     "{}",
                                     "MIQ: Unicode絵文字対応の判定に失敗しました"
                                 ));

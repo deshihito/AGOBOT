@@ -146,6 +146,11 @@ pub use crate::core::game::rta::common::*;
 pub use crate::core::game::rta::common::DISCORD_EPOCH_MS;
 pub use crate::core::game::rta::common::REMINDER_ANCHOR;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 // UNIMPLEMENTED: function `_collect_embed_text` has unannotated parameter(s): message (core/game/rta/helpers.py:23:0)
 
 // UNIMPLEMENTED: function `_collect_component_text` has unannotated parameter(s): message (core/game/rta/helpers.py:44:0)
@@ -170,6 +175,4 @@ pub use crate::core::game::rta::common::REMINDER_ANCHOR;
 
 // UNIMPLEMENTED: function `_rank_line` has unannotated parameter(s): local_rank, global_rank (core/game/rta/helpers.py:172:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-}
+fn main() {}

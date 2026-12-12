@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 50,
- "full": 24,
- "partial": 10,
+ "full": 23,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/vc/voice_entry.py:13:0",
@@ -64,25 +64,25 @@
    "src": "core/vc/voice_entry.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.common` has unresolved symbol(s): CONNECTION_ACTIONS, STUDIO_FEATURES, STUDIO_ACTIONS, EFFECT_ACTIONS, COMMUNITY_NETWORKS, COMMUNITY_ACTIONS, VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS"
+   "reason": "project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS"
   },
   {
    "src": "core/vc/voice_entry.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.hub` has unresolved symbol(s): logger, VoiceHub, VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal"
+   "reason": "project import `core.vc.hub` has unresolved symbol(s): VoiceHub, VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal"
   },
   {
    "src": "core/vc/voice_entry.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
+   "reason": "project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
   },
   {
    "src": "core/vc/voice_entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal"
+   "reason": "project import `core.vc.tts` has unresolved symbol(s): clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal"
   },
   {
    "src": "core/vc/voice_entry.py:39:22",
@@ -163,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voice_entry.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

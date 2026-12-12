@@ -231,7 +231,9 @@ pub fn normalize_settings(raw: &Value) -> Value {
     )
 }
 
-// UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/general/commentgacha/settings.py:79:0)
+pub fn get_settings(store: GuildSettings, guild_id: i64) -> Value {
+    normalize_settings(&(store.get(guild_id, SECTION.to_string())))
+}
 
 pub async fn fetch_settings(guild_id: i64) -> Value {
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/commentgacha/settings.py:86:4)

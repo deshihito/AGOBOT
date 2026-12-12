@@ -12,6 +12,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -2891,9 +2901,96 @@ pub fn __data_TODAY() -> &'static __XlateDate {
     DATA.get_or_init(|| __XlateDate::new(2026, 11, 13))
 }
 
-// UNIMPLEMENTED: function `_day` has unannotated parameter(s): messages, users, vc_seconds (tests/test_server_ranking.py:21:0)
+pub fn _day(
+    messages: i64,
+    users: Option<HashMap<i64, i64>>,
+    vc_seconds: Option<HashMap<i64, i64>>,
+) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("messages").to_string(),
+                serde_json::to_value(&(messages)).unwrap(),
+            ),
+            (
+                ("users").to_string(),
+                serde_json::to_value(
+                    &(dict({
+                        let __v = (users).clone();
+                        if __v.is_some() {
+                            __v.unwrap()
+                        } else {
+                            serde_json::Value::Object(vec![].into_iter().collect())
+                        }
+                    })),
+                )
+                .unwrap(),
+            ),
+            (
+                ("vc_seconds").to_string(),
+                serde_json::to_value(
+                    &(dict({
+                        let __v = (vc_seconds).clone();
+                        if __v.is_some() {
+                            __v.unwrap()
+                        } else {
+                            serde_json::Value::Object(vec![].into_iter().collect())
+                        }
+                    })),
+                )
+                .unwrap(),
+            ),
+            (
+                ("new_members").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("emojis").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("reacted").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("mentioned").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("hours").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![0]);
+                        let __n = (24).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_snapshot` has unannotated parameter(s): days (tests/test_server_ranking.py:34:0)
+pub fn _snapshot(days: &Value) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("started_at").to_string(),
+                serde_json::to_value(&("2026-11-01T00:00:00+09:00")).unwrap(),
+            ),
+            (("days").to_string(), (days).clone()),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn _key(d: __XlateDate) -> String {
     d.isoformat()
@@ -2952,23 +3049,26 @@ impl ScoringTest {
         __errs
     }
     pub fn test_today_counts_only_today(&mut self) {
-        let mut snap = _snapshot(serde_json::Value::Object(
-            vec![
-                (
-                    (_key(__data_TODAY())).to_string(),
-                    (_day(10, HashMap::from([(1, 10)]), ())).clone(),
-                ),
-                (
-                    (_key(
-                        ((__data_TODAY()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
-                    ))
-                    .to_string(),
-                    (_day(999, HashMap::from([(2, 999)]), ())).clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut snap = _snapshot(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        (_key(__data_TODAY())).to_string(),
+                        (_day(10, Some(HashMap::from([(1, 10)])), { None })).clone(),
+                    ),
+                    (
+                        (_key(
+                            ((__data_TODAY())
+                                - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+                        ))
+                        .to_string(),
+                        (_day(999, Some(HashMap::from([(2, 999)])), { None })).clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
             &(snap),
             "today".to_string(),
@@ -3001,10 +3101,10 @@ impl ScoringTest {
         let mut days = serde_json::Value::Object(vec![].into_iter().collect());
         for i in 0..9 {
             days[_key(((__data_TODAY()) - (__XlateTimedelta::from_parts(i, 0, 0, 0, 0, 0, 0))))] =
-                serde_json::to_value(&(_day(1, (), ()))).unwrap();
+                serde_json::to_value(&(_day(1, { None }, { None }))).unwrap();
         }
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &(_snapshot(days)),
+            &(_snapshot(&(days))),
             "week".to_string(),
             __data_TODAY(),
         );
@@ -3024,10 +3124,10 @@ impl ScoringTest {
         let mut days = serde_json::Value::Object(vec![].into_iter().collect());
         for i in 0..35 {
             days[_key(((__data_TODAY()) - (__XlateTimedelta::from_parts(i, 0, 0, 0, 0, 0, 0))))] =
-                serde_json::to_value(&(_day(1, (), ()))).unwrap();
+                serde_json::to_value(&(_day(1, { None }, { None }))).unwrap();
         }
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &(_snapshot(days)),
+            &(_snapshot(&(days))),
             "month".to_string(),
             __data_TODAY(),
         );
@@ -3044,19 +3144,21 @@ impl ScoringTest {
         );
     }
     pub fn test_weights_and_vc_minutes(&mut self) {
-        let mut snap = _snapshot(serde_json::Value::Object(
-            vec![(
-                (_key(__data_TODAY())).to_string(),
-                (_day(
-                    100,
-                    HashMap::from([(1, 60), (2, 40)]),
-                    HashMap::from([(2, 3600), (3, 3600)]),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut snap = _snapshot(
+            &(serde_json::Value::Object(
+                vec![(
+                    (_key(__data_TODAY())).to_string(),
+                    (_day(
+                        100,
+                        Some(HashMap::from([(1, 60), (2, 40)])),
+                        Some(HashMap::from([(2, 3600), (3, 3600)])),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
             &(snap),
             "today".to_string(),
@@ -3097,23 +3199,27 @@ impl ScoringTest {
         );
     }
     pub fn test_caps_apply_per_day(&mut self) {
-        let mut snap = _snapshot(serde_json::Value::Object(
-            vec![(
-                (_key(__data_TODAY())).to_string(),
-                (_day(
-                    999999,
-                    (0..5000)
-                        .collect::<Vec<i64>>()
-                        .iter()
-                        .map(|i| (*i, 1))
-                        .collect::<std::collections::HashMap<_, _>>(),
-                    HashMap::from([(1, 10000000)]),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut snap = _snapshot(
+            &(serde_json::Value::Object(
+                vec![(
+                    (_key(__data_TODAY())).to_string(),
+                    (_day(
+                        999999,
+                        Some(
+                            (0..5000)
+                                .collect::<Vec<i64>>()
+                                .iter()
+                                .map(|i| (*i, 1))
+                                .collect::<std::collections::HashMap<_, _>>(),
+                        ),
+                        Some(HashMap::from([(1, 10000000)])),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
             &(snap),
             "today".to_string(),
@@ -3158,21 +3264,21 @@ impl ScoringTest {
             vec![
                 (
                     (_key(__data_TODAY())).to_string(),
-                    (_day(20000, (), ())).clone(),
+                    (_day(20000, { None }, { None })).clone(),
                 ),
                 (
                     (_key(
                         ((__data_TODAY()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
                     ))
                     .to_string(),
-                    (_day(20000, (), ())).clone(),
+                    (_day(20000, { None }, { None })).clone(),
                 ),
             ]
             .into_iter()
             .collect(),
         );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &(_snapshot(days)),
+            &(_snapshot(&(days))),
             "week".to_string(),
             __data_TODAY(),
         );
@@ -3193,21 +3299,21 @@ impl ScoringTest {
             vec![
                 (
                     (_key(__data_TODAY())).to_string(),
-                    (_day(0, HashMap::from([(1, 3), (2, 2)]), ())).clone(),
+                    (_day(0, Some(HashMap::from([(1, 3), (2, 2)])), { None })).clone(),
                 ),
                 (
                     (_key(
                         ((__data_TODAY()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
                     ))
                     .to_string(),
-                    (_day(0, HashMap::from([(2, 1), (3, 5)]), ())).clone(),
+                    (_day(0, Some(HashMap::from([(2, 1), (3, 5)])), { None })).clone(),
                 ),
             ]
             .into_iter()
             .collect(),
         );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &(_snapshot(days)),
+            &(_snapshot(&(days))),
             "week".to_string(),
             __data_TODAY(),
         );
@@ -3293,55 +3399,63 @@ impl BuildRowsTest {
             vec![
                 (
                     (100).to_string(),
-                    (_snapshot(serde_json::Value::Object(
-                        vec![(
-                            (_key(__data_TODAY())).to_string(),
-                            (_day(50, HashMap::from([(1, 50)]), ())).clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )))
+                    (_snapshot(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (_key(__data_TODAY())).to_string(),
+                                (_day(50, Some(HashMap::from([(1, 50)])), { None })).clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    ))
                     .clone(),
                 ),
                 (
                     (200).to_string(),
-                    (_snapshot(serde_json::Value::Object(
-                        vec![(
-                            (_key(__data_TODAY())).to_string(),
-                            (_day(50, HashMap::from([(1, 50)]), ())).clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )))
+                    (_snapshot(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (_key(__data_TODAY())).to_string(),
+                                (_day(50, Some(HashMap::from([(1, 50)])), { None })).clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    ))
                     .clone(),
                 ),
                 (
                     (300).to_string(),
-                    (_snapshot(serde_json::Value::Object(
-                        vec![(
-                            (_key(__data_TODAY())).to_string(),
-                            (_day(500, HashMap::from([(1, 500)]), ())).clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )))
+                    (_snapshot(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (_key(__data_TODAY())).to_string(),
+                                (_day(500, Some(HashMap::from([(1, 500)])), { None })).clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    ))
                     .clone(),
                 ),
                 (
                     (400).to_string(),
-                    (_snapshot(serde_json::Value::Object(
-                        vec![(
-                            (_key(__data_TODAY())).to_string(),
-                            (_day(0, (), ())).clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )))
+                    (_snapshot(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (_key(__data_TODAY())).to_string(),
+                                (_day(0, { None }, { None })).clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    ))
                     .clone(),
                 ),
                 (
                     (500).to_string(),
-                    (_snapshot(serde_json::Value::Object(vec![].into_iter().collect()))).clone(),
+                    (_snapshot(&(serde_json::Value::Object(vec![].into_iter().collect())))).clone(),
                 ),
             ]
             .into_iter()

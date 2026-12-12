@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 618,
- "full": 559,
+ "full": 560,
  "partial": 19,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, real_sleep"
-  },
-  {
-   "src": "tests/test_game_preview.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES, PREVIEW_GAMES"
   },
   {
    "src": "tests/test_game_preview.py:24:0",

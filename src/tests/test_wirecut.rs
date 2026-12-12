@@ -2089,7 +2089,7 @@ impl WireCutGameTest {
     }
     pub fn test_declare_cut_and_miss(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
-        let mut actor = game.current;
+        let mut actor = game.current();
         let mut target = if actor == 1 { 2 } else { 1 };
         let mut own = game
             .rack(actor)
@@ -2139,7 +2139,7 @@ impl WireCutGameTest {
             self.__base.long_message,
             None,
         );
-        let mut actor2 = game.current;
+        let mut actor2 = game.current();
         let mut target2 = if actor2 == 1 { 2 } else { 1 };
         let mut pos2 = game
             .rack(target2)
@@ -2200,7 +2200,7 @@ impl WireCutGameTest {
     }
     pub fn test_declare_requires_remaining_pair(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
-        let mut actor = game.current;
+        let mut actor = game.current();
         let mut target = if actor == 1 { 2 } else { 1 };
         for uid in game.players {
             for (i, t) in game
@@ -2252,7 +2252,7 @@ impl WireCutGameTest {
     }
     pub fn test_bomb_ends_game(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
-        let mut actor = game.current;
+        let mut actor = game.current();
         let mut target = game
             .players
             .iter()
@@ -2290,7 +2290,7 @@ impl WireCutGameTest {
     }
     pub fn test_info_token_reveals_parity(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
-        let mut actor = game.current;
+        let mut actor = game.current();
         let mut target = if actor == 1 { 2 } else { 1 };
         let mut result = game.use_info(actor, target, 0);
         {
@@ -2352,7 +2352,7 @@ impl WireCutGameTest {
     pub fn test_board_slots_never_leak_hidden_values(&mut self) {
         // UNIMPLEMENTED: project import `core.game.wirecut.cog` has unresolved symbol(s): board_slots (tests/test_wirecut.py:91:8)
         let mut game = WireCutGame::new(vec![1, 2, 3], (), (), 4);
-        let mut actor = game.current;
+        let mut actor = game.current();
         let mut target = game
             .players
             .iter()
@@ -2364,7 +2364,7 @@ impl WireCutGameTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.use_info(actor, target, 0);
-        actor = game.current;
+        actor = game.current();
         target = game
             .players
             .iter()
@@ -2461,9 +2461,9 @@ impl WireCutGameTest {
     pub fn test_full_clear_simulation(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut guard = 0;
-        while !(game.finished) && guard < 300 {
+        while !(game.finished()) && guard < 300 {
             guard += 1;
-            let mut actor = game.current;
+            let mut actor = game.current();
             let mut acted = false;
             for target in game.players {
                 for (i, t) in game

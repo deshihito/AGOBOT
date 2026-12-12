@@ -122,7 +122,12 @@ pub fn __data_log() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.game.hub.game_panels"))
 }
 
-// UNIMPLEMENTED: function `_delete` has unannotated parameter(s): message (core/game/hub/game_panels.py:10:0)
+pub async fn _delete(message: &Value) {
+    if message.is_none() {
+        return;
+    }
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/hub/game_panels.py:13:4)
+}
 
 // UNIMPLEMENTED: function `replace` has unannotated parameter(s): channel (core/game/hub/game_panels.py:20:0)
 

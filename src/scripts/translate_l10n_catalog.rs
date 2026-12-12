@@ -283,6 +283,61 @@ pub const schema: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `translate` has unannotated parameter(s): batch (scripts/translate_l10n_catalog.py:43:0)
 
+pub fn __data_catalog() -> &'static HashMap<Value, Value> {
+    static DATA: std::sync::OnceLock<HashMap<Value, Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|item| {
+            (
+                (item)
+                    .get("text")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+                    .clone(),
+                (merged)
+                    .get(
+                        ((item)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (item)
+                                    .get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>()
+    })
+}
+
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -333,63 +388,14 @@ pub fn main() {
         .collect::<Vec<_>>();
         let mut merged = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)
-        let mut catalog = {
-            let __v = (items);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .map(|item| {
-            (
-                (item)
-                    .get("text")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
-                    .clone(),
-                (merged)
-                    .get(
-                        ((item)
-                            .get("id")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                            .clone())
-                        .as_str()
-                        .unwrap_or(""),
-                    )
-                    .unwrap_or_else(|| {
-                        __xlate_raise(
-                            "KeyError",
-                            format!(
-                                "'{}'",
-                                (item)
-                                    .get("id")
-                                    .unwrap_or_else(|| __xlate_raise(
-                                        "KeyError",
-                                        format!("'{}'", "id")
-                                    ))
-                                    .clone()
-                            ),
-                        )
-                    })
-                    .clone(),
-            )
-        })
-        .collect::<std::collections::HashMap<_, _>>();
         OUTPUT.write_text(format!(
             "{}{}",
-            serde_json::to_string(&catalog).unwrap(),
+            serde_json::to_string(&__data_catalog()).unwrap(),
             "\n"
         ));
         println!(
             "wrote {} translations to {}",
-            ((catalog).len() as i64),
+            ((__data_catalog()).len() as i64),
             OUTPUT
         );
     })) {

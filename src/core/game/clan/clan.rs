@@ -1166,7 +1166,7 @@ fn __xlate_uuid4() -> String {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/clan/clan.py:35:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 

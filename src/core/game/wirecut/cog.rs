@@ -2925,14 +2925,14 @@ pub fn status_text(game: WireCutGame) -> String {
         "各タイルの状態は盤面画像を見てください（数字は左から小さい順、赤の位置だけ不明）。"
             .to_string(),
     );
-    if !(game.finished) {
+    if !(game.finished()) {
         lines.push(format!(
             "\n手番は {} <@{}> です。",
             labels
-                .get(&game.current)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.current)))
+                .get(&game.current())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.current())))
                 .clone(),
-            game.current
+            game.current()
         ));
     }
     lines.join("\n")

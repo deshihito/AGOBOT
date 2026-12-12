@@ -2026,6 +2026,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_jinrou_rating.py:6:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `game_fakes` resolved via crate::
 
 // project import `core.game.jinrou.entry` resolved via crate::
@@ -2151,7 +2166,24 @@ impl FakeDB {
     }
 }
 
-// UNIMPLEMENTED: function `game_with` has unannotated parameter(s): roles (tests/test_jinrou_rating.py:65:0)
+pub fn game_with(roles: HashMap<i64, String>) -> JinrouGame {
+    let mut game = crate::core::game::jinrou::game::JinrouGame::new();
+    game.players = (roles)
+        .keys()
+        .cloned()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .map(|i| {
+            __XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::to_value(&(i)).unwrap(),
+            )])
+        })
+        .collect::<Vec<_>>();
+    game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
+    game.roles = roles.clone();
+    game
+}
 
 pub struct RatingTest {
     pub __base: __XlateTestCase,
@@ -2289,11 +2321,11 @@ impl RatingTest {
         let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         let mut game = game_with(HashMap::from([
-            (1, ("人狼").to_string()),
-            (2, ("占い師").to_string()),
-            (3, ("騎士").to_string()),
-            (4, ("一般通過あごむに").to_string()),
-            (5, ("狂人").to_string()),
+            (1, "人狼".to_string()),
+            (2, "占い師".to_string()),
+            (3, "騎士".to_string()),
+            (4, "一般通過あごむに".to_string()),
+            (5, "狂人".to_string()),
         ]));
         (self.cog()._process_elo_ratings(game)).await;
         let mut rows = self.by_id(db);
@@ -2396,8 +2428,8 @@ impl RatingTest {
         }
         self.r#use(Broken());
         (self.cog()._process_elo_ratings(game_with(HashMap::from([
-            (1, ("人狼").to_string()),
-            (2, ("占い師").to_string()),
+            (1, "人狼".to_string()),
+            (2, "占い師".to_string()),
         ]))))
         .await;
     }
@@ -2405,9 +2437,9 @@ impl RatingTest {
         let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         (self.cog()._process_elo_ratings(game_with(HashMap::from([
-            (1, ("人狼").to_string()),
-            (2, ("占い師").to_string()),
-            (3, ("騎士").to_string()),
+            (1, "人狼".to_string()),
+            (2, "占い師".to_string()),
+            (3, "騎士".to_string()),
         ]))))
         .await;
         let mut top = (crate::core::game::jinrou::entry::get_top_ratings(10)).await;
@@ -2435,17 +2467,8 @@ impl RatingTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         for p in {
-            let __t = ((ROOT, ROOT.join("tests")));
+            let __t = ((__data_ROOT(), __data_ROOT().join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {

@@ -4156,7 +4156,7 @@ pub use crate::core::support::common::MESSAGE_LOG_SECTION;
 pub use crate::core::support::common::MODERATION_LOG_SECTION;
 pub use crate::core::support::common::THINKING_SECTION;
 pub use crate::core::support::common::VC_LOG_SECTION;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
 
 #[derive(Clone, Debug)]
 pub struct FakeRole {
@@ -4184,7 +4184,36 @@ impl FakeRole {
     pub const managed: bool = false;
 }
 
-// UNIMPLEMENTED: function `role_guild` has unannotated parameter(s): members (tests/test_support.py:28:0)
+pub fn role_guild(members: Vec<FakeMember>) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "members".to_string(),
+            serde_json::to_value(&(members)).unwrap(),
+        ),
+        (
+            "me".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    (
+                        "guild_permissions".to_string(),
+                        serde_json::to_value(
+                            &(__XlateNamespace::new(vec![(
+                                "manage_roles".to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            )])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        "top_role".to_string(),
+                        serde_json::to_value(&(FakeRole::new(999))).unwrap(),
+                    ),
+                ])),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
 // UNIMPLEMENTED: class FakeMember: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_support.py:38:0)
 
@@ -4417,7 +4446,7 @@ impl SupportRoleBulkTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("role_bulk").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|choice| (*choice).value)
                     .collect::<Vec<_>>())
@@ -4431,7 +4460,7 @@ impl SupportRoleBulkTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("binjou").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|choice| (*choice).value)
                     .collect::<Vec<_>>())
@@ -5044,7 +5073,7 @@ impl SupportAutoReactTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("auto_react").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|choice| (*choice).value)
                     .collect::<Vec<_>>())
@@ -5247,7 +5276,7 @@ impl SupportVCLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("vc_log").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|choice| (*choice).value)
                     .collect::<Vec<_>>())
@@ -5527,7 +5556,7 @@ impl SupportActivityLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("message_log").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|choice| (*choice).value)
                     .collect::<Vec<_>>())
@@ -5541,7 +5570,7 @@ impl SupportActivityLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("moderation_log").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|choice| (*choice).value)
                     .collect::<Vec<_>>())

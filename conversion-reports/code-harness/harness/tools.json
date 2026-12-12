@@ -328,7 +328,7 @@
    "src": "code-harness/harness/tools.py:454:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_fn` has unannotated parameter(s): properties"
+   "reason": "function _fn: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "code-harness/harness/tools.py:510:0",

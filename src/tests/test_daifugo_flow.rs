@@ -2702,7 +2702,25 @@ pub fn __data_EMOJI() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"[🀀-🿿☀-➿⬀-⯿⏩-⏺]"))
 }
 
-// UNIMPLEMENTED: function `game` has unannotated parameter(s): hands, turn (tests/test_daifugo_flow.py:17:0)
+pub fn game(hands: HashMap<i64, Vec<String>>, turn: i64) -> DaifugoGame {
+    let mut g = crate::core::game::daifugo::cog::DaifugoGame::new(1, 1, 1);
+    for uid in (hands).keys().cloned().collect::<Vec<_>>().into_iter() {
+        g.players[uid] = serde_json::to_value(&(uid)).unwrap();
+    }
+    g.hands = hands
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (u, h) = __comp_item.clone();
+            Some((u, h.iter().cloned().collect::<Vec<_>>()))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    g.phase = "playing".to_string();
+    g.turn = Some(serde_json::to_value(&(turn)).unwrap());
+    g
+}
 
 pub struct LogicTest {
     pub __base: __XlateTestCase,
@@ -3275,7 +3293,7 @@ impl LogicTest {
             self.__base.long_message,
             None,
         );
-        // UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (tests/test_daifugo_flow.py:105:8)
+        // project import `core.game.hub.game_guides` resolved via crate::
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

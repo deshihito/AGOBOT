@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 45,
- "full": 15,
+ "full": 20,
  "partial": 9,
  "unsupported": [
   {
@@ -58,61 +58,31 @@
    "src": "core/vc/globalvc/entry.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback"
-  },
-  {
-   "src": "core/vc/globalvc/entry.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.chat` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/globalvc/entry.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): logger, FRAME_SIZE, FRAME_BYTE_SIZE"
-  },
-  {
-   "src": "core/vc/globalvc/entry.py:30:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.connect` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/globalvc/entry.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.manage` has unresolved symbol(s): logger"
-  },
-  {
-   "src": "core/vc/globalvc/entry.py:32:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.restore` has unresolved symbol(s): logger"
+   "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback"
   },
   {
    "src": "core/vc/globalvc/entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): logger, ROOMS, GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members"
   },
   {
    "src": "core/vc/globalvc/entry.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOL, THEME_POOLS"
+   "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOLS"
   },
   {
    "src": "core/vc/globalvc/entry.py:36:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links"
+   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): _text_link_to_dict, _restore_text_links"
   },
   {
    "src": "core/vc/globalvc/entry.py:37:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView"
+   "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView"
   },
   {
    "src": "core/vc/globalvc/entry.py:42:0",

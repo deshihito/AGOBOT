@@ -2808,7 +2808,7 @@ impl HanabiFlowTest {
             }
         };
         __xlate_assert_eq(
-            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((g.current()) as i128),
             __XlatePyVal::Int((20) as i128),
             self.__base.long_message,
             None,
@@ -2834,7 +2834,7 @@ impl HanabiFlowTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((g.current()) as i128),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
@@ -2928,7 +2928,7 @@ impl HanabiFlowTest {
     pub fn test_three_misses_finish(&mut self) {
         let mut g = rigged_game();
         for _ in 0..3 {
-            let mut actor = g.current;
+            let mut actor = g.current();
             g.hands
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
@@ -2984,7 +2984,7 @@ impl HanabiFlowTest {
             .collect(),
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((g.score) as i128),
+            __XlatePyVal::Int((g.score()) as i128),
             __XlatePyVal::Int((11) as i128),
             self.__base.long_message,
             None,

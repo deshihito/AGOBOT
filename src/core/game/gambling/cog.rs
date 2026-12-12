@@ -2063,7 +2063,7 @@ impl _SessionPanel {
         self._last_balance = balance.clone();
         (self._prepare_files()).await;
         let mut files = self.panel_files();
-        let mut container = getattr(self, "_v2", ());
+        let mut container = _SessionPanel::__classvar__v2();
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:186:8)
     }
     // UNIMPLEMENTED: function `render_interaction` has unannotated parameter(s): interaction (core/game/gambling/cog.py:199:4)
@@ -2074,7 +2074,7 @@ impl _SessionPanel {
             }
         }
         if _SessionPanel::__classvar_message().is_some() {
-            let mut container = getattr(self, "_v2", ());
+            let mut container = _SessionPanel::__classvar__v2();
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:223:12)
         }
     }

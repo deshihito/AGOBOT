@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_events_sync.py",
  "from": "python",
  "to": "rust",
- "total": 158,
- "full": 135,
+ "total": 157,
+ "full": 134,
  "partial": 16,
  "unsupported": [
   {

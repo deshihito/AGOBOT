@@ -33,9 +33,10 @@ fn __xlate_time_sleep(secs: f64) {
 
 // import time (mapped)
 
-pub fn __data__CACHE() -> &'static HashMap<i64, (String, f64)> {
-    static DATA: std::sync::OnceLock<HashMap<i64, (String, f64)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__CACHE() -> &'static std::sync::Mutex<HashMap<i64, (String, f64)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<i64, (String, f64)>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub const _CACHE_TTL: f64 = 3600.0;
@@ -47,19 +48,23 @@ pub const _CACHE_SWEEP_SIZE: i64 = 8192;
 // UNIMPLEMENTED: function `fallback_name` has unannotated parameter(s): user_id (core/general/user_names.py:27:0)
 
 pub fn _cache_get(user_id: i64) -> Option<String> {
-    let mut entry = __data__CACHE().get(&user_id).cloned();
+    let mut entry = __global__CACHE()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&user_id)
+        .cloned();
     if entry.is_none() {
         return { None };
     }
     let (mut name, mut saved_at) = entry;
     if __xlate_monotonic() - saved_at > _CACHE_TTL {
-        __data__CACHE()
-            .remove(&user_id)
-            .map(|__v| Some(__v))
-            .unwrap_or({
-                let _ = (());
-                None
-            });
+        {
+            let __ga0 = user_id;
+            let __ga1 = ();
+            let mut __g = __global__CACHE().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
         return { None };
     }
     name
@@ -67,9 +72,12 @@ pub fn _cache_get(user_id: i64) -> Option<String> {
 
 pub fn _cache_put(user_id: i64, name: String) {
     if !(name).is_empty() {
-        if ((__data__CACHE()).len() as i64) >= _CACHE_SWEEP_SIZE {
+        if ((__global__CACHE().lock().unwrap().clone()).len() as i64) >= _CACHE_SWEEP_SIZE {
             let mut now = __xlate_monotonic();
-            for key in __data__CACHE()
+            for key in __global__CACHE()
+                .lock()
+                .unwrap()
+                .clone()
                 .iter()
                 .map(|(__k, __v)| (__k.clone(), __v.clone()))
                 .collect::<Vec<_>>()
@@ -84,16 +92,19 @@ pub fn _cache_put(user_id: i64, name: String) {
                 })
                 .collect::<Vec<_>>()
             {
-                __data__CACHE()
-                    .remove(&key)
-                    .map(|__v| Some(__v))
-                    .unwrap_or({
-                        let _ = (());
-                        None
-                    });
+                {
+                    let __ga0 = key;
+                    let __ga1 = ();
+                    let mut __g = __global__CACHE().lock().unwrap();
+                    __g.remove(&__ga0).unwrap_or(__ga1)
+                };
             }
         }
-        __data__CACHE().insert(user_id, (name, __xlate_monotonic()));
+        {
+            let __k = user_id;
+            let __v = (name, __xlate_monotonic());
+            __global__CACHE().lock().unwrap().insert(__k, __v);
+        }
     }
 }
 

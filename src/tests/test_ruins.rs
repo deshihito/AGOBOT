@@ -2578,19 +2578,19 @@ impl DeckTest {
     pub fn test_composition(&mut self) {
         let mut deck = build_deck(0, __XlateRandom::new_seeded(1));
         let mut treasures = deck
-            .into_iter()
-            .filter(|c| c[0 as usize] == "treasure")
-            .map(|c| c)
+            .iter()
+            .filter(|c| (**c).0.as_str() == "treasure")
+            .map(|c| *c)
             .collect::<Vec<_>>();
         let mut hazards = deck
-            .into_iter()
-            .filter(|c| c[0 as usize] == "hazard")
-            .map(|c| c)
+            .iter()
+            .filter(|c| (**c).0.as_str() == "hazard")
+            .map(|c| *c)
             .collect::<Vec<_>>();
         let mut artifacts = deck
-            .into_iter()
-            .filter(|c| c[0 as usize] == "artifact")
-            .map(|c| c)
+            .iter()
+            .filter(|c| (**c).0.as_str() == "artifact")
+            .map(|c| *c)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((treasures).len() as i64) as i128),
@@ -2609,16 +2609,31 @@ impl DeckTest {
         );
         for h in (HAZARDS).iter().cloned() {
             __xlate_assert_eq(
-                __XlatePyVal::Int(
-                    (hazards.into_iter().filter(|c| c[1 as usize] == h).count() as i64) as i128,
-                ),
+                __XlatePyVal::Int((hazards.iter().filter(|c| (c).1 == h).count() as i64) as i128),
                 __XlatePyVal::Int((3) as i128),
                 self.__base.long_message,
                 None,
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (artifacts)
+                    .iter()
+                    .map(|__pyv_2| {
+                        let __pyt_3 = (__pyv_2);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_3.1)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("artifact").to_string()),
+                __XlatePyVal::Int((ARTIFACT_VALUES[0 as usize]) as i128),
+            ])]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2752,7 +2767,7 @@ impl RuinsFlowTest {
             __XlatePyVal::List(
                 (g.path_artifacts)
                     .iter()
-                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                    .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2800,7 +2815,7 @@ impl RuinsFlowTest {
             __XlatePyVal::Set(
                 (g.removed_hazards)
                     .iter()
-                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

@@ -139,8 +139,13 @@ pub use crate::core::support::storage::KVStore;
 
 pub const TRANSLATION_NAMESPACE: &str = "translation_preferences";
 
+pub fn __data__store() -> &'static KVStore {
+    static DATA: std::sync::OnceLock<KVStore> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))
+}
+
 pub async fn ensure_loaded() {
-    (_store.load_all()).await;
+    (__data__store().load_all()).await;
 }
 
 pub fn normalize_source_locale(value: &Value) -> String {
@@ -178,7 +183,7 @@ pub async fn update_translation_settings(
     target_locale: Option<String>,
 ) -> Value {
     let mut key = format!("{}", user_id);
-    let mut current = __get(&_store.load_local(), &key);
+    let mut current = __get(&__data__store().load_local(), &key);
     let mut values = if (current.is_object()) {
         serde_json::to_value(&(current)).unwrap_or(serde_json::Value::Null)
     } else {
@@ -193,7 +198,7 @@ pub async fn update_translation_settings(
     if target_locale.is_some() {
         // UNIMPLEMENTED: assignment target is unsupported (core/general/translation_settings.py:65:8)
     }
-    (_store.set(key, values, true)).await;
+    (__data__store().set(key, values, true)).await;
     values
 }
 
@@ -250,7 +255,6 @@ pub fn main() {
             todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         let mut SOURCE_LOCALE_FLAGS =
             todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-        let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

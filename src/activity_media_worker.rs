@@ -1609,30 +1609,36 @@ pub fn __data__state_lock() -> &'static std::sync::Arc<__XlateRLock> {
     DATA.get_or_init(|| __XlateRLock::new())
 }
 
-pub fn __data__video_locks() -> &'static HashMap<String, std::sync::Arc<__XlateLock>> {
-    static DATA: std::sync::OnceLock<HashMap<String, std::sync::Arc<__XlateLock>>> =
+pub fn __global__video_locks(
+) -> &'static std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>>,
+    > = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn __global__status() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__status() -> &'static HashMap<String, String> {
-    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_access() -> &'static std::sync::Mutex<HashMap<String, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__last_access() -> &'static HashMap<String, f64> {
-    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__used_nonces() -> &'static std::sync::Mutex<HashMap<String, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__used_nonces() -> &'static HashMap<String, f64> {
-    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
-}
-
-pub fn __data__errors() -> &'static HashMap<String, (f64, String)> {
-    static DATA: std::sync::OnceLock<HashMap<String, (f64, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__errors() -> &'static std::sync::Mutex<HashMap<String, (f64, String)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, (f64, String)>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 #[derive(Clone, Debug)]
@@ -1658,10 +1664,12 @@ pub fn _video_lock(video_id: String) -> std::sync::Arc<__XlateLock> {
         __l.acquire();
         __XlateRLockGuard { lock: __l }
     };
-    return __data__video_locks()
-        .entry(video_id)
-        .or_insert(__XlateLock::new())
-        .clone();
+    return {
+        let __ga0 = video_id;
+        let __ga1 = __XlateLock::new();
+        let mut __g = __global__video_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    };
     drop(__lock_0);
 }
 
@@ -1761,7 +1769,10 @@ pub fn _authorized() -> bool {
         __l.acquire();
         __XlateRLockGuard { lock: __l }
     };
-    for (old, expires) in __data__used_nonces()
+    for (old, expires) in __global__used_nonces()
+        .lock()
+        .unwrap()
+        .clone()
         .iter()
         .map(|(__k, __v)| (__k.clone(), __v.clone()))
         .collect::<Vec<_>>()
@@ -1773,10 +1784,19 @@ pub fn _authorized() -> bool {
             // UNIMPLEMENTED: statement Delete is not supported in v1 (activity_media_worker.py:99:16)
         }
     }
-    if __data__used_nonces().contains_key(&nonce) {
+    if __global__used_nonces()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains_key(&nonce)
+    {
         return false;
     }
-    __data__used_nonces().insert(nonce, now + (SIGNATURE_TTL_SECONDS as f64));
+    {
+        let __k = nonce;
+        let __v = now + (SIGNATURE_TTL_SECONDS as f64);
+        __global__used_nonces().lock().unwrap().insert(__k, __v);
+    }
     drop(__lock_5);
     true
 }
@@ -1821,7 +1841,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                 );
                 // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:119:8)
                 let (mut stream_url, mut headers) = _pick_video_source(info);
-                let mut header_value = headers
+                let mut header_value = (headers
                     .as_object()
                     .unwrap()
                     .iter()
@@ -1832,8 +1852,9 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     .filter_map(|__comp_item| {
                         let (key, value) = __comp_item.clone();
                         Some(format!("{}: {}\r\n", key, __str_of(&value)))
-                    })
-                    .join("");
+                    }))
+                .collect::<Vec<_>>()
+                .join("");
                 let mut command = vec![
                     "ffmpeg".to_string(),
                     "-hide_banner".to_string(),
@@ -1929,7 +1950,11 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     __l.acquire();
                     __XlateRLockGuard { lock: __l }
                 };
-                __data__status().insert(video_id, "ready".to_string());
+                {
+                    let __k = video_id;
+                    let __v = "ready".to_string();
+                    __global__status().lock().unwrap().insert(__k, __v);
+                }
                 drop(__lock_10);
                 None
             }));
@@ -1965,8 +1990,16 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                                     __l.acquire();
                                     __XlateRLockGuard { lock: __l }
                                 };
-                                __data__status().insert(video_id, "error".to_string());
-                                __data__errors().insert(video_id, (__xlate_monotonic(), detail));
+                                {
+                                    let __k = video_id;
+                                    let __v = "error".to_string();
+                                    __global__status().lock().unwrap().insert(__k, __v);
+                                }
+                                {
+                                    let __k = video_id;
+                                    let __v = (__xlate_monotonic(), detail);
+                                    __global__errors().lock().unwrap().insert(__k, __v);
+                                }
                                 drop(__lock_12);
                                 None
                             },
@@ -2011,42 +2044,49 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         __l.acquire();
         __XlateLockGuard { lock: __l }
     };
-    __data__last_access().insert(
-        video_id,
-        std::time::SystemTime::now()
+    {
+        let __k = video_id;
+        let __v = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs_f64(),
-    );
+            .as_secs_f64();
+        __global__last_access().lock().unwrap().insert(__k, __v);
+    }
     let __lock_14 = {
         let __l = (__data__state_lock()).clone();
         __l.acquire();
         __XlateRLockGuard { lock: __l }
     };
-    let mut status = __data__status().get(&video_id).cloned();
+    let mut status = __global__status()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&video_id)
+        .cloned();
     let mut process = __get(&_processes, &video_id);
     if status == "error" {
-        let (mut failed_at, mut detail) = __data__errors()
+        let (mut failed_at, mut detail) = __global__errors()
+            .lock()
+            .unwrap()
+            .clone()
             .get(&video_id)
             .cloned()
             .unwrap_or((0.0, ("unknown error").to_string()));
         if __xlate_monotonic() - failed_at < (ERROR_COOLDOWN_SECONDS as f64) {
             __xlate_raise("HlsFailed|RuntimeError|Exception", format!("{}", detail));
         }
-        __data__status()
-            .remove(&video_id)
-            .map(|__v| Some(__v))
-            .unwrap_or({
-                let _ = (());
-                None
-            });
-        __data__errors()
-            .remove(&video_id)
-            .map(|__v| Some(__v))
-            .unwrap_or({
-                let _ = (());
-                None
-            });
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__status().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__errors().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
         status = {
             let _ = (());
             None
@@ -2072,13 +2112,12 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         if process.is_some() && process.poll().is_none() {
             process.terminate();
         }
-        __data__status()
-            .remove(&video_id)
-            .map(|__v| Some(__v))
-            .unwrap_or({
-                let _ = (());
-                None
-            });
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__status().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
         (_processes)
             .as_object_mut()
             .unwrap()
@@ -2110,7 +2149,11 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
                 }
             };
         }
-        __data__status().insert(video_id, "processing".to_string());
+        {
+            let __k = video_id;
+            let __v = "processing".to_string();
+            __global__status().lock().unwrap().insert(__k, __v);
+        }
         threading.Thread().start();
     }
     drop(__lock_14);
@@ -2146,7 +2189,10 @@ pub fn _cleanup_worker() {
             .collect::<Vec<_>>()
         {
             if now
-                - __data__last_access()
+                - __global__last_access()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get(&video_id)
                     .cloned()
                     .unwrap_or(((0) as f64))
@@ -2162,20 +2208,18 @@ pub fn _cleanup_worker() {
                 .unwrap()
                 .shift_remove(&video_id)
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
-            __data__status()
-                .remove(&video_id)
-                .map(|__v| Some(__v))
-                .unwrap_or({
-                    let _ = (());
-                    None
-                });
-            __data__errors()
-                .remove(&video_id)
-                .map(|__v| Some(__v))
-                .unwrap_or({
-                    let _ = (());
-                    None
-                });
+            {
+                let __ga0 = video_id;
+                let __ga1 = ();
+                let mut __g = __global__status().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
+            {
+                let __ga0 = video_id;
+                let __ga1 = ();
+                let mut __g = __global__errors().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
         }
         drop(__lock_15);
         if CACHE_DIR.exists() {

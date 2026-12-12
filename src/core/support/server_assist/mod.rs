@@ -468,7 +468,10 @@ pub fn register_persistent_views(cog: &Value, failure_log: String, view_factorie
             .unwrap_or(serde_json::to_value(&(())).unwrap());
         ()
     };
-    if !(callable(add_view)) {
+    if !({
+        let _ = &add_view;
+        false
+    }) {
         return;
     }
     for factory in view_factories {

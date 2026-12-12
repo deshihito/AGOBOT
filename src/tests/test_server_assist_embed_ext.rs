@@ -2640,12 +2640,13 @@ impl ParseExtraTest {
         );
     }
     pub fn test_fields_capped(&mut self) {
-        let mut text = (0..30)
+        let mut text = ((0..30)
             .collect::<Vec<i64>>()
             .iter()
             .cloned()
-            .map(|i| format!("F: h{} | v{}", i, i))
-            .join("\n");
+            .map(|i| format!("F: h{} | v{}", i, i)))
+        .collect::<Vec<_>>()
+        .join("\n");
         __xlate_assert_eq(__XlatePyVal::Int(((__len(&(crate::core::support::server_assist::features::embedbuilder::parse_extra_lines(text)).get("fields").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields"))).clone()))) as i128), __XlatePyVal::Int(((crate::core::support::server_assist::features::embedbuilder::MAX_FIELDS)) as i128), self.__base.long_message, None);
     }
 }

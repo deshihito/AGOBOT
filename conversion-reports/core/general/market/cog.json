@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 95,
- "full": 73,
+ "full": 74,
  "partial": 10,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view"
-  },
-  {
-   "src": "core/general/market/cog.py:38:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "core/general/market/cog.py:74:0",

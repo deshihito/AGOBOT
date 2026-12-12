@@ -2,9 +2,9 @@
  "source": "tests/test_shortcut_params.py",
  "from": "python",
  "to": "rust",
- "total": 579,
- "full": 512,
- "partial": 26,
+ "total": 603,
+ "full": 525,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",
@@ -103,16 +103,16 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_shortcut_params.py:203:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_message` has unannotated parameter(s): user_id"
+   "src": "tests/test_shortcut_params.py:206:50",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_shortcut_params.py:213:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cog` has unannotated parameter(s): cogs_by_name"
+   "src": "tests/test_shortcut_params.py:218:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_shortcut_params.py:223:58",
@@ -273,10 +273,76 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_shortcut_params.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_shortcut_params.py:37:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:203:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_message` inferred from same-module call sites/defaults: user_id: i64"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:203:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:204:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:205:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:206:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:207:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:213:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: cogs_by_name: HashMap<String, __XlateNamespace>"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:213:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `GeneralCog`"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:214:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:215:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_shortcut_params.py:223:14",

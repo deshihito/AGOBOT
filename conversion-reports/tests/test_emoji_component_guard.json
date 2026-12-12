@@ -22,7 +22,7 @@
    "src": "tests/test_emoji_component_guard.py:52:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_value_uses_emoji` has unannotated parameter(s): node, emoji_names"
+   "reason": "function `_value_uses_emoji` has unannotated parameter(s): node"
   },
   {
    "src": "tests/test_emoji_component_guard.py:63:0",

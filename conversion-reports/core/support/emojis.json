@@ -3,10 +3,29 @@
  "from": "python",
  "to": "rust",
  "total": 106,
- "full": 106,
- "partial": 0,
+ "full": 103,
+ "partial": 3,
  "unsupported": [],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/emojis.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `POYOPOYO` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/emojis.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `AGO_COIN` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/emojis.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PREMIUM_AGO_TICKET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

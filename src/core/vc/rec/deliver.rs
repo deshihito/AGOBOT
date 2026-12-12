@@ -993,7 +993,6 @@ pub use crate::core::vc::rec::common::*;
 pub use crate::core::vc::rec::common::CHANNELS;
 pub use crate::core::vc::rec::common::SAMPLE_RATE;
 pub use crate::core::vc::rec::common::SAMPLE_WIDTH;
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): MIN_SAVE_BYTES (core/vc/rec/deliver.py:27:0)
 
 // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (core/vc/rec/deliver.py:28:0)
 
@@ -1041,7 +1040,7 @@ impl DeliverMixin {
                 .get(&label)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", label)))
                 .clone();
-            if ((pcm).len() as i64) < MIN_SAVE_BYTES {
+            if ((pcm).len() as i64) < crate::core::vc::rec::common::__data_MIN_SAVE_BYTES() {
                 continue;
             }
             let (mut data, mut ext) = (self.encode(pcm)).await;

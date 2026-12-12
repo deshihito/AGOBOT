@@ -2230,7 +2230,7 @@ pub use crate::core::support::common::*;
 
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 
-// UNIMPLEMENTED: function `get_honeypot_settings` has unannotated parameter(s): store (core/support/honeypot.py:9:0)
+// UNIMPLEMENTED: function get_honeypot_settings: return type annotation has no Rust equivalent in v1 (core/support/honeypot.py:9:0)
 
 #[derive(Clone)]
 pub struct HoneypotPanelView {

@@ -795,6 +795,69 @@ fn __xlate_expandvars(__p: &str) -> String {
     }
     __out
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2556,7 +2619,17 @@ impl FakeKV {
     }
 }
 
-// UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): guild_id, name, member_count (tests/test_guild_history.py:33:0)
+pub fn fake_guild(guild_id: i64, name: String, member_count: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(guild_id)).unwrap()),
+        ("name".to_string(), serde_json::to_value(&(name)).unwrap()),
+        (
+            "member_count".to_string(),
+            serde_json::to_value(&(member_count)).unwrap(),
+        ),
+        ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+    ])
+}
 
 pub struct GuildHistoryTest {
     pub __base: __XlateTestCase,
@@ -2657,7 +2730,11 @@ impl GuildHistoryTest {
     pub async fn test_record_event_appends_joined(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record_event(fake_guild(123, "テスト鯖", 7), "joined".to_string())).await;
+        (registry.record_event(
+            fake_guild(123, "テスト鯖".to_string(), 7),
+            "joined".to_string(),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((history.set_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2720,7 +2797,11 @@ impl GuildHistoryTest {
     pub async fn test_record_event_removed_keeps_history(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record_event(fake_guild(123, "サーバー", 42), "removed".to_string())).await;
+        (registry.record_event(
+            fake_guild(123, "サーバー".to_string(), 42),
+            "removed".to_string(),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((history.set_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2747,7 +2828,11 @@ impl GuildHistoryTest {
     pub async fn test_record_event_ignores_unknown_event(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record_event(fake_guild(123, "サーバー", 42), "exploded".to_string())).await;
+        (registry.record_event(
+            fake_guild(123, "サーバー".to_string(), 42),
+            "exploded".to_string(),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (history.set_calls)
@@ -2763,7 +2848,7 @@ impl GuildHistoryTest {
     pub async fn test_snapshot_record_does_not_write_history(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record(fake_guild(123, "サーバー", 42))).await;
+        (registry.record(fake_guild(123, "サーバー".to_string(), 42))).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (history.set_calls)

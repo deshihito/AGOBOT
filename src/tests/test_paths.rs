@@ -2107,12 +2107,12 @@ impl PathsBaseTest {
     }
     pub fn test_constants_exist(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((paths.DEFAULT_FONT_PATH.is_file())),
+            __XlatePyVal::Bool((crate::core::paths::__data_DEFAULT_FONT_PATH().is_file())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((paths.FONTS_DIR.is_dir())),
+            __XlatePyVal::Bool((crate::core::paths::__data_FONTS_DIR().is_dir())),
             self.__base.long_message,
             None,
         );
@@ -2304,8 +2304,16 @@ impl MigratedModulesTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Path((miq._MIQ_ASSET_FONTS).display().to_string()),
-            __XlatePyVal::Path((paths.FONTS_DIR).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::general::miq::miq::__data__MIQ_ASSET_FONTS())
+                    .display()
+                    .to_string(),
+            ),
+            __XlatePyVal::Path(
+                (crate::core::paths::__data_FONTS_DIR())
+                    .display()
+                    .to_string(),
+            ),
             self.__base.long_message,
             None,
         );

@@ -142,7 +142,7 @@
    "src": "core/general/weather/render.py:194:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_temp_line` has unannotated parameter(s): draw, day, font"
+   "reason": "function `_draw_temp_line` has unannotated parameter(s): day, font"
   },
   {
    "src": "core/general/weather/render.py:201:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_guild_registry.py",
  "from": "python",
  "to": "rust",
- "total": 320,
- "full": 301,
- "partial": 14,
+ "total": 385,
+ "full": 355,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_guild_registry.py:22:4",
@@ -23,18 +23,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `delete` has unannotated parameter `key`"
-  },
-  {
-   "src": "tests/test_guild_registry.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_guild` has unannotated parameter(s): guild_id, name, member_count"
-  },
-  {
-   "src": "tests/test_guild_registry.py:43:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `rich_guild` has unannotated parameter(s): guild_id"
   }
  ],
  "partial_notes": [
@@ -63,10 +51,88 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_guild_registry.py:34:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_guild` inferred from same-module call sites/defaults: guild_id: i64, name: String, member_count: i64"
+  },
+  {
+   "src": "tests/test_guild_registry.py:34:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_guild` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_guild_registry.py:35:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_guild_registry.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_guild_registry.py:43:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `rich_guild` inferred from same-module call sites/defaults: guild_id: i64"
+  },
+  {
+   "src": "tests/test_guild_registry.py:43:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `rich_guild` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_guild_registry.py:44:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:45:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:46:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:47:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:48:9",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:49:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:50:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_guild_registry.py:51:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_guild_registry.py:84:25",

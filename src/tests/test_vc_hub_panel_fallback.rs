@@ -1964,6 +1964,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_vc_hub_panel_fallback.py:12:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_vc_hub_panel_fallback.py:22:0)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_vc_hub_panel_fallback.py:23:0)
@@ -1980,7 +1995,7 @@ impl _Resp {
     pub const reason: &'static str = "Not Found";
 }
 
-// UNIMPLEMENTED: function `not_found` has unannotated parameter(s): code (tests/test_vc_hub_panel_fallback.py:33:0)
+// UNIMPLEMENTED: return type of `not_found` cannot be determined uniquely from its return statements (tests/test_vc_hub_panel_fallback.py:33:0)
 
 // UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): defer_side_effect (tests/test_vc_hub_panel_fallback.py:37:0)
 
@@ -1989,19 +2004,10 @@ impl _Resp {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

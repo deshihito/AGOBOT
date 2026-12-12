@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 185,
- "full": 166,
- "partial": 11,
+ "full": 159,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/game/rta/common.py:23:0",
@@ -99,16 +99,58 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/rta/common.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/rta/common.py:50:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `COOLDOWN` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/rta/common.py:50:11",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "core/game/rta/common.py:70:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `STALE_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/rta/common.py:72:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PERMANENT_HTTP_STATUS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/rta/common.py:72:24",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/rta/common.py:82:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ACTION_CHOICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/rta/common.py:88:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `EVENT_TYPE_CHOICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/rta/common.py:114:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `LEADERBOARD_SCOPE_CHOICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/rta/common.py:113:20",

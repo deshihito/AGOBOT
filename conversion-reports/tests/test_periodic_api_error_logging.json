@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 256,
- "full": 216,
- "partial": 6,
+ "full": 214,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_periodic_api_error_logging.py:12:0",
@@ -223,6 +223,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_periodic_api_error_logging.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CONN_ERROR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_periodic_api_error_logging.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `OTHER_API_ERROR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:88:14",

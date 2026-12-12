@@ -2,9 +2,9 @@
  "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total": 359,
- "full": 302,
- "partial": 16,
+ "total": 366,
+ "full": 306,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_memory_footprint.py:18:0",
@@ -139,12 +139,6 @@
    "reason": "method `fetch_member` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_memory_footprint.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_member` has unannotated parameter(s): uid"
-  },
-  {
    "src": "tests/test_memory_footprint.py:96:23",
    "node": "Call",
    "rule": null,
@@ -223,12 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_memory_footprint.py:136:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_async_value` has unannotated parameter(s): value"
-  },
-  {
    "src": "tests/test_memory_footprint.py:176:8",
    "node": "With",
    "rule": "py-with",
@@ -291,10 +279,40 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tests/test_memory_footprint.py:89:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_member` inferred from same-module call sites/defaults: uid: i64"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:89:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_member` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:90:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_memory_footprint.py:114:16",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:136:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_async_value` inferred from same-module call sites/defaults: value: __XlateNamespace"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:136:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_async_value` inferred as `__XlateNamespace`"
   },
   {
    "src": "tests/test_memory_footprint.py:145:4",

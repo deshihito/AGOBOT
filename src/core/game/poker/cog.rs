@@ -1271,7 +1271,6 @@ impl std::fmt::Display for __XlateInteraction {
 // project import `config` resolved via crate::
 
 pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/game/poker/cog.py:38:0)
 
 // project import `core.game.hub` resolved via crate::
 
@@ -1739,7 +1738,7 @@ impl PokerTable {
     }
 }
 
-// UNIMPLEMENTED: function `_panel_button` has unannotated parameter(s): label, style, callback (core/game/poker/cog.py:356:0)
+// UNIMPLEMENTED: function `_panel_button` has unannotated parameter(s): style, callback (core/game/poker/cog.py:356:0)
 
 // UNIMPLEMENTED: class BuyInSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/poker/cog.py:362:0)
 
@@ -1755,7 +1754,7 @@ impl PokerTable {
 
 // UNIMPLEMENTED: class ContinuePanel: inheritance from GamePanelView is not supported in v1 (core/game/poker/cog.py:514:0)
 
-// UNIMPLEMENTED: function `_round_signature` has unannotated parameter(s): r (core/game/poker/cog.py:558:0)
+// UNIMPLEMENTED: return type of `_round_signature` cannot be determined uniquely from its return statements (core/game/poker/cog.py:558:0)
 
 #[derive(Clone)]
 pub struct Poker {

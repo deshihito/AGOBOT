@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1098,
- "full": 970,
- "partial": 83,
+ "total": 1136,
+ "full": 1007,
+ "partial": 84,
  "unsupported": [
   {
    "src": "core/general/ai/ai_latex.py:121:43",
@@ -187,10 +187,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_latex.py:319:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_resolve` has unannotated parameter(s): formula"
+   "src": "core/general/ai/ai_latex.py:327:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/general/ai/ai_latex.py:345:4",
@@ -637,6 +637,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:319:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_resolve` inferred from same-module call sites/defaults: formula: String"
   },
   {
    "src": "core/general/ai/ai_latex.py:346:4",

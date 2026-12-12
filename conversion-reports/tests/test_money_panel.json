@@ -2,9 +2,9 @@
  "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total": 658,
- "full": 534,
- "partial": 63,
+ "total": 845,
+ "full": 700,
+ "partial": 80,
  "unsupported": [
   {
    "src": "tests/test_money_panel.py:20:0",
@@ -73,16 +73,40 @@
    "reason": "method `send_modal` has unannotated parameter `modal`"
   },
   {
-   "src": "tests/test_money_panel.py:119:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_build` has unannotated parameter(s): wallet"
+   "src": "tests/test_money_panel.py:130:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_money_panel.py:155:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_seed` has unannotated parameter(s): env"
+   "src": "tests/test_money_panel.py:156:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_buy` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:157:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:158:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:159:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_machine` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:160:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_tickets` has no rule"
   },
   {
    "src": "tests/test_money_panel.py:165:11",
@@ -451,6 +475,30 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_money_panel.py:119:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_build` inferred from same-module call sites/defaults: wallet: _FakeWallet"
+  },
+  {
+   "src": "tests/test_money_panel.py:119:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_build` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_money_panel.py:148:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_money_panel.py:155:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_seed` inferred from same-module call sites/defaults: env: __XlateNamespace"
   },
   {
    "src": "tests/test_money_panel.py:164:4",

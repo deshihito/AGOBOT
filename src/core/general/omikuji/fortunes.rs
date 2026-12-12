@@ -2090,7 +2090,22 @@ impl Fortune {
     // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): raw (core/general/omikuji/fortunes.py:358:4)
 }
 
-// UNIMPLEMENTED: function `_weighted_pick` has unannotated parameter(s): options, weights (core/general/omikuji/fortunes.py:374:0)
+pub fn _weighted_pick(rng: __XlateRandom, options: Vec<String>, weights: Vec<i64>) -> String {
+    let mut roll = rng.randint(1, weights.iter().cloned().sum::<i64>());
+    let mut cumulative = 0;
+    for (option, weight) in options
+        .iter()
+        .zip(weights.iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
+    {
+        cumulative += weight;
+        if roll <= cumulative {
+            return option;
+        }
+    }
+    __xlate_index(&options, -1 as i64)
+}
 
 pub fn pick_format(rng: __XlateRandom) -> String {
     _weighted_pick(rng, __data_FORMATS(), __data_FORMAT_WEIGHTS())

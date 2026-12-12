@@ -671,7 +671,7 @@ pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/market/cog.py:37:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/general/market/cog.py:38:0)
+// project import `cogs.general` resolved via crate::
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

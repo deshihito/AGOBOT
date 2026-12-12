@@ -2382,11 +2382,29 @@ impl RankingButtonTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.saved = Some(serde_json::to_value(&(party_ranking._shared)).unwrap());
-        party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+        self.saved = Some(
+            serde_json::to_value(
+                &(crate::core::game::hub::party_ranking::__global__shared()
+                    .lock()
+                    .unwrap()
+                    .clone()),
+            )
+            .unwrap(),
+        );
+        {
+            let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub async fn asyncTearDown(&mut self) {
-        party_ranking._shared = self.saved;
+        {
+            let __v = self.saved;
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub async fn test_ranking_embed(&mut self) {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

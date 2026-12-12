@@ -2,9 +2,9 @@
  "source": "tests/test_safety_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 731,
- "full": 651,
- "partial": 63,
+ "total": 759,
+ "full": 678,
+ "partial": 65,
  "unsupported": [
   {
    "src": "tests/test_safety_gambling.py:23:0",
@@ -40,7 +40,7 @@
    "src": "tests/test_safety_gambling.py:83:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with"
+   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, create_with"
   },
   {
    "src": "tests/test_safety_gambling.py:96:4",
@@ -52,13 +52,7 @@
    "src": "tests/test_safety_gambling.py:100:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_cog` has unannotated parameter(s): wallet, rng, cards"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:114:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_playing_duel` has unannotated parameter(s): wallet"
+   "reason": "function `_cog` has unannotated parameter(s): wallet"
   },
   {
    "src": "tests/test_safety_gambling.py:130:12",
@@ -169,6 +163,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:114:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_playing_duel` inferred from same-module call sites/defaults: wallet: _FakeWallet"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:114:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_playing_duel` inferred as `(GamblingCog, GamblingStore)`"
   },
   {
    "src": "tests/test_safety_gambling.py:128:8",

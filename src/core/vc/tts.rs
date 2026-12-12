@@ -1410,7 +1410,7 @@ pub fn __data_TTS_ENGINES() -> &'static (String, String) {
 
 pub fn __data_TTS_SARASHINA_DEFAULT_VOICE() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| sarashina_ai.DEFAULT_VOICE)
+    DATA.get_or_init(|| crate::core::general::ai::sarashina::__data_DEFAULT_VOICE())
 }
 
 #[derive(Clone, Debug)]
@@ -1496,11 +1496,10 @@ pub fn resolve_sarashina_voice(value: String) -> String {
             format!("{}", "Sarashina の声の名前を入力してください。"),
         );
     }
-    if sarashina_ai.VOICES.contains(&(value)) {
+    if crate::core::general::ai::sarashina::__data_VOICES().contains(&(value)) {
         return value;
     }
-    let mut matches = sarashina_ai
-        .VOICES
+    let mut matches = crate::core::general::ai::sarashina::__data_VOICES()
         .iter()
         .filter(|name| **name.contains(&value))
         .map(|name| *name)
@@ -1517,11 +1516,12 @@ pub fn resolve_sarashina_voice(value: String) -> String {
     if ((matches).len() as i64) == 1 {
         return __xlate_index(&matches, 0 as i64);
     }
-    let mut listing = __xlate_slice_vec(&matches, None, Some(25 as i64), None)
+    let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None)
         .iter()
         .cloned()
-        .map(|name| format!("`{}`", name))
-        .join(", ");
+        .map(|name| format!("`{}`", name)))
+    .collect::<Vec<_>>()
+    .join(", ");
     let mut more = if ((matches).len() as i64) > 25 {
         format!(" …ほか {} 件", ((matches).len() as i64) - 25)
     } else {

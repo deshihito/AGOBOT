@@ -769,9 +769,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.general")))
 }
 
-pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
-    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_FAILED_FEATURES() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub use crate::core::general::wallet::cog::coin_embed;
@@ -781,7 +782,7 @@ pub use crate::core::general::wallet::cog::COIN_COLOR;
 pub use crate::core::general::wallet::cog::COIN_FILENAME;
 pub use crate::core::general::wallet::cog::COIN_SETTER_USER_ID;
 pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
-// UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH (cogs/general.py:72:0)
+// UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, COIN_PATH (cogs/general.py:72:0)
 
 pub use crate::core::general::entry::*;
 

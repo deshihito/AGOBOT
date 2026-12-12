@@ -2185,7 +2185,18 @@ impl CleanTextTests {
     }
 }
 
-// UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_karaoke.py:51:0)
+pub fn _view_text(view: &Value) -> String {
+    let mut out = vec![];
+    // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_karaoke.py:55:4)
+    for top in view
+        .get("children")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+    {
+        walk(top);
+    }
+    out.join("\n")
+}
 
 #[derive(Debug)]
 pub struct _FakeResponder {
@@ -2223,7 +2234,7 @@ impl _FakeResponder {
     pub async fn defer(&mut self) {}
 }
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): sessions (tests/test_karaoke.py:84:0)
+// UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_karaoke.py:84:0)
 
 // UNIMPLEMENTED: function `_fake_sink` has unannotated parameter(s): user_buffers (tests/test_karaoke.py:93:0)
 
@@ -2324,7 +2335,7 @@ impl KaraokeImplDispatchTests {
         __errs
     }
     pub async fn test_stop_without_session_warns(&mut self) {
-        let mut cog = _cog(());
+        let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "stop")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2342,13 +2353,13 @@ impl KaraokeImplDispatchTests {
         );
     }
     pub async fn test_unknown_action_shows_help(&mut self) {
-        let mut cog = _cog(());
+        let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "help")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_start_without_lyrics_warns(&mut self) {
-        let mut cog = _cog(());
+        let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "start")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2357,7 +2368,7 @@ impl KaraokeImplDispatchTests {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_score_without_session_warns(&mut self) {
-        let mut cog = _cog(());
+        let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "score")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

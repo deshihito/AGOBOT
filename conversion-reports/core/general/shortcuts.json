@@ -16,7 +16,7 @@
    "src": "core/general/shortcuts.py:8:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `shortcut_vc_params` has unannotated parameter(s): params"
+   "reason": "function shortcut_vc_params: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/shortcuts.py:28:0",
@@ -82,7 +82,7 @@
    "src": "core/general/shortcuts.py:295:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `begin_shortcut_registration` has unannotated parameter(s): interaction, panel"
+   "reason": "function `begin_shortcut_registration` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/shortcuts.py:329:4",

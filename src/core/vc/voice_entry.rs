@@ -1136,9 +1136,9 @@ pub use crate::core::vc::common::COGS;
 pub use crate::core::vc::common::GVC_ROOM_FORMS;
 pub use crate::core::vc::common::LAZY_EXTENSIONS;
 pub use crate::core::vc::common::VOICE_GENRES;
-// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): CONNECTION_ACTIONS, STUDIO_FEATURES, STUDIO_ACTIONS, EFFECT_ACTIONS, COMMUNITY_NETWORKS, COMMUNITY_ACTIONS, VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS (core/vc/voice_entry.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS (core/vc/voice_entry.py:30:0)
 
-// UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): logger, VoiceHub, VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal (core/vc/voice_entry.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): VoiceHub, VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal (core/vc/voice_entry.py:31:0)
 
 pub use crate::core::vc::trigger::_encodec_compress;
 pub use crate::core::vc::trigger::_encodec_decompress;
@@ -1150,7 +1150,7 @@ pub use crate::core::vc::trigger::VOICE_TRIGGER_BANDWIDTH;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_PER_GUILD;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_SECONDS;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
+// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
 
 pub use crate::core::vc::tts::_tempo_filters;
 pub use crate::core::vc::tts::build_tts_filters;
@@ -1164,7 +1164,12 @@ pub use crate::core::vc::tts::TTS_IGNORE_PREFIXES;
 pub use crate::core::vc::tts::TTS_MAX_CHARS;
 pub use crate::core::vc::tts::TTS_QUEUE_MAX;
 pub use crate::core::vc::tts::TTS_SPEED_RANGE;
-// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal (core/vc/voice_entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal (core/vc/voice_entry.py:33:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voice")))
+}
 
 pub async fn setup(bot: __XlateBot) {
     {
@@ -1181,19 +1186,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

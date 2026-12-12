@@ -2017,7 +2017,12 @@ pub use crate::tests::game_fakes::FakeGuild;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: function `player` has unannotated parameter(s): uid (tests/test_ranking_jinrou.py:9:0)
+pub fn player(uid: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![(
+        "id".to_string(),
+        serde_json::to_value(&(uid)).unwrap(),
+    )])
+}
 
 pub struct JinrouRankingTest {
     pub __base: __XlateTestCase,
@@ -2144,8 +2149,21 @@ impl JinrouRankingTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.saved = Some(serde_json::to_value(&(party_ranking._shared)).unwrap());
-        party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+        self.saved = Some(
+            serde_json::to_value(
+                &(crate::core::game::hub::party_ranking::__global__shared()
+                    .lock()
+                    .unwrap()
+                    .clone()),
+            )
+            .unwrap(),
+        );
+        {
+            let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
         let mut guild = FakeGuild::new(8);
         let mut roles = HashMap::from([
             (1, ("村人").to_string()),
@@ -2210,7 +2228,12 @@ impl JinrouRankingTest {
             Some(serde_json::to_value(&(jinrou.JinrouCog.__new__(jinrou.JinrouCog))).unwrap());
     }
     pub async fn asyncTearDown(&mut self) {
-        party_ranking._shared = self.saved;
+        {
+            let __v = self.saved;
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     // UNIMPLEMENTED: return type of `top` cannot be determined uniquely from its return statements (tests/test_ranking_jinrou.py:27:4)
     pub async fn test_village_win_whole_team(&mut self) {

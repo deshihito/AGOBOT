@@ -3496,7 +3496,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog (tests/test_items.py:27:0)
 
-// UNIMPLEMENTED: function `_store` has unannotated parameter(s): rng (tests/test_items.py:30:0)
+// UNIMPLEMENTED: function _store: return type annotation has no Rust equivalent in v1 (tests/test_items.py:30:0)
 
 pub struct DefinitionTest {
     pub __base: __XlateTestCase,
@@ -3786,7 +3786,7 @@ impl DefinitionTest {
         };
     }
     pub fn test_box_tables_are_consistent(&mut self) {
-        for row in items.BOX_DROPS {
+        for row in crate::core::general::items::items::__data_BOX_DROPS() {
             __xlate_assert_cmp(
                 __xlate_py_from_json(
                     &((row)
@@ -3837,7 +3837,7 @@ impl DefinitionTest {
                             .clone()),
                     ),
                     __XlatePyVal::Set(
-                        (items.BOX_NEVER_DROP)
+                        (crate::core::general::items::items::__data_BOX_NEVER_DROP())
                             .iter()
                             .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                             .collect(),
@@ -3950,7 +3950,7 @@ impl StoreTest {
     pub fn test_add_remove_and_counts(&mut self) {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
-        let mut store = _store(tmp, ());
+        let mut store = _store(tmp, { None });
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (store.add("1".to_string(), "scrap".to_string(), 3, (), { None })) as i128,
@@ -4012,7 +4012,7 @@ impl StoreTest {
     pub fn test_remove_insufficient_changes_nothing(&mut self) {
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_9.name();
-        let mut store = _store(tmp, ());
+        let mut store = _store(tmp, { None });
         store.add("1".to_string(), "metal_piece".to_string(), 1, (), { None });
         let __ut_res_10 = __xlate_catch(|| {
             store.remove("1".to_string(), "metal_piece".to_string(), 2, { None });
@@ -4049,8 +4049,17 @@ impl StoreTest {
     pub fn test_expired_entries_are_purged_lazily(&mut self) {
         let __td_12 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_12.name();
-        let mut store = _store(tmp, ());
-        let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(items.JST));
+        let mut store = _store(tmp, { None });
+        let mut now = __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        );
         store.add(
             "1".to_string(),
             "scrap".to_string(),
@@ -4102,8 +4111,17 @@ impl StoreTest {
     pub fn test_use_item_activates_effect_and_consumes(&mut self) {
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
-        let mut store = _store(tmp, ());
-        let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(items.JST));
+        let mut store = _store(tmp, { None });
+        let mut now = __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        );
         let __ut_res_18 = __xlate_catch(|| {
             store.use_item("1".to_string(), "fee_pass".to_string(), Some(now));
         });
@@ -4200,13 +4218,22 @@ impl StoreTest {
     pub fn test_persistence_roundtrip(&mut self) {
         let __td_22 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_22.name();
-        let mut store = _store(tmp, ());
-        let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(items.JST));
+        let mut store = _store(tmp, { None });
+        let mut now = __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        );
         store.add("7".to_string(), "gold_scrap".to_string(), 2, (), { None });
         store.add("7".to_string(), "fee_pass".to_string(), 1, (), { None });
         store.use_item("7".to_string(), "fee_pass".to_string(), Some(now));
         store.flush();
-        let mut loaded = _store(tmp, ());
+        let mut loaded = _store(tmp, { None });
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (loaded.count("7".to_string(), "gold_scrap".to_string(), Some(now))) as i128,
@@ -4323,7 +4350,7 @@ impl ShopFlowTest {
         balances: HashMap<String, i64>,
     ) -> (ItemsCog, _FakeWallet, ItemStore) {
         let mut wallet = _FakeWallet::new(balances);
-        let mut store = _store(tmp, ());
+        let mut store = _store(tmp, { None });
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -4537,7 +4564,7 @@ impl FeePassMarketTest {
     pub fn test_fee_pass_halves_market_fee(&mut self) {
         let __td_27 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_27.name();
-        let mut item_store = _store(tmp, ());
+        let mut item_store = _store(tmp, { None });
         let mut market_store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -4669,7 +4696,7 @@ impl BoxTest {
     pub fn test_open_boxes_respects_never_drop_and_consumes(&mut self) {
         let __td_28 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_28.name();
-        let mut store = _store(tmp, __XlateRandom::new_seeded(1234));
+        let mut store = _store(tmp, Some(__XlateRandom::new_seeded(1234)));
         store.add("1".to_string(), "treasure_box".to_string(), 30, (), {
             None
         });
@@ -4716,7 +4743,7 @@ impl BoxTest {
             __xlate_assert_not_in(
                 __XlatePyVal::Str((item_id).to_string()),
                 __XlatePyVal::Set(
-                    (items.BOX_NEVER_DROP)
+                    (crate::core::general::items::items::__data_BOX_NEVER_DROP())
                         .iter()
                         .map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string()))
                         .collect(),
@@ -4771,7 +4798,7 @@ impl BoxTest {
         for _ in 0..2 {
             let __td_32 = __XlateTempDir::new(None, None, None, false, true);
             let tmp = __td_32.name();
-            let mut store = _store(tmp, __XlateRandom::new_seeded(99));
+            let mut store = _store(tmp, Some(__XlateRandom::new_seeded(99)));
             store.add("1".to_string(), "treasure_box".to_string(), 10, (), {
                 None
             });
@@ -4785,7 +4812,7 @@ impl BoxTest {
     pub fn test_rolls_never_yield_box_itself(&mut self) {
         let __td_33 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_33.name();
-        let mut store = _store(tmp, __XlateRandom::new_seeded(5));
+        let mut store = _store(tmp, Some(__XlateRandom::new_seeded(5)));
         for _ in 0..500 {
             let mut rolled = store.roll_box({ None });
             __xlate_assert_not_in(

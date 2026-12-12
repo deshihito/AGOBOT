@@ -2,15 +2,15 @@
  "source": "tests/test_meme.py",
  "from": "python",
  "to": "rust",
- "total": 435,
- "full": 376,
+ "total": 433,
+ "full": 374,
  "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_meme.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_image_bytes` has unannotated parameter(s): size, color"
+   "reason": "function `_image_bytes` has unannotated parameter(s): color"
   },
   {
    "src": "tests/test_meme.py:47:14",

@@ -258,7 +258,6 @@ impl __XlateLogger {
 
 pub use crate::core::support::command_control::RateCounter;
 pub use crate::core::support::command_control::RATE_MAX_COUNT;
-// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS (core/support/bot_control.py:31:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -266,6 +265,11 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 pub const BOT_CONTROL_SECTION: &str = "bot_control";
+
+pub fn __data__counter() -> &'static RateCounter {
+    static DATA: std::sync::OnceLock<RateCounter> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))
+}
 
 pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
     if !(rule.is_object()) {
@@ -277,7 +281,8 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
         (1 <= __cmp_0) && (__cmp_0 <= RATE_MAX_COUNT)
     } && {
         let __cmp_1 = window;
-        (1 <= __cmp_1) && (__cmp_1 <= RATE_MAX_WINDOW_SECONDS)
+        (1 <= __cmp_1)
+            && (__cmp_1 <= crate::core::support::command_control::__data_RATE_MAX_WINDOW_SECONDS())
     } {
         return serde_json::Value::Object(
             vec![
@@ -400,7 +405,7 @@ pub fn plan(
             if __v.is_some() {
                 __v.unwrap()
             } else {
-                _counter
+                __data__counter()
             }
         });
         let mut retry = counter.check_and_record(
@@ -427,19 +432,4 @@ pub fn plan(
 
 // UNIMPLEMENTED: function `enforce_message` has unannotated parameter(s): message, store (core/support/bot_control.py:117:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _counter = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

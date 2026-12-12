@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 412,
- "full": 374,
- "partial": 22,
+ "full": 373,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/bot_status/snapshot.py:58:17",
@@ -133,6 +133,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SAMPLES_PER_DAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/bot_status/snapshot.py:106:4",

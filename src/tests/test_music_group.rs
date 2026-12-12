@@ -2050,6 +2050,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_music_group.py:29:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_music_group.py:38:0)
 
 // project import `core.support` resolved via crate::
@@ -2138,14 +2153,12 @@ impl FakeInteraction {
         __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
     }
     pub fn texts(&mut self) -> String {
-        self.sent
-            .iter()
-            .cloned()
-            .filter_map(|__comp_item| {
-                let (content, kwargs) = __comp_item.clone();
-                Some(sent_text(content, kwargs))
-            })
-            .join("\n")
+        (self.sent.iter().cloned().filter_map(|__comp_item| {
+            let (content, kwargs) = __comp_item.clone();
+            Some(sent_text(content, kwargs))
+        }))
+        .collect::<Vec<_>>()
+        .join("\n")
     }
 }
 
@@ -2194,14 +2207,12 @@ impl FakeCtx {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn texts(&mut self) -> String {
-        self.sent
-            .iter()
-            .cloned()
-            .filter_map(|__comp_item| {
-                let (content, kwargs) = __comp_item.clone();
-                Some(sent_text(content, kwargs))
-            })
-            .join("\n")
+        (self.sent.iter().cloned().filter_map(|__comp_item| {
+            let (content, kwargs) = __comp_item.clone();
+            Some(sent_text(content, kwargs))
+        }))
+        .collect::<Vec<_>>()
+        .join("\n")
     }
 }
 
@@ -2255,19 +2266,10 @@ pub const REMOVED_PREFIX: &[&str] = &[
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

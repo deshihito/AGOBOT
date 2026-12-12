@@ -792,7 +792,10 @@ impl ServerAssistCog {
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
                 let mut hook = getattr(module, name, ());
-                if callable(hook) {
+                if {
+                    let _ = &hook;
+                    false
+                } {
                     {
                         __xlate_install_exc_hook();
                         let mut __try_ret_5: Option<()> = None;
@@ -859,7 +862,10 @@ impl ServerAssistCog {
                 .get("shutdown")
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
-            if !(callable(hook)) {
+            if !({
+                let _ = &hook;
+                false
+            }) {
                 continue;
             }
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:56:12)

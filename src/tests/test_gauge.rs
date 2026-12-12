@@ -2698,13 +2698,13 @@ impl GaugeGameTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((g.turn_team).to_string()),
+            __XlatePyVal::Str((g.turn_team()).to_string()),
             __XlatePyVal::Str(("A").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Int((g.psychic) as i128),
+            __XlatePyVal::Int((g.psychic()) as i128),
             __xlate_py_from_json(
                 &((g.teams)
                     .get("A")
@@ -2730,7 +2730,7 @@ impl GaugeGameTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((g.set_hint(g.psychic, "だいたい真ん中".to_string()))),
+            __XlatePyVal::Bool((g.set_hint(g.psychic(), "だいたい真ん中".to_string()))),
             self.__base.long_message,
             None,
         );
@@ -2796,7 +2796,7 @@ impl GaugeGameTest {
     pub fn test_bullseye_no_counter(&mut self) {
         let mut g = self.game;
         g.next_round();
-        g.set_hint(g.psychic, "ど真ん中".to_string());
+        g.set_hint(g.psychic(), "ど真ん中".to_string());
         g.set_guess((g.center).unwrap());
         let mut result = g.settle(Some("left".to_string()));
         __xlate_assert_eq(
@@ -2826,7 +2826,7 @@ impl GaugeGameTest {
         let mut g = self.game;
         g.scores["A"] = serde_json::to_value(&(9)).unwrap();
         g.next_round();
-        g.set_hint(g.psychic, "x".to_string());
+        g.set_hint(g.psychic(), "x".to_string());
         g.set_guess((g.center).unwrap());
         g.settle({ None });
         __xlate_assert_true(

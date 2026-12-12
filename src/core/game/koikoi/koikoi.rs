@@ -726,293 +726,11 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 
 // import random (mapped)
 
-pub const MONTH_NAMES: &[(i64, &str)] = &[
-    (1, "松"),
-    (2, "梅"),
-    (3, "桜"),
-    (4, "藤"),
-    (5, "菖蒲"),
-    (6, "牡丹"),
-    (7, "萩"),
-    (8, "芒"),
-    (9, "菊"),
-    (10, "紅葉"),
-    (11, "雨"),
-    (12, "桐"),
-];
-
-pub const KIND_VALUES: &[(&str, i64)] =
-    &[("hikari", 20), ("tane", 10), ("tanzaku", 5), ("kasu", 1)];
-
-pub const TOTAL_ROUNDS: i64 = 3;
-
-pub fn card_label(card_id: i64) -> String {
-    let mut c = CARDS[card_id as usize];
-    format!("{}月・{}", c["month"], c["name"])
-}
-
-// UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): cards (core/game/koikoi/koikoi.py:55:0)
-
-#[derive(Debug)]
-pub struct KoikoiMatch {
-    pub players: Option<Value>,
-    pub rng: __XlateRandom,
-    pub scores: Option<Value>,
-    pub round_no: i64,
-    pub match_winner: Option<Value>,
-    pub dealer: Option<Value>,
-    pub hands: Value,
-    pub field: Option<Value>,
-    pub deck: Option<Value>,
-    pub captured: Option<Value>,
-    pub koikoi_counts: Option<Value>,
-    pub checked_points: Option<Value>,
-    pub current: Option<Value>,
-    pub phase: String,
-    pub pending: Value,
-    pub round_over: bool,
-    pub round_result: Value,
-}
-impl KoikoiMatch {
-    pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
-        let mut __this = Self {
-            players: None,
-            rng: __XlateRandom::new_seeded(0),
-            scores: None,
-            round_no: 0i64,
-            match_winner: None,
-            dealer: None,
-            hands: serde_json::Value::Null,
-            field: None,
-            deck: None,
-            captured: None,
-            koikoi_counts: None,
-            checked_points: None,
-            current: None,
-            phase: String::new(),
-            pending: serde_json::Value::Null,
-            round_over: false,
-            round_result: serde_json::Value::Null,
-        };
-        let mut ids = {
-            let __v = (player_ids);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .collect::<Vec<_>>();
-        if ((ids).len() as i64) != 2 {
-            __xlate_raise("ValueError", format!("{}", "こいこいは2人です"));
-        }
-        __this.players = Some(serde_json::to_value(&(ids)).unwrap());
-        __this.rng = {
-            let __v = (rng).clone();
-            if true {
-                __v
-            } else {
-                __XlateRandom::new_unseeded()
-            }
-        };
-        __this.scores = Some(
-            serde_json::to_value(
-                &(ids
-                    .iter()
-                    .map(|pid| ((*pid).clone(), 0))
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
-        __this.round_no = 0;
-        __this.match_winner = None;
-        __this.start_round();
-        __this
-    }
-    pub fn start_round(&mut self) {
-        self.round_no += 1;
-        let mut dealer = self.players[__pymod(self.round_no - 1, 2) as usize];
-        self.dealer = Some(dealer);
-        while true {
-            let mut deck = (0..48)
-                .collect::<Vec<i64>>()
-                .iter()
-                .cloned()
-                .collect::<Vec<_>>();
-            self.rng.shuffle(&mut deck);
-            self.hands = serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![
-                        (
-                            __str_of(&(self.players[0 as usize])),
-                            serde_json::to_value(&(vec![])).unwrap(),
-                        ),
-                        (
-                            __str_of(&(self.players[1 as usize])),
-                            serde_json::to_value(&(vec![])).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap();
-            for _ in 0..8 {
-                for pid in self.players.into_iter() {
-                    (self.hands)
-                        .get((pid) as usize)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("IndexError", "list index out of range".to_string())
-                        })
-                        .clone()
-                        .push(deck.pop().unwrap());
-                }
-            }
-            self.field = Some(
-                serde_json::to_value(
-                    &((0..8)
-                        .collect::<Vec<i64>>()
-                        .iter()
-                        .map(|_| deck.pop().unwrap())
-                        .collect::<Vec<_>>()),
-                )
-                .unwrap(),
-            );
-            let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
-            for c in self.field.into_iter() {
-                counts[CARDS[c]["month"]] = serde_json::to_value(
-                    &(__get_or(
-                        &counts,
-                        CARDS[c]["month"],
-                        serde_json::to_value(&(0)).unwrap(),
-                    ) + 1),
-                )
-                .unwrap();
-            }
-            if counts
-                .as_object()
-                .unwrap()
-                .values()
-                .cloned()
-                .collect::<Vec<serde_json::Value>>()
-                .iter()
-                .cloned()
-                .reduce(|__a: Value, __b: Value| {
-                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
-                        __b
-                    } else {
-                        __a
-                    }
-                })
-                .unwrap_or_else(|| {
-                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
-                })
-                < 3
-            {
-                self.deck = Some(serde_json::to_value(&(deck)).unwrap());
-                break;
-            }
-        }
-        self.captured = Some(
-            serde_json::to_value(
-                &(self
-                    .players
-                    .into_iter()
-                    .map(|pid| (pid, vec![]))
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
-        self.koikoi_counts = Some(
-            serde_json::to_value(
-                &(self
-                    .players
-                    .into_iter()
-                    .map(|pid| (pid, 0))
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
-        self.checked_points = Some(
-            serde_json::to_value(
-                &(self
-                    .players
-                    .into_iter()
-                    .map(|pid| (pid, 0))
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
-        self.current = Some(dealer);
-        self.phase = "play".to_string();
-        self.pending = serde_json::Value::Null;
-        self.round_over = false;
-        self.round_result = serde_json::Value::Null;
-    }
-    pub fn opponent<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `opponent` has unannotated parameter `player`")
-    }
-    pub fn _field_matches<__T0>(&mut self, __arg0: __T0) {
-        todo!(
-            "UNIMPLEMENTED: method `_field_matches` return type annotation has no Rust equivalent"
-        )
-    }
-    pub fn play_hand<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `play_hand` has unannotated parameter `player`")
-    }
-    pub fn choose_capture<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `choose_capture` has unannotated parameter `player`")
-    }
-    pub fn _resolve_placement<__T0, __T1, __T2>(
-        &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-    ) {
-        todo!("UNIMPLEMENTED: method `_resolve_placement` has unannotated parameter `player`")
-    }
-    pub fn _take<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_take` has unannotated parameter `player`")
-    }
-    pub fn _draw_step<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_draw_step` has unannotated parameter `player`")
-    }
-    pub fn _after_draw<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_after_draw` has unannotated parameter `player`")
-    }
-    pub fn decide<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `decide` has unannotated parameter `player`")
-    }
-    pub fn _next_turn_or_finish<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_next_turn_or_finish` has unannotated parameter `event`")
-    }
-    pub fn _advance<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_advance` has unannotated parameter `event`")
-    }
-    pub fn _finish_round<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_finish_round` has unannotated parameter `winner`")
-    }
-}
-
-// UNIMPLEMENTED: function `_capture_gain` has unannotated parameter(s): player, take_id (core/game/koikoi/koikoi.py:307:0)
-
-// UNIMPLEMENTED: function `cpu_choose_play` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:315:0)
-
-// UNIMPLEMENTED: function `cpu_choose_capture` has unannotated parameter(s): player, candidates (core/game/koikoi/koikoi.py:334:0)
-
-// UNIMPLEMENTED: function `cpu_decide` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:338:0)
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _CARD_TABLE = vec![
+pub fn __data__CARD_TABLE() -> &'static Vec<(i64, String, String, Option<String>)> {
+    static DATA: std::sync::OnceLock<Vec<(i64, String, String, Option<String>)>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
             {
                 let __t = ((
                     1,
@@ -1403,8 +1121,297 @@ pub fn main() {
                     None
                 })
             },
-        ];
-        let mut CARDS = _CARD_TABLE
+        ]
+    })
+}
+
+pub const MONTH_NAMES: &[(i64, &str)] = &[
+    (1, "松"),
+    (2, "梅"),
+    (3, "桜"),
+    (4, "藤"),
+    (5, "菖蒲"),
+    (6, "牡丹"),
+    (7, "萩"),
+    (8, "芒"),
+    (9, "菊"),
+    (10, "紅葉"),
+    (11, "雨"),
+    (12, "桐"),
+];
+
+pub const KIND_VALUES: &[(&str, i64)] =
+    &[("hikari", 20), ("tane", 10), ("tanzaku", 5), ("kasu", 1)];
+
+pub const TOTAL_ROUNDS: i64 = 3;
+
+pub fn card_label(card_id: i64) -> String {
+    let mut c = CARDS[card_id as usize];
+    format!("{}月・{}", c["month"], c["name"])
+}
+
+// UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): cards (core/game/koikoi/koikoi.py:55:0)
+
+#[derive(Debug)]
+pub struct KoikoiMatch {
+    pub players: Option<Value>,
+    pub rng: __XlateRandom,
+    pub scores: Option<Value>,
+    pub round_no: i64,
+    pub match_winner: Option<Value>,
+    pub dealer: Option<Value>,
+    pub hands: Value,
+    pub field: Option<Value>,
+    pub deck: Option<Value>,
+    pub captured: Option<Value>,
+    pub koikoi_counts: Option<Value>,
+    pub checked_points: Option<Value>,
+    pub current: Option<Value>,
+    pub phase: String,
+    pub pending: Value,
+    pub round_over: bool,
+    pub round_result: Value,
+}
+impl KoikoiMatch {
+    pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
+        let mut __this = Self {
+            players: None,
+            rng: __XlateRandom::new_seeded(0),
+            scores: None,
+            round_no: 0i64,
+            match_winner: None,
+            dealer: None,
+            hands: serde_json::Value::Null,
+            field: None,
+            deck: None,
+            captured: None,
+            koikoi_counts: None,
+            checked_points: None,
+            current: None,
+            phase: String::new(),
+            pending: serde_json::Value::Null,
+            round_over: false,
+            round_result: serde_json::Value::Null,
+        };
+        let mut ids = {
+            let __v = (player_ids);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
+        if ((ids).len() as i64) != 2 {
+            __xlate_raise("ValueError", format!("{}", "こいこいは2人です"));
+        }
+        __this.players = Some(serde_json::to_value(&(ids)).unwrap());
+        __this.rng = {
+            let __v = (rng).clone();
+            if true {
+                __v
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        };
+        __this.scores = Some(
+            serde_json::to_value(
+                &(ids
+                    .iter()
+                    .map(|pid| ((*pid).clone(), 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        __this.round_no = 0;
+        __this.match_winner = None;
+        __this.start_round();
+        __this
+    }
+    pub fn start_round(&mut self) {
+        self.round_no += 1;
+        let mut dealer = self.players[__pymod(self.round_no - 1, 2) as usize];
+        self.dealer = Some(dealer);
+        while true {
+            let mut deck = (0..48)
+                .collect::<Vec<i64>>()
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>();
+            self.rng.shuffle(&mut deck);
+            self.hands = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            __str_of(&(self.players[0 as usize])),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        ),
+                        (
+                            __str_of(&(self.players[1 as usize])),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+            for _ in 0..8 {
+                for pid in self.players.into_iter() {
+                    (self.hands)
+                        .get((pid) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        .push(deck.pop().unwrap());
+                }
+            }
+            self.field = Some(
+                serde_json::to_value(
+                    &((0..8)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| deck.pop().unwrap())
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            );
+            let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
+            for c in self.field.into_iter() {
+                counts[CARDS[c]["month"]] = serde_json::to_value(
+                    &(__get_or(
+                        &counts,
+                        CARDS[c]["month"],
+                        serde_json::to_value(&(0)).unwrap(),
+                    ) + 1),
+                )
+                .unwrap();
+            }
+            if counts
+                .as_object()
+                .unwrap()
+                .values()
+                .cloned()
+                .collect::<Vec<serde_json::Value>>()
+                .iter()
+                .cloned()
+                .reduce(|__a: Value, __b: Value| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                })
+                < 3
+            {
+                self.deck = Some(serde_json::to_value(&(deck)).unwrap());
+                break;
+            }
+        }
+        self.captured = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, vec![]))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.koikoi_counts = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.checked_points = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.current = Some(dealer);
+        self.phase = "play".to_string();
+        self.pending = serde_json::Value::Null;
+        self.round_over = false;
+        self.round_result = serde_json::Value::Null;
+    }
+    pub fn opponent<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `opponent` has unannotated parameter `player`")
+    }
+    pub fn _field_matches<__T0>(&mut self, __arg0: __T0) {
+        todo!(
+            "UNIMPLEMENTED: method `_field_matches` return type annotation has no Rust equivalent"
+        )
+    }
+    pub fn play_hand<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `play_hand` has unannotated parameter `player`")
+    }
+    pub fn choose_capture<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `choose_capture` has unannotated parameter `player`")
+    }
+    pub fn _resolve_placement<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) {
+        todo!("UNIMPLEMENTED: method `_resolve_placement` has unannotated parameter `player`")
+    }
+    pub fn _take<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `_take` has unannotated parameter `player`")
+    }
+    pub fn _draw_step<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_draw_step` has unannotated parameter `player`")
+    }
+    pub fn _after_draw<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_after_draw` has unannotated parameter `player`")
+    }
+    pub fn decide<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `decide` has unannotated parameter `player`")
+    }
+    pub fn _next_turn_or_finish<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_next_turn_or_finish` has unannotated parameter `event`")
+    }
+    pub fn _advance<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_advance` has unannotated parameter `event`")
+    }
+    pub fn _finish_round<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `_finish_round` has unannotated parameter `winner`")
+    }
+}
+
+// UNIMPLEMENTED: function `_capture_gain` has unannotated parameter(s): player, take_id (core/game/koikoi/koikoi.py:307:0)
+
+// UNIMPLEMENTED: function `cpu_choose_play` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:315:0)
+
+// UNIMPLEMENTED: function `cpu_choose_capture` has unannotated parameter(s): player, candidates (core/game/koikoi/koikoi.py:334:0)
+
+// UNIMPLEMENTED: function `cpu_decide` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:338:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut CARDS = __data__CARD_TABLE()
             .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))

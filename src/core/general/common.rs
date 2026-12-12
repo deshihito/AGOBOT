@@ -843,7 +843,6 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 // project import `core.general.ai` resolved via crate::
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
-// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/general/common.py:28:0)
 
 // project import `core.general` resolved via crate::
 
@@ -858,6 +857,11 @@ pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 pub use crate::core::general::libretranslate::LibreTranslateClient;
 pub use crate::core::general::libretranslate::LibreTranslateError;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.general")))
+}
+
 pub const CHAT_EXP_BASE: i64 = 50;
 
 pub const CHAT_EXP_RATIO: f64 = 1.25;
@@ -866,9 +870,24 @@ pub const VC_EXP_BASE: i64 = 50;
 
 pub const VC_EXP_RATIO: f64 = 1.25;
 
+pub fn __data_CHAT_EXP_INTERVAL() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 5 * 60)
+}
+
+pub fn __data_VC_EXP_INTERVAL() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 5 * 60)
+}
+
 pub const CHAT_EXP_PER_GRANT: i64 = 5;
 
 pub const VC_EXP_PER_GRANT: i64 = 5;
+
+pub fn __data_VC_MAX_GAP_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 3 * 60)
+}
 
 pub const HISTORY_FUTURE_TOLERANCE: i64 = 60;
 
@@ -895,6 +914,39 @@ pub const GENERAL_GENRE_ALIASES: &[(&str, &str)] = &[
     ("miq", "make_image"),
     ("meme", "make_image"),
 ];
+
+pub fn __data_MONEY_PRISON_BLOCKED_VALUES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "pay".to_string(),
+            "token_buy".to_string(),
+            "token_sell".to_string(),
+            "item_buy".to_string(),
+            "item_use".to_string(),
+            "item_sell".to_string(),
+            "box_open".to_string(),
+            "machine_buy".to_string(),
+            "workshop_claim".to_string(),
+            "craft".to_string(),
+            "craft_commission".to_string(),
+            "mining".to_string(),
+            "lottery_buy".to_string(),
+            "steal".to_string(),
+            "slot".to_string(),
+            "double".to_string(),
+            "blackjack".to_string(),
+            "dice".to_string(),
+            "bj_duel".to_string(),
+            "gacha".to_string(),
+            "starter_claim".to_string(),
+            "daily_bonus_claim".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
 
 pub const MONEY_PANEL_CATEGORY_VALUES: &[(&str, &str)] = &[
     ("money_panel", "home"),
@@ -1031,49 +1083,4 @@ pub const GENERAL_ACTIONS: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
-        let mut CHAT_EXP_INTERVAL = 5 * 60;
-        let mut VC_EXP_INTERVAL = 5 * 60;
-        let mut VC_MAX_GAP_SECONDS = 3 * 60;
-        let mut MONEY_PRISON_BLOCKED_VALUES = std::collections::HashSet::from([
-            "pay".to_string(),
-            "token_buy".to_string(),
-            "token_sell".to_string(),
-            "item_buy".to_string(),
-            "item_use".to_string(),
-            "item_sell".to_string(),
-            "box_open".to_string(),
-            "machine_buy".to_string(),
-            "workshop_claim".to_string(),
-            "craft".to_string(),
-            "craft_commission".to_string(),
-            "mining".to_string(),
-            "lottery_buy".to_string(),
-            "steal".to_string(),
-            "slot".to_string(),
-            "double".to_string(),
-            "blackjack".to_string(),
-            "dice".to_string(),
-            "bj_duel".to_string(),
-            "gacha".to_string(),
-            "starter_claim".to_string(),
-            "daily_bonus_claim".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

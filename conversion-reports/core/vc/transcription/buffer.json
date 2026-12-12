@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 418,
  "full": 385,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/vc/transcription/buffer.py:3:0",
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, FRAME_SIZE"
   },
   {
    "src": "core/vc/transcription/buffer.py:42:22",
@@ -193,6 +187,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/transcription/buffer.py:37:0",

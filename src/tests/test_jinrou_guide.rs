@@ -4335,7 +4335,9 @@ pub fn __data_SLUG() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"^[a-z0-9]+(?:-[a-z0-9]+)*$"))
 }
 
-// UNIMPLEMENTED: function `interaction` has unannotated parameter(s): uid (tests/test_jinrou_guide.py:29:0)
+pub fn interaction(uid: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(uid)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_member".to_string(), serde_json::to_value(&(|_| ())).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())])
+}
 
 pub struct RoleIdTest {
     pub __base: __XlateTestCase,
@@ -4716,22 +4718,22 @@ impl GuideTextTest {
                     __try_pend_2 = Some(__payload);
                 }
             }
-            guide
-                ._roles
-                .remove("新しい役職")
-                .map(|__v| Some(__v))
-                .unwrap_or({
-                    let _ = (());
-                    None
-                });
-            guide
-                .ROLE_IDS
-                .remove("新しい役職")
-                .map(|__v| Some(__v))
-                .unwrap_or({
-                    let _ = (());
-                    None
-                });
+            {
+                let __ga0 = "新しい役職".to_string();
+                let __ga1 = ();
+                let mut __g = crate::core::game::jinrou::jinrou_guide::__global__roles()
+                    .lock()
+                    .unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
+            {
+                let __ga0 = "新しい役職".to_string();
+                let __ga1 = ();
+                let mut __g = crate::core::game::jinrou::jinrou_guide::__global_ROLE_IDS()
+                    .lock()
+                    .unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }

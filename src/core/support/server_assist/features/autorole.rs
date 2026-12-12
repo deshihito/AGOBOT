@@ -2481,6 +2481,19 @@ pub const KEY: &str = "autorole";
 
 pub const MAX_ROLES: i64 = 10;
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "自動ロール".to_string(),
+            "メンバーが参加したときに、指定したロールを自動で付与します。".to_string(),
+            20,
+            "core.support.server_assist.features.autorole".to_string(),
+        )
+    })
+}
+
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut role_ids: Vec<i64> = vec![];
@@ -2551,7 +2564,10 @@ pub fn _is_default(role: &Value) -> bool {
         .get("is_default")
         .cloned()
         .unwrap_or(serde_json::to_value(&(false)).unwrap());
-    if callable(marker) {
+    if {
+        let _ = &marker;
+        false
+    } {
         marker()
     } else {
         marker
@@ -2860,25 +2876,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> AutoRoleSettingsView {
     AutoRoleSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "自動ロール".to_string(),
-            "メンバーが参加したときに、指定したロールを自動で付与します。".to_string(),
-            20,
-            "core.support.server_assist.features.autorole".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

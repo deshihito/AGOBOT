@@ -710,7 +710,6 @@ pub use crate::core::game::rta::clock::_query_ntp_offset;
 
 pub use crate::core::game::rta::common::NTP_REFRESH_SECONDS;
 pub use crate::core::game::rta::common::RECONCILE_SECONDS;
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): COOLDOWN, STALE_SECONDS (core/game/rta/worker.py:20:0)
 
 // UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _parse_dt, _snowflake_datetime (core/game/rta/worker.py:21:0)
 
@@ -743,7 +742,9 @@ impl WorkerMixin {
             return;
         }
         let mut now_ts = self.clock.now();
-        let mut cutoff = datetime.fromtimestamp(now_ts - STALE_SECONDS).isoformat();
+        let mut cutoff = datetime
+            .fromtimestamp(now_ts - crate::core::game::rta::common::__data_STALE_SECONDS())
+            .isoformat();
         (self._call(|| {
             self.db
                 .table("bump_rta_reminders")
@@ -777,7 +778,7 @@ impl WorkerMixin {
                 continue;
             }
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/rta/worker.py:70:12)
-            if now_ts - rem.due_ts > STALE_SECONDS {
+            if now_ts - rem.due_ts > crate::core::game::rta::common::__data_STALE_SECONDS() {
                 expire.push(mid.clone());
                 continue;
             }

@@ -2958,7 +2958,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general.entry` resolved via crate::
 
-// UNIMPLEMENTED: function `_image_bytes` has unannotated parameter(s): size, color (tests/test_meme.py:22:0)
+// UNIMPLEMENTED: function `_image_bytes` has unannotated parameter(s): color (tests/test_meme.py:22:0)
 
 pub fn _font_path() -> Option<String> {
     let mut path = crate::core::general::meme::_meme_font_path();
@@ -3392,8 +3392,7 @@ pub fn _ai_candidate_ids() -> HashSet<String> {
         .filter(|spec| {
             (**spec).surfaces.contains(&"aitools")
                 && (**spec).risk.as_str() != "blocked"
-                && !action_registry
-                    .MESSAGE_SHORTCUT_BLOCKED_IDS
+                && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
                     .contains(&(**spec).id)
         })
         .map(|spec| (*spec).id)
@@ -3517,7 +3516,7 @@ impl MemeRegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:meme_create").to_string()),
             __XlatePyVal::Set(
-                (action_registry.AI_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
                     .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
                     .collect(),

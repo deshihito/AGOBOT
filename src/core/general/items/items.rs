@@ -2033,9 +2033,10 @@ pub fn _clean_state(raw: &Value) -> Value {
     state
 }
 
-pub fn __data_EFFECT_HANDLERS() -> &'static HashMap<String, EffectHandler> {
-    static DATA: std::sync::OnceLock<HashMap<String, EffectHandler>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_EFFECT_HANDLERS() -> &'static std::sync::Mutex<HashMap<String, EffectHandler>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, EffectHandler>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 // UNIMPLEMENTED: function register_effect: return type annotation has no Rust equivalent in v1 (core/general/items/items.py:610:0)

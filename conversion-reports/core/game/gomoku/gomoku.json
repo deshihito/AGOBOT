@@ -52,7 +52,7 @@
    "src": "core/game/gomoku/gomoku.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_pattern_score` has unannotated parameter(s): board, player, r, c"
+   "reason": "function `_pattern_score` has unannotated parameter(s): board, r, c"
   },
   {
    "src": "core/game/gomoku/gomoku.py:91:0",

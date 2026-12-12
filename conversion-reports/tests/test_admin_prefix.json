@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 67,
  "full": 48,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_admin_prefix.py:8:0",
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_admin_prefix.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
    "src": "tests/test_admin_prefix.py:21:0",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_admin_prefix.py:10:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_admin_prefix.py:11:20",

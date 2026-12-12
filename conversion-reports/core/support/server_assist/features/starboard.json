@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 663,
- "full": 592,
- "partial": 39,
+ "full": 591,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/starboard.py:8:0",
@@ -217,6 +217,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:32:0",

@@ -3410,8 +3410,7 @@ impl CastTest {
         } {
             __xlate_assert_true(
                 __xlate_py_from_json(
-                    &((gacha_core
-                        .CHARACTER_BY_ID
+                    &((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()
                         .get(&char_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
                         .clone())
@@ -3850,8 +3849,16 @@ impl PullTest {
             60.0,
         );
         shared.imprison("1".to_string(), 30, 0.0, "", ());
-        let mut original = prison_core._shared_store;
-        prison_core._shared_store = Some(shared);
+        let mut original = crate::core::game::hub::prison::__global__shared_store()
+            .lock()
+            .unwrap()
+            .clone();
+        {
+            let __v = shared;
+            *crate::core::game::hub::prison::__global__shared_store()
+                .lock()
+                .unwrap() = __v;
+        }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(

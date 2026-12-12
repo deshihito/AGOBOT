@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 43,
- "full": 15,
+ "full": 17,
  "partial": 10,
  "unsupported": [
   {
@@ -53,18 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/globalvc/chat.py:32:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS"
-  },
-  {
-   "src": "core/vc/globalvc/chat.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): CHANNEL_TO_ROOM, ROOM_TEXT_LINKS"
   },
   {
    "src": "core/vc/globalvc/chat.py:39:4",

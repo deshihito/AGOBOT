@@ -2,9 +2,9 @@
  "source": "tests/test_sns_fxtwitter.py",
  "from": "python",
  "to": "rust",
- "total": 1151,
- "full": 1105,
- "partial": 24,
+ "total": 1209,
+ "full": 1161,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_sns_fxtwitter.py:13:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, parse_fx_profile, parse_fx_statuses"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:32:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_status` has unannotated parameter(s): post_id, author, text, ts, reposted_by, replying_to, quote, created_at, metrics, media"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:143:16",
@@ -157,6 +151,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sns_fxtwitter.py:32:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_status` inferred from same-module call sites/defaults: post_id: i64, author: Value, text: String, ts: Option<i64>, reposted_by: Option<Value>, replying_to: Option<Value>, quote: Option<Value>, created_at: String, metrics: Option<Value>, media: Option<Value>"
+  },
+  {
+   "src": "tests/test_sns_fxtwitter.py:32:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_status` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_sns_fxtwitter.py:50:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:144:25",

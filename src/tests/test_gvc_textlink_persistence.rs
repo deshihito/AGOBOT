@@ -10,6 +10,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -711,6 +721,70 @@ impl __XlateTempFile {
                 __xlate_os_error(&__e, &__p)
             }
         }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -2437,6 +2511,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: from unittest import mock is unsupported (tests/test_gvc_textlink_persistence.py:14:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_gvc_textlink_persistence.py:23:0)
 
 // project import `core.vc` resolved via crate::
@@ -2470,16 +2559,53 @@ impl FakeWebhook {
     }
 }
 
-// UNIMPLEMENTED: function `fake_channel` has unannotated parameter(s): channel_id, guild_id (tests/test_gvc_textlink_persistence.py:43:0)
+pub fn fake_channel(channel_id: i64, guild_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "id".to_string(),
+            serde_json::to_value(&(channel_id)).unwrap(),
+        ),
+        (
+            "guild".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(guild_id)).unwrap()),
+                    (
+                        "name".to_string(),
+                        serde_json::to_value(&(format!("guild{}", guild_id))).unwrap(),
+                    ),
+                ])),
+            )
+            .unwrap(),
+        ),
+        (
+            "name".to_string(),
+            serde_json::to_value(&(format!("ch{}", channel_id))).unwrap(),
+        ),
+    ])
+}
 
-// UNIMPLEMENTED: function `make_bot` has unannotated parameter(s): channels (tests/test_gvc_textlink_persistence.py:51:0)
+pub fn make_bot(channels: Option<HashMap<i64, __XlateNamespace>>) -> __XlateNamespace {
+    channels = {
+        let __v = (channels).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    __XlateNamespace::new(vec![(
+        "get_channel".to_string(),
+        serde_json::to_value(&(|channel_id| channels.get(channel_id))).unwrap(),
+    )])
+}
 
 pub struct TextLinkTestCase {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
     pub path: PathBuf,
     pub store: Option<Value>,
-    pub saved_rooms: Option<Value>,
+    pub saved_rooms: HashMap<String, RoomConfig>,
     pub saved_links: Option<Value>,
     pub saved_c2r: HashMap<i64, String>,
 }
@@ -2490,7 +2616,7 @@ impl TextLinkTestCase {
             tmp: __XlateTempDir::new(None, None, None, true, true),
             path: std::path::PathBuf::new(),
             store: None,
-            saved_rooms: None,
+            saved_rooms: std::collections::HashMap::new(),
             saved_links: None,
             saved_c2r: std::collections::HashMap::new(),
         };
@@ -2540,11 +2666,17 @@ impl TextLinkTestCase {
             serde_json::to_value(&(crate::core::vc::voice_restore::reset_store(self.path)))
                 .unwrap(),
         );
-        self.saved_rooms = Some(serde_json::to_value(&(dict(gvc.ROOMS))).unwrap());
+        self.saved_rooms = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
         self.saved_links = Some(
             serde_json::to_value(
-                &(textlink
-                    .ROOM_TEXT_LINKS
+                &(crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .iter()
                     .map(|(__k, __v)| (__k.clone(), __v.clone()))
                     .collect::<Vec<_>>()
@@ -2557,34 +2689,118 @@ impl TextLinkTestCase {
             )
             .unwrap(),
         );
-        self.saved_c2r = textlink.CHANNEL_TO_ROOM.clone();
-        gvc.ROOMS.clear();
-        textlink.ROOM_TEXT_LINKS.clear();
-        textlink.CHANNEL_TO_ROOM.clear();
+        self.saved_c2r = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&mut self) {
-        gvc.ROOMS.clear();
-        gvc.ROOMS.update(self.saved_rooms);
-        textlink.ROOM_TEXT_LINKS.clear();
-        textlink.ROOM_TEXT_LINKS.extend(self.saved_links);
-        textlink.CHANNEL_TO_ROOM.clear();
-        textlink.CHANNEL_TO_ROOM.extend(self.saved_c2r);
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self.saved_rooms;
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .extend(self.saved_links);
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self.saved_c2r;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
         crate::core::vc::voice_restore::reset_store(());
         self.tmp.cleanup();
     }
     pub fn add_room(&mut self, name: String) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_textlink_persistence.py:79:8)
+        {
+            let __k = name;
+            let __v = crate::core::vc::globalvc::rooms::RoomConfig::new(
+                name,
+                110,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
     }
     pub fn add_link(&mut self, room_name: String, guild_id: i64, channel_id: i64) -> TextLink {
         let mut webhook = FakeWebhook::new(999, serde_json::to_value(&(WEBHOOK_URL)).unwrap());
         let mut link = crate::core::vc::globalvc::textlink::TextLink::new();
-        textlink
-            .ROOM_TEXT_LINKS
-            .entry(room_name)
-            .or_insert(vec![])
-            .clone()
-            .push(link.clone());
-        textlink.CHANNEL_TO_ROOM.insert(channel_id, room_name);
+        {
+            let __ga0 = room_name;
+            let __ga1 = vec![];
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.entry(__ga0).or_insert(__ga1).clone()
+        }
+        .push(link.clone());
+        {
+            let __k = channel_id;
+            let __v = room_name;
+            crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         link
     }
 }
@@ -2596,19 +2812,10 @@ impl TextLinkTestCase {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

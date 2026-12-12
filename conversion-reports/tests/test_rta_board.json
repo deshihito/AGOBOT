@@ -2,9 +2,9 @@
  "source": "tests/test_rta_board.py",
  "from": "python",
  "to": "rust",
- "total": 169,
- "full": 123,
- "partial": 22,
+ "total": 181,
+ "full": 127,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_rta_board.py:15:0",
@@ -37,10 +37,22 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_rta_board.py:36:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_interaction` has unannotated parameter(s): user_id, name"
+   "src": "tests/test_rta_board.py:41:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_rta_board.py:42:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_rta_board.py:44:31",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_rta_board.py:50:8",
@@ -177,6 +189,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_rta_board.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_rta_board.py:25:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -184,6 +202,36 @@
   },
   {
    "src": "tests/test_rta_board.py:29:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_rta_board.py:36:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_interaction` inferred from same-module call sites/defaults: user_id: i64, name: String"
+  },
+  {
+   "src": "tests/test_rta_board.py:36:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_rta_board.py:37:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_rta_board.py:38:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_rta_board.py:39:17",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

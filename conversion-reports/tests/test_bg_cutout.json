@@ -2,9 +2,9 @@
  "source": "tests/test_bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 814,
- "full": 734,
- "partial": 33,
+ "total": 812,
+ "full": 731,
+ "partial": 34,
  "unsupported": [
   {
    "src": "tests/test_bg_cutout.py:19:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_bg_cutout.py:26:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text"
+   "reason": "project import `core.general.bg_cutout` has unresolved symbol(s): bgcut_result_post_plan, bgcut_result_text"
   },
   {
    "src": "tests/test_bg_cutout.py:39:0",
@@ -331,6 +331,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bg_cutout.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_bg_cutout.py:102:8",

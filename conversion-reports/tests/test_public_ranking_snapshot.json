@@ -2,23 +2,10 @@
  "source": "tests/test_public_ranking_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 722,
- "full": 693,
- "partial": 27,
- "unsupported": [
-  {
-   "src": "tests/test_public_ranking_snapshot.py:22:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `exp_row` has unannotated parameter(s): user_id, value, level"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:105:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `event` has unannotated parameter(s): user_id, elapsed_ms, completed_at"
-  }
- ],
+ "total": 740,
+ "full": 709,
+ "partial": 31,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_public_ranking_snapshot.py:7:0",
@@ -49,6 +36,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `NOW` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:22:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `exp_row` inferred from same-module call sites/defaults: user_id: i64, value: i64, level: i64"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:22:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `exp_row` inferred as `Value`"
   },
   {
    "src": "tests/test_public_ranking_snapshot.py:33:16",
@@ -97,6 +96,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:105:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `event` inferred from same-module call sites/defaults: user_id: i64, elapsed_ms: i64, completed_at: Option<String>"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:105:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `event` inferred as `Value`"
   },
   {
    "src": "tests/test_public_ranking_snapshot.py:129:15",

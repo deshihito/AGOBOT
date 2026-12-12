@@ -3226,7 +3226,8 @@ impl WelcomeCardRenderTest {
     }
     pub fn test_render_returns_png_for_each_theme(&mut self) {
         for theme in {
-            let __v = (welcome.CARD_THEMES);
+            let __v =
+                (crate::core::support::server_assist::features::welcome::__data_CARD_THEMES());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -3366,39 +3367,24 @@ impl WelcomeCardFontTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._orig_candidates = welcome._FONT_CANDIDATES;
+        self._orig_candidates =
+            crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES();
         self.__base
             .cleanups
             .push(__XlateCleanup::Named("_restore_font_state".to_string()));
     }
     pub fn _restore_font_state(&mut self) {
-        welcome._FONT_CANDIDATES = self._orig_candidates;
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_server_assist_welcome_image.py:107:8)
         welcome._CARD_FONT_PATH = false;
     }
     pub fn _bundled_only(&mut self) {
-        welcome._FONT_CANDIDATES = {
-            let __t = (welcome._FONT_CANDIDATES);
-            vec![
-                __t.0.clone(),
-                __t.1.clone(),
-                __t.2.clone(),
-                __t.3.clone(),
-                __t.4.clone(),
-                __t.5.clone(),
-                __t.6.clone(),
-            ]
-            .into_iter()
-        }
-        .filter(|c| c.starts_with(&welcome._REPO_ROOT.to_string_lossy().into_owned()))
-        .map(|c| c)
-        .iter()
-        .cloned()
-        .collect::<Vec<_>>();
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_server_assist_welcome_image.py:111:8)
         welcome._CARD_FONT_PATH = false;
     }
     pub fn test_bundled_candidates_exist(&mut self) {
         let mut bundled = {
-            let __t = (welcome._FONT_CANDIDATES);
+            let __t =
+                (crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES());
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -3432,15 +3418,7 @@ impl WelcomeCardFontTest {
         }
     }
     pub fn test_first_candidate_covers_japanese(&mut self) {
-        __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::welcome::_font_covers_japanese(
-                    (welcome._FONT_CANDIDATES).0,
-                )),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::welcome::_font_covers_japanese((crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES()).0))), self.__base.long_message, None);
     }
     pub fn test_pick_skips_font_without_japanese(&mut self) {
         let mut fonts_dir = welcome._REPO_ROOT.join("assets").join("fonts");
@@ -3462,17 +3440,7 @@ impl WelcomeCardFontTest {
             self.__base.long_message,
             None,
         );
-        welcome._FONT_CANDIDATES = (
-            fonts_dir
-                .join("no-such-font.ttf")
-                .to_string_lossy()
-                .into_owned(),
-            latin_only,
-            fonts_dir
-                .join("MPLUSRounded1c-Regular.ttf")
-                .to_string_lossy()
-                .into_owned(),
-        );
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_server_assist_welcome_image.py:132:8)
         welcome._CARD_FONT_PATH = false;
         let mut picked =
             crate::core::support::server_assist::features::welcome::_pick_card_font_path();

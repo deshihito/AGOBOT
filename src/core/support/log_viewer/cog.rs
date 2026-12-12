@@ -1232,7 +1232,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.log_viewer")))
 }
 
-// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/log_viewer/cog.py:10:0)
+// project import `core.support.terminal.cog` resolved via crate::
 
 pub fn __data_VALID_LEVELS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
@@ -1248,7 +1248,7 @@ pub fn __data_VALID_LEVELS() -> &'static HashSet<String> {
 }
 
 pub async fn is_log_allowed(ctx: __XlateContext) -> bool {
-    ALLOWED_USER_IDS
+    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS()
         .contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id)
 }
 

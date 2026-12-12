@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 420,
- "full": 382,
+ "full": 383,
  "partial": 28,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_daily_report.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
    "src": "tests/test_daily_report.py:31:4",

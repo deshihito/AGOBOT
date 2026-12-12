@@ -1227,7 +1227,11 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 pub use crate::core::game::loveletter::loveletter::card_name;
 pub use crate::core::game::loveletter::loveletter::LoveLetterGame;
 pub use crate::core::game::loveletter::loveletter::CARD_INFO;
-// UNIMPLEMENTED: project import `core.game.loveletter.loveletter` has unresolved symbol(s): NEEDS_TARGET (core/game/loveletter/cog.py:20:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.loveletter.cog"))
+}
 
 pub const GAME_ID: &str = "loveletter";
 
@@ -1305,7 +1309,6 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.loveletter.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut TurnView = TurnPanel;
     })) {

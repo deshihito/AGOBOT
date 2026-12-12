@@ -2869,51 +2869,46 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
 }
 
 pub fn board_text(game: HanabiGame) -> String {
-    let mut piles = (COLORS)
-        .iter()
-        .cloned()
-        .map(|c| {
-            format!(
+    let mut piles = ((COLORS).iter().cloned().map(|c| {
+        format!(
+            "{}{}",
+            COLOR_EMOJI
+                .iter()
+                .find(|(__k, _)| *__k == c)
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
+            __str_of(&{
+                let __v = (game
+                    .piles
+                    .get(c)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
+                    .clone())
+                .clone();
+                if (__v != 0) {
+                    serde_json::to_value(&(__v)).unwrap()
+                } else {
+                    serde_json::Value::String(("―").to_string())
+                }
+            })
+        )
+    }))
+    .collect::<Vec<_>>()
+    .join(" ");
+    let mut discards = {
+        let __v = ((game.discards.iter().cloned().filter_map(|__comp_item| {
+            let (c, n) = __comp_item.clone();
+            Some(format!(
                 "{}{}",
                 COLOR_EMOJI
                     .iter()
                     .find(|(__k, _)| *__k == c)
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
-                __str_of(&{
-                    let __v = (game
-                        .piles
-                        .get(c)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
-                        .clone())
-                    .clone();
-                    if (__v != 0) {
-                        serde_json::to_value(&(__v)).unwrap()
-                    } else {
-                        serde_json::Value::String(("―").to_string())
-                    }
-                })
-            )
-        })
-        .join(" ");
-    let mut discards = {
-        let __v = (game
-            .discards
-            .iter()
-            .cloned()
-            .filter_map(|__comp_item| {
-                let (c, n) = __comp_item.clone();
-                Some(format!(
-                    "{}{}",
-                    COLOR_EMOJI
-                        .iter()
-                        .find(|(__k, _)| *__k == c)
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
-                    n
-                ))
-            })
-            .join(" "))
+                n
+            ))
+        }))
+        .collect::<Vec<_>>()
+        .join(" "))
         .clone();
         if !__v.is_empty() {
             __v
@@ -2921,7 +2916,7 @@ pub fn board_text(game: HanabiGame) -> String {
             "なし".to_string()
         }
     };
-    format!("場: {}（スコア {}/25）\nヒント ⭐×{}／導火線 💥残り{}／山札 {}枚\n捨て札: {}\n手番: <@{}> ／ 手札の並びは画像の2行目以降が参加順です", piles, game.score, game.hints, game.fuse, ((game.deck).len() as i64), discards, game.current)
+    format!("場: {}（スコア {}/25）\nヒント ⭐×{}／導火線 💥残り{}／山札 {}枚\n捨て札: {}\n手番: <@{}> ／ 手札の並びは画像の2行目以降が参加順です", piles, game.score(), game.hints, game.fuse, ((game.deck).len() as i64), discards, game.current())
 }
 
 #[derive(Clone)]
@@ -2958,8 +2953,8 @@ impl ActionSelectView {
         let mut options = vec![];
         for (i, know) in game
             .knowledge
-            .get(&game.current)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.current)))
+            .get(&game.current())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.current())))
             .clone()
             .iter()
             .cloned()

@@ -2797,23 +2797,40 @@ pub const CREATE_COOLDOWN: f64 = 3.0;
 
 pub const POST_COOLDOWN: f64 = 3.0;
 
-pub fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
-    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_create() -> &'static std::sync::Mutex<HashMap<(i64, i64), f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__last_post() -> &'static HashMap<(i64, i64), f64> {
-    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_post() -> &'static std::sync::Mutex<HashMap<(i64, i64), f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "埋め込みビルダー".to_string(),
+            "タイトル・本文・色・フッター・画像・フィールドを指定してEmbedを投稿します。"
+                .to_string(),
+            90,
+            "core.support.server_assist.features.embedbuilder".to_string(),
+        )
+    })
 }
 
 pub const MAX_TEMPLATES: i64 = 5;
 
 pub const MAX_FIELDS: i64 = 10;
 
-pub fn __data__last_spec() -> &'static HashMap<(i64, i64), Value> {
-    static DATA: std::sync::OnceLock<HashMap<(i64, i64), Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__last_spec() -> &'static std::sync::Mutex<HashMap<(i64, i64), Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), Value>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn _clean_spec(raw: &Value) -> Option<Value> {
@@ -3877,26 +3894,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> EmbedSettingsView {
     EmbedSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "埋め込みビルダー".to_string(),
-            "タイトル・本文・色・フッター・画像・フィールドを指定してEmbedを投稿します。"
-                .to_string(),
-            90,
-            "core.support.server_assist.features.embedbuilder".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

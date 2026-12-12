@@ -2,9 +2,9 @@
  "source": "core/support/errorhandler/cog.py",
  "from": "python",
  "to": "rust",
- "total": 269,
- "full": 232,
- "partial": 4,
+ "total": 346,
+ "full": 302,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/errorhandler/cog.py:16:0",
@@ -55,10 +55,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/errorhandler/cog.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prefix_usage` has unannotated parameter(s): command"
+   "src": "core/support/errorhandler/cog.py:57:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (usage) escape into enclosing scope"
   },
   {
    "src": "core/support/errorhandler/cog.py:81:7",
@@ -163,16 +163,40 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/errorhandler/cog.py:135:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cog_overrides` has unannotated parameter(s): cog"
+   "src": "core/support/errorhandler/cog.py:139:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/errorhandler/cog.py:143:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prefix_has_local_handler` has unannotated parameter(s): ctx"
+   "src": "core/support/errorhandler/cog.py:139:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:140:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:144:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:145:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `has_error_handler` has no rule"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:147:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/errorhandler/cog.py:150:0",
@@ -229,6 +253,24 @@
    "node": "Call",
    "rule": "py-stdlib-uuid",
    "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:53:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `prefix_usage` inferred from same-module call sites/defaults: command: ()"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:135:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_cog_overrides` inferred from same-module call sites/defaults: cog: ()"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:143:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `prefix_has_local_handler` inferred from same-module call sites/defaults: ctx: __XlateContext"
   }
  ],
  "llm_filled": 0,

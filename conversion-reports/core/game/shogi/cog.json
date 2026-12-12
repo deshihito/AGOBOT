@@ -2,15 +2,15 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 689,
- "full": 597,
- "partial": 24,
+ "total": 724,
+ "full": 627,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/game/shogi/cog.py:8:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT"
+   "reason": "project import `core.paths` has unresolved symbol(s): REPO_ROOT"
   },
   {
    "src": "core/game/shogi/cog.py:12:0",
@@ -29,18 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel, safe_delete, paginate_labels"
-  },
-  {
-   "src": "core/game/shogi/cog.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType"
-  },
-  {
-   "src": "core/game/shogi/cog.py:27:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record_win` has unannotated parameter(s): s, winner"
   },
   {
    "src": "core/game/shogi/cog.py:59:0",
@@ -334,7 +322,7 @@
    "src": "core/game/shogi/cog.py:587:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_select` has unannotated parameter(s): interaction, s, labels, label, page"
+   "reason": "function `handle_select` has unannotated parameter(s): interaction, s, labels, label"
   },
   {
    "src": "core/game/shogi/cog.py:641:4",
@@ -358,13 +346,13 @@
    "src": "core/game/shogi/cog.py:693:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/shogi/cog.py:734:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected, page"
+   "reason": "function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected"
   },
   {
    "src": "core/game/shogi/cog.py:762:4",
@@ -465,6 +453,18 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/shogi/cog.py:27:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `record_win` inferred from same-module call sites/defaults: s: ShogiSession, winner: Value"
+  },
+  {
+   "src": "core/game/shogi/cog.py:36:12",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
    "src": "core/game/shogi/cog.py:48:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -487,6 +487,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `SHOGI_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/shogi/cog.py:75:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/shogi/cog.py:157:0",
@@ -513,10 +519,22 @@
    "reason": "module-level data `_PIECE_TEXT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/shogi/cog.py:247:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/game/shogi/cog.py:252:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_PIECE_TEXT_PROMOTED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/shogi/cog.py:252:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/shogi/cog.py:258:0",

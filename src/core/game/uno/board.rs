@@ -1013,13 +1013,18 @@ fn __xlate_chr(__n: i64) -> String {
 // import pathlib (mapped)
 
 pub use crate::core::paths::font_path;
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT (core/game/uno/board.py:16:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): REPO_ROOT (core/game/uno/board.py:16:0)
 
 // PIL import (subset mapped)
 
+pub fn __data__ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| REPO_ROOT)
+}
+
 pub fn __data__FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| DEFAULT_FONT_PATH)
+    DATA.get_or_init(|| crate::core::paths::__data_DEFAULT_FONT_PATH())
 }
 
 pub const _SS: i64 = 2;
@@ -1096,7 +1101,7 @@ pub fn _safe_name(name: String) -> String {
 
 // UNIMPLEMENTED: function `_fit_text` has unannotated parameter(s): font (core/game/uno/board.py:77:0)
 
-// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font, fill (core/game/uno/board.py:85:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font (core/game/uno/board.py:85:0)
 
 pub fn parse_card(card: String) -> (Option<String>, String) {
     if ("Wild".to_string(), "Wild+4".to_string()).contains(&card) {
@@ -1689,7 +1694,6 @@ pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _ROOT = REPO_ROOT;
         let mut _DISPLAY_FONT_PATH = font_path("DelaGothicOne-Regular.ttf".to_string());
         let (mut BOARD_W, mut BOARD_H) = (1000, 600);
     })) {

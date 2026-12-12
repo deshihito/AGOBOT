@@ -34,7 +34,7 @@
    "src": "tests/test_nyokki.py:31:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_session` has unannotated parameter(s): players, cpus, seed, start"
+   "reason": "function `make_session` has unannotated parameter(s): players"
   },
   {
    "src": "tests/test_nyokki.py:54:29",

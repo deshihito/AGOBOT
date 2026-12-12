@@ -4679,11 +4679,66 @@ pub const BOT_IDS: &[(&str, i64)] = &[
     ("sharkbot", 1322100616369147924),
 ];
 
-// UNIMPLEMENTED: function `_snowflake` has unannotated parameter(s): dt (tests/test_disboard_rta_notify_flow.py:40:0)
+pub fn _snowflake(dt: __XlateDatetime) -> i64 {
+    (dt.timestamp() * 1000.0 as i64) - DISCORD_EPOCH_MS << 22 | 1
+}
 
-// UNIMPLEMENTED: function `_embed` has unannotated parameter(s): title, description, url, footer, fields (tests/test_disboard_rta_notify_flow.py:44:0)
+pub fn _embed(
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    footer: Option<String>,
+    fields: ((String, String)),
+) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("title".to_string(), serde_json::to_value(&(title)).unwrap()),
+        (
+            "description".to_string(),
+            serde_json::to_value(&(description)).unwrap(),
+        ),
+        ("url".to_string(), serde_json::to_value(&(url)).unwrap()),
+        (
+            "footer".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "text".to_string(),
+                    serde_json::to_value(&(footer)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "name".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "fields".to_string(),
+            serde_json::to_value(
+                &({
+                    let __t = (fields);
+                    vec![__t.0.clone()].into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (n, v) = __comp_item.clone();
+                    Some(__XlateNamespace::new(vec![
+                        ("name".to_string(), serde_json::to_value(&(n)).unwrap()),
+                        ("value".to_string(), serde_json::to_value(&(v)).unwrap()),
+                    ]))
+                })
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
-// UNIMPLEMENTED: function `_service_message` has unannotated parameter(s): kind, at, channel (tests/test_disboard_rta_notify_flow.py:55:0)
+// UNIMPLEMENTED: function `_service_message` has unannotated parameter(s): kind, channel (tests/test_disboard_rta_notify_flow.py:55:0)
 
 #[derive(Debug)]
 pub struct FakeTable {

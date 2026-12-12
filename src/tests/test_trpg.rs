@@ -3009,7 +3009,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.game.trpg` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): PACKS, get_pack (tests/test_trpg.py:6:0)
+// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): get_pack (tests/test_trpg.py:6:0)
 
 // UNIMPLEMENTED: project import `core.game.trpg.session` has unresolved symbol(s): TrpgSession (tests/test_trpg.py:7:0)
 
@@ -3425,13 +3425,96 @@ impl PackTest {
         __errs
     }
     pub fn test_packs_shape(&mut self) {
-        for pack in PACKS.as_object().unwrap().values() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (table, key, scenario, skills, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
+        for pack in crate::core::game::trpg::packs::__data_PACKS()
+            .as_object()
+            .unwrap()
+            .values()
+        {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (table, scenario, skills, skill, key) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }
 
-// UNIMPLEMENTED: function `_session` has unannotated parameter(s): pack_id (tests/test_trpg.py:102:0)
+pub fn _session(pack_id: String) -> TrpgSession {
+    let mut pack = get_pack(pack_id);
+    let mut characters = serde_json::Value::Object(
+        vec![
+            (
+                (111).to_string(),
+                serde_json::to_value(
+                    &(crate::core::game::trpg::system::create_character(
+                        "探偵A".to_string(),
+                        "探偵".to_string(),
+                        "".to_string(),
+                        pack,
+                        (),
+                        { None },
+                        Some(
+                            {
+                                let __t = (crate::core::game::trpg::system::ABILITIES);
+                                vec![
+                                    __t.0.clone(),
+                                    __t.1.clone(),
+                                    __t.2.clone(),
+                                    __t.3.clone(),
+                                    __t.4.clone(),
+                                    __t.5.clone(),
+                                ]
+                                .into_iter()
+                            }
+                            .map(|name| (name.to_string(), 50))
+                            .collect::<std::collections::HashMap<_, _>>(),
+                        ),
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                (222).to_string(),
+                serde_json::to_value(
+                    &(crate::core::game::trpg::system::create_character(
+                        "記者B".to_string(),
+                        "記者".to_string(),
+                        "".to_string(),
+                        pack,
+                        (),
+                        { None },
+                        Some(
+                            {
+                                let __t = (crate::core::game::trpg::system::ABILITIES);
+                                vec![
+                                    __t.0.clone(),
+                                    __t.1.clone(),
+                                    __t.2.clone(),
+                                    __t.3.clone(),
+                                    __t.4.clone(),
+                                    __t.5.clone(),
+                                ]
+                                .into_iter()
+                            }
+                            .map(|name| (name.to_string(), 50))
+                            .collect::<std::collections::HashMap<_, _>>(),
+                        ),
+                    )),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    TrpgSession::new(
+        999,
+        555,
+        111,
+        pack,
+        (pack)
+            .get("scenario")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario")))
+            .clone(),
+        characters,
+    )
+}
 
 pub struct SessionTest {
     pub __base: __XlateTestCase,
@@ -3482,7 +3565,7 @@ impl SessionTest {
         __errs
     }
     pub fn test_declarations_skip_ooc_and_strangers(&mut self) {
-        let mut session = _session("modern_mystery");
+        let mut session = _session("modern_mystery".to_string());
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (session.add_declaration(111, "マスターに封筒のことを聞く".to_string())),
@@ -3508,7 +3591,7 @@ impl SessionTest {
         );
     }
     pub fn test_pending_checks_validated_and_rolled_by_owner(&mut self) {
-        let mut session = _session("modern_mystery");
+        let mut session = _session("modern_mystery".to_string());
         let mut accepted = session.set_pending_checks(vec![
             serde_json::Value::Object(
                 vec![
@@ -3635,7 +3718,7 @@ impl SessionTest {
         );
     }
     pub fn test_deltas_whitelist_and_clamp(&mut self) {
-        let mut session = _session("modern_mystery");
+        let mut session = _session("modern_mystery".to_string());
         let mut character = session.character_of(111);
         let mut applied = session.apply_deltas(vec![
             serde_json::Value::Object(
@@ -3755,7 +3838,7 @@ impl SessionTest {
         );
     }
     pub fn test_reveal_only_once(&mut self) {
-        let mut session = _session("modern_mystery");
+        let mut session = _session("modern_mystery".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((session.reveal(vec!["envelope".to_string()])).len() as i64) as i128,
@@ -3788,7 +3871,7 @@ impl SessionTest {
         );
     }
     pub fn test_serialization_roundtrip(&mut self) {
-        let mut session = _session("modern_horror");
+        let mut session = _session("modern_horror".to_string());
         session.apply_deltas(vec![serde_json::Value::Object(
             vec![
                 (
@@ -3919,7 +4002,7 @@ impl GmParseTest {
         };
     }
     pub fn test_fallback_resolution_shape(&mut self) {
-        let mut session = _session("modern_mystery");
+        let mut session = _session("modern_mystery".to_string());
         let mut outcome =
             crate::core::game::trpg::gm::fallback_resolution(session, session.declarations);
         for key in {
@@ -3947,7 +4030,7 @@ impl GmParseTest {
         }
     }
     pub fn test_resolve_context_hides_locked_clue_text_and_npc_secrets(&mut self) {
-        let mut session = _session("modern_mystery");
+        let mut session = _session("modern_mystery".to_string());
         let mut messages =
             crate::core::game::trpg::gm::build_resolve_messages(session, vec![], vec![]);
         let mut context = messages[1 as usize]["content"];

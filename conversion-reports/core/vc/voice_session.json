@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 171,
- "full": 152,
- "partial": 11,
+ "full": 151,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/vc/voice_session.py:27:0",
@@ -99,16 +99,10 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "core/vc/voice_session.py:65:0",
+   "src": "core/vc/voice_session.py:62:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `DEFAULT_NOTICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/voice_session.py:65:44",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "reason": "module-level data `SHARED_FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/voice_session.py:62:18",
@@ -121,6 +115,18 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/vc/voice_session.py:65:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DEFAULT_NOTICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/voice_session.py:65:44",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -713,11 +713,11 @@ pub fn __data__JST() -> &'static __XlateTimezone {
     })
 }
 
-// UNIMPLEMENTED: function `_next_time_from_text` has unannotated parameter(s): text, event_at (core/game/rta/detect.py:27:0)
+// UNIMPLEMENTED: function `_next_time_from_text` has unannotated parameter(s): event_at (core/game/rta/detect.py:27:0)
 
-// UNIMPLEMENTED: function `_sabacha_next_time` has unannotated parameter(s): embeds, event_at (core/game/rta/detect.py:59:0)
+// UNIMPLEMENTED: function `_sabacha_next_time` has unannotated parameter(s): event_at (core/game/rta/detect.py:59:0)
 
-// UNIMPLEMENTED: function `_named_field_next_time` has unannotated parameter(s): embeds, event_at, name_part (core/game/rta/detect.py:71:0)
+// UNIMPLEMENTED: function `_named_field_next_time` has unannotated parameter(s): event_at (core/game/rta/detect.py:71:0)
 
 // UNIMPLEMENTED: function `detect_event` has unannotated parameter(s): message (core/game/rta/detect.py:82:0)
 

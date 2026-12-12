@@ -1984,10 +1984,12 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                                 let __h_res_11 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<Vec<(String, String, Option<String>)>> {
-                                            logger.debug(&format!(
-                                                "{}",
-                                                "MIQ: フォント情報の読み込みに失敗しました"
-                                            ));
+                                            crate::core::general::common::__data_logger().debug(
+                                                &format!(
+                                                    "{}",
+                                                    "MIQ: フォント情報の読み込みに失敗しました"
+                                                ),
+                                            );
                                             None
                                         },
                                     ));
@@ -2123,7 +2125,7 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
-                                logger.debug(&format!(
+                                crate::core::general::common::__data_logger().debug(&format!(
                                     "{}",
                                     "MIQ: フォントの cmap 取得に失敗しました"
                                 ));
@@ -2208,7 +2210,8 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
 }
 
 pub fn _miq_unit_bases(unit: String) -> String {
-    unit.chars()
+    (unit
+        .chars()
         .map(|__c| __c.to_string())
         .filter(|ch| {
             !(65039, 65038, 8205, 8419).contains(&__xlate_ord(&ch))
@@ -2217,8 +2220,9 @@ pub fn _miq_unit_bases(unit: String) -> String {
                     (127995 <= __cmp_17) && (__cmp_17 <= 127999)
                 })
         })
-        .map(|ch| ch)
-        .join("")
+        .map(|ch| ch))
+    .collect::<Vec<_>>()
+    .join("")
 }
 
 pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
@@ -2265,7 +2269,7 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<String>> {
-                                logger.debug(&format!(
+                                crate::core::general::common::__data_logger().debug(&format!(
                                     "{}",
                                     "MIQ: フォールバックフォントの収集に失敗しました"
                                 ));
@@ -2305,7 +2309,7 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
     chain
 }
 
-// UNIMPLEMENTED: function `_miq_unit_font` has unannotated parameter(s): chain (core/general/miq/miq.py:419:0)
+// UNIMPLEMENTED: return type of `_miq_unit_font` cannot be determined uniquely from its return statements (core/general/miq/miq.py:419:0)
 
 pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
     {
@@ -2349,7 +2353,8 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
-                                logger.debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
+                                crate::core::general::common::__data_logger()
+                                    .debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
                                 return Some((size as f64));
                                 None
                             },
@@ -2380,11 +2385,11 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `_miq_unit_width` has unannotated parameter(s): draw, chain (core/general/miq/miq.py:447:0)
+// UNIMPLEMENTED: function `_miq_unit_width` has unannotated parameter(s): draw (core/general/miq/miq.py:447:0)
 
 // UNIMPLEMENTED: function `_miq_render_emoji_unit` has unannotated parameter(s): layer, draw (core/general/miq/miq.py:461:0)
 
-// UNIMPLEMENTED: function `_miq_draw_centered` has unannotated parameter(s): layer, draw, fill (core/general/miq/miq.py:485:0)
+// UNIMPLEMENTED: function `_miq_draw_centered` has unannotated parameter(s): fill (core/general/miq/miq.py:485:0)
 
 // UNIMPLEMENTED: function `_miq_wrap_units` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:523:0)
 
@@ -2392,11 +2397,80 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
 
 // UNIMPLEMENTED: function `_miq_draw_units_line` has unannotated parameter(s): layer, draw, line, primary_path, fill (core/general/miq/miq.py:574:0)
 
-// UNIMPLEMENTED: function `_miq_units_width` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:595:0)
+pub fn _miq_units_width(
+    draw: __XlateImageDraw,
+    text: String,
+    primary_path: Option<String>,
+    size: i64,
+) -> f64 {
+    if !(!(text).is_empty()) {
+        return 0.0;
+    }
+    let mut chain = _miq_fallback_fonts(primary_path, size);
+    let mut emoji_path = _miq_emoji_font_path();
+    let mut units = _miq_split_units(text);
+    if !(units.iter().any(|u| _miq_is_emoji_unit(*u, emoji_path))) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_27: Option<f64> = None;
+            let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<f64> {
+                    return Some((todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") as f64));
+                    None
+                },
+            ));
+            match __try_res_26 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_27 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_29 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<f64> {
+                                    crate::core::general::common::__data_logger()
+                                        .debug(&format!("{}", "MIQ: 名前幅の計測に失敗しました"));
+                                    None
+                                }),
+                            );
+                            match __h_res_29 {
+                                Ok(__hr) => {
+                                    __try_ret_27 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_28 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_28 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_28 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_28 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_27 {
+                return __v;
+            }
+        }
+    }
+    units
+        .iter()
+        .map(|u| _miq_unit_width(u, draw, chain, size, emoji_path))
+        .sum::<i64>()
+}
 
 // UNIMPLEMENTED: function `_miq_truncate_units` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:611:0)
 
-// UNIMPLEMENTED: function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill, anchor, stroke_width (core/general/miq/miq.py:641:0)
+// UNIMPLEMENTED: function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill (core/general/miq/miq.py:641:0)
 
 pub fn _miq_display_text(text: Option<String>) -> String {
     if !((text).is_some()) {
@@ -2430,17 +2504,17 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
     }));
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_27: Option<String> = None;
-        let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_26 =
+        let mut __try_ret_31: Option<String> = None;
+        let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_30 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 text = discord.utils.remove_markdown(text);
                 None
             }));
-        match __try_res_26 {
+        match __try_res_30 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_27 = __r;
+                    __try_ret_31 = __r;
                 } else {
                 }
             }
@@ -2448,32 +2522,33 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
-                                logger.debug(&format!("{}", "MIQ: マークダウン除去に失敗しました"));
+                                crate::core::general::common::__data_logger()
+                                    .debug(&format!("{}", "MIQ: マークダウン除去に失敗しました"));
                                 None
                             },
                         ));
-                        match __h_res_29 {
+                        match __h_res_33 {
                             Ok(__hr) => {
-                                __try_ret_27 = __hr;
+                                __try_ret_31 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_28 = Some(__hp);
+                                __try_pend_32 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_28 = Some(__payload);
+                        __try_pend_32 = Some(__payload);
                     }
                 } else {
-                    __try_pend_28 = Some(__payload);
+                    __try_pend_32 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_28 {
+        if let Some(__p) = __try_pend_32 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_27 {
+        if let Some(__v) = __try_ret_31 {
             return __v;
         }
     }
@@ -2516,9 +2591,9 @@ pub fn __data__MIQ_NO_LINE_START() -> &'static HashSet<String> {
     })
 }
 
-// UNIMPLEMENTED: function `_miq_wrap` has unannotated parameter(s): draw, font (core/general/miq/miq.py:733:0)
+// UNIMPLEMENTED: function `_miq_wrap` has unannotated parameter(s): font (core/general/miq/miq.py:733:0)
 
-// UNIMPLEMENTED: function `_miq_fit` has unannotated parameter(s): draw (core/general/miq/miq.py:760:0)
+// UNIMPLEMENTED: return type of `_miq_fit` cannot be determined uniquely from its return statements (core/general/miq/miq.py:760:0)
 
 // UNIMPLEMENTED: function `_miq_mix` has unannotated parameter(s): a, b (core/general/miq/miq.py:779:0)
 
@@ -2555,9 +2630,55 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>"))
 }
 
-// UNIMPLEMENTED: function `_miq_sticker_renderable` has unannotated parameter(s): sticker (core/general/miq/miq.py:940:0)
+pub fn _miq_sticker_renderable(sticker: String) -> bool {
+    let mut ft = {
+        let _ = &sticker;
+        ()
+    };
+    let mut val = {
+        let _ = &ft;
+        ft
+    };
+    (1, 2, 4).contains(&val)
+}
 
-// UNIMPLEMENTED: function `_miq_is_image_attachment` has unannotated parameter(s): att (core/general/miq/miq.py:947:0)
+pub fn _miq_is_image_attachment(att: String) -> bool {
+    let mut ct = {
+        let __v = ({
+            let _ = &att;
+            ()
+        })
+        .clone();
+        if false {
+            __v
+        } else {
+            ""
+        }
+    }
+    .to_lowercase();
+    if ct.starts_with(&"image/") {
+        return true;
+    }
+    let mut fname = {
+        let __v = ({
+            let _ = &att;
+            ""
+        })
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .to_lowercase();
+    (fname.ends_with(&".png")
+        || fname.ends_with(&".jpg")
+        || fname.ends_with(&".jpeg")
+        || fname.ends_with(&".gif")
+        || fname.ends_with(&".webp")
+        || fname.ends_with(&".bmp"))
+}
 
 // UNIMPLEMENTED: function `_miq_line_message_has_media` has unannotated parameter(s): message (core/general/miq/miq.py:955:0)
 
@@ -2677,7 +2798,12 @@ pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
     if user_id.is_none() {
         return false;
     }
-    miq_get_prefs((user_id).unwrap())["refuse"]
+    __truthy(
+        &((miq_get_prefs((user_id).unwrap()))
+            .get("refuse")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refuse")))
+            .clone()),
+    )
 }
 
 // UNIMPLEMENTED: function `miq_save_prefs` has unannotated parameter(s): prefs (core/general/miq/miq.py:1076:0)
@@ -2718,7 +2844,7 @@ impl MiqMixin {
     pub fn _miq_pillow_missing(&self) {
         if !(self._levelup_pillow_warned) {
             self._levelup_pillow_warned = true;
-            logger.warning(&format!(
+            crate::core::general::common::__data_logger().warning(&format!(
                 "{}",
                 "MIQ: Pillow が未インストールです (pip install pillow)"
             ));

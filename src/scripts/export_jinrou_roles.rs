@@ -229,15 +229,41 @@ fn __xlate_slice_str(
 
 // project import `core.game.jinrou` resolved via crate::
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+    })
+}
+
+pub fn __data_COG() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __data_ROOT()
+            .join("core")
+            .join("game")
+            .join("jinrou")
+            .join("common.py")
+    })
+}
+
 pub fn __data_ASSETS() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ROOT.join("Assets"))
+    DATA.get_or_init(|| __data_ROOT().join("Assets"))
 }
 
 pub fn __data_OUT_TS() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        ROOT.join("web")
+        __data_ROOT()
+            .join("web")
             .join("lib")
             .join("games")
             .join("jinrou-roles.ts")
@@ -246,7 +272,13 @@ pub fn __data_OUT_TS() -> &'static PathBuf {
 
 pub fn __data_IMG_DIR() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ROOT.join("web").join("public").join("img").join("jinrou"))
+    DATA.get_or_init(|| {
+        __data_ROOT()
+            .join("web")
+            .join("public")
+            .join("img")
+            .join("jinrou")
+    })
 }
 
 pub const TEAMS: &[(&str, &str)] = &[
@@ -452,19 +484,6 @@ pub fn main() {
                 .to_string_lossy()
                 .into_owned();
         };
-        let mut ROOT = std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf();
-        let mut COG = ROOT
-            .join("core")
-            .join("game")
-            .join("jinrou")
-            .join("common.py");
         let mut USE_SLUG = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         std::process::exit(__py_main(__xlate_slice_vec(
             &std::env::args().collect::<Vec<String>>(),

@@ -2,33 +2,27 @@
  "source": "tests/test_command_control.py",
  "from": "python",
  "to": "rust",
- "total": 877,
- "full": 803,
- "partial": 21,
+ "total": 901,
+ "full": 820,
+ "partial": 30,
  "unsupported": [
   {
    "src": "tests/test_command_control.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, get_settings, guard, guard_message"
+   "reason": "project import `core.support.command_control` has unresolved symbol(s): get_settings, guard, guard_message"
   },
   {
    "src": "tests/test_command_control.py:50:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `set` has unannotated parameter(s): key, value, wait"
+   "reason": "function `set` has unannotated parameter(s): key, value"
   },
   {
    "src": "tests/test_command_control.py:53:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `delete` has unannotated parameter(s): key, wait"
-  },
-  {
-   "src": "tests/test_command_control.py:61:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_user` has unannotated parameter(s): user_id, administrator, manage_guild"
+   "reason": "function `delete` has unannotated parameter(s): key"
   },
   {
    "src": "tests/test_command_control.py:72:25",
@@ -119,12 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `guard` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_control.py:222:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_message` has unannotated parameter(s): guild_id, user"
   },
   {
    "src": "tests/test_command_control.py:241:30",
@@ -351,6 +339,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_command_control.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_command_control.py:44:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -367,6 +361,30 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `make_store` inferred as `GuildSettings`"
+  },
+  {
+   "src": "tests/test_command_control.py:61:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_user` inferred from same-module call sites/defaults: user_id: i64, administrator: bool, manage_guild: bool"
+  },
+  {
+   "src": "tests/test_command_control.py:61:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_user` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_command_control.py:62:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_command_control.py:64:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_command_control.py:114:8",
@@ -397,6 +415,30 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_command_control.py:222:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_message` inferred from same-module call sites/defaults: guild_id: Option<i64>, user: Option<__XlateNamespace>"
+  },
+  {
+   "src": "tests/test_command_control.py:222:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_command_control.py:223:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_command_control.py:224:44",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_command_control.py:248:8",

@@ -403,6 +403,11 @@ pub use crate::core::vc::karaoke::common::*;
 
 pub use crate::core::vc::karaoke::common::CHANNELS;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_karaoke")))
+}
+
 pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     let mut audio_16bit = np.frombuffer(pcm_data);
     if ((audio_16bit).len() as i64) == 0 {
@@ -471,7 +476,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_karaoke"));
         patch_voice_recv_client();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

@@ -2,6 +2,20 @@
 
 use std::path::PathBuf;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -228,7 +242,7 @@ pub use crate::core::general::common::*;
 pub use crate::core::general::miq::miq::_miq_available_fonts;
 pub use crate::core::general::miq::miq::_miq_clean_text;
 pub use crate::core::general::miq::miq::miq_is_refusing;
-// UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font, _miq_save_png, _miq_wrap, miq_get_prefs (core/general/meme.py:11:0)
+// UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap, miq_get_prefs (core/general/meme.py:11:0)
 
 pub const MEME_MAX_EDGE: i64 = 1200;
 
@@ -246,7 +260,8 @@ pub const MEME_IMAGE_EXTS: (&str, &str, &str, &str, &str, &str) =
 
 pub fn _meme_font_path() -> Option<String> {
     let mut fonts = _miq_available_fonts();
-    let mut bold_file = _MIQ_ASSET_FONTS.join("MPLUSRounded1c-Bold.ttf");
+    let mut bold_file =
+        crate::core::general::miq::miq::__data__MIQ_ASSET_FONTS().join("MPLUSRounded1c-Bold.ttf");
     if bold_file.exists() {
         return Some(bold_file.to_string_lossy().into_owned());
     }
@@ -295,7 +310,7 @@ pub fn _meme_font_path() -> Option<String> {
     }
 }
 
-// UNIMPLEMENTED: function `_meme_fit` has unannotated parameter(s): draw (core/general/meme.py:35:0)
+// UNIMPLEMENTED: return type of `_meme_fit` cannot be determined uniquely from its return statements (core/general/meme.py:35:0)
 
 pub fn render_meme_png(
     image_bytes: Option<Vec<u8>>,
@@ -398,13 +413,17 @@ impl MemeMixin {
     }
     pub fn _meme_font_for(&self, user_id: i64) -> Option<String> {
         let mut prefs = miq_get_prefs(user_id);
-        if prefs.get("font") {
+        if __truthy(&(__get(&prefs, "font"))) {
             let mut path = _miq_available_fonts()
                 .iter()
                 .cloned()
                 .filter_map(|__comp_item| {
                     let (k, _label, p) = __comp_item.clone();
-                    if k == prefs["font"] {
+                    if k == (prefs)
+                        .get("font")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "font")))
+                        .clone()
+                    {
                         Some(p)
                     } else {
                         None
@@ -449,7 +468,7 @@ impl MemeMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Vec<u8>>> {
-                                    logger.debug(&format!(
+                                    crate::core::general::common::__data_logger().debug(&format!(
                                         "{}",
                                         "meme: URLからの画像取得に失敗しました"
                                     ));

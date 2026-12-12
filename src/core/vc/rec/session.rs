@@ -606,7 +606,7 @@ pub use crate::core::support::emojis::PAUSE;
 
 pub use crate::core::vc::rec::common::*;
 
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): RECORD_LIMIT_SECONDS (core/vc/rec/session.py:27:0)
+// project import `core.vc.rec.common` resolved via crate::
 
 // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (core/vc/rec/session.py:28:0)
 
@@ -643,7 +643,10 @@ impl SessionMixin {
                             &(format!(
                                 "{} 録音が上限の {} 分に達したため自動で停止しました",
                                 CLOCK,
-                                __floordiv(RECORD_LIMIT_SECONDS, 60)
+                                __floordiv(
+                                    crate::core::vc::rec::common::__data_RECORD_LIMIT_SECONDS(),
+                                    60
+                                )
                             )),
                         )
                         .unwrap(),
@@ -679,7 +682,7 @@ impl SessionMixin {
         .clone()
     }
     pub async fn status_command(&self, r: Responder) {
-        let mut session = self.sessions.get(r.guild.id);
+        let mut session = self.sessions.get(r.guild().id);
         if session {
             let mut sink: RecordingSink = session["sink"];
             let mut elapsed = (std::time::SystemTime::now()

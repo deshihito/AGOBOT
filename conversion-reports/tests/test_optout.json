@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 297,
- "full": 235,
- "partial": 26,
+ "full": 234,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_optout.py:14:0",
@@ -247,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_optout.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_optout.py:27:0",

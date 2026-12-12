@@ -1865,7 +1865,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/gomoku/cog.py:13:0)
+// project import `core.paths` resolved via crate::
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/gomoku/cog.py:15:0)
 
@@ -2054,7 +2054,7 @@ impl Gomoku {
         "".to_string()
     }
     // UNIMPLEMENTED: function `player_label` has unannotated parameter(s): game, color (core/game/gomoku/cog.py:224:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty (core/game/gomoku/cog.py:228:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/gomoku/cog.py:228:4)
     // UNIMPLEMENTED: function `_teardown` has unannotated parameter(s): channel_id, g (core/game/gomoku/cog.py:264:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/gomoku/cog.py:270:4)
     // UNIMPLEMENTED: function `_cpu_move` has unannotated parameter(s): g (core/game/gomoku/cog.py:282:4)

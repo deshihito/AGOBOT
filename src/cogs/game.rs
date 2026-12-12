@@ -793,9 +793,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.game")))
 }
 
-pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
-    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_FAILED_FEATURES() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub const _FEATURE_MODULES: (

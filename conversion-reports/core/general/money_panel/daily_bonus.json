@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 323,
- "full": 289,
+ "full": 290,
  "partial": 26,
  "unsupported": [
-  {
-   "src": "core/general/money_panel/daily_bonus.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/general/money_panel/daily_bonus.py:72:22",
    "node": "MethodCall",

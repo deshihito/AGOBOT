@@ -13,6 +13,8 @@
 //! 送信側が離れていて静的には断定できないため、フローの回帰テスト
 //! (tests/test_translation_panel_v2.py) で固定する。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -2113,9 +2115,45 @@ pub fn __data_SEND_EDIT_ATTRS() -> &'static HashSet<String> {
 
 // UNIMPLEMENTED: function `_builds_v2_view` has unannotated parameter(s): expr (tests/test_v2_embed_guard.py:36:0)
 
-// UNIMPLEMENTED: function `_violations_in_source` has unannotated parameter(s): src, label (tests/test_v2_embed_guard.py:46:0)
+pub fn _violations_in_source(src: String, label: String) -> Vec<String> {
+    let mut found: Vec<String> = Vec::new();
+    for node in ast.walk(ast.parse(src)) {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            continue;
+        }
+        let mut func = node.func;
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            || !__data_SEND_EDIT_ATTRS().contains(&func.attr)
+        {
+            continue;
+        }
+        let mut kwargs = node
+            .keywords
+            .into_iter()
+            .filter(|kw| kw.arg)
+            .map(|kw| (kw.arg, kw.value))
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut embed_expr = kwargs.get("embed", kwargs.get("embeds"));
+        if embed_expr.is_none() || _is_none(embed_expr) {
+            continue;
+        }
+        let mut view_expr = kwargs.get("view");
+        if view_expr.is_some() && _builds_v2_view(view_expr) {
+            found.push(format!(
+                "{}:{} {}() が embed と V2 ビューを同時に渡しています (50035 になります)",
+                label, node.lineno, func.attr
+            ));
+        }
+    }
+    found
+}
 
-// UNIMPLEMENTED: function `_violations` has unannotated parameter(s): path (tests/test_v2_embed_guard.py:66:0)
+pub fn _violations(path: &PathBuf) -> Vec<String> {
+    _violations_in_source(
+        path.read_text(),
+        format!("{}", path.relative_to(__data_REPO_ROOT())),
+    )
+}
 
 pub struct V2EmbedGuardTest {
     pub __base: __XlateTestCase,
@@ -2165,7 +2203,7 @@ impl V2EmbedGuardTest {
                 }
                 __v
             } {
-                violations.extend(_violations(path));
+                violations.extend(_violations(&(path)));
             }
         }
         __xlate_assert_eq(
@@ -2183,7 +2221,10 @@ impl V2EmbedGuardTest {
     pub fn test_detector_catches_the_pattern(&mut self) {
         let mut bad = "async def f(interaction, view):\n    await interaction.response.send_message(\n        embed=view.embed(), view=as_panel_v2(view))\n";
         __xlate_assert_eq(
-            __XlatePyVal::Int(((_violations_in_source(bad, "synthetic")).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((_violations_in_source(bad.to_string(), "synthetic".to_string())).len() as i64)
+                    as i128,
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -2191,7 +2232,7 @@ impl V2EmbedGuardTest {
         let mut ok_clear = "async def f(interaction, view):\n    await interaction.response.edit_message(\n        embed=None, view=as_panel_v2(view))\n";
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_violations_in_source(ok_clear, "synthetic"))
+                (_violations_in_source(ok_clear.to_string(), "synthetic".to_string()))
                     .iter()
                     .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                     .collect(),
@@ -2203,7 +2244,7 @@ impl V2EmbedGuardTest {
         let mut ok_plain = "async def f(interaction, view):\n    await interaction.response.edit_message(\n        embed=view.embed(), view=view)\n";
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_violations_in_source(ok_plain, "synthetic"))
+                (_violations_in_source(ok_plain.to_string(), "synthetic".to_string()))
                     .iter()
                     .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
                     .collect(),

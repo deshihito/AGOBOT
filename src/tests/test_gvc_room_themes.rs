@@ -2951,6 +2951,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.vc` resolved via crate::
 
 // project import `core.vc.globalvc` resolved via crate::
@@ -2961,14 +2976,19 @@ pub use crate::core::vc::globalvc::manage::ManageMixin;
 
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::vc::globalvc::themes::__data_JST())
+}
+
 pub fn __data_DAY1() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(JST)))
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(__data_JST())))
 }
 
 pub fn __data_DAY2() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 9, 12, 0, 0, 0, Some(JST)))
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 9, 12, 0, 0, 0, Some(__data_JST())))
 }
 
 pub struct ThemeForTest {
@@ -3046,7 +3066,7 @@ impl ThemeForTest {
                 .to_string(),
             ),
             __XlatePyVal::List(
-                (themes.THEME_POOL)
+                (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                     .iter()
                     .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
                     .collect(),
@@ -3057,7 +3077,7 @@ impl ThemeForTest {
     }
     pub fn test_rotates_daily_through_pool(&mut self) {
         let mut start = __data_DAY1().date();
-        let mut seen = (0..((themes.THEME_POOL).len() as i64))
+        let mut seen = (0..((crate::core::vc::globalvc::themes::__data_THEME_POOL()).len() as i64))
             .collect::<Vec<i64>>()
             .iter()
             .map(|i| {
@@ -3077,7 +3097,9 @@ impl ThemeForTest {
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
-            __XlatePyVal::Int(((themes.THEME_POOL).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::vc::globalvc::themes::__data_THEME_POOL()).len() as i64) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -3166,16 +3188,26 @@ impl RoomPersistenceTest {
             )
             .unwrap(),
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.tmp.cleanup();
     }
     pub fn test_round_trip_with_new_fields(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "常設部屋".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "常設部屋".to_string();
+            let __v = RoomConfig::new(
                 "常設部屋".to_string(),
                 110,
                 10,
@@ -3192,13 +3224,24 @@ impl RoomPersistenceTest {
                 true,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         crate::core::vc::globalvc::rooms::_persist_rooms();
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         crate::core::vc::globalvc::rooms::_load_rooms();
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("常設部屋")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設部屋")))
             .clone();
@@ -3329,10 +3372,15 @@ impl RotateRoomThemesTest {
             )
             .unwrap(),
         );
-        rooms_mod.ROOMS.clear();
-        rooms_mod.ROOMS.insert(
-            "auto".to_string(),
-            RoomConfig::new(
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __k = "auto".to_string();
+            let __v = RoomConfig::new(
                 "auto".to_string(),
                 1,
                 10,
@@ -3349,11 +3397,15 @@ impl RotateRoomThemesTest {
                 true,
                 false,
                 "".to_string(),
-            ),
-        );
-        rooms_mod.ROOMS.insert(
-            "fixed".to_string(),
-            RoomConfig::new(
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        {
+            let __k = "fixed".to_string();
+            let __v = RoomConfig::new(
                 "fixed".to_string(),
                 1,
                 10,
@@ -3370,11 +3422,15 @@ impl RotateRoomThemesTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
-        rooms_mod.ROOMS.insert(
-            "plain".to_string(),
-            RoomConfig::new(
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        {
+            let __k = "plain".to_string();
+            let __v = RoomConfig::new(
                 "plain".to_string(),
                 1,
                 10,
@@ -3391,11 +3447,20 @@ impl RotateRoomThemesTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.tmp.cleanup();
     }
     pub fn test_only_auto_permanent_rooms_rotate(&mut self) {
@@ -3405,8 +3470,10 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("auto")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
                     .clone()
@@ -3427,8 +3494,10 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("fixed")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fixed")))
                     .clone()
@@ -3441,8 +3510,10 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("plain")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "plain")))
                     .clone()
@@ -3456,8 +3527,10 @@ impl RotateRoomThemesTest {
     }
     pub fn test_same_day_is_stable_next_day_rotates(&mut self) {
         crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY1());
-        let mut first = rooms_mod
-            .ROOMS
+        let mut first = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("auto")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
             .clone()
@@ -3467,8 +3540,10 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("auto")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
                     .clone()
@@ -3485,8 +3560,10 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_ne(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("auto")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
                     .clone()
@@ -3741,14 +3818,24 @@ impl AdminGateTest {
             )
             .unwrap(),
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.mixin = ManageMixin::new();
         self.mixin.bot = FakeBot::new(
             serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap(),
         );
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.tmp.cleanup();
     }
     pub async fn test_normal_user_cannot_create_permanent_room(&mut self) {
@@ -3766,18 +3853,18 @@ impl AdminGateTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str(("常設").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_4, __pyv_5)| {
-                        (
-                            __XlatePyVal::Str((__pyk_4).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_5)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_4, __pyv_5)| {
+                    (
+                        __XlatePyVal::Str((__pyk_4).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -3800,8 +3887,10 @@ impl AdminGateTest {
             true,
         ))
         .await;
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("常設")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
             .clone();
@@ -3842,8 +3931,10 @@ impl AdminGateTest {
             false,
         ))
         .await;
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("通常")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
             .clone();
@@ -3860,9 +3951,9 @@ impl AdminGateTest {
         );
     }
     pub async fn test_admin_theme_change_modes(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "常設".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
                 "常設".to_string(),
                 1,
                 10,
@@ -3879,15 +3970,21 @@ impl AdminGateTest {
                 true,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
             ._room_theme_impl(r, "常設".to_string(), "映画の話".to_string()))
         .await;
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("常設")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
             .clone();
@@ -3944,9 +4041,9 @@ impl AdminGateTest {
         );
     }
     pub async fn test_normal_user_cannot_change_theme(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "常設".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
                 "常設".to_string(),
                 1,
                 10,
@@ -3963,8 +4060,12 @@ impl AdminGateTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
         (self
             .mixin
@@ -3972,8 +4073,10 @@ impl AdminGateTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("常設")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
                     .clone()
@@ -3986,9 +4089,9 @@ impl AdminGateTest {
         );
     }
     pub async fn test_theme_change_rejects_normal_room_and_missing_room(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "通常".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
                 "通常".to_string(),
                 1,
                 10,
@@ -4005,8 +4108,12 @@ impl AdminGateTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
@@ -4014,8 +4121,10 @@ impl AdminGateTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (rooms_mod
-                    .ROOMS
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get("通常")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
                     .clone()
@@ -4194,13 +4303,23 @@ impl AdminDeleteTest {
             )
             .unwrap(),
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         {
             (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
         };
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         {
             (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
         };
@@ -4211,9 +4330,9 @@ impl AdminDeleteTest {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `user_id`")
     }
     pub async fn test_admin_deletes_permanent_room_of_other(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "常設".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
                 "常設".to_string(),
                 555,
                 10,
@@ -4230,33 +4349,37 @@ impl AdminDeleteTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         (self.delete(ADMIN_ID, "常設")).await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("常設").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_8, __pyv_9)| {
-                        (
-                            __XlatePyVal::Str((__pyk_8).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_9)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_8, __pyv_9)| {
+                    (
+                        __XlatePyVal::Str((__pyk_8).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_9)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_admin_deletes_normal_room_of_other(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "通常".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
                 "通常".to_string(),
                 555,
                 10,
@@ -4273,33 +4396,37 @@ impl AdminDeleteTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         (self.delete(ADMIN_ID, "通常")).await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("通常").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_12, __pyv_13)| {
-                        (
-                            __XlatePyVal::Str((__pyk_12).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_13)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_12, __pyv_13)| {
+                    (
+                        __XlatePyVal::Str((__pyk_12).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_non_admin_cannot_delete_permanent_room(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "常設".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
                 "常設".to_string(),
                 555,
                 10,
@@ -4316,24 +4443,28 @@ impl AdminDeleteTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         let mut r = (self.delete(111, "常設")).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("常設").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_16, __pyv_17)| {
-                        (
-                            __XlatePyVal::Str((__pyk_16).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_17)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_16, __pyv_17)| {
+                    (
+                        __XlatePyVal::Str((__pyk_16).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_17)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -4346,9 +4477,9 @@ impl AdminDeleteTest {
         );
     }
     pub async fn test_non_admin_cannot_delete_normal_room_of_other(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "通常".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
                 "通常".to_string(),
                 555,
                 10,
@@ -4365,33 +4496,37 @@ impl AdminDeleteTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         (self.delete(111, "通常")).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("通常").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_20, __pyv_21)| {
-                        (
-                            __XlatePyVal::Str((__pyk_20).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_21)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_20, __pyv_21)| {
+                    (
+                        __XlatePyVal::Str((__pyk_20).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_21)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_creator_still_deletes_own_normal_room(&mut self) {
-        rooms_mod.ROOMS.insert(
-            "通常".to_string(),
-            RoomConfig::new(
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
                 "通常".to_string(),
                 111,
                 10,
@@ -4408,24 +4543,28 @@ impl AdminDeleteTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         (self.delete(111, "通常")).await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("通常").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_24, __pyv_25)| {
-                        (
-                            __XlatePyVal::Str((__pyk_24).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_25)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_24, __pyv_25)| {
+                    (
+                        __XlatePyVal::Str((__pyk_24).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_25)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -4472,15 +4611,16 @@ impl ThemePoolExpansionTest {
     }
     pub fn test_pool_has_40_unique_themes(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((themes.THEME_POOL).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::vc::globalvc::themes::__data_THEME_POOL()).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((40) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((themes
-                    .THEME_POOL
+                ((crate::core::vc::globalvc::themes::__data_THEME_POOL()
                     .iter()
                     .cloned()
                     .collect::<std::collections::HashSet<_>>())
@@ -4513,7 +4653,7 @@ impl ThemePoolExpansionTest {
                     .collect(),
             ),
             __xlate_py_set_of(__XlatePyVal::List(
-                (themes.THEME_POOL)
+                (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                     .iter()
                     .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
                     .collect(),
@@ -4668,10 +4808,20 @@ impl GvcPermCommandTest {
             )
             .unwrap(),
         );
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn tearDown(&mut self) {
-        rooms_mod.ROOMS.clear();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
         self.tmp.cleanup();
     }
     pub fn make_ctx<__T0>(&mut self, __arg0: __T0) {
@@ -4687,8 +4837,10 @@ impl GvcPermCommandTest {
     }
     pub async fn test_admin_creates_permanent_room_via_command(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "".to_string())).await;
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("常設コマンド")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
             .clone();
@@ -4705,8 +4857,10 @@ impl GvcPermCommandTest {
     }
     pub async fn test_admin_creates_with_fixed_theme(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "映画の話".to_string())).await;
-        let mut room = rooms_mod
-            .ROOMS
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
             .get("常設コマンド")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
             .clone();
@@ -4728,18 +4882,18 @@ impl GvcPermCommandTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str(("常設コマンド").to_string()),
             __XlatePyVal::Dict(
-                (rooms_mod.ROOMS)
-                    .iter()
-                    .map(|(__pyk_32, __pyv_33)| {
-                        (
-                            __XlatePyVal::Str((__pyk_32).to_string()),
-                            __XlatePyVal::Repr(
-                                format!("{:?}", (__pyv_33)),
-                                "RoomConfig".to_string(),
-                            ),
-                        )
-                    })
-                    .collect(),
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_32, __pyv_33)| {
+                    (
+                        __XlatePyVal::Str((__pyk_32).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_33)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -4777,19 +4931,10 @@ impl GvcPermCommandTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(
@@ -4822,7 +4967,6 @@ pub fn main() {
                 }
             };
         }
-        let mut JST = themes.JST;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

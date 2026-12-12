@@ -2,9 +2,9 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 662,
- "full": 569,
- "partial": 50,
+ "total": 670,
+ "full": 574,
+ "partial": 55,
  "unsupported": [
   {
    "src": "tests/test_person_analysis.py:14:0",
@@ -25,16 +25,10 @@
    "reason": "project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets"
   },
   {
-   "src": "tests/test_person_analysis.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_user` has unannotated parameter(s): user_id, bot"
-  },
-  {
    "src": "tests/test_person_analysis.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, reply_author, mentions, created_at"
+   "reason": "function `make_message` has unannotated parameter(s): msg_type, created_at"
   },
   {
    "src": "tests/test_person_analysis.py:58:18",
@@ -136,13 +130,7 @@
    "src": "tests/test_person_analysis.py:252:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE"
-  },
-  {
-   "src": "tests/test_person_analysis.py:258:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
   },
   {
    "src": "tests/test_person_analysis.py:262:8",
@@ -295,6 +283,36 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_person_analysis.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_person_analysis.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `UTC_10AM` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_person_analysis.py:33:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_user` inferred from same-module call sites/defaults: user_id: i64, bot: bool"
+  },
+  {
+   "src": "tests/test_person_analysis.py:33:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_user` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:34:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_person_analysis.py:122:0",

@@ -1335,7 +1335,7 @@ pub use crate::core::general::exp::exp::level_from_exp;
 
 pub const LEVELUP_SECTION: &str = "levelup_notify";
 
-// UNIMPLEMENTED: function `get_levelup_settings` has unannotated parameter(s): store (core/general/exp/levelup.py:11:0)
+// UNIMPLEMENTED: function get_levelup_settings: return type annotation has no Rust equivalent in v1 (core/general/exp/levelup.py:11:0)
 
 pub const _LEVELUP_SS: i64 = 2;
 
@@ -1435,7 +1435,7 @@ pub fn _levelup_pick_display_font() -> Option<String> {
 
 // UNIMPLEMENTED: return type of `_levelup_display_font` cannot be determined uniquely from its return statements (core/general/exp/levelup.py:166:0)
 
-// UNIMPLEMENTED: function `_levelup_draw_tracked` has unannotated parameter(s): d, xy, text, font, fill (core/general/exp/levelup.py:178:0)
+// UNIMPLEMENTED: function `_levelup_draw_tracked` has unannotated parameter(s): xy, font, fill (core/general/exp/levelup.py:178:0)
 
 pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
     let mut out: Vec<String> = Vec::new();
@@ -1586,7 +1586,7 @@ pub fn render_levelup_card(
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Vec<u8>> {
-                                    logger.debug(&format!(
+                                    crate::core::general::common::__data_logger().debug(&format!(
                                         "{}",
                                         "レベルアップカード: アバターの取得に失敗しました"
                                     ));
@@ -1695,7 +1695,7 @@ pub fn render_levelup_card(
     _levelup_draw_tracked(
         d,
         (TX, up_top),
-        up_text,
+        up_text.to_string(),
         up_font,
         INK,
         ((up_tracking) as f64),

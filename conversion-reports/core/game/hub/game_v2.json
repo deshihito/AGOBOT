@@ -76,7 +76,7 @@
    "src": "core/game/hub/game_v2.py:451:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `paginate_labels` has unannotated parameter(s): labels, page"
+   "reason": "function `paginate_labels` has unannotated parameter(s): labels"
   }
  ],
  "partial_notes": [

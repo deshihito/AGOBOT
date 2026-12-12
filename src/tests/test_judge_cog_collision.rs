@@ -2595,8 +2595,24 @@ impl JudgeCogCollisionTest {
             sys.modules.pop("core.general.judgement.cog", ());
         }
     }
-    pub async fn _load_both<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_load_both` has unannotated parameter `order`")
+    pub async fn _load_both(&mut self, order: Vec<String>) -> __XlateBot {
+        let mut modules = serde_json::Value::Object(
+            vec![
+                (
+                    ("cogs.judgement").to_string(),
+                    serde_json::to_value(&("core.general.judgement.cog")).unwrap(),
+                ),
+                (
+                    ("cogs.judge_comment").to_string(),
+                    serde_json::to_value(&("core.general.judge_comment.cog")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_judge_cog_collision.py:71:8)
+        unreachable!();
     }
     pub fn test_cog_names_are_distinct(&mut self) {
         // project import `core.general.judge_comment` resolved via crate::

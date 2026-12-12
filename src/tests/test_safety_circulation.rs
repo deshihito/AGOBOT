@@ -3491,7 +3491,18 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_circulation.py:34:0)

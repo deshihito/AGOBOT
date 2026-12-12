@@ -381,6 +381,23 @@ pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
     })
 }
 
+pub fn __data_SHARED_FEATURES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "music".to_string(),
+            "global".to_string(),
+            "transcribe".to_string(),
+            "tts".to_string(),
+            "match".to_string(),
+            "radio".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
     static DATA: std::sync::OnceLock<HashMap<String, Option<String>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::from([("stop".to_string(), { None }), ("time_limit".to_string(), { None }), ("idle".to_string(), Some("ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。".to_string())), ("disconnected".to_string(), Some("ボイスチャンネルから切断されたため、{label}を終了しました。".to_string())), ("takeover".to_string(), Some(("{by} さんが{by_label}を始めたため、{label}を終了しました。").to_string())), ("leave".to_string(), Some(("{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。").to_string()))]))
@@ -648,17 +665,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut SHARED_FEATURES = std::collections::HashSet::from([
-            "music".to_string(),
-            "global".to_string(),
-            "transcribe".to_string(),
-            "tts".to_string(),
-            "match".to_string(),
-            "radio".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
         let mut Cleanup = Callable[(vec![str], Any)];
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

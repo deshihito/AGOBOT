@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 54,
- "full": 36,
- "partial": 9,
+ "full": 35,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_vc_hub_panel_fallback.py:9:0",
@@ -34,7 +34,7 @@
    "src": "tests/test_vc_hub_panel_fallback.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `not_found` has unannotated parameter(s): code"
+   "reason": "return type of `not_found` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:37:0",
@@ -79,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:15:20",

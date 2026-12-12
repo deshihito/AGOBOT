@@ -641,7 +641,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 pub use crate::core::game::rta::clock::_query_ntp_offset;
 pub use crate::core::game::rta::clock::_NTP_EPOCH_OFFSET;
-// UNIMPLEMENTED: project import `core.game.rta.clock` has unresolved symbol(s): logger, _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once (core/game/rta/entry.py:16:0)
+// UNIMPLEMENTED: project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once (core/game/rta/entry.py:16:0)
 
 pub use crate::core::game::rta::common::CLOCK_MIN_SAMPLES;
 pub use crate::core::game::rta::common::CLOCK_STALE_AFTER;
@@ -664,28 +664,23 @@ pub use crate::core::game::rta::common::SABACHA_BOT_ID;
 pub use crate::core::game::rta::common::SEND_MARGIN;
 pub use crate::core::game::rta::common::SHARKBOT_BOT_ID;
 pub use crate::core::game::rta::common::TAKASUMI_BOT_ID;
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): logger, COOLDOWN, STALE_SECONDS, PERMANENT_HTTP_STATUS, ACTION_CHOICES, EVENT_TYPE_CHOICES, LEADERBOARD_SCOPE_CHOICES, ALLOWED_CHANNEL_TYPES (core/game/rta/entry.py:17:0)
+// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): ALLOWED_CHANNEL_TYPES (core/game/rta/entry.py:17:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.detect` has unresolved symbol(s): logger, _JST, _named_field_next_time, _sabacha_next_time, detect_event (core/game/rta/entry.py:18:0)
+// UNIMPLEMENTED: project import `core.game.rta.detect` has unresolved symbol(s): _named_field_next_time, _sabacha_next_time, detect_event (core/game/rta/entry.py:18:0)
 
 pub use crate::core::game::rta::events::EventsMixin;
-// UNIMPLEMENTED: project import `core.game.rta.events` has unresolved symbol(s): logger (core/game/rta/entry.py:19:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): logger, _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary (core/game/rta/entry.py:20:0)
+// UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary (core/game/rta/entry.py:20:0)
 
 pub use crate::core::game::rta::reminder::ReminderMixin;
-// UNIMPLEMENTED: project import `core.game.rta.reminder` has unresolved symbol(s): logger (core/game/rta/entry.py:21:0)
 
 pub use crate::core::game::rta::settings::SettingsMixin;
-// UNIMPLEMENTED: project import `core.game.rta.settings` has unresolved symbol(s): logger (core/game/rta/entry.py:22:0)
 
 pub use crate::core::game::rta::types::_Reminder;
-// UNIMPLEMENTED: project import `core.game.rta.types` has unresolved symbol(s): logger, _GONE (core/game/rta/entry.py:23:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.views` has unresolved symbol(s): logger, BumpRtaRoleView, RtaBoardView (core/game/rta/entry.py:24:0)
+// UNIMPLEMENTED: project import `core.game.rta.views` has unresolved symbol(s): BumpRtaRoleView, RtaBoardView (core/game/rta/entry.py:24:0)
 
 pub use crate::core::game::rta::worker::WorkerMixin;
-// UNIMPLEMENTED: project import `core.game.rta.worker` has unresolved symbol(s): logger (core/game/rta/entry.py:25:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

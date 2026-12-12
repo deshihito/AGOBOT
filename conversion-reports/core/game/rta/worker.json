@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 306,
- "full": 243,
+ "full": 244,
  "partial": 13,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-  },
-  {
-   "src": "core/game/rta/worker.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.common` has unresolved symbol(s): COOLDOWN, STALE_SECONDS"
   },
   {
    "src": "core/game/rta/worker.py:21:0",

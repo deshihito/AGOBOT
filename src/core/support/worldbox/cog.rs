@@ -2669,7 +2669,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 pub use crate::core::support::storage::KVStore;
 
-// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/worldbox/cog.py:23:0)
+// project import `core.support.terminal.cog` resolved via crate::
 
 pub use crate::core::support::worldbox::state::_as_dict;
 pub use crate::core::support::worldbox::state::build_state_lines;

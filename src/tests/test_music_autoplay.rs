@@ -5165,7 +5165,7 @@ pub use crate::core::vc::music::restore::RestoreMixin;
 
 // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, build_music_panel_layout (tests/test_music_autoplay.py:23:0)
 
-// UNIMPLEMENTED: function `_track` has unannotated parameter(s): key, count, title, source_input, is_yt, b62_id (tests/test_music_autoplay.py:26:0)
+// UNIMPLEMENTED: function `_track` has unannotated parameter(s): title, source_input, b62_id (tests/test_music_autoplay.py:26:0)
 
 pub struct TrackKeyTest {
     pub __base: __XlateTestCase,
@@ -5348,10 +5348,10 @@ impl SelectCandidateTest {
         let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
             Some(HashMap::from([(
                 10,
-                vec![_track("h1", 3, (), (), true, ())],
+                vec![_track("h1".to_string(), 3, (), (), true, ())],
             )])),
-            Some(vec![_track("r1", 1, (), (), true, ())]),
-            Some(vec![_track("g1", 99, (), (), true, ())]),
+            Some(vec![_track("r1".to_string(), 1, (), (), true, ())]),
+            Some(vec![_track("g1".to_string(), 99, (), (), true, ())]),
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             { None },
@@ -5368,8 +5368,8 @@ impl SelectCandidateTest {
     }
     pub fn test_rotation_moves_to_next_user(&mut self) {
         let mut histories = HashMap::from([
-            (10, vec![_track("a", 1, (), (), true, ())]),
-            (20, vec![_track("b", 1, (), (), true, ())]),
+            (10, vec![_track("a".to_string(), 1, (), (), true, ())]),
+            (20, vec![_track("b".to_string(), 1, (), (), true, ())]),
         ]);
         let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
             Some(histories),
@@ -5398,11 +5398,11 @@ impl SelectCandidateTest {
         let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
             Some(HashMap::from([(
                 10,
-                vec![_track("h1", 1, (), (), true, ())],
+                vec![_track("h1".to_string(), 1, (), (), true, ())],
             )])),
             Some(vec![
-                _track("r1", 1, (), (), true, ()),
-                _track("r2", 1, (), (), true, ()),
+                _track("r1".to_string(), 1, (), (), true, ()),
+                _track("r2".to_string(), 1, (), (), true, ()),
             ]),
             { None },
             &(serde_json::to_value(
@@ -5426,7 +5426,7 @@ impl SelectCandidateTest {
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
                     .collect::<Vec<Value>>()
             }),
-            Some(vec![_track("g1", 5, (), (), true, ())]),
+            Some(vec![_track("g1".to_string(), 5, (), (), true, ())]),
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             { None },
@@ -5440,10 +5440,10 @@ impl SelectCandidateTest {
             let __v = match &(crate::core::vc::music::history::select_autoplay_candidate(
                 Some(HashMap::from([(
                     10,
-                    vec![_track("h1", 1, (), (), true, ())],
+                    vec![_track("h1".to_string(), 1, (), (), true, ())],
                 )])),
-                Some(vec![_track("r1", 1, (), (), true, ())]),
-                Some(vec![_track("g1", 1, (), (), true, ())]),
+                Some(vec![_track("r1".to_string(), 1, (), (), true, ())]),
+                Some(vec![_track("g1".to_string(), 1, (), (), true, ())]),
                 &(serde_json::to_value(
                     &(std::collections::HashSet::from([
                         "h1".to_string(),
@@ -5475,8 +5475,8 @@ impl SelectCandidateTest {
     }
     pub fn test_weighted_pick_prefers_heavier_with_seed(&mut self) {
         let mut items = vec![
-            _track("light", 1, (), (), true, ()),
-            _track("heavy", 1000, (), (), true, ()),
+            _track("light".to_string(), 1, (), (), true, ()),
+            _track("heavy".to_string(), 1000, (), (), true, ()),
         ];
         let mut picked =
             crate::core::vc::music::history::_weighted_pick(items, __XlateRandom::new_seeded(42));
@@ -5489,7 +5489,7 @@ impl SelectCandidateTest {
     }
 }
 
-// UNIMPLEMENTED: function `_member` has unannotated parameter(s): user_id, bot, name (tests/test_music_autoplay.py:180:0)
+// UNIMPLEMENTED: function `_member` has unannotated parameter(s): name (tests/test_music_autoplay.py:180:0)
 
 // UNIMPLEMENTED: class _RefillCog: inheritance from AutoplayMixin, LoaderMixin is not supported in v1 (tests/test_music_autoplay.py:187:0)
 
@@ -5641,15 +5641,28 @@ impl AutoplayRefillTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self._old_store = history._store;
-        history._store = Some(crate::core::vc::music::history::MusicHistoryStore::new(
-            std::path::PathBuf::from(self.tmp.name()).join("h.json"),
-            5,
-            10.0,
-        ));
+        self._old_store = crate::core::vc::music::history::__global__store()
+            .lock()
+            .unwrap()
+            .clone();
+        {
+            let __v = crate::core::vc::music::history::MusicHistoryStore::new(
+                std::path::PathBuf::from(self.tmp.name()).join("h.json"),
+                5,
+                10.0,
+            );
+            *crate::core::vc::music::history::__global__store()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn tearDown(&mut self) {
-        history._store = self._old_store;
+        {
+            let __v = self._old_store;
+            *crate::core::vc::music::history::__global__store()
+                .lock()
+                .unwrap() = __v;
+        }
         self.tmp.cleanup();
     }
     pub fn _seed_history<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {

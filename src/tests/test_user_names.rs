@@ -2112,7 +2112,12 @@ impl UserNamesTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        user_names._CACHE.clear();
+        {
+            let mut __g = crate::core::general::user_names::__global__CACHE()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
     }
     pub fn test_fallback_format(&mut self) {
         __xlate_assert_eq(

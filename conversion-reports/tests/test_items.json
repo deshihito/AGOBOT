@@ -2,8 +2,8 @@
  "source": "tests/test_items.py",
  "from": "python",
  "to": "rust",
- "total": 1063,
- "full": 998,
+ "total": 1057,
+ "full": 992,
  "partial": 51,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_items.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_store` has unannotated parameter(s): rng"
+   "reason": "function _store: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tests/test_items.py:39:12",

@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/badge.py",
  "from": "python",
  "to": "rust",
- "total": 103,
- "full": 97,
+ "total": 102,
+ "full": 96,
  "partial": 3,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/support/earthquake/badge.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_centered` has unannotated parameter(s): font, fill"
+   "reason": "function `_centered` has unannotated parameter(s): font"
   }
  ],
  "partial_notes": [

@@ -28,11 +28,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __str_of(v: &serde_json::Value) -> String {
-    v.as_str()
-        .map(|s| s.to_string())
-        .unwrap_or_else(|| v.to_string())
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -326,15 +321,28 @@ pub fn read_json(path: &PathBuf) -> Option<Value> {
     unreachable!();
 }
 
+pub fn __global__warned_strays() -> &'static std::sync::Mutex<HashSet<String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
+}
+
 pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
     let mut key = std::path::PathBuf::from(stray)
         .to_string_lossy()
         .into_owned();
-    if _warned_strays.contains(&key) {
+    if __global__warned_strays()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains(&key)
+    {
         return;
     }
     {
-        _warned_strays.insert(key);
+        let __ga0 = key;
+        let mut __g = __global__warned_strays().lock().unwrap();
+        __g.add(__ga0)
     };
     __data_logger().warning(&format!("data_paths: 旧保存先 {} にデータが残っていますが、正規保存先 {} が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical));
 }
@@ -381,13 +389,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _REPO_ROOT = repo_root();
-        let mut _warned_strays: HashSet<String> = {
-            let __src: HashSet<Value> = (std::collections::HashSet::new());
-            __src
-                .into_iter()
-                .map(|__x| __str_of(&(__x)))
-                .collect::<HashSet<String>>()
-        };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

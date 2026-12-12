@@ -2633,9 +2633,39 @@ impl FakeDb {
     // UNIMPLEMENTED: function `run_rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_record_ranks.py:139:4)
 }
 
-// UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): db (tests/test_bump_rta_record_ranks.py:229:0)
+pub fn make_cog(db: FakeDb) -> BumpRta {
+    let mut bot = __XlateNamespace::new(vec![
+        ("db_api".to_string(), serde_json::to_value(&(db)).unwrap()),
+        (
+            "get_user".to_string(),
+            serde_json::to_value(
+                &(|uid| {
+                    __XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
+                        (
+                            "name".to_string(),
+                            serde_json::to_value(&(format!("user-{}", uid))).unwrap(),
+                        ),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&(format!("user-{}", uid))).unwrap(),
+                        ),
+                        (
+                            "global_name".to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                    ])
+                }),
+            )
+            .unwrap(),
+        ),
+    ]);
+    let mut cog = BumpRta(bot);
+    cog._send_timed = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+    cog
+}
 
-// UNIMPLEMENTED: function `seed_pending` has unannotated parameter(s): db, bump_at, message_id, user_id (tests/test_bump_rta_record_ranks.py:240:0)
+// UNIMPLEMENTED: function `seed_pending` has unannotated parameter(s): db, bump_at, message_id (tests/test_bump_rta_record_ranks.py:240:0)
 
 pub fn make_message() -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -2663,7 +2693,7 @@ pub fn make_message() -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: function `sent_embed` has unannotated parameter(s): cog (tests/test_bump_rta_record_ranks.py:252:0)
+// UNIMPLEMENTED: return type of `sent_embed` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:252:0)
 
 pub struct RecordRanksTest {
     pub __base: __XlateTestCase,
@@ -4636,7 +4666,7 @@ impl RecordRanksTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        seed_pending(db, __data_T0(), "111", "321");
+        seed_pending(db, __data_T0(), "111", "321".to_string());
         (cog._record_rta_event(
             make_message(),
             "bump",

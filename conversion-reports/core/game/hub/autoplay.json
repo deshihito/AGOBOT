@@ -2,9 +2,9 @@
  "source": "core/game/hub/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 279,
- "full": 252,
- "partial": 19,
+ "total": 281,
+ "full": 254,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/hub/autoplay.py:36:0",
@@ -19,16 +19,10 @@
    "reason": "function `_build_payload` has unannotated parameter(s): state"
   },
   {
-   "src": "core/game/hub/autoplay.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_ask_d1` has unannotated parameter(s): payload"
-  },
-  {
-   "src": "core/game/hub/autoplay.py:123:7",
-   "node": "Call",
+   "src": "core/game/hub/autoplay.py:114:4",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/game/hub/autoplay.py:125:21",
@@ -139,6 +133,12 @@
    "node": "Call",
    "rule": "py-str-method",
    "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:113:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_ask_d1` inferred from same-module call sites/defaults: payload: Value"
   },
   {
    "src": "core/game/hub/autoplay.py:129:12",

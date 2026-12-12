@@ -2231,7 +2231,7 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 pub use crate::core::support::common::*;
 
-// UNIMPLEMENTED: function `get_binjou_settings` has unannotated parameter(s): store (core/support/binjou.py:9:0)
+// UNIMPLEMENTED: function get_binjou_settings: return type annotation has no Rust equivalent in v1 (core/support/binjou.py:9:0)
 
 // UNIMPLEMENTED: return type of `normalize_binjou_emoji` cannot be determined uniquely from its return statements (core/support/binjou.py:29:0)
 

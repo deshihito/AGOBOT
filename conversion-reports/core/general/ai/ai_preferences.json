@@ -3,9 +3,27 @@
  "from": "python",
  "to": "rust",
  "total": 106,
- "full": 99,
- "partial": 0,
+ "full": 96,
+ "partial": 3,
  "unsupported": [
+  {
+   "src": "core/general/ai/ai_preferences.py:6:9",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:7:15",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:8:19",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
   {
    "src": "core/general/ai/ai_preferences.py:19:47",
    "node": "MethodCall",
@@ -29,27 +47,28 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/ai/ai_preferences.py:6:9",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/general/ai/ai_preferences.py:7:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/general/ai/ai_preferences.py:8:19",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/ai/ai_preferences.py:6:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:7:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_image_store` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:8:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_reasoning_store` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

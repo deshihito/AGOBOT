@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1327,
- "full": 1258,
- "partial": 22,
+ "full": 1257,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/uno/board.py:14:0",
@@ -16,7 +16,7 @@
    "src": "core/game/uno/board.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT"
+   "reason": "project import `core.paths` has unresolved symbol(s): REPO_ROOT"
   },
   {
    "src": "core/game/uno/board.py:48:0",
@@ -40,7 +40,7 @@
    "src": "core/game/uno/board.py:85:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_centered` has unannotated parameter(s): font, fill"
+   "reason": "function `_centered` has unannotated parameter(s): font"
   },
   {
    "src": "core/game/uno/board.py:115:8",
@@ -307,6 +307,12 @@
    "node": "Import",
    "rule": "py-pil",
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/game/uno/board.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/uno/board.py:21:0",

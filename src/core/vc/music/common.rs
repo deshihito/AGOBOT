@@ -1916,7 +1916,7 @@ pub use crate::core::support::messages::MUSIC_VC_REQUIRED;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/common.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/music/common.py:30:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/common.py:31:0)
 
@@ -1946,9 +1946,24 @@ pub const YTDL_OPTIONS: &[(&str, &str)] = &[
     ),
 ];
 
+pub fn __data_YTDL_COOKIE_FILE() -> &'static Option<String> {
+    static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::env::var(&"YTDLP_COOKIE_FILE").ok())
+}
+
 pub const MAX_QUEUE_SIZE: i64 = 50;
 
 pub const MAX_PLAYLIST_ITEMS: i64 = 50;
+
+pub fn __data_SPOTIFY_PLAYLIST_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&format!(
+            "(?i){}",
+            "https?://open\\.spotify\\.com/(?:intl-[^/]+/)?playlist/([A-Za-z0-9]+)"
+        ))
+    })
+}
 
 pub fn __data_SOUNDCLOUD_URL_RE() -> &'static __XlatePattern {
     static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
@@ -2032,6 +2047,51 @@ pub fn niconico_url_kind(value: String) -> Option<String> {
 
 pub const MAX_TTS_CHARS: i64 = 300;
 
+pub fn __data_LOOP_CHOICES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new("OFF".to_string(), serde_json::to_value(&("off")).unwrap()),
+            __XlateChoice::new(
+                "1曲を繰り返す".to_string(),
+                serde_json::to_value(&("track")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "キュー全体を繰り返す".to_string(),
+                serde_json::to_value(&("queue")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_PLAYLIST_ACTION_CHOICES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new("保存".to_string(), serde_json::to_value(&("save")).unwrap()),
+            __XlateChoice::new("一覧".to_string(), serde_json::to_value(&("list")).unwrap()),
+            __XlateChoice::new("再生".to_string(), serde_json::to_value(&("play")).unwrap()),
+            __XlateChoice::new(
+                "削除".to_string(),
+                serde_json::to_value(&("delete")).unwrap(),
+            ),
+        ]
+    })
+}
+
+pub fn __data_PLAYLIST_SCOPE_CHOICES() -> &'static Vec<__XlateChoice> {
+    static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlateChoice::new("自分".to_string(), serde_json::to_value(&("me")).unwrap()),
+            __XlateChoice::new(
+                "サーバー".to_string(),
+                serde_json::to_value(&("server")).unwrap(),
+            ),
+        ]
+    })
+}
+
 pub const MIN_PLAYBACK_SPEED: f64 = 0.5;
 
 pub const MAX_PLAYBACK_SPEED: f64 = 64.0;
@@ -2061,6 +2121,11 @@ pub fn __data_SAFE_CUSTOM_AUDIO_FILTERS() -> &'static HashSet<String> {
             "volume".to_string(),
         ])
     })
+}
+
+pub fn __data_MUSIC_VC_REQUIRED_MESSAGE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| MUSIC_VC_REQUIRED)
 }
 
 // UNIMPLEMENTED: function `is_same_voice_channel` has unannotated parameter(s): user, voice_client (core/vc/music/common.py:126:0)
@@ -2117,6 +2182,51 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
         }
     }
     true
+}
+
+pub fn __data_EQ_SETTINGS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("flat").to_string(), serde_json::to_value(&(())).unwrap()), (("wfs").to_string(), serde_json::to_value(&("wfs")).unwrap()), (("bass").to_string(), serde_json::to_value(&("bass=g=10,dynaudnorm")).unwrap()), (("echo").to_string(), serde_json::to_value(&("aecho=0.8:0.8:200:0.4")).unwrap()), (("hall").to_string(), serde_json::to_value(&("extrastereo=m=2.5")).unwrap()), (("vocal").to_string(), serde_json::to_value(&("firequalizer=gain_entry='entry(100, -5); entry(1000, 5); entry(4000, 5); entry(8000, 0)'")).unwrap()), (("superbass").to_string(), serde_json::to_value(&("firequalizer=gain_entry='entry(31, 15); entry(62, 10); entry(125, 5)'")).unwrap()), (("live").to_string(), serde_json::to_value(&("aecho=0.8:0.88:60:0.4,lowpass=f=15000,surround,extrastereo=m=1.5")).unwrap()), (("rotate").to_string(), serde_json::to_value(&("apulsator=hz=0.125:amount=1")).unwrap()), (("reverb").to_string(), serde_json::to_value(&("afir")).unwrap()), (("spatial").to_string(), serde_json::to_value(&("asplit=2[main][hrir_dummy];[hrir_dummy]pan=4c|c0=c0|c1=c1|c2=c0|c3=c1[hrirs];[main][hrirs]headphone=map=FL|FR:hrir=multich:type=freq")).unwrap())].into_iter().collect()))
+}
+
+pub fn __data_FFMPEG_REALTIME_PRESETS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            {
+                let __t = ((
+                    "bass".to_string(),
+                    "echo".to_string(),
+                    "hall".to_string(),
+                    "vocal".to_string(),
+                    "superbass".to_string(),
+                    "live".to_string(),
+                    "rotate".to_string(),
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                    __t.6.clone(),
+                ]
+                .into_iter()
+            }
+            .map(|key| {
+                (
+                    key,
+                    ((__data_EQ_SETTINGS())
+                        .get(key.as_str())
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                        .clone())
+                    .clone(),
+                )
+            })
+            .collect::<serde_json::Map<_, _>>(),
+        )
+    })
 }
 
 pub fn build_ffmpeg_headers(headers: Option<Value>) -> String {
@@ -2177,78 +2287,10 @@ pub use crate::core::support::embeds::we;
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut YTDL_COOKIE_FILE = std::env::var(&"YTDLP_COOKIE_FILE").ok();
-        if (YTDL_COOKIE_FILE).is_some() {
+        if (__data_YTDL_COOKIE_FILE()).is_some() {
             // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/common.py:59:4)
         }
         let mut BASE62 = string.digits + string.ascii_lowercase + string.ascii_uppercase;
-        let mut SPOTIFY_PLAYLIST_RE = __XlatePattern::new(&format!(
-            "(?i){}",
-            "https?://open\\.spotify\\.com/(?:intl-[^/]+/)?playlist/([A-Za-z0-9]+)"
-        ));
-        let mut LOOP_CHOICES = vec![
-            __XlateChoice::new("OFF".to_string(), serde_json::to_value(&("off")).unwrap()),
-            __XlateChoice::new(
-                "1曲を繰り返す".to_string(),
-                serde_json::to_value(&("track")).unwrap(),
-            ),
-            __XlateChoice::new(
-                "キュー全体を繰り返す".to_string(),
-                serde_json::to_value(&("queue")).unwrap(),
-            ),
-        ];
-        let mut PLAYLIST_ACTION_CHOICES = vec![
-            __XlateChoice::new("保存".to_string(), serde_json::to_value(&("save")).unwrap()),
-            __XlateChoice::new("一覧".to_string(), serde_json::to_value(&("list")).unwrap()),
-            __XlateChoice::new("再生".to_string(), serde_json::to_value(&("play")).unwrap()),
-            __XlateChoice::new(
-                "削除".to_string(),
-                serde_json::to_value(&("delete")).unwrap(),
-            ),
-        ];
-        let mut PLAYLIST_SCOPE_CHOICES = vec![
-            __XlateChoice::new("自分".to_string(), serde_json::to_value(&("me")).unwrap()),
-            __XlateChoice::new(
-                "サーバー".to_string(),
-                serde_json::to_value(&("server")).unwrap(),
-            ),
-        ];
-        let mut MUSIC_VC_REQUIRED_MESSAGE = MUSIC_VC_REQUIRED;
-        let mut EQ_SETTINGS = serde_json::Value::Object(vec![(("flat").to_string(), serde_json::to_value(&(())).unwrap()), (("wfs").to_string(), serde_json::to_value(&("wfs")).unwrap()), (("bass").to_string(), serde_json::to_value(&("bass=g=10,dynaudnorm")).unwrap()), (("echo").to_string(), serde_json::to_value(&("aecho=0.8:0.8:200:0.4")).unwrap()), (("hall").to_string(), serde_json::to_value(&("extrastereo=m=2.5")).unwrap()), (("vocal").to_string(), serde_json::to_value(&("firequalizer=gain_entry='entry(100, -5); entry(1000, 5); entry(4000, 5); entry(8000, 0)'")).unwrap()), (("superbass").to_string(), serde_json::to_value(&("firequalizer=gain_entry='entry(31, 15); entry(62, 10); entry(125, 5)'")).unwrap()), (("live").to_string(), serde_json::to_value(&("aecho=0.8:0.88:60:0.4,lowpass=f=15000,surround,extrastereo=m=1.5")).unwrap()), (("rotate").to_string(), serde_json::to_value(&("apulsator=hz=0.125:amount=1")).unwrap()), (("reverb").to_string(), serde_json::to_value(&("afir")).unwrap()), (("spatial").to_string(), serde_json::to_value(&("asplit=2[main][hrir_dummy];[hrir_dummy]pan=4c|c0=c0|c1=c1|c2=c0|c3=c1[hrirs];[main][hrirs]headphone=map=FL|FR:hrir=multich:type=freq")).unwrap())].into_iter().collect());
-        let mut FFMPEG_REALTIME_PRESETS = serde_json::Value::Object(
-            {
-                let __t = ((
-                    "bass".to_string(),
-                    "echo".to_string(),
-                    "hall".to_string(),
-                    "vocal".to_string(),
-                    "superbass".to_string(),
-                    "live".to_string(),
-                    "rotate".to_string(),
-                ));
-                vec![
-                    __t.0.clone(),
-                    __t.1.clone(),
-                    __t.2.clone(),
-                    __t.3.clone(),
-                    __t.4.clone(),
-                    __t.5.clone(),
-                    __t.6.clone(),
-                ]
-                .into_iter()
-            }
-            .map(|key| {
-                (
-                    key,
-                    ((EQ_SETTINGS)
-                        .get(key.as_str())
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
-                        .clone())
-                    .clone(),
-                )
-            })
-            .collect::<serde_json::Map<_, _>>(),
-        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

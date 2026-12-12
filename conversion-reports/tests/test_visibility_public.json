@@ -2,8 +2,8 @@
  "source": "tests/test_visibility_public.py",
  "from": "python",
  "to": "rust",
- "total": 410,
- "full": 333,
+ "total": 408,
+ "full": 331,
  "partial": 25,
  "unsupported": [
   {
@@ -46,7 +46,7 @@
    "src": "tests/test_visibility_public.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `find_button` has unannotated parameter(s): view, custom_id, label"
+   "reason": "function `find_button` has unannotated parameter(s): label"
   },
   {
    "src": "tests/test_visibility_public.py:55:8",
@@ -93,8 +93,8 @@
   {
    "src": "tests/test_visibility_public.py:81:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_visibility_public.py:89:16",

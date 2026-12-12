@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 53,
- "full": 26,
+ "full": 27,
  "partial": 6,
  "unsupported": [
-  {
-   "src": "core/support/bot_fixer.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, MODE_LABELS, MODES, SELF_ACTION_IDS"
-  },
   {
    "src": "core/support/bot_fixer.py:39:8",
    "node": "MethodCall",

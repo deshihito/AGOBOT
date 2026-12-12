@@ -2,9 +2,9 @@
  "source": "tests/test_ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 791,
- "full": 691,
- "partial": 37,
+ "total": 786,
+ "full": 681,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_ai_deepai_code.py:9:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_ai_deepai_code.py:36:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `load_cog` has unannotated parameter(s): name"
+   "reason": "return type of `load_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_ai_deepai_code.py:78:4",

@@ -2762,7 +2762,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub use crate::core::support::legacy::Responder;
 
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/saito.py:19:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/saito.py:19:0)
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 

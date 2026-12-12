@@ -2028,6 +2028,21 @@ fn __xlate_assert_count_eq(
 
 // import types (SimpleNamespace mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `game_fakes` resolved via crate::
 
 // project import `core.game.hub` resolved via crate::
@@ -2039,11 +2054,24 @@ fn __xlate_assert_count_eq(
 // project import `core.game.shogi.cog` resolved via crate::
 
 pub fn fresh_ranking() -> PartyRanking {
-    party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+    {
+        let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+        *crate::core::game::hub::party_ranking::__global__shared()
+            .lock()
+            .unwrap() = __v;
+    }
     crate::core::game::hub::party_ranking::shared()
 }
 
-// UNIMPLEMENTED: function `user` has unannotated parameter(s): uid (tests/test_board_ranking.py:27:0)
+pub fn user(uid: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
+        (
+            "mention".to_string(),
+            serde_json::to_value(&(format!("<@{}>", uid))).unwrap(),
+        ),
+    ])
+}
 
 pub struct RegistrationTest {
     pub __base: __XlateTestCase,
@@ -2587,18 +2615,9 @@ impl ChessRecordTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         {
             let _ = 0;
-            let _ = ROOT.to_string_lossy().into_owned();
+            let _ = __data_ROOT().to_string_lossy().into_owned();
         };
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);

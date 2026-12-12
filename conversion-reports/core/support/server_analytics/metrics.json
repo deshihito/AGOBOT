@@ -22,7 +22,7 @@
    "src": "core/support/server_analytics/metrics.py:51:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_top` has unannotated parameter(s): counter"
+   "reason": "function _top: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_analytics/metrics.py:55:0",

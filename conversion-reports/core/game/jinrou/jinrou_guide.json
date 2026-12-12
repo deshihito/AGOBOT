@@ -65,8 +65,8 @@
   {
    "src": "core/game/jinrou/jinrou_guide.py:69:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_roles` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/game/jinrou/jinrou_guide.py:69:37",
@@ -77,8 +77,8 @@
   {
    "src": "core/game/jinrou/jinrou_guide.py:70:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROLE_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/game/jinrou/jinrou_guide.py:70:27",

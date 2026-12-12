@@ -2,9 +2,9 @@
  "source": "main.py",
  "from": "python",
  "to": "rust",
- "total": 121,
- "full": 100,
- "partial": 7,
+ "total": 120,
+ "full": 97,
+ "partial": 9,
  "unsupported": [
   {
    "src": "main.py:2:0",
@@ -115,6 +115,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "main.py:217:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `bot` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "main.py:256:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `log_buffer` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "main.py:261:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 219,
  "full": 196,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autorole.py:7:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/autorole.py:45:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:45:16",
@@ -85,6 +79,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/autorole.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:33:8",

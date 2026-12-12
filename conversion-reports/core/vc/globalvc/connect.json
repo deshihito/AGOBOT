@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 37,
- "full": 14,
- "partial": 9,
+ "full": 13,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/globalvc/connect.py:2:0",
@@ -64,7 +64,7 @@
    "src": "core/vc/globalvc/connect.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms"
   },
   {
    "src": "core/vc/globalvc/connect.py:37:4",
@@ -145,6 +145,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/vc/globalvc/connect.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

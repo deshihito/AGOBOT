@@ -2540,7 +2540,51 @@ pub use crate::core::game::loveletter::loveletter::LoveLetterGame;
 pub use crate::core::game::loveletter::loveletter::TARGET_TOKENS;
 // UNIMPLEMENTED: project import `core.game.loveletter.loveletter` has unresolved symbol(s): build_deck (tests/test_loveletter.py:7:0)
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): hands, deck, players, turn (tests/test_loveletter.py:10:0)
+pub fn make_game(
+    hands: HashMap<i64, i64>,
+    deck: Vec<i64>,
+    players: (i64, i64),
+    turn: i64,
+) -> LoveLetterGame {
+    let mut game = LoveLetterGame::new(
+        serde_json::to_value(
+            &({
+                let __t = (players);
+                vec![__t.0.clone(), __t.1.clone()].into_iter()
+            }
+            .collect::<Vec<_>>()),
+        )
+        .unwrap(),
+        __XlateRandom::new_seeded(0),
+    );
+    game.hands = hands.clone();
+    game.deck = Some(serde_json::to_value(&(deck.iter().cloned().collect::<Vec<_>>())).unwrap());
+    game.discards = {
+        let __t = (players);
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .map(|pid| (pid, vec![]))
+    .collect::<std::collections::HashMap<_, _>>();
+    game.alive = Some(
+        serde_json::to_value(
+            &({
+                let __t = (players);
+                vec![__t.0.clone(), __t.1.clone()].into_iter()
+            }
+            .collect::<Vec<_>>()),
+        )
+        .unwrap(),
+    );
+    game.protected = std::collections::HashSet::new();
+    game.turn_index = Some(serde_json::to_value(&(turn)).unwrap());
+    game.drawn = {
+        let _ = (());
+        None
+    };
+    game.round_over = false;
+    game.round_winners = Some(serde_json::to_value(&(vec![])).unwrap());
+    game
+}
 
 pub struct DeckTest {
     pub __base: __XlateTestCase,
@@ -2970,7 +3014,7 @@ impl CardEffectTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.current) {
+            match &(game.current()) {
                 Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
             },

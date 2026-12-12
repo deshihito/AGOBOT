@@ -258,6 +258,11 @@ pub use crate::core::support::emojis::LOADING;
 pub use crate::core::support::emojis::LOUPE;
 pub use crate::core::support::emojis::PAUSE;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
+}
+
 pub const DISCORD_SAMPLE_RATE: i64 = 48000;
 
 pub const TRANSCRIPTION_SAMPLE_RATE: i64 = 16000;
@@ -265,6 +270,11 @@ pub const TRANSCRIPTION_SAMPLE_RATE: i64 = 16000;
 pub const CHANNELS: i64 = 2;
 
 pub const SAMPLE_WIDTH: i64 = 2;
+
+pub fn __data_FRAME_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
+}
 
 pub const SILENCE_THRESHOLD_SEC: f64 = 0.8;
 
@@ -305,6 +315,11 @@ pub const TARGET_PEAK: f64 = 0.9;
 pub const MAX_GAIN: f64 = 8.0;
 
 pub const FRAME_SEC: f64 = 0.02;
+
+pub fn __data_BYTES_PER_FRAME() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ((DISCORD_SAMPLE_RATE as f64) * FRAME_SEC as i64) * __data_FRAME_SIZE())
+}
 
 pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
 
@@ -364,10 +379,7 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
-        let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
         let mut DEBUG_DUMP_DIR = std::env::var(&"STT_DEBUG_DIR").ok();
-        let mut BYTES_PER_FRAME = ((DISCORD_SAMPLE_RATE as f64) * FRAME_SEC as i64) * FRAME_SIZE;
         let mut we = _partial(_shared_we);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

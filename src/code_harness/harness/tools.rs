@@ -1794,12 +1794,13 @@ impl ToolExecutor {
         let mut lines = __xlate_splitlines(&text);
         let mut start = std::cmp::max((offset as i64) - 1, 0);
         let mut end = std::cmp::min(start + (limit as i64), ((lines).len() as i64));
-        let mut out = (start..end)
+        let mut out = ((start..end)
             .collect::<Vec<i64>>()
             .iter()
             .cloned()
-            .map(|i| format!("{}: {}", i + 1, __xlate_index(&lines, i as i64)))
-            .join("\n");
+            .map(|i| format!("{}: {}", i + 1, __xlate_index(&lines, i as i64))))
+        .collect::<Vec<_>>()
+        .join("\n");
         if ((out).chars().count() as i64) > MAX_READ_CHARS {
             out = format!(
                 "{}{}",
@@ -2013,7 +2014,7 @@ impl ToolExecutor {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/tools.py:252:12)
             let mut results = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             if results {
-                return results
+                return (results
                     .into_iter()
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
@@ -2028,8 +2029,9 @@ impl ToolExecutor {
                             r["url"],
                             r["snippet"]
                         ))
-                    })
-                    .join("\n\n");
+                    }))
+                .collect::<Vec<_>>()
+                .join("\n\n");
             }
         }
         let mut suffix = if !(last_error).is_empty() {
@@ -2409,7 +2411,7 @@ pub fn _html_to_text(page: String) -> String {
     __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &__XlatePattern::new(&"[ \\t]+").sub(&" ", &text))
 }
 
-// UNIMPLEMENTED: function `_fn` has unannotated parameter(s): properties (code-harness/harness/tools.py:454:0)
+// UNIMPLEMENTED: function _fn: return type annotation has no Rust equivalent in v1 (code-harness/harness/tools.py:454:0)
 
 pub fn schemas_for(allowed: Vec<String>, include_delegate: bool) -> Vec<Value> {
     let mut names = allowed

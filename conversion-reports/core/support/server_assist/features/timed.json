@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 925,
- "full": 846,
- "partial": 39,
+ "full": 845,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:11:0",
@@ -319,6 +319,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `REMINDER_MAX_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/timed.py:63:35",

@@ -4924,7 +4924,7 @@ impl EconomyPanelTrimTest {
         // import datetime (mapped)
         // project import `config` resolved via crate::
         // UNIMPLEMENTED: project import `core.general.items.cog` has unresolved symbol(s): _items_embed (tests/test_nav_opt_round4.py:92:8)
-        let mut now = __XlateDatetime::now(Some(config.JST));
+        let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
         let mut store = __XlateNamespace::new(vec![
             (
                 "inventory".to_string(),

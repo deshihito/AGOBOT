@@ -2,7 +2,7 @@
  "source": "core/game/hoshi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 154,
+ "total": 153,
  "full": 136,
  "partial": 8,
  "unsupported": [
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_hoshi_board"
-  },
-  {
-   "src": "core/game/hoshi/cog.py:53:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hoshi/cog.py:58:0",

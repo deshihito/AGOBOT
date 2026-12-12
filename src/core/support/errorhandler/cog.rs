@@ -1403,7 +1403,25 @@ pub fn is_unknown_interaction(error: Exception) -> bool {
     todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && err.code == 10062
 }
 
-// UNIMPLEMENTED: function `prefix_usage` has unannotated parameter(s): command (core/support/errorhandler/cog.py:53:0)
+pub fn prefix_usage(command: (), prefix: String) -> Option<String> {
+    if command.is_none() {
+        return { None };
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (usage) escape into enclosing scope (core/support/errorhandler/cog.py:57:4)
+    if usage {
+        return usage;
+    }
+    let mut signature = command.signature;
+    Some(format!(
+        "{}{}",
+        format!("{}{}", prefix, command.qualified_name),
+        if signature {
+            format!(" {}", signature)
+        } else {
+            "".to_string()
+        }
+    ))
+}
 
 pub fn _with_usage(text: String, usage: Option<String>) -> String {
     if (usage).is_some() {
@@ -1541,9 +1559,21 @@ pub fn unexpected_message(error_id: String) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `_cog_overrides` has unannotated parameter(s): cog (core/support/errorhandler/cog.py:135:0)
+pub fn _cog_overrides(cog: (), name: String) -> bool {
+    if cog.is_none() {
+        return false;
+    }
+    let mut method = getattr(r#type(cog), name, ());
+    method.is_some() && method != getattr(commands.Cog, name, ())
+}
 
-// UNIMPLEMENTED: function `prefix_has_local_handler` has unannotated parameter(s): ctx (core/support/errorhandler/cog.py:143:0)
+pub fn prefix_has_local_handler(ctx: __XlateContext) -> bool {
+    let mut command = getattr(ctx, "command", ());
+    if command.is_some() && command.has_error_handler() {
+        return true;
+    }
+    _cog_overrides(getattr(ctx, "cog", ()), "cog_command_error".to_string())
+}
 
 // UNIMPLEMENTED: function `app_has_local_handler` has unannotated parameter(s): interaction (core/support/errorhandler/cog.py:150:0)
 

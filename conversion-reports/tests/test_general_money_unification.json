@@ -2,9 +2,9 @@
  "source": "tests/test_general_money_unification.py",
  "from": "python",
  "to": "rust",
- "total": 385,
- "full": 318,
- "partial": 36,
+ "total": 400,
+ "full": 327,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_general_money_unification.py:19:0",
@@ -28,19 +28,19 @@
    "src": "tests/test_general_money_unification.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES, GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions"
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions"
   },
   {
-   "src": "tests/test_general_money_unification.py:45:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_genre_select` has unannotated parameter(s): panel"
+   "src": "tests/test_general_money_unification.py:46:45",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_general_money_unification.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_action_select` has unannotated parameter(s): panel"
+   "src": "tests/test_general_money_unification.py:50:45",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_general_money_unification.py:57:29",
@@ -154,7 +154,7 @@
    "src": "tests/test_general_money_unification.py:170:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (panel_cog, cog, calls) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope"
   },
   {
    "src": "tests/test_general_money_unification.py:184:4",
@@ -178,7 +178,7 @@
    "src": "tests/test_general_money_unification.py:226:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (labels, panel, interaction) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (panel, interaction, labels) escape into enclosing scope"
   },
   {
    "src": "tests/test_general_money_unification.py:241:12",
@@ -229,6 +229,42 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:45:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_genre_select` inferred from same-module call sites/defaults: panel: GeneralPanel"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:45:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_genre_select` inferred as `__XlateUiItem`"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:46:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:49:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_action_select` inferred from same-module call sites/defaults: panel: GeneralPanel"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:49:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_action_select` inferred as `__XlateUiItem`"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:50:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "tests/test_general_money_unification.py:68:12",

@@ -2,21 +2,15 @@
  "source": "tests/test_ngword_options.py",
  "from": "python",
  "to": "rust",
- "total": 322,
- "full": 293,
- "partial": 13,
+ "total": 326,
+ "full": 295,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_ngword_options.py:8:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): choose, fast_time, press, real_sleep"
-  },
-  {
-   "src": "tests/test_ngword_options.py:13:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `msg` has unannotated parameter(s): author, channel, content"
   },
   {
    "src": "tests/test_ngword_options.py:48:58",
@@ -121,6 +115,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ngword_options.py:13:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `msg` inferred from same-module call sites/defaults: author: FakeMember, channel: FakeChannel, content: String"
+  },
+  {
+   "src": "tests/test_ngword_options.py:13:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `msg` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_ngword_options.py:14:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_ngword_options.py:32:40",

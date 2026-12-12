@@ -2,27 +2,15 @@
  "source": "tests/test_poker_table.py",
  "from": "python",
  "to": "rust",
- "total": 571,
- "full": 489,
- "partial": 44,
+ "total": 577,
+ "full": 493,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_poker_table.py:20:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): BettingRound, PokerTable, distribute_pot, settle_hand"
-  },
-  {
-   "src": "tests/test_poker_table.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
-  },
-  {
-   "src": "tests/test_poker_table.py:24:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `user` has unannotated parameter(s): uid"
   },
   {
    "src": "tests/test_poker_table.py:31:12",
@@ -259,6 +247,30 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_poker_table.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_poker_table.py:24:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `user` inferred from same-module call sites/defaults: uid: i64"
+  },
+  {
+   "src": "tests/test_poker_table.py:24:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `user` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_poker_table.py:25:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_poker_table.py:30:17",

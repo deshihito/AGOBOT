@@ -4128,7 +4128,9 @@ impl _FakeStore {
     }
 }
 
-// UNIMPLEMENTED: function `_settings` has unannotated parameter(s): raw (tests/test_ticket_upgrades.py:29:0)
+pub fn _settings(raw: &Value) -> Value {
+    get_ticket_settings(_FakeStore::new(raw.clone()), 123)
+}
 
 pub struct TicketTypesTests {
     pub __base: __XlateTestCase,
@@ -4378,7 +4380,7 @@ impl TicketTypesTests {
             .into_iter()
             .collect(),
         );
-        let mut types_list = (_settings(raw))
+        let mut types_list = (_settings(&(raw)))
             .get("types")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "types")))
             .clone();
@@ -4409,30 +4411,32 @@ impl TicketTypesTests {
         );
     }
     pub fn test_settings_transcript_and_assignments(&mut self) {
-        let mut s = _settings(serde_json::Value::Object(
-            vec![
-                (
-                    ("transcript_channel_id").to_string(),
-                    serde_json::to_value(&(42)).unwrap(),
-                ),
-                (
-                    ("assignments").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (("100").to_string(), serde_json::to_value(&(7)).unwrap()),
-                            (("bad").to_string(), serde_json::to_value(&(8)).unwrap()),
-                            (("101").to_string(), serde_json::to_value(&("x")).unwrap()),
-                            (("102").to_string(), serde_json::to_value(&(-1)).unwrap()),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut s = _settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("transcript_channel_id").to_string(),
+                        serde_json::to_value(&(42)).unwrap(),
+                    ),
+                    (
+                        ("assignments").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (("100").to_string(), serde_json::to_value(&(7)).unwrap()),
+                                (("bad").to_string(), serde_json::to_value(&(8)).unwrap()),
+                                (("101").to_string(), serde_json::to_value(&("x")).unwrap()),
+                                (("102").to_string(), serde_json::to_value(&(-1)).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((s)
@@ -4462,14 +4466,16 @@ impl TicketTypesTests {
         );
         {
             let __v = __xlate_py_from_json(
-                &((_settings(serde_json::Value::Object(
-                    vec![(
-                        ("transcript_channel_id").to_string(),
-                        serde_json::to_value(&(-3)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
+                &((_settings(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("transcript_channel_id").to_string(),
+                            serde_json::to_value(&(-3)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                ))
                 .get("transcript_channel_id")
                 .unwrap_or_else(|| {
                     __xlate_raise("KeyError", format!("'{}'", "transcript_channel_id"))
@@ -4486,7 +4492,7 @@ impl TicketTypesTests {
         };
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &((_settings(serde_json::Value::Object(vec![].into_iter().collect())))
+                &((_settings(&(serde_json::Value::Object(vec![].into_iter().collect()))))
                     .get("assignments")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "assignments")))
                     .clone()),

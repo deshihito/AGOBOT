@@ -2,8 +2,8 @@
  "source": "tests/test_news_notify.py",
  "from": "python",
  "to": "rust",
- "total": 528,
- "full": 490,
+ "total": 526,
+ "full": 488,
  "partial": 21,
  "unsupported": [
   {

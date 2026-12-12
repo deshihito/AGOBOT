@@ -28,7 +28,7 @@
    "src": "tests/test_commentgacha.py:20:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_author` has unannotated parameter(s): name, bot, user_id"
+   "reason": "function `make_author` has unannotated parameter(s): bot"
   },
   {
    "src": "tests/test_commentgacha.py:31:20",
@@ -46,7 +46,7 @@
    "src": "tests/test_commentgacha.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `hist_message` has unannotated parameter(s): msg_id, content, author, webhook_id, attachments, mentions, role_mentions"
+   "reason": "function `hist_message` has unannotated parameter(s): webhook_id, attachments"
   },
   {
    "src": "tests/test_commentgacha.py:92:32",

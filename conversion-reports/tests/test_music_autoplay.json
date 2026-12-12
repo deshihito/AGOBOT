@@ -2,9 +2,9 @@
  "source": "tests/test_music_autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 593,
- "full": 545,
- "partial": 19,
+ "total": 590,
+ "full": 540,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_music_autoplay.py:15:0",
@@ -28,7 +28,7 @@
    "src": "tests/test_music_autoplay.py:26:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_track` has unannotated parameter(s): key, count, title, source_input, is_yt, b62_id"
+   "reason": "function `_track` has unannotated parameter(s): title, source_input, b62_id"
   },
   {
    "src": "tests/test_music_autoplay.py:60:0",
@@ -82,7 +82,7 @@
    "src": "tests/test_music_autoplay.py:180:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_member` has unannotated parameter(s): user_id, bot, name"
+   "reason": "function `_member` has unannotated parameter(s): name"
   },
   {
    "src": "tests/test_music_autoplay.py:187:0",

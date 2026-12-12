@@ -1136,7 +1136,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const SECTION: &str = "sokunuke_rta";
 
-// UNIMPLEMENTED: function `_settings` has unannotated parameter(s): store (core/game/sokunuke_rta/cog.py:32:0)
+pub fn __data_LIMIT() -> &'static __XlateTimedelta {
+    static DATA: std::sync::OnceLock<__XlateTimedelta> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))
+}
+
+// UNIMPLEMENTED: function _settings: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:32:0)
 
 // UNIMPLEMENTED: function `_enabled` has unannotated parameter(s): settings (core/game/sokunuke_rta/cog.py:37:0)
 
@@ -1242,19 +1247,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut LIMIT = __XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0);
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

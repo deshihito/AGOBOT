@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 353,
- "full": 331,
- "partial": 10,
+ "full": 330,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_worldbox_market_bridge.py:51:49",
@@ -64,7 +64,7 @@
    "src": "tests/test_worldbox_market_bridge.py:79:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store"
+   "reason": "function `make_bridge` has unannotated parameter(s): buy, sell, convert, store"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:115:8",
@@ -103,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:65:0",

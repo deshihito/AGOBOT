@@ -2,9 +2,9 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 932,
- "full": 831,
- "partial": 30,
+ "total": 931,
+ "full": 829,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -497,8 +497,8 @@
   {
    "src": "core/support/storage.py:42:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_file_locks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/storage.py:42:41",

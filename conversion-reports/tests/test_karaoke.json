@@ -2,9 +2,9 @@
  "source": "tests/test_karaoke.py",
  "from": "python",
  "to": "rust",
- "total": 306,
- "full": 256,
- "partial": 6,
+ "total": 322,
+ "full": 267,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_karaoke.py:10:0",
@@ -109,10 +109,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_karaoke.py:51:0",
+   "src": "tests/test_karaoke.py:55:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_view_text` has unannotated parameter(s): view"
+   "reason": "function `walk` has unannotated parameter(s): item"
+  },
+  {
+   "src": "tests/test_karaoke.py:63:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `walk` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_karaoke.py:74:4",
@@ -124,7 +130,7 @@
    "src": "tests/test_karaoke.py:84:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_cog` has unannotated parameter(s): sessions"
+   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_karaoke.py:93:0",
@@ -283,6 +289,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_karaoke.py:51:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_view_text` inferred from same-module call sites/defaults: view: Value"
+  },
+  {
+   "src": "tests/test_karaoke.py:51:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_view_text` inferred as `String`"
+  },
+  {
+   "src": "tests/test_karaoke.py:62:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_karaoke.py:67:0",

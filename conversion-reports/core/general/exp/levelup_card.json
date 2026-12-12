@@ -3,23 +3,29 @@
  "from": "python",
  "to": "rust",
  "total": 313,
- "full": 310,
- "partial": 1,
+ "full": 309,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/general/exp/levelup_card.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
-  },
   {
    "src": "core/general/exp/levelup_card.py:12:9",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/general/exp/levelup_card.py:84:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/exp/levelup_card.py:12:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
   {
    "src": "core/general/exp/levelup_card.py:15:0",
    "node": "AnnAssign",

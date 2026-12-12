@@ -2,9 +2,9 @@
  "source": "tests/test_gacha.py",
  "from": "python",
  "to": "rust",
- "total": 482,
- "full": 437,
- "partial": 31,
+ "total": 479,
+ "full": 433,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_gacha.py:95:4",

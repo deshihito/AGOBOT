@@ -2,9 +2,9 @@
  "source": "tests/test_economy_inflation_plan_a.py",
  "from": "python",
  "to": "rust",
- "total": 1397,
- "full": 1279,
- "partial": 100,
+ "total": 1414,
+ "full": 1295,
+ "partial": 102,
  "unsupported": [
   {
    "src": "tests/test_economy_inflation_plan_a.py:33:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_economy_inflation_plan_a.py:61:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with"
+   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, create_with"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:74:4",
@@ -46,13 +46,7 @@
    "src": "tests/test_economy_inflation_plan_a.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_cog` has unannotated parameter(s): wallet, economy, rng, item_store"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:126:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_total` has unannotated parameter(s): wallet, economy"
+   "reason": "function `_cog` has unannotated parameter(s): wallet, rng, item_store"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:200:4",
@@ -163,6 +157,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:126:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_total` inferred from same-module call sites/defaults: wallet: _FakeWallet, economy: EconomyPoolStore"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:128:15",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:137:8",

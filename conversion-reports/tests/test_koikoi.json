@@ -16,13 +16,13 @@
    "src": "tests/test_koikoi.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `by_tag` has unannotated parameter(s): tag"
+   "reason": "return type of `by_tag` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_koikoi.py:14:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `by_kind` has unannotated parameter(s): kind, skip"
+   "reason": "return type of `by_kind` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_koikoi.py:23:44",

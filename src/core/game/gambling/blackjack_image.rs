@@ -1480,7 +1480,39 @@ pub fn format_delta(delta: i64) -> String {
     format!("{} AGO", __xlate_pyformat_i64(delta, "+,"))
 }
 
-// UNIMPLEMENTED: function `_draw_suit` has unannotated parameter(s): color (core/game/gambling/blackjack_image.py:127:0)
+pub fn _draw_suit(
+    draw: __XlateImageDraw,
+    suit: String,
+    cx: f64,
+    cy: f64,
+    s: f64,
+    color: (i64, i64, i64),
+) {
+    if suit.as_str() == "diamond" {
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        return;
+    }
+    if suit.as_str() == "heart" {
+        let mut r = s * 0.46;
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        return;
+    }
+    if suit.as_str() == "spade" {
+        let mut r = s * 0.46;
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        return;
+    }
+    let mut r = s * 0.5;
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+}
 
 pub fn _draw_card_face(draw: __XlateImageDraw, x: i64, y: i64, value: i64, index: i64) {
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");

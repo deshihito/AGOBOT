@@ -637,19 +637,23 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/zeta/entry.py:13:0)
 
 pub use crate::core::game::zeta::chat_ui::ModeButton;
-// UNIMPLEMENTED: project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView (core/game/zeta/entry.py:14:0)
+// UNIMPLEMENTED: project import `core.game.zeta.chat_ui` has unresolved symbol(s): ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView (core/game/zeta/entry.py:14:0)
 
 pub use crate::core::game::zeta::common::_clip;
 pub use crate::core::game::zeta::common::BotPersona;
 pub use crate::core::game::zeta::common::_FORBIDDEN_NAME_WORDS;
 pub use crate::core::game::zeta::common::DEFAULT_ICON_URL;
 pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
-// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): logger, PRESETS, CUSTOM_FILE, validate_custom_fields (core/game/zeta/entry.py:15:0)
+// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE, validate_custom_fields (core/game/zeta/entry.py:15:0)
 
-// UNIMPLEMENTED: project import `core.game.zeta.custom_ui` has unresolved symbol(s): logger, CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView (core/game/zeta/entry.py:16:0)
+// UNIMPLEMENTED: project import `core.game.zeta.custom_ui` has unresolved symbol(s): CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView (core/game/zeta/entry.py:16:0)
 
 pub use crate::core::game::zeta::store::CustomSituationStore;
-// UNIMPLEMENTED: project import `core.game.zeta.store` has unresolved symbol(s): logger (core/game/zeta/entry.py:17:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.zetamodoki")))
+}
 
 pub const DEEPAI_DEFAULT_MODEL: &str = "muse-ember";
 
@@ -668,19 +672,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

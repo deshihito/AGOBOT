@@ -1,5 +1,7 @@
 //! 人狼フェーズ境界スナップショット（core/game/jinrou/jinrou_snapshot.py）のテスト。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use serde_json::Value;
@@ -231,6 +233,69 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -1953,7 +2018,38 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 // UNIMPLEMENTED: function `member` has unannotated parameter(s): uid, name (tests/test_jinrou_snapshot.py:7:0)
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): n (tests/test_jinrou_snapshot.py:12:0)
+pub fn make_game(n: i64) -> JinrouGame {
+    let mut game = JinrouGame::new();
+    let mut channel = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(555)).unwrap()),
+        (
+            "guild".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(777)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+    ]);
+    game.game_channel = channel;
+    game.players = (1..n + 1)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| member(*i, ()))
+        .collect::<Vec<_>>();
+    game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
+    game.roles = (1..n + 1)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| (*i, "一般通過あごむに"))
+        .collect::<std::collections::HashMap<_, _>>();
+    game.roles[1] = serde_json::to_value(&("人狼")).unwrap();
+    game.host_id = Some(serde_json::to_value(&(1)).unwrap());
+    game.day_count = 2;
+    game
+}
 
 pub struct SnapshotTest {
     pub __base: __XlateTestCase,

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 649,
- "full": 616,
- "partial": 21,
+ "full": 615,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/embedbuilder.py:9:0",
@@ -119,8 +119,8 @@
   {
    "src": "core/support/server_assist/features/embedbuilder.py:23:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_create` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:23:45",
@@ -131,8 +131,8 @@
   {
    "src": "core/support/server_assist/features/embedbuilder.py:24:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_last_post` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:24:43",
@@ -141,10 +141,16 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "core/support/server_assist/features/embedbuilder.py:38:0",
+   "src": "core/support/server_assist/features/embedbuilder.py:26:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `_last_spec` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:38:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:38:52",

@@ -2,15 +2,33 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 345,
- "full": 301,
- "partial": 36,
+ "total": 334,
+ "full": 283,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_ads_partner_serving.py:56:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:69:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:70:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:71:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
   },
   {
    "src": "tests/test_ads_partner_serving.py:73:33",
@@ -91,6 +109,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `NOW` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_ads_partner_serving.py:30:0",

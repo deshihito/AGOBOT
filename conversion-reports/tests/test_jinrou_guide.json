@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 620,
- "full": 534,
- "partial": 40,
+ "total": 626,
+ "full": 532,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_jinrou_guide.py:7:0",
@@ -25,10 +25,10 @@
    "reason": "function `view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_jinrou_guide.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `interaction` has unannotated parameter(s): uid"
+   "src": "tests/test_jinrou_guide.py:32:77",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_jinrou_guide.py:43:12",
@@ -325,6 +325,42 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:29:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `interaction` inferred from same-module call sites/defaults: uid: i64"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:29:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:30:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:30:38",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:31:39",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:32:42",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_jinrou_guide.py:37:16",

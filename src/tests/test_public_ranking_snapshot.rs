@@ -6,6 +6,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -2525,7 +2527,26 @@ pub fn __data_NOW() -> &'static __XlateDatetime {
     DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(datetime.timezone.utc)))
 }
 
-// UNIMPLEMENTED: function `exp_row` has unannotated parameter(s): user_id, value, level (tests/test_public_ranking_snapshot.py:22:0)
+pub fn exp_row(user_id: i64, value: i64, level: i64) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("user_id").to_string(),
+                serde_json::to_value(&(user_id)).unwrap(),
+            ),
+            (
+                ("value").to_string(),
+                serde_json::to_value(&(value)).unwrap(),
+            ),
+            (
+                ("general_level").to_string(),
+                serde_json::to_value(&(level)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub struct BuildSnapshotTest {
     pub __base: __XlateTestCase,
@@ -2988,7 +3009,26 @@ impl BuildSnapshotTest {
 pub use crate::core::support::public_ranking::snapshot::best_rta_rows;
 pub use crate::core::support::public_ranking::snapshot::pool_rta_boards;
 
-// UNIMPLEMENTED: function `event` has unannotated parameter(s): user_id, elapsed_ms, completed_at (tests/test_public_ranking_snapshot.py:105:0)
+pub fn event(user_id: i64, elapsed_ms: i64, completed_at: Option<String>) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("user_id").to_string(),
+                serde_json::to_value(&(user_id)).unwrap(),
+            ),
+            (
+                ("elapsed_ms").to_string(),
+                serde_json::to_value(&(elapsed_ms)).unwrap(),
+            ),
+            (
+                ("completed_at").to_string(),
+                serde_json::to_value(&(completed_at)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub struct BestRtaRowsTest {
     pub __base: __XlateTestCase,
@@ -3029,9 +3069,9 @@ impl BestRtaRowsTest {
     }
     pub fn test_first_row_per_user_wins(&mut self) {
         let mut rows = vec![
-            event(111, 3000, "2026-12-01T10:00:00+00:00"),
-            event(222, 4500, "2026-12-02T10:00:00+00:00"),
-            event(111, 6000, "2026-12-03T10:00:00+00:00"),
+            event(111, 3000, Some("2026-12-01T10:00:00+00:00".to_string())),
+            event(222, 4500, Some("2026-12-02T10:00:00+00:00".to_string())),
+            event(111, 6000, Some("2026-12-03T10:00:00+00:00".to_string())),
         ];
         let mut picked = best_rta_rows(rows, false, 50);
         __xlate_assert_eq(
@@ -3079,7 +3119,7 @@ impl BestRtaRowsTest {
         let mut rows = (0..5)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| event(1000 + *i, 100 + *i, ()))
+            .map(|i| event(1000 + *i, 100 + *i, { None }))
             .collect::<Vec<_>>();
         {
             let __i = 0;

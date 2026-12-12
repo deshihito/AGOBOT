@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_room_extras.py",
  "from": "python",
  "to": "rust",
- "total": 219,
- "full": 166,
- "partial": 24,
+ "total": 222,
+ "full": 150,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_extras.py:17:0",
@@ -19,10 +19,16 @@
    "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView"
   },
   {
-   "src": "tests/test_gvc_room_extras.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_walk_items` has unannotated parameter(s): item"
+   "src": "tests/test_gvc_room_extras.py:35:4",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:37:8",
+   "node": "YieldFrom",
+   "rule": null,
+   "reason": "expression YieldFrom is not supported in v1"
   },
   {
    "src": "tests/test_gvc_room_extras.py:40:0",
@@ -35,18 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_media_urls` has unannotated parameter(s): view"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:63:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_member` has unannotated parameter(s): user_id, name, bot"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_client` has unannotated parameter(s): guild_id, guild_name, members"
   },
   {
    "src": "tests/test_gvc_room_extras.py:98:0",
@@ -211,6 +205,72 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:34:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_walk_items` inferred from same-module call sites/defaults: item: String"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:36:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:63:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_member` inferred from same-module call sites/defaults: user_id: i64, name: String, bot: bool"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:63:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_member` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:64:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:67:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_client` inferred from same-module call sites/defaults: guild_id: i64, guild_name: String, members: Vec<__XlateNamespace>"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:67:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_client` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:68:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:69:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:70:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_gvc_room_extras.py:75:19",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 197,
- "full": 154,
- "partial": 19,
+ "full": 153,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_server_setup.py:9:0",
@@ -100,7 +100,7 @@
    "src": "tests/test_server_setup.py:99:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fake_interaction` has unannotated parameter(s): guild, user_id, roles"
+   "reason": "function `fake_interaction` has unannotated parameter(s): guild, roles"
   },
   {
    "src": "tests/test_server_setup.py:108:0",
@@ -181,6 +181,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_setup.py:11:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_server_setup.py:28:0",

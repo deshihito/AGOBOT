@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 133,
- "full": 103,
+ "full": 104,
  "partial": 10,
  "unsupported": [
-  {
-   "src": "core/game/connect4/cog.py:12:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
-  },
   {
    "src": "core/game/connect4/cog.py:14:0",
    "node": "Import",
@@ -76,7 +70,7 @@
    "src": "core/game/connect4/cog.py:161:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/connect4/cog.py:197:4",

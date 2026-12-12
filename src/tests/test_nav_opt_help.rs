@@ -1986,9 +1986,11 @@ impl HelpActionIntegrationTest {
     }
     pub fn test_every_action_mapped_exactly_once(&mut self) {
         use crate::core::help::help::cog::panel_action_lines;
-        // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): ACTION_CATEGORY_MAP (tests/test_nav_opt_help.py:8:8)
         // project import `core.general` resolved via crate::
-        let mut total = ACTION_CATEGORY_MAP
+        let mut total = (crate::core::help::help::cog::__data_ACTION_CATEGORY_MAP())
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
             .into_iter()
             .map(|cat| ((panel_action_lines(cat)).len() as i64))
             .sum::<i64>();
@@ -2057,10 +2059,11 @@ impl HelpActionIntegrationTest {
             .collect(),
         );
         let mut pages = category_pages(catalog, "economy");
-        let mut text = pages
+        let mut text = (pages
             .into_iter()
-            .map(|page| page.description || !("").is_empty())
-            .join("\n");
+            .map(|page| page.description || !("").is_empty()))
+        .collect::<Vec<_>>()
+        .join("\n");
         __xlate_assert_in(
             __XlatePyVal::Str(("パネル機能").to_string()),
             __XlatePyVal::Str((text).to_string()),

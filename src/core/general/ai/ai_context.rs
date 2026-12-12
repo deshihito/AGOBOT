@@ -1182,6 +1182,11 @@ pub const MAX_LINKS: i64 = 3;
 
 pub const MAX_REDIRECTS: i64 = 3;
 
+pub fn __data_MAX_FETCH_BYTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 2 * 1024 * 1024)
+}
+
 pub const MAX_PAGE_CHARS: i64 = 8000;
 
 pub const MAX_LINK_TOTAL_CHARS: i64 = 16000;
@@ -1803,11 +1808,12 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 // UNIMPLEMENTED: import `pypdf` has no Rust mapping (core/general/ai/ai_context.py:296:8)
                 return Some(_normalize(
-                    PdfReader(__XlateBytesIO::new(data))
+                    (PdfReader(__XlateBytesIO::new(data))
                         .pages
                         .into_iter()
-                        .map(|page| page.extract_text() || !("").is_empty())
-                        .join("\n"),
+                        .map(|page| page.extract_text() || !("").is_empty()))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
                 ));
                 None
             }));
@@ -1900,13 +1906,11 @@ pub fn _message_text(message: &Value) -> String {
         }
     }
     if message.attachments {
-        parts.push(format!("{}{}", format!("{}{}", "（添付: ", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|item| item.filename).join(", ")), "）"));
+        parts.push(format!("{}{}", format!("{}{}", "（添付: ", (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|item| item.filename)).collect::<Vec<_>>().join(", ")), "）"));
     }
     _sanitize(
-        parts
-            .into_iter()
-            .filter(|part| part)
-            .map(|part| part)
+        (parts.into_iter().filter(|part| part).map(|part| part))
+            .collect::<Vec<_>>()
             .join(" ")
             .replace(&"\n", &" ")
             .trim()
@@ -2091,19 +2095,4 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
     result
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MAX_FETCH_BYTES = 2 * 1024 * 1024;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

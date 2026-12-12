@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 77,
- "full": 61,
- "partial": 11,
+ "full": 60,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tools/export_action_guides.py:51:4",
@@ -61,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/export_action_guides.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tools/export_action_guides.py:46:15",

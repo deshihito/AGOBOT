@@ -2515,6 +2515,19 @@ pub const EMOJIS: &[&str] = &["⭐", "🌟", "✨", "❤️", "🔥", "👀"];
 
 pub const MAX_DESCRIPTION: i64 = 1800;
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "Starboard".to_string(),
+            "リアクションが集まったメッセージを、Starboardチャンネルへ転載します。".to_string(),
+            30,
+            "core.support.server_assist.features.starboard".to_string(),
+        )
+    })
+}
+
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
@@ -3158,13 +3171,6 @@ pub fn build_view(cog: &Value, guild_id: i64) -> StarboardSettingsView {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "Starboard".to_string(),
-            "リアクションが集まったメッセージを、Starboardチャンネルへ転載します。".to_string(),
-            30,
-            "core.support.server_assist.features.starboard".to_string(),
-        );
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/starboard.py:35:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

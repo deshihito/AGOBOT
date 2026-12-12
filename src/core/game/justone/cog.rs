@@ -3653,16 +3653,17 @@ impl JustOne {
             lines.push(format!(
                 "{}{}",
                 "重複で消えたヒント: ",
-                removed.into_iter().map(|h| format!("「{}」", h)).join("、")
+                (removed.into_iter().map(|h| format!("「{}」", h)))
+                    .collect::<Vec<_>>()
+                    .join("、")
             ));
         }
         if kept {
             lines.push(format!(
                 "{}{}",
                 "残ったヒント: ",
-                kept.values()
-                    .into_iter()
-                    .map(|h| format!("「{}」", h))
+                (kept.values().into_iter().map(|h| format!("「{}」", h)))
+                    .collect::<Vec<_>>()
                     .join(" ")
             ));
         } else {

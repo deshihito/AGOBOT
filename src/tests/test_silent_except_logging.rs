@@ -3024,7 +3024,7 @@ impl SupportBulkRoleLoggingTests {
                 serde_json::to_value(&(vec![member])).unwrap(),
             ),
         ]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (skipped, affected, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3413,11 +3413,12 @@ impl MutedSyncLoggingTests {
             .get_attr("edit_original_response")
             .call_args
             .kwargs["view"];
-        let mut text = sent_view.children[0 as usize]
+        let mut text = (sent_view.children[0 as usize]
             .children
             .into_iter()
-            .map(|child| getattr(child, "content", ""))
-            .join("\n");
+            .map(|child| getattr(child, "content", "")))
+        .collect::<Vec<_>>()
+        .join("\n");
         __xlate_assert_in(
             __XlatePyVal::Str(("失敗: 1").to_string()),
             __XlatePyVal::Str((text).to_string()),

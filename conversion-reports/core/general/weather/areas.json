@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 332,
- "full": 325,
- "partial": 5,
+ "full": 324,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/general/weather/areas.py:35:31",
@@ -25,6 +25,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `BLOCKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/weather/areas.py:49:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MAJOR_CITIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/weather/areas.py:67:4",

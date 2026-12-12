@@ -10,7 +10,7 @@
    "src": "tests/test_codenames.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `indices_of` has unannotated parameter(s): game, kind"
+   "reason": "function `indices_of` has unannotated parameter(s): game"
   }
  ],
  "partial_notes": [

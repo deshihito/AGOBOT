@@ -634,6 +634,11 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 
 pub use crate::core::game::thirtyone::thirtyone::ThirtyOneGame;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.thirtyone.cog"))
+}
+
 pub const GAME_ID: &str = "thirtyone";
 
 pub const COLOR: i64 = 16777215;
@@ -708,7 +713,6 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.thirtyone.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut CountView = CountPanel;
     })) {

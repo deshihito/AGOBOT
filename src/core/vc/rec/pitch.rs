@@ -363,6 +363,11 @@ pub use crate::core::vc::rec::common::NOTE_NAMES_SHARP;
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
+}
+
 pub fn midi_to_freq(midi_num: i64) -> f64 {
     440.0 * __pypow_f64(2.0, __truediv((midi_num - 69 as f64), 12.0))
 }
@@ -450,19 +455,4 @@ impl PitchMixin {
     // UNIMPLEMENTED: return type of `pitch_command` cannot be determined uniquely from its return statements (core/vc/rec/pitch.py:83:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -1944,7 +1944,7 @@ fn __xlate_assert_count_eq(
 pub use crate::core::game::gomoku::gomoku::SIZE;
 // UNIMPLEMENTED: project import `core.game.gomoku.gomoku` has unresolved symbol(s): BLACK, WHITE, choose_ai_move, is_full, is_win_at, new_board, winner (tests/test_gomoku.py:5:0)
 
-// UNIMPLEMENTED: function `place` has unannotated parameter(s): board, player, cells (tests/test_gomoku.py:10:0)
+// UNIMPLEMENTED: function `place` has unannotated parameter(s): board, player (tests/test_gomoku.py:10:0)
 
 pub struct WinTest {
     pub __base: __XlateTestCase,

@@ -2800,12 +2800,12 @@ impl ItoSessionTest {
             );
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool((s.round_done)),
+            __XlatePyVal::Bool((s.round_done())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((s.round_success)),
+            __XlatePyVal::Bool((s.round_success())),
             self.__base.long_message,
             None,
         );
@@ -2855,12 +2855,12 @@ impl ItoSessionTest {
             s.play(uid);
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool((s.round_done)),
+            __XlatePyVal::Bool((s.round_done())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((s.round_success)),
+            __XlatePyVal::Bool((s.round_success())),
             self.__base.long_message,
             None,
         );

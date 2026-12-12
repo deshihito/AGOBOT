@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 181,
- "full": 133,
+ "full": 137,
  "partial": 9,
  "unsupported": [
   {
@@ -31,58 +31,34 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/jinrou/entry.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.autoplay` has unresolved symbol(s): logger"
-  },
-  {
    "src": "core/game/jinrou/entry.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): logger, db_api, BLACK_ROLES_URANAI, BLACK_ROLES_REIBAI, URA_YAKUSHOKU, _is_wolf_side"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): logger"
+   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): db_api, _is_wolf_side"
   },
   {
    "src": "core/game/jinrou/entry.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.gameloop` has unresolved symbol(s): logger, restore_jinrou_sessions"
+   "reason": "project import `core.game.jinrou.gameloop` has unresolved symbol(s): restore_jinrou_sessions"
   },
   {
    "src": "core/game/jinrou/entry.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.helpers` has unresolved symbol(s): logger, _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.lifecycle` has unresolved symbol(s): logger"
+   "reason": "project import `core.game.jinrou.helpers` has unresolved symbol(s): _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku"
   },
   {
    "src": "core/game/jinrou/entry.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): logger, calculate_elo_change, can_end_game"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.results` has unresolved symbol(s): logger"
+   "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): calculate_elo_change, can_end_game"
   },
   {
    "src": "core/game/jinrou/entry.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): logger, SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView"
+   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView"
   },
   {
    "src": "core/game/jinrou/entry.py:28:0",

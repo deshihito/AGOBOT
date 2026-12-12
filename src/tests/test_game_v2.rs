@@ -4340,7 +4340,6 @@ pub use crate::core::game::hub::board_image::render_gauge;
 pub use crate::core::game::hub::board_image::render_tiles;
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
-// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (tests/test_game_v2.py:8:0)
 
 pub use crate::core::game::hub::game_v2::GamePanelView;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons (tests/test_game_v2.py:9:0)
@@ -4622,7 +4621,12 @@ impl Round4RegistrationTest {
             );
             __xlate_assert_in(
                 __XlatePyVal::Str((game).to_string()),
-                __xlate_py_from_json(&(GAME_GUIDES)),
+                __xlate_py_from_json(
+                    &(crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                        .lock()
+                        .unwrap()
+                        .clone()),
+                ),
                 self.__base.long_message,
                 None,
             );

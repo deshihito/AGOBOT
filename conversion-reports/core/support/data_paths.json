@@ -2,9 +2,9 @@
  "source": "core/support/data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 132,
- "full": 109,
- "partial": 15,
+ "total": 131,
+ "full": 106,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/data_paths.py:51:0",
@@ -81,6 +81,18 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/data_paths.py:70:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/data_paths.py:70:27",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/support/data_paths.py:83:4",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -91,12 +103,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/data_paths.py:70:27",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

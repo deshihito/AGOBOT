@@ -2494,7 +2494,7 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.janken.cog` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (tests/test_janken_escrow.py:15:0)
+// project import `cogs.general` resolved via crate::
 
 #[derive(Debug)]
 pub struct FakeWallet {

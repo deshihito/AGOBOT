@@ -1056,7 +1056,49 @@ impl ActionRegistry {
     }
 }
 
-// UNIMPLEMENTED: function `build_general_actions` has unannotated parameter(s): general_actions, general_genres (core/general/action_registry.py:420:0)
+pub fn build_general_actions(
+    general_actions: [(&str, &[(&str, &str)])],
+    general_genres: [(&str, (&str, &str))],
+) -> Vec<ActionSpec> {
+    let mut specs: Vec<ActionSpec> = vec![];
+    for (genre, items) in general_actions.iter() {
+        let (mut genre_label, mut genre_desc) = general_genres[genre];
+        for (label, value) in items {
+            let mut kwargs: Value = serde_json::Value::Object(
+                vec![(
+                    ("description").to_string(),
+                    serde_json::to_value(&(genre_desc)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            );
+            if value == "shortcut_manage" {
+                kwargs["surfaces"] = serde_json::to_value(
+                    &(std::collections::HashSet::from(["panel".to_string()])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                )
+                .unwrap();
+            }
+            if __data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&format!("general:{}", value)) {
+                kwargs["surfaces"] = serde_json::to_value(
+                    &(std::collections::HashSet::from([
+                        "panel".to_string(),
+                        "palette".to_string(),
+                        "aitools".to_string(),
+                    ])
+                    .iter()
+                    .cloned()
+                    .collect::<std::collections::HashSet<_>>()),
+                )
+                .unwrap();
+            }
+            specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
+        }
+    }
+    specs
+}
 
 pub fn __data_VC_SHORTCUT_ACTIONS() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
@@ -1179,6 +1221,50 @@ pub fn __data_VC_FORM_ACTION_VALUES() -> &'static HashSet<String> {
     })
 }
 
+pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
+    static DATA: std::sync::OnceLock<(ParamSpec, ParamSpec, ParamSpec)> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            ParamSpec::new(
+                "pitch".to_string(),
+                "ピッチ（半音）".to_string(),
+                "number".to_string(),
+                false,
+                (),
+                Some(-24.0),
+                Some(24.0),
+                "声の高さのずらし幅".to_string(),
+            ),
+            ParamSpec::new(
+                "buffer_ms".to_string(),
+                "目標バッファ（ms）".to_string(),
+                "number".to_string(),
+                false,
+                (),
+                Some(20.0),
+                Some(2000.0),
+                "".to_string(),
+            ),
+            ParamSpec::new(
+                "max_ms".to_string(),
+                "上限バッファ（ms）".to_string(),
+                "number".to_string(),
+                false,
+                (),
+                Some(20.0),
+                Some(4000.0),
+                "".to_string(),
+            ),
+        )
+    })
+}
+
+pub fn __data_VC_ACTION_PARAMS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("echo_start").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, (), Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("karaoke_start").to_string(), serde_json::to_value(&((ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, (), { None }, { None }, "カラオケのお題にする歌詞".to_string()),))).unwrap()), (("changer_start").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("changer_status").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("echo_delay").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, (), Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("gvc_room_create").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()), ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, (), Some(((0) as f64)), Some(((9999) as f64)), "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, (), { None }, { None }, "入力すると非公開ルーム".to_string()), ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, (), { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, (), { None }, { None }, "話の話題（空欄でテーマなし）".to_string())))).unwrap()), (("gvc_lang_setting").to_string(), serde_json::to_value(&((ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, (), { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string()),))).unwrap()), (("gvc_room_theme").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, (), { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string())))).unwrap()), (("gvc_room_info").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()),))).unwrap()), (("gvc_room_delete").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()),))).unwrap()), (("gvc_chat_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, (), { None }, { None }, "非公開ルームのみ".to_string())))).unwrap()), (("gvc_auto_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()),))).unwrap()), (("global_start").to_string(), serde_json::to_value(&((ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "参加するグローバルVCルーム名".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, (), { None }, { None }, "非公開ルームのパスワード".to_string())))).unwrap())].into_iter().collect()))
+}
+
 pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = vec![];
     for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
@@ -1186,7 +1272,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
             vec![(
                 ("params").to_string(),
                 (__get_or(
-                    &VC_ACTION_PARAMS,
+                    &__data_VC_ACTION_PARAMS(),
                     &value,
                     serde_json::to_value(&(())).unwrap(),
                 ))
@@ -1213,9 +1299,58 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
     specs
 }
 
-// UNIMPLEMENTED: function `build_game_actions` has unannotated parameter(s): game_order, game_guides (core/general/action_registry.py:581:0)
+pub fn build_game_actions(game_order: [&str], game_guides: &Value) -> Vec<ActionSpec> {
+    let mut specs = game_order
+        .into_iter()
+        .map(|game| {
+            make_action(
+                "game".to_string(),
+                format!("game:{}", game),
+                format!(
+                    "{}{}",
+                    "ゲーム開始: ",
+                    ((game_guides)
+                        .get((game) as usize)
+                        .unwrap_or_else(|| __xlate_raise(
+                            "IndexError",
+                            "list index out of range".to_string()
+                        ))
+                        .clone())
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+                ),
+                "game".to_string(),
+                ROOT_LABELS
+                    .iter()
+                    .find(|(__k, _)| *__k == "game")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "game")))
+                    .to_string(),
+                HashMap::new(),
+            )
+        })
+        .collect::<Vec<_>>();
+    specs.push(make_action(
+        "game".to_string(),
+        "game:monthly_king".to_string(),
+        "今月のゲーム王".to_string(),
+        "game".to_string(),
+        ROOT_LABELS
+            .iter()
+            .find(|(__k, _)| *__k == "game")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "game")))
+            .to_string(),
+        HashMap::from([(
+            "description".to_string(),
+            serde_json::Value::String(("月間のゲーム勝利数ランキング").to_string()),
+        )]),
+    ));
+    specs
+}
 
-// UNIMPLEMENTED: function `build_support_actions` has unannotated parameter(s): support_actions, actions_by_genre, support_genres (core/general/action_registry.py:600:0)
+// UNIMPLEMENTED: function `build_support_actions` has unannotated parameter(s): actions_by_genre (core/general/action_registry.py:600:0)
 
 pub fn build_help_actions() -> Vec<ActionSpec> {
     vec![make_action(
@@ -1250,14 +1385,23 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     use crate::core::general::common::GENERAL_ACTIONS;
     use crate::core::general::common::GENERAL_GENRES;
     use crate::core::support::common::SUPPORT_GENRES;
-    // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
+    // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
     use crate::core::game::hub::game_guides::GAME_ORDER;
-    // UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/general/action_registry.py:654:4)
     let mut specs: Vec<ActionSpec> = vec![];
     specs += build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES);
     specs += build_vc_actions();
-    specs += build_game_actions(GAME_ORDER, GAME_GUIDES);
-    specs += build_support_actions(SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES);
+    specs += build_game_actions(
+        GAME_ORDER,
+        &(crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+            .lock()
+            .unwrap()
+            .clone()),
+    );
+    specs += build_support_actions(
+        crate::core::support::common::__data_SUPPORT_ACTIONS(),
+        SUPPORT_ACTIONS_BY_GENRE,
+        SUPPORT_GENRES,
+    );
     specs += build_help_actions();
     specs
 }
@@ -1340,20 +1484,4 @@ pub fn build_shortcut_roots(
     .collect::<std::collections::HashMap<_, _>>()
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_CHANGER_PARAMS` has an unsupported type annotation (core/general/action_registry.py:495:0)
-        // UNIMPLEMENTED: annotated assignment `VC_ACTION_PARAMS` has an unsupported type annotation (core/general/action_registry.py:504:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

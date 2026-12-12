@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 356,
- "full": 300,
- "partial": 29,
+ "total": 354,
+ "full": 296,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/vc/globalvc/rooms.py:2:0",
@@ -233,8 +233,8 @@
   {
    "src": "core/vc/globalvc/rooms.py:53:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/vc/globalvc/rooms.py:53:31",

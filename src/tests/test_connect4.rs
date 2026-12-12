@@ -1954,7 +1954,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.game.connect4.connect4` has unresolved symbol(s): RED, YELLOW, choose_ai_move, drop, is_full, legal_moves, new_board, winner (tests/test_connect4.py:5:0)
 
-// UNIMPLEMENTED: function `drop_many` has unannotated parameter(s): board, cols, players (tests/test_connect4.py:10:0)
+// UNIMPLEMENTED: function `drop_many` has unannotated parameter(s): board, players (tests/test_connect4.py:10:0)
 
 pub struct DropTest {
     pub __base: __XlateTestCase,

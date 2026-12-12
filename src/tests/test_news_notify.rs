@@ -3026,12 +3026,14 @@ impl ParseDocTest {
     }
     pub fn test_topic_table(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((feeds_mod.TOPICS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::news::feeds::__data_TOPICS()).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((6) as i128),
             self.__base.long_message,
             None,
         );
-        for (key, (_label, query)) in feeds_mod.TOPICS.iter() {
+        for (key, (_label, query)) in crate::core::general::news::feeds::__data_TOPICS().iter() {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );

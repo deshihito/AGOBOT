@@ -2,9 +2,9 @@
  "source": "tests/test_nav_opt_round4_paging.py",
  "from": "python",
  "to": "rust",
- "total": 341,
- "full": 311,
- "partial": 8,
+ "total": 386,
+ "full": 359,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round4_paging.py:14:0",
@@ -13,16 +13,16 @@
    "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel, general_action_pages"
   },
   {
-   "src": "tests/test_nav_opt_round4_paging.py:21:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_action_select` has unannotated parameter(s): panel"
+   "src": "tests/test_nav_opt_round4_paging.py:22:45",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_nav_opt_round4_paging.py:25:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_buttons` has unannotated parameter(s): panel"
+   "src": "tests/test_nav_opt_round4_paging.py:26:54",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_round4_paging.py:54:17",
@@ -37,31 +37,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_round4_paging.py:70:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES"
-  },
-  {
    "src": "tests/test_nav_opt_round4_paging.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:80:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -103,36 +79,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_round4_paging.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:137:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_paging.py:144:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nav_opt_round4_paging.py:152:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -140,6 +86,42 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_round4_paging.py:21:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_action_select` inferred from same-module call sites/defaults: panel: GeneralPanel"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_paging.py:21:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_action_select` inferred as `__XlateUiItem`"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_paging.py:22:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_paging.py:25:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_buttons` inferred from same-module call sites/defaults: panel: GeneralPanel"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_paging.py:25:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_buttons` inferred as `HashMap<Option<String>, __XlateUiItem>`"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_paging.py:26:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
   {
    "src": "tests/test_nav_opt_round4_paging.py:30:0",
    "node": "AnnAssign",

@@ -2538,7 +2538,7 @@ fn __xlate_assert_count_eq(
 pub use crate::core::game::codenames::codenames::CodenamesGame;
 pub use crate::core::game::codenames::codenames::WORD_BANK;
 
-// UNIMPLEMENTED: function `indices_of` has unannotated parameter(s): game, kind (tests/test_codenames.py:9:0)
+// UNIMPLEMENTED: function `indices_of` has unannotated parameter(s): game (tests/test_codenames.py:9:0)
 
 pub struct BankAndSetupTest {
     pub __base: __XlateTestCase,
@@ -2624,25 +2624,25 @@ impl BankAndSetupTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((indices_of(game, "red")).len() as i64) as i128),
+            __XlatePyVal::Int(((indices_of(game, "red".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((9) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((indices_of(game, "blue")).len() as i64) as i128),
+            __XlatePyVal::Int(((indices_of(game, "blue".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((8) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((indices_of(game, "neutral")).len() as i64) as i128),
+            __XlatePyVal::Int(((indices_of(game, "neutral".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((7) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((indices_of(game, "assassin")).len() as i64) as i128),
+            __XlatePyVal::Int(((indices_of(game, "assassin".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -2657,13 +2657,13 @@ impl BankAndSetupTest {
     pub fn test_first_team_blue_gets_9(&mut self) {
         let mut game = CodenamesGame::new("blue".to_string(), __XlateRandom::new_seeded(0));
         __xlate_assert_eq(
-            __XlatePyVal::Int(((indices_of(game, "blue")).len() as i64) as i128),
+            __XlatePyVal::Int(((indices_of(game, "blue".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((9) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((indices_of(game, "red")).len() as i64) as i128),
+            __XlatePyVal::Int(((indices_of(game, "red".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((8) as i128),
             self.__base.long_message,
             None,
@@ -2827,7 +2827,10 @@ impl GuessTest {
     }
     pub fn test_own_color_continues(&mut self) {
         let mut game = self.make(2);
-        let mut ev = game.guess("red".to_string(), indices_of(game, "red")[0 as usize]);
+        let mut ev = game.guess(
+            "red".to_string(),
+            indices_of(game, "red".to_string())[0 as usize],
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((ev)
@@ -2854,7 +2857,10 @@ impl GuessTest {
     }
     pub fn test_neutral_ends_turn(&mut self) {
         let mut game = self.make(2);
-        game.guess("red".to_string(), indices_of(game, "neutral")[0 as usize]);
+        game.guess(
+            "red".to_string(),
+            indices_of(game, "neutral".to_string())[0 as usize],
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
             __XlatePyVal::Str(("blue").to_string()),
@@ -2870,7 +2876,10 @@ impl GuessTest {
     }
     pub fn test_opponent_color_ends_turn_and_helps_opponent(&mut self) {
         let mut game = self.make(2);
-        game.guess("red".to_string(), indices_of(game, "blue")[0 as usize]);
+        game.guess(
+            "red".to_string(),
+            indices_of(game, "blue".to_string())[0 as usize],
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
             __XlatePyVal::Str(("blue").to_string()),
@@ -2886,7 +2895,10 @@ impl GuessTest {
     }
     pub fn test_assassin_instant_loss(&mut self) {
         let mut game = self.make(2);
-        let mut ev = game.guess("red".to_string(), indices_of(game, "assassin")[0 as usize]);
+        let mut ev = game.guess(
+            "red".to_string(),
+            indices_of(game, "assassin".to_string())[0 as usize],
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.phase).to_string()),
             __XlatePyVal::Str(("done").to_string()),
@@ -2928,7 +2940,10 @@ impl GuessTest {
             self.__base.long_message,
             None,
         );
-        game.guess("red".to_string(), indices_of(game, "red")[0 as usize]);
+        game.guess(
+            "red".to_string(),
+            indices_of(game, "red".to_string())[0 as usize],
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
             __XlatePyVal::Str(("blue").to_string()),
@@ -2960,7 +2975,7 @@ impl GuessTest {
     }
     pub fn test_guessing_all_own_wins(&mut self) {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(7));
-        for i in indices_of(game, "red") {
+        for i in indices_of(game, "red".to_string()) {
             if game.phase.as_str() == "hint" {
                 game.give_hint("red".to_string(), "ヒント".to_string(), 9);
             }
@@ -2984,7 +2999,7 @@ impl GuessTest {
     }
     pub fn test_revealed_word_cannot_be_guessed_again(&mut self) {
         let mut game = self.make(2);
-        let mut idx = indices_of(game, "red")[0 as usize];
+        let mut idx = indices_of(game, "red".to_string())[0 as usize];
         game.guess("red".to_string(), idx);
         let __ut_res_7 = __xlate_catch(|| {
             game.guess("red".to_string(), idx);

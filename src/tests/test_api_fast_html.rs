@@ -2021,7 +2021,9 @@ impl _FakePool {
     pub fn new(_kwargs: HashMap<String, Value>) -> Self {
         Self { opened: false }
     }
-    // UNIMPLEMENTED: function `open` has unannotated parameter(s): wait (tests/test_api_fast_html.py:55:4)
+    pub fn open(&self, wait: bool) {
+        self.opened = true;
+    }
     pub fn close(&self) {
         self.opened = false;
     }

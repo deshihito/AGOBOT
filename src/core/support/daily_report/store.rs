@@ -258,7 +258,7 @@ impl __XlateLogger {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/support/daily_report/store.py:28:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub use crate::core::game::hub::prison::format_remaining;
 

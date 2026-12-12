@@ -2534,9 +2534,9 @@ pub use crate::core::game::koikoi::koikoi::KoikoiMatch;
 pub use crate::core::game::koikoi::koikoi::TOTAL_ROUNDS;
 // UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate (tests/test_koikoi.py:6:0)
 
-// UNIMPLEMENTED: function `by_tag` has unannotated parameter(s): tag (tests/test_koikoi.py:10:0)
+// UNIMPLEMENTED: return type of `by_tag` cannot be determined uniquely from its return statements (tests/test_koikoi.py:10:0)
 
-// UNIMPLEMENTED: function `by_kind` has unannotated parameter(s): kind, skip (tests/test_koikoi.py:14:0)
+// UNIMPLEMENTED: return type of `by_kind` cannot be determined uniquely from its return statements (tests/test_koikoi.py:14:0)
 
 pub struct CardTableTest {
     pub __base: __XlateTestCase,
@@ -2689,8 +2689,11 @@ impl EvaluateTest {
         );
     }
     pub fn test_three_lights_without_rain(&mut self) {
-        let (mut points, mut yaku) =
-            evaluate(vec![by_tag("crane"), by_tag("curtain"), by_tag("moon")]);
+        let (mut points, mut yaku) = evaluate(vec![
+            by_tag("crane".to_string()),
+            by_tag("curtain".to_string()),
+            by_tag("moon".to_string()),
+        ]);
         __xlate_assert_eq(
             __XlatePyVal::Int((points) as i128),
             __XlatePyVal::Int((5) as i128),
@@ -2704,7 +2707,11 @@ impl EvaluateTest {
         );
     }
     pub fn test_three_lights_with_rain_is_no_yaku(&mut self) {
-        let (mut points, _) = evaluate(vec![by_tag("crane"), by_tag("curtain"), by_tag("rain")]);
+        let (mut points, _) = evaluate(vec![
+            by_tag("crane".to_string()),
+            by_tag("curtain".to_string()),
+            by_tag("rain".to_string()),
+        ]);
         __xlate_assert_eq(
             __XlatePyVal::Int((points) as i128),
             __XlatePyVal::Int((0) as i128),
@@ -2791,11 +2798,13 @@ impl EvaluateTest {
             None,
         );
         let mut extra = base
-            + vec![if !base.contains(&by_kind("tane", 0)[0 as usize]) {
-                by_kind("tane", 0)[0 as usize]
-            } else {
-                by_kind("tane", 0)[1 as usize]
-            }];
+            + vec![
+                if !base.contains(&by_kind("tane".to_string(), 0)[0 as usize]) {
+                    by_kind("tane".to_string(), 0)[0 as usize]
+                } else {
+                    by_kind("tane".to_string(), 0)[1 as usize]
+                },
+            ];
         let mut tane_count = extra
             .into_iter()
             .filter(|c| CARDS[c]["kind"] == "tane")
@@ -2897,7 +2906,8 @@ impl EvaluateTest {
         __xlate_assert_eq(__XlatePyVal::Int((((evaluate(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).0)) as i128), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
     }
     pub fn test_tsukimi_hanami(&mut self) {
-        let (mut points, mut yaku) = evaluate(vec![by_tag("moon"), by_tag("sake")]);
+        let (mut points, mut yaku) =
+            evaluate(vec![by_tag("moon".to_string()), by_tag("sake".to_string())]);
         __xlate_assert_eq(
             __XlatePyVal::Int((points) as i128),
             __XlatePyVal::Int((5) as i128),
@@ -2909,7 +2919,10 @@ impl EvaluateTest {
             self.__base.long_message,
             None,
         );
-        let (mut points, mut yaku) = evaluate(vec![by_tag("curtain"), by_tag("sake")]);
+        let (mut points, mut yaku) = evaluate(vec![
+            by_tag("curtain".to_string()),
+            by_tag("sake".to_string()),
+        ]);
         __xlate_assert_eq(
             __XlatePyVal::Int((points) as i128),
             __XlatePyVal::Int((5) as i128),
@@ -2923,7 +2936,11 @@ impl EvaluateTest {
         );
     }
     pub fn test_yaku_stack(&mut self) {
-        let mut cards = vec![by_tag("moon"), by_tag("curtain"), by_tag("sake")];
+        let mut cards = vec![
+            by_tag("moon".to_string()),
+            by_tag("curtain".to_string()),
+            by_tag("sake".to_string()),
+        ];
         cards += CARDS
             .items()
             .into_iter()

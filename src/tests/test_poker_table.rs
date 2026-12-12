@@ -1302,6 +1302,70 @@ impl __XlateTempFile {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 enum __XlatePyVal {
@@ -3021,6 +3085,21 @@ fn __xlate_assert_count_eq(
 
 // import types (SimpleNamespace mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `game_fakes` resolved via crate::
 
 // project import `core.game.hub` resolved via crate::
@@ -3030,9 +3109,16 @@ fn __xlate_assert_count_eq(
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BettingRound, PokerTable, distribute_pot, settle_hand (tests/test_poker_table.py:20:0)
 
 pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (tests/test_poker_table.py:21:0)
 
-// UNIMPLEMENTED: function `user` has unannotated parameter(s): uid (tests/test_poker_table.py:24:0)
+pub fn user(uid: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
+        (
+            "mention".to_string(),
+            serde_json::to_value(&(format!("<@{}>", uid))).unwrap(),
+        ),
+    ])
+}
 
 pub struct BettingRoundTest {
     pub __base: __XlateTestCase,
@@ -3582,18 +3668,9 @@ impl CustodyStoreTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         {
             let _ = 0;
-            let _ = ROOT.to_string_lossy().into_owned();
+            let _ = __data_ROOT().to_string_lossy().into_owned();
         };
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);

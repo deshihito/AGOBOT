@@ -2,15 +2,15 @@
  "source": "core/general/miq/miq_styles.py",
  "from": "python",
  "to": "rust",
- "total": 2692,
- "full": 2443,
- "partial": 37,
+ "total": 2713,
+ "full": 2467,
+ "partial": 39,
  "unsupported": [
   {
    "src": "core/general/miq/miq_styles.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _MIQ_ASSET_FONTS, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_units_width, _miq_wrap, render_miq_frames"
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_wrap, render_miq_frames"
   },
   {
    "src": "core/general/miq/miq_styles.py:20:10",
@@ -211,12 +211,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:113:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:119:4",
    "node": "Call",
    "rule": "py-pil",
@@ -323,12 +317,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:157:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:159:20",
@@ -721,12 +709,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:371:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:373:4",
    "node": "Call",
    "rule": "py-pil",
@@ -751,10 +733,16 @@
    "reason": "function `_miq_date_str` has unannotated parameter(s): created_at"
   },
   {
-   "src": "core/general/miq/miq_styles.py:413:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_rng` has unannotated parameter(s): text"
+   "src": "core/general/miq/miq_styles.py:415:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `from_bytes` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:416:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Random` has no rule"
   },
   {
    "src": "core/general/miq/miq_styles.py:419:0",
@@ -790,19 +778,19 @@
    "src": "core/general/miq/miq_styles.py:444:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_circle_avatar` has unannotated parameter(s): avatar_bytes"
+   "reason": "return type of `_miq_circle_avatar` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/miq/miq_styles.py:455:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_rounded_avatar` has unannotated parameter(s): avatar_bytes"
+   "reason": "return type of `_miq_rounded_avatar` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/miq/miq_styles.py:466:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_star4` has unannotated parameter(s): draw, cx, cy, r, fill, outline, width"
+   "reason": "function `_miq_star4` has unannotated parameter(s): draw, cx, cy, r, fill, outline"
   },
   {
    "src": "core/general/miq/miq_styles.py:478:0",
@@ -814,19 +802,19 @@
    "src": "core/general/miq/miq_styles.py:488:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_heart` has unannotated parameter(s): draw, cx, cy, size, fill"
+   "reason": "function `_miq_heart` has unannotated parameter(s): cx"
   },
   {
    "src": "core/general/miq/miq_styles.py:498:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_glow_lines` has unannotated parameter(s): img, lines, x, y, lh, font, core, glow, blur"
+   "reason": "function `_miq_glow_lines` has unannotated parameter(s): img, lines, x, y, lh, font, core, glow"
   },
   {
    "src": "core/general/miq/miq_styles.py:522:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_glow_lines_units` has unannotated parameter(s): img, lines, x, y, lh, size, primary_path, core, glow, blur"
+   "reason": "function `_miq_glow_lines_units` has unannotated parameter(s): img, lines, x, y, lh, size, primary_path, core, glow"
   },
   {
    "src": "core/general/miq/miq_styles.py:553:0",
@@ -1039,12 +1027,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:681:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:683:4",
    "node": "Call",
    "rule": "py-pil",
@@ -1108,7 +1090,7 @@
    "src": "core/general/miq/miq_styles.py:764:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_draw_vertical` has unannotated parameter(s): img, draw, columns, primary_path, fill"
+   "reason": "function `_miq_draw_vertical` has unannotated parameter(s): columns"
   },
   {
    "src": "core/general/miq/miq_styles.py:795:10",
@@ -1177,12 +1159,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:829:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:835:4",
    "node": "Call",
    "rule": "py-pil",
@@ -1217,12 +1193,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:868:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:876:4",
@@ -1393,6 +1363,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:413:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_rng` inferred from same-module call sites/defaults: text: String"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:413:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_miq_rng` inferred as `__XlateRandom`"
   },
   {
    "src": "core/general/miq/miq_styles.py:436:4",

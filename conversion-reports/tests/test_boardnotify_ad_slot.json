@@ -2,9 +2,9 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 418,
- "full": 354,
- "partial": 33,
+ "total": 413,
+ "full": 341,
+ "partial": 39,
  "unsupported": [
   {
    "src": "tests/test_boardnotify_ad_slot.py:19:0",
@@ -52,13 +52,31 @@
    "src": "tests/test_boardnotify_ad_slot.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `use_ads_store` has unannotated parameter(s): case, store"
+   "reason": "function `use_ads_store` has unannotated parameter(s): case"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:74:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `ad_fields` has unannotated parameter(s): embed"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:83:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:84:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:85:8",
+   "node": "Assign",
+   "rule": "py-global",
+   "reason": "assignment to a shared data global is unsupported"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:88:33",
@@ -157,12 +175,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_boardnotify_ad_slot.py:179:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_boardnotify_ad_slot.py:188:25",
    "node": "Call",
    "rule": null,
@@ -229,6 +241,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:38:0",
@@ -319,6 +337,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:179:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:180:26",

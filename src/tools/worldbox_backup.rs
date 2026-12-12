@@ -10,8 +10,17 @@
 //! restore は対象名前空間の既存キーを消してから書き戻す（完全復元）。
 //! --yes が無い場合は対象と件数だけを表示して終わる（ドライラン）。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -3390,7 +3399,43 @@ pub const NAMESPACES: &[&str] = &[
 
 // UNIMPLEMENTED: function dump_all: return type annotation has no Rust equivalent in v1 (tools/worldbox_backup.py:75:0)
 
-// UNIMPLEMENTED: function `restore_all` has unannotated parameter(s): data (tools/worldbox_backup.py:84:0)
+pub async fn restore_all(data: &Value, apply: bool) -> HashMap<String, i64> {
+    let mut counts: HashMap<String, i64> = HashMap::new();
+    for (ns, records) in data.as_object().unwrap().iter() {
+        if !NAMESPACES.contains(&ns) {
+            continue;
+        }
+        counts.insert(ns.to_string(), __len(&records));
+        if !(apply) {
+            continue;
+        }
+        let mut store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut current = (store.load_all()).await;
+        for key in {
+            let __v = (current);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if !records.get(&key).is_some() {
+                (store.delete(__str_of(&(key)), true)).await;
+            }
+        }
+        for (key, value) in records.as_object().unwrap().iter() {
+            (store.set(key.to_string(), value, true)).await;
+        }
+    }
+    counts
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -3477,7 +3522,7 @@ pub fn main() {
                 .unwrap(),
             )
             .unwrap();
-            let mut counts = __xlate_block_on(restore_all(data, args.clone().get_bool("yes")));
+            let mut counts = __xlate_block_on(restore_all(&(data), args.clone().get_bool("yes")));
             let mut total = counts
                 .values()
                 .cloned()

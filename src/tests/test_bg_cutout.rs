@@ -2584,13 +2584,28 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_bg_cutout.py:19:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.general` resolved via crate::
 
 pub use crate::core::general::bg_cutout::create_bgcut_token;
 pub use crate::core::general::bg_cutout::verify_bgcut_token;
 pub use crate::core::general::bg_cutout::BgCutoutMixin;
 pub use crate::core::general::bg_cutout::BG_CUTOUT_RESULTS_NAMESPACE;
-// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text (tests/test_bg_cutout.py:26:0)
+// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): bgcut_result_post_plan, bgcut_result_text (tests/test_bg_cutout.py:26:0)
 
 pub const _TEST_KEY: &str = "test-bot-api-key";
 
@@ -3380,44 +3395,7 @@ impl PostPlanTest {
         );
     }
     pub fn test_expired_and_malformed_records_are_discarded(&mut self) {
-        let mut records = serde_json::Value::Object(
-            vec![
-                (
-                    ("old").to_string(),
-                    (_record(HashMap::from([(
-                        "created_at".to_string(),
-                        serde_json::to_value(
-                            &(_NOW - bg_cutout.BG_CUTOUT_RESULT_TTL_SECONDS - 1.0),
-                        )
-                        .unwrap(),
-                    )])))
-                    .clone(),
-                ),
-                (
-                    ("bad").to_string(),
-                    (_record(HashMap::from([(
-                        "data_b64".to_string(),
-                        serde_json::Value::String(("").to_string()),
-                    )])))
-                    .clone(),
-                ),
-                (
-                    ("done").to_string(),
-                    (_record(HashMap::from([(
-                        "status".to_string(),
-                        serde_json::Value::String(("posted").to_string()),
-                    )])))
-                    .clone(),
-                ),
-                (
-                    ("junk").to_string(),
-                    serde_json::to_value(&("not-a-dict")).unwrap(),
-                ),
-                (("ok").to_string(), (_record(HashMap::new())).clone()),
-            ]
-            .into_iter()
-            .collect(),
-        );
+        let mut records = serde_json::Value::Object(vec![(("old").to_string(), (_record(HashMap::from([("created_at".to_string(), serde_json::to_value(&(_NOW - crate::core::general::bg_cutout::__data_BG_CUTOUT_RESULT_TTL_SECONDS() - 1.0)).unwrap())]))).clone()), (("bad").to_string(), (_record(HashMap::from([("data_b64".to_string(), serde_json::Value::String(("").to_string()))]))).clone()), (("done").to_string(), (_record(HashMap::from([("status".to_string(), serde_json::Value::String(("posted").to_string()))]))).clone()), (("junk").to_string(), serde_json::to_value(&("not-a-dict")).unwrap()), (("ok").to_string(), (_record(HashMap::new())).clone())].into_iter().collect());
         let (mut posts, mut discards) = bgcut_result_post_plan(records, _NOW);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3851,7 +3829,7 @@ impl RegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:bg_cutout").to_string()),
             __XlatePyVal::Set(
-                (action_registry.AI_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
                     .map(|__pyv_60| __XlatePyVal::Str((__pyv_60).to_string()))
                     .collect(),
@@ -3886,19 +3864,10 @@ impl RegistryTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 428,
- "full": 348,
- "partial": 27,
+ "full": 347,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_hidden_channel_safety.py:13:0",
@@ -343,6 +343,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hidden_channel_safety.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_hidden_channel_safety.py:42:0",

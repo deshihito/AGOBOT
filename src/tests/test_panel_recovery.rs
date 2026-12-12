@@ -4818,7 +4818,7 @@ impl FakeHelpCog {
     }
 }
 
-// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): custom_id, done, type_ (tests/test_panel_recovery.py:186:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): custom_id, type_ (tests/test_panel_recovery.py:186:0)
 
 // UNIMPLEMENTED: class FallbackTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_recovery.py:196:0)
 
@@ -4830,9 +4830,76 @@ pub const GENERAL_GENRE_KEY: (i64, &str) = (3, "panel:general:genre");
 
 // UNIMPLEMENTED: class RaisingResponse: inheritance from FakeResponse is not supported in v1 (tests/test_panel_recovery.py:293:0)
 
-// UNIMPLEMENTED: function `make_store_interaction` has unannotated parameter(s): custom_id, response (tests/test_panel_recovery.py:305:0)
+pub fn make_store_interaction(
+    custom_id: String,
+    response: Option<RaisingResponse>,
+) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "type".to_string(),
+            serde_json::to_value(&(discord.InteractionType.component)).unwrap(),
+        ),
+        (
+            "data".to_string(),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("custom_id").to_string(),
+                        serde_json::to_value(&(custom_id)).unwrap(),
+                    ),
+                    (
+                        ("component_type").to_string(),
+                        serde_json::to_value(&(3)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ),
+        (
+            "message".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(MESSAGE_ID)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "response".to_string(),
+            serde_json::to_value(
+                &(if response.is_some() {
+                    response
+                } else {
+                    FakeResponse::new(false)
+                }),
+            )
+            .unwrap(),
+        ),
+        (
+            "guild_id".to_string(),
+            serde_json::to_value(&(123)).unwrap(),
+        ),
+        (
+            "user".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(42)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
-// UNIMPLEMENTED: function `live_view` has unannotated parameter(s): finished (tests/test_panel_recovery.py:316:0)
+pub fn live_view(finished: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![(
+        "is_finished".to_string(),
+        serde_json::to_value(&(|| finished)).unwrap(),
+    )])
+}
 
 pub struct LiveCallbackExpectedTest {
     pub __base: __XlateTestCase,
@@ -4899,11 +4966,11 @@ impl LiveCallbackExpectedTest {
         self.cogs = HashMap::from([("GeneralCog".to_string(), __XlateObject::new())]);
     }
     pub fn test_no_connection_info_is_conservative(&mut self) {
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_no_store_entry_means_dead(&mut self) {
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -4919,7 +4986,7 @@ impl LiveCallbackExpectedTest {
                 )]),
             )]),
         )]);
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -4935,7 +5002,7 @@ impl LiveCallbackExpectedTest {
                 )]),
             )]),
         )]);
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -4951,7 +5018,7 @@ impl LiveCallbackExpectedTest {
                 )]),
             )]),
         )]);
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_persistent_bucket_is_checked(&mut self) {
@@ -4965,7 +5032,7 @@ impl LiveCallbackExpectedTest {
                 )]),
             )]),
         )]);
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_dynamic_item_match_means_expected(&mut self) {
@@ -4974,7 +5041,7 @@ impl LiveCallbackExpectedTest {
             serde_json::Value::Object(vec![].into_iter().collect()),
             HashMap::from([(__XlatePattern::new(&"panel:.*"), __XlateObject::new())]),
         );
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -5164,7 +5231,7 @@ impl RecoveryLivenessFlowTest {
             .into_iter()
             .collect(),
         ));
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:381:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
@@ -5188,7 +5255,7 @@ impl RecoveryLivenessFlowTest {
             )]),
         )]);
         let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:392:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
@@ -5209,7 +5276,7 @@ impl RecoveryLivenessFlowTest {
             )]),
         )]);
         let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         async fn respond_later() {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             interaction.get_attr("response")._done = true;
@@ -5242,7 +5309,7 @@ impl RecoveryLivenessFlowTest {
             )]),
         )]);
         let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
-        let mut interaction = make_store_interaction("panel:general:genre", ());
+        let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
         let mut started = __xlate_monotonic();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:422:8)
         let mut elapsed = __xlate_monotonic() - started;
@@ -5292,8 +5359,10 @@ impl RecoveryLivenessFlowTest {
             .into_iter()
             .collect(),
         ));
-        let mut interaction =
-            make_store_interaction("panel:general:genre", RaisingResponse::new(error));
+        let mut interaction = make_store_interaction(
+            "panel:general:genre".to_string(),
+            Some(RaisingResponse::new(error)),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:437:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
@@ -5335,8 +5404,10 @@ impl RecoveryLivenessFlowTest {
             .into_iter()
             .collect(),
         ));
-        let mut interaction =
-            make_store_interaction("panel:general:genre", RaisingResponse::new(error));
+        let mut interaction = make_store_interaction(
+            "panel:general:genre".to_string(),
+            Some(RaisingResponse::new(error)),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:450:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
@@ -5375,8 +5446,10 @@ impl RecoveryLivenessFlowTest {
             .into_iter()
             .collect(),
         ));
-        let mut interaction =
-            make_store_interaction("panel:general:genre", RaisingResponse::new(error));
+        let mut interaction = make_store_interaction(
+            "panel:general:genre".to_string(),
+            Some(RaisingResponse::new(error)),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:465:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),

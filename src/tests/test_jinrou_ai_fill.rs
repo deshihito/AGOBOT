@@ -2656,9 +2656,61 @@ impl FakeChannel {
     }
 }
 
-// UNIMPLEMENTED: function `make_ai_game` has unannotated parameter(s): humans, seed (tests/test_jinrou_ai_fill.py:34:0)
+pub fn make_ai_game(humans: i64, seed: i64) -> JinrouGame {
+    let mut game = JinrouGame::new();
+    game.ai_fill = true;
+    game.game_channel = FakeChannel::new();
+    game.players = vec![member(1, "ひと"), member(2, "ふたり")];
+    let mut created =
+        crate::core::game::jinrou::ai_fill::fill_seats(game, Some(__XlateRandom::new_seeded(seed)));
+    if !(((created).len() as i64) == 5 && ((game.players).len() as i64) == 7) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    LifecycleMixin::new().assign_roles(game);
+    let mut fixed = vec![
+        "一般通過あごむに".to_string(),
+        "騎士".to_string(),
+        "人狼".to_string(),
+        "人狼".to_string(),
+        "占い師".to_string(),
+        "霊媒師".to_string(),
+        "一般通過あごむに".to_string(),
+    ];
+    for (p, role) in game
+        .players
+        .iter()
+        .zip(fixed.iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
+    {
+        game.roles[p.id] = serde_json::to_value(&(role)).unwrap();
+        game.display_roles[p.id] = serde_json::to_value(&(role)).unwrap();
+    }
+    game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
+    game.is_running = true;
+    game
+}
 
-// UNIMPLEMENTED: function `role_of` has unannotated parameter(s): game, role (tests/test_jinrou_ai_fill.py:53:0)
+pub fn role_of(game: JinrouGame, role: String) -> Value {
+    game.players
+        .iter()
+        .cloned()
+        .filter(|p| {
+            (game.roles)
+                .get((p.id) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                .as_str()
+                == Some(role.as_str())
+        })
+        .map(|p| p)
+        .iter()
+        .cloned()
+        .next()
+        .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
+}
 
 pub struct FillAndRolesTest {
     pub __base: __XlateTestCase,
@@ -2937,8 +2989,8 @@ impl ContextIsolationTest {
     }
     pub fn test_seer_private_result_not_leaked_to_villager(&mut self) {
         let mut game = make_ai_game(2, 7);
-        let mut seer = role_of(game, "占い師");
-        let mut wolf = role_of(game, "人狼");
+        let mut seer = role_of(game, "占い師".to_string());
+        let mut wolf = role_of(game, "人狼".to_string());
         crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.id, wolf.id);
         let mut villager = game
             .players
@@ -3061,10 +3113,19 @@ impl ParseResponseTest {
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(
             Some(("{\"speech\": \"あの人が怪しい\", \"memo\": \"様子見\"}").to_string()),
             "discussion".to_string(),
-            vec!["A".to_string(), "B".to_string()],
+            &(serde_json::to_value(
+                &(vec![
+                    serde_json::Value::String(("A").to_string()),
+                    serde_json::Value::String(("B").to_string()),
+                ]),
+            )
+            .unwrap()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(out["speech"])),
+            __XlatePyVal::Str(("あの人が怪しい").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_fenced_json_and_truncation(&mut self) {
@@ -3079,35 +3140,94 @@ impl ParseResponseTest {
                 "\"}\n```"
             )),
             "discussion".to_string(),
-            vec![],
+            &(serde_json::to_value(&(vec![])).unwrap()),
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((out["speech"]).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&out["speech"])) as i128),
             __XlatePyVal::Int((crate::core::game::jinrou::ai_fill::SPEECH_MAX_CHARS) as i128),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_target_must_match_legal_names(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(
+                Some(("{\"target_name\": \"別人\"}").to_string()),
+                "vote".to_string(),
+                &(serde_json::to_value(
+                    &(vec![
+                        serde_json::Value::String(("A").to_string()),
+                        serde_json::Value::String(("B").to_string()),
+                    ]),
+                )
+                .unwrap()),
+            )) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(
             Some(("{\"target_name\": \"B\"}").to_string()),
             "vote".to_string(),
-            vec!["A".to_string(), "B".to_string()],
+            &(serde_json::to_value(
+                &(vec![
+                    serde_json::Value::String(("A").to_string()),
+                    serde_json::Value::String(("B").to_string()),
+                ]),
+            )
+            .unwrap()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(out["target_name"])),
+            __XlatePyVal::Str(("B").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_broken_json_is_none(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(
+                Some(("not json").to_string()),
+                "vote".to_string(),
+                &(serde_json::to_value(&(vec![serde_json::Value::String(("A").to_string())]))
+                    .unwrap()),
+            )) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(
+                { None },
+                "vote".to_string(),
+                &(serde_json::to_value(&(vec![serde_json::Value::String(("A").to_string())]))
+                    .unwrap()),
+            )) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -3209,8 +3329,8 @@ impl FallbackTest {
     }
     pub fn test_wolf_fallback_prefers_claimed_seer(&mut self) {
         let mut game = make_ai_game(2, 7);
-        let mut wolf = role_of(game, "人狼");
-        let mut seer = role_of(game, "占い師");
+        let mut wolf = role_of(game, "人狼".to_string());
+        let mut seer = role_of(game, "占い師".to_string());
         game.ai_claims = vec![serde_json::Value::Object(
             vec![
                 (
@@ -3333,7 +3453,7 @@ impl OrchestrationFallbackTest {
             self.__base.long_message,
             None,
         );
-        let mut seer = role_of(game, "占い師");
+        let mut seer = role_of(game, "占い師".to_string());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3383,7 +3503,7 @@ impl OrchestrationFallbackTest {
             __XlatePyVal::List(
                 (game.ai_fallbacks)
                     .iter()
-                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3576,8 +3696,8 @@ impl SnapshotAiTest {
                 .unwrap(),
             ),
         ]);
-        let mut seer = role_of(game, "占い師");
-        let mut wolf = role_of(game, "人狼");
+        let mut seer = role_of(game, "占い師".to_string());
+        let mut wolf = role_of(game, "人狼".to_string());
         crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.id, wolf.id);
         let mut state =
             crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());

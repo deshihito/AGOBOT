@@ -130,7 +130,7 @@
    "src": "api/app.py:210:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_selected_columns` has unannotated parameter(s): value"
+   "reason": "function _selected_columns: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "api/app.py:220:0",
@@ -539,8 +539,8 @@
   {
    "src": "api/app.py:111:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_columns_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "api/app.py:111:58",
@@ -551,8 +551,8 @@
   {
    "src": "api/app.py:112:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_primary_key_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "api/app.py:112:57",

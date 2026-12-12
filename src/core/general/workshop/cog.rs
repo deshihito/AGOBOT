@@ -1749,8 +1749,12 @@ pub const WORKSHOP_ID: &str = "WORKSHOP";
 
 pub fn _tier_rows() -> Vec<PanelRow> {
     let mut rows: Vec<PanelRow> = Vec::new();
-    for (tier_id, tier) in workshop_core.MACHINE_TIERS.as_object().unwrap().iter() {
-        let mut materials = {
+    for (tier_id, tier) in crate::core::general::workshop::workshop::__data_MACHINE_TIERS()
+        .as_object()
+        .unwrap()
+        .iter()
+    {
+        let mut materials = ({
             let __v = ((tier)
                 .get("production")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production")))
@@ -1781,7 +1785,8 @@ pub fn _tier_rows() -> Vec<PanelRow> {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                 .clone(),
             )
-        })
+        }))
+        .collect::<Vec<_>>()
         .join("・");
         rows.push(PanelRow::new(__str_of(&((tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("{}時間ごとに {} を生産、貯蔵は{}時間分まで、寿命{}サイクル（満稼働で約{}日）で消える使い捨て", __str_of(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), materials, __str_of(&(tier).get("storage_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours"))).clone()), __str_of(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()), __xlate_pyformat_f64(crate::core::general::workshop::workshop::lifetime_days(tier_id.to_string()), ".0f")), { None }));
     }
@@ -1807,11 +1812,11 @@ pub fn workshop_panel_content(
     user_id: i64,
 ) -> (String, Vec<(String, Vec<PanelRow>)>) {
     let mut uid = format!("{}", user_id);
-    let mut now = __XlateDatetime::now(Some(config.JST));
+    let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut store = cog.workshop_store;
     let mut machine_rows: Vec<PanelRow> = vec![];
     for machine in store.machines(uid) {
-        let mut tier = (workshop_core.MACHINE_TIERS)
+        let mut tier = (crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get((machine["tier"]) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();

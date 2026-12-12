@@ -3,9 +3,15 @@
  "from": "python",
  "to": "rust",
  "total": 33,
- "full": 26,
- "partial": 1,
+ "full": 24,
+ "partial": 3,
  "unsupported": [
+  {
+   "src": "core/general/optout.py:33:9",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
   {
    "src": "core/general/optout.py:41:0",
    "node": "Function",
@@ -35,12 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/optout.py:33:9",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [
@@ -49,6 +49,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/optout.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/optout.py:33:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

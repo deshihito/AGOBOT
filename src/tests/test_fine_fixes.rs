@@ -5669,7 +5669,6 @@ fn __xlate_assert_count_eq(
 // project import `core.general.market` resolved via crate::
 
 pub use crate::core::general::common::GENERAL_ACTIONS;
-// UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES (tests/test_fine_fixes.py:33:0)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 pub use crate::core::support::panel_v2::PanelLayoutView;
@@ -5696,7 +5695,18 @@ pub use crate::core::support::panel_v2::PanelLayoutView;
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_fine_fixes.py:49:0)
@@ -5739,7 +5749,74 @@ impl _FakeBot {
     }
 }
 
-// UNIMPLEMENTED: function `_circulation` has unannotated parameter(s): wallet, steal_rng (tests/test_fine_fixes.py:84:0)
+pub fn _circulation(
+    tmp: String,
+    wallet: _FakeWallet,
+    steal_rng: Option<_ScriptedRandom>,
+) -> (CirculationCog, ItemStore) {
+    let mut item_store = crate::core::general::items::items::ItemStore::new(
+        std::path::PathBuf::from(tmp).join("items.json"),
+        Some(__XlateRandom::new_seeded(42)),
+        20,
+        60.0,
+    );
+    let mut cog = CirculationCog::new(
+        _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ),
+        crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        ),
+        crate::core::game::lottery::LotteryStore::new(
+            std::path::PathBuf::from(tmp).join("lottery.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        ),
+        crate::core::general::circulation::steal::StealStore::new(
+            std::path::PathBuf::from(tmp).join("steal.json"),
+            {
+                let __v = (steal_rng).clone();
+                if __v.is_some() {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            },
+            20,
+            60.0,
+        ),
+        item_store,
+        |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+        crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+            std::path::PathBuf::from(tmp).join("economy_pool.json"),
+            20,
+            60.0,
+            { None },
+        ),
+        crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        ),
+        (),
+    );
+    (cog, item_store)
+}
 
 pub struct PanelComponentsTest {
     pub __base: __XlateTestCase,
@@ -5787,7 +5864,7 @@ impl PanelComponentsTest {
     pub fn test_steal_view_has_target_select(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
+        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), { None });
         let mut view = StealView(cog, 1);
         __xlate_assert_true(
             __XlatePyVal::Bool(
@@ -5806,7 +5883,7 @@ impl PanelComponentsTest {
     pub fn test_buy_lottery_view_has_count_select(&mut self) {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
-        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
+        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), { None });
         let mut view = BuyLotteryView(cog, 1);
         let mut selects = view
             .clone()
@@ -5835,7 +5912,9 @@ impl PanelComponentsTest {
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((buttons).len() as i64) as i128),
-            __XlatePyVal::Int((__len(&workshop_core.MACHINE_TIERS)) as i128),
+            __XlatePyVal::Int(
+                (__len(&crate::core::general::workshop::workshop::__data_MACHINE_TIERS())) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -6161,7 +6240,7 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         store.add(
             "2".to_string(),
             crate::core::general::items::items::DAI_BATON_ITEM,
@@ -6237,7 +6316,7 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog._rng = _ScriptedRandom::new(vec![0.0]);
         store.add(
             "2".to_string(),
@@ -6275,7 +6354,7 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog._rng = _ScriptedRandom::new(vec![0.99]);
         store.add(
             "2".to_string(),
@@ -6315,7 +6394,7 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         store.add("2".to_string(), "steal_charm".to_string(), 1, (), { None });
         store.use_item("2".to_string(), "steal_charm".to_string(), { None });
         store.add(
@@ -6356,7 +6435,7 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog._rng = _ScriptedRandom::new(vec![0.5]);
         store.add(
             "1".to_string(),
@@ -6421,7 +6500,8 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.99]));
+        let (mut cog, mut store) =
+            _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.99])));
         store.add(
             "1".to_string(),
             crate::core::general::items::items::MUD_HAT_ITEM,
@@ -6464,7 +6544,8 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.99]));
+        let (mut cog, mut store) =
+            _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.99])));
         store.add(
             "1".to_string(),
             crate::core::general::items::items::DAI_MUD_HAT_ITEM,
@@ -6483,7 +6564,7 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.5]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.5])));
         store.add(
             "1".to_string(),
             crate::core::general::items::items::MASTER_THIEF_ITEM,
@@ -6537,7 +6618,8 @@ impl StealItemsTest {
             ("1".to_string(), 1000),
             ("2".to_string(), 10000),
         ]));
-        let (mut cog, mut _store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut _store) =
+            _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog.prison_store.imprison("1");
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_in(
@@ -6642,24 +6724,40 @@ impl PrisonBlockTest {
     }
     pub fn setUp(&mut self) {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
-        self._old_shared = prison_core._shared_store;
-        prison_core._shared_store = Some(crate::core::game::hub::prison::PrisonStore::new(
-            std::path::PathBuf::from(self._tmp.name()).join("prison.json"),
-            { None },
-            20,
-            60.0,
-        ));
+        self._old_shared = crate::core::game::hub::prison::__global__shared_store()
+            .lock()
+            .unwrap()
+            .clone();
+        {
+            let __v = crate::core::game::hub::prison::PrisonStore::new(
+                std::path::PathBuf::from(self._tmp.name()).join("prison.json"),
+                { None },
+                20,
+                60.0,
+            );
+            *crate::core::game::hub::prison::__global__shared_store()
+                .lock()
+                .unwrap() = __v;
+        }
         crate::core::game::hub::prison::shared_store().imprison("1".to_string(), 0.0, 1.0, "", ());
     }
     pub fn tearDown(&mut self) {
-        prison_core._shared_store = self._old_shared;
+        {
+            let __v = self._old_shared;
+            *crate::core::game::hub::prison::__global__shared_store()
+                .lock()
+                .unwrap() = __v;
+        }
         self._tmp.cleanup();
     }
     pub fn test_dispatch_block_set_matches_money_genre(&mut self) {
         let mut money_values =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         __xlate_assert_true(
-            __XlatePyVal::Bool((MONEY_PRISON_BLOCKED_VALUES <= money_values)),
+            __XlatePyVal::Bool(
+                (crate::core::general::common::__data_MONEY_PRISON_BLOCKED_VALUES()
+                    <= money_values),
+            ),
             self.__base.long_message,
             None,
         );
@@ -6674,7 +6772,7 @@ impl PrisonBlockTest {
         ]);
         __xlate_assert_false(
             __XlatePyVal::Set(
-                ((MONEY_PRISON_BLOCKED_VALUES)
+                ((crate::core::general::common::__data_MONEY_PRISON_BLOCKED_VALUES())
                     .intersection(&(display_values))
                     .cloned()
                     .collect::<std::collections::HashSet<_>>())
@@ -6727,7 +6825,7 @@ impl PrisonBlockTest {
             __xlate_assert_in(
                 __XlatePyVal::Str((value).to_string()),
                 __XlatePyVal::Set(
-                    (MONEY_PRISON_BLOCKED_VALUES)
+                    (crate::core::general::common::__data_MONEY_PRISON_BLOCKED_VALUES())
                         .iter()
                         .map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string()))
                         .collect(),
@@ -6994,7 +7092,7 @@ impl PrisonBlockTest {
         let __td_50 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_50.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut _store) = _circulation(tmp, wallet, ());
+        let (mut cog, mut _store) = _circulation(tmp, wallet, { None });
         cog.prison_store.imprison("1");
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
@@ -7354,8 +7452,9 @@ impl MarketChartTest {
         __errs
     }
     pub fn _history(&mut self) -> Vec<Value> {
-        let mut base = ((__XlateDatetime::now(Some(items.JST)))
-            - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
+        let mut base =
+            ((__XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())))
+                - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
         (0..24)
             .collect::<Vec<i64>>()
             .iter()
@@ -7559,7 +7658,7 @@ impl PanelV2Test {
     pub fn test_circulation_views_wrap(&mut self) {
         let __td_67 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_67.name();
-        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
+        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), { None });
         self._assert_wrappable(StealView(cog, 1));
         self._assert_wrappable(BuyLotteryView(cog, 1));
         self._assert_wrappable(MiningView(cog, 1));

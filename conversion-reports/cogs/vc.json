@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 64,
- "full": 48,
+ "full": 49,
  "partial": 1,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voicechanger.entry` has unresolved symbol(s): VoiceChangerCog"
-  },
-  {
-   "src": "cogs/vc.py:81:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): CHUNK_BYTES, FRAME_SIZE"
   },
   {
    "src": "cogs/vc.py:82:0",

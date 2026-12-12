@@ -2771,7 +2771,7 @@ pub use crate::core::game::onenight::onenight::ROBBER;
 pub use crate::core::game::onenight::onenight::SEER;
 pub use crate::core::game::onenight::onenight::VILLAGER;
 pub use crate::core::game::onenight::onenight::WOLF;
-// UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): ROLE_INFO, OneNightSession (core/game/onenight/cog.py:17:0)
+// UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession (core/game/onenight/cog.py:17:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

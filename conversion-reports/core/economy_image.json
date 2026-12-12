@@ -34,7 +34,7 @@
    "src": "core/economy_image.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_version_of` has unannotated parameter(s): title, subtitle, banner, hero, sections, avatars"
+   "reason": "function `_version_of` has unannotated parameter(s): sections, avatars"
   },
   {
    "src": "core/economy_image.py:121:0",
@@ -52,25 +52,25 @@
    "src": "core/economy_image.py:153:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_layout_rows` has unannotated parameter(s): draw, rows, sub_font"
+   "reason": "function `_layout_rows` has unannotated parameter(s): rows, sub_font"
   },
   {
    "src": "core/economy_image.py:167:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_panel` has unannotated parameter(s): title, sections, accent, subtitle, banner, hero, avatars, empty_text"
+   "reason": "function `_draw_panel` has unannotated parameter(s): sections, accent, avatars"
   },
   {
    "src": "core/economy_image.py:248:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_hero` has unannotated parameter(s): draw, img, y, avatars, accent"
+   "reason": "function `_draw_hero` has unannotated parameter(s): avatars, accent"
   },
   {
    "src": "core/economy_image.py:274:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_row` has unannotated parameter(s): draw, x, y, w, accent"
+   "reason": "function `_draw_row` has unannotated parameter(s): x, w, accent"
   },
   {
    "src": "core/economy_image.py:308:0",
@@ -88,7 +88,7 @@
    "src": "core/economy_image.py:341:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_chart` has unannotated parameter(s): buckets, ma, token_name, stats"
+   "reason": "function `_draw_chart` has unannotated parameter(s): buckets, ma, stats"
   }
  ],
  "partial_notes": [

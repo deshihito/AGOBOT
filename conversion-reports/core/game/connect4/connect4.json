@@ -2,9 +2,9 @@
  "source": "core/game/connect4/connect4.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 27,
- "partial": 0,
+ "total": 101,
+ "full": 90,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/game/connect4/connect4.py:14:0",
@@ -34,7 +34,7 @@
    "src": "core/game/connect4/connect4.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `is_win_at` has unannotated parameter(s): board, player, r, c"
+   "reason": "function `is_win_at` has unannotated parameter(s): board, player"
   },
   {
    "src": "core/game/connect4/connect4.py:56:0",
@@ -49,22 +49,16 @@
    "reason": "function `is_full` has unannotated parameter(s): board"
   },
   {
-   "src": "core/game/connect4/connect4.py:69:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_window_score` has unannotated parameter(s): window, player, foe"
-  },
-  {
    "src": "core/game/connect4/connect4.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_evaluate` has unannotated parameter(s): board, player"
+   "reason": "function `_evaluate` has unannotated parameter(s): board"
   },
   {
    "src": "core/game/connect4/connect4.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_minimax` has unannotated parameter(s): board, turn, ai, depth, alpha, beta"
+   "reason": "function `_minimax` has unannotated parameter(s): board, depth"
   },
   {
    "src": "core/game/connect4/connect4.py:140:0",
@@ -73,8 +67,17 @@
    "reason": "function `choose_ai_move` has unannotated parameter(s): board"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/connect4/connect4.py:69:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_window_score` inferred from same-module call sites/defaults: window: String, player: String, foe: String"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

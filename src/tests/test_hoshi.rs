@@ -2534,7 +2534,7 @@ pub use crate::core::game::hoshi::hoshi::FLOWER;
 
 pub fn place_all(game: HoshiGame, kinds: HashMap<i64, String>) {
     for _ in game.players {
-        let mut uid = game.current;
+        let mut uid = game.current();
         game.place(
             uid,
             kinds
@@ -2600,7 +2600,7 @@ impl HoshiFlowTest {
     pub fn test_place_and_challenge_requires_own_stack(&mut self) {
         let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         __xlate_assert_eq(
-            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((g.current()) as i128),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
@@ -2625,7 +2625,7 @@ impl HoshiFlowTest {
         let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
         __xlate_assert_eq(
-            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((g.current()) as i128),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
@@ -2799,7 +2799,7 @@ impl HoshiFlowTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((g.current()) as i128),
             __XlatePyVal::Int((20) as i128),
             self.__base.long_message,
             None,

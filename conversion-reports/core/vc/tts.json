@@ -2,8 +2,8 @@
  "source": "core/vc/tts.py",
  "from": "python",
  "to": "rust",
- "total": 302,
- "full": 267,
+ "total": 299,
+ "full": 264,
  "partial": 23,
  "unsupported": [
   {

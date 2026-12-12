@@ -2,9 +2,9 @@
  "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total": 186,
- "full": 144,
- "partial": 17,
+ "total": 197,
+ "full": 152,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -79,10 +79,10 @@
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "tests/test_judge_cog_collision.py:62:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_load_both` has unannotated parameter `order`"
+   "src": "tests/test_judge_cog_collision.py:71:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "tests/test_judge_cog_collision.py:84:8",
@@ -181,6 +181,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_install_needle_stub` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:62:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_load_both` inferred from same-module call sites/defaults: order: Vec<String>"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:62:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_load_both` inferred as `__XlateBot`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:70:14",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
   },
   {
    "src": "tests/test_judge_cog_collision.py:95:24",

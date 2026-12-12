@@ -3378,7 +3378,7 @@ pub use crate::core::support::emojis::CROCK;
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/janken/cog.py:24:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/game/janken/cog.py:25:0)
+// project import `cogs.general` resolved via crate::
 
 // project import `core.game.hub` resolved via crate::
 
@@ -3429,7 +3429,7 @@ pub const BEATS: &[(&str, &str)] = &[
     ("paper", "rock"),
 ];
 
-// UNIMPLEMENTED: function `judge` has unannotated parameter(s): choices (core/game/janken/cog.py:52:0)
+// UNIMPLEMENTED: function judge: return type annotation has no Rust equivalent in v1 (core/game/janken/cog.py:52:0)
 
 // UNIMPLEMENTED: function `auto_hand` has unannotated parameter(s): rng (core/game/janken/cog.py:62:0)
 

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 31,
- "full": 7,
+ "full": 8,
  "partial": 11,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
-  },
-  {
-   "src": "core/vc/rec/sink.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, RESYNC_THRESHOLD_BYTES"
   },
   {
    "src": "core/vc/rec/sink.py:32:0",

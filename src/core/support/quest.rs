@@ -2700,6 +2700,11 @@ pub const QUEST_MAX_SEEN: i64 = 2000;
 
 pub const QUEST_MAX_SEND_PER_CYCLE: i64 = 5;
 
+pub fn __data_QUEST_MAX_BODY() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 16 * 1024 * 1024)
+}
+
 pub const QUEST_POLL_SECONDS: i64 = 900;
 
 pub const QUEST_USER_AGENT: &str = "SupportBot-QuestNotifier/1.0";
@@ -3214,7 +3219,7 @@ impl QuestFetcher {
     }
 }
 
-// UNIMPLEMENTED: function `get_quest_settings` has unannotated parameter(s): store (core/support/quest.py:371:0)
+// UNIMPLEMENTED: function get_quest_settings: return type annotation has no Rust equivalent in v1 (core/support/quest.py:371:0)
 
 #[derive(Clone)]
 pub struct QuestNotifyMessage {
@@ -3380,7 +3385,8 @@ impl QuestSupportMixin {
     }
     // UNIMPLEMENTED: decorator `@quest_poll.error` is unsupported by default (core/support/quest.py:856:4)
     pub async fn _quest_poll_error(&self, error: BaseException) {
-        logger.error("Quest通知の巡回ループが異常終了しました");
+        crate::core::support::common::__data_logger()
+            .error("Quest通知の巡回ループが異常終了しました");
     }
     // UNIMPLEMENTED: function `_quest_poll_guild` has unannotated parameter(s): guild, store, settings (core/support/quest.py:860:4)
 }
@@ -3388,7 +3394,6 @@ impl QuestSupportMixin {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut QUEST_MAX_BODY = 16 * 1024 * 1024;
         let mut QUEST_LANGUAGE_COUNTRIES: HashMap<String, HashSet<String>> =
             serde_json::Value::Object(
                 serde_json::Value::Object(

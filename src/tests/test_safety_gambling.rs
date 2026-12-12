@@ -3115,7 +3115,7 @@ impl _RefundFailWallet {
         __this.__base = _FakeWallet::new(balances.clone());
         __this
     }
-    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_safety_gambling.py:83:4)
+    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, create_with (tests/test_safety_gambling.py:83:4)
 }
 
 #[derive(Debug)]
@@ -3133,9 +3133,14 @@ impl _FakeBot {
     }
 }
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet, rng, cards (tests/test_safety_gambling.py:100:0)
+// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet (tests/test_safety_gambling.py:100:0)
 
-// UNIMPLEMENTED: function `_playing_duel` has unannotated parameter(s): wallet (tests/test_safety_gambling.py:114:0)
+pub fn _playing_duel(tmp: String, wallet: _FakeWallet) -> (GamblingCog, GamblingStore) {
+    let (mut cog, mut store) = _cog(tmp, wallet, { None }, Some(vec![10, 9, 10, 6]));
+    __xlate_block_on(cog.execute_duel_create(1, 500));
+    __xlate_block_on(cog.execute_duel_join(2, "1".to_string()));
+    (cog, store)
+}
 
 pub struct DefaultRngTest {
     pub __base: __XlateTestCase,
@@ -3519,7 +3524,7 @@ impl CancelDuelCogTest {
         let __td_11 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_11.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut _store) = _cog(tmp, wallet, (), vec![]);
+        let (mut cog, mut _store) = _cog(tmp, wallet, { None }, vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
         __xlate_assert_in(
@@ -3634,7 +3639,7 @@ impl CancelDuelCogTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut _store) = _cog(tmp, wallet, (), vec![]);
+        let (mut cog, mut _store) = _cog(tmp, wallet, { None }, vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
         __xlate_block_on(cog.cancel_duel_for(1, true));
         __xlate_assert_eq(
@@ -3782,7 +3787,7 @@ impl SlotPenaltyClampTest {
         let tmp = __td_25.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 14000)]));
         let mut rng = _ScriptedRandom::new(vec![vec![6, 6, 1, 2, 3, 4, 5]]);
-        let (mut cog, mut _store) = _cog(tmp, wallet, rng, ());
+        let (mut cog, mut _store) = _cog(tmp, wallet, Some(rng), { None });
         __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3822,7 +3827,7 @@ impl SlotPenaltyClampTest {
         let tmp = __td_26.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![vec![6, 6, 1, 2, 3, 4, 5]]);
-        let (mut cog, mut _store) = _cog(tmp, wallet, rng, ());
+        let (mut cog, mut _store) = _cog(tmp, wallet, Some(rng), { None });
         __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3948,7 +3953,7 @@ impl StartRefundCheckTest {
         let __td_27 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_27.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut store) = _cog(tmp, wallet, (), ());
+        let (mut cog, mut store) = _cog(tmp, wallet, { None }, { None });
         store.start_double = _raise_item_error;
         let mut message = __xlate_block_on(cog.execute_double_start(1, 1000));
         __xlate_assert_in(

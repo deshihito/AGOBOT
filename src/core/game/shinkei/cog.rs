@@ -3633,7 +3633,8 @@ impl ShinkeiGame {
         todo!("UNIMPLEMENTED: method `winners` return type annotation has no Rust equivalent")
     }
     pub fn score_text(&mut self) -> String {
-        self.players
+        (self
+            .players
             .as_object()
             .unwrap()
             .iter()
@@ -3657,8 +3658,9 @@ impl ShinkeiGame {
                         serde_json::to_value(&(0)).unwrap()
                     ))
                 ))
-            })
-            .join("\n")
+            }))
+        .collect::<Vec<_>>()
+        .join("\n")
     }
 }
 

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 799,
- "full": 753,
- "partial": 19,
+ "full": 752,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_bot_control.py:25:0",
@@ -16,13 +16,13 @@
    "src": "tests/test_bot_control.py:48:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `set` has unannotated parameter(s): key, value, wait"
+   "reason": "function `set` has unannotated parameter(s): key, value"
   },
   {
    "src": "tests/test_bot_control.py:51:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `delete` has unannotated parameter(s): key, wait"
+   "reason": "function `delete` has unannotated parameter(s): key"
   },
   {
    "src": "tests/test_bot_control.py:62:25",
@@ -193,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bot_control.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_bot_control.py:42:4",

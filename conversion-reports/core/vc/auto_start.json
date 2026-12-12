@@ -2,9 +2,9 @@
  "source": "core/vc/auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 163,
- "full": 131,
- "partial": 13,
+ "total": 301,
+ "full": 261,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/vc/auto_start.py:22:0",
@@ -49,22 +49,28 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/auto_start.py:88:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_vc_auto_start_settings` has unannotated parameter(s): store"
+   "src": "core/vc/auto_start.py:97:72",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/vc/auto_start.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `plan_auto_start` has unannotated parameter(s): settings"
+   "src": "core/vc/auto_start.py:97:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/vc/auto_start.py:125:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_flatten_send` has unannotated parameter(s): embed"
+   "src": "core/vc/auto_start.py:129:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/auto_start.py:129:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/auto_start.py:154:0",
@@ -94,13 +100,13 @@
    "src": "core/vc/auto_start.py:194:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_start_global` has unannotated parameter(s): bot, ctx, settings"
+   "reason": "function `_start_global` has unannotated parameter(s): bot"
   },
   {
    "src": "core/vc/auto_start.py:215:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user, settings"
+   "reason": "function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user"
   },
   {
    "src": "core/vc/auto_start.py:236:0",
@@ -155,14 +161,44 @@
   {
    "src": "core/vc/auto_start.py:67:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_SELF_STARTED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/vc/auto_start.py:67:46",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/auto_start.py:88:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_vc_auto_start_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+  },
+  {
+   "src": "core/vc/auto_start.py:94:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/auto_start.py:103:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `plan_auto_start` inferred from same-module call sites/defaults: settings: Value"
+  },
+  {
+   "src": "core/vc/auto_start.py:110:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/auto_start.py:125:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_flatten_send` inferred from same-module call sites/defaults: embed: Option<Value>"
   },
   {
    "src": "core/vc/auto_start.py:134:0",

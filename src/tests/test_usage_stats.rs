@@ -3391,9 +3391,11 @@ impl UsageStatsStoreTest {
             self.__base.long_message,
             None,
         );
-        let mut today = __XlateDatetime::now(Some(usage_stats.JST))
-            .date()
-            .isoformat();
+        let mut today = __XlateDatetime::now(Some(
+            crate::core::support::usage_stats::usage_stats::__data_JST(),
+        ))
+        .date()
+        .isoformat();
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(((data)
@@ -3434,7 +3436,16 @@ impl UsageStatsStoreTest {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
         let mut store = make_store(tmp, HashMap::new());
-        let mut base = __XlateDatetime::new(2026, 11, 1, 12, 0, 0, 0, Some(usage_stats.JST));
+        let mut base = __XlateDatetime::new(
+            2026,
+            11,
+            1,
+            12,
+            0,
+            0,
+            0,
+            Some(crate::core::support::usage_stats::usage_stats::__data_JST()),
+        );
         for offset in 0..10 {
             store.record_command(
                 "!logs".to_string(),
@@ -3486,7 +3497,16 @@ impl UsageStatsStoreTest {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
         let mut store = make_store(tmp, HashMap::new());
-        let mut base = __XlateDatetime::new(2026, 11, 1, 12, 30, 0, 0, Some(usage_stats.JST));
+        let mut base = __XlateDatetime::new(
+            2026,
+            11,
+            1,
+            12,
+            30,
+            0,
+            0,
+            Some(crate::core::support::usage_stats::usage_stats::__data_JST()),
+        );
         store.record_command("!logs".to_string(), base);
         store.record_command(
             "!logs".to_string(),
@@ -3659,7 +3679,16 @@ impl UsageStatsStoreTest {
             self.__base.long_message,
             None,
         );
-        let mut later = __XlateDatetime::new(2026, 12, 24, 0, 0, 0, 0, Some(usage_stats.JST));
+        let mut later = __XlateDatetime::new(
+            2026,
+            12,
+            24,
+            0,
+            0,
+            0,
+            0,
+            Some(crate::core::support::usage_stats::usage_stats::__data_JST()),
+        );
         store.reset(later);
         let mut data = store.snapshot();
         __xlate_assert_eq(
@@ -3987,7 +4016,7 @@ impl UsageStatsRegistrationTest {
         __errs
     }
     pub fn test_command_meta_registration(&mut self) {
-        let mut entry = (command_meta.COMMAND_META)
+        let mut entry = (crate::core::help::help::command_meta::__data_COMMAND_META())
             .get("!usage_stats")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "!usage_stats")))
             .clone();

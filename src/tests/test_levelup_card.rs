@@ -2572,7 +2572,7 @@ impl LevelupCardThemeTest {
     pub fn test_next_theme_cycles_through_all(&mut self) {
         let mut seen = vec![];
         let mut current = crate::core::general::exp::levelup_card::DEFAULT_THEME;
-        for _ in 0..__len(&levelup_card.THEMES) {
+        for _ in 0..__len(&crate::core::general::exp::levelup_card::__data_THEMES()) {
             current = crate::core::general::exp::levelup_card::next_theme(Some(current));
             seen.push(current.clone());
         }
@@ -2587,7 +2587,9 @@ impl LevelupCardThemeTest {
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
-            __XlatePyVal::Int((__len(&levelup_card.THEMES)) as i128),
+            __XlatePyVal::Int(
+                (__len(&crate::core::general::exp::levelup_card::__data_THEMES())) as i128,
+            ),
             self.__base.long_message,
             None,
         );

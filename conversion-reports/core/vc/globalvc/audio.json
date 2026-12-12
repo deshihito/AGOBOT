@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/audio.py",
  "from": "python",
  "to": "rust",
- "total": 167,
- "full": 113,
- "partial": 16,
+ "total": 199,
+ "full": 144,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/vc/globalvc/audio.py:2:0",
@@ -55,22 +55,10 @@
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
   },
   {
-   "src": "core/vc/globalvc/audio.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): FRAME_BYTE_SIZE, FRAME_SIZE"
-  },
-  {
    "src": "core/vc/globalvc/audio.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): GLOBAL_MUSIC_SOURCE_NAMES"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS"
   },
   {
    "src": "core/vc/globalvc/audio.py:39:0",
@@ -205,10 +193,10 @@
    "reason": "function `_ensure_playing` has unannotated parameter(s): vc"
   },
   {
-   "src": "core/vc/globalvc/audio.py:249:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_request_playback` has unannotated parameter(s): vc"
+   "src": "core/vc/globalvc/audio.py:259:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `call_soon_threadsafe` has no rule"
   },
   {
    "src": "core/vc/globalvc/audio.py:272:0",
@@ -331,6 +319,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:249:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_request_playback` inferred from same-module call sites/defaults: vc: Value"
   }
  ],
  "llm_filled": 0,

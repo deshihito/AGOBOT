@@ -4150,7 +4150,7 @@ pub use crate::core::support::ticket::cog::_ticket_embed;
 pub use crate::core::support::ticket::cog::TicketCog;
 pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, get_ticket_settings (tests/test_ticket.py:13:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): get_ticket_settings (tests/test_ticket.py:13:0)
 
 #[derive(Debug)]
 pub struct _FakeStore {
@@ -4618,7 +4618,7 @@ impl GetTicketSettingsTests {
             None,
         );
         for opt in {
-            let __t = (TICKET_DELETE_OPTIONS);
+            let __t = (crate::core::support::ticket::cog::__data_TICKET_DELETE_OPTIONS());
             vec![
                 __t.0.clone(),
                 __t.1.clone(),

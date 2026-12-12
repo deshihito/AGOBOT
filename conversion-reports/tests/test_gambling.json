@@ -2,8 +2,8 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3595,
- "full": 3373,
+ "total": 3594,
+ "full": 3372,
  "partial": 169,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_gambling.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_store` has unannotated parameter(s): rng"
+   "reason": "function _store: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tests/test_gambling.py:70:0",

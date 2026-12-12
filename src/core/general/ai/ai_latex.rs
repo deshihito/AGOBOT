@@ -2030,16 +2030,14 @@ pub fn _script(kind: String, body: String) -> String {
             }
         }),
     ) {
-        return body
-            .chars()
-            .map(|__c| __c.to_string())
-            .map(|ch| {
-                table
-                    .get(&ch)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch)))
-                    .clone()
-            })
-            .join("");
+        return (body.chars().map(|__c| __c.to_string()).map(|ch| {
+            table
+                .get(&ch)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch)))
+                .clone()
+        }))
+        .collect::<Vec<_>>()
+        .join("");
     }
     if ((body).chars().count() as i64) == 1 {
         format!("{}{}", kind, body)
@@ -2065,16 +2063,15 @@ pub fn to_unicode(src: String) -> Option<String> {
     .sub(&"", &s);
     s = __data__BB_RE().sub(
         &|m| {
-            m.group(1)
-                .into_iter()
-                .map(|c| {
-                    _BLACKBOARD
-                        .iter()
-                        .find(|(__k, _)| *__k == c)
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or(c)
-                })
-                .join("")
+            (m.group(1).into_iter().map(|c| {
+                _BLACKBOARD
+                    .iter()
+                    .find(|(__k, _)| *__k == c)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or(c)
+            }))
+            .collect::<Vec<_>>()
+            .join("")
         },
         &s,
     );
@@ -2164,21 +2161,37 @@ pub async fn _process(answer: String) -> LatexResult {
         }
         part.text = (_resolve(part, images)).await;
     }
-    let mut text = parts
-        .into_iter()
-        .map(|p| {
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                p
-            } else {
-                p.text
-            }
-        })
-        .join("");
+    let mut text = (parts.into_iter().map(|p| {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            p
+        } else {
+            p.text
+        }
+    }))
+    .collect::<Vec<_>>()
+    .join("");
     text = __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &text);
     LatexResult::new(text, images)
 }
 
-// UNIMPLEMENTED: function `_resolve` has unannotated parameter(s): formula (core/general/ai/ai_latex.py:319:0)
+pub async fn _resolve(formula: String, images: Vec<MathImage>) -> String {
+    if !(formula.src) {
+        return "".to_string();
+    }
+    if !(formula.display) {
+        let mut converted = to_unicode(formula.src);
+        if converted.is_some() {
+            return (converted).unwrap();
+        }
+    }
+    if ((images).len() as i64) < MAX_IMAGES {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:327:8)
+    }
+    if formula.display {
+        return format!("\n```latex\n{}\n```\n", formula.src);
+    }
+    format!("`{}`", formula.src)
+}
 
 pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
     if ((images).len() as i64) == 1 {
@@ -2226,11 +2239,12 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
         let __pil_png = (canvas).png_bytes();
         (buf).write(&__pil_png);
     };
-    let mut alt = images
+    let mut alt = (images
         .iter()
         .cloned()
-        .map(|img| format!("({}) {}", img.number, img.alt))
-        .join("\n");
+        .map(|img| format!("({}) {}", img.number, img.alt)))
+    .collect::<Vec<_>>()
+    .join("\n");
     (
         buf.getvalue(),
         __xlate_slice_str(&alt, None, Some(1000 as i64), None),

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total": 369,
- "full": 334,
- "partial": 19,
+ "total": 363,
+ "full": 320,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/invites.py:8:0",
@@ -123,16 +123,34 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:27:0",
+   "src": "core/support/server_assist/features/invites.py:19:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `_invites` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:27:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/invites.py:27:27",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:28:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:28:20",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/server_assist/features/invites.py:49:4",
@@ -151,12 +169,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:28:20",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

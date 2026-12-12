@@ -28,7 +28,7 @@
    "src": "tests/test_coder_endpoint.py:26:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `signed_headers` has unannotated parameter(s): secret, body, nonce"
+   "reason": "function `signed_headers` has unannotated parameter(s): nonce"
   },
   {
    "src": "tests/test_coder_endpoint.py:42:0",

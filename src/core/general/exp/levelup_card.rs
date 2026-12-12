@@ -145,6 +145,11 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub use crate::core::support::storage::KVStore;
 
+pub fn __global__store() -> &'static std::sync::Mutex<KVStore> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<KVStore>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")))
+}
+
 pub fn __data_THEMES() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -714,7 +719,10 @@ pub fn next_theme(current: Option<String>) -> String {
 }
 
 pub fn get_theme(user_id: i64) -> String {
-    let mut value = __get(&_store.load_local(), &format!("{}", user_id));
+    let mut value = __get(
+        &__global__store().lock().unwrap().clone().load_local(),
+        &format!("{}", user_id),
+    );
     if (value.is_object()) {
         let mut theme = __get(&value, "theme");
         if __data_THEMES().get(&theme).is_some() {
@@ -729,9 +737,14 @@ pub async fn set_theme(user_id: i64, theme: String) -> String {
         theme = DEFAULT_THEME.to_string();
     }
     if theme.as_str() == DEFAULT_THEME {
-        (_store.delete(format!("{}", user_id), true)).await;
+        (__global__store()
+            .lock()
+            .unwrap()
+            .clone()
+            .delete(format!("{}", user_id), true))
+        .await;
     } else {
-        (_store.set(
+        (__global__store().lock().unwrap().clone().set(
             format!("{}", user_id),
             &(serde_json::Value::Object(
                 vec![(
@@ -750,19 +763,4 @@ pub async fn set_theme(user_id: i64, theme: String) -> String {
 
 // UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/exp/levelup_card.py:84:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

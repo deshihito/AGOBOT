@@ -2481,7 +2481,7 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| seizon.JST)
+    DATA.get_or_init(|| crate::core::game::seizon::cog::__data_JST())
 }
 
 #[derive(Clone, Debug)]
@@ -2514,7 +2514,7 @@ impl std::fmt::Display for _ApiUnavailableError {
     }
 }
 
-// UNIMPLEMENTED: function `_named_exception` has unannotated parameter(s): name, message (tests/test_seizon.py:28:0)
+// UNIMPLEMENTED: return type of `_named_exception` cannot be determined uniquely from its return statements (tests/test_seizon.py:28:0)
 
 pub struct TransientErrorTests {
     pub __base: __XlateTestCase,
@@ -2614,7 +2614,9 @@ impl TransientErrorTests {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             __xlate_assert_true(
-                __XlatePyVal::Bool((_is_transient_error(_named_exception(name, "boom")))),
+                __XlatePyVal::Bool(
+                    (_is_transient_error(_named_exception(name, "boom".to_string()))),
+                ),
                 self.__base.long_message,
                 Some(format!("{}", name)),
             );
@@ -2708,9 +2710,24 @@ impl ParseTsTests {
     }
 }
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): users (tests/test_seizon.py:70:0)
+// UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_seizon.py:70:0)
 
-// UNIMPLEMENTED: function `_record` has unannotated parameter(s): signal (tests/test_seizon.py:80:0)
+pub fn _record(ts: __XlateDatetime, signal: String) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("detected_at").to_string(),
+                serde_json::to_value(&(ts.isoformat())).unwrap(),
+            ),
+            (
+                ("signal_type").to_string(),
+                serde_json::to_value(&(signal)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub struct CalculateTitleTests {
     pub __base: __XlateTestCase,
@@ -2766,7 +2783,7 @@ impl CalculateTitleTests {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cog = Some(serde_json::to_value(&(_cog(()))).unwrap());
+        self.cog = Some(serde_json::to_value(&(_cog({ None }))).unwrap());
         self.noon = __XlateDatetime::new(2026, 1, 5, 12, 0, 0, 0, Some(__data_JST()));
     }
     pub fn test_few_records_is_general_survivor(&mut self) {
@@ -2779,7 +2796,7 @@ impl CalculateTitleTests {
         let mut records = (0..10)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| _record(night, "PRESENCE"))
+            .map(|_| _record(night, "PRESENCE".to_string()))
             .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2789,7 +2806,7 @@ impl CalculateTitleTests {
         let mut records = ((0..5)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| _record(self.noon, "VOICE"))
+            .map(|_| _record(self.noon, "VOICE".to_string()))
             .collect::<Vec<_>>())
         .iter()
         .cloned()
@@ -2797,7 +2814,7 @@ impl CalculateTitleTests {
             ((0..5)
                 .collect::<Vec<i64>>()
                 .iter()
-                .map(|_| _record(self.noon, "PRESENCE"))
+                .map(|_| _record(self.noon, "PRESENCE".to_string()))
                 .collect::<Vec<_>>())
             .iter()
             .cloned(),
@@ -2811,7 +2828,7 @@ impl CalculateTitleTests {
         let mut records = ((0..5)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| _record(self.noon, "MESSAGE"))
+            .map(|_| _record(self.noon, "MESSAGE".to_string()))
             .collect::<Vec<_>>())
         .iter()
         .cloned()
@@ -2819,7 +2836,7 @@ impl CalculateTitleTests {
             ((0..5)
                 .collect::<Vec<i64>>()
                 .iter()
-                .map(|_| _record(self.noon, "PRESENCE"))
+                .map(|_| _record(self.noon, "PRESENCE".to_string()))
                 .collect::<Vec<_>>())
             .iter()
             .cloned(),
@@ -2833,7 +2850,7 @@ impl CalculateTitleTests {
         let mut records = (0..10)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| _record(self.noon, "PRESENCE"))
+            .map(|_| _record(self.noon, "PRESENCE".to_string()))
             .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3208,7 +3225,9 @@ impl RecordActivityGateTests {
         __errs
     }
     pub async fn test_unregistered_user_is_ignored(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut cog = _cog(Some(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(123, "MESSAGE", "online")).await;
@@ -3217,14 +3236,14 @@ impl RecordActivityGateTests {
         );
     }
     pub async fn test_throttled_within_interval(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
+        let mut cog = _cog(Some(serde_json::Value::Object(
             vec![(
                 (5).to_string(),
                 (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
             )]
             .into_iter()
             .collect(),
-        ));
+        )));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_seizon.py:177:8)
         let mut spawned = vec![];
         cog._spawn = spawned.append;
@@ -3234,14 +3253,14 @@ impl RecordActivityGateTests {
         );
     }
     pub async fn test_registered_user_is_spawned(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
+        let mut cog = _cog(Some(serde_json::Value::Object(
             vec![(
                 (5).to_string(),
                 (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
             )]
             .into_iter()
             .collect(),
-        ));
+        )));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(5, "VOICE", "online")).await;
@@ -3379,7 +3398,9 @@ impl StatusEmbedTests {
         }
     }
     pub async fn test_unregistered_returns_none(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut cog = _cog(Some(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         let mut target = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(8)).unwrap()),
             (
@@ -3406,14 +3427,14 @@ impl StatusEmbedTests {
         );
     }
     pub async fn test_no_activity_yet(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
+        let mut cog = _cog(Some(serde_json::Value::Object(
             vec![(
                 (7).to_string(),
                 (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
             )]
             .into_iter()
             .collect(),
-        ));
+        )));
         cog._latest_activity = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut target = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(7)).unwrap()),
@@ -3508,7 +3529,9 @@ impl AltitudeModelTests {
     }
     pub fn test_single_detection_gives_full_boost(&mut self) {
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float((compute_altitude(vec![_record(self.now, "MESSAGE")], self.now))),
+            __XlatePyVal::Float(
+                (compute_altitude(vec![_record(self.now, "MESSAGE".to_string())], self.now)),
+            ),
             __XlatePyVal::Float((90.0)),
             None,
             None,
@@ -3517,7 +3540,9 @@ impl AltitudeModelTests {
             None,
         );
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float((compute_altitude(vec![_record(self.now, "VOICE")], self.now))),
+            __XlatePyVal::Float(
+                (compute_altitude(vec![_record(self.now, "VOICE".to_string())], self.now)),
+            ),
             __XlatePyVal::Float((120.0)),
             None,
             None,
@@ -3526,7 +3551,9 @@ impl AltitudeModelTests {
             None,
         );
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float((compute_altitude(vec![_record(self.now, "PRESENCE")], self.now))),
+            __XlatePyVal::Float(
+                (compute_altitude(vec![_record(self.now, "PRESENCE".to_string())], self.now)),
+            ),
             __XlatePyVal::Float((30.0)),
             None,
             None,
@@ -3575,7 +3602,7 @@ impl AltitudeModelTests {
                     (crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS as f64),
                     (0 as f64),
                 ))),
-            "VOICE",
+            "VOICE".to_string(),
         )];
         __xlate_assert_almost_eq(
             __XlatePyVal::Float((compute_altitude(rec, self.now))),
@@ -3597,7 +3624,7 @@ impl AltitudeModelTests {
                     (crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS * 2.0 as f64),
                     (0 as f64),
                 ))),
-            "VOICE",
+            "VOICE".to_string(),
         )];
         __xlate_assert_almost_eq(
             __XlatePyVal::Float((compute_altitude(rec2, self.now))),
@@ -3612,7 +3639,7 @@ impl AltitudeModelTests {
     pub fn test_long_inactivity_approaches_zero(&mut self) {
         let mut rec = vec![_record(
             ((self.now) - (__XlateTimedelta::from_parts(13, 0, 0, 0, 0, 0, 0))),
-            "MESSAGE",
+            "MESSAGE".to_string(),
         )];
         __xlate_assert_cmp(
             __XlatePyVal::Float((compute_altitude(rec, self.now))),
@@ -3623,7 +3650,7 @@ impl AltitudeModelTests {
         );
         let mut old = vec![_record(
             ((self.now) - (__XlateTimedelta::from_parts(30, 0, 0, 0, 0, 0, 0))),
-            "MESSAGE",
+            "MESSAGE".to_string(),
         )];
         __xlate_assert_eq(
             __XlatePyVal::Float((compute_altitude(old, self.now))),
@@ -3635,7 +3662,7 @@ impl AltitudeModelTests {
     pub fn test_future_records_ignored(&mut self) {
         let mut rec = vec![_record(
             ((self.now) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))),
-            "MESSAGE",
+            "MESSAGE".to_string(),
         )];
         __xlate_assert_eq(
             __XlatePyVal::Float((compute_altitude(rec, self.now))),
@@ -3645,7 +3672,10 @@ impl AltitudeModelTests {
         );
     }
     pub fn test_accumulates_multiple_events(&mut self) {
-        let mut recs = vec![_record(self.now, "MESSAGE"), _record(self.now, "VOICE")];
+        let mut recs = vec![
+            _record(self.now, "MESSAGE".to_string()),
+            _record(self.now, "VOICE".to_string()),
+        ];
         __xlate_assert_almost_eq(
             __XlatePyVal::Float((compute_altitude(recs, self.now))),
             __XlatePyVal::Float((210.0)),
@@ -3834,7 +3864,10 @@ impl HindoAltitudeDisplayTests {
     }
     pub async fn test_shows_altitude_not_counts(&mut self) {
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
-        let mut records = vec![_record(now, "VOICE"), _record(now, "MESSAGE")];
+        let mut records = vec![
+            _record(now, "VOICE".to_string()),
+            _record(now, "MESSAGE".to_string()),
+        ];
         let mut replies = (self._run_hindo(records)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((replies).len() as i64) as i128),
@@ -3938,7 +3971,7 @@ impl RankingAltitudeTests {
         __errs
     }
     pub async fn test_active_ranking_uses_altitude(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
+        let mut cog = _cog(Some(serde_json::Value::Object(
             vec![
                 (
                     (7).to_string(),
@@ -3951,7 +3984,7 @@ impl RankingAltitudeTests {
             ]
             .into_iter()
             .collect(),
-        ));
+        )));
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         let mut rows = vec![
             serde_json::Value::Object(
@@ -4476,7 +4509,7 @@ impl AnalysisActionTests {
         __errs
     }
     pub async fn test_insufficient_data_branch(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
+        let mut cog = _cog(Some(serde_json::Value::Object(
             vec![(
                 (7).to_string(),
                 (serde_json::Value::Object(
@@ -4497,7 +4530,7 @@ impl AnalysisActionTests {
             )]
             .into_iter()
             .collect(),
-        ));
+        )));
         cog._activities_since = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut replies = vec![];
         // UNIMPLEMENTED: function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, view (tests/test_seizon.py:463:8)
@@ -4541,7 +4574,7 @@ impl AnalysisActionTests {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_chart_branch_sends_view_and_file(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
+        let mut cog = _cog(Some(serde_json::Value::Object(
             vec![(
                 (7).to_string(),
                 (serde_json::Value::Object(
@@ -4562,7 +4595,7 @@ impl AnalysisActionTests {
             )]
             .into_iter()
             .collect(),
-        ));
+        )));
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         let mut records: Vec<Value> = Vec::new();
         for days_ago in {

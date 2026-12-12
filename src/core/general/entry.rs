@@ -1251,7 +1251,6 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 // project import `core.general.ai` resolved via crate::
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
-// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/general/entry.py:35:0)
 
 // UNIMPLEMENTED: project import `core.game.rta.views` has unresolved symbol(s): RtaBoardView (core/general/entry.py:36:0)
 
@@ -1321,14 +1320,14 @@ pub use crate::core::general::ai_ui::*;
 
 pub use crate::core::general::exp::exp::_exp_save;
 pub use crate::core::general::exp::exp::_write_exp_file;
-// UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _EXP_DATA, _EXP_LOCK, _as_float, _as_int, _exp_ensure, _exp_load, _exp_lock, _exp_root, _grant_chat_exp, _grant_vc_exp, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file, _store_fetch, _user_general_level (core/general/entry.py:70:0)
+// UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _exp_ensure, _exp_load, _exp_lock, _exp_root, _grant_chat_exp, _grant_vc_exp, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file, _store_fetch, _user_general_level (core/general/entry.py:70:0)
 
 pub use crate::core::general::exp::levelup::_levelup_pick_display_font;
 pub use crate::core::general::exp::levelup::_levelup_pick_font;
 pub use crate::core::general::exp::levelup::_levelup_safe_name;
 pub use crate::core::general::exp::levelup::_LEVELUP_LATIN_FONTS;
 pub use crate::core::general::exp::levelup::_LEVELUP_SS;
-// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): _LEVELUP_CJK_FONTS, _LEVELUP_DISPLAY_FONTS, _LEVELUP_DISPLAY_PICK, _LEVELUP_FONT_PICK, _levelup_display_font, _levelup_draw_tracked, _levelup_font (core/general/entry.py:71:0)
+// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): _LEVELUP_CJK_FONTS, _LEVELUP_DISPLAY_FONTS, _LEVELUP_DISPLAY_PICK, _levelup_display_font, _levelup_draw_tracked, _levelup_font (core/general/entry.py:71:0)
 
 pub use crate::core::general::miq::miq::_font_covers_japanese;
 pub use crate::core::general::miq::miq::_miq_af;
@@ -1342,14 +1341,16 @@ pub use crate::core::general::miq::miq::_miq_fallback_fonts;
 pub use crate::core::general::miq::miq::_miq_font_cmap;
 pub use crate::core::general::miq::miq::_miq_font_has_char;
 pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
+pub use crate::core::general::miq::miq::_miq_is_image_attachment;
 pub use crate::core::general::miq::miq::_miq_split_units;
+pub use crate::core::general::miq::miq::_miq_sticker_renderable;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
 pub use crate::core::general::miq::miq::_miq_write_file;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_PATHS;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::_MIQ_JP_PROBE;
 pub use crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
-// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fit, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _miq_contrast, _miq_draw_centered, _miq_fit, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_unit_font, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
 
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
 // UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
@@ -1359,8 +1360,9 @@ pub use crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES;
 pub use crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES;
 // UNIMPLEMENTED: project import `core.general.miq.miq_cards` has unresolved symbol(s): _miq_pick_card_rarity, _miq_pick_ticket_palette (core/general/entry.py:74:0)
 
+pub use crate::core::general::miq::miq_line::_miq_line_fit_media;
 pub use crate::core::general::miq::miq_line::_miq_unicode_emoji_supported;
-// UNIMPLEMENTED: project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_CACHE, _MIQ_AGO_DIR, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATED_FORMATS, _MIQ_FORMAT_RENDERERS, _MIQ_UNICODE_EMOJI_SUPPORTED, _miq_ago_images, _miq_line_atom_width, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_fit_media, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str, _miq_line_wrap_atoms (core/general/entry.py:75:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_DIR, _miq_ago_images, _miq_line_atom_width, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str, _miq_line_wrap_atoms (core/general/entry.py:75:0)
 
 pub use crate::core::general::meme::_meme_font_path;
 // UNIMPLEMENTED: project import `core.general.meme` has unresolved symbol(s): _meme_fit, _meme_image_attachment (core/general/entry.py:76:0)

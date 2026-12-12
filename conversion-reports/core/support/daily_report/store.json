@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 95,
- "full": 77,
+ "full": 78,
  "partial": 15,
  "unsupported": [
-  {
-   "src": "core/support/daily_report/store.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/support/daily_report/store.py:70:0",
    "node": "Class",

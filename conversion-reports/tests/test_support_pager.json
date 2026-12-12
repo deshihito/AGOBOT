@@ -2,9 +2,9 @@
  "source": "tests/test_support_pager.py",
  "from": "python",
  "to": "rust",
- "total": 120,
- "full": 101,
- "partial": 6,
+ "total": 127,
+ "full": 105,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_support_pager.py:13:0",
@@ -28,13 +28,7 @@
    "src": "tests/test_support_pager.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `find_by_custom_id` has unannotated parameter(s): view, custom_id"
-  },
-  {
-   "src": "tests/test_support_pager.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_interaction` has unannotated parameter(s): user_id, guild_id"
+   "reason": "function `find_by_custom_id` has unannotated parameter(s): view"
   },
   {
    "src": "tests/test_support_pager.py:62:0",
@@ -109,6 +103,30 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_done` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_support_pager.py:54:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_interaction` inferred from same-module call sites/defaults: user_id: i64, guild_id: i64"
+  },
+  {
+   "src": "tests/test_support_pager.py:54:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_support_pager.py:55:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_pager.py:57:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_support_pager.py:195:25",

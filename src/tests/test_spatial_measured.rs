@@ -4617,10 +4617,20 @@ impl LoadMeasuredTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        measured._speaker_cache = ();
+        {
+            let __v = ();
+            *crate::core::vc::music::measured::__global__speaker_cache()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn tearDown(&mut self) {
-        measured._speaker_cache = ();
+        {
+            let __v = ();
+            *crate::core::vc::music::measured::__global__speaker_cache()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn test_speakers(&mut self) {
         let mut speakers = crate::core::vc::music::measured::load_speakers();
@@ -4867,9 +4877,7 @@ impl DistanceSelectTest {
         }
         __errs
     }
-    pub fn _make_src<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make_src` has unannotated parameter `state`")
-    }
+    // UNIMPLEMENTED: return type of `_make_src` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:55:4)
     pub fn test_distance_changes_output_level(&mut self) {
         // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_spatial_measured.py:84:8)
         // UNIMPLEMENTED: function `rms` has unannotated parameter(s): distance (tests/test_spatial_measured.py:86:8)
@@ -4880,14 +4888,16 @@ impl DistanceSelectTest {
         );
     }
     pub fn test_panel_has_distance_select_and_no_agc(&mut self) {
-        let (_, mut spatial) = self._make_src(serde_json::Value::Object(
-            vec![(
-                ("eq").to_string(),
-                serde_json::to_value(&("spatial")).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (_, mut spatial) = self._make_src(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("eq").to_string(),
+                    serde_json::to_value(&("spatial")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         #[derive(Clone, Debug)]
         pub struct FakeCog {}
         impl FakeCog {
@@ -5459,8 +5469,23 @@ impl FdnReverbTest {
         }
         __errs
     }
-    pub fn _make_src<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make_src` has unannotated parameter `state`")
+    pub fn _make_src(&mut self, state: &Value) -> PythonSpatialAudioSource {
+        // UNIMPLEMENTED: import `struct` has no Rust mapping (tests/test_spatial_measured.py:328:8)
+        // import sys (mapped)
+        // UNIMPLEMENTED: import `types` has runtime use (_types) and is not erased (tests/test_spatial_measured.py:330:8)
+        _sys.modules
+            .setdefault("yt_dlp", _types.ModuleType("yt_dlp"));
+        // project import `core.vc.music` resolved via crate::
+        #[derive(Clone, Debug)]
+        pub struct _FakeSource {}
+        impl _FakeSource {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
+            // UNIMPLEMENTED: return type of `read` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:336:12)
+            pub fn cleanup(&self) {}
+        }
+        crate::core::vc::music::spatial::PythonSpatialAudioSource::new(_FakeSource(), state)
     }
     pub fn test_fdn_wet_level_and_room_difference(&mut self) {
         // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_spatial_measured.py:345:8)
@@ -5480,20 +5505,22 @@ impl FdnReverbTest {
     }
     pub fn test_fdn_tail_decays(&mut self) {
         // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_spatial_measured.py:386:8)
-        let mut src = self._make_src(serde_json::Value::Object(
-            vec![
-                (
-                    ("eq").to_string(),
-                    serde_json::to_value(&("spatial")).unwrap(),
-                ),
-                (
-                    ("volume").to_string(),
-                    serde_json::to_value(&(1.0)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut src = self._make_src(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("eq").to_string(),
+                        serde_json::to_value(&("spatial")).unwrap(),
+                    ),
+                    (
+                        ("volume").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut impulse = _np.zeros(960);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_spatial_measured.py:390:8)
         let mut silence = _np.zeros(960);

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 246,
- "full": 205,
- "partial": 13,
+ "full": 204,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_jinrou_v2.py:13:0",
@@ -52,7 +52,7 @@
    "src": "tests/test_jinrou_v2.py:43:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_game` has unannotated parameter(s): guild, channel, n"
+   "reason": "function `make_game` has unannotated parameter(s): guild, channel"
   },
   {
    "src": "tests/test_jinrou_v2.py:74:12",
@@ -193,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_jinrou_v2.py:61:15",

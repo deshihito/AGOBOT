@@ -34,7 +34,7 @@
    "src": "core/game/onenight/cog.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.onenight.onenight` has unresolved symbol(s): ROLE_INFO, OneNightSession"
+   "reason": "project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession"
   },
   {
    "src": "core/game/onenight/cog.py:31:0",

@@ -2,9 +2,9 @@
  "source": "core/game/gambling/blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 689,
- "full": 642,
- "partial": 13,
+ "total": 742,
+ "full": 683,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/gambling/blackjack_image.py:28:0",
@@ -13,10 +13,76 @@
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:127:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_suit` has unannotated parameter(s): color"
+   "src": "core/game/gambling/blackjack_image.py:131:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:136:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:138:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:140:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:146:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:148:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:150:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:152:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:159:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:161:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:163:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:165:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:173:4",
@@ -247,6 +313,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_OUTCOME_INK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:127:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_suit` inferred from same-module call sites/defaults: color: (i64, i64, i64)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:238:11",

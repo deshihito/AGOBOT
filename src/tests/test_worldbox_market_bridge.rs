@@ -2445,6 +2445,21 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.general.market` resolved via crate::
 
 // project import `core.general.market` resolved via crate::
@@ -2814,7 +2829,7 @@ impl FakeKV {
     }
 }
 
-// UNIMPLEMENTED: function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store (tests/test_worldbox_market_bridge.py:79:0)
+// UNIMPLEMENTED: function `make_bridge` has unannotated parameter(s): buy, sell, convert, store (tests/test_worldbox_market_bridge.py:79:0)
 
 pub struct PollOnceTest {
     pub __base: __XlateTestCase,
@@ -3199,19 +3214,10 @@ impl PollOnceTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

@@ -334,6 +334,11 @@ pub fn __data_VOICES() -> &'static Vec<String> {
     })
 }
 
+pub fn __data_DEFAULT_VOICE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __xlate_index(&__data_VOICES(), 0 as i64))
+}
+
 pub const TTS_MAX_CHARS: i64 = 1000;
 
 pub fn _base_url() -> String {
@@ -375,9 +380,10 @@ pub const DEFAULT_KEY_COOLDOWN_SECONDS: f64 = 3600.0;
 
 pub const MAX_KEY_COOLDOWN_SECONDS: f64 = 86400.0;
 
-pub fn __data__key_cooldown_until() -> &'static HashMap<String, f64> {
-    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__key_cooldown_until() -> &'static std::sync::Mutex<HashMap<String, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn api_keys() -> Vec<String> {
@@ -430,8 +436,14 @@ pub fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
 }
 
 pub fn _mark_key_cooldown(key: String, retry_after: Option<String>) {
-    __data__key_cooldown_until()
-        .insert(key, __xlate_monotonic() + _retry_after_seconds(retry_after));
+    {
+        let __k = key;
+        let __v = __xlate_monotonic() + _retry_after_seconds(retry_after);
+        __global__key_cooldown_until()
+            .lock()
+            .unwrap()
+            .insert(__k, __v);
+    }
 }
 
 pub fn _key_attempt_order() -> Vec<(i64, String)> {
@@ -452,7 +464,15 @@ pub fn _key_attempt_order() -> Vec<(i64, String)> {
         .iter()
         .filter_map(|__comp_item| {
             let (i, k) = __comp_item.clone();
-            if __data__key_cooldown_until().get(&k).cloned().unwrap_or(0.0) <= now {
+            if __global__key_cooldown_until()
+                .lock()
+                .unwrap()
+                .clone()
+                .get(&k)
+                .cloned()
+                .unwrap_or(0.0)
+                <= now
+            {
                 Some((i, k))
             } else {
                 None
@@ -617,7 +637,6 @@ pub fn main() {
                 "sarashina3.2-tts".to_string()
             }
         };
-        let mut DEFAULT_VOICE = __xlate_index(&__data_VOICES(), 0 as i64);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

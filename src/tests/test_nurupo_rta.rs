@@ -4717,13 +4717,31 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_nurupo_rta.py:17:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_nurupo_rta.py:26:0)
 
 // project import `core.game.nurupo_rta` resolved via crate::
 
+pub use crate::core::game::nurupo_rta::cog::_rank_of;
+pub use crate::core::game::nurupo_rta::cog::is_ga;
+pub use crate::core::game::nurupo_rta::cog::is_nurupo;
 pub use crate::core::game::nurupo_rta::cog::NurupoRta;
 pub use crate::core::game::nurupo_rta::cog::PendingNurupo;
-// UNIMPLEMENTED: project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records, _rank_of, is_ga, is_nurupo (tests/test_nurupo_rta.py:29:0)
+// UNIMPLEMENTED: project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records (tests/test_nurupo_rta.py:29:0)
 
 pub fn __data_SECTION() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
@@ -4789,7 +4807,7 @@ impl FakeStore {
     }
 }
 
-// UNIMPLEMENTED: function `use_store` has unannotated parameter(s): case, store (tests/test_nurupo_rta.py:65:0)
+// UNIMPLEMENTED: function `use_store` has unannotated parameter(s): case (tests/test_nurupo_rta.py:65:0)
 
 pub struct DetectionTest {
     pub __base: __XlateTestCase,
@@ -4858,44 +4876,44 @@ impl DetectionTest {
     }
     pub fn test_ga_exactly_five_chars_ok_six_ng(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_ga("ガガガガガ"))),
+            __XlatePyVal::Bool((is_ga("ガガガガガ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga("ガガガガガガ"))),
+            __XlatePyVal::Bool((is_ga("ガガガガガガ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga("あああああガ"))),
+            __XlatePyVal::Bool((is_ga("あああああガ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga("ｶﾞｯｶﾞｯｶﾞｯ"))),
+            __XlatePyVal::Bool((is_ga("ｶﾞｯｶﾞｯｶﾞｯ".to_string()))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_ga_requires_ga_char(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga("あっ"))),
+            __XlatePyVal::Bool((is_ga("あっ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga("ぬるぽ"))),
+            __XlatePyVal::Bool((is_ga("ぬるぽ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga(""))),
+            __XlatePyVal::Bool((is_ga("".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_ga("   "))),
+            __XlatePyVal::Bool((is_ga(("   ").to_string()))),
             self.__base.long_message,
             None,
         );
@@ -4907,27 +4925,27 @@ impl DetectionTest {
     }
     pub fn test_nurupo_variants(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_nurupo("ぬるぽ"))),
+            __XlatePyVal::Bool((is_nurupo("ぬるぽ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_nurupo("ヌルポ"))),
+            __XlatePyVal::Bool((is_nurupo("ヌルポ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_nurupo("ﾇﾙﾎﾟ"))),
+            __XlatePyVal::Bool((is_nurupo("ﾇﾙﾎﾟ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_nurupo("あのさ、ぬるぽって言ったらｶﾞｯて返すやつ"))),
+            __XlatePyVal::Bool((is_nurupo("あのさ、ぬるぽって言ったらｶﾞｯて返すやつ".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_nurupo("ガッ"))),
+            __XlatePyVal::Bool((is_nurupo("ガッ".to_string()))),
             self.__base.long_message,
             None,
         );
@@ -5567,7 +5585,9 @@ impl PairAggregationTest {
     }
 }
 
-// UNIMPLEMENTED: function `make_channel` has unannotated parameter(s): channel_id (tests/test_nurupo_rta.py:201:0)
+pub fn make_channel(channel_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(channel_id)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+}
 
 // UNIMPLEMENTED: function `make_message` has unannotated parameter(s): user_id, content, at, channel, guild_id, bot, webhook_id (tests/test_nurupo_rta.py:205:0)
 
@@ -5954,19 +5974,10 @@ impl NurupoBoardDispatchTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::Value::Object(

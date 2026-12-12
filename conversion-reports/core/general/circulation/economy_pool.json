@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 149,
- "full": 129,
+ "full": 130,
  "partial": 18,
  "unsupported": [
-  {
-   "src": "core/general/circulation/economy_pool.py:50:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/general/circulation/economy_pool.py:118:0",
    "node": "Class",

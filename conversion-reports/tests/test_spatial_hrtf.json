@@ -2,9 +2,9 @@
  "source": "tests/test_spatial_hrtf.py",
  "from": "python",
  "to": "rust",
- "total": 132,
- "full": 117,
- "partial": 3,
+ "total": 130,
+ "full": 113,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_spatial_hrtf.py:4:0",

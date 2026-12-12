@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 36,
- "full": 12,
+ "full": 13,
  "partial": 10,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/zeta/chat_ui.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): PRESETS"
   },
   {
    "src": "core/game/zeta/chat_ui.py:18:0",

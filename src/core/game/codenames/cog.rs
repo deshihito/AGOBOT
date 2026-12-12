@@ -1230,6 +1230,11 @@ pub use crate::core::game::codenames::codenames::other_team;
 pub use crate::core::game::codenames::codenames::CodenamesGame;
 pub use crate::core::game::codenames::codenames::TEAM_LABEL;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.codenames.cog"))
+}
+
 pub const GAME_ID: &str = "codenames";
 
 pub const COLOR: i64 = 16777215;
@@ -1327,7 +1332,6 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.codenames.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut ControlView = ControlPanel;
         let mut TeamJoinView = TeamJoinPanel;

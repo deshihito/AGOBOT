@@ -2678,19 +2678,29 @@ impl RankWeightsTest {
     }
     pub fn test_weights_sum_to_100(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((F.RANK_WEIGHTS.iter().cloned().sum::<i64>()) as i128),
+            __XlatePyVal::Int(
+                (crate::core::general::omikuji::fortunes::__data_RANK_WEIGHTS()
+                    .iter()
+                    .cloned()
+                    .sum::<i64>()) as i128,
+            ),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((F.RANKS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::omikuji::fortunes::__data_RANKS()).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((12) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((F.RANK_WEIGHTS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::omikuji::fortunes::__data_RANK_WEIGHTS()).len() as i64)
+                    as i128,
+            ),
             __XlatePyVal::Int((12) as i128),
             self.__base.long_message,
             None,
@@ -2797,14 +2807,13 @@ impl PoolCoverageTest {
         __errs
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
-        for rank in F.RANKS {
+        for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
-        for rank in F.RANKS {
-            for (name, texts) in F
-                .ITEM_FORTUNES
+        for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
+            for (name, texts) in crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -2820,8 +2829,7 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            for (kami, shimo) in F
-                .WAKA
+            for (kami, shimo) in crate::core::general::omikuji::fortunes::__data_WAKA()
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -2840,8 +2848,7 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            for summary in F
-                .SUMMARIES
+            for summary in crate::core::general::omikuji::fortunes::__data_SUMMARIES()
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -2875,8 +2882,7 @@ impl PoolCoverageTest {
             ]
             .into_iter()
         } {
-            for (name, texts) in F
-                .ITEM_FORTUNES
+            for (name, texts) in crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -2908,7 +2914,7 @@ impl PoolCoverageTest {
                 __XlatePyVal::Str(
                     (__xlate_index(
                         &__xlate_index(
-                            &F.ITEM_FORTUNES
+                            &crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
                                 .get(&rank)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                                 .clone()
@@ -2941,8 +2947,7 @@ impl PoolCoverageTest {
             "控えよ".to_string(),
             "諦め".to_string(),
         );
-        for (name, texts) in F
-            .ITEM_FORTUNES
+        for (name, texts) in crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
             .get("大吉")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大吉")))
             .clone()
@@ -3112,7 +3117,7 @@ impl DailyFixTest {
         __xlate_assert_in(
             __XlatePyVal::Str((a.rank).to_string()),
             __XlatePyVal::List(
-                (F.RANKS)
+                (crate::core::general::omikuji::fortunes::__data_RANKS())
                     .iter()
                     .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                     .collect(),
@@ -3232,8 +3237,17 @@ impl UnlimitedUserTest {
     }
     pub fn test_exempt_id_is_registered(&mut self) {
         use crate::core::general::omikuji::store::is_unlimited_user;
-        // UNIMPLEMENTED: project import `core.general.omikuji.store` has unresolved symbol(s): UNLIMITED_USER_IDS (tests/test_omikuji.py:162:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((UnlimitedUserTest::EXEMPT_ID) as i128),
+            __XlatePyVal::Set(
+                (crate::core::general::omikuji::store::__data_UNLIMITED_USER_IDS())
+                    .iter()
+                    .map(|__pyv_6| __XlatePyVal::Int((*(__pyv_6)) as i128))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((is_unlimited_user(UnlimitedUserTest::EXEMPT_ID))),
             self.__base.long_message,
@@ -3368,12 +3382,12 @@ impl RenderTest {
             (100, ("百").to_string()),
         ]);
         for (number, expected) in cases.iter() {
-            let __ut_label_6 = vec![format!(
+            let __ut_label_8 = vec![format!(
                 "number={}",
                 __xlate_py_repr(&__XlatePyVal::Int((number) as i128))
             )]
             .join(", ");
-            let __ut_res_5 = __xlate_catch(|| {
+            let __ut_res_7 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::render::kanji_number(number)).to_string(),
@@ -3383,9 +3397,9 @@ impl RenderTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_5 {
+            if let Err((__kind, __msg)) = __ut_res_7 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_6, __kind, __msg));
+                    self.__base.sub_failures.push((__ut_label_8, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3393,9 +3407,8 @@ impl RenderTest {
         }
     }
     pub fn test_render_every_rank(&mut self) {
-        for rank in F.RANKS {
-            let mut pools = F
-                .ITEM_FORTUNES
+        for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
+            let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone();
@@ -3403,20 +3416,20 @@ impl RenderTest {
                 100,
                 rank,
                 __xlate_index(
-                    &F.WAKA
+                    &crate::core::general::omikuji::fortunes::__data_WAKA()
                         .get(&rank)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                         .clone(),
                     0 as i64,
                 ),
                 __xlate_index(
-                    &F.SUMMARIES
+                    &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
                         .get(&rank)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                         .clone(),
                     0 as i64,
                 ),
-                F.ITEMS
+                crate::core::general::omikuji::fortunes::__data_ITEMS()
                     .iter()
                     .cloned()
                     .map(|name| {
@@ -3443,8 +3456,7 @@ impl RenderTest {
         }
     }
     pub fn test_longest_items_do_not_reach_footer(&mut self) {
-        let mut pools = F
-            .ITEM_FORTUNES
+        let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
             .get("大凶")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
             .clone();
@@ -3452,20 +3464,20 @@ impl RenderTest {
             23,
             "大凶".to_string(),
             __xlate_index(
-                &F.WAKA
+                &crate::core::general::omikuji::fortunes::__data_WAKA()
                     .get("大凶")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
                     .clone(),
                 0 as i64,
             ),
             __xlate_index(
-                &F.SUMMARIES
+                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
                     .get("大凶")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
                     .clone(),
                 0 as i64,
             ),
-            F.ITEMS
+            crate::core::general::omikuji::fortunes::__data_ITEMS()
                 .iter()
                 .cloned()
                 .map(|name| {
@@ -3492,7 +3504,58 @@ impl RenderTest {
     }
 }
 
-// UNIMPLEMENTED: function `_fake_message` has unannotated parameter(s): guild_id, user_id, content, bot, webhook_id, dm (tests/test_omikuji.py:237:0)
+pub fn _fake_message(
+    guild_id: i64,
+    user_id: i64,
+    content: String,
+    bot: bool,
+    webhook_id: Option<i64>,
+    dm: bool,
+) -> (__XlateNamespace, Vec<String>) {
+    let mut replies = vec![];
+    async fn reply(kwargs: HashMap<String, Value>) {
+        replies.push(kwargs.clone());
+    }
+    let mut message = __XlateNamespace::new(vec![
+        (
+            "guild".to_string(),
+            serde_json::to_value(
+                &(if dm {
+                    {
+                        let _ = (());
+                        None
+                    }
+                } else {
+                    Some(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(guild_id)).unwrap(),
+                    )]))
+                }),
+            )
+            .unwrap(),
+        ),
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+                    ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+                ])),
+            )
+            .unwrap(),
+        ),
+        (
+            "content".to_string(),
+            serde_json::to_value(&(content)).unwrap(),
+        ),
+        (
+            "webhook_id".to_string(),
+            serde_json::to_value(&(webhook_id)).unwrap(),
+        ),
+        ("reply".to_string(), serde_json::to_value(&(reply)).unwrap()),
+    ]);
+    (message, replies)
+}
 
 // UNIMPLEMENTED: class TriggerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_omikuji.py:254:0)
 
@@ -3778,9 +3841,9 @@ impl FormatWeightsTest {
     pub fn test_format_weights_sum_to_100(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (F.FORMATS)
+                (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
                     .collect(),
             ),
             __XlatePyVal::Tuple(vec![
@@ -3793,13 +3856,23 @@ impl FormatWeightsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((F.FORMAT_WEIGHTS).len() as i64) as i128),
-            __XlatePyVal::Int(((F.FORMATS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::omikuji::fortunes::__data_FORMAT_WEIGHTS()).len() as i64)
+                    as i128,
+            ),
+            __XlatePyVal::Int(
+                ((crate::core::general::omikuji::fortunes::__data_FORMATS()).len() as i64) as i128,
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((F.FORMAT_WEIGHTS.iter().cloned().sum::<i64>()) as i128),
+            __XlatePyVal::Int(
+                (crate::core::general::omikuji::fortunes::__data_FORMAT_WEIGHTS()
+                    .iter()
+                    .cloned()
+                    .sum::<i64>()) as i128,
+            ),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
             None,
@@ -3817,12 +3890,12 @@ impl FormatWeightsTest {
             (100, "gaming".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_10 = vec![format!(
+            let __ut_label_12 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_9 = __xlate_catch(|| {
+            let __ut_res_11 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_format(_FixedRoll::new(
@@ -3835,11 +3908,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_9 {
+            if let Err((__kind, __msg)) = __ut_res_11 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_10, __kind, __msg));
+                        .push((__ut_label_12, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3851,13 +3924,13 @@ impl FormatWeightsTest {
             __xlate_py_set_of(__XlatePyVal::Dict(
                 (F.FORMAT_RANK_WEIGHTS)
                     .iter()
-                    .map(|(__pyk_14, __pyv_15)| {
+                    .map(|(__pyk_16, __pyv_17)| {
                         (
-                            __XlatePyVal::Str((__pyk_14).to_string()),
+                            __XlatePyVal::Str((__pyk_16).to_string()),
                             __XlatePyVal::List(
-                                (__pyv_15)
+                                (__pyv_17)
                                     .iter()
-                                    .map(|__pyv_16| __XlatePyVal::Int((*(__pyv_16)) as i128))
+                                    .map(|__pyv_18| __XlatePyVal::Int((*(__pyv_18)) as i128))
                                     .collect(),
                             ),
                         )
@@ -3865,15 +3938,15 @@ impl FormatWeightsTest {
                     .collect(),
             )),
             __xlate_py_set_of(__XlatePyVal::List(
-                (F.FORMATS)
+                (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
+                    .map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
             None,
         );
-        for fmt in F.FORMATS {
+        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
             let mut weights = F
                 .FORMAT_RANK_WEIGHTS
                 .get(&fmt)
@@ -3881,7 +3954,10 @@ impl FormatWeightsTest {
                 .clone();
             __xlate_assert_eq(
                 __XlatePyVal::Int(((weights).len() as i64) as i128),
-                __XlatePyVal::Int(((F.RANKS).len() as i64) as i128),
+                __XlatePyVal::Int(
+                    ((crate::core::general::omikuji::fortunes::__data_RANKS()).len() as i64)
+                        as i128,
+                ),
                 self.__base.long_message,
                 Some(format!("{}", fmt)),
             );
@@ -3899,13 +3975,13 @@ impl FormatWeightsTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
                     .clone())
                 .iter()
-                .map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128))
+                .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(
-                (F.RANK_WEIGHTS)
+                (crate::core::general::omikuji::fortunes::__data_RANK_WEIGHTS())
                     .iter()
-                    .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
+                    .map(|__pyv_23| __XlatePyVal::Int((*(__pyv_23)) as i128))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3933,12 +4009,12 @@ impl FormatWeightsTest {
             (100, "小凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_23 = vec![format!(
+            let __ut_label_25 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_22 = __xlate_catch(|| {
+            let __ut_res_24 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -3952,11 +4028,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_22 {
+            if let Err((__kind, __msg)) = __ut_res_24 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_23, __kind, __msg));
+                        .push((__ut_label_25, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4006,12 +4082,12 @@ impl FormatWeightsTest {
             (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_25 = vec![format!(
+            let __ut_label_27 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_24 = __xlate_catch(|| {
+            let __ut_res_26 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -4025,11 +4101,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_24 {
+            if let Err((__kind, __msg)) = __ut_res_26 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_25, __kind, __msg));
+                        .push((__ut_label_27, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4080,12 +4156,12 @@ impl FormatWeightsTest {
             (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_27 = vec![format!(
+            let __ut_label_29 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_26 = __xlate_catch(|| {
+            let __ut_res_28 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -4099,11 +4175,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_26 {
+            if let Err((__kind, __msg)) = __ut_res_28 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_27, __kind, __msg));
+                        .push((__ut_label_29, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4171,9 +4247,9 @@ impl FormatStorageTest {
         __xlate_assert_in(
             __XlatePyVal::Str((fortune.format).to_string()),
             __XlatePyVal::List(
-                (F.FORMATS)
+                (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -4199,13 +4275,13 @@ impl FormatStorageTest {
             __XlatePyVal::Set(
                 (seen)
                     .iter()
-                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
                     .collect(),
             ),
             __xlate_py_set_of(__XlatePyVal::List(
-                (F.FORMATS)
+                (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
+                    .map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -4213,7 +4289,7 @@ impl FormatStorageTest {
         );
     }
     pub fn test_round_trip_preserves_format(&mut self) {
-        for fmt in F.FORMATS {
+        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
             let mut fortune = self._fortune(fmt);
             __xlate_assert_eq(__XlatePyVal::Repr(format!("{:?}", (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), "Fortune".to_string()), __XlatePyVal::Repr(format!("{:?}", (fortune)), "Fortune".to_string()), self.__base.long_message, None);
         }
@@ -4440,7 +4516,7 @@ impl RenderFormatTest {
             .into_iter()
             .collect(),
         );
-        for fmt in F.FORMATS {
+        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
             for rank in {
                 let __t = (("大吉".to_string(), "大凶".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
@@ -4608,12 +4684,12 @@ impl RenderGamingTest {
                 crate::core::general::omikuji::render::render_omikuji_image(
                     self._fortune(fmt, "大吉".to_string()),
                 );
-            let __ut_label_35 = vec![format!(
+            let __ut_label_37 = vec![format!(
                 "format={}",
                 __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string()))
             )]
             .join(", ");
-            let __ut_res_34 = __xlate_catch(|| {
+            let __ut_res_36 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str((filename).to_string()),
                     __XlatePyVal::Str(("omikuji.png").to_string()),
@@ -4626,11 +4702,11 @@ impl RenderGamingTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_34 {
+            if let Err((__kind, __msg)) = __ut_res_36 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_35, __kind, __msg));
+                        .push((__ut_label_37, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4697,8 +4773,8 @@ impl RegistryTest {
             .get("general:omikuji".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_37) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_37)), "ActionSpec".to_string())
+                Some(__pyv_39) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_39)), "ActionSpec".to_string())
                 }
                 None => __XlatePyVal::Null,
             };

@@ -2,9 +2,9 @@
  "source": "tests/test_errorhandler.py",
  "from": "python",
  "to": "rust",
- "total": 303,
- "full": 250,
- "partial": 11,
+ "total": 308,
+ "full": 253,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_errorhandler.py:9:0",
@@ -71,12 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `cog_app_command_error` has unannotated parameter(s): interaction, error"
-  },
-  {
-   "src": "tests/test_errorhandler.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_param` has unannotated parameter(s): name"
   },
   {
    "src": "tests/test_errorhandler.py:59:37",
@@ -301,6 +295,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `make_bot` inferred as `__XlateBot`"
+  },
+  {
+   "src": "tests/test_errorhandler.py:53:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_param` inferred from same-module call sites/defaults: name: String"
+  },
+  {
+   "src": "tests/test_errorhandler.py:53:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_param` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_errorhandler.py:54:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_errorhandler.py:12:20",

@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 360,
- "full": 330,
- "partial": 18,
+ "total": 366,
+ "full": 333,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/earthquake/feed.py:104:0",
@@ -71,12 +71,6 @@
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:61:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `SCALE_DARK_TEXT` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -111,6 +105,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "core/support/earthquake/feed.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SCALE_CHOICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/earthquake/feed.py:48:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -121,6 +121,24 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:61:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SCALE_DARK_TEXT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:61:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:61:39",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/earthquake/feed.py:65:0",

@@ -2066,7 +2066,6 @@ fn __xlate_assert_count_eq(
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_speech_vad.py:3:0)
 
 pub use crate::core::vc::transcription::speech_vad::SpeechDetector;
-// UNIMPLEMENTED: project import `core.vc.transcription.speech_vad` has unresolved symbol(s): FRAME_BYTES (tests/test_speech_vad.py:5:0)
 
 pub struct SpeechDetectorTest {
     pub __base: __XlateTestCase,
@@ -2178,7 +2177,9 @@ impl SpeechDetectorTest {
         };
         __xlate_assert_eq(
             __XlatePyVal::Int(((frame).len() as i64) as i128),
-            __XlatePyVal::Int((FRAME_BYTES * 6) as i128),
+            __XlatePyVal::Int(
+                (crate::core::vc::transcription::speech_vad::__data_FRAME_BYTES() * 6) as i128,
+            ),
             self.__base.long_message,
             None,
         );

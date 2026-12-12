@@ -146,6 +146,11 @@ pub use crate::core::game::zeta::common::_clip;
 pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
 // UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): validate_custom_fields (core/game/zeta/custom_ui.py:17:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.zetamodoki")))
+}
+
 // UNIMPLEMENTED: class CustomPersonaModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/zeta/custom_ui.py:22:0)
 
 // UNIMPLEMENTED: class CustomEntrySelect: inheritance from discord.ui.Select is not supported in v1 (core/game/zeta/custom_ui.py:89:0)
@@ -156,6 +161,4 @@ pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
 
 // UNIMPLEMENTED: class ZetaInfoView: inheritance from discord.ui.View is not supported in v1 (core/game/zeta/custom_ui.py:212:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
-}
+fn main() {}

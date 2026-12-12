@@ -5446,11 +5446,46 @@ impl _FakeInteraction {
     }
 }
 
-// UNIMPLEMENTED: function `_user` has unannotated parameter(s): user_id, bot, name (tests/test_safety_money.py:132:0)
+pub fn _user(user_id: i64, bot: bool, name: Option<String>) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+        ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(
+                &({
+                    let __v = (name).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        format!("user{}", user_id)
+                    }
+                }),
+            )
+            .unwrap(),
+        ),
+        (
+            "mention".to_string(),
+            serde_json::to_value(&(format!("<@{}>", user_id))).unwrap(),
+        ),
+    ])
+}
 
-// UNIMPLEMENTED: function `_button` has unannotated parameter(s): view, label (tests/test_safety_money.py:138:0)
+pub fn _button(view: PayConfirmView, label: String) -> __XlateUiItem {
+    for child in view.clone().get_children() {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && child.clone().get_label() == label
+        {
+            return child;
+        }
+    }
+    __xlate_raise(
+        "AssertionError",
+        format!("{}", format!("ボタンがありません: {}", label)),
+    );
+}
 
-// UNIMPLEMENTED: function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store (tests/test_safety_money.py:145:0)
+// UNIMPLEMENTED: function `_panel_cog` has unannotated parameter(s): tmp (tests/test_safety_money.py:145:0)
 
 pub struct ClaimStarterSafetyTest {
     pub __base: __XlateTestCase,
@@ -5509,7 +5544,7 @@ impl ClaimStarterSafetyTest {
             60.0,
         );
         prison_store.imprison("1".to_string(), 30, 0.0, "", ());
-        let (mut cog, mut _items) = _panel_cog(tmp, wallet, prison_store);
+        let (mut cog, mut _items) = _panel_cog(tmp, wallet, Some(prison_store));
         let mut message = __xlate_block_on(cog.claim_starter(1));
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕").to_string()),
@@ -5540,7 +5575,7 @@ impl ClaimStarterSafetyTest {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()));
-        let (mut cog, mut _items) = _panel_cog(tmp, wallet, ());
+        let (mut cog, mut _items) = _panel_cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.claim_starter(1));
         __xlate_assert_in(
             __XlatePyVal::Str(("受け取りました").to_string()),
@@ -5559,7 +5594,7 @@ impl ClaimStarterSafetyTest {
             self.__base.long_message,
             None,
         );
-        let (mut cog2, _) = _panel_cog(tmp, wallet, ());
+        let (mut cog2, _) = _panel_cog(tmp, wallet, { None });
         cog2.starter_store = reloaded;
         message = __xlate_block_on(cog2.claim_starter(1));
         __xlate_assert_in(
@@ -5580,7 +5615,7 @@ impl ClaimStarterSafetyTest {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()));
-        let (mut cog, mut _items) = _panel_cog(tmp, wallet, ());
+        let (mut cog, mut _items) = _panel_cog(tmp, wallet, { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut before = crate::core::general::money_panel::starter::StarterStore::new(
             std::path::PathBuf::from(tmp).join("starter.json"),
@@ -5694,12 +5729,13 @@ impl MoneyPanelPrisonDisplayTest {
                     "".to_string()
                 }
             },
-            embed
+            (embed
                 .fields
                 .iter()
                 .cloned()
-                .map(|f| format!("{}{}", f.name, f.value))
-                .join("")
+                .map(|f| format!("{}{}", f.name, f.value)))
+            .collect::<Vec<_>>()
+            .join("")
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("逮捕").to_string()),
@@ -5729,7 +5765,7 @@ impl MoneyPanelPrisonDisplayTest {
             60.0,
         );
         prison_store.imprison("1".to_string(), 30, 0.0, "", ());
-        let (mut cog, mut _items) = _panel_cog(tmp, wallet, prison_store);
+        let (mut cog, mut _items) = _panel_cog(tmp, wallet, Some(prison_store));
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(cog.show_panel(interaction, "home".to_string()));
         __xlate_assert_eq(
@@ -5792,7 +5828,7 @@ impl MoneyPanelPrisonDisplayTest {
             20,
             60.0,
         );
-        let (mut cog, mut _items) = _panel_cog(tmp, wallet, prison_store);
+        let (mut cog, mut _items) = _panel_cog(tmp, wallet, Some(prison_store));
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(cog.show_panel(interaction, "home".to_string()));
         __xlate_assert_eq(
@@ -5881,7 +5917,7 @@ impl PayPrisonRecheckTest {
     pub fn test_pay_blocked_while_imprisoned(&mut self) {
         let mut cog = self._cog();
         let mut interaction = _FakeInteraction::new(1);
-        let mut receiver = _user(2, false, ());
+        let mut receiver = _user(2, false, { None });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_money.py:269:8)
         block.assert_called_once();
         transfer.assert_not_called();
@@ -5915,7 +5951,7 @@ impl PayPrisonRecheckTest {
     pub fn test_pay_proceeds_when_not_imprisoned(&mut self) {
         let mut cog = self._cog();
         let mut interaction = _FakeInteraction::new(1);
-        let mut receiver = _user(2, false, ());
+        let mut receiver = _user(2, false, { None });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_money.py:288:8)
         transfer.assert_called_once_with("1", "2", 100);
         __xlate_assert_true(
@@ -5997,7 +6033,7 @@ impl PayConfirmFlowTest {
     }
     pub fn _setup(&mut self) -> (_RecordingWalletCog, __XlateNamespace, __XlateNamespace) {
         let mut wallet = _RecordingWalletCog::new();
-        let mut receiver = _user(2, false, "受取太郎");
+        let mut receiver = _user(2, false, Some("受取太郎".to_string()));
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -6097,7 +6133,9 @@ impl PayConfirmFlowTest {
             self.__base.long_message,
             None,
         );
-        __xlate_block_on(_button(view, "送金する").callback(interaction));
+        __xlate_block_on(todo!(
+            "UNIMPLEMENTED: discord UI method callback has no rule"
+        ));
         __xlate_assert_eq(
             __XlatePyVal::Int(((wallet.pay_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -6118,7 +6156,9 @@ impl PayConfirmFlowTest {
         let (mut wallet, mut receiver, mut general) = self._setup();
         let mut view = PayConfirmView(general, 1, receiver, 500);
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(_button(view, "キャンセル").callback(interaction));
+        __xlate_block_on(todo!(
+            "UNIMPLEMENTED: discord UI method callback has no rule"
+        ));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (wallet.pay_calls)
@@ -6434,7 +6474,7 @@ impl TradeModalFiniteTest {
                 let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, interaction, modal, kwargs, args) escape into enclosing scope (tests/test_safety_money.py:452:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (modal, args, interaction, cog, kwargs) escape into enclosing scope (tests/test_safety_money.py:452:16)
             }
         }
     }

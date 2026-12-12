@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 21,
+ "full": 22,
  "partial": 10,
  "unsupported": [
   {
@@ -64,13 +64,7 @@
    "src": "core/vc/globalvc/manage.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS, _can_delete_room, _disconnect_and_cleanup, _room_members"
-  },
-  {
-   "src": "core/vc/globalvc/manage.py:36:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _can_delete_room, _disconnect_and_cleanup, _room_members"
   },
   {
    "src": "core/vc/globalvc/manage.py:37:0",

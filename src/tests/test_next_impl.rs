@@ -3977,7 +3977,18 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items_core.JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 #[derive(Debug)]
@@ -5787,7 +5798,7 @@ impl _GachaStubRng {
     pub fn new(rarity: String) -> Self {
         Self { rarity }
     }
-    // UNIMPLEMENTED: function `choices` has unannotated parameter(s): population, weights, cum_weights, k (tests/test_next_impl.py:509:4)
+    // UNIMPLEMENTED: function `choices` has unannotated parameter(s): population, weights, cum_weights (tests/test_next_impl.py:509:4)
     // UNIMPLEMENTED: function `choice` has unannotated parameter(s): seq (tests/test_next_impl.py:512:4)
 }
 
@@ -7505,7 +7516,6 @@ impl WiringTest {
     }
     pub fn test_actions_registered(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
-        // UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES (tests/test_next_impl.py:884:8)
         let mut money_values = (GENERAL_ACTIONS
             .iter()
             .find(|(__k, _)| *__k == "play")
@@ -7532,12 +7542,22 @@ impl WiringTest {
         .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("bj_duel").to_string()),
+            __XlatePyVal::Set(
+                (crate::core::general::common::__data_MONEY_PRISON_BLOCKED_VALUES())
+                    .iter()
+                    .map(|__pyv_85| __XlatePyVal::Str((__pyv_85).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut registry = crate::core::general::action_registry::default_registry();
         {
             let __v = match &(registry.get("general:bj_duel".to_string(), { None })) {
-                Some(__pyv_85) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_85)), "ActionSpec".to_string())
+                Some(__pyv_87) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_87)), "ActionSpec".to_string())
                 }
                 None => __XlatePyVal::Null,
             };
@@ -7551,8 +7571,8 @@ impl WiringTest {
         };
         {
             let __v = match &(registry.get("general:asset_leaderboard".to_string(), { None })) {
-                Some(__pyv_87) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_87)), "ActionSpec".to_string())
+                Some(__pyv_89) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_89)), "ActionSpec".to_string())
                 }
                 None => __XlatePyVal::Null,
             };
@@ -7567,9 +7587,9 @@ impl WiringTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:bj_duel").to_string()),
             __XlatePyVal::Set(
-                (action_registry.AI_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_89| __XlatePyVal::Str((__pyv_89).to_string()))
+                    .map(|__pyv_91| __XlatePyVal::Str((__pyv_91).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

@@ -16,7 +16,7 @@
    "src": "tests/test_server_assist.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog"
   },
   {
    "src": "tests/test_server_assist.py:34:20",

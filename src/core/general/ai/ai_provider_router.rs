@@ -1156,14 +1156,15 @@ pub async fn _call(
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:299:4)
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (content) escape into enclosing scope (core/general/ai/ai_provider_router.py:309:4)
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        let mut content = content
+        let mut content = (content
             .into_iter()
             .filter(|part| {
                 todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                     && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             })
-            .map(|part| part.get("text", ""))
-            .join("\n");
+            .map(|part| part.get("text", "")))
+        .collect::<Vec<_>>()
+        .join("\n");
     }
     let mut text = format!("{}", content || !("").is_empty())
         .trim()

@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/render.py",
  "from": "python",
  "to": "rust",
- "total": 261,
- "full": 238,
- "partial": 8,
+ "total": 550,
+ "full": 504,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/omikuji/render.py:22:0",
@@ -16,7 +16,7 @@
    "src": "core/general/omikuji/render.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font"
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _miq_load_font"
   },
   {
    "src": "core/general/omikuji/render.py:51:14",
@@ -28,13 +28,31 @@
    "src": "core/general/omikuji/render.py:124:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_vertical` has unannotated parameter(s): draw, font, fill"
+   "reason": "function `_draw_vertical` has unannotated parameter(s): font, fill"
   },
   {
-   "src": "core/general/omikuji/render.py:151:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_apply_watermark` has unannotated parameter(s): img, tint_color"
+   "src": "core/general/omikuji/render.py:156:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (icon) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/omikuji/render.py:161:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/omikuji/render.py:162:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `point` has no rule"
+  },
+  {
+   "src": "core/general/omikuji/render.py:166:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (mask type not proven)"
   },
   {
    "src": "core/general/omikuji/render.py:169:0",
@@ -43,40 +61,70 @@
    "reason": "return type of `_font_loader` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/omikuji/render.py:178:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_base` has unannotated parameter(s): theme"
+   "src": "core/general/omikuji/render.py:189:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
-   "src": "core/general/omikuji/render.py:218:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_accent_layer` has unannotated parameter(s): theme"
-  },
-  {
-   "src": "core/general/omikuji/render.py:262:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_compose` has unannotated parameter(s): base, layer, accent"
-  },
-  {
-   "src": "core/general/omikuji/render.py:282:4",
-   "node": "MethodCall",
+   "src": "core/general/omikuji/render.py:193:16",
+   "node": "Call",
    "rule": null,
-   "reason": "method `save` has no rule"
+   "reason": "unknown function `font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:194:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:200:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:203:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:210:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:237:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:243:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:251:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:257:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/omikuji/render.py:298:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:298:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `quantize` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL Image.quantize is unsupported (no proven rule)"
   },
   {
    "src": "core/general/omikuji/render.py:303:4",
@@ -127,6 +175,96 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/omikuji/render.py:151:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_apply_watermark` inferred from same-module call sites/defaults: img: __XlateImage, tint_color: (i64, i64, i64)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:153:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:178:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_draw_base` inferred from same-module call sites/defaults: theme: _Theme"
+  },
+  {
+   "src": "core/general/omikuji/render.py:178:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_draw_base` inferred as `__XlateImage`"
+  },
+  {
+   "src": "core/general/omikuji/render.py:181:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:204:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/omikuji/render.py:211:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/omikuji/render.py:218:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_accent_layer` inferred from same-module call sites/defaults: theme: _Theme"
+  },
+  {
+   "src": "core/general/omikuji/render.py:218:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_accent_layer` inferred as `__XlateImage`"
+  },
+  {
+   "src": "core/general/omikuji/render.py:221:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:252:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/omikuji/render.py:262:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_compose` inferred from same-module call sites/defaults: base: __XlateImage, layer: __XlateImage, accent: (i64, i64, i64)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:262:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_compose` inferred as `__XlateImage`"
+  },
+  {
+   "src": "core/general/omikuji/render.py:264:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/omikuji/render.py:282:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   },
   {
    "src": "core/general/omikuji/render.py:292:4",

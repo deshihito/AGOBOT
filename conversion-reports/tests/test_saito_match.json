@@ -2,21 +2,15 @@
  "source": "tests/test_saito_match.py",
  "from": "python",
  "to": "rust",
- "total": 445,
- "full": 391,
- "partial": 37,
+ "total": 458,
+ "full": 403,
+ "partial": 39,
  "unsupported": [
   {
    "src": "tests/test_saito_match.py:25:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): SharedAudioSource"
-  },
-  {
-   "src": "tests/test_saito_match.py:28:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_icon_bytes` has unannotated parameter(s): color"
   },
   {
    "src": "tests/test_saito_match.py:40:14",
@@ -100,7 +94,7 @@
    "src": "tests/test_saito_match.py:179:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_fake_member` has unannotated parameter(s): user_id, name, display, bot"
+   "reason": "function `_fake_member` has unannotated parameter(s): display"
   },
   {
    "src": "tests/test_saito_match.py:201:8",
@@ -145,6 +139,18 @@
    "node": "Import",
    "rule": "py-pil",
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "tests/test_saito_match.py:28:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_icon_bytes` inferred from same-module call sites/defaults: color: (i64, i64, i64)"
+  },
+  {
+   "src": "tests/test_saito_match.py:30:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   },
   {
    "src": "tests/test_saito_match.py:113:0",

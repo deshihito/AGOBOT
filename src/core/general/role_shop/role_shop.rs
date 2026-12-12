@@ -524,7 +524,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/role_shop/role_shop.py:29:0)
+// project import `core.general.items.items` resolved via crate::
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 

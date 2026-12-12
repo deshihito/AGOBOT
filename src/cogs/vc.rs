@@ -547,7 +547,7 @@ pub use crate::core::vc::transcription::buffer::UserAudioBuffer;
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.entry` has unresolved symbol(s): VoiceChangerCog (cogs/vc.py:80:0)
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): CHUNK_BYTES, FRAME_SIZE (cogs/vc.py:81:0)
+// project import `core.vc.voicechanger.common` resolved via crate::
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (cogs/vc.py:82:0)
 

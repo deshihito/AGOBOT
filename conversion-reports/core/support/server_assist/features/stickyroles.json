@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 316,
- "full": 288,
- "partial": 22,
+ "full": 287,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stickyroles.py:7:0",
@@ -55,6 +55,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:28:0",

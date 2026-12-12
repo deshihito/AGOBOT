@@ -1123,6 +1123,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
 fn __xlate_discord_auto_id() -> String {
@@ -3489,7 +3552,20 @@ impl UnoGame {
 
 // UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/uno/cog.py:140:0)
 
-// UNIMPLEMENTED: function `_host_ref` has unannotated parameter(s): host_id (core/game/uno/cog.py:169:0)
+pub fn _host_ref(host_id: Option<Value>) -> __XlateNamespace {
+    // import types (SimpleNamespace mapped)
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(host_id)).unwrap()),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&("")).unwrap(),
+        ),
+        (
+            "mention".to_string(),
+            serde_json::to_value(&(format!("<@{}>", host_id))).unwrap(),
+        ),
+    ])
+}
 
 // UNIMPLEMENTED: class CardSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/uno/cog.py:174:0)
 

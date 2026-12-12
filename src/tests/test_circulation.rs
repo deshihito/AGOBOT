@@ -3508,12 +3508,27 @@ fn __xlate_assert_count_eq(
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST)))
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(
+            2026,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            Some(crate::core::general::items::items::__data_JST()),
+        )
+    })
 }
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_circulation.py:38:0)
 
-// UNIMPLEMENTED: function `_write_state` has unannotated parameter(s): payload (tests/test_circulation.py:51:0)
+pub fn _write_state(tmp: String, name: String, payload: &Value) -> PathBuf {
+    let mut path = std::path::PathBuf::from(tmp).join(&name);
+    std::fs::write(&path, &serde_json::to_string(&payload).unwrap()).unwrap();
+    path
+}
 
 #[derive(Debug)]
 pub struct _StubRng {
@@ -4260,7 +4275,7 @@ impl MiningStoreTest {
         let mut path = _write_state(
             tmp,
             "mining.json".to_string(),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("users").to_string(),
@@ -4315,7 +4330,7 @@ impl MiningStoreTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         let mut store = crate::core::game::mining::MiningStore::new(path, { None }, 20, 60.0);
         let mut status = store.status("7".to_string(), Some(__data_T0()));
@@ -4386,7 +4401,7 @@ impl LotteryDefinitionTest {
         __errs
     }
     pub fn test_prize_shares_sum_to_one(&mut self) {
-        for (count, shares) in lottery.PRIZE_SHARES.iter() {
+        for (count, shares) in crate::core::game::lottery::__data_PRIZE_SHARES().iter() {
             __xlate_assert_eq(
                 __XlatePyVal::Int(((shares).len() as i64) as i128),
                 __XlatePyVal::Int((count) as i128),
@@ -4426,7 +4441,7 @@ impl LotteryDefinitionTest {
             0,
             0,
             0,
-            Some(items.JST),
+            Some(crate::core::general::items::items::__data_JST()),
         ));
         __xlate_assert_eq(
             __XlatePyVal::Int((at_close.date.day) as i128),
@@ -4442,7 +4457,7 @@ impl LotteryDefinitionTest {
             30,
             0,
             0,
-            Some(items.JST),
+            Some(crate::core::general::items::items::__data_JST()),
         ));
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
@@ -4638,7 +4653,7 @@ impl LotteryStoreTest {
         let mut path = _write_state(
             tmp,
             "lottery.json".to_string(),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("round").to_string(),
@@ -4668,7 +4683,7 @@ impl LotteryStoreTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         let mut store = crate::core::game::lottery::LotteryStore::new(
             path,
@@ -4885,8 +4900,7 @@ impl LotteryStoreTest {
                     .collect(),
             ),
             __XlatePyVal::List(
-                (lottery
-                    .PRIZE_SHARES
+                (crate::core::game::lottery::__data_PRIZE_SHARES()
                     .get(&3)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
                     .clone()
@@ -4991,8 +5005,7 @@ impl LotteryStoreTest {
                 .collect(),
             ),
             __XlatePyVal::List(
-                (lottery
-                    .PRIZE_SHARES
+                (crate::core::game::lottery::__data_PRIZE_SHARES()
                     .get(&2)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
                     .clone()
@@ -5014,7 +5027,7 @@ impl LotteryStoreTest {
         let mut path = _write_state(
             tmp,
             "lottery.json".to_string(),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("round").to_string(),
@@ -5061,7 +5074,7 @@ impl LotteryStoreTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         let mut store = crate::core::game::lottery::LotteryStore::new(
             path,

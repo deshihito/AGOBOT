@@ -7,6 +7,21 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -987,7 +1002,7 @@ pub use crate::core::help::help::command_catalog::command_key;
 pub use crate::core::help::help::command_catalog::permission_label;
 // UNIMPLEMENTED: project import `core.help.help.command_catalog` has unresolved symbol(s): build_catalog, find_command, registered_commands, visible_commands (core/help/help/cog.py:15:0)
 
-// UNIMPLEMENTED: project import `core.help.help.command_meta` has unresolved symbol(s): COMMAND_META (core/help/help/cog.py:17:0)
+// project import `core.help.help.command_meta` resolved via crate::
 
 pub use crate::core::support::emojis::BACK;
 pub use crate::core::support::emojis::BOOK;
@@ -1053,9 +1068,81 @@ pub fn discord_markdown(text: String) -> String {
 
 // UNIMPLEMENTED: function `_category` has unannotated parameter(s): catalog (core/help/help/cog.py:47:0)
 
-// UNIMPLEMENTED: function `_permission_note` has unannotated parameter(s): entry (core/help/help/cog.py:51:0)
+pub fn _permission_note(entry: &Value) -> String {
+    if !(__truthy(
+        &((entry)
+            .get("permissions")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "permissions")))
+            .clone()),
+    )) {
+        return "".to_string();
+    }
+    format!(
+        "{}{}",
+        format!(
+            "{}{}",
+            "（要: ",
+            ({
+                let __v = ((entry)
+                    .get("permissions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "permissions")))
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .map(|p| permission_label(__str_of(&(p)))))
+            .collect::<Vec<_>>()
+            .join("・")
+        ),
+        "）"
+    )
+}
 
-// UNIMPLEMENTED: function `entry_line` has unannotated parameter(s): entry (core/help/help/cog.py:57:0)
+pub fn entry_line(entry: &Value) -> String {
+    let mut guide = if __truthy(
+        &((entry)
+            .get("guide")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
+            .clone()),
+    ) {
+        format!("{}{}", " ", BOOK)
+    } else {
+        "".to_string()
+    };
+    format!(
+        "`{}`{}\n{}{}",
+        clip(
+            Some(__str_of(
+                &((entry)
+                    .get("usage")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "usage")))
+                    .clone())
+            )),
+            150
+        ),
+        guide,
+        clip(
+            Some(__str_of(
+                &((entry)
+                    .get("summary")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "summary")))
+                    .clone())
+            )),
+            200
+        ),
+        _permission_note(entry)
+    )
+}
 
 pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Option<String>)>> {
     static DATA: std::sync::OnceLock<HashMap<String, Vec<(String, Option<String>)>>> =

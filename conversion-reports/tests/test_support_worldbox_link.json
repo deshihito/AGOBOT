@@ -2,9 +2,9 @@
  "source": "tests/test_support_worldbox_link.py",
  "from": "python",
  "to": "rust",
- "total": 778,
- "full": 714,
- "partial": 34,
+ "total": 792,
+ "full": 720,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_link.py:14:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_support_worldbox_link.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SupportCog"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
   },
   {
    "src": "tests/test_support_worldbox_link.py:35:8",
@@ -115,10 +115,16 @@
    "reason": "function `_guild` has unannotated parameter(s): channel_ids"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:187:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_interaction` has unannotated parameter(s): can_manage"
+   "src": "tests/test_support_worldbox_link.py:193:48",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:193:74",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_support_worldbox_link.py:199:4",
@@ -213,6 +219,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_support_worldbox_link.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_support_worldbox_link.py:34:17",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -265,6 +277,42 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:187:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_interaction` inferred from same-module call sites/defaults: can_manage: bool"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:187:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:188:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:189:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:190:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:192:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_support_worldbox_link.py:217:17",

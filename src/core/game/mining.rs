@@ -863,7 +863,6 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 // project import `core.support` resolved via crate::
 
 pub use crate::core::general::items::items::ItemError;
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/mining.py:44:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

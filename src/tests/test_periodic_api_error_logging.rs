@@ -2026,6 +2026,28 @@ pub use crate::core::support::api_client::APIError;
 
 pub use crate::core::support::public_ranking::cog::PublicRankingCog;
 
+pub fn __data_CONN_ERROR() -> &'static APIError {
+    static DATA: std::sync::OnceLock<APIError> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        APIError::new(
+            ("自前DB APIに接続できません").to_string(),
+            serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
+            (),
+        )
+    })
+}
+
+pub fn __data_OTHER_API_ERROR() -> &'static APIError {
+    static DATA: std::sync::OnceLock<APIError> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        APIError::new(
+            ("DB API request failed").to_string(),
+            serde_json::Value::String(("TABLE_NOT_FOUND").to_string()),
+            404,
+        )
+    })
+}
+
 // UNIMPLEMENTED: function `_single_record` has unannotated parameter(s): cm (tests/test_periodic_api_error_logging.py:24:0)
 
 pub struct IsConnectionErrorTests {
@@ -2073,14 +2095,14 @@ impl IsConnectionErrorTests {
     }
     pub fn test_connection_error_code(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_connection_error(CONN_ERROR))),
+            __XlatePyVal::Bool((is_connection_error(__data_CONN_ERROR()))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_other_api_error_codes(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_connection_error(OTHER_API_ERROR))),
+            __XlatePyVal::Bool((is_connection_error(__data_OTHER_API_ERROR()))),
             self.__base.long_message,
             None,
         );
@@ -2230,7 +2252,7 @@ impl ReminderWorkerLoggingTests {
         __errs
     }
     pub async fn test_connection_error_is_quiet_warning(&mut self) {
-        let mut worker = _make_worker(CONN_ERROR);
+        let mut worker = _make_worker(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
         let __ut_res_0 = __xlate_catch_future(async {
             (worker.reminder_worker()).await;
@@ -2255,7 +2277,7 @@ impl ReminderWorkerLoggingTests {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_other_api_error_stays_error_with_traceback(&mut self) {
-        let mut worker = _make_worker(OTHER_API_ERROR);
+        let mut worker = _make_worker(__data_OTHER_API_ERROR());
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
         let __ut_res_2 = __xlate_catch_future(async {
             (worker.reminder_worker()).await;
@@ -2415,7 +2437,7 @@ impl SeizonLoopLoggingTests {
         __errs
     }
     pub async fn test_panic_check_connection_error_is_quiet_warning(&mut self) {
-        let mut cog = _make_fujo(CONN_ERROR);
+        let mut cog = _make_fujo(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
         let __ut_res_6 = __xlate_catch_future(async {
             (cog.check_panic_alerts()).await;
@@ -2461,7 +2483,7 @@ impl SeizonLoopLoggingTests {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_pester_check_connection_error_is_quiet_warning(&mut self) {
-        let mut cog = _make_fujo(CONN_ERROR);
+        let mut cog = _make_fujo(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
         let __ut_res_10 = __xlate_catch_future(async {
             (cog.check_duo_pester()).await;
@@ -2485,7 +2507,7 @@ impl SeizonLoopLoggingTests {
         );
     }
     pub async fn test_pester_check_other_api_error_stays_error(&mut self) {
-        let mut cog = _make_fujo(OTHER_API_ERROR);
+        let mut cog = _make_fujo(__data_OTHER_API_ERROR());
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
         let __ut_res_12 = __xlate_catch_future(async {
             (cog.check_duo_pester()).await;
@@ -2612,7 +2634,7 @@ impl PublicRankingLoggingTests {
         cm
     }
     pub async fn test_loop_connection_error_is_quiet_warning(&mut self) {
-        let mut cm = (self._run_loop(CONN_ERROR)).await;
+        let mut cm = (self._run_loop(__data_CONN_ERROR())).await;
         let mut record = _single_record(cm);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2634,16 +2656,6 @@ impl PublicRankingLoggingTests {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut CONN_ERROR = APIError::new(
-            ("自前DB APIに接続できません").to_string(),
-            serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
-            (),
-        );
-        let mut OTHER_API_ERROR = APIError::new(
-            ("DB API request failed").to_string(),
-            serde_json::Value::String(("TABLE_NOT_FOUND").to_string()),
-            404,
-        );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

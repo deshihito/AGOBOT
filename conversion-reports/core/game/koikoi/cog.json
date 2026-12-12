@@ -2,9 +2,9 @@
  "source": "core/game/koikoi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 53,
- "partial": 4,
+ "total": 87,
+ "full": 62,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/koikoi/cog.py:14:0",
@@ -37,12 +37,6 @@
    "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate"
   },
   {
-   "src": "core/game/koikoi/cog.py:39:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cards_text` has unannotated parameter(s): cards"
-  },
-  {
    "src": "core/game/koikoi/cog.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -58,7 +52,7 @@
    "src": "core/game/koikoi/cog.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `hand_image_data` has unannotated parameter(s): hand, field_months"
+   "reason": "function `hand_image_data` has unannotated parameter(s): field_months"
   },
   {
    "src": "core/game/koikoi/cog.py:88:0",
@@ -94,7 +88,7 @@
    "src": "core/game/koikoi/cog.py:246:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/koikoi/cog.py:286:4",
@@ -151,6 +145,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:39:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_cards_text` inferred from same-module call sites/defaults: cards: Option<Value>"
   }
  ],
  "llm_filled": 0,

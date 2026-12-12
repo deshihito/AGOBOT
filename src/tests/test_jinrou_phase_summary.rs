@@ -2046,7 +2046,19 @@ pub use crate::core::game::jinrou::gameloop::GameLoopMixin;
 
 pub use crate::core::game::jinrou::results::ResultsMixin;
 
-// UNIMPLEMENTED: function `member` has unannotated parameter(s): uid, name (tests/test_jinrou_phase_summary.py:18:0)
+pub fn member(uid: i64, name: String) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&(name)).unwrap(),
+        ),
+        (
+            "mention".to_string(),
+            serde_json::to_value(&(format!("<@{}>", uid))).unwrap(),
+        ),
+    ])
+}
 
 #[derive(Debug)]
 pub struct FakeChannel {
@@ -2076,13 +2088,15 @@ impl FakeChannel {
             let mut view = kwargs.get("view");
             if view.is_some() {
                 texts.push(
-                    view.walk_children()
+                    (view
+                        .walk_children()
                         .into_iter()
                         .filter(|item| {
                             todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                         })
-                        .map(|item| item.content || !("").is_empty())
-                        .join("\n"),
+                        .map(|item| item.content || !("").is_empty()))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
                 );
             }
         }
@@ -2090,7 +2104,7 @@ impl FakeChannel {
     }
 }
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): channel, players, roles (tests/test_jinrou_phase_summary.py:47:0)
+// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): roles (tests/test_jinrou_phase_summary.py:47:0)
 
 pub struct PhaseSummaryViewTest {
     pub __base: __XlateTestCase,
@@ -2133,12 +2147,13 @@ impl PhaseSummaryViewTest {
             (),
         );
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut text = view
+        let mut text = (view
             .walk_children()
             .into_iter()
             .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            .map(|item| item.content || !("").is_empty())
-            .join("\n");
+            .map(|item| item.content || !("").is_empty()))
+        .collect::<Vec<_>>()
+        .join("\n");
         __xlate_assert_in(
             __XlatePyVal::Str(("追放結果").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -2291,9 +2306,9 @@ impl ExileSummaryTest {
     }
     pub async fn test_slave_substitution_and_partner_are_aggregated(&mut self) {
         let mut players = vec![
-            member(1, "貴族さん"),
-            member(2, "奴隷さん"),
-            member(3, "相方さん"),
+            member(1, "貴族さん".to_string()),
+            member(2, "奴隷さん".to_string()),
+            member(3, "相方さん".to_string()),
         ];
         let mut channel = FakeChannel::new(
             serde_json::to_value(
@@ -2418,7 +2433,7 @@ impl VictorySummaryTest {
         __errs
     }
     pub async fn test_village_victory_is_panel(&mut self) {
-        let mut players = vec![member(1, "P1"), member(2, "P2")];
+        let mut players = vec![member(1, "P1".to_string()), member(2, "P2".to_string())];
         let mut channel = FakeChannel::new(
             serde_json::to_value(
                 &(players

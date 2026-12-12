@@ -3104,7 +3104,7 @@ impl _CreditFailWallet {
         __this.__base = _FakeWallet::new(balances.clone());
         __this
     }
-    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_economy_inflation_plan_a.py:61:4)
+    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, create_with (tests/test_economy_inflation_plan_a.py:61:4)
 }
 
 #[derive(Debug)]
@@ -3126,9 +3126,27 @@ impl _FakeBot {
 
 // UNIMPLEMENTED: function _economy: return type annotation has no Rust equivalent in v1 (tests/test_economy_inflation_plan_a.py:108:0)
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet, economy, rng, item_store (tests/test_economy_inflation_plan_a.py:115:0)
+// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet, rng, item_store (tests/test_economy_inflation_plan_a.py:115:0)
 
-// UNIMPLEMENTED: function `_total` has unannotated parameter(s): wallet, economy (tests/test_economy_inflation_plan_a.py:126:0)
+pub fn _total(wallet: _FakeWallet, economy: EconomyPoolStore) -> i64 {
+    let mut snap = economy.snapshot();
+    wallet
+        .balances
+        .values()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .sum::<i64>()
+        + (snap)
+            .get("pool")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
+            .clone()
+        + (snap)
+            .get("treasury")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "treasury")))
+            .clone()
+}
 
 pub struct PayHouseTest {
     pub __base: __XlateTestCase,

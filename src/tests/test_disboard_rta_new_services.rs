@@ -2467,7 +2467,7 @@ pub fn __data_EVENT_AT() -> &'static __XlateDatetime {
     })
 }
 
-// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, title, description, fields, user_id (tests/test_disboard_rta_new_services.py:21:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, title, description (tests/test_disboard_rta_new_services.py:21:0)
 
 pub struct DicoallDetectionTest {
     pub __base: __XlateTestCase,

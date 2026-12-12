@@ -828,7 +828,12 @@ pub use crate::core::support::emojis::SUCCESS;
 
 pub use crate::core::game::jinrou::common::*;
 
-// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): URA_YAKUSHOKU (core/game/jinrou/helpers.py:20:0)
+// project import `core.game.jinrou.common` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
 
 // UNIMPLEMENTED: function `_guide_role_lookup` has unannotated parameter(s): game (core/game/jinrou/helpers.py:25:0)
 
@@ -836,19 +841,4 @@ pub use crate::core::game::jinrou::common::*;
 
 // UNIMPLEMENTED: function `_check_and_reveal_ura_yakushoku` has unannotated parameter(s): game (core/game/jinrou/helpers.py:59:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

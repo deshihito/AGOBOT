@@ -2,16 +2,10 @@
  "source": "tests/test_board_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 253,
- "full": 225,
- "partial": 19,
+ "total": 258,
+ "full": 226,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_board_ranking.py:27:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `user` has unannotated parameter(s): uid"
-  },
   {
    "src": "tests/test_board_ranking.py:52:8",
    "node": "Call",
@@ -81,10 +75,34 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_board_ranking.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_board_ranking.py:22:0",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `fresh_ranking` inferred as `PartyRanking`"
+  },
+  {
+   "src": "tests/test_board_ranking.py:27:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `user` inferred from same-module call sites/defaults: uid: i64"
+  },
+  {
+   "src": "tests/test_board_ranking.py:27:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `user` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_board_ranking.py:28:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_board_ranking.py:33:8",

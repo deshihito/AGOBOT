@@ -2034,6 +2034,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_shortcut_params.py:15:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_shortcut_params.py:21:0)
 
 // project import `core.general` resolved via crate::
@@ -2679,9 +2694,29 @@ impl EffectiveParamsTest {
 
 // UNIMPLEMENTED: class VcParamSpecConsistencyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_shortcut_params.py:152:0)
 
-// UNIMPLEMENTED: function `_message` has unannotated parameter(s): user_id (tests/test_shortcut_params.py:203:0)
+pub fn _message(user_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(55)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("トリガー")).unwrap()), ("reference".to_string(), serde_json::to_value(&(())).unwrap())])
+}
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): cogs_by_name (tests/test_shortcut_params.py:213:0)
+pub fn _cog(cogs_by_name: HashMap<String, __XlateNamespace>) -> GeneralCog {
+    let mut bot = __XlateNamespace::new(vec![
+        (
+            "user".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(999)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "get_cog".to_string(),
+            serde_json::to_value(&(|name| cogs_by_name.get(&name).cloned())).unwrap(),
+        ),
+    ]);
+    GeneralCog(bot)
+}
 
 pub struct ExecuteShortcutParamsTest {
     pub __base: __XlateTestCase,
@@ -3142,19 +3177,10 @@ impl ExecuteShortcutParamsTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

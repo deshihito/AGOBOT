@@ -2,9 +2,9 @@
  "source": "tests/test_onboarding_welcome.py",
  "from": "python",
  "to": "rust",
- "total": 304,
- "full": 253,
- "partial": 22,
+ "total": 321,
+ "full": 265,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_onboarding_welcome.py:10:0",
@@ -25,10 +25,16 @@
    "reason": "function `view_texts` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_onboarding_welcome.py:39:0",
+   "src": "tests/test_onboarding_welcome.py:42:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `find_select` has unannotated parameter(s): view"
+   "reason": "function `walk` has unannotated parameter(s): item"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:49:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `walk` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_onboarding_welcome.py:76:8",
@@ -118,7 +124,7 @@
    "src": "tests/test_onboarding_welcome.py:134:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fake_interaction` has unannotated parameter(s): guild_id, custom_id, values, admin, guild, channel"
+   "reason": "function `fake_interaction` has unannotated parameter(s): guild, channel"
   },
   {
    "src": "tests/test_onboarding_welcome.py:147:0",
@@ -217,6 +223,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:39:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `find_select` inferred from same-module call sites/defaults: view: WelcomeView"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:39:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `find_select` inferred as `Option<String>`"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:48:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_onboarding_welcome.py:73:12",

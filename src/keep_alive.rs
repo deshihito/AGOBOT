@@ -1631,24 +1631,28 @@ pub fn __global__bot() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __data__used_nonces() -> &'static HashMap<String, f64> {
-    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__used_nonces() -> &'static std::sync::Mutex<HashMap<String, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__hls_last_access() -> &'static HashMap<String, f64> {
-    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__hls_last_access() -> &'static std::sync::Mutex<HashMap<String, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__video_status() -> &'static HashMap<String, String> {
-    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__video_status() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn __data__video_errors() -> &'static HashMap<String, (f64, String)> {
-    static DATA: std::sync::OnceLock<HashMap<String, (f64, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global__video_errors() -> &'static std::sync::Mutex<HashMap<String, (f64, String)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, (f64, String)>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub const _next_nonce_cleanup: f64 = 0.0;
@@ -1751,7 +1755,10 @@ pub fn _authorized(expected_path: String) -> bool {
         __XlateLockGuard { lock: __l }
     };
     if now >= _next_nonce_cleanup {
-        for (used_nonce, expires_at) in __data__used_nonces()
+        for (used_nonce, expires_at) in __global__used_nonces()
+            .lock()
+            .unwrap()
+            .clone()
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
             .collect::<Vec<_>>()
@@ -1765,10 +1772,19 @@ pub fn _authorized(expected_path: String) -> bool {
         }
         let mut _next_nonce_cleanup = now + 10.0;
     }
-    if __data__used_nonces().contains_key(&nonce) {
+    if __global__used_nonces()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains_key(&nonce)
+    {
         return false;
     }
-    __data__used_nonces().insert(nonce, now + (_SIGNATURE_TTL_SECONDS as f64));
+    {
+        let __k = nonce;
+        let __v = now + (_SIGNATURE_TTL_SECONDS as f64);
+        __global__used_nonces().lock().unwrap().insert(__k, __v);
+    }
     drop(__lock_0);
     true
 }
@@ -1953,7 +1969,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                 );
                 // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:265:8)
                 let (mut stream_url, mut headers) = _pick_video_source(info);
-                let mut header_value = headers
+                let mut header_value = (headers
                     .as_object()
                     .unwrap()
                     .iter()
@@ -1964,8 +1980,9 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     .filter_map(|__comp_item| {
                         let (key, value) = __comp_item.clone();
                         Some(format!("{}: {}\r\n", key, __str_of(&value)))
-                    })
-                    .join("");
+                    }))
+                .collect::<Vec<_>>()
+                .join("");
                 let mut command = vec![
                     "ffmpeg".to_string(),
                     "-hide_banner".to_string(),
@@ -2061,7 +2078,11 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     __l.acquire();
                     __XlateLockGuard { lock: __l }
                 };
-                __data__video_status().insert(video_id, "ready".to_string());
+                {
+                    let __k = video_id;
+                    let __v = "ready".to_string();
+                    __global__video_status().lock().unwrap().insert(__k, __v);
+                }
                 drop(__lock_6);
                 None
             }));
@@ -2094,9 +2115,16 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                     __l.acquire();
                                     __XlateLockGuard { lock: __l }
                                 };
-                                __data__video_status().insert(video_id, "error".to_string());
-                                __data__video_errors()
-                                    .insert(video_id, (__xlate_monotonic(), detail));
+                                {
+                                    let __k = video_id;
+                                    let __v = "error".to_string();
+                                    __global__video_status().lock().unwrap().insert(__k, __v);
+                                }
+                                {
+                                    let __k = video_id;
+                                    let __v = (__xlate_monotonic(), detail);
+                                    __global__video_errors().lock().unwrap().insert(__k, __v);
+                                }
                                 drop(__lock_8);
                                 None
                             },
@@ -2170,7 +2198,10 @@ pub fn _hls_cleanup_worker() {
             .collect::<Vec<_>>()
         {
             if now
-                - __data__hls_last_access()
+                - __global__hls_last_access()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .get(&vid)
                     .cloned()
                     .unwrap_or(((0) as f64))
@@ -2186,20 +2217,18 @@ pub fn _hls_cleanup_worker() {
                 .unwrap()
                 .shift_remove(&vid)
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
-            __data__video_status()
-                .remove(&vid)
-                .map(|__v| Some(__v))
-                .unwrap_or({
-                    let _ = (());
-                    None
-                });
-            __data__video_errors()
-                .remove(&vid)
-                .map(|__v| Some(__v))
-                .unwrap_or({
-                    let _ = (());
-                    None
-                });
+            {
+                let __ga0 = vid;
+                let __ga1 = ();
+                let mut __g = __global__video_status().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
+            {
+                let __ga0 = vid;
+                let __ga1 = ();
+                let mut __g = __global__video_errors().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
         }
         drop(__lock_9);
         if _HLS_CACHE_DIR.exists() {

@@ -2128,7 +2128,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.general.commentgacha.cog` has unresolved symbol(s): CommentGachaCog (tests/test_commentgacha.py:17:0)
 
-// UNIMPLEMENTED: function `make_author` has unannotated parameter(s): name, bot, user_id (tests/test_commentgacha.py:20:0)
+// UNIMPLEMENTED: function `make_author` has unannotated parameter(s): bot (tests/test_commentgacha.py:20:0)
 
 #[derive(Debug)]
 pub struct FakeWebhook {
@@ -2144,7 +2144,7 @@ impl FakeWebhook {
 
 // UNIMPLEMENTED: class FakeChannel: field `_messages` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:34:0)
 
-// UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): msg_id, content, author, webhook_id, attachments, mentions, role_mentions (tests/test_commentgacha.py:73:0)
+// UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): webhook_id, attachments (tests/test_commentgacha.py:73:0)
 
 pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -2458,8 +2458,8 @@ impl CommentGachaCogTest {
         let mut channel = FakeChannel::new(
             vec![hist_message(
                 7,
-                "昔の名言",
-                make_author("名言の主", false, 7),
+                "昔の名言".to_string(),
+                Some(make_author("名言の主".to_string(), false, 7)),
                 (),
                 (),
                 (),
@@ -2493,7 +2493,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_trigger_phrase_inside_longer_message_also_fires(&mut self) {
         let mut channel = FakeChannel::new(
-            vec![hist_message(7, "掘り起こし", (), (), (), (), ())],
+            vec![hist_message(
+                7,
+                "掘り起こし".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             100,
@@ -2512,7 +2520,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_bot_fixer_blocked_guild_does_not_repost(&mut self) {
         let mut channel = FakeChannel::new(
-            vec![hist_message(7, "昔の名言", (), (), (), (), ())],
+            vec![hist_message(
+                7,
+                "昔の名言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             100,
@@ -2528,7 +2544,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_no_trigger_no_repost(&mut self) {
         let mut channel = FakeChannel::new(
-            vec![hist_message(7, "昔の名言", (), (), (), (), ())],
+            vec![hist_message(
+                7,
+                "昔の名言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             100,
@@ -2547,7 +2571,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_bot_author_and_dm_are_ignored(&mut self) {
         let mut channel = FakeChannel::new(
-            vec![hist_message(7, "昔の名言", (), (), (), (), ())],
+            vec![hist_message(
+                7,
+                "昔の名言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             100,
@@ -2575,8 +2607,16 @@ impl CommentGachaCogTest {
     pub async fn test_trigger_calls_are_not_candidates(&mut self) {
         let mut channel = FakeChannel::new(
             vec![
-                hist_message(9, "前のコメントガチャして", (), (), (), (), ()),
-                hist_message(8, "コメントガチャ", (), (), (), (), ()),
+                hist_message(
+                    9,
+                    "前のコメントガチャして".to_string(),
+                    { None },
+                    (),
+                    (),
+                    (),
+                    (),
+                ),
+                hist_message(8, "コメントガチャ".to_string(), { None }, (), (), (), ()),
             ],
             true,
             true,
@@ -2596,7 +2636,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_cooldown_is_one_second(&mut self) {
         let mut channel = FakeChannel::new(
-            vec![hist_message(7, "昔の名言", (), (), (), (), ())],
+            vec![hist_message(
+                7,
+                "昔の名言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             100,
@@ -2637,7 +2685,7 @@ impl CommentGachaCogTest {
         );
     }
     pub async fn test_repost_neutralizes_mentions(&mut self) {
-        let mut mentioned_user = make_author("タロウ", false, 42);
+        let mut mentioned_user = make_author("タロウ".to_string(), false, 42);
         let mut role = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(55)).unwrap()),
             (
@@ -2648,8 +2696,8 @@ impl CommentGachaCogTest {
         let mut channel = FakeChannel::new(
             vec![hist_message(
                 700,
-                "<@42> @everyone <@&55> <#777> 見て",
-                (),
+                ("<@42> @everyone <@&55> <#777> 見て").to_string(),
+                { None },
                 (),
                 (),
                 vec![mentioned_user],
@@ -2683,7 +2731,15 @@ impl CommentGachaCogTest {
     pub async fn test_channel_mention_targets_other_channel(&mut self) {
         let mut here = FakeChannel::new(vec![], true, true, 100, "general");
         let mut there = FakeChannel::new(
-            vec![hist_message(700, "雑談の名発言", (), (), (), (), ())],
+            vec![hist_message(
+                700,
+                "雑談の名発言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             200,
@@ -2707,7 +2763,15 @@ impl CommentGachaCogTest {
     pub async fn test_trailing_channel_name_targets_other_channel(&mut self) {
         let mut here = FakeChannel::new(vec![], true, true, 100, "general");
         let mut there = FakeChannel::new(
-            vec![hist_message(700, "雑談の名発言", (), (), (), (), ())],
+            vec![hist_message(
+                700,
+                "雑談の名発言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             200,
@@ -2729,7 +2793,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_unknown_channel_name_does_nothing(&mut self) {
         let mut here = FakeChannel::new(
-            vec![hist_message(700, "ここの発言", (), (), (), (), ())],
+            vec![hist_message(
+                700,
+                "ここの発言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             true,
             true,
             100,
@@ -2749,7 +2821,15 @@ impl CommentGachaCogTest {
     }
     pub async fn test_without_webhook_permission_no_repost(&mut self) {
         let mut channel = FakeChannel::new(
-            vec![hist_message(7, "昔の名言", (), (), (), (), ())],
+            vec![hist_message(
+                7,
+                "昔の名言".to_string(),
+                { None },
+                (),
+                (),
+                (),
+                (),
+            )],
             false,
             true,
             100,
@@ -2770,9 +2850,9 @@ impl CommentGachaCogTest {
     pub async fn test_draw_picks_candidate_after_random_pivot(&mut self) {
         let mut channel = FakeChannel::new(
             vec![
-                hist_message(300, "最新の発言", (), (), (), (), ()),
-                hist_message(200, "真ん中の発言", (), (), (), (), ()),
-                hist_message(100, "最古の発言", (), (), (), (), ()),
+                hist_message(300, "最新の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(200, "真ん中の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ()),
             ],
             true,
             true,
@@ -2788,9 +2868,17 @@ impl CommentGachaCogTest {
     pub async fn test_draw_skips_ineligible_messages_after_pivot(&mut self) {
         let mut channel = FakeChannel::new(
             vec![
-                hist_message(300, "対象の発言", (), (), (), (), ()),
-                hist_message(200, "ボット", make_author("bot", true, 10), (), (), (), ()),
-                hist_message(100, "最古の発言", (), (), (), (), ()),
+                hist_message(300, "対象の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(
+                    200,
+                    "ボット".to_string(),
+                    Some(make_author("bot".to_string(), true, 10)),
+                    (),
+                    (),
+                    (),
+                    (),
+                ),
+                hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ()),
             ],
             true,
             true,
@@ -2805,9 +2893,9 @@ impl CommentGachaCogTest {
     pub async fn test_draw_uses_no_oldest_fetch_on_fast_path(&mut self) {
         let mut channel = FakeChannel::new(
             vec![
-                hist_message(300, "最新の発言", (), (), (), (), ()),
-                hist_message(200, "真ん中の発言", (), (), (), (), ()),
-                hist_message(100, "最古の発言", (), (), (), (), ()),
+                hist_message(300, "最新の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(200, "真ん中の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ()),
             ],
             true,
             true,
@@ -2836,9 +2924,9 @@ impl CommentGachaCogTest {
     pub async fn test_draw_falls_back_to_fetching_latest_without_cache(&mut self) {
         let mut channel = FakeChannel::new(
             vec![
-                hist_message(300, "最新の発言", (), (), (), (), ()),
-                hist_message(200, "真ん中の発言", (), (), (), (), ()),
-                hist_message(100, "最古の発言", (), (), (), (), ()),
+                hist_message(300, "最新の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(200, "真ん中の発言".to_string(), { None }, (), (), (), ()),
+                hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ()),
             ],
             true,
             true,
@@ -2855,8 +2943,24 @@ impl CommentGachaCogTest {
     pub async fn test_draw_returns_none_without_candidates(&mut self) {
         let mut channel = FakeChannel::new(
             vec![
-                hist_message(200, "ボット2", make_author("bot", true, 10), (), (), (), ()),
-                hist_message(100, "ボット1", make_author("bot", true, 10), (), (), (), ()),
+                hist_message(
+                    200,
+                    "ボット2".to_string(),
+                    Some(make_author("bot".to_string(), true, 10)),
+                    (),
+                    (),
+                    (),
+                    (),
+                ),
+                hist_message(
+                    100,
+                    "ボット1".to_string(),
+                    Some(make_author("bot".to_string(), true, 10)),
+                    (),
+                    (),
+                    (),
+                    (),
+                ),
             ],
             true,
             true,

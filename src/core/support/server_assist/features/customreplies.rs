@@ -3773,13 +3773,30 @@ pub const MAX_REPLIES: i64 = 25;
 
 pub const COOLDOWN_SECONDS: i64 = 3;
 
-pub fn __data__last_sent() -> &'static HashMap<String, f64> {
-    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "カスタム返信".to_string(),
+            "言葉に反応して、Botが返信・リアクション・ロール付与をします。".to_string(),
+            140,
+            "core.support.server_assist.features.customreplies".to_string(),
+        )
+    })
+}
+
+pub fn __global__last_sent() -> &'static std::sync::Mutex<HashMap<String, f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn reset_cache() {
-    __data__last_sent().clear();
+    {
+        let mut __g = __global__last_sent().lock().unwrap();
+        __g.clear()
+    };
 }
 
 pub fn _normalize(raw: &Value) -> Option<Value> {
@@ -4056,7 +4073,10 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
         .get("get_role")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    let mut role = if callable(get_role) {
+    let mut role = if {
+        let _ = &get_role;
+        false
+    } {
         get_role(role_id)
     } else {
         ()
@@ -4145,7 +4165,10 @@ pub async fn _add_reaction(message: &Value, reaction: &Value) {
         .get("add_reaction")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if !(callable(add_reaction)) {
+    if !({
+        let _ = &add_reaction;
+        false
+    }) {
         return;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/customreplies.py:190:4)
@@ -4219,10 +4242,23 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64();
-    if now - __data__last_sent().get(&key).cloned().unwrap_or(0.0) < (COOLDOWN_SECONDS as f64) {
+    if now
+        - __global__last_sent()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&key)
+            .cloned()
+            .unwrap_or(0.0)
+        < (COOLDOWN_SECONDS as f64)
+    {
         return;
     }
-    __data__last_sent().insert(key, now);
+    {
+        let __k = key;
+        let __v = now;
+        __global__last_sent().lock().unwrap().insert(__k, __v);
+    }
     let mut response = format_template(
         choose_response(__str_of(&(reply["response"]))),
         author,
@@ -5667,25 +5703,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> CustomReplySettingsView {
     CustomReplySettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "カスタム返信".to_string(),
-            "言葉に反応して、Botが返信・リアクション・ロール付与をします。".to_string(),
-            140,
-            "core.support.server_assist.features.customreplies".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

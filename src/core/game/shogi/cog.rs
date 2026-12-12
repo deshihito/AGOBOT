@@ -1,16 +1,12 @@
 //! /game の将棋（2人対戦、セレクト・座標入力、手駒・二歩対応）。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
-}
-fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
-    v.get(k)
-        .and_then(|x| x.as_str())
-        .map(|s| s.to_string())
-        .unwrap_or_else(|| default.to_string())
 }
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -3997,7 +3993,7 @@ impl std::fmt::Display for __XlateInteraction {
 // import pathlib (mapped)
 
 pub use crate::core::paths::asset_path;
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT (core/game/shogi/cog.py:8:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): REPO_ROOT (core/game/shogi/cog.py:8:0)
 
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
@@ -4018,9 +4014,10 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 
 // PIL import (subset mapped)
 
+pub use crate::core::game::shogi::shogi_engine::Color;
 pub use crate::core::game::shogi::shogi_engine::Piece;
+pub use crate::core::game::shogi::shogi_engine::PieceType;
 pub use crate::core::game::shogi::shogi_engine::ShogiGame;
-// UNIMPLEMENTED: project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType (core/game/shogi/cog.py:19:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -4029,7 +4026,48 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const GAME_ID: &str = "shogi";
 
-// UNIMPLEMENTED: function `record_win` has unannotated parameter(s): s, winner (core/game/shogi/cog.py:27:0)
+pub async fn record_win(s: ShogiSession, winner: &Value) -> String {
+    if s.mode.as_str() == "cpu" || winner.is_none() {
+        return "".to_string();
+    }
+    (crate::core::game::hub::party_ranking::shared().record_win(
+        s.guild_id,
+        winner.id,
+        GAME_ID.to_string(),
+    ))
+    .await;
+    let mut loser = s
+        .players
+        .as_object()
+        .unwrap()
+        .values()
+        .cloned()
+        .collect::<Vec<serde_json::Value>>()
+        .iter()
+        .cloned()
+        .filter(|m| {
+            m.is_some()
+                && m.get("id")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap())
+                    != winner.id
+        })
+        .map(|m| m)
+        .iter()
+        .cloned()
+        .next()
+        .unwrap_or(());
+    if loser.is_none() {
+        return "".to_string();
+    }
+    let mut result = crate::core::game::hub::elo::record_match_safely(
+        s.guild_id,
+        GAME_ID.to_string(),
+        winner.id,
+        loser.id,
+    );
+    crate::core::game::hub::elo::format_match_line(winner, loser, result)
+}
 
 pub const COLOR: i64 = 9127187;
 
@@ -4062,47 +4100,19 @@ pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
 // UNIMPLEMENTED: function `make_labels` has unannotated parameter(s): positions (core/game/shogi/cog.py:59:0)
 
-pub fn __data_SHOGI_VALUES() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+pub fn __data_SHOGI_VALUES() -> &'static HashMap<PieceType, i64> {
+    static DATA: std::sync::OnceLock<HashMap<PieceType, i64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        serde_json::Value::Object(
-            vec![
-                (
-                    (PieceType.PAWN).to_string(),
-                    serde_json::to_value(&(100)).unwrap(),
-                ),
-                (
-                    (PieceType.LANCE).to_string(),
-                    serde_json::to_value(&(300)).unwrap(),
-                ),
-                (
-                    (PieceType.KNIGHT).to_string(),
-                    serde_json::to_value(&(350)).unwrap(),
-                ),
-                (
-                    (PieceType.SILVER).to_string(),
-                    serde_json::to_value(&(500)).unwrap(),
-                ),
-                (
-                    (PieceType.GOLD).to_string(),
-                    serde_json::to_value(&(600)).unwrap(),
-                ),
-                (
-                    (PieceType.BISHOP).to_string(),
-                    serde_json::to_value(&(800)).unwrap(),
-                ),
-                (
-                    (PieceType.ROOK).to_string(),
-                    serde_json::to_value(&(1000)).unwrap(),
-                ),
-                (
-                    (PieceType.KING).to_string(),
-                    serde_json::to_value(&(20000)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
+        HashMap::from([
+            (PieceType::PAWN, 100),
+            (PieceType::LANCE, 300),
+            (PieceType::KNIGHT, 350),
+            (PieceType::SILVER, 500),
+            (PieceType::GOLD, 600),
+            (PieceType::BISHOP, 800),
+            (PieceType::ROOK, 1000),
+            (PieceType::KING, 20000),
+        ])
     })
 }
 
@@ -4218,79 +4228,32 @@ pub fn _draw_piece(text: String, red: bool) -> __XlateImage {
     todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)")
 }
 
-pub fn __data__PIECE_TEXT() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+pub fn __data__PIECE_TEXT() -> &'static HashMap<PieceType, String> {
+    static DATA: std::sync::OnceLock<HashMap<PieceType, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        serde_json::Value::Object(
-            vec![
-                (
-                    (PieceType.ROOK).to_string(),
-                    serde_json::to_value(&("飛")).unwrap(),
-                ),
-                (
-                    (PieceType.BISHOP).to_string(),
-                    serde_json::to_value(&("角")).unwrap(),
-                ),
-                (
-                    (PieceType.GOLD).to_string(),
-                    serde_json::to_value(&("金")).unwrap(),
-                ),
-                (
-                    (PieceType.SILVER).to_string(),
-                    serde_json::to_value(&("銀")).unwrap(),
-                ),
-                (
-                    (PieceType.KNIGHT).to_string(),
-                    serde_json::to_value(&("桂")).unwrap(),
-                ),
-                (
-                    (PieceType.LANCE).to_string(),
-                    serde_json::to_value(&("香")).unwrap(),
-                ),
-                (
-                    (PieceType.PAWN).to_string(),
-                    serde_json::to_value(&("歩")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
+        HashMap::from([
+            (PieceType::ROOK, "飛".to_string()),
+            (PieceType::BISHOP, "角".to_string()),
+            (PieceType::GOLD, "金".to_string()),
+            (PieceType::SILVER, "銀".to_string()),
+            (PieceType::KNIGHT, "桂".to_string()),
+            (PieceType::LANCE, "香".to_string()),
+            (PieceType::PAWN, "歩".to_string()),
+        ])
     })
 }
 
-pub fn __data__PIECE_TEXT_PROMOTED() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+pub fn __data__PIECE_TEXT_PROMOTED() -> &'static HashMap<PieceType, String> {
+    static DATA: std::sync::OnceLock<HashMap<PieceType, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        serde_json::Value::Object(
-            vec![
-                (
-                    (PieceType.ROOK).to_string(),
-                    serde_json::to_value(&("龍")).unwrap(),
-                ),
-                (
-                    (PieceType.BISHOP).to_string(),
-                    serde_json::to_value(&("馬")).unwrap(),
-                ),
-                (
-                    (PieceType.SILVER).to_string(),
-                    serde_json::to_value(&("成銀")).unwrap(),
-                ),
-                (
-                    (PieceType.KNIGHT).to_string(),
-                    serde_json::to_value(&("成桂")).unwrap(),
-                ),
-                (
-                    (PieceType.LANCE).to_string(),
-                    serde_json::to_value(&("成香")).unwrap(),
-                ),
-                (
-                    (PieceType.PAWN).to_string(),
-                    serde_json::to_value(&("と金")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
+        HashMap::from([
+            (PieceType::ROOK, "龍".to_string()),
+            (PieceType::BISHOP, "馬".to_string()),
+            (PieceType::SILVER, "成銀".to_string()),
+            (PieceType::KNIGHT, "成桂".to_string()),
+            (PieceType::LANCE, "成香".to_string()),
+            (PieceType::PAWN, "と金".to_string()),
+        ])
     })
 }
 
@@ -4313,18 +4276,19 @@ impl ShogiRenderer {
         __this
     }
     pub fn _piece_img(&mut self, piece: Piece) -> __XlateImage {
-        let mut is_gote = piece.color == Color.GOTE;
-        if piece.r#type == PieceType.KING {
+        let mut is_gote = piece.color == Color::GOTE;
+        if piece.r#type == PieceType::KING {
             let mut text = if is_gote { "玉" } else { "王" };
-        } else if piece.promoted && __data__PIECE_TEXT_PROMOTED().get(&piece.r#type).is_some() {
-            let mut text = (__data__PIECE_TEXT_PROMOTED())
-                .get((piece.r#type) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
+        } else if piece.promoted && __data__PIECE_TEXT_PROMOTED().contains_key(&piece.r#type) {
+            let mut text = __data__PIECE_TEXT_PROMOTED()
+                .get(&piece.r#type)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", piece.r#type)))
                 .clone();
         } else {
-            let mut text = __get_str(&__data__PIECE_TEXT(), piece.r#type, "");
+            let mut text = __data__PIECE_TEXT()
+                .get(&piece.r#type)
+                .cloned()
+                .unwrap_or("".to_string());
         }
         let mut red = piece.promoted && is_gote;
         let mut ck = (text, red, is_gote);
@@ -4569,20 +4533,20 @@ impl Shogi {
     // UNIMPLEMENTED: function `_begin_promote_choice` has unannotated parameter(s): s, channel, from_pos, to_pos (core/game/shogi/cog.py:540:4)
     // UNIMPLEMENTED: function `handle_promote_choice` has unannotated parameter(s): interaction, s, promote (core/game/shogi/cog.py:550:4)
     // UNIMPLEMENTED: function `_redraw_page` has unannotated parameter(s): interaction, s, items, page (core/game/shogi/cog.py:572:4)
-    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, s, labels, label, page (core/game/shogi/cog.py:587:4)
+    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, s, labels, label (core/game/shogi/cog.py:587:4)
     // UNIMPLEMENTED: function `handle_coordinate_input` has unannotated parameter(s): interaction, s, text (core/game/shogi/cog.py:641:4)
     // UNIMPLEMENTED: function `handle_hand` has unannotated parameter(s): interaction, s (core/game/shogi/cog.py:670:4)
     // UNIMPLEMENTED: function `handle_cancel` has unannotated parameter(s): interaction, s (core/game/shogi/cog.py:681:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty (core/game/shogi/cog.py:693:4)
-    // UNIMPLEMENTED: function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected, page (core/game/shogi/cog.py:734:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/shogi/cog.py:693:4)
+    // UNIMPLEMENTED: function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected (core/game/shogi/cog.py:734:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/game/shogi/cog.py:762:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/shogi/cog.py:778:4)
     pub fn _save_snapshot(&self, s: ShogiSession) {
         if s.phase.as_str() != "playing" {
             return;
         }
-        let mut sente = __get(&s.players, Color.SENTE);
-        let mut gote = __get(&s.players, Color.GOTE);
+        let mut sente = __get(&s.players, Color::SENTE);
+        let mut gote = __get(&s.players, Color::GOTE);
         let mut state = serde_json::Value::Object(
             vec![
                 (

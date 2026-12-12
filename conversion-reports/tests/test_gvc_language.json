@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 196,
- "full": 165,
- "partial": 20,
+ "total": 189,
+ "full": 154,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_gvc_language.py:37:4",
@@ -64,7 +64,7 @@
    "src": "tests/test_gvc_language.py:235:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `collect_texts` has unannotated parameter(s): item, out"
+   "reason": "function `collect_texts` has unannotated parameter(s): item"
   },
   {
    "src": "tests/test_gvc_language.py:243:0",
@@ -103,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_language.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_gvc_language.py:33:0",

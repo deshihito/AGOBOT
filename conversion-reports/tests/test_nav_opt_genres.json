@@ -76,7 +76,7 @@
    "src": "tests/test_nav_opt_genres.py:60:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
   },
   {
    "src": "tests/test_nav_opt_genres.py:62:16",

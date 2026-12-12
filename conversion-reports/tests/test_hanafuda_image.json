@@ -40,7 +40,7 @@
    "src": "tests/test_hanafuda_image.py:36:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `by_tag` has unannotated parameter(s): tag"
+   "reason": "return type of `by_tag` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_hanafuda_image.py:45:12",

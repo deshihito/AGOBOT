@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 871,
- "full": 715,
- "partial": 78,
+ "full": 714,
+ "partial": 79,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -58,7 +58,7 @@
    "src": "tests/test_sokunuke_rta_improvements.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `use_store` has unannotated parameter(s): case, store"
+   "reason": "function `use_store` has unannotated parameter(s): case"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:107:15",
@@ -505,6 +505,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:35:0",

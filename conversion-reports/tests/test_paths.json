@@ -2,8 +2,8 @@
  "source": "tests/test_paths.py",
  "from": "python",
  "to": "rust",
- "total": 182,
- "full": 151,
+ "total": 178,
+ "full": 147,
  "partial": 19,
  "unsupported": [
   {

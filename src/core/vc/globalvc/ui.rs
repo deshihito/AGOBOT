@@ -2481,13 +2481,18 @@ pub use crate::core::vc::globalvc::common::*;
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
 pub use crate::core::vc::globalvc::rooms::_room_user_count;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS (core/vc/globalvc/ui.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS (core/vc/globalvc/ui.py:31:0)
 
 pub use crate::core::vc::globalvc::lang::effective_filter_lang;
 pub use crate::core::vc::globalvc::lang::locale_label;
 pub use crate::core::vc::globalvc::lang::room_visible;
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS (core/vc/globalvc/ui.py:33:0)
+// project import `core.vc.globalvc.textlink` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
 
 #[derive(Clone)]
 pub struct _RoomJoinButton {
@@ -2637,7 +2642,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

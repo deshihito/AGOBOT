@@ -759,9 +759,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.support")))
 }
 
-pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
-    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::new())
+pub fn __global_FAILED_FEATURES() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 // project import `core.support` resolved via crate::
@@ -785,7 +786,7 @@ pub use crate::core::support::clear::cog::MAX_CLEAR;
 pub use crate::core::support::terminal::cog::TerminalCog;
 pub use crate::core::support::terminal::cog::TerminalModal;
 pub use crate::core::support::terminal::cog::TerminalView;
-// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, guild_list_messages (cogs/support.py:83:0)
+// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): TARGET_DIR, run_interactive_terminal, guild_list_messages (cogs/support.py:83:0)
 
 pub const RECOVERY_WAIT_SECONDS: f64 = 1.5;
 
@@ -796,12 +797,15 @@ pub use crate::core::support::entry::*;
 // UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (cogs/support.py:119:0)
 
 pub use crate::core::help::help::command_catalog::permission_label;
+pub use crate::core::support::errorhandler::cog::_cog_overrides;
 pub use crate::core::support::errorhandler::cog::_with_usage;
 pub use crate::core::support::errorhandler::cog::classify;
 pub use crate::core::support::errorhandler::cog::new_error_id;
+pub use crate::core::support::errorhandler::cog::prefix_has_local_handler;
+pub use crate::core::support::errorhandler::cog::prefix_usage;
 pub use crate::core::support::errorhandler::cog::unexpected_message;
 pub use crate::core::support::errorhandler::cog::ErrorHandler;
-// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler (cogs/support.py:124:0)
+// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, app_has_local_handler (cogs/support.py:124:0)
 
 pub use crate::core::support::emojis::CROCK;
 // UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog (cogs/support.py:141:0)
@@ -814,7 +818,6 @@ pub use crate::core::support::localization::cog::_PATCHED;
 
 pub use crate::core::support::log_viewer::cog::is_log_allowed;
 pub use crate::core::support::log_viewer::cog::LogViewer;
-// UNIMPLEMENTED: project import `core.support.log_viewer.cog` has unresolved symbol(s): VALID_LEVELS (cogs/support.py:158:0)
 
 pub use crate::core::support::muted::cog::NAMESPACE;
 // UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): parse_guild, Muted (cogs/support.py:167:0)
@@ -833,12 +836,12 @@ pub use crate::core::support::ngword::cog::MODES;
 pub use crate::core::support::ngword::cog::NG_WORDS;
 pub use crate::core::support::ngword::cog::RECRUIT_SECONDS;
 pub use crate::core::support::ngword::cog::TIME_CHOICES;
-// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, PlayPanel, PlayView (cogs/support.py:172:0)
+// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayPanel, PlayView (cogs/support.py:172:0)
 
 pub use crate::core::support::panel_recovery::cog::PanelRecoveryCog;
 pub use crate::core::support::panel_recovery::cog::CUSTOM_ID_PREFIX;
 pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
-// UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): KNOWN_ROOTS, build_panel (cogs/support.py:197:0)
+// UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): build_panel (cogs/support.py:197:0)
 
 // UNIMPLEMENTED: project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets (cogs/support.py:208:0)
 
@@ -860,7 +863,7 @@ pub use crate::core::support::server_setup::cog::ONBOARDING_SECTION;
 pub use crate::core::support::server_setup::cog::SITE_URL;
 pub use crate::core::support::server_setup::cog::SUPPORT_SERVER_URL;
 pub use crate::core::support::server_setup::cog::WELCOME_VERSION;
-// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, _missing, check_permissions, check_onboarding_permissions (cogs/support.py:234:0)
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, _missing, check_permissions, check_onboarding_permissions (cogs/support.py:234:0)
 
 pub use crate::core::support::stat::cog::SystemInfoCog;
 
@@ -870,7 +873,7 @@ pub use crate::core::support::status_updater::cog::STATUS_MODE;
 pub use crate::core::support::status_updater::cog::STATUS_SOURCE;
 pub use crate::core::support::status_updater::cog::TEXT_TEMPLATE;
 pub use crate::core::support::status_updater::cog::UPDATE_MINUTES;
-// UNIMPLEMENTED: project import `core.support.status_updater.cog` has unresolved symbol(s): TARGET_GUILD_ID, _ACTIVITY_TYPES, StatusUpdater (cogs/support.py:265:0)
+// UNIMPLEMENTED: project import `core.support.status_updater.cog` has unresolved symbol(s): StatusUpdater (cogs/support.py:265:0)
 
 pub use crate::core::support::ticket::cog::_int_list;
 pub use crate::core::support::ticket::cog::_normalize_assignments;
@@ -898,7 +901,7 @@ pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
 pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
 pub use crate::core::support::ticket::cog::TICKET_SECTION;
 pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
-// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, get_ticket_settings (cogs/support.py:280:0)
+// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): get_ticket_settings (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;

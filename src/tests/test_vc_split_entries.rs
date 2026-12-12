@@ -2074,6 +2074,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_vc_split_entries.py:18:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_vc_split_entries.py:24:0)
 
 pub use crate::core::vc::common::GVC_ROOM_FORMS;
@@ -2342,7 +2357,7 @@ impl _FakeInteraction {
     }
 }
 
-// UNIMPLEMENTED: function `_hub` has unannotated parameter(s): cogs (tests/test_vc_split_entries.py:115:0)
+// UNIMPLEMENTED: return type of `_hub` cannot be determined uniquely from its return statements (tests/test_vc_split_entries.py:115:0)
 
 pub fn _fake_music_cog() -> __XlateNamespace {
     __XlateNamespace::new(vec![("_playlist_library_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_spatial_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_autoplay_panel_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_queue_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_files_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_search_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_panel_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
@@ -2804,9 +2819,9 @@ impl ImplLandingTest {
         use crate::core::vc::globalvc::manage::ManageMixin;
         // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView (tests/test_vc_split_entries.py:240:8)
         // UNIMPLEMENTED: class _Cog: inheritance from ManageMixin is not supported in v1 (tests/test_vc_split_entries.py:242:8)
-        rooms_mod.ROOMS.insert(
-            "split-room".to_string(),
-            crate::core::vc::globalvc::rooms::RoomConfig::new(
+        {
+            let __k = "split-room".to_string();
+            let __v = crate::core::vc::globalvc::rooms::RoomConfig::new(
                 "split-room".to_string(),
                 42,
                 1,
@@ -2823,8 +2838,12 @@ impl ImplLandingTest {
                 false,
                 false,
                 "".to_string(),
-            ),
-        );
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_vc_split_entries.py:247:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((responder.sent).len() as i64) as i128),
@@ -2960,19 +2979,10 @@ impl MusicPanelSpatialButtonTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

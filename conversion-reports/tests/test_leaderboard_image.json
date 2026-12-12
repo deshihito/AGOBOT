@@ -2,9 +2,9 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 362,
- "full": 306,
- "partial": 12,
+ "total": 367,
+ "full": 307,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_leaderboard_image.py:11:0",
@@ -13,10 +13,10 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_leaderboard_image.py:18:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_rows` has unannotated parameter(s): n"
+   "src": "tests/test_leaderboard_image.py:19:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_leaderboard_image.py:31:14",
@@ -289,6 +289,24 @@
    "node": "Import",
    "rule": "py-pil",
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:18:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_rows` inferred from same-module call sites/defaults: n: i64"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:18:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_rows` inferred as `Vec<BoardRow>`"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:19:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_leaderboard_image.py:135:19",

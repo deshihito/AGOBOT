@@ -252,6 +252,11 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_karaoke")))
+}
+
 pub const DISCORD_SAMPLE_RATE: i64 = 48000;
 
 pub const VOSK_SAMPLE_RATE: i64 = 16000;
@@ -323,7 +328,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_karaoke"));
         let mut we = _partial(_shared_we);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

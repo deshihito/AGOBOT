@@ -899,19 +899,25 @@ impl PartyRanking {
     }
 }
 
-pub fn __data_REGISTERED_GAMES() -> &'static HashSet<Value> {
-    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::new())
+pub fn __global_REGISTERED_GAMES() -> &'static std::sync::Mutex<HashSet<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
 pub fn register(game: String) {
     {
-        __data_REGISTERED_GAMES().insert(serde_json::to_value(&(game)).unwrap());
+        let __ga0 = serde_json::to_value(&(game)).unwrap();
+        let mut __g = __global_REGISTERED_GAMES().lock().unwrap();
+        __g.add(__ga0)
     };
 }
 
 pub fn is_ranked(game: String) -> bool {
-    __data_REGISTERED_GAMES().contains(&game)
+    __global_REGISTERED_GAMES()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains(&game)
 }
 
 pub fn __global__shared() -> &'static std::sync::Mutex<()> {

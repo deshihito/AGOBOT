@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/textlink.py",
  "from": "python",
  "to": "rust",
- "total": 116,
- "full": 82,
- "partial": 19,
+ "total": 114,
+ "full": 79,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/globalvc/textlink.py:2:0",
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/globalvc/textlink.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS"
   },
   {
    "src": "core/vc/globalvc/textlink.py:38:4",
@@ -161,8 +155,8 @@
   {
    "src": "core/vc/globalvc/textlink.py:41:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOM_TEXT_LINKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/vc/globalvc/textlink.py:41:45",
@@ -173,8 +167,8 @@
   {
    "src": "core/vc/globalvc/textlink.py:44:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `CHANNEL_TO_ROOM` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/vc/globalvc/textlink.py:44:34",

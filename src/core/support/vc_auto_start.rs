@@ -8,7 +8,7 @@ pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
-// UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): AUTO_START_FEATURES, get_vc_auto_start_settings (core/support/vc_auto_start.py:7:0)
+// UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings (core/support/vc_auto_start.py:7:0)
 
 // UNIMPLEMENTED: class VcAutoStartToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/vc_auto_start.py:14:0)
 

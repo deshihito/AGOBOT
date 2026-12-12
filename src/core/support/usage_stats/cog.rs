@@ -1426,11 +1426,16 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/usage_stats/cog.py:24:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/usage_stats/cog.py:26:0)
+// project import `cogs.support` resolved via crate::
 
 // project import `core.general` resolved via crate::
 
 // project import `core.support.usage_stats` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.usage_stats.cog"))
+}
 
 pub fn _action_label(action_id: String) -> Option<String> {
     let mut spec =
@@ -1623,7 +1628,7 @@ impl UsageStatsCog {
     }
     // UNIMPLEMENTED: function `on_interaction` has unannotated parameter(s): interaction (core/support/usage_stats/cog.py:84:4)
     pub async fn usage_stats(&self, ctx: __XlateContext, action: String) {
-        if !ALLOWED_USER_IDS.contains(
+        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(
             &todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id,
         ) {
             return;
@@ -1672,9 +1677,11 @@ impl UsageStatsCog {
             .iter()
             .cloned()
             .sum::<i64>();
-        let mut today = __XlateDatetime::now(Some(usage_stats.JST))
-            .date()
-            .isoformat();
+        let mut today = __XlateDatetime::now(Some(
+            crate::core::support::usage_stats::usage_stats::__data_JST(),
+        ))
+        .date()
+        .isoformat();
         let mut today_bucket = {
             let __v = (__get(
                 &{
@@ -1715,7 +1722,12 @@ impl UsageStatsCog {
             None,
             None,
             Some(__XlateColor::blue().value),
-            Some(__XlateDatetime::now(Some(usage_stats.JST)).isoformat()),
+            Some(
+                __XlateDatetime::now(Some(
+                    crate::core::support::usage_stats::usage_stats::__data_JST(),
+                ))
+                .isoformat(),
+            ),
         );
         embed.add_field("概要".to_string(), format!("**集計期間:** {} 〜 {}\n**リクエスト総数:** {} 件（コマンド呼び出し {} 件 + アクション実行 {} 件）\n**本日:** {} 件（コマンド {} 件 + アクション {} 件）", _started_date(__get_str(&data, "started_at", "")), today, total_commands + total_actions, total_commands, total_actions, today_commands + today_actions, today_commands, today_actions), false);
         let mut guild_field = (self._guild_growth_field()).await;
@@ -1756,19 +1768,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.usage_stats.cog");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

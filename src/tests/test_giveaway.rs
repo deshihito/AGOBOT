@@ -3084,11 +3084,26 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_giveaway.py:10:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `game_fakes` resolved via crate::
 
 // project import `core.game.giveaway.cog` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (tests/test_giveaway.py:19:0)
+// project import `cogs.general` resolved via crate::
 
 pub use crate::core::support::storage::KVStore;
 
@@ -3119,7 +3134,37 @@ impl FakeWallet {
     }
 }
 
-// UNIMPLEMENTED: function `member` has unannotated parameter(s): uid, roles, manage (tests/test_giveaway.py:39:0)
+pub fn member(uid: i64, roles: Vec<i64>, manage: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
+        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+        (
+            "roles".to_string(),
+            serde_json::to_value(
+                &(roles
+                    .iter()
+                    .map(|r| {
+                        __XlateNamespace::new(vec![(
+                            "id".to_string(),
+                            serde_json::to_value(&(*r)).unwrap(),
+                        )])
+                    })
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        ),
+        (
+            "guild_permissions".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "manage_guild".to_string(),
+                    serde_json::to_value(&(manage)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+    ])
+}
 
 pub struct Base {
     pub __base: __XlateTestCase,
@@ -3315,17 +3360,8 @@ impl Base {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         for p in {
-            let __t = ((ROOT, ROOT.join("tests")));
+            let __t = ((__data_ROOT(), __data_ROOT().join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {

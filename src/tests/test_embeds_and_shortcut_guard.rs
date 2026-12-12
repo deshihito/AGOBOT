@@ -2192,7 +2192,11 @@ impl MessageShortcutGuardTest {
         __errs
     }
     pub fn test_blocked_ids_are_personal_general_actions(&mut self) {
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
+        for action_id in
+            crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
+                .iter()
+                .cloned()
+        {
             __xlate_assert_true(
                 __XlatePyVal::Bool((action_id.starts_with(&"general:"))),
                 self.__base.long_message,
@@ -2202,7 +2206,7 @@ impl MessageShortcutGuardTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:miq_settings").to_string()),
             __XlatePyVal::Set(
-                (action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS())
                     .iter()
                     .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
                     .collect(),
@@ -2213,7 +2217,7 @@ impl MessageShortcutGuardTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("general:status").to_string()),
             __XlatePyVal::Set(
-                (action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS)
+                (crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS())
                     .iter()
                     .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
                     .collect(),
@@ -2224,7 +2228,11 @@ impl MessageShortcutGuardTest {
     }
     pub fn test_blocked_actions_have_no_shortcut_surface(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
+        for action_id in
+            crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
+                .iter()
+                .cloned()
+        {
             let mut spec = registry.get(action_id, { None });
             {
                 let __v = match &(spec) {
@@ -2260,7 +2268,11 @@ impl MessageShortcutGuardTest {
             Some(value)
         })
         .collect::<std::collections::HashSet<_>>();
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
+        for action_id in
+            crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
+                .iter()
+                .cloned()
+        {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
     }

@@ -2,9 +2,9 @@
  "source": "tools/worldbox_backup.py",
  "from": "python",
  "to": "rust",
- "total": 144,
- "full": 124,
- "partial": 18,
+ "total": 193,
+ "full": 168,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tools/worldbox_backup.py:75:0",
@@ -13,10 +13,10 @@
    "reason": "function dump_all: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tools/worldbox_backup.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `restore_all` has unannotated parameter(s): data"
+   "src": "tools/worldbox_backup.py:92:16",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [
@@ -49,6 +49,36 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/worldbox_backup.py:84:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `restore_all` inferred from same-module call sites/defaults: data: Value"
+  },
+  {
+   "src": "tools/worldbox_backup.py:85:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/worldbox_backup.py:86:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/worldbox_backup.py:94:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/worldbox_backup.py:97:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tools/worldbox_backup.py:22:0",

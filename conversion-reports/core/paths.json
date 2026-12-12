@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 77,
- "full": 65,
- "partial": 10,
+ "full": 64,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/paths.py:56:31",
@@ -55,6 +55,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `FONTS_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/paths.py:46:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DEFAULT_FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

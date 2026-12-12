@@ -1493,14 +1493,15 @@ pub async fn chat(
     _raise_for_status(status, data, headers);
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (content) escape into enclosing scope (core/general/ai/ai_deepai_code.py:445:4)
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        let mut content = content
+        let mut content = (content
             .into_iter()
             .filter(|part| {
                 todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                     && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             })
-            .map(|part| part.get("text", ""))
-            .join("\n");
+            .map(|part| part.get("text", "")))
+        .collect::<Vec<_>>()
+        .join("\n");
     }
     let mut text = format!("{}", content || !("").is_empty())
         .trim()

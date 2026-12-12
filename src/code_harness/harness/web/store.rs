@@ -843,13 +843,14 @@ impl Store {
         if !(!(fields).is_empty()) {
             return;
         }
-        let mut cols = (fields)
+        let mut cols = ((fields)
             .keys()
             .cloned()
             .collect::<Vec<_>>()
             .into_iter()
-            .map(|k| format!("{}=?", k))
-            .join(", ");
+            .map(|k| format!("{}=?", k)))
+        .collect::<Vec<_>>()
+        .join(", ");
         self._exec(
             format!("UPDATE jobs SET {}, updated_at=? WHERE id=?", cols),
             (

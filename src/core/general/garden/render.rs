@@ -29,6 +29,17 @@ fn __floordiv(a: i64, b: i64) -> i64 {
         q
     }
 }
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -131,6 +142,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -1577,17 +1680,137 @@ pub const _TEXT_SUB: (i64, i64, i64) = (122, 110, 94);
 
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/general/garden/render.py:47:0)
 
-// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, font, fill (core/general/garden/render.py:56:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font (core/general/garden/render.py:56:0)
 
-// UNIMPLEMENTED: function `_draw_pot` has unannotated parameter(s): draw (core/general/garden/render.py:61:0)
+pub fn _draw_pot(draw: __XlateImageDraw, cx: f64, bonsai: bool) {
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    if bonsai {
+        (draw).rectangle(
+            ((cx - 92.0) as i64),
+            (SOIL_Y + 6),
+            ((cx + 92.0) as i64),
+            (SOIL_Y + 16),
+            Some({
+                let __pilcol_0 = _POT_RIM;
+                __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+            }),
+            None,
+            1,
+        );
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    } else {
+        (draw).rectangle(
+            ((cx - 78.0) as i64),
+            (SOIL_Y - 2),
+            ((cx + 78.0) as i64),
+            (SOIL_Y + 12),
+            Some({
+                let __pilcol_1 = _POT_RIM;
+                __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
+            }),
+            None,
+            1,
+        );
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    }
+}
 
-// UNIMPLEMENTED: function `_draw_seed` has unannotated parameter(s): draw (core/general/garden/render.py:83:0)
+pub fn _draw_seed(draw: __XlateImageDraw, cx: f64) {
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+}
 
-// UNIMPLEMENTED: function `_draw_sprout` has unannotated parameter(s): draw (core/general/garden/render.py:89:0)
+pub fn _draw_sprout(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom) {
+    todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+    for side in {
+        let __t = ((-1, 1));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut tip_x = cx + (side * 16 as f64);
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    }
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+}
 
-// UNIMPLEMENTED: function `_draw_grass` has unannotated parameter(s): draw (core/general/garden/render.py:97:0)
+pub fn _draw_grass(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, mature: bool) {
+    let mut blades = if mature { 11 } else { 7 };
+    for _ in 0..blades {
+        let mut bx = cx + rng.uniform((-46 as f64), (46 as f64));
+        let mut height = if mature {
+            rng.uniform((64 as f64), (108 as f64))
+        } else {
+            rng.uniform((34 as f64), (62 as f64))
+        };
+        let mut lean = rng.uniform((-16 as f64), (16 as f64));
+        let (mut mid_x, mut mid_y) = (bx + lean * 0.4, (SOIL_Y as f64) - height * 0.55);
+        let (mut tip_x, mut tip_y) = (bx + lean, (SOIL_Y as f64) - height);
+        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+    }
+    if mature {
+        for _ in 0..3 {
+            let mut fx = cx + rng.uniform((-40 as f64), (40 as f64));
+            let mut fy = (SOIL_Y as f64) - rng.uniform((74 as f64), (104 as f64));
+            todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+            todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        }
+    }
+}
 
-// UNIMPLEMENTED: function `_draw_tree` has unannotated parameter(s): draw (core/general/garden/render.py:115:0)
+pub fn _draw_tree(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, mature: bool, fruit: bool) {
+    let mut trunk_h = if mature { 96 } else { 62 };
+    let mut top_y = SOIL_Y - trunk_h;
+    let mut half = if mature { 11 } else { 7 };
+    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+    let mut r = if mature { 52 } else { 34 };
+    let mut cy = top_y - r + 14;
+    let mut offsets = vec![
+        {
+            let __t = (((-r as f64) * 0.7, 6.0));
+            (__t.0, ((__t.1) as f64))
+        },
+        {
+            let __t = (((r as f64) * 0.7, 6.0));
+            (__t.0, ((__t.1) as f64))
+        },
+        {
+            let __t = ((0.0, (-r as f64) * 0.55));
+            (((__t.0) as f64), __t.1)
+        },
+        ((-r as f64) * 0.35, (-r as f64) * 0.2),
+        ((r as f64) * 0.35, (-r as f64) * 0.2),
+    ];
+    for (i, (ox, oy)) in offsets
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let mut color = if __pymod(i, 2) == 0 {
+            _LEAF
+        } else {
+            _LEAF_DARK
+        };
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    }
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    if fruit {
+        for _ in 0..6 {
+            let mut ang = rng.uniform(0, math.tau);
+            let mut rad = rng.uniform((6 as f64), (r as f64) * 0.8);
+            let (mut fx, mut fy) = (
+                cx + (ang as f64).cos() * rad,
+                (cy as f64) + (ang as f64).sin() * rad * 0.8,
+            );
+            todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+            todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        }
+    }
+}
 
 pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) -> Vec<(f64, f64)> {
     let mut steps = 24;
@@ -1616,7 +1839,102 @@ pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) 
     points
 }
 
-// UNIMPLEMENTED: function `_draw_bonsai` has unannotated parameter(s): draw (core/general/garden/render.py:167:0)
+pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: &Value, now: i64) {
+    let mut status = crate::core::general::garden::garden::plant_status(plant, now);
+    let mut mature = status.stage == crate::core::general::garden::garden::STAGE_MATURE;
+    if !(mature) {
+        let mut height = if status.stage == crate::core::general::garden::garden::STAGE_SPROUT {
+            30
+        } else {
+            52
+        };
+        todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        let mut pads = if status.stage == crate::core::general::garden::garden::STAGE_SPROUT {
+            1
+        } else {
+            2
+        };
+        for i in 0..pads {
+            let mut ox = ((i as f64) - __truediv((pads - 1 as f64), 2.0)) * 30.0;
+            todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        }
+        return;
+    }
+    let mut band_index = crate::core::general::garden::garden::__data_BONSAI_FORM_BANDS()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (_t, label) = __comp_item.clone();
+            Some(label)
+        })
+        .collect::<Vec<_>>()
+        .index(status.form_band);
+    let mut width = 13 - band_index;
+    let mut height = 92;
+    let mut points = _bonsai_trunk_points(
+        {
+            let __v = (status.r#trait).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                "直幹".to_string()
+            }
+        },
+        cx,
+        ((SOIL_Y - 2) as f64),
+        ((height) as f64),
+    );
+    for i in 0..((points).len() as i64) - 1 {
+        let mut w = std::cmp::max(
+            3,
+            (width * (1.0 - __truediv((i as f64), (((points).len() as i64) as f64))) + 3 as i64),
+        );
+        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+    }
+    let mut pads = 2 + 4 - band_index;
+    let mut pad_r = 20 + (4 - band_index) * 3;
+    let mut anchors = __xlate_slice_vec(
+        &{
+            let __t = ((0.45, 0.65, 0.82, 0.93, 1.0));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        }
+        .map(|f| {
+            __xlate_index(
+                &points,
+                std::cmp::min(
+                    ((points).len() as i64) - 1,
+                    ((((points).len() as i64) as f64) * f as i64),
+                ) as i64,
+            )
+        })
+        .collect::<Vec<_>>(),
+        None,
+        Some(pads as i64),
+        None,
+    );
+    anchors += vec![(
+        (__xlate_index(&points, -1 as i64)).0,
+        (__xlate_index(&points, -1 as i64)).1,
+    )];
+    let mut seen: Vec<(f64, f64)> = vec![];
+    for (ax, ay) in anchors {
+        if seen
+            .iter()
+            .any(|(sx, sy)| (ax - sx).abs() < 12 && (ay - sy).abs() < 8)
+        {
+            continue;
+        }
+        seen.push((ax, ay));
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    }
+}
 
 pub fn _pot_label(plant: Option<Value>, now: i64) -> String {
     if plant.is_none() {
@@ -1641,8 +1959,8 @@ pub fn _pot_label(plant: Option<Value>, now: i64) -> String {
 pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
     // PIL import (subset mapped)
     let mut image = __XlateImage::new("RGB", (WIDTH), (HEIGHT), {
-        let __pilcol_0 = _BG;
-        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+        let __pilcol_2 = _BG;
+        __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2])
     });
     let mut draw = __XlateImageDraw {
         img: (image).clone(),
@@ -1653,8 +1971,8 @@ pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
         (WIDTH),
         (HEIGHT),
         Some({
-            let __pilcol_1 = _GROUND;
-            __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
+            let __pilcol_3 = _GROUND;
+            __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2])
         }),
         None,
         1,

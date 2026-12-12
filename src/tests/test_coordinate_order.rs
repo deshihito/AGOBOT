@@ -2614,7 +2614,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: function `select_options` has unannotated parameter(s): panel (tests/test_coordinate_order.py:27:0)
 
-// UNIMPLEMENTED: function `owner` has unannotated parameter(s): uid (tests/test_coordinate_order.py:36:0)
+// UNIMPLEMENTED: return type of `owner` cannot be determined uniquely from its return statements (tests/test_coordinate_order.py:36:0)
 
 pub struct MinesweeperOrderTest {
     pub __base: __XlateTestCase,

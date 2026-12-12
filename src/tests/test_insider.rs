@@ -2531,7 +2531,14 @@ fn __xlate_assert_count_eq(
 pub use crate::core::game::insider::insider::InsiderGame;
 pub use crate::core::game::insider::insider::TOPICS;
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): seed (tests/test_insider.py:8:0)
+pub fn make_game(seed: i64) -> InsiderGame {
+    InsiderGame::new(
+        vec![10, 20, 30, 40, 50],
+        Some("ねこ".to_string()),
+        Some(__XlateRandom::new_seeded(seed)),
+        40,
+    )
+}
 
 pub struct InsiderBankTest {
     pub __base: __XlateTestCase,

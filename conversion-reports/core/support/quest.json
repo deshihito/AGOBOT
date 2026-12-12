@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 874,
- "full": 754,
- "partial": 23,
+ "full": 753,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/quest.py:6:0",
@@ -388,7 +388,7 @@
    "src": "core/support/quest.py:371:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_quest_settings` has unannotated parameter(s): store"
+   "reason": "function get_quest_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/quest.py:403:16",
@@ -595,6 +595,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/quest.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `QUEST_MAX_BODY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/quest.py:19:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 36,
  "full": 20,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/zeta/entry.py:1:0",
@@ -28,25 +28,19 @@
    "src": "core/game/zeta/entry.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView"
+   "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView"
   },
   {
    "src": "core/game/zeta/entry.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): logger, PRESETS, CUSTOM_FILE, validate_custom_fields"
+   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE, validate_custom_fields"
   },
   {
    "src": "core/game/zeta/entry.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.zeta.custom_ui` has unresolved symbol(s): logger, CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView"
-  },
-  {
-   "src": "core/game/zeta/entry.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.zeta.store` has unresolved symbol(s): logger"
+   "reason": "project import `core.game.zeta.custom_ui` has unresolved symbol(s): CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView"
   },
   {
    "src": "core/game/zeta/entry.py:35:0",
@@ -103,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

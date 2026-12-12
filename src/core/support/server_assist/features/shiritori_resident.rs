@@ -2565,6 +2565,19 @@ pub const KEY: &str = "shiritori_resident";
 
 pub const MAX_CHANNELS: i64 = 5;
 
+pub fn __data_FEATURE() -> &'static Feature {
+    static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "常駐しりとり".to_string(),
+            "指定チャンネルの発言がそのまましりとりの手になる常駐モードです。".to_string(),
+            145,
+            "core.support.server_assist.features.shiritori_resident".to_string(),
+        )
+    })
+}
+
 pub fn _empty_state() -> Value {
     serde_json::Value::Object(
         vec![
@@ -3533,7 +3546,7 @@ impl ShiritoriResidentSettingsView {
             ranking = format!(
                 "{}{}",
                 "\n\n**参加者ランキング（選択中チャンネル）**\n",
-                top.iter()
+                (top.iter()
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 1, __x.clone()))
                     .collect::<Vec<_>>()
@@ -3547,8 +3560,9 @@ impl ShiritoriResidentSettingsView {
                             cached_display_name(self.__base.cog.bot, user_id, ()),
                             count
                         ))
-                    })
-                    .join("\n")
+                    }))
+                .collect::<Vec<_>>()
+                .join("\n")
             );
         }
         __XlateEmbed::new(Some("常駐しりとり".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("指定チャンネルでは、かなの言葉の発言がそのまましりとりの手になります。つながっている間は静かに記録し、途切れた時だけお知らせします。\n\n**状態**: {}\n**対象チャンネル**: {}/{}\n\n{}{}", if __truthy(&((self.settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) { "オン" } else { "オフ" }, __len(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone()), MAX_CHANNELS, if !(lines).is_empty() { lines.join(&__xlate_chr(10)) } else { "対象チャンネルは未登録です。".to_string() }, ranking), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
@@ -3559,25 +3573,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> ShiritoriResidentSettingsView {
     ShiritoriResidentSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(
-            KEY.to_string(),
-            "常駐しりとり".to_string(),
-            "指定チャンネルの発言がそのまましりとりの手になる常駐モードです。".to_string(),
-            145,
-            "core.support.server_assist.features.shiritori_resident".to_string(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -2,9 +2,9 @@
  "source": "tests/test_public_share.py",
  "from": "python",
  "to": "rust",
- "total": 258,
- "full": 222,
- "partial": 11,
+ "total": 288,
+ "full": 239,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_public_share.py:10:0",
@@ -25,10 +25,46 @@
    "reason": "project import `core.support.public_share` has unresolved symbol(s): PublicShareView"
   },
   {
-   "src": "tests/test_public_share.py:17:0",
+   "src": "tests/test_public_share.py:21:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fake_interaction` has unannotated parameter(s): user_id, with_channel"
+   "reason": "function `send_message` has unannotated parameter(s): content"
+  },
+  {
+   "src": "tests/test_public_share.py:25:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `channel_send` has unannotated parameter(s): content"
+  },
+  {
+   "src": "tests/test_public_share.py:31:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_public_share.py:35:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_public_share.py:36:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_public_share.py:37:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_public_share.py:39:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_public_share.py:56:14",
@@ -163,6 +199,48 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_public_share.py:17:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: user_id: i64, with_channel: bool"
+  },
+  {
+   "src": "tests/test_public_share.py:17:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_interaction` inferred as `(__XlateNamespace, Value, Vec<String>)`"
+  },
+  {
+   "src": "tests/test_public_share.py:28:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_public_share.py:30:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_public_share.py:31:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_public_share.py:33:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_public_share.py:39:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_public_share.py:74:21",

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 947,
- "full": 890,
- "partial": 31,
+ "total": 945,
+ "full": 887,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/customreplies.py:10:0",
@@ -37,12 +37,6 @@
    "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:163:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_assist/features/customreplies.py:163:11",
    "node": "Call",
    "rule": null,
@@ -53,12 +47,6 @@
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:188:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:190:4",
@@ -195,10 +183,16 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:32:0",
+   "src": "core/support/server_assist/features/customreplies.py:24:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `_last_sent` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:32:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:32:31",

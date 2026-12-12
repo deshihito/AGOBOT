@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 251,
- "full": 225,
+ "full": 226,
  "partial": 23,
  "unsupported": [
-  {
-   "src": "core/general/role_shop/role_shop.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/general/role_shop/role_shop.py:71:8",
    "node": "Try",

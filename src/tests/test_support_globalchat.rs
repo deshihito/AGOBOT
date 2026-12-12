@@ -5,6 +5,8 @@
 //!   そのまま使うこと
 //! - 設定パネルの表示とトグル、荒らし対策モーダルの保存先
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2500,6 +2502,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_support_globalchat.py:14:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // project import `core.support` resolved via crate::
 
 // project import `core.general` resolved via crate::
@@ -2510,11 +2527,77 @@ pub use crate::core::support::storage::KVStore;
 
 // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_support_globalchat.py:24:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SupportCog (tests/test_support_globalchat.py:25:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportCog (tests/test_support_globalchat.py:25:0)
 
 // UNIMPLEMENTED: function `_gc_cog` has unannotated parameter(s): channels (tests/test_support_globalchat.py:28:0)
 
-// UNIMPLEMENTED: function `_guild` has unannotated parameter(s): channel_ids (tests/test_support_globalchat.py:32:0)
+pub fn _guild(channel_ids: (i64)) -> __XlateNamespace {
+    let mut guild = __XlateNamespace::new(vec![
+        ("id".to_string(), serde_json::to_value(&(10)).unwrap()),
+        (
+            "name".to_string(),
+            serde_json::to_value(&("テストサーバー")).unwrap(),
+        ),
+    ]);
+    let mut channels = {
+        let __t = (channel_ids);
+        vec![__t.0.clone()].into_iter()
+    }
+    .map(|cid| {
+        (
+            cid,
+            __XlateNamespace::new(vec![
+                ("id".to_string(), serde_json::to_value(&(cid)).unwrap()),
+                (
+                    "name".to_string(),
+                    serde_json::to_value(&(format!("ch{}", cid))).unwrap(),
+                ),
+                ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
+            ]),
+        )
+    })
+    .collect::<std::collections::HashMap<_, _>>();
+    guild.set_attr(
+        "get_channel",
+        serde_json::to_value(&(|cid| channels.get(&cid).cloned())).unwrap(),
+    );
+    guild.set_attr(
+        "me",
+        serde_json::to_value(
+            &(__XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::to_value(&(999)).unwrap(),
+            )])),
+        )
+        .unwrap(),
+    );
+    for ch in channels.values().cloned().collect::<Vec<_>>() {
+        ch.set_attr(
+            "permissions_for",
+            serde_json::to_value(
+                &(|me| {
+                    __XlateNamespace::new(vec![
+                        (
+                            "view_channel".to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            "manage_webhooks".to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            "add_reactions".to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                    ])
+                }),
+            )
+            .unwrap(),
+        );
+    }
+    guild.set_attr("channels", serde_json::to_value(&(channels)).unwrap());
+    guild
+}
 
 pub struct RegistryTest {
     pub __base: __XlateTestCase,
@@ -2584,7 +2667,7 @@ impl RegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("globalchat").to_string()),
             __XlatePyVal::List(
-                (SUPPORT_ACTIONS
+                (crate::core::support::common::__data_SUPPORT_ACTIONS()
                     .iter()
                     .map(|c| (*c).value)
                     .collect::<Vec<_>>())
@@ -2889,19 +2972,10 @@ impl DispatchTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         {

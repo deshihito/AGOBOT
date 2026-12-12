@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 2876,
- "full": 2636,
- "partial": 75,
+ "total": 2916,
+ "full": 2662,
+ "partial": 92,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:31:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_miq_formats.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_entry` has unannotated parameter(s): name, text, author_key, minute, avatar"
+   "reason": "function `_entry` has unannotated parameter(s): name, text, author_key, avatar"
   },
   {
    "src": "tests/test_miq_formats.py:61:4",
@@ -133,18 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:191:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:192:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -257,12 +245,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_check_png` has unannotated parameter `data`"
-  },
-  {
-   "src": "tests/test_miq_formats.py:378:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:385:8",
@@ -403,16 +385,16 @@
    "reason": "decorator `@_needs_ago_assets` on method `test_hit_ratio_roughly_matches_rate` is unsupported (mock patching is not modelled)"
   },
   {
-   "src": "tests/test_miq_formats.py:664:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_solid_bytes` has unannotated parameter(s): color, size"
+   "src": "tests/test_miq_formats.py:665:10",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (color shape not proven)"
   },
   {
    "src": "tests/test_miq_formats.py:671:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_has_color` has unannotated parameter(s): img, color"
+   "reason": "function `_has_color` has unannotated parameter(s): img"
   },
   {
    "src": "tests/test_miq_formats.py:681:4",
@@ -469,28 +451,28 @@
    "reason": "field `format_type` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_miq_formats.py:741:8",
+   "src": "tests/test_miq_formats.py:741:50",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_S` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_miq_formats.py:742:8",
+   "src": "tests/test_miq_formats.py:742:50",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_S` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_miq_formats.py:743:8",
+   "src": "tests/test_miq_formats.py:743:50",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_S` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_miq_formats.py:744:8",
+   "src": "tests/test_miq_formats.py:744:51",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_S` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_miq_formats.py:747:8",
@@ -1107,6 +1089,18 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_miq_formats.py:379:42",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_miq_formats.py:379:63",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_miq_formats.py:438:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -1149,10 +1143,28 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_miq_formats.py:588:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_AGO_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_miq_formats.py:622:12",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `random` inferred as `f64`"
+  },
+  {
+   "src": "tests/test_miq_formats.py:664:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_solid_bytes` inferred from same-module call sites/defaults: color: (i64, i64, i64), size: (i64, i64)"
+  },
+  {
+   "src": "tests/test_miq_formats.py:667:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   },
   {
    "src": "tests/test_miq_formats.py:728:47",

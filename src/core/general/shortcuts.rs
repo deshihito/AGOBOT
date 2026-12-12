@@ -2326,7 +2326,7 @@ pub use crate::core::general::common::*;
 
 // UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): is_miq_trigger (core/general/shortcuts.py:6:0)
 
-// UNIMPLEMENTED: function `shortcut_vc_params` has unannotated parameter(s): params (core/general/shortcuts.py:8:0)
+// UNIMPLEMENTED: function shortcut_vc_params: return type annotation has no Rust equivalent in v1 (core/general/shortcuts.py:8:0)
 
 // UNIMPLEMENTED: class ShortcutNameModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/shortcuts.py:28:0)
 
@@ -2437,7 +2437,7 @@ impl ShortcutCommitButton {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/shortcuts.py:290:4)
 }
 
-// UNIMPLEMENTED: function `begin_shortcut_registration` has unannotated parameter(s): interaction, panel (core/general/shortcuts.py:295:0)
+// UNIMPLEMENTED: function `begin_shortcut_registration` has unannotated parameter(s): interaction (core/general/shortcuts.py:295:0)
 
 #[derive(Clone)]
 pub struct RegisterShortcutButton {

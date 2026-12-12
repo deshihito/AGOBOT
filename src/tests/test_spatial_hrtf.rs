@@ -2002,10 +2002,20 @@ impl LoadHrtfTablesTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        hrtf._cache = ();
+        {
+            let __v = ();
+            *crate::core::vc::music::hrtf::__global__cache()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn tearDown(&mut self) {
-        hrtf._cache = ();
+        {
+            let __v = ();
+            *crate::core::vc::music::hrtf::__global__cache()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn test_tables_shape(&mut self) {
         let mut result = crate::core::vc::music::hrtf::load_hrtf_tables();

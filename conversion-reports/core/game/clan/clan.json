@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 506,
- "full": 470,
+ "full": 471,
  "partial": 34,
  "unsupported": [
-  {
-   "src": "core/game/clan/clan.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
   {
    "src": "core/game/clan/clan.py:212:0",
    "node": "Class",

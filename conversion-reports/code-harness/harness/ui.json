@@ -2,9 +2,9 @@
  "source": "code-harness/harness/ui.py",
  "from": "python",
  "to": "rust",
- "total": 132,
- "full": 112,
- "partial": 11,
+ "total": 131,
+ "full": 110,
+ "partial": 12,
  "unsupported": [
   {
    "src": "code-harness/harness/ui.py:12:0",
@@ -89,8 +89,8 @@
   {
    "src": "code-harness/harness/ui.py:19:0",
    "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_RUNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "code-harness/harness/ui.py:20:0",

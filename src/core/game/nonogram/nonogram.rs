@@ -1128,7 +1128,7 @@ impl NonogramPuzzle {
                     .iter()
                     .map(|c| {
                         clues_for(
-                            (0..__this.n)
+                            ((0..__this.n)
                                 .collect::<Vec<i64>>()
                                 .iter()
                                 .cloned()
@@ -1150,8 +1150,9 @@ impl NonogramPuzzle {
                                         )
                                     })
                                     .clone()
-                                })
-                                .join(""),
+                                }))
+                            .collect::<Vec<_>>()
+                            .join(""),
                         )
                     })
                     .collect::<Vec<_>>()),
@@ -1298,17 +1299,25 @@ impl NonogramBoard {
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
             } + clues;
-            let mut head = pad.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { ("  ").to_string() }).join(" ");
-            let mut body = (0..n)
-                .collect::<Vec<i64>>()
-                .iter()
-                .cloned()
-                .map(|c| {
-                    format!(
-                        " {}",
-                        marks
-                            .get(
-                                &(self.grid[r as usize])
+            let mut head = (pad.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { ("  ").to_string() })).collect::<Vec<_>>().join(" ");
+            let mut body = ((0..n).collect::<Vec<i64>>().iter().cloned().map(|c| {
+                format!(
+                    " {}",
+                    marks
+                        .get(
+                            &(self.grid[r as usize])
+                                .get((c) as usize)
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "IndexError",
+                                    "list index out of range".to_string()
+                                ))
+                                .clone()
+                        )
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "{:?}",
+                                (self.grid[r as usize])
                                     .get((c) as usize)
                                     .unwrap_or_else(|| __xlate_raise(
                                         "IndexError",
@@ -1316,23 +1325,12 @@ impl NonogramBoard {
                                     ))
                                     .clone()
                             )
-                            .unwrap_or_else(|| __xlate_raise(
-                                "KeyError",
-                                format!(
-                                    "{:?}",
-                                    (self.grid[r as usize])
-                                        .get((c) as usize)
-                                        .unwrap_or_else(|| __xlate_raise(
-                                            "IndexError",
-                                            "list index out of range".to_string()
-                                        ))
-                                        .clone()
-                                )
-                            ))
-                            .clone()
-                    )
-                })
-                .join(" ");
+                        ))
+                        .clone()
+                )
+            }))
+            .collect::<Vec<_>>()
+            .join(" ");
             lines.push(format!("{} |{}", head, body));
         }
         lines.join("\n")

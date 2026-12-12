@@ -2967,7 +2967,9 @@ impl AreasTest {
     }
     pub fn test_table_integrity(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((areas.BLOCKS).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::weather::areas::__data_BLOCKS()).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((11) as i128),
             self.__base.long_message,
             None,
@@ -2978,7 +2980,7 @@ impl AreasTest {
             self.__base.long_message,
             None,
         );
-        for (block, _label, offices) in areas.BLOCKS {
+        for (block, _label, offices) in crate::core::general::weather::areas::__data_BLOCKS() {
             __xlate_assert_true(
                 __XlatePyVal::List(
                     (offices)

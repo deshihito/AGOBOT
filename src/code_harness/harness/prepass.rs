@@ -513,7 +513,6 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 // import pathlib (mapped)
 
 pub use crate::code_harness::harness::tools::is_denied;
-// UNIMPLEMENTED: project import `tools` has unresolved symbol(s): SKIP_DIRS (code-harness/harness/prepass.py:20:0)
 
 pub const MAX_MAP_CHARS: i64 = 6000;
 

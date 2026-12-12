@@ -142,6 +142,11 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text (core/support/globalchat/globalchat_panel.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.support")))
+}
+
 pub const GLOBALCHAT_BOT_PERMISSIONS: (&str, &str, &str) =
     ("view_channel", "manage_webhooks", "add_reactions");
 
@@ -173,6 +178,4 @@ impl GlobalChatSupportMixin {
     // UNIMPLEMENTED: function `show_globalchat_moderation` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:219:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
-}
+fn main() {}

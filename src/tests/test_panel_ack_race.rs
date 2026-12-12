@@ -4222,11 +4222,15 @@ impl MinimalPanel {
     }
 }
 
-// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): done (tests/test_panel_ack_race.py:41:0)
+pub fn fake_interaction(done: bool) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| done)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())])
+}
 
 pub async fn drain_background_records() {
-    let mut tasks = action_usage
-        ._background_tasks
+    let mut tasks = crate::core::general::action_usage::__global__background_tasks()
+        .lock()
+        .unwrap()
+        .clone()
         .iter()
         .cloned()
         .collect::<Vec<_>>();

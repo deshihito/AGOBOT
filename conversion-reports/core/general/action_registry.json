@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 917,
- "full": 839,
- "partial": 59,
+ "total": 1218,
+ "full": 1131,
+ "partial": 72,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:184:4",
@@ -73,10 +73,10 @@
    "reason": "method `register_many` has no rule"
   },
   {
-   "src": "core/general/action_registry.py:420:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_general_actions` has unannotated parameter(s): general_actions, general_genres"
+   "src": "core/general/action_registry.py:434:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/action_registry.py:577:21",
@@ -85,40 +85,16 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/action_registry.py:581:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_game_actions` has unannotated parameter(s): game_order, game_guides"
-  },
-  {
    "src": "core/general/action_registry.py:600:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_support_actions` has unannotated parameter(s): support_actions, actions_by_genre, support_genres"
+   "reason": "function `build_support_actions` has unannotated parameter(s): actions_by_genre"
   },
   {
    "src": "core/general/action_registry.py:653:4",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE"
-  },
-  {
-   "src": "core/general/action_registry.py:654:4",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
-  },
-  {
-   "src": "core/general/action_registry.py:495:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_CHANGER_PARAMS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/action_registry.py:504:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `VC_ACTION_PARAMS` has an unsupported type annotation"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
   }
  ],
  "partial_notes": [
@@ -381,6 +357,48 @@
    "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
+   "src": "core/general/action_registry.py:420:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `build_general_actions` inferred from same-module call sites/defaults: general_actions: [(&str, &[(&str, &str)])], general_genres: [(&str, (&str, &str))]"
+  },
+  {
+   "src": "core/general/action_registry.py:423:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/action_registry.py:425:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/action_registry.py:429:37",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:429:47",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:433:37",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:433:47",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:442:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -405,6 +423,18 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:495:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_CHANGER_PARAMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/action_registry.py:504:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `VC_ACTION_PARAMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/action_registry.py:573:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -421,6 +451,30 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:581:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `build_game_actions` inferred from same-module call sites/defaults: game_order: [&str], game_guides: Value"
+  },
+  {
+   "src": "core/general/action_registry.py:583:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": ":0:0",
