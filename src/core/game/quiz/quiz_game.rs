@@ -134,7 +134,7 @@ impl QuizSession {
             }
             __items.into_iter()
         }
-        .all(|uid| self.answers.get(&*uid).is_some())
+        .all(|uid| self.answers.get(&(*uid)).is_some())
     }
     pub fn close_question(&mut self) {
         todo!(

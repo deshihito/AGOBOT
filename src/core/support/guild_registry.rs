@@ -755,7 +755,7 @@ pub fn count_recent_joins(events: &Value, now: __XlateDatetime, days: i64) -> i6
 }
 
 pub fn _structure(guild: &Value) -> Value {
-    let mut channels: Vec<Value> = vec![];
+    let mut channels: Vec<Value> = Vec::<serde_json::Value>::new();
     for channel in {
         let __v = (guild
             .get("channels")
@@ -865,7 +865,7 @@ pub fn _structure(guild: &Value) -> Value {
                 .clone() as i64),
         )
     });
-    let mut roles: Vec<Value> = vec![];
+    let mut roles: Vec<Value> = Vec::<serde_json::Value>::new();
     for role in {
         let __v = (guild
             .get("roles")
@@ -953,7 +953,7 @@ pub fn _structure(guild: &Value) -> Value {
                 .clone() as i64),
         )
     });
-    let mut bots: Vec<HashMap<String, String>> = vec![];
+    let mut bots: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     for member in {
         let __v = (guild
             .get("members")
@@ -1033,7 +1033,7 @@ pub fn _structure(guild: &Value) -> Value {
     }
     bots.sort_by_cached_key(|item| {
         __xlate_parse_int(
-            &*item
+            &(*item)
                 .get("id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "id")))
                 .clone(),
@@ -1139,7 +1139,6 @@ pub fn _guild_value(guild: &Value) -> Value {
     todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
 }
 
-#[derive(Debug)]
 pub struct GuildRegistry {
     pub kv: KVStore,
     pub history_kv: KVStore,

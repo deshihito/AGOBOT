@@ -2,9 +2,9 @@
  "source": "tests/test_nav_opt_game.py",
  "from": "python",
  "to": "rust",
- "total": 500,
- "full": 414,
- "partial": 28,
+ "total": 502,
+ "full": 415,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_game.py:8:8",

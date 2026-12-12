@@ -7,11 +7,16 @@
 //! re-exports its names so existing imports and patch targets on
 //! cogs.quick keep working."
 
+pub use crate::core::general::quick::cog::_convert_param_input;
+pub use crate::core::general::quick::cog::_matches;
+pub use crate::core::general::quick::cog::autocomplete_choices;
+pub use crate::core::general::quick::cog::filter_palette_actions;
 pub use crate::core::general::quick::cog::missing_required_params;
+pub use crate::core::general::quick::cog::palette_actions;
 pub use crate::core::general::quick::cog::setup;
 pub use crate::core::general::quick::cog::QuickCog;
 pub use crate::core::general::quick::cog::QuickError;
 pub use crate::core::general::quick::cog::AUTOCOMPLETE_LIMIT;
-// UNIMPLEMENTED: project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, palette_actions, _matches, filter_palette_actions, autocomplete_choices, _send_ephemeral, dispatch_action, _convert_param_input, QuickParamModal, QuickParamPromptView (cogs/quick.py:10:0)
+// UNIMPLEMENTED: project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, _send_ephemeral, dispatch_action, QuickParamModal, QuickParamPromptView (cogs/quick.py:10:0)
 
 fn main() {}

@@ -1863,8 +1863,20 @@ pub fn _neutralize_mentions(mut content: String, source: &Value) -> String {
     .iter()
     .map(|r| ((*r).id, (*r).clone()))
     .collect::<std::collections::HashMap<_, _>>();
-    // UNIMPLEMENTED: function `user_sub` has unannotated parameter(s): match (core/general/commentgacha/cog.py:159:4)
-    // UNIMPLEMENTED: function `role_sub` has unannotated parameter(s): match (core/general/commentgacha/cog.py:165:4)
+    fn user_sub(r#match: Match) -> String {
+        let mut member = users.get((r#match.group(1) as i64));
+        if member.is_some() {
+            return format!("@{}", member.display_name);
+        }
+        format!("<@{}{}>", _ZERO_WIDTH, r#match.group(1))
+    }
+    fn role_sub(r#match: Match) -> String {
+        let mut role = roles.get((r#match.group(1) as i64));
+        if role.is_some() {
+            return format!("@{}", role.name);
+        }
+        format!("<@&{}{}>", _ZERO_WIDTH, r#match.group(1))
+    }
     content = __data__USER_MENTION_RE().sub(&user_sub, &content);
     content = __data__ROLE_MENTION_RE().sub(&role_sub, &content);
     content

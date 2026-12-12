@@ -2,9 +2,9 @@
  "source": "tests/test_rta_board.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 127,
- "partial": 28,
+ "total": 190,
+ "full": 136,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_rta_board.py:15:0",
@@ -89,12 +89,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_rta_board.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_rta_board.py:66:8",
@@ -259,6 +253,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_rta_board.py:65:12",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": ":0:0",

@@ -2,8 +2,8 @@
  "source": "tests/test_api_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 202,
- "full": 161,
+ "total": 203,
+ "full": 162,
  "partial": 9,
  "unsupported": [
   {

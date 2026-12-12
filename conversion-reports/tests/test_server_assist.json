@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist.py",
  "from": "python",
  "to": "rust",
- "total": 508,
- "full": 401,
- "partial": 65,
+ "total": 505,
+ "full": 400,
+ "partial": 63,
  "unsupported": [
   {
    "src": "tests/test_server_assist.py:9:0",
@@ -343,18 +343,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_server_assist.py:194:24",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_server_assist.py:194:54",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_server_assist.py:195:8",

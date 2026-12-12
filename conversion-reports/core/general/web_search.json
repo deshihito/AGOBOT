@@ -2,9 +2,9 @@
  "source": "core/general/web_search.py",
  "from": "python",
  "to": "rust",
- "total": 473,
- "full": 391,
- "partial": 16,
+ "total": 478,
+ "full": 394,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/web_search.py:6:0",
@@ -97,10 +97,28 @@
    "reason": "inheritance from AbstractResolver is not supported in v1"
   },
   {
-   "src": "core/general/web_search.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _safe_session: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/web_search.py:78:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/web_search.py:78:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.TCPConnector` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:79:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/web_search.py:79:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientSession` has no rule"
   },
   {
    "src": "core/general/web_search.py:83:15",
@@ -457,12 +475,6 @@
    "node": "Call",
    "rule": "py-stdlib-base64",
    "reason": "invalid base64 input is not rejected like CPython"
-  },
-  {
-   "src": "core/general/web_search.py:103:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_fetch_html` inferred from same-module call sites/defaults: session: FakeSession"
   },
   {
    "src": "core/general/web_search.py:159:4",

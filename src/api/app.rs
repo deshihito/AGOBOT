@@ -6,6 +6,20 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -192,6 +206,22 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -667,11 +697,59 @@ pub fn __global__primary_key_cache(
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-// UNIMPLEMENTED: function `_columns` has unannotated parameter(s): conn (api/app.py:115:0)
+pub fn _columns(conn: Connection, table: String) -> HashMap<String, String> {
+    if !__data_TABLES().contains(&table) {
+        __xlate_raise("HTTPException", String::new());
+    }
+    let mut cached = __global__columns_cache()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&table)
+        .cloned();
+    if cached.is_some() && (cached.clone().unwrap()).0 > __xlate_monotonic() {
+        return (cached.clone().unwrap()).1;
+    }
+    // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:121:4)
+    if !(found) {
+        __xlate_raise("HTTPException", String::new());
+    }
+    {
+        let __k = table;
+        let __v = (__xlate_monotonic() + _SCHEMA_TTL_SECONDS, found);
+        __global__columns_cache().lock().unwrap().insert(__k, __v);
+    }
+    found
+}
 
-// UNIMPLEMENTED: function `_primary_key` has unannotated parameter(s): conn (api/app.py:134:0)
+pub fn _primary_key(conn: Connection, table: String) -> Vec<String> {
+    let mut cached = __global__primary_key_cache()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&table)
+        .cloned();
+    if cached.is_some() && (cached.clone().unwrap()).0 > __xlate_monotonic() {
+        return (cached.clone().unwrap()).1;
+    }
+    // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:138:4)
+    {
+        let __k = table;
+        let __v = (__xlate_monotonic() + _SCHEMA_TTL_SECONDS, found);
+        __global__primary_key_cache()
+            .lock()
+            .unwrap()
+            .insert(__k, __v);
+    }
+    found
+}
 
-// UNIMPLEMENTED: function _identifier: return type annotation has no Rust equivalent in v1 (api/app.py:155:0)
+pub fn _identifier(name: String, columns: HashMap<String, String>) -> Identifier {
+    if !columns.contains_key(&name) {
+        __xlate_raise("HTTPException", String::new());
+    }
+    sql.Identifier(name)
+}
 
 pub fn _adapt(value: &Value, column: String, types: HashMap<String, String>) -> Value {
     if todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent") == "jsonb" {
@@ -683,13 +761,246 @@ pub fn _adapt(value: &Value, column: String, types: HashMap<String, String>) -> 
     (value).clone()
 }
 
-// UNIMPLEMENTED: function _where: return type annotation has no Rust equivalent in v1 (api/app.py:169:0)
+pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composable, Vec<Value>) {
+    let mut clauses: Vec<Composable> = Vec::<Composable>::new();
+    let mut params: Vec<Value> = Vec::<serde_json::Value>::new();
+    let mut operators = serde_json::Value::Object(
+        vec![
+            (("eq").to_string(), serde_json::to_value(&("=")).unwrap()),
+            (("neq").to_string(), serde_json::to_value(&("<>")).unwrap()),
+            (("gt").to_string(), serde_json::to_value(&(">")).unwrap()),
+            (("gte").to_string(), serde_json::to_value(&(">=")).unwrap()),
+            (("lt").to_string(), serde_json::to_value(&("<")).unwrap()),
+            (("lte").to_string(), serde_json::to_value(&("<=")).unwrap()),
+            (
+                ("like").to_string(),
+                serde_json::to_value(&("LIKE")).unwrap(),
+            ),
+            (
+                ("ilike").to_string(),
+                serde_json::to_value(&("ILIKE")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    for item in QueryRequest::__classvar_filters() {
+        if !__data_FILTER_OPERATORS().contains(&Filter::__classvar_op()) {
+            __xlate_raise("HTTPException", String::new());
+        }
+        let mut col = _identifier(Filter::__classvar_column(), types);
+        if Filter::__classvar_op().as_str() == "is" {
+            let mut value = Filter::__classvar_value();
+            let mut normalized = if (value.is_string()) {
+                serde_json::to_value(&(value.as_str().unwrap().to_string().to_lowercase())).unwrap()
+            } else {
+                value
+            };
+            if ((), "null".to_string()).contains(&normalized) {
+                clauses.push(sql.SQL("{} IS NULL").format(col));
+            } else if (true, "true".to_string()).contains(&normalized) {
+                clauses.push(sql.SQL("{} IS TRUE").format(col));
+            } else if (false, "false".to_string()).contains(&normalized) {
+                clauses.push(sql.SQL("{} IS FALSE").format(col));
+            } else {
+                __xlate_raise("HTTPException", String::new());
+            }
+        } else if std::collections::HashSet::from(["eq".to_string(), "neq".to_string()])
+            .contains(&Filter::__classvar_op())
+            && Filter::__classvar_value().is_none()
+        {
+            clauses.push(sql.SQL("{} IS {}NULL").format(
+                col,
+                if Filter::__classvar_op().as_str() == "neq" {
+                    sql.SQL("NOT ")
+                } else {
+                    sql.SQL("")
+                },
+            ));
+        } else if Filter::__classvar_op().as_str() == "in" {
+            if !({
+                let __v = &(Filter::__classvar_value());
+                (__v.is_array())
+            }) {
+                __xlate_raise("HTTPException", String::new());
+            }
+            if !(__truthy(&(Filter::__classvar_value()))) {
+                clauses.push(sql.SQL("FALSE"));
+            } else {
+                let mut placeholders = sql.SQL(", ").join(
+                    {
+                        let __v = (Filter::__classvar_value());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|_| sql.Placeholder()),
+                );
+                clauses.push(sql.SQL("{} IN ({})").format(col, placeholders));
+                params.extend(
+                    {
+                        let __v = (Filter::__classvar_value());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|value| _adapt(&(value), Filter::__classvar_column(), types)),
+                );
+            }
+        } else if Filter::__classvar_op().as_str() == "contains" {
+            clauses.push(sql.SQL("{} @> %s").format(col));
+            params.push(_adapt(
+                &(Filter::__classvar_value()),
+                Filter::__classvar_column(),
+                types,
+            ));
+        } else {
+            clauses.push(
+                sql.SQL("{} {} %s").format(
+                    col,
+                    sql.SQL(
+                        (operators)
+                            .get(Filter::__classvar_op().as_str())
+                            .unwrap_or_else(|| {
+                                __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", Filter::__classvar_op().as_str()),
+                                )
+                            })
+                            .clone(),
+                    ),
+                ),
+            );
+            params.push(_adapt(
+                &(Filter::__classvar_value()),
+                Filter::__classvar_column(),
+                types,
+            ));
+        }
+    }
+    if !(!(clauses).is_empty()) {
+        return (sql.SQL(""), params);
+    }
+    (sql.SQL(" WHERE ") + sql.SQL(" AND ").join(clauses), params)
+}
 
-// UNIMPLEMENTED: function _selected_columns: return type annotation has no Rust equivalent in v1 (api/app.py:210:0)
+pub fn _selected_columns(value: String, types: HashMap<String, String>) -> Composable {
+    if value.as_str() == "*" || value == vec!["*".to_string()] {
+        return sql.SQL("*");
+    }
+    let mut names = if ({
+        let _ = &value;
+        true
+    }) {
+        serde_json::to_value(
+            &(value
+                .split(&",")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>()),
+        )
+        .unwrap()
+    } else {
+        serde_json::to_value(&(value)).unwrap()
+    };
+    names = {
+        let __v = (names);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|name| name.strip())
+    .collect::<Vec<_>>();
+    if !(names) || names.into_iter().any(|name| !(*name)) {
+        __xlate_raise("HTTPException", String::new());
+    }
+    sql.SQL(", ")
+        .join(names.into_iter().map(|name| _identifier(name, types)))
+}
 
-// UNIMPLEMENTED: function `_execute_query` has unannotated parameter(s): conn (api/app.py:220:0)
+pub fn _execute_query(conn: Connection, request: QueryRequest) -> Vec<Value> {
+    let mut types = _columns(conn, QueryRequest::__classvar_table());
+    let mut table = sql.Identifier("public", QueryRequest::__classvar_table());
+    let (mut r#where, mut params) = _where(request, types);
+    let mut action = QueryRequest::__classvar_action();
+    // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:226:4)
+}
 
-// UNIMPLEMENTED: function `_execute_rpc` has unannotated parameter(s): conn (api/app.py:290:0)
+pub fn _execute_rpc(conn: Connection, request: RPCRequest) -> Value {
+    let mut allowed = __get(&__data_RPC_ARGUMENTS(), &RPCRequest::__classvar_name());
+    if allowed.is_none() {
+        __xlate_raise("HTTPException", String::new());
+    }
+    if !(__truthy(&(RPCRequest::__classvar_params())))
+        || !({
+            let __v = (RPCRequest::__classvar_params());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+        .is_subset(&allowed))
+    {
+        __xlate_raise("HTTPException", String::new());
+    }
+    let mut args = RPCRequest::__classvar_params()
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
+    let mut named_args = sql
+        .SQL(", ")
+        .join(args.iter().cloned().filter_map(|__comp_item| {
+            let (name, _) = __comp_item.clone();
+            Some(sql.SQL("{} => %s").format(sql.Identifier(name)))
+        }));
+    let mut statement = sql.SQL("SELECT * FROM {}.{}({})").format(
+        sql.Identifier("public"),
+        sql.Identifier(RPCRequest::__classvar_name()),
+        named_args,
+    );
+    // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:299:4)
+}
 
 // UNIMPLEMENTED: decorator `@asynccontextmanager` is unsupported by default (api/app.py:310:0)
 pub async fn lifespan(mut app: FastAPI) {
@@ -752,7 +1063,37 @@ pub fn _pool(request: Request) -> ConnectionPool {
     pool
 }
 
-// UNIMPLEMENTED: function `_database_error` has unannotated parameter(s): exc (api/app.py:341:0)
+pub fn _database_error(exc: Error) -> HTTPException {
+    let mut state = {
+        let __v = (getattr(exc, "sqlstate", ())).clone();
+        if {
+            let _ = (__v);
+            false
+        } {
+            __v
+        } else {
+            "DATABASE_ERROR"
+        }
+    };
+    let mut diagnostic = getattr(exc, "diag", ());
+    let mut message = {
+        let __v = ({
+            let _ = &diagnostic;
+            ()
+        })
+        .clone();
+        if {
+            let _ = (__v);
+            false
+        } {
+            __v
+        } else {
+            "Database operation failed"
+        }
+    };
+    __data_log().warning(&format!("Database request failed ({}): {}", state, message));
+    HTTPException()
+}
 
 // UNIMPLEMENTED: decorator `@app.get("/healthz")` is unsupported by default (api/app.py:351:0)
 pub fn healthz(request: Request) -> Value {

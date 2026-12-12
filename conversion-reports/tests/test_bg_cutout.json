@@ -2,8 +2,8 @@
  "source": "tests/test_bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 812,
- "full": 731,
+ "total": 814,
+ "full": 734,
  "partial": 34,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:57:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bg_cutout.py:70:12",

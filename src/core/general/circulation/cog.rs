@@ -2534,7 +2534,20 @@ pub fn _steal_embed(cog: CirculationCog, user_id: i64) -> __XlateEmbed {
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(CirculationCog::new(bot, (), (), (), (), (), (), (), ()).__xlate_cog_meta())
+        __bot.add_cog(
+            CirculationCog::new(
+                bot,
+                { None },
+                { None },
+                { None },
+                { None },
+                (),
+                { None },
+                { None },
+                (),
+            )
+            .__xlate_cog_meta(),
+        )
     };
 }
 

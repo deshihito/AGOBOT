@@ -503,7 +503,7 @@ impl _CaptureContext {
         __this.guild = Some(guild);
         __this.channel = Some(channel);
         __this.author = Some(user);
-        __this.sent = vec![];
+        __this.sent = Vec::<String>::new();
         __this
     }
     pub async fn send(&mut self, content: &Value, kwargs: HashMap<String, Value>) {

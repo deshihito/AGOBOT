@@ -1636,7 +1636,7 @@ pub fn parse_forecast(
             }
         });
     }
-    let mut weekly: Vec<WeeklyDay> = vec![];
+    let mut weekly: Vec<WeeklyDay> = Vec::<WeeklyDay>::new();
     if ((payload.as_array().unwrap().clone()).len() as i64) > 1
         && ({
             let __v = &(__xlate_index(&payload.as_array().unwrap().clone(), 1 as i64));
@@ -1650,9 +1650,9 @@ pub fn parse_forecast(
     }
     let mut weekly_by_date = weekly
         .iter()
-        .map(|day| ((*day).date, *day))
+        .map(|day| (((*day).date).clone(), (*day)))
         .collect::<std::collections::HashMap<_, _>>();
-    let mut days: Vec<DayForecast> = vec![];
+    let mut days: Vec<DayForecast> = Vec::<DayForecast>::new();
     let mut codes = {
         let __v = (__get(&head, "weatherCodes")).clone();
         if __truthy(&(__v)) {
@@ -1798,7 +1798,7 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
     let mut temps_series = _series_with(report, "tempsMin".to_string());
     let mut weather_area = _area_by_code(weather_series, area_code);
     if weather_series.is_none() || weather_area.is_none() {
-        return vec![];
+        return Vec::<WeeklyDay>::new();
     }
     let mut temps_area = ();
     if ({
@@ -1895,7 +1895,7 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
         }
     };
     // UNIMPLEMENTED: function `_at` has unannotated parameter(s): values (core/general/weather/forecast.py:269:4)
-    let mut result: Vec<WeeklyDay> = vec![];
+    let mut result: Vec<WeeklyDay> = Vec::<WeeklyDay>::new();
     for (index, iso) in {
         let __v = (__get_or(
             &weather_series.clone().unwrap(),
@@ -1952,7 +1952,103 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
     result
 }
 
-// UNIMPLEMENTED: function `fetch_forecast` has unannotated parameter(s): session (core/general/weather/forecast.py:285:0)
+pub async fn fetch_forecast(
+    office_code: String,
+    mut session: Option<ClientSession>,
+    now: Option<__XlateDatetime>,
+) -> AreaForecast {
+    let mut fetched_at = {
+        let __v = (now).clone();
+        if (__v).as_ref().is_some_and(|__x| true) {
+            __v.unwrap()
+        } else {
+            __XlateDatetime::now(Some(__data_JST()))
+        }
+    };
+    let mut url = FORECAST_URL.format();
+    let mut owns_session = session.is_none();
+    if owns_session {
+        session = aiohttp.ClientSession();
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<AreaForecast> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<AreaForecast> {
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/weather/forecast.py:295:8)
+                None
+            }));
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "WeatherFetchError") {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<AreaForecast> {
+                                __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<AreaForecast> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise(
+                                    "WeatherFetchError|RuntimeError|Exception",
+                                    format!(
+                                        "{}",
+                                        format!(
+                                            "気象庁への接続に失敗しました（{}）",
+                                            "str".to_string()
+                                        )
+                                    ),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_12 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if owns_session && session.is_some() {
+            (session.close()).await;
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
+            return __v;
+        }
+    }
+    parse_forecast(payload, office_code, fetched_at)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

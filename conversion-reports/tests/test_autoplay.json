@@ -2,9 +2,9 @@
  "source": "tests/test_autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 135,
- "full": 98,
- "partial": 4,
+ "total": 138,
+ "full": 100,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_autoplay.py:7:0",
@@ -25,10 +25,10 @@
    "reason": "function `use_temp_settings` has unannotated parameter(s): test"
   },
   {
-   "src": "tests/test_autoplay.py:28:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `choose` cannot be determined uniquely from its return statements"
+   "src": "tests/test_autoplay.py:29:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_autoplay.py:32:8",
@@ -223,6 +223,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_autoplay.py:28:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `choose` inferred as `AutoplayResult`"
   }
  ],
  "llm_filled": 0,

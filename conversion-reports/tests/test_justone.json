@@ -2,9 +2,9 @@
  "source": "tests/test_justone.py",
  "from": "python",
  "to": "rust",
- "total": 165,
+ "total": 163,
  "full": 158,
- "partial": 4,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_justone.py:4:0",
@@ -26,12 +26,6 @@
   }
  ],
  "partial_notes": [
-  {
-   "src": "tests/test_justone.py:10:41",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
   {
    "src": "tests/test_justone.py:18:45",
    "node": "DictLit",

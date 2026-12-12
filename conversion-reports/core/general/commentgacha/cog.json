@@ -2,8 +2,8 @@
  "source": "core/general/commentgacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 364,
- "full": 321,
+ "total": 406,
+ "full": 359,
  "partial": 35,
  "unsupported": [
   {
@@ -31,16 +31,40 @@
    "reason": "statement AsyncFor is not supported in v1"
   },
   {
-   "src": "core/general/commentgacha/cog.py:159:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `user_sub` has unannotated parameter(s): match"
+   "src": "core/general/commentgacha/cog.py:160:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
   },
   {
-   "src": "core/general/commentgacha/cog.py:165:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `role_sub` has unannotated parameter(s): match"
+   "src": "core/general/commentgacha/cog.py:160:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:163:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:166:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:166:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:169:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
   },
   {
    "src": "core/general/commentgacha/cog.py:206:0",

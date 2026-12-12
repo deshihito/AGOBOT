@@ -2,8 +2,8 @@
  "source": "tests/test_playing_cards.py",
  "from": "python",
  "to": "rust",
- "total": 394,
- "full": 340,
+ "total": 400,
+ "full": 348,
  "partial": 12,
  "unsupported": [
   {
@@ -242,18 +242,6 @@
   },
   {
    "src": "tests/test_playing_cards.py:149:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:155:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:156:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

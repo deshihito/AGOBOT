@@ -649,8 +649,8 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // project import `` resolved via crate::
 
+pub use crate::core::general::weather::forecast::fetch_forecast;
 pub use crate::core::general::weather::forecast::WeatherFetchError;
-// UNIMPLEMENTED: project import `forecast` has unresolved symbol(s): fetch_forecast (core/general/weather/cog.py:32:0)
 
 // UNIMPLEMENTED: project import `render` has unresolved symbol(s): render_forecast_png, render_national_png (core/general/weather/cog.py:33:0)
 

@@ -268,34 +268,35 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.zetamodoki")))
 }
 
-#[derive(Debug)]
 pub struct CustomSituationStore {
     pub path: PathBuf,
     pub _data: Option<Value>,
-    pub _lock: Option<Value>,
+    pub _lock: Option<Lock>,
 }
 impl CustomSituationStore {
-    pub fn new(path: PathBuf) -> Self {
-        let mut __this = Self {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
             path: std::path::PathBuf::new(),
             _data: None,
             _lock: None,
-        };
-        __this.path = path;
-        __this._data = None;
-        __this._lock = None;
-        __this
+        }
     }
-    pub fn _get_lock(&mut self) {
-        todo!("UNIMPLEMENTED: method `_get_lock` return type annotation has no Rust equivalent")
+    pub fn new(path: &PathBuf) -> Self {
+        Self {
+            path,
+            _data: None,
+            _lock: None,
+        }
     }
-    pub fn _root(&mut self) {
-        todo!("UNIMPLEMENTED: method `_root` return type annotation has no Rust equivalent")
+    pub fn _get_lock(&self) -> Lock {
+        if self._lock.is_none() {
+            self._lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        }
+        (self._lock).unwrap()
     }
-    pub fn _load(&mut self) {
-        todo!("UNIMPLEMENTED: method `_load` return type annotation has no Rust equivalent")
-    }
-    pub fn _write(&mut self, payload: String) {
+    // UNIMPLEMENTED: function _root: return type annotation has no Rust equivalent in v1 (core/game/zeta/store.py:35:4)
+    // UNIMPLEMENTED: function _load: return type annotation has no Rust equivalent in v1 (core/game/zeta/store.py:40:4)
+    pub fn _write(&self, payload: String) {
         {
             let __r = if true {
                 std::fs::create_dir_all(
@@ -337,11 +338,11 @@ impl CustomSituationStore {
         os.fsync(f.fileno());
         std::fs::rename(&tmp, &self.path).unwrap();
     }
-    pub async fn _save(&mut self) -> bool {
+    pub async fn _save(&self) -> bool {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/zeta/store.py:78:8)
         unreachable!();
     }
-    pub fn list(&mut self, user_id: i64) -> Vec<Value> {
+    pub fn list(&self, user_id: i64) -> Vec<Value> {
         let mut entries = match &(self._root()) {
             Some(__xlate_dict) => __get_or(
                 &__xlate_dict,
@@ -383,7 +384,7 @@ impl CustomSituationStore {
         .map(|e| e)
         .collect::<Vec<_>>()
     }
-    pub fn get(&mut self, user_id: i64, entry_id: String) -> Option<Value> {
+    pub fn get(&self, user_id: i64, entry_id: String) -> Option<Value> {
         self.list(user_id)
             .iter()
             .cloned()
@@ -400,18 +401,10 @@ impl CustomSituationStore {
             .next()
             .unwrap_or(())
     }
-    pub fn to_persona<__T0>(&mut self, __arg0: __T0) -> BotPersona {
-        todo!("UNIMPLEMENTED: method `to_persona` has unannotated parameter `entry`")
-    }
-    pub async fn _mutate<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_mutate` has unannotated parameter `fn`")
-    }
-    pub async fn add<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `add` has unannotated parameter `fields`")
-    }
-    pub async fn update<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `update` has unannotated parameter `fields`")
-    }
+    // UNIMPLEMENTED: function `to_persona` has unannotated parameter(s): entry (core/game/zeta/store.py:93:4)
+    // UNIMPLEMENTED: function `_mutate` has unannotated parameter(s): fn (core/game/zeta/store.py:102:4)
+    // UNIMPLEMENTED: function `add` has unannotated parameter(s): fields (core/game/zeta/store.py:117:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): fields (core/game/zeta/store.py:126:4)
     // UNIMPLEMENTED: return type of `delete` cannot be determined uniquely from its return statements (core/game/zeta/store.py:135:4)
 }
 

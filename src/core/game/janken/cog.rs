@@ -3822,13 +3822,13 @@ impl JankenGame {
         __this.guild_id = guild_id;
         __this.host_id = host_id;
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.alive = vec![];
+        __this.alive = Vec::<serde_json::Value>::new();
         __this.choices = serde_json::Value::Object(vec![].into_iter().collect());
         __this.phase = "recruit".to_string();
         __this.round = 0;
-        __this.log = vec![];
+        __this.log = Vec::<serde_json::Value>::new();
         __this.wager = 0;
-        __this.escrow = vec![];
+        __this.escrow = Vec::<serde_json::Value>::new();
         __this.last_reveal = None;
         __this
     }

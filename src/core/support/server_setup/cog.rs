@@ -3265,7 +3265,7 @@ pub fn channel_list_text(channel_ids: Vec<i64>, limit: i64) -> String {
     if !(!(ids).is_empty()) {
         return "なし".to_string();
     }
-    let mut shown: Vec<String> = vec![];
+    let mut shown: Vec<String> = Vec::<String>::new();
     let mut best = ();
     for cid in ids {
         shown.push(cid);

@@ -3811,7 +3811,7 @@ pub fn is_kana_word(text: String) -> bool {
         .trim()
         .to_string(),
     );
-    ((t).chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| { let __cmp_1 = *c; ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || *c.as_str() == "ー")
+    ((t).chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| { let __cmp_1 = (*c); ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || (*c).as_str() == "ー")
 }
 
 pub fn normalize(text: String) -> String {
@@ -3929,12 +3929,12 @@ impl ShiritoriGame {
         __this.guild_id = guild_id;
         __this.host_id = host_id;
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.out = vec![];
+        __this.out = Vec::<serde_json::Value>::new();
         __this.phase = "recruit".to_string();
         __this.topic = None;
         __this.last_word = None;
         __this.used = std::collections::HashSet::new();
-        __this.history = vec![];
+        __this.history = Vec::<serde_json::Value>::new();
         __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.current = None;
         __this.answer = None;
@@ -4159,11 +4159,15 @@ impl OdaiShiritori {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    if m.is_some() {
+                                    (if m.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
-                                        ()
-                                    },
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    })
+                                    .unwrap(),
                                 ])
                             })
                             .collect::<Vec<_>>()),

@@ -4331,7 +4331,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Vec<Value>> {
-                                    return Some(vec![]);
+                                    return Some(Vec::<serde_json::Value>::new());
                                     None
                                 },
                             ));
@@ -4359,7 +4359,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
             }
         }
     }
-    let mut prs: Vec<Value> = vec![];
+    let mut prs: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut seen: HashSet<i64> = {
         let __src: HashSet<Value> = (std::collections::HashSet::new());
         __src
@@ -4385,8 +4385,8 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
         subject = subject.trim().to_string();
         let mut body_lines = __xlate_splitlines(&body)
             .iter()
-            .filter(|line| !(**line.trim().to_string()).is_empty())
-            .map(|line| *line.trim().to_string())
+            .filter(|line| !((**line).trim().to_string()).is_empty())
+            .map(|line| (*line).trim().to_string())
             .collect::<Vec<_>>();
         let mut r#match = __data_PR_RE().search(&subject);
         if !((r#match).as_ref().is_some_and(|__x| true)) {

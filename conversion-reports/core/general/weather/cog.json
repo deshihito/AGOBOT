@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 43,
- "full": 23,
+ "full": 24,
  "partial": 6,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/general/weather/cog.py:32:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `forecast` has unresolved symbol(s): fetch_forecast"
   },
   {
    "src": "core/general/weather/cog.py:33:0",

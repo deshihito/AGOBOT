@@ -2,9 +2,6 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
-fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
-    v.get(k).cloned().unwrap_or(default)
-}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -717,6 +714,12 @@ pub fn __global_ROOMS() -> &'static std::sync::Mutex<HashMap<String, RoomConfig>
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
+pub fn __data_GLOBAL_ROOMS() -> &'static HashMap<String, Vec<VoiceRecvClient>> {
+    static DATA: std::sync::OnceLock<HashMap<String, Vec<VoiceRecvClient>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
 // UNIMPLEMENTED: function _room_to_dict: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:59:0)
 
 // UNIMPLEMENTED: function `_room_from_dict` has unannotated parameter(s): data (core/vc/globalvc/rooms.py:77:0)
@@ -803,7 +806,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
 }
 
 pub fn ensure_official_rooms() -> Vec<String> {
-    let mut created: Vec<String> = vec![];
+    let mut created: Vec<String> = Vec::<String>::new();
     for (code, (theme_name, theme_desc, free_name, free_desc)) in __data_OFFICIAL_ROOMS().iter() {
         for (name, desc, auto) in (
             (theme_name, theme_desc, true),
@@ -849,7 +852,7 @@ pub fn ensure_official_rooms() -> Vec<String> {
 
 pub fn rotate_room_themes(now: Option<__XlateDatetime>) -> Vec<String> {
     let mut day = theme_day(now);
-    let mut changed: Vec<String> = vec![];
+    let mut changed: Vec<String> = Vec::<String>::new();
     for room in __global_ROOMS()
         .lock()
         .unwrap()
@@ -1107,63 +1110,68 @@ pub fn _room_user_count(room_name: String) -> i64 {
     ((_room_members(room_name)).len() as i64)
 }
 
-// UNIMPLEMENTED: function `_remove_vc_from_rooms` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:237:0)
+pub fn _remove_vc_from_rooms(vc: VoiceRecvClient) -> Option<String> {
+    for (room_name, clients) in __data_GLOBAL_ROOMS()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+    {
+        if clients.contains(&(vc)) {
+            {
+                let __v = vc;
+                match clients.iter().position(|__x| __x == &__v) {
+                    Some(__p) => {
+                        clients.remove(__p);
+                    }
+                    None => {
+                        __xlate_raise("ValueError", "list.remove(x): x not in list".to_string())
+                    }
+                }
+            };
+            if !(!(clients).is_empty()) {
+                // UNIMPLEMENTED: statement Delete is not supported in v1 (core/vc/globalvc/rooms.py:243:16)
+            }
+            return Some(room_name);
+        }
+    }
+    {
+        None
+    }
+}
 
 pub fn _prune_dead_clients(room_name: Option<String>) {
     let mut now = __xlate_monotonic();
     let mut names = if (room_name).as_ref().is_some_and(|__x| !__x.is_empty()) {
-        {
-            let __src: Vec<String> = (vec![room_name.clone().unwrap()]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        }
+        vec![room_name.clone().unwrap()]
     } else {
-        {
-            let __v = (GLOBAL_ROOMS);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .collect::<Vec<_>>()
+        (__data_GLOBAL_ROOMS())
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .collect::<Vec<_>>()
     };
     for name in names {
-        for vc in {
-            let __v = (__get_or(&GLOBAL_ROOMS, name, serde_json::to_value(&(())).unwrap()));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .collect::<Vec<_>>()
+        for vc in __data_GLOBAL_ROOMS()
+            .get(&name)
+            .cloned()
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            })
+            .into_iter()
+            .collect::<Vec<_>>()
         {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope (core/vc/globalvc/rooms.py:258:12)
             if connected {
                 vc._gvc_down_since = ();
                 continue;
             }
-            let mut since = vc
-                .get("_gvc_down_since")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut since = getattr(vc, "_gvc_down_since", ());
             if since.is_none() {
                 vc._gvc_down_since = now;
             } else if now - since >= STALE_VC_GRACE_SECONDS {
@@ -1229,11 +1237,63 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
     }
 }
 
-// UNIMPLEMENTED: function `_disconnect_and_cleanup` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:277:0)
+pub async fn _disconnect_and_cleanup(vc: VoiceRecvClient) {
+    _remove_vc_from_rooms(vc);
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<()> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                vc.stop_listening();
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!("{}", "stop_listening 失敗 (無視)"));
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return;
+        }
+    }
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/globalvc/rooms.py:284:4)
+}
 
 pub fn _watchdog_interval_seconds(mut rooms: Option<Value>) -> f64 {
     rooms = if rooms.is_none() {
-        GLOBAL_ROOMS
+        __data_GLOBAL_ROOMS()
     } else {
         rooms.clone().unwrap()
     };
@@ -1293,17 +1353,17 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_17: Option<()> = None;
-            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_16 =
+            let mut __try_ret_21: Option<()> = None;
+            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_20 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/rooms.py:24:4)
                     None
                 }));
-            match __try_res_16 {
+            match __try_res_20 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_17 = __r;
+                        __try_ret_21 = __r;
                     } else {
                     }
                 }
@@ -1311,36 +1371,35 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_19 = std::panic::catch_unwind(
+                            let __h_res_23 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let mut np = ();
                                     None
                                 }),
                             );
-                            match __h_res_19 {
+                            match __h_res_23 {
                                 Ok(__hr) => {
-                                    __try_ret_17 = __hr;
+                                    __try_ret_21 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_18 = Some(__hp);
+                                    __try_pend_22 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_18 = Some(__payload);
+                            __try_pend_22 = Some(__payload);
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_22 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_18 {
+            if let Some(__p) = __try_pend_22 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_17 {
+            if let Some(__v) = __try_ret_21 {
                 return;
             }
         }
-        // UNIMPLEMENTED: annotated assignment `GLOBAL_ROOMS` has an unsupported type annotation (core/vc/globalvc/rooms.py:56:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

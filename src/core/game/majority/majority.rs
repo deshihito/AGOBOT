@@ -436,7 +436,7 @@ impl MajoritySession {
             }
             __items.into_iter()
         }
-        .all(|uid| self.answers.get(&*uid).is_some())
+        .all(|uid| self.answers.get(&(*uid)).is_some())
     }
     pub fn tally(&mut self) {
         todo!("UNIMPLEMENTED: method `tally` return type annotation has no Rust equivalent")

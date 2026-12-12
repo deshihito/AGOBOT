@@ -4032,7 +4032,7 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
     let mut contains = replies
         .iter()
         .filter(|reply| {
-            __get(&**reply, "match").as_str() == Some("contains")
+            __get(&(**reply), "match").as_str() == Some("contains")
                 && ((_trigger_key(__str_of(
                     &((**reply)
                         .get("trigger")
@@ -4049,7 +4049,7 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
                         .clone()),
                 )))
         })
-        .map(|reply| *reply)
+        .map(|reply| (*reply).clone())
         .collect::<Vec<_>>();
     if !(!(contains).is_empty()) {
         return { None };
@@ -4059,7 +4059,7 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
 
 pub fn choose_response(response: String) -> String {
     let mut lines = __xlate_splitlines(&response);
-    if !(lines.iter().any(|line| *line.starts_with(&":"))) {
+    if !(lines.iter().any(|line| (*line).starts_with(&":"))) {
         return response;
     }
     let mut candidates = lines
@@ -4067,20 +4067,20 @@ pub fn choose_response(response: String) -> String {
         .filter(|line| {
             __truthy(
                 &({
-                    let __v = (**line.starts_with(&":")).clone();
+                    let __v = ((**line).starts_with(&":")).clone();
                     if __v {
                         serde_json::to_value(&(__v)).unwrap()
                     } else {
-                        serde_json::to_value(&(**line.trim().to_string())).unwrap()
+                        serde_json::to_value(&((**line).trim().to_string())).unwrap()
                     }
                 }),
             )
         })
         .map(|line| {
-            if *line.starts_with(&":") {
-                __xlate_slice_str(&*line, Some(1 as i64), None, None)
+            if (*line).starts_with(&":") {
+                __xlate_slice_str(&(*line), Some(1 as i64), None, None)
             } else {
-                *line
+                (*line)
             }
         })
         .collect::<Vec<_>>();
@@ -4105,14 +4105,14 @@ pub fn _has_min_role(author: &Value, min_role_id: i64) -> bool {
     } {
         return true;
     }
-    { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == min_role_id)
+    { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &(*role); () } == min_role_id)
 }
 
 pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
     if !(role_id.is_boolean() || role_id.is_i64() || role_id.is_u64()) {
         return;
     }
-    if { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == role_id) {
+    if { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &(*role); () } == role_id) {
         return;
     }
     let mut get_role = guild

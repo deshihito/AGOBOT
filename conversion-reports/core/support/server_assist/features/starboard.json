@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 675,
- "full": 607,
- "partial": 40,
+ "total": 679,
+ "full": 609,
+ "partial": 43,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/starboard.py:8:0",
@@ -43,10 +43,10 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:65:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock_for: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/starboard.py:66:34",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:118:12",
@@ -167,12 +167,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:35:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_locks` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -219,10 +213,16 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:44:4",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
+   "src": "core/support/server_assist/features/starboard.py:35:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:35:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:83:12",

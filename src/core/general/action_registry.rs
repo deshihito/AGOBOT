@@ -134,6 +134,21 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') {
         '"'
@@ -223,6 +238,153 @@ fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
         .map(|__b| if *__b { "True" } else { "False" })
         .collect();
     format!("[{}]", __parts.join(", "))
+}
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -885,7 +1047,274 @@ impl ActionSpec {
     }
 }
 
-// UNIMPLEMENTED: function `convert_param_input` has unannotated parameter(s): param (core/general/action_registry.py:244:0)
+pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
+    // import re (mapped)
+    if ({
+        let _ = &param;
+        false
+    }) {
+        let mut label = param.get("label") || param.get("name") || !("引数").is_empty();
+        let mut ptype = param.get("type");
+        let mut choices = param.get("choices") || !(vec![]).is_empty();
+    } else {
+        let mut label = {
+            let __v = (param.label).clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                param.name
+            }
+        };
+        let mut ptype = param.r#type;
+        let mut choices = param.choices;
+    }
+    raw = {
+        let __v = (raw).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    }
+    .trim()
+    .to_string();
+    if ptype == "int" {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Value> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    return Some(serde_json::to_value(&(__xlate_parse_int(&raw))).unwrap());
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    let mut value: f64 = 0.0f64;
+                                    {
+                                        __xlate_install_exc_hook();
+                                        let mut __try_ret_5: Option<Value> = None;
+                                        let mut __try_pend_6: Option<
+                                            Box<dyn std::any::Any + Send>,
+                                        > = None;
+                                        let __try_res_4 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                                value = __xlate_parse_float(&raw);
+                                                None
+                                            }),
+                                        );
+                                        match __try_res_4 {
+                                            Ok(__r) => {
+                                                if __r.is_some() {
+                                                    __try_ret_5 = __r;
+                                                } else {
+                                                }
+                                            }
+                                            Err(__payload) => {
+                                                if let Some(__exc) =
+                                                    __payload.downcast_ref::<__XlateExc>()
+                                                {
+                                                    let __exc = __exc.clone();
+                                                    if __xlate_exc_matches(&__exc, "ValueError") {
+                                                        let __h_res_7 = std::panic::catch_unwind(
+                                                            std::panic::AssertUnwindSafe(
+                                                                || -> Option<Value> {
+                                                                    __xlate_raise("ValueError", format!("{}", format!("{}は整数で入力してください。", label)));
+                                                                    None
+                                                                },
+                                                            ),
+                                                        );
+                                                        match __h_res_7 {
+                                                            Ok(__hr) => {
+                                                                __try_ret_5 = __hr;
+                                                            }
+                                                            Err(__hp) => {
+                                                                __try_pend_6 = Some(__hp);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        __try_pend_6 = Some(__payload);
+                                                    }
+                                                } else {
+                                                    __try_pend_6 = Some(__payload);
+                                                }
+                                            }
+                                        }
+                                        if let Some(__p) = __try_pend_6 {
+                                            std::panic::resume_unwind(__p);
+                                        }
+                                        if let Some(__v) = __try_ret_5 {
+                                            return Some(__v);
+                                        }
+                                    }
+                                    if !(value.is_integer()) {
+                                        __xlate_raise(
+                                            "ValueError",
+                                            format!(
+                                                "{}",
+                                                format!("{}は整数で入力してください。", label)
+                                            ),
+                                        );
+                                    }
+                                    return Some(serde_json::to_value(&(value as i64)).unwrap());
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+    }
+    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()])
+        .contains(&ptype)
+    {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<Value> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    return Some(serde_json::to_value(&(__xlate_parse_float(&raw))).unwrap());
+                    None
+                }));
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    __xlate_raise(
+                                        "ValueError",
+                                        format!(
+                                            "{}",
+                                            format!("{}は数値で入力してください。", label)
+                                        ),
+                                    );
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return __v;
+            }
+        }
+    }
+    if ptype == "bool" {
+        let mut lowered = raw.to_lowercase();
+        if std::collections::HashSet::from([
+            "true".to_string(),
+            "on".to_string(),
+            "オン".to_string(),
+            "有効".to_string(),
+            "yes".to_string(),
+            "1".to_string(),
+        ])
+        .contains(&lowered)
+        {
+            return serde_json::to_value(&(true)).unwrap();
+        }
+        if std::collections::HashSet::from([
+            "false".to_string(),
+            "off".to_string(),
+            "オフ".to_string(),
+            "無効".to_string(),
+            "no".to_string(),
+            "0".to_string(),
+        ])
+        .contains(&lowered)
+        {
+            return serde_json::to_value(&(false)).unwrap();
+        }
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("{}はオン/オフで入力してください。", label)),
+        );
+    }
+    if ptype == "choice" {
+        for (choice_label, choice_value) in choices {
+            if raw == format!("{}", choice_value) || raw == format!("{}", choice_label) {
+                return choice_value;
+            }
+        }
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("{}は選択肢の中から入力してください。", label)),
+        );
+    }
+    if std::collections::HashSet::from([
+        "member".to_string(),
+        "user".to_string(),
+        "channel".to_string(),
+        "role".to_string(),
+    ])
+    .contains(&ptype)
+    {
+        let mut digits = __XlatePattern::new(&"\\D").sub(&"", &raw);
+        if !(!(digits).is_empty()) {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", format!("{}は対象を指定してください。", label)),
+            );
+        }
+        return serde_json::to_value(&(__xlate_parse_int(&digits))).unwrap();
+    }
+    serde_json::to_value(&(raw)).unwrap()
+}
 
 pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
     if !((params).as_ref().is_some_and(|__x| __truthy(__x))) {
@@ -1073,7 +1502,7 @@ pub fn build_general_actions(
     general_actions: [(&str, &[(&str, &str)])],
     general_genres: [(&str, (&str, &str))],
 ) -> Vec<ActionSpec> {
-    let mut specs: Vec<ActionSpec> = vec![];
+    let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (genre, items) in general_actions.iter() {
         let (mut genre_label, mut genre_desc) = general_genres[genre];
         for (label, value) in items {
@@ -1279,7 +1708,7 @@ pub fn __data_VC_ACTION_PARAMS() -> &'static Value {
 }
 
 pub fn build_vc_actions() -> Vec<ActionSpec> {
-    let mut specs: Vec<ActionSpec> = vec![];
+    let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
         let mut kwargs: Value = serde_json::Value::Object(
             vec![(
@@ -1400,7 +1829,7 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     use crate::core::support::common::SUPPORT_GENRES;
     // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
     use crate::core::game::hub::game_guides::GAME_ORDER;
-    let mut specs: Vec<ActionSpec> = vec![];
+    let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     specs.extend(build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES));
     specs.extend(build_vc_actions());
     specs.extend(build_game_actions(

@@ -2,8 +2,8 @@
  "source": "tests/test_tothread_renders.py",
  "from": "python",
  "to": "rust",
- "total": 207,
- "full": 157,
+ "total": 222,
+ "full": 170,
  "partial": 22,
  "unsupported": [
   {
@@ -19,10 +19,22 @@
    "reason": "module function `threading.current_thread` has no rule"
   },
   {
-   "src": "tests/test_tothread_renders.py:33:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `assert_called_once_off_main` has unannotated parameter `case`"
+   "src": "tests/test_tothread_renders.py:34:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertEqual` has no rule"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:35:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.main_thread` has no rule"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:35:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsNot` has no rule"
   },
   {
    "src": "tests/test_tothread_renders.py:40:8",

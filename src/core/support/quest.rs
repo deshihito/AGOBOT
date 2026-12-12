@@ -3112,8 +3112,8 @@ impl QuestRegion {
             return true;
         }
         countries.iter().any(|c| {
-            !self.exclude.contains(&*c)
-                && (!(!(self.include).is_empty()) || self.include.contains(&*c))
+            !self.exclude.contains(&(*c))
+                && (!(!(self.include).is_empty()) || self.include.contains(&(*c)))
         })
     }
 }
@@ -3461,7 +3461,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
         if !((rows.is_array())) {
             __xlate_raise("QuestError|Exception|Exception", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
-        let mut items: Vec<QuestItem> = vec![];
+        let mut items: Vec<QuestItem> = Vec::<QuestItem>::new();
         for row in rows.as_array().unwrap().clone() {
             if !((row.is_object())) {
                 continue;
@@ -3490,9 +3490,8 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
     rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, "".to_string(), "".to_string(), "".to_string(), { None }, { None })).collect::<Vec<_>>()
 }
 
-#[derive(Debug)]
 pub struct QuestFetcher {
-    pub session: Option<Value>,
+    pub session: ClientSession,
     pub _etag: Option<String>,
     pub _last_modified: Option<String>,
     pub _items: Vec<QuestItem>,
@@ -3504,35 +3503,24 @@ pub struct QuestFetcher {
     pub last_error: Option<String>,
 }
 impl QuestFetcher {
-    pub fn new(session: Value) -> Self {
-        let mut __this = Self {
-            session: None,
+    pub fn new(session: ClientSession) -> Self {
+        Self {
+            session,
             _etag: None,
             _last_modified: None,
-            _items: Vec::new(),
-            regions: std::collections::HashMap::new(),
+            _items: Vec::<QuestItem>::new(),
+            regions: HashMap::new(),
             _regions_etag: None,
-            _next_allowed: 0.0f64,
-            _failures: 0i64,
+            _next_allowed: 0.0,
+            _failures: 0,
             last_ok: None,
             last_error: None,
-        };
-        __this.session = Some(session);
-        __this._etag = None;
-        __this._last_modified = None;
-        __this._items = vec![];
-        __this.regions = HashMap::new();
-        __this._regions_etag = None;
-        __this._next_allowed = 0.0;
-        __this._failures = 0;
-        __this.last_ok = None;
-        __this.last_error = None;
-        __this
+        }
     }
-    pub fn _defer(&mut self, seconds: f64) {
+    pub fn _defer(&self, seconds: f64) {
         self._next_allowed = __xlate_monotonic() + seconds * __xlate_rand_uniform(1.0, 1.3);
     }
-    pub fn _fail(&mut self, message: String, retry_after: Option<f64>) -> QuestError {
+    pub fn _fail(&self, message: String, retry_after: Option<f64>) -> QuestError {
         self._failures += 1;
         let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) {
             retry_after.unwrap()
@@ -3540,10 +3528,10 @@ impl QuestFetcher {
             std::cmp::min(3600, QUEST_POLL_SECONDS * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)"))
         };
         self._defer(std::cmp::max(delay, QUEST_POLL_SECONDS));
-        self.last_error = Some(message);
+        self.last_error = Some(message.clone());
         QuestError::new(message)
     }
-    pub async fn fetch(&mut self) -> Vec<QuestItem> {
+    pub async fn fetch(&self) -> Vec<QuestItem> {
         let mut url = _quest_feed_url();
         if !(!(url).is_empty()) {
             __xlate_raise(
@@ -3583,11 +3571,14 @@ impl QuestFetcher {
         // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:295:8)
         if body.is_some() {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/quest.py:330:12)
-            self._etag = Some(etag);
-            self._last_modified = Some(modified);
+            self._etag = etag;
+            self._last_modified = modified;
         }
         self._failures = 0;
-        self.last_error = None;
+        self.last_error = {
+            let _ = (());
+            None
+        };
         self.last_ok = Some(
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -3597,7 +3588,7 @@ impl QuestFetcher {
         (self._fetch_regions()).await;
         self._items.iter().cloned().collect::<Vec<_>>()
     }
-    pub async fn _fetch_regions(&mut self) {
+    pub async fn _fetch_regions(&self) {
         let mut headers = serde_json::Value::Object(
             vec![
                 (
@@ -3645,7 +3636,7 @@ impl QuestNotifyMessage {
             let __ui_8 = None;
             __XlateView::new_layout(__ui_8)
         };
-        let mut children: Vec<__XlateUiItem> = vec![];
+        let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
         if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
             children.push(__XlateTextDisplay::new(
                 format!("<@&{}>", role_id.unwrap()),
@@ -3765,7 +3756,9 @@ impl QuestSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function quest_lock: return type annotation has no Rust equivalent in v1 (core/support/quest.py:661:4)
+    pub fn quest_lock(&self, guild_id: i64) -> Lock {
+        self._quest_locks.setdefault(guild_id, todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))
+    }
     pub fn quest_last_error(&self) -> Option<String> {
         if self._quest.is_some() {
             self._quest.last_error

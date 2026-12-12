@@ -1130,7 +1130,7 @@ pub fn sns_epoch(value: Option<String>) -> Option<i64> {
 pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:207:4)
     let mut name = root.findtext("a:author/a:name") || root.findtext("a:title").strip();
-    let mut items: Vec<SnsItem> = vec![];
+    let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
     for entry in root.findall("a:entry", _SNS_NS) {
         let mut video_id = entry.findtext("yt:videoId") || !("").is_empty().strip();
         if !(video_id) {
@@ -1185,7 +1185,7 @@ pub fn sns_youtube_kind_allowed(item: SnsItem, settings: &Value) -> bool {
 pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:250:4)
     let mut channel_title = _sns_text(root.findtext("channel/title"));
-    let mut items: Vec<SnsItem> = vec![];
+    let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
     for node in root.iter("item") {
         let mut link = node.findtext("link") || !("").is_empty().strip();
         let mut guid = node.findtext("guid") || link.strip();
@@ -1261,7 +1261,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:290:4)
     if root.tag.endswith("}feed") || root.tag == "feed" {
         let mut title = root.findtext("a:title") || !("").is_empty().strip();
-        let mut items: Vec<SnsItem> = vec![];
+        let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
         for entry in root.findall("a:entry", _SNS_NS) {
             let mut link_el = entry.find("a:link[@rel='alternate']", _SNS_NS);
             if link_el.is_none() {
@@ -1340,8 +1340,8 @@ pub fn parse_x_username(mut raw: String) -> String {
 pub fn sns_x_since_id(seen: Vec<String>) -> Option<String> {
     let mut ids = seen
         .iter()
-        .filter(|s| (!**s.is_empty() && **s.chars().all(|__c| __c.is_numeric())))
-        .map(|s| *s)
+        .filter(|s| (!(**s).is_empty() && (**s).chars().all(|__c| __c.is_numeric())))
+        .map(|s| (*s).clone())
         .collect::<Vec<_>>();
     if !(ids).is_empty() {
         Some(max(ids))
@@ -1405,25 +1405,15 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
 
 // UNIMPLEMENTED: function `parse_fx_statuses` has unannotated parameter(s): payload (core/support/sns.py:435:0)
 
-#[derive(Debug)]
 pub struct SnsFetcher {
-    pub session: Option<Value>,
+    pub session: ClientSession,
 }
 impl SnsFetcher {
-    pub fn new(session: Value) -> Self {
-        let mut __this = Self { session: None };
-        __this.session = Some(session);
-        __this
+    pub fn new(session: ClientSession) -> Self {
+        Self { session }
     }
-    pub async fn _get<__T0, __T1, __T2>(
-        &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-    ) -> (i64, Vec<u8>) {
-        todo!("UNIMPLEMENTED: method `_get` has unannotated parameter `params`")
-    }
-    pub async fn resolve_youtube(&mut self, mut raw: String) -> String {
+    // UNIMPLEMENTED: function `_get` has unannotated parameter(s): params, headers (core/support/sns.py:493:4)
+    pub async fn resolve_youtube(&self, mut raw: String) -> String {
         raw = {
             let __v = (raw).clone();
             if !(__v).is_empty() {
@@ -1555,7 +1545,7 @@ impl SnsFetcher {
             ),
         );
     }
-    pub async fn youtube_feed(&mut self, channel_id: String) -> (String, Vec<SnsItem>) {
+    pub async fn youtube_feed(&self, channel_id: String) -> (String, Vec<SnsItem>) {
         let (mut status, mut body) = (self._get(
             "https://www.youtube.com/feeds/videos.xml".to_string(),
             serde_json::Value::Object(
@@ -1586,27 +1576,19 @@ impl SnsFetcher {
         }
         parse_youtube_feed(body)
     }
-    pub async fn _fx_get_json<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_fx_get_json` return type annotation has no Rust equivalent")
-    }
-    pub async fn x_fx_lookup_user(&mut self, username: String) -> (String, String) {
+    // UNIMPLEMENTED: function _fx_get_json: return type annotation has no Rust equivalent in v1 (core/support/sns.py:560:4)
+    pub async fn x_fx_lookup_user(&self, username: String) -> (String, String) {
         let mut payload = (self._fx_get_json(format!("/2/profile/{}", quote(username)))).await;
         parse_fx_profile(payload, username)
     }
-    pub async fn x_fx_posts(&mut self, username: String) -> Vec<SnsItem> {
+    pub async fn x_fx_posts(&self, username: String) -> Vec<SnsItem> {
         let mut payload =
             (self._fx_get_json(format!("/2/profile/{}/statuses", quote(username)))).await;
         parse_fx_statuses(payload, username)
     }
-    pub fn _github_headers(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: method `_github_headers` return type annotation has no Rust equivalent"
-        )
-    }
-    pub async fn _github_json<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_github_json` has unannotated parameter `params`")
-    }
-    pub async fn resolve_github(&mut self, raw: String) -> String {
+    // UNIMPLEMENTED: function _github_headers: return type annotation has no Rust equivalent in v1 (core/support/sns.py:586:4)
+    // UNIMPLEMENTED: function `_github_json` has unannotated parameter(s): params (core/support/sns.py:593:4)
+    pub async fn resolve_github(&self, raw: String) -> String {
         let mut full_name = parse_github_repo(raw);
         let mut data = (self._github_json(format!("/repos/{}", full_name), ())).await;
         let mut canonical = if (data.is_object()) {
@@ -1623,10 +1605,8 @@ impl SnsFetcher {
             full_name
         }
     }
-    pub async fn github_items<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `github_items` has unannotated parameter `options`")
-    }
-    pub async fn rss_items(&mut self, url: String) -> (String, Vec<SnsItem>) {
+    // UNIMPLEMENTED: function `github_items` has unannotated parameter(s): options (core/support/sns.py:614:4)
+    pub async fn rss_items(&self, url: String) -> (String, Vec<SnsItem>) {
         let (mut status, mut body) = (self._get(url, (), ())).await;
         if status != 200 {
             __xlate_raise(
@@ -1639,10 +1619,8 @@ impl SnsFetcher {
         }
         parse_generic_feed(body)
     }
-    pub async fn lookup<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `lookup` return type annotation has no Rust equivalent")
-    }
-    pub async fn poll(&mut self, sub: &Value) -> (Vec<SnsItem>, Option<String>) {
+    // UNIMPLEMENTED: function lookup: return type annotation has no Rust equivalent in v1 (core/support/sns.py:645:4)
+    pub async fn poll(&self, sub: &Value) -> (Vec<SnsItem>, Option<String>) {
         if (sub)
             .get("platform")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
@@ -1734,7 +1712,9 @@ impl SnsSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function sns_lock: return type annotation has no Rust equivalent in v1 (core/support/sns.py:1192:4)
+    pub fn sns_lock(&self, guild_id: i64) -> Lock {
+        self._sns_locks.setdefault(guild_id, todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))
+    }
     // UNIMPLEMENTED: function `show_sns_notify_settings` has unannotated parameter(s): interaction (core/support/sns.py:1196:4)
     pub async fn sns_add_subscription(
         &self,

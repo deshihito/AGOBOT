@@ -3539,7 +3539,7 @@ impl NGGame {
         __this.host_id = host_id;
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.words = Some(serde_json::Value::Object(vec![].into_iter().collect()));
-        __this.out = vec![];
+        __this.out = Vec::<serde_json::Value>::new();
         __this.phase = "recruit".to_string();
         __this
     }

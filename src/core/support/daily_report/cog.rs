@@ -650,7 +650,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(DailyReportCog::new(bot, (), ()).__xlate_cog_meta())
+        __bot.add_cog(DailyReportCog::new(bot, { None }, ()).__xlate_cog_meta())
     };
 }
 

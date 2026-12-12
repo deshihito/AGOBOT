@@ -386,7 +386,7 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
     if !__data_MODES().contains(&mode) {
         mode = MODE_OFF;
     }
-    let mut actions: Vec<String> = vec![];
+    let mut actions: Vec<String> = Vec::<String>::new();
     let mut seen: HashSet<String> = {
         let __src: HashSet<Value> = (std::collections::HashSet::new());
         __src

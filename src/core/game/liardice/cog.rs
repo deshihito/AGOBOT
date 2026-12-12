@@ -2882,7 +2882,13 @@ impl BidView {
             .collect::<Vec<i64>>()
             .iter()
             .map(|n| {
-                __XlateSelectOption::new(format!("{}個", *n), format!("{}", *n), None, None, false)
+                __XlateSelectOption::new(
+                    format!("{}個", (*n)),
+                    format!("{}", (*n)),
+                    None,
+                    None,
+                    false,
+                )
             })
             .collect::<Vec<_>>();
         let mut count_select = {
@@ -2914,14 +2920,17 @@ impl BidView {
                             "{} {}の目",
                             FACE_EMOJI
                                 .iter()
-                                .find(|(__k, _)| *__k == *f)
+                                .find(|(__k, _)| *__k == (*f))
                                 .map(|(_, __v)| *__v)
-                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *f))),
-                            *f
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("{:?}", (*f))
+                                )),
+                            (*f)
                         ),
-                        if *f == 1 { "（ワイルド）" } else { "" }
+                        if (*f) == 1 { "（ワイルド）" } else { "" }
                     ),
-                    format!("{}", *f),
+                    format!("{}", (*f)),
                     None,
                     None,
                     false,

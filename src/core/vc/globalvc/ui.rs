@@ -2481,7 +2481,6 @@ pub use crate::core::vc::globalvc::common::*;
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
 pub use crate::core::vc::globalvc::rooms::_room_user_count;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS (core/vc/globalvc/ui.py:31:0)
 
 pub use crate::core::vc::globalvc::lang::effective_filter_lang;
 pub use crate::core::vc::globalvc::lang::locale_label;

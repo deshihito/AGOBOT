@@ -729,7 +729,7 @@ pub fn select_pending(
     now_seconds: f64,
     limit: i64,
 ) -> Vec<(String, Option<Value>)> {
-    let mut chosen: Vec<(String, Option<Value>)> = vec![];
+    let mut chosen: Vec<(String, Option<Value>)> = Vec::<(String, Option<Value>)>::new();
     for (key, raw) in records.as_object().unwrap().iter() {
         let mut entry = parse_outbox_entry(raw);
         if entry.is_none() {

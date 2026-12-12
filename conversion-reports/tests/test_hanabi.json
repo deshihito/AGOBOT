@@ -2,8 +2,8 @@
  "source": "tests/test_hanabi.py",
  "from": "python",
  "to": "rust",
- "total": 357,
- "full": 348,
+ "total": 355,
+ "full": 346,
  "partial": 8,
  "unsupported": [
   {

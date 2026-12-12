@@ -1406,7 +1406,10 @@ impl Othello {
                                     &(if black.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(black)
                                     } else {
-                                        ()
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
                                     }),
                                 )
                                 .unwrap(),
@@ -1417,7 +1420,10 @@ impl Othello {
                                     &(if white.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(white)
                                     } else {
-                                        ()
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
                                     }),
                                 )
                                 .unwrap(),

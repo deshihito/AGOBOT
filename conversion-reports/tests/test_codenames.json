@@ -2,9 +2,9 @@
  "source": "tests/test_codenames.py",
  "from": "python",
  "to": "rust",
- "total": 390,
- "full": 384,
- "partial": 5,
+ "total": 385,
+ "full": 381,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_codenames.py:9:0",
@@ -19,18 +19,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_codenames.py:16:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_codenames.py:21:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_codenames.py:50:4",

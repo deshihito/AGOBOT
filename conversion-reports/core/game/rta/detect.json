@@ -76,13 +76,13 @@
    "src": "core/game/rta/detect.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_sabacha_next_time` has unannotated parameter(s): event_at"
+   "reason": "function `_sabacha_next_time` has unannotated parameter(s): embeds, event_at"
   },
   {
    "src": "core/game/rta/detect.py:71:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_named_field_next_time` has unannotated parameter(s): event_at"
+   "reason": "function `_named_field_next_time` has unannotated parameter(s): embeds, event_at"
   },
   {
    "src": "core/game/rta/detect.py:82:0",

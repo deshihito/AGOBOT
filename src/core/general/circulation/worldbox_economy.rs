@@ -894,7 +894,7 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
 }
 
 pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, Value)> {
-    let mut candidates: Vec<(String, Value, i64)> = vec![];
+    let mut candidates: Vec<(String, Value, i64)> = Vec::<(String, Value, i64)>::new();
     for (key, raw) in records.as_object().unwrap().iter() {
         let mut value = raw;
         if (value.is_string()) {

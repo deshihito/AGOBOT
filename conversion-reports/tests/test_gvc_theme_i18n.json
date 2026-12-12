@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 241,
- "full": 214,
- "partial": 22,
+ "full": 215,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_gvc_theme_i18n.py:41:8",
@@ -85,12 +85,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:37:33",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_gvc_theme_i18n.py:51:8",

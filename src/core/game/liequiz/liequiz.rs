@@ -960,10 +960,10 @@ impl LieQuizSession {
         __this.round_index = -1;
         __this.scores = players
             .iter()
-            .map(|uid| (*uid, 0))
+            .map(|uid| ((*uid), 0))
             .collect::<std::collections::HashMap<_, _>>();
         __this.lies = HashMap::new();
-        __this.choices = vec![];
+        __this.choices = Vec::<serde_json::Value>::new();
         __this.votes = HashMap::new();
         __this
     }
@@ -976,7 +976,7 @@ impl LieQuizSession {
     pub fn next_round(&mut self) -> Option<String> {
         self.round_index += 1;
         self.lies = HashMap::new();
-        self.choices = vec![];
+        self.choices = Vec::<serde_json::Value>::new();
         self.votes = HashMap::new();
         if self.finished() {
             return { None };
@@ -1009,7 +1009,7 @@ impl LieQuizSession {
             .cloned()
             .collect::<Vec<_>>()
             .iter()
-            .any(|t| normalize(*t) == normalize(text))
+            .any(|t| normalize((*t)) == normalize(text))
         {
             return "duplicate".to_string();
         }
@@ -1100,7 +1100,7 @@ impl LieQuizSession {
     pub fn winners(&mut self) -> Vec<i64> {
         let mut rows = self.standings();
         if !(!(rows).is_empty()) {
-            return vec![];
+            return Vec::<i64>::new();
         }
         let mut best = (__xlate_index(&rows, 0 as i64)).1;
         rows.iter()

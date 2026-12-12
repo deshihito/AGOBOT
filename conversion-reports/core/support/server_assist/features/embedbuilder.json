@@ -22,7 +22,7 @@
    "src": "core/support/server_assist/features/embedbuilder.py:201:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "reason": "return type of `on_submit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:249:0",

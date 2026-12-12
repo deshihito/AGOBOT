@@ -2,9 +2,9 @@
  "source": "tests/test_restart_restore.py",
  "from": "python",
  "to": "rust",
- "total": 164,
- "full": 125,
- "partial": 23,
+ "total": 142,
+ "full": 104,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_restart_restore.py:19:0",
@@ -65,6 +65,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
+  },
+  {
+   "src": "tests/test_restart_restore.py:113:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_restart_restore.py:125:0",
@@ -193,12 +199,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_restart_restore.py:115:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_restart_restore.py:22:20",

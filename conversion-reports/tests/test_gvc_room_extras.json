@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_room_extras.py",
  "from": "python",
  "to": "rust",
- "total": 222,
- "full": 150,
- "partial": 44,
+ "total": 155,
+ "full": 97,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_extras.py:17:0",
@@ -41,6 +41,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_media_urls` has unannotated parameter(s): view"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:73:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_gvc_room_extras.py:98:0",
@@ -271,30 +277,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:75:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:82:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:89:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:90:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_gvc_room_extras.py:124:0",

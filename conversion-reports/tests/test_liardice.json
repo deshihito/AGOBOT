@@ -2,8 +2,8 @@
  "source": "tests/test_liardice.py",
  "from": "python",
  "to": "rust",
- "total": 393,
- "full": 389,
+ "total": 394,
+ "full": 390,
  "partial": 4,
  "unsupported": [],
  "partial_notes": [

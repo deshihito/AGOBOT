@@ -571,7 +571,7 @@ impl JustOneSession {
         if hint
             .chars()
             .map(|__c| __c.to_string())
-            .any(|ch| (!*ch.is_empty() && *ch.chars().all(|__c| __c.is_whitespace())))
+            .any(|ch| (!(*ch).is_empty() && (*ch).chars().all(|__c| __c.is_whitespace())))
         {
             return false;
         }

@@ -1762,8 +1762,9 @@ pub const FOOTER: &str = "fujo status";
 
 pub const USER_COLUMNS: &str = "user_id, streak_count, last_streak_date, is_frozen, last_pester_level, panic_days, panic_message, panic_channel_id, last_panic_at";
 
-pub fn __global__ACTIVITY_INSERT_SEM() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__ACTIVITY_INSERT_SEM() -> &'static std::sync::Mutex<Option<Semaphore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Semaphore>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1775,7 +1776,17 @@ pub const _ACTIVITY_INSERT_MAX_DELAY: f64 = 4.0;
 
 pub const _ACTIVITY_INSERT_JITTER: f64 = 0.3;
 
-// UNIMPLEMENTED: function _get_insert_sem: return type annotation has no Rust equivalent in v1 (core/game/seizon/cog.py:105:0)
+pub fn _get_insert_sem() -> Semaphore {
+    if __global__ACTIVITY_INSERT_SEM()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_none()
+    {
+        *__global__ACTIVITY_INSERT_SEM().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
+    }
+    (__global__ACTIVITY_INSERT_SEM().lock().unwrap().clone()).unwrap()
+}
 
 pub fn _is_gateway_html_error(exc: Exception) -> bool {
     let mut text = format!("{}", exc);
@@ -1909,8 +1920,44 @@ pub fn altitude_band(altitude: f64) -> (String, i64) {
         }
     }
     (
-        __data_ALTITUDE_BANDS()[-1 as usize][1 as usize],
-        __data_ALTITUDE_BANDS()[-1 as usize][2 as usize],
+        ({
+            let __tup = __data_ALTITUDE_BANDS();
+            match (-1 as i64) {
+                0 => __tup.0.clone(),
+                1 => __tup.1.clone(),
+                2 => __tup.2.clone(),
+                3 => __tup.3.clone(),
+                4 => __tup.4.clone(),
+                5 => __tup.5.clone(),
+                -6 => __tup.0.clone(),
+                -5 => __tup.1.clone(),
+                -4 => __tup.2.clone(),
+                -3 => __tup.3.clone(),
+                -2 => __tup.4.clone(),
+                -1 => __tup.5.clone(),
+                _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
+            }
+        })
+        .1,
+        ({
+            let __tup = __data_ALTITUDE_BANDS();
+            match (-1 as i64) {
+                0 => __tup.0.clone(),
+                1 => __tup.1.clone(),
+                2 => __tup.2.clone(),
+                3 => __tup.3.clone(),
+                4 => __tup.4.clone(),
+                5 => __tup.5.clone(),
+                -6 => __tup.0.clone(),
+                -5 => __tup.1.clone(),
+                -4 => __tup.2.clone(),
+                -3 => __tup.3.clone(),
+                -2 => __tup.4.clone(),
+                -1 => __tup.5.clone(),
+                _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
+            }
+        })
+        .2,
     )
 }
 

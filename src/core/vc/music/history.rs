@@ -1095,7 +1095,7 @@ pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
             std::cmp::max(
                 0,
                 ({
-                    let __v = (__get(&*item, "count")).clone();
+                    let __v = (__get(&(*item), "count")).clone();
                     if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
@@ -1280,16 +1280,16 @@ pub fn select_autoplay_candidate(
     .filter(|track| {
         __truthy(
             &({
-                let __v = (!exclude.contains(&__get(&**track, "key"))).clone();
+                let __v = (!exclude.contains(&__get(&(**track), "key"))).clone();
                 if __v {
-                    (__get(&**track, "input")).clone()
+                    (__get(&(**track), "input")).clone()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
             }),
         )
     })
-    .map(|track| *track)
+    .map(|track| (*track).clone())
     .collect::<Vec<_>>();
     let mut picked = _weighted_pick(eligible_global, rng.clone().unwrap());
     if picked.is_some() {

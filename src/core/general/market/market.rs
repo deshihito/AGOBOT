@@ -1577,7 +1577,7 @@ pub fn _empty_state(now: __XlateDatetime) -> Value {
             ),
             (
                 ("history").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
             (
                 ("started_at").to_string(),
@@ -1844,7 +1844,7 @@ pub fn ohlc_buckets(
             ));
         }
     }
-    let mut buckets: Vec<Value> = vec![];
+    let mut buckets: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut prev_close: Option<f64> = { None };
     for (at, rate, volume) in points {
         let mut open_ = if prev_close.is_some() {
@@ -1885,7 +1885,7 @@ pub fn ohlc_buckets(
 }
 
 pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
-    let mut result: Vec<Option<f64>> = vec![];
+    let mut result: Vec<Option<f64>> = Vec::<Option<f64>>::new();
     for i in 0..((values).len() as i64) {
         if i + 1 < window {
             result.push({

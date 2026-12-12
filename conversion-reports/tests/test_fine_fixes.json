@@ -2,8 +2,8 @@
  "source": "tests/test_fine_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 1805,
- "full": 1623,
+ "total": 1815,
+ "full": 1635,
  "partial": 130,
  "unsupported": [
   {
@@ -224,18 +224,6 @@
   },
   {
    "src": "tests/test_fine_fixes.py:403:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fine_fixes.py:414:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fine_fixes.py:467:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

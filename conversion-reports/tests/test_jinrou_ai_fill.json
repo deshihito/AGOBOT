@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 772,
- "full": 708,
+ "total": 824,
+ "full": 769,
  "partial": 31,
  "unsupported": [
   {
@@ -43,40 +43,10 @@
    "reason": "unknown function `Counter` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:85:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_all_keys` has unannotated parameter `obj`"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:117:8",
@@ -169,34 +139,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:237:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:239:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:241:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:243:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `resolve` has unannotated parameter(s): ref"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:249:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:253:28",

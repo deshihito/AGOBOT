@@ -2,8 +2,8 @@
  "source": "tests/test_globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 534,
- "full": 476,
+ "total": 540,
+ "full": 482,
  "partial": 29,
  "unsupported": [
   {

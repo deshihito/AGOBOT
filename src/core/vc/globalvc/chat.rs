@@ -283,7 +283,16 @@ impl ChatMixin {
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_message")` is unsupported by default (core/vc/globalvc/chat.py:140:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/globalvc/chat.py:140:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_guild_channel_delete")` is unsupported by default (core/vc/globalvc/chat.py:203:4)
-    // UNIMPLEMENTED: function `on_guild_channel_delete` has unannotated parameter(s): channel (core/vc/globalvc/chat.py:203:4)
+    pub async fn on_guild_channel_delete(&self, channel: GuildChannel) {
+        if crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+            .lock()
+            .unwrap()
+            .clone()
+            .contains_key(&channel.id)
+        {
+            (_remove_text_link(channel.id, false)).await;
+        }
+    }
 }
 
 pub fn main() {

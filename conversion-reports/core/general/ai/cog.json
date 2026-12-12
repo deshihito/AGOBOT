@@ -70,7 +70,7 @@
    "src": "core/general/ai/cog.py:428:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `ai_error` has unannotated parameter(s): error"
+   "reason": "return type of `ai_error` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/ai/cog.py:444:4",

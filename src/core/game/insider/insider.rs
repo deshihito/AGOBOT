@@ -1069,8 +1069,8 @@ impl InsiderGame {
     pub fn citizens(&mut self) -> Vec<i64> {
         self.players
             .iter()
-            .filter(|p| **p != self.insider)
-            .map(|p| *p)
+            .filter(|p| (**p) != self.insider)
+            .map(|p| (*p))
             .collect::<Vec<_>>()
     }
     pub fn answer_question(&mut self) -> bool {

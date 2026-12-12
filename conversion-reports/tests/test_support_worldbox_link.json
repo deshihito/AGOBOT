@@ -2,9 +2,9 @@
  "source": "tests/test_support_worldbox_link.py",
  "from": "python",
  "to": "rust",
- "total": 792,
- "full": 720,
- "partial": 41,
+ "total": 821,
+ "full": 750,
+ "partial": 45,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_link.py:14:0",
@@ -50,36 +50,6 @@
   },
   {
    "src": "tests/test_support_worldbox_link.py:88:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:118:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -253,6 +223,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:114:66",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:115:58",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:116:58",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:117:57",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_support_worldbox_link.py:122:4",

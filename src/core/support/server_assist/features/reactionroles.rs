@@ -2963,7 +2963,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
             .unwrap()
             .get("reactions")
             .cloned()
-            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+            .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
         .clone();
         if !(__v).is_empty() {
             __v
@@ -2974,7 +2974,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
     .iter()
     .map(|reaction| {
         format!("{}", {
-            let _ = &*reaction;
+            let _ = &(*reaction);
             ""
         })
     })

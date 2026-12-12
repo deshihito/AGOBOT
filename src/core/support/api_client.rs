@@ -345,11 +345,11 @@ impl _Query {
                     ),
                     (
                         ("filters").to_string(),
-                        serde_json::to_value(&(vec![])).unwrap(),
+                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                     ),
                     (
                         ("order").to_string(),
-                        serde_json::to_value(&(vec![])).unwrap(),
+                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                     ),
                 ]
                 .into_iter()

@@ -2380,7 +2380,7 @@ pub fn _duel_embed(
         None,
     );
     let mut own = store.duel_of(format!("{}", user_id));
-    let mut lines: Vec<String> = vec![];
+    let mut lines: Vec<String> = Vec::<String>::new();
     if own.is_none() {
         let mut opens = store.open_duels();
         if opens {
@@ -2446,7 +2446,7 @@ pub fn _duel_embed(
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(GamblingCog::new(bot, (), (), (), ()).__xlate_cog_meta())
+        __bot.add_cog(GamblingCog::new(bot, { None }, (), { None }, { None }).__xlate_cog_meta())
     };
 }
 

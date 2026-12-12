@@ -2741,7 +2741,6 @@ impl WorldBoxStateView {
     }
 }
 
-#[derive(Clone)]
 pub struct WorldBoxStateCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,

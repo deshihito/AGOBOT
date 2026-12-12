@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 671,
- "full": 621,
- "partial": 24,
+ "total": 748,
+ "full": 692,
+ "partial": 32,
  "unsupported": [
   {
    "src": "core/general/ai/ai_deepai_code.py:26:0",
@@ -25,22 +25,10 @@
    "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:148:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_request` has unannotated parameter(s): session"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:196:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_resolve_lane` has unannotated parameter(s): session"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:213:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_models_with_lane` has unannotated parameter(s): session"
+   "src": "core/general/ai/ai_deepai_code.py:151:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:263:22",
@@ -223,6 +211,30 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:201:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:252:4",

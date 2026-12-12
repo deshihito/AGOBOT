@@ -2,8 +2,8 @@
  "source": "tests/test_spatial_measured.py",
  "from": "python",
  "to": "rust",
- "total": 648,
- "full": 544,
+ "total": 652,
+ "full": 548,
  "partial": 22,
  "unsupported": [
   {

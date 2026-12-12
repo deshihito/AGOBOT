@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_round4.py",
  "from": "python",
  "to": "rust",
- "total": 220,
- "full": 174,
+ "total": 218,
+ "full": 173,
  "partial": 19,
  "unsupported": [
   {
@@ -149,12 +149,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_round4.py:92:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.cog` has unresolved symbol(s): _items_embed"
   },
   {
    "src": "tests/test_nav_opt_round4.py:103:8",

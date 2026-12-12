@@ -253,8 +253,8 @@ pub async fn answer_with_web_search(
         }
     };
     let mut working_messages = messages.iter().cloned().collect::<Vec<_>>();
-    let mut sources: Vec<HashMap<String, String>> = vec![];
-    let mut retrieved_contexts: Vec<String> = vec![];
+    let mut sources: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
+    let mut retrieved_contexts: Vec<String> = Vec::<String>::new();
     fn message_content(message: &Value) -> String {
         let mut content = __get(&message, "content");
         if (content.is_array()) {

@@ -2,21 +2,15 @@
  "source": "tests/test_workshop.py",
  "from": "python",
  "to": "rust",
- "total": 1651,
- "full": 1547,
- "partial": 69,
+ "total": 1762,
+ "full": 1662,
+ "partial": 74,
  "unsupported": [
   {
    "src": "tests/test_workshop.py:27:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): WorkshopCog"
-  },
-  {
-   "src": "tests/test_workshop.py:32:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _item_store: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tests/test_workshop.py:36:0",
@@ -29,18 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from random.Random is not supported in v1"
-  },
-  {
-   "src": "tests/test_workshop.py:59:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:61:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_workshop.py:64:16",
@@ -74,12 +56,6 @@
   },
   {
    "src": "tests/test_workshop.py:100:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:122:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -127,16 +103,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_workshop.py:197:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:198:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_workshop.py:199:30",
+   "node": "Subscript",
+   "rule": "py-subscript",
+   "reason": "tuple subscript with a non-literal index over mixed element types is unsupported"
   },
   {
    "src": "tests/test_workshop.py:199:30",
@@ -157,37 +127,19 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_workshop.py:274:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _raw_store: return type annotation has no Rust equivalent in v1"
+   "src": "tests/test_workshop.py:296:27",
+   "node": "Subscript",
+   "rule": "py-subscript",
+   "reason": "tuple subscript with a non-literal index over mixed element types is unsupported"
   },
   {
-   "src": "tests/test_workshop.py:302:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:335:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_workshop.py:332:32",
+   "node": "Subscript",
+   "rule": "py-subscript",
+   "reason": "tuple subscript with a non-literal index over mixed element types is unsupported"
   },
   {
    "src": "tests/test_workshop.py:339:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:370:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:404:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -203,12 +155,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_cog` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_workshop.py:475:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_workshop.py:491:12",
@@ -445,6 +391,18 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_workshop.py:274:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_raw_store` inferred from same-module call sites/defaults: machines: Vec<Value>"
+  },
+  {
+   "src": "tests/test_workshop.py:277:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "tests/test_workshop.py:285:8",

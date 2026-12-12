@@ -4,6 +4,24 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2578,16 +2596,21 @@ impl ShortcutManageSelect {
         );
         let mut options = __xlate_slice_vec(
             &rows
-                .into_iter()
+                .iter()
                 .map(|x| {
                     __XlateSelectOption::new(
                         __xlate_slice_str(
-                            &format!("{}", x.get("trigger", "不明")),
+                            &format!("{}", __get_str(&(*x), "trigger", "不明")),
                             None,
                             Some(100 as i64),
                             None,
                         ),
-                        format!("{}", x["id"]),
+                        __str_of(
+                            &(*x)
+                                .get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone(),
+                        ),
                         None,
                         None,
                         false,
@@ -2829,21 +2852,35 @@ impl ShortcutManagerView {
             self.user_id,
         );
         let mut lines = rows
-            .into_iter()
+            .iter()
             .map(|x| {
                 format!(
                     "`{}` → {}/{}",
-                    x["trigger"],
-                    x.get(
-                        "action",
-                        serde_json::Value::Object(vec![].into_iter().collect())
-                    )
-                    .get("root"),
-                    x.get(
-                        "action",
-                        serde_json::Value::Object(vec![].into_iter().collect())
-                    )
-                    .get("value")
+                    __str_of(
+                        &(*x)
+                            .get("trigger")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "trigger")
+                            ))
+                            .clone()
+                    ),
+                    __str_of(&__get(
+                        &__get_or(
+                            &(*x),
+                            "action",
+                            serde_json::Value::Object(vec![].into_iter().collect())
+                        ),
+                        "root"
+                    )),
+                    __str_of(&__get(
+                        &__get_or(
+                            &(*x),
+                            "action",
+                            serde_json::Value::Object(vec![].into_iter().collect())
+                        ),
+                        "value"
+                    ))
                 )
             })
             .collect::<Vec<_>>();

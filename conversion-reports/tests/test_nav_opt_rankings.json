@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_rankings.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 63,
+ "total": 74,
+ "full": 64,
  "partial": 3,
  "unsupported": [
   {

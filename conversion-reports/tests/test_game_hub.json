@@ -2,8 +2,8 @@
  "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total": 674,
- "full": 596,
+ "total": 678,
+ "full": 602,
  "partial": 17,
  "unsupported": [
   {
@@ -55,22 +55,10 @@
    "reason": "method `open_detail` has unannotated parameter `game_id`"
   },
   {
-   "src": "tests/test_game_hub.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_game_hub.py:105:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (command, key, heading) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (key, heading, command) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:122:8",
@@ -118,7 +106,7 @@
    "src": "tests/test_game_hub.py:142:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (inter, message, back, rules, back_panel, labels) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (back, message, inter, back_panel, labels, rules) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:164:59",

@@ -3495,7 +3495,7 @@ pub fn read_snapshot(
             std::process::exit(1);
         }
     }
-    let mut normal: Vec<(String, String, Value)> = vec![];
+    let mut normal: Vec<(String, String, Value)> = Vec::<(String, String, Value)>::new();
     for (namespace, records) in document.iter() {
         if namespace == "__pending__" {
             continue;
@@ -3517,7 +3517,8 @@ pub fn read_snapshot(
             Some((format!("{}", namespace), format!("{}", key), value))
         }));
     }
-    let mut pending_ops: Vec<(String, String, bool, Value)> = vec![];
+    let mut pending_ops: Vec<(String, String, bool, Value)> =
+        Vec::<(String, String, bool, Value)>::new();
     let mut pending_root = document.get(
         "__pending__",
         serde_json::Value::Object(vec![].into_iter().collect()),

@@ -1780,7 +1780,7 @@ pub fn _font_covers_japanese(path: String) -> bool {
                     _MIQ_JP_PROBE
                         .chars()
                         .map(|__c| __c.to_string())
-                        .all(|ch| cmap.contains(&__xlate_ord(&*ch))),
+                        .all(|ch| cmap.contains(&__xlate_ord(&(*ch)))),
                 );
                 None
             }));
@@ -1830,9 +1830,9 @@ pub fn _font_covers_japanese(path: String) -> bool {
 pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
     // PIL import (subset mapped)
     if !(__data__MIQ_ASSET_FONTS().is_dir()) {
-        return vec![];
+        return Vec::<(String, String, String)>::new();
     }
-    let mut discovered: Vec<(String, String, String)> = vec![];
+    let mut discovered: Vec<(String, String, String)> = Vec::<(String, String, String)>::new();
     for entry in {
         let mut __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS())
             .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
@@ -1910,7 +1910,8 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         return (__global__MIQ_FONTS_CACHE().lock().unwrap().clone()).unwrap();
     }
     // PIL import (subset mapped)
-    let mut found: Vec<(String, String, Option<String>)> = vec![];
+    let mut found: Vec<(String, String, Option<String>)> =
+        Vec::<(String, String, Option<String>)>::new();
     for (key, label, paths) in _MIQ_FONT_DEFS {
         for path in paths {
             if !(path) || !(std::path::Path::new(&path).exists()) {
@@ -2190,7 +2191,7 @@ pub fn _miq_font_has_char(path: String, ch: String) -> bool {
 }
 
 pub fn _miq_split_units(text: String) -> Vec<String> {
-    let mut units: Vec<String> = vec![];
+    let mut units: Vec<String> = Vec::<String>::new();
     let mut i = 0;
     let mut n = ((text).chars().count() as i64);
     while i < n {
@@ -2504,7 +2505,7 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
             return __v;
         }
     }
-    let mut out: Vec<String> = vec![];
+    let mut out: Vec<String> = Vec::<String>::new();
     for ch in text.into_iter() {
         let mut o = __xlate_ord(&ch);
         if ch == "\n" {
@@ -2695,12 +2696,17 @@ pub fn __global__MIQ_DATA() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<Option<Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Lock>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-// UNIMPLEMENTED: function _miq_lock: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:994:0)
+pub fn _miq_lock() -> Lock {
+    if __global__MIQ_LOCK().lock().unwrap().clone().is_none() {
+        *__global__MIQ_LOCK().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
+    }
+    (__global__MIQ_LOCK().lock().unwrap().clone()).unwrap()
+}
 
 // UNIMPLEMENTED: function _miq_read_file: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1001:0)
 

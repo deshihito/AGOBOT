@@ -2688,6 +2688,12 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __global__locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
 pub fn __global__last_create() -> &'static std::sync::Mutex<HashMap<(i64, i64), f64>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), f64>>> =
         std::sync::OnceLock::new();
@@ -2710,7 +2716,8 @@ pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
     {
-        (_locks).as_object_mut().unwrap().clear();
+        let mut __g = __global__locks().lock().unwrap();
+        __g.clear()
     };
     {
         let mut __g = __global__last_create().lock().unwrap();
@@ -2756,7 +2763,14 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
     .await;
 }
 
-// UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/polls.py:75:0)
+pub fn _lock(message_id: i64) -> Lock {
+    {
+        let __ga0 = format!("{}", message_id);
+        let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        let mut __g = __global__locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
+}
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
@@ -2829,9 +2843,9 @@ pub fn build_panel_embed() -> __XlateEmbed {
 
 pub fn _normalized_votes(entry: &Value, count: i64) -> Vec<Vec<i64>> {
     let mut raw = __get(&entry, "votes");
-    let mut votes: Vec<Vec<i64>> = vec![];
+    let mut votes: Vec<Vec<i64>> = Vec::<Vec<i64>>::new();
     for index in 0..count {
-        let mut users: Value = vec![];
+        let mut users: Value = Vec::<serde_json::Value>::new();
         if (raw.is_array())
             && index < ((raw.as_array().unwrap().clone()).len() as i64)
             && ({
@@ -3127,7 +3141,7 @@ impl PollVoteSelect {
             cog: serde_json::Value::Null,
         };
         __this.cog = cog.clone();
-        let mut options: Vec<__XlateSelectOption> = vec![];
+        let mut options: Vec<__XlateSelectOption> = Vec::<__XlateSelectOption>::new();
         if entry.is_some() {
             for (index, label) in __xlate_slice_vec(
                 &{
@@ -4019,19 +4033,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> PollSettingsView {
     PollSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/polls.py:37:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

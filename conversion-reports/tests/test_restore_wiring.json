@@ -2,8 +2,8 @@
  "source": "tests/test_restore_wiring.py",
  "from": "python",
  "to": "rust",
- "total": 210,
- "full": 162,
+ "total": 213,
+ "full": 166,
  "partial": 24,
  "unsupported": [
   {
@@ -137,12 +137,6 @@
    "node": "With",
    "rule": "py-stdlib-unittest",
    "reason": "subTest parameter type cannot be proven"
-  },
-  {
-   "src": "tests/test_restore_wiring.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_restore_wiring.py:138:12",

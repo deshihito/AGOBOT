@@ -2,9 +2,9 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 336,
- "full": 301,
- "partial": 17,
+ "total": 344,
+ "full": 307,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:28:0",
@@ -55,10 +55,10 @@
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
-   "src": "core/game/seizon/cog.py:105:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _get_insert_sem: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/seizon/cog.py:108:31",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/seizon/cog.py:123:14",

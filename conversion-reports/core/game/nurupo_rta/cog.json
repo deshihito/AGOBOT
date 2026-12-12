@@ -2,8 +2,8 @@
  "source": "core/game/nurupo_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 177,
- "full": 135,
+ "total": 183,
+ "full": 141,
  "partial": 15,
  "unsupported": [
   {
@@ -115,10 +115,10 @@
    "reason": "expression NamedExpr is not supported in v1"
   },
   {
-   "src": "core/game/nurupo_rta/cog.py:198:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/nurupo_rta/cog.py:199:48",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:201:4",

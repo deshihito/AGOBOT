@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,

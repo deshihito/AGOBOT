@@ -2,8 +2,8 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 693,
- "full": 565,
+ "total": 711,
+ "full": 585,
  "partial": 63,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:65:19",
    "node": "SetComp",
    "rule": "py-list-comprehension",
@@ -56,12 +50,6 @@
   },
   {
    "src": "tests/test_support_split_dispatch.py:71:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:74:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

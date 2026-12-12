@@ -3698,7 +3698,7 @@ impl Majority {
             (crate::core::game::hub::game_panels::replace(
                 channel,
                 "party".to_string(),
-                vec![],
+                Vec::<serde_json::Value>::new(),
                 HashMap::from([("view".to_string(), view)]),
             ))
             .await;
@@ -3805,7 +3805,7 @@ impl Majority {
             (crate::core::game::hub::game_panels::replace(
                 channel,
                 "party".to_string(),
-                vec![],
+                Vec::<serde_json::Value>::new(),
                 HashMap::from([
                     (
                         "view".to_string(),

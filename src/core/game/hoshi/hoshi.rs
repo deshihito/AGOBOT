@@ -872,7 +872,7 @@ impl HoshiGame {
             .iter()
             .map(|uid| {
                 (
-                    *uid,
+                    (*uid),
                     serde_json::Value::Object(
                         vec![
                             ((FLOWER).to_string(), serde_json::to_value(&(3)).unwrap()),
@@ -886,21 +886,21 @@ impl HoshiGame {
             .collect::<std::collections::HashMap<_, _>>();
         __this.wins = players
             .iter()
-            .map(|uid| (*uid, 0))
+            .map(|uid| ((*uid), 0))
             .collect::<std::collections::HashMap<_, _>>();
         __this.eliminated = std::collections::HashSet::new();
         __this.phase = "place".to_string();
         __this.stacks = players
             .iter()
-            .map(|uid| (*uid, vec![]))
+            .map(|uid| ((*uid), vec![]))
             .collect::<std::collections::HashMap<_, _>>();
-        __this.turn_order = vec![];
+        __this.turn_order = Vec::<i64>::new();
         __this.turn_pos = 0;
         __this.bids = HashMap::new();
         __this.passed = std::collections::HashSet::new();
         __this.challenger = None;
         __this.bid_amount = 0;
-        __this.flipped = vec![];
+        __this.flipped = Vec::<(i64, String)>::new();
         __this.winner = None;
         __this.last_loser = None;
         __this._start_round(__xlate_index(&__this.players, 0 as i64));
@@ -909,8 +909,8 @@ impl HoshiGame {
     pub fn _alive(&mut self) -> Vec<i64> {
         self.players
             .iter()
-            .filter(|uid| !self.eliminated.contains(&**uid))
-            .map(|uid| *uid)
+            .filter(|uid| !self.eliminated.contains(&(**uid)))
+            .map(|uid| (*uid))
             .collect::<Vec<_>>()
     }
     pub fn _start_round(&mut self, mut starter: i64) {
@@ -938,13 +938,13 @@ impl HoshiGame {
         self.stacks = self
             .players
             .iter()
-            .map(|uid| (*uid, vec![]))
+            .map(|uid| ((*uid), vec![]))
             .collect::<std::collections::HashMap<_, _>>();
         self.bids = HashMap::new();
         self.passed = std::collections::HashSet::new();
         self.challenger = None;
         self.bid_amount = 0;
-        self.flipped = vec![];
+        self.flipped = Vec::<(i64, String)>::new();
         self.phase = "place".to_string();
     }
     pub fn current(&mut self) -> i64 {
@@ -1037,8 +1037,8 @@ impl HoshiGame {
         let mut order = self
             .turn_order
             .iter()
-            .filter(|uid| !self.passed.contains(&**uid) && **uid != self.challenger)
-            .map(|uid| *uid)
+            .filter(|uid| !self.passed.contains(&(**uid)) && (**uid) != self.challenger)
+            .map(|uid| (*uid))
             .collect::<Vec<_>>();
         let mut alive_order = self.turn_order;
         let mut start = {
@@ -1087,8 +1087,8 @@ impl HoshiGame {
         let mut remaining = self
             .turn_order
             .iter()
-            .filter(|uid| !self.passed.contains(&**uid) && **uid != self.challenger)
-            .map(|uid| *uid)
+            .filter(|uid| !self.passed.contains(&(**uid)) && (**uid) != self.challenger)
+            .map(|uid| (*uid))
             .collect::<Vec<_>>();
         if !(!(remaining).is_empty()) {
             self.phase = "reveal".to_string();
@@ -1245,7 +1245,7 @@ impl HoshiGame {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
                 .clone() += 1;
         }
-        self.flipped = vec![];
+        self.flipped = Vec::<(i64, String)>::new();
     }
     pub fn _fail<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_fail` return type annotation has no Rust equivalent")

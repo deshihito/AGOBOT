@@ -1068,9 +1068,10 @@ impl LifecycleMixin {
         ]
         .iter()
         .filter(|r| {
-            !excluded.contains(&**r) && !required.contains(&(serde_json::to_value(&(**r)).unwrap()))
+            !excluded.contains(&(**r))
+                && !required.contains(&(serde_json::to_value(&(**r)).unwrap()))
         })
-        .map(|r| *r)
+        .map(|r| (*r).clone())
         .collect::<Vec<_>>();
         rng.shuffle(&mut candidates);
         let mut ci = 0;

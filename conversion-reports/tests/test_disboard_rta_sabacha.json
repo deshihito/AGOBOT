@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta_sabacha.py",
  "from": "python",
  "to": "rust",
- "total": 134,
- "full": 100,
+ "total": 144,
+ "full": 112,
  "partial": 11,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_disboard_rta_sabacha.py:12:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): author_id, description"
+   "reason": "function `make_message` has unannotated parameter(s): description"
   },
   {
    "src": "tests/test_disboard_rta_sabacha.py:42:16",
@@ -91,12 +91,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_disboard_rta_sabacha.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_disboard_rta_sabacha.py:82:16",
    "node": "Call",
    "rule": null,
@@ -134,12 +128,6 @@
   },
   {
    "src": "tests/test_disboard_rta_sabacha.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:95:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

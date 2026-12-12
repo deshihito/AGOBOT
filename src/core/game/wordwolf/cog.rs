@@ -3458,7 +3458,7 @@ impl WordWolfSession {
         (crate::core::game::hub::game_panels::replace(
             self.channel,
             "party".to_string(),
-            vec![],
+            Vec::<serde_json::Value>::new(),
             HashMap::from([("view".to_string(), check_view)]),
         ))
         .await;

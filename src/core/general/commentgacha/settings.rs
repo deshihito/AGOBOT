@@ -164,7 +164,7 @@ pub const DEFAULT_COOLDOWN_SECONDS: i64 = 1;
 pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 
 pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
-    let mut result: Vec<i64> = vec![];
+    let mut result: Vec<i64> = Vec::<i64>::new();
     if (value.is_array()) {
         for item in value.as_array().unwrap().clone() {
             if (item.is_boolean()) || !(item.is_boolean() || item.is_i64() || item.is_u64()) {
@@ -253,11 +253,11 @@ pub fn main() {
             ),
             (
                 ("blocked_source_channel_ids").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
             (
                 ("blocked_trigger_channel_ids").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
         ]
         .into_iter()

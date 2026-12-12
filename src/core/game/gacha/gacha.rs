@@ -1101,9 +1101,9 @@ pub fn _roll_one(rng: __XlateRandom) -> Value {
         .map(|r| {
             RARITY_WEIGHTS
                 .iter()
-                .find(|(__k, _)| *__k == *r)
+                .find(|(__k, _)| *__k == (*r))
                 .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *r)))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r))))
         })
         .collect::<Vec<_>>();
     let mut rarity = __xlate_index(&rng.choices(rarities), 0 as i64);
@@ -1182,7 +1182,7 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
 
 pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>, i64) {
     pity = std::cmp::max(0, (pity as i64));
-    let mut results: Vec<Value> = vec![];
+    let mut results: Vec<Value> = Vec::<serde_json::Value>::new();
     for _ in 0..std::cmp::max(0, (count as i64)) {
         if pity + 1 >= PITY_LIMIT {
             results.push(
@@ -1401,9 +1401,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ({
                                 let _ = &party_raw.as_array().unwrap().clone();
                                 true
-                            }) && owned.get(&__str_of(&**char_id)).is_some()
+                            }) && owned.get(&__str_of(&(**char_id))).is_some()
                         })
-                        .map(|char_id| __str_of(&*char_id))
+                        .map(|char_id| __str_of(&(*char_id)))
                         .collect::<Vec<_>>(),
                     None,
                     Some(PARTY_MAX as i64),
@@ -1583,7 +1583,7 @@ pub fn main() {
                             .as_str()
                             == Some(rarity)
                     })
-                    .map(|c| *c)
+                    .map(|c| (*c).clone())
                     .collect::<Vec<_>>(),
             )
         })

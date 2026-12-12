@@ -1,5 +1,7 @@
 //! ゲーム用の公開操作パネルをチャンネルごとに置き換える。
 
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,

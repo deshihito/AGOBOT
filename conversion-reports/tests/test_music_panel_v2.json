@@ -2,8 +2,8 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 484,
- "full": 401,
+ "total": 483,
+ "full": 400,
  "partial": 29,
  "unsupported": [
   {

@@ -1511,7 +1511,7 @@ pub fn parse_options(prompt: String) -> ContextOptions {
 }
 
 pub fn extract_urls(text: String) -> Vec<String> {
-    let mut urls: Vec<String> = vec![];
+    let mut urls: Vec<String> = Vec::<String>::new();
     for raw in __data__URL_RE().findall(&{
         let __v = (text).clone();
         if !(__v).is_empty() {
@@ -1799,9 +1799,33 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
     __xlate_bytes_decode_replace(&body)
 }
 
-// UNIMPLEMENTED: function `_download` has unannotated parameter(s): session (core/general/ai/ai_context.py:236:0)
+pub async fn _download(
+    session: ClientSession,
+    url: String,
+) -> (String, String, Vec<u8>, Option<String>, bool) {
+    let mut current = url;
+    for _ in 0..MAX_REDIRECTS + 1 {
+        _check_url(current);
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_context.py:240:8)
+    }
+    __xlate_raise(
+        "LinkFetchError|Exception|Exception",
+        format!("{}", "リダイレクトが多すぎます。"),
+    );
+}
 
-// UNIMPLEMENTED: function `_read_link` has unannotated parameter(s): session (core/general/ai/ai_context.py:262:0)
+pub async fn _read_link(session: ClientSession, url: String) -> LinkResult {
+    let mut result = LinkResult::new(
+        url,
+        "".to_string(),
+        "".to_string(),
+        "".to_string(),
+        { None },
+        false,
+    );
+    // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_context.py:264:4)
+    result
+}
 
 pub fn _pdf_text(data: Vec<u8>) -> String {
     {
@@ -1870,7 +1894,7 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
 
 pub async fn fetch_links(urls: Vec<String>) -> Vec<LinkResult> {
     if !(!(urls).is_empty()) {
-        return vec![];
+        return Vec::<LinkResult>::new();
     }
     let mut connector = aiohttp.TCPConnector();
     let mut timeout = aiohttp.ClientTimeout();
@@ -1967,7 +1991,7 @@ pub fn _check_history_permission(ctx: &Value) {
 
 pub async fn collect_history(ctx: &Value, limit: i64) -> Vec<String> {
     _check_history_permission(ctx);
-    let mut lines: Vec<String> = vec![];
+    let mut lines: Vec<String> = Vec::<String>::new();
     let mut used = 0;
     // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/general/ai/ai_context.py:354:4)
     lines.reverse();
@@ -1993,7 +2017,7 @@ pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
 
 pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResult {
     let mut result = ContextResult::new("".to_string(), Vec::new(), 0, false);
-    let mut blocks: Vec<String> = vec![];
+    let mut blocks: Vec<String> = Vec::<String>::new();
     let mut urls = if options.read_links {
         extract_urls(options.prompt)
     } else {

@@ -64,7 +64,7 @@
    "src": "core/general/entry.py:70:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _exp_load, _exp_lock, _exp_root, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file"
+   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _exp_load, _exp_root, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file"
   },
   {
    "src": "core/general/entry.py:71:0",
@@ -76,7 +76,7 @@
    "src": "core/general/entry.py:72:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _miq_contrast, _miq_draw_centered, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_unit_width, _miq_wrap"
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _miq_contrast, _miq_draw_centered, _miq_line_message_has_media, _miq_load_font, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_unit_width, _miq_wrap"
   },
   {
    "src": "core/general/entry.py:73:0",

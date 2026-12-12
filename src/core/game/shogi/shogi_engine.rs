@@ -354,7 +354,7 @@ impl ShogiGame {
             ),
         ]);
         __this.turn = Color::SENTE;
-        __this.move_history = vec![];
+        __this.move_history = Vec::<serde_json::Value>::new();
         __this._setup_initial();
         __this
     }

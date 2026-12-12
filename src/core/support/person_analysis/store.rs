@@ -899,9 +899,9 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
             if ({
                 let __v = &(*v);
                 (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-            }) && *v > 0
+            }) && (*v) > 0
             {
-                (*v as i64)
+                ((*v) as i64)
             } else {
                 0
             }

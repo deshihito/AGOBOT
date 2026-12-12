@@ -19,6 +19,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -1437,10 +1439,25 @@ pub fn card_rank_label(mut value: i64) -> String {
 }
 
 pub fn card_suit(value: i64, index: i64) -> String {
-    _SUITS[__pymod(
-        (value as i64) * 5 + (index as i64) * 3,
-        ((_SUITS).len() as i64),
-    ) as usize]
+    {
+        let __tup = _SUITS;
+        match (__pymod(
+            (value as i64) * 5 + (index as i64) * 3,
+            ((_SUITS).len() as i64),
+        ) as i64)
+        {
+            0 => __tup.0.clone(),
+            1 => __tup.1.clone(),
+            2 => __tup.2.clone(),
+            3 => __tup.3.clone(),
+            -4 => __tup.0.clone(),
+            -3 => __tup.1.clone(),
+            -2 => __tup.2.clone(),
+            -1 => __tup.3.clone(),
+            _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
+        }
+    }
+    .to_string()
 }
 
 pub fn dealer_visible_total(dealer_hand: Vec<i64>) -> i64 {
@@ -1581,7 +1598,7 @@ pub fn _card_back_tile() -> __XlateImage {
 
 pub fn _hand_xs(count: i64) -> Vec<i64> {
     if count <= 0 {
-        return vec![];
+        return Vec::<i64>::new();
     }
     if count == 1 {
         return vec![__floordiv(BOARD_W - CARD_W, 2)];
@@ -1596,7 +1613,7 @@ pub fn _hand_xs(count: i64) -> Vec<i64> {
     (0..count)
         .collect::<Vec<i64>>()
         .iter()
-        .map(|i| start + step * *i)
+        .map(|i| start + step * (*i))
         .collect::<Vec<_>>()
 }
 
@@ -1636,8 +1653,14 @@ pub fn render_blackjack_png(
     outcome: Option<String>,
     delta: Option<i64>,
 ) -> Vec<u8> {
-    let mut player = player_hand.iter().map(|v| (*v as i64)).collect::<Vec<_>>();
-    let mut dealer = dealer_hand.iter().map(|v| (*v as i64)).collect::<Vec<_>>();
+    let mut player = player_hand
+        .iter()
+        .map(|v| ((*v) as i64))
+        .collect::<Vec<_>>();
+    let mut dealer = dealer_hand
+        .iter()
+        .map(|v| ((*v) as i64))
+        .collect::<Vec<_>>();
     let mut img = _felt_background();
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut title_font = _font(36);

@@ -1814,7 +1814,7 @@ pub fn workshop_panel_content(
     let mut uid = format!("{}", user_id);
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut store = cog.workshop_store;
-    let mut machine_rows: Vec<PanelRow> = vec![];
+    let mut machine_rows: Vec<PanelRow> = Vec::<PanelRow>::new();
     for machine in store.machines(uid) {
         let mut tier = (crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get((machine["tier"]) as usize)
@@ -1923,16 +1923,20 @@ pub fn workshop_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
 
 pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<PanelRow> {
     let mut store = cog._item_store();
-    let mut inventory = store.inventory(format!("{}", user_id));
+    let mut inventory = store.inventory(format!("{}", user_id), { None });
     {
-        let mut __v = inventory.items().clone();
+        let mut __v = inventory
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .clone();
         __v.sort();
         if false {
             __v.reverse();
         }
         __v
     }
-    .into_iter()
+    .iter()
     .filter_map(|__comp_item| {
         let (item_id, count) = __comp_item.clone();
         if crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id)
@@ -2066,12 +2070,207 @@ pub fn _craft_embed(cog: WorkshopCog, user_id: i64, image: bool) -> __XlateEmbed
 
 // UNIMPLEMENTED: class CraftView: inheritance from discord.ui.View is not supported in v1 (core/general/workshop/cog.py:318:0)
 
-// UNIMPLEMENTED: class WorkshopCog: inheritance from commands.Cog is not supported in v1 (core/general/workshop/cog.py:420:0)
+pub struct WorkshopCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub workshop_store: Option<WorkshopStore>,
+    pub _injected_item_store: Option<ItemStore>,
+}
+impl WorkshopCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("WorkshopCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            workshop_store: None,
+            _injected_item_store: None,
+        }
+    }
+    pub fn new(
+        bot: __XlateBot,
+        workshop_store: Option<WorkshopStore>,
+        item_store: Option<ItemStore>,
+    ) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.workshop_store = if workshop_store.is_some() {
+            workshop_store
+        } else {
+            Some(
+                crate::core::general::workshop::workshop::WorkshopStore::new(
+                    (),
+                    { None },
+                    20,
+                    60.0,
+                ),
+            )
+        };
+        __this._injected_item_store = item_store;
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "WorkshopCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub fn _item_store(&self) -> ItemStore {
+        if self._injected_item_store.is_some() {
+            return (self._injected_item_store).unwrap();
+        }
+        let mut items_cog = self.bot.get_cog_meta("ItemsCog");
+        if items_cog.is_none() {
+            __xlate_raise(
+                "Exception",
+                format!(
+                    "{}",
+                    crate::core::general::items::items::ItemError::new(
+                        "アイテム機能が読み込まれていません。"
+                    )
+                ),
+            );
+        }
+        items_cog.clone().unwrap().store
+    }
+    pub async fn cog_load(&self) {
+        if !(self.flush_loop.is_running()) {
+            self.flush_loop.start();
+        }
+    }
+    pub async fn cog_unload(&self) {
+        if self.flush_loop.is_running() {
+            self.flush_loop.cancel();
+        }
+        self.workshop_store.flush();
+    }
+    // UNIMPLEMENTED: decorator `@tasks.loop(seconds=workshop_core.FLUSH_INTERVAL_SECONDS)` is unsupported by default (core/general/workshop/cog.py:449:4)
+    pub async fn flush_loop(&self) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    self.workshop_store.maybe_flush();
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "workshop: 定期フラッシュに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
+    // UNIMPLEMENTED: decorator `@flush_loop.before_loop` is unsupported by default (core/general/workshop/cog.py:456:4)
+    pub async fn _before_flush_loop(&self) {
+        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+    }
+    // UNIMPLEMENTED: function `show_workshop` has unannotated parameter(s): interaction (core/general/workshop/cog.py:460:4)
+    // UNIMPLEMENTED: function `open_buy_machine` has unannotated parameter(s): interaction (core/general/workshop/cog.py:470:4)
+    // UNIMPLEMENTED: function `open_claim` has unannotated parameter(s): interaction (core/general/workshop/cog.py:474:4)
+    // UNIMPLEMENTED: function `show_craft` has unannotated parameter(s): interaction (core/general/workshop/cog.py:479:4)
+    // UNIMPLEMENTED: function `open_commission` has unannotated parameter(s): interaction (core/general/workshop/cog.py:495:4)
+    // UNIMPLEMENTED: return type of `_wallet` cannot be determined uniquely from its return statements (core/general/workshop/cog.py:504:4)
+    pub async fn _record_history(
+        &self,
+        sender_id: String,
+        receiver_id: String,
+        amount: i64,
+        reason: String,
+    ) {
+        (crate::core::general::economy_helpers::record_transaction_history(
+            sender_id,
+            receiver_id,
+            amount,
+            reason,
+            "workshop".to_string(),
+        ))
+        .await;
+    }
+    pub async fn execute_buy_machine(&self, user_id: i64, tier_id: String) -> String {
+        let mut uid = format!("{}", user_id);
+        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:513:8)
+        unreachable!();
+    }
+    pub fn execute_claim(&self, user_id: i64) -> String {
+        let mut uid = format!("{}", user_id);
+        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:556:8)
+        unreachable!();
+    }
+    pub fn execute_craft(&self, user_id: i64, item_a: String, item_b: String) -> String {
+        let mut uid = format!("{}", user_id);
+        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:595:8)
+        unreachable!();
+    }
+    pub fn execute_commission(&self, user_id: i64, item_a: String, item_b: String) -> String {
+        let mut uid = format!("{}", user_id);
+        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:624:8)
+        unreachable!();
+    }
+    pub fn execute_claim_commissions(&self, user_id: i64) -> String {
+        let mut uid = format!("{}", user_id);
+        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:644:8)
+        unreachable!();
+    }
+}
 
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(WorkshopCog::new(bot, (), ()).__xlate_cog_meta())
+        __bot.add_cog(WorkshopCog::new(bot, { None }, { None }).__xlate_cog_meta())
     };
 }
 

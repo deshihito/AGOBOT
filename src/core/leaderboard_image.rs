@@ -11,6 +11,8 @@
 //!   アクセントカラーで識別する。
 //! - 先頭セクションは（行があれば）1位中央・2位左・3位右の表彰台にする。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1047,6 +1049,19 @@ impl BoardRow {
 
 // UNIMPLEMENTED: function `fmt_int` has unannotated parameter(s): value (core/leaderboard_image.py:58:0)
 
+pub fn __data__BOARD_FONT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        FONT_PATH
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("assets")
+            .join("fonts")
+            .join("MPLUSRounded1c-Regular.ttf")
+    })
+}
+
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/leaderboard_image.py:72:0)
 
 // UNIMPLEMENTED: function `_text_w` has unannotated parameter(s): font (core/leaderboard_image.py:81:0)
@@ -1107,8 +1122,32 @@ pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __Xl
         .map(|(i, c)| (i + 1) * __xlate_ord(&c))
         .sum::<i64>()
     };
-    let mut color = _PLACEHOLDER_COLORS[__pymod(seed, ((_PLACEHOLDER_COLORS).len() as i64))];
-    let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (color shape not proven)");
+    let mut color = {
+        let __tup = _PLACEHOLDER_COLORS;
+        match (__pymod(seed, ((_PLACEHOLDER_COLORS).len() as i64)) as i64) {
+            0 => __tup.0.clone(),
+            1 => __tup.1.clone(),
+            2 => __tup.2.clone(),
+            3 => __tup.3.clone(),
+            4 => __tup.4.clone(),
+            5 => __tup.5.clone(),
+            6 => __tup.6.clone(),
+            7 => __tup.7.clone(),
+            -8 => __tup.0.clone(),
+            -7 => __tup.1.clone(),
+            -6 => __tup.2.clone(),
+            -5 => __tup.3.clone(),
+            -4 => __tup.4.clone(),
+            -3 => __tup.5.clone(),
+            -2 => __tup.6.clone(),
+            -1 => __tup.7.clone(),
+            _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
+        }
+    };
+    let mut img = __XlateImage::new("RGB", (size), (size), {
+        let __pilcol_0 = color;
+        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+    });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut initial = {
         let __v = (__xlate_slice_str(
@@ -1149,9 +1188,9 @@ pub fn circle_avatar(
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<__XlateImage> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_2: Option<__XlateImage> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<__XlateImage> {
                     let mut src = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
                     src.thumbnail((size * 2, size * 2), Image.LANCZOS);
@@ -1177,10 +1216,10 @@ pub fn circle_avatar(
                     None
                 },
             ));
-            match __try_res_0 {
+            match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_2 = __r;
                     } else {
                     }
                 }
@@ -1188,32 +1227,32 @@ pub fn circle_avatar(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<__XlateImage> {
                                     img = ();
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_4 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_2 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_3 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_3 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_3 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_2 {
                 return __v;
             }
         }
@@ -1268,25 +1307,4 @@ pub fn _medal(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64, rank: i64) {
 
 // UNIMPLEMENTED: function `fetch_avatar_bytes` has unannotated parameter(s): bot, user_ids (core/leaderboard_image.py:383:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _BOARD_FONT_PATH = __truediv(
-            (__truediv(
-                (__truediv((FONT_PATH.parent as f64), ("assets" as f64)) as f64),
-                ("fonts" as f64),
-            ) as f64),
-            ("MPLUSRounded1c-Regular.ttf" as f64),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

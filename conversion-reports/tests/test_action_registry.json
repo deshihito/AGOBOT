@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 670,
- "full": 602,
- "partial": 45,
+ "full": 605,
+ "partial": 43,
  "unsupported": [
-  {
-   "src": "tests/test_action_registry.py:46:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_action_registry.py:66:19",
    "node": "SetComp",
@@ -183,12 +177,6 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_action_registry.py:43:39",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
    "src": "tests/test_action_registry.py:44:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -229,12 +217,6 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_action_registry.py:81:54",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_action_registry.py:85:20",

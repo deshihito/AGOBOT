@@ -1424,7 +1424,9 @@ pub fn rank(card: String) -> String {
     }
 }
 
-// UNIMPLEMENTED: return type of `card_spec_of` cannot be determined uniquely from its return statements (core/game/babanuki/cog.py:55:0)
+pub fn card_spec_of(card: String) -> (String, String) {
+    crate::core::game::hub::board_image::suited_card_spec(card, JOKER.to_string())
+}
 
 // UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): cards, filename (core/game/babanuki/cog.py:60:0)
 
@@ -1462,7 +1464,7 @@ impl BabanukiGame {
         __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.hands = Some(serde_json::Value::Object(vec![].into_iter().collect()));
-        __this.finished = vec![];
+        __this.finished = Vec::<serde_json::Value>::new();
         __this.loser = None;
         __this.phase = "recruit".to_string();
         __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
@@ -1691,11 +1693,15 @@ impl Babanuki {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    if m.is_some() {
+                                    (if m.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
-                                        ()
-                                    },
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    })
+                                    .unwrap(),
                                 ])
                             })
                             .collect::<Vec<_>>()),

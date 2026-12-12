@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3402,
- "full": 3151,
+ "total": 3419,
+ "full": 3170,
  "partial": 115,
  "unsupported": [
   {
@@ -583,34 +583,22 @@
    "reason": "module function `re.match` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1343:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:1347:4",
    "node": "AnnAssign",
    "rule": "py-dataclass-field",
    "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1348:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
+   "src": "core/support/server_assist/features/luna_ai.py:1357:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `done` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1349:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1356:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cancel` has unannotated parameter(s): task"
+   "src": "core/support/server_assist/features/luna_ai.py:1358:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1406:73",

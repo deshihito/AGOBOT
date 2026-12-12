@@ -643,7 +643,7 @@ pub fn build_directory_entry(
     global_channel_ids: HashSet<String>,
     now_ms: i64,
 ) -> Value {
-    let mut result: Vec<HashMap<String, String>> = vec![];
+    let mut result: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     let mut seen: HashSet<String> = {
         let __src: HashSet<Value> = (std::collections::HashSet::new());
         __src
@@ -908,9 +908,9 @@ pub fn sanitize_relay_text(text: String) -> String {
 pub fn parse_board(raw: &Value) -> Vec<Value> {
     let mut data = _as_obj(raw);
     if !(data.is_array()) {
-        return vec![];
+        return Vec::<serde_json::Value>::new();
     }
-    let mut board: Vec<Value> = vec![];
+    let mut board: Vec<Value> = Vec::<serde_json::Value>::new();
     for entry in data.as_array().unwrap().clone() {
         if !(entry.is_object()) {
             continue;
@@ -1003,25 +1003,25 @@ pub fn append_board_entry(board: Vec<Value>, entry: &Value, now_ms: i64) -> Vec<
     let mut merged = board
         .iter()
         .filter(|e| {
-            __get(&**e, "id")
+            __get(&(**e), "id")
                 != (entry)
                     .get("id")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                     .clone()
         })
-        .map(|e| *e)
+        .map(|e| (*e).clone())
         .collect::<Vec<_>>();
     merged.push((entry.clone()).clone());
     let mut fresh = merged
         .iter()
         .filter(|e| {
-            (now_ms as f64) - (__get_or(&**e, "at", serde_json::to_value(&(0)).unwrap()) as f64)
+            (now_ms as f64) - (__get_or(&(**e), "at", serde_json::to_value(&(0)).unwrap()) as f64)
                 <= (__data_BOARD_TTL_MS() as f64)
         })
-        .map(|e| *e)
+        .map(|e| (*e).clone())
         .collect::<Vec<_>>();
     fresh.sort_by_cached_key(|e| {
-        std::cmp::Reverse((__get_or(&*e, "at", serde_json::to_value(&(0)).unwrap()) as f64))
+        std::cmp::Reverse((__get_or(&(*e), "at", serde_json::to_value(&(0)).unwrap()) as f64))
     });
     __xlate_slice_vec(&fresh, None, Some(BOARD_LIMIT as i64), None)
 }

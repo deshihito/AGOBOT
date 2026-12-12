@@ -1101,7 +1101,7 @@ impl CodenamesGame {
         if self
             .words
             .into_iter()
-            .any(|w| word.trim().to_string() == *w)
+            .any(|w| word.trim().to_string() == (*w))
         {
             __xlate_raise(
                 "ValueError",

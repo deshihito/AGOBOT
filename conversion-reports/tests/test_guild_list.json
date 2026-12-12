@@ -2,8 +2,8 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 128,
- "full": 108,
+ "total": 130,
+ "full": 110,
  "partial": 14,
  "unsupported": [
   {

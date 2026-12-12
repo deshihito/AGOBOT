@@ -13,6 +13,8 @@
 //! - on_ready は何度も呼ばれうるので、その中では change_presence を呼ばない（FAQ 推奨）
 //!   → Bot 準備完了後に tasks.loop で更新する
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

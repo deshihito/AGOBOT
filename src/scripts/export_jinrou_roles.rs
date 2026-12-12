@@ -360,7 +360,7 @@ pub fn render_ts(roles: Vec<Value>) -> String {
         .iter()
         .map(|r| {
             serde_json::Value::Object(
-                *r.as_object()
+                (*r).as_object()
                     .unwrap()
                     .iter()
                     .map(|(__k, __v)| (__k.clone(), __v.clone()))

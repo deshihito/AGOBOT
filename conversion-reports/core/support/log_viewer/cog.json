@@ -2,9 +2,9 @@
  "source": "core/support/log_viewer/cog.py",
  "from": "python",
  "to": "rust",
- "total": 186,
- "full": 157,
- "partial": 9,
+ "total": 201,
+ "full": 167,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/support/log_viewer/cog.py:4:0",
@@ -121,10 +121,34 @@
    "reason": "decorator `@logs.error` is unsupported by default"
   },
   {
-   "src": "core/support/log_viewer/cog.py:128:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `logs_error` has unannotated parameter(s): error"
+   "src": "core/support/log_viewer/cog.py:133:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:134:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:141:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:142:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:149:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -181,6 +205,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:153:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

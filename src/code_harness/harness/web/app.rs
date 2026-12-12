@@ -992,7 +992,7 @@ pub struct WebApp {
     pub per_user: i64,
     pub daily_tasks: i64,
     pub config_file: String,
-    pub _procs: Value,
+    pub _procs: HashMap<String, Popen>,
     pub _tokens: HashMap<String, String>,
     pub _oauth_states: HashMap<String, f64>,
     pub _lock: std::sync::Arc<__XlateLock>,
@@ -1044,7 +1044,7 @@ impl WebApp {
                 "{}",
                 __truediv((self.data as f64), ("harness-config.json" as f64))
             ),
-            _procs: serde_json::Value::Object(vec![].into_iter().collect()),
+            _procs: HashMap::new(),
             _tokens: HashMap::new(),
             _oauth_states: HashMap::new(),
             _lock: __XlateLock::new(),
@@ -1064,11 +1064,9 @@ impl WebApp {
     pub fn _poll_jobs(&self) {
         for (jid, proc) in self
             ._procs
-            .as_object()
-            .unwrap()
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
+            .collect::<Vec<_>>()
             .iter()
             .cloned()
             .collect::<Vec<_>>()
@@ -1212,9 +1210,9 @@ impl WebApp {
             .filter(|ln| {
                 __truthy(
                     &({
-                        let __v = (**ln.trim().to_string()).clone();
+                        let __v = ((**ln).trim().to_string()).clone();
                         if !(__v).is_empty() {
-                            serde_json::to_value(&(!**ln.contains(".ago-harness"))).unwrap()
+                            serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap()
                         } else {
                             serde_json::to_value(&(__v)).unwrap()
                         }
@@ -1222,7 +1220,7 @@ impl WebApp {
                 )
             })
             .map(|ln| {
-                __xlate_slice_str(&*ln, Some(3 as i64), None, None)
+                __xlate_slice_str(&(*ln), Some(3 as i64), None, None)
                     .trim()
                     .to_string()
             })

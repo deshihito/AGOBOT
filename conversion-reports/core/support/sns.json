@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1174,
- "full": 1015,
- "partial": 37,
+ "total": 1180,
+ "full": 1021,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/support/sns.py:6:0",
@@ -507,8 +507,8 @@
   {
    "src": "core/support/sns.py:493:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_get` has unannotated parameter `params`"
+   "rule": "py-fn-def",
+   "reason": "function `_get` has unannotated parameter(s): params, headers"
   },
   {
    "src": "core/support/sns.py:516:20",
@@ -537,8 +537,8 @@
   {
    "src": "core/support/sns.py:560:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_fx_get_json` return type annotation has no Rust equivalent"
+   "rule": "py-fn-def",
+   "reason": "function _fx_get_json: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/sns.py:578:56",
@@ -555,26 +555,26 @@
   {
    "src": "core/support/sns.py:586:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_github_headers` return type annotation has no Rust equivalent"
+   "rule": "py-fn-def",
+   "reason": "function _github_headers: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/sns.py:593:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_github_json` has unannotated parameter `params`"
+   "rule": "py-fn-def",
+   "reason": "function `_github_json` has unannotated parameter(s): params"
   },
   {
    "src": "core/support/sns.py:614:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `github_items` has unannotated parameter `options`"
+   "rule": "py-fn-def",
+   "reason": "function `github_items` has unannotated parameter(s): options"
   },
   {
    "src": "core/support/sns.py:645:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `lookup` return type annotation has no Rust equivalent"
+   "rule": "py-fn-def",
+   "reason": "function lookup: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/sns.py:686:0",
@@ -649,10 +649,16 @@
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "core/support/sns.py:1192:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function sns_lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/sns.py:1193:52",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/sns.py:1193:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "core/support/sns.py:1196:4",
@@ -859,12 +865,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/sns.py:487:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/support/sns.py:511:16",

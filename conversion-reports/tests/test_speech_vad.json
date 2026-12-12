@@ -2,8 +2,8 @@
  "source": "tests/test_speech_vad.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 207,
+ "total": 220,
+ "full": 211,
  "partial": 0,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "tests/test_speech_vad.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [],

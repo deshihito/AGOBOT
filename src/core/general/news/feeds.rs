@@ -1014,7 +1014,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
                                     "news: GDELT の応答が JSON ではありません topic={}",
                                     topic_key
                                 ));
-                                return Some(vec![]);
+                                return Some(Vec::<NewsItem>::new());
                                 None
                             },
                         ));
@@ -1050,9 +1050,9 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         }
     };
     if !((articles).as_ref().map_or(false, |__v| (__v.is_array()))) {
-        return vec![];
+        return Vec::<NewsItem>::new();
     }
-    let mut items: Vec<NewsItem> = vec![];
+    let mut items: Vec<NewsItem> = Vec::<NewsItem>::new();
     let mut seen_links: HashSet<String> = {
         let __src: HashSet<Value> = (std::collections::HashSet::new());
         __src
@@ -1110,7 +1110,10 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
     items
 }
 
-// UNIMPLEMENTED: function `fetch_feed` has unannotated parameter(s): session (core/general/news/feeds.py:130:0)
+pub async fn fetch_feed(session: ClientSession, topic_key: String) -> Vec<NewsItem> {
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/news/feeds.py:135:4)
+    parse_doc(text, topic_key, 20)
+}
 
 pub fn select_new(
     items: Vec<NewsItem>,
@@ -1118,7 +1121,7 @@ pub fn select_new(
     cap: i64,
 ) -> (Vec<NewsItem>, bool) {
     if !(!(seen_links).is_empty()) {
-        return (vec![], true);
+        return (Vec::<NewsItem>::new(), true);
     }
     let mut seen = seen_links
         .iter()
@@ -1127,7 +1130,7 @@ pub fn select_new(
     let mut fresh = items
         .iter()
         .filter(|item| !seen.contains(&(**item).link))
-        .map(|item| *item)
+        .map(|item| (*item).clone())
         .collect::<Vec<_>>();
     fresh.reverse();
     if ((fresh).len() as i64) > cap {
@@ -1140,7 +1143,13 @@ pub const ATOM_NS: &str = "{http://www.w3.org/2005/Atom}";
 
 pub const CUSTOM_FETCH_LIMIT: i64 = 25;
 
-// UNIMPLEMENTED: function `_child_text` has unannotated parameter(s): elem (core/general/news/feeds.py:179:0)
+pub fn _child_text(elem: Element, tag: String) -> String {
+    let mut child = elem.find(tag);
+    if child.is_none() || child.text.is_none() {
+        return "".to_string();
+    }
+    child.text.strip()
+}
 
 pub fn _parse_rfc822_date(raw: String) -> Option<__XlateDatetime> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/general/news/feeds.py:187:4)
@@ -1174,7 +1183,7 @@ pub fn _parse_iso_date(raw: String) -> Option<__XlateDatetime> {
 
 pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/news/feeds.py:219:4)
-    let mut items: Vec<NewsItem> = vec![];
+    let mut items: Vec<NewsItem> = Vec::<NewsItem>::new();
     if root.tag.endswith("}feed") || root.tag == "feed" {
         for entry in root.findall(format!("{}entry", ATOM_NS)) {
             let mut title = _child_text(entry, format!("{}title", ATOM_NS));
@@ -1220,7 +1229,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     }
     let mut channel = root.find("channel");
     if channel.is_none() {
-        return vec![];
+        return Vec::<NewsItem>::new();
     }
     for entry in channel.findall("item") {
         let mut title = _child_text(entry, "title".to_string());
@@ -1251,12 +1260,12 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     let mut dated = items
         .iter()
         .filter(|item| (**item).published.is_some())
-        .map(|item| *item)
+        .map(|item| (*item).clone())
         .collect::<Vec<_>>();
     let mut undated = items
         .iter()
         .filter(|item| (**item).published.is_none())
-        .map(|item| *item)
+        .map(|item| (*item).clone())
         .collect::<Vec<_>>();
     dated.sort_by_cached_key(|item| std::cmp::Reverse((*item).published));
     (dated)
@@ -1266,7 +1275,10 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
         .collect::<Vec<_>>()
 }
 
-// UNIMPLEMENTED: function `fetch_custom_feed` has unannotated parameter(s): session (core/general/news/feeds.py:271:0)
+pub async fn fetch_custom_feed(session: ClientSession, url: String) -> Vec<NewsItem> {
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/news/feeds.py:273:4)
+    parse_feed_xml(text, 25)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

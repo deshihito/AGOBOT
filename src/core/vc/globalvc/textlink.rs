@@ -336,7 +336,7 @@ pub fn _persist_text_links() {
                                                 serde_json::to_value(
                                                     &(links
                                                         .iter()
-                                                        .map(|link| _text_link_to_dict(*link))
+                                                        .map(|link| _text_link_to_dict((*link)))
                                                         .collect::<Vec<_>>()),
                                                 )
                                                 .unwrap(),

@@ -3537,7 +3537,23 @@ impl HintModal {
                 let __ui_2 = Some(__xlate_slice_str(
                     &format!(
                         "{}ペア: 「{}」と「{}」",
-                        PAIR_NAMES[i as usize],
+                        {
+                            let __tup = PAIR_NAMES;
+                            match (i as i64) {
+                                0 => __tup.0.clone(),
+                                1 => __tup.1.clone(),
+                                2 => __tup.2.clone(),
+                                3 => __tup.3.clone(),
+                                -4 => __tup.0.clone(),
+                                -3 => __tup.1.clone(),
+                                -2 => __tup.2.clone(),
+                                -1 => __tup.3.clone(),
+                                _ => __xlate_raise(
+                                    "IndexError",
+                                    "tuple index out of range".to_string(),
+                                ),
+                            }
+                        },
                         __str_of(
                             &(words)
                                 .get((a) as usize)
@@ -3690,8 +3706,25 @@ impl PlaceView {
                 .iter()
                 .map(|r| {
                     __XlateSelectOption::new(
-                        format!("{}", ROTATION_LABELS[*r as usize]),
-                        format!("{}", *r),
+                        {
+                            let __tup = ROTATION_LABELS;
+                            match ((*r) as i64) {
+                                0 => __tup.0.clone(),
+                                1 => __tup.1.clone(),
+                                2 => __tup.2.clone(),
+                                3 => __tup.3.clone(),
+                                -4 => __tup.0.clone(),
+                                -3 => __tup.1.clone(),
+                                -2 => __tup.2.clone(),
+                                -1 => __tup.3.clone(),
+                                _ => __xlate_raise(
+                                    "IndexError",
+                                    "tuple index out of range".to_string(),
+                                ),
+                            }
+                        }
+                        .to_string(),
+                        format!("{}", (*r)),
                         None,
                         None,
                         false,

@@ -2,8 +2,8 @@
  "source": "tests/test_meme.py",
  "from": "python",
  "to": "rust",
- "total": 433,
- "full": 374,
+ "total": 443,
+ "full": 387,
  "partial": 17,
  "unsupported": [
   {
@@ -229,34 +229,16 @@
    "reason": "TestCase method `_Att` is unsupported"
   },
   {
-   "src": "tests/test_meme.py:150:8",
+   "src": "tests/test_meme.py:150:51",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "TestCase method `_Msg` is unsupported"
   },
   {
-   "src": "tests/test_meme.py:151:8",
+   "src": "tests/test_meme.py:151:51",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:171:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "TestCase method `_Msg` is unsupported"
   }
  ],
  "partial_notes": [

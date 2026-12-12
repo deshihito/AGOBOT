@@ -505,7 +505,7 @@ pub fn build_rows(
     for guild_id in opted_out {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:123:8)
     }
-    let mut rows: Vec<Value> = vec![];
+    let mut rows: Vec<Value> = Vec::<serde_json::Value>::new();
     for (raw_id, snapshot) in {
         let __v = (snapshots).clone();
         if __truthy(&(__v)) {

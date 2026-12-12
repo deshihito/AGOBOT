@@ -1004,12 +1004,12 @@ pub fn default_path() -> PathBuf {
 
 pub fn extract_emojis(content: Option<String>) -> Vec<String> {
     if !((content).as_ref().is_some_and(|__x| !__x.is_empty())) {
-        return vec![];
+        return Vec::<String>::new();
     }
     let mut keys = __data__CUSTOM_EMOJI_RE()
         .findall(&content.clone().unwrap())
         .iter()
-        .map(|name| format!(":{}:", *name))
+        .map(|name| format!(":{}:", (*name)))
         .collect::<Vec<_>>();
     keys.extend(__data__UNICODE_EMOJI_RE().findall(&content.clone().unwrap()));
     keys
@@ -1160,9 +1160,9 @@ pub fn _clean_day(raw: &Value) -> Value {
             if ({
                 let __v = &(*v);
                 (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-            }) && *v > 0
+            }) && (*v) > 0
             {
-                (*v as i64)
+                ((*v) as i64)
             } else {
                 0
             }

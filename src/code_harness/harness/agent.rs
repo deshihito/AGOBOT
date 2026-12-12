@@ -730,7 +730,7 @@ pub fn is_git_repo(root: &PathBuf) -> bool {
 
 pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
     if !(root.is_dir()) {
-        return vec![];
+        return Vec::<PathBuf>::new();
     }
     {
         let mut __v = std::fs::read_dir(root)

@@ -3,12 +3,8 @@
 //! 通話が始まったときに、両サーバーのアイコンと名前を並べたカードを描く。
 //! アイコンが無いサーバーは名前の頭文字のプレースホルダで描く。
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
+use std::path::PathBuf;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -1048,6 +1044,18 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_saito")))
 }
 
+pub fn __data__FONTS_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        FONT_PATH
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("assets")
+            .join("fonts")
+    })
+}
+
 pub const _BG: (i64, i64, i64) = (248, 249, 252);
 
 pub const _INK: (i64, i64, i64) = (32, 34, 42);
@@ -1149,10 +1157,6 @@ pub fn render_match_card(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _FONTS_DIR = __truediv(
-            (__truediv((FONT_PATH.parent as f64), ("assets" as f64)) as f64),
-            ("fonts" as f64),
-        );
         let (mut CARD_W, mut CARD_H) = (920, 400);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

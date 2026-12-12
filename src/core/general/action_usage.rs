@@ -160,7 +160,7 @@ pub const MAX_RECENT: i64 = 10;
 
 // UNIMPLEMENTED: function `frequent_for` has unannotated parameter(s): store (core/general/action_usage.py:72:0)
 
-// UNIMPLEMENTED: function `history_panel_specs` has unannotated parameter(s): store, registry (core/general/action_usage.py:78:0)
+// UNIMPLEMENTED: function `history_panel_specs` has unannotated parameter(s): store (core/general/action_usage.py:78:0)
 
 pub async fn record_safely(
     guild_id: Option<i64>,
@@ -171,11 +171,26 @@ pub async fn record_safely(
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/action_usage.py:125:4)
 }
 
-pub fn __global__background_tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+pub fn __global__background_tasks() -> &'static std::sync::Mutex<HashSet<Task>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Task>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
-// UNIMPLEMENTED: function record_safely_in_background: return type annotation has no Rust equivalent in v1 (core/general/action_usage.py:141:0)
+pub fn record_safely_in_background(
+    guild_id: Option<i64>,
+    user_id: Option<i64>,
+    action_id: String,
+    store: &Value,
+) -> Option<Task> {
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/general/action_usage.py:157:4)
+    let mut task = r#loop.create_task(record_safely(guild_id, user_id, action_id, store));
+    {
+        let __ga0 = task;
+        let mut __g = __global__background_tasks().lock().unwrap();
+        __g.add(__ga0)
+    };
+    task.add_done_callback(__global__background_tasks().lock().unwrap().clone().discard);
+    task
+}
 
 fn main() {}

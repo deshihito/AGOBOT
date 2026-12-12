@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/warnings.py",
  "from": "python",
  "to": "rust",
- "total": 404,
- "full": 365,
- "partial": 22,
+ "total": 408,
+ "full": 367,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/warnings.py:11:0",
@@ -25,10 +25,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:65:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/warnings.py:66:34",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:118:4",
@@ -101,12 +101,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:35:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_locks` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -165,6 +159,18 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/support/server_assist/features/warnings.py:35:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:35:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/support/server_assist/features/warnings.py:36:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -175,12 +181,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:43:4",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

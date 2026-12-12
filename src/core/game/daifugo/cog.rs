@@ -1500,7 +1500,7 @@ impl DaifugoGame {
         __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.hands = Some(serde_json::Value::Object(vec![].into_iter().collect()));
-        __this.finished = vec![];
+        __this.finished = Vec::<serde_json::Value>::new();
         __this.phase = "recruit".to_string();
         __this.turn = None;
         __this.table = None;
@@ -1551,8 +1551,8 @@ impl DaifugoGame {
         let mut active = self.active();
         let mut humans = active
             .iter()
-            .filter(|u| !(self.is_bot(Some(**u))))
-            .map(|u| *u)
+            .filter(|u| !(self.is_bot(Some((**u)))))
+            .map(|u| (*u).clone())
             .collect::<Vec<_>>();
         if !(!(humans).is_empty()) {
             return;
@@ -1560,7 +1560,7 @@ impl DaifugoGame {
         if !(humans.iter().all(|u| {
             __get_or(
                 &self.human_pass_streak,
-                *u,
+                (*u),
                 serde_json::to_value(&(0)).unwrap(),
             ) >= DaifugoGame::AUTO_END_HUMAN_PASSES
         })) {
@@ -1644,7 +1644,9 @@ pub fn table_text(g: DaifugoGame) -> String {
     )
 }
 
-// UNIMPLEMENTED: return type of `card_spec_of` cannot be determined uniquely from its return statements (core/game/daifugo/cog.py:280:0)
+pub fn card_spec_of(card: String) -> (String, String) {
+    crate::core::game::hub::board_image::suited_card_spec(card, JOKER.to_string())
+}
 
 // UNIMPLEMENTED: function `cards_specs` has unannotated parameter(s): cards (core/game/daifugo/cog.py:285:0)
 
@@ -1794,11 +1796,15 @@ impl Daifugo {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    if m.is_some() {
+                                    (if m.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
-                                        ()
-                                    },
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    })
+                                    .unwrap(),
                                 ])
                             })
                             .collect::<Vec<_>>()),

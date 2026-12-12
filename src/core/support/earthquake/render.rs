@@ -2638,7 +2638,7 @@ pub fn areas_text(event: QuakeEvent) -> String {
     if !(!(groups).is_empty()) {
         return "".to_string();
     }
-    let mut parts: Vec<String> = vec![];
+    let mut parts: Vec<String> = Vec::<String>::new();
     for (scale, names, total) in groups {
         let mut text = format!(
             "{}{}",
@@ -2683,7 +2683,7 @@ impl EarthquakePostView {
             __XlateView::new_layout(__ui_0)
         };
         let mut color = crate::core::support::earthquake::feed::scale_color(event.max_scale);
-        let mut children: Vec<__XlateUiItem> = vec![];
+        let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
         children.push(__XlateTextDisplay::new(post_lines(event).join("\n"), None));
         let mut gallery_items = vec![];
         if badge_png.is_some() {

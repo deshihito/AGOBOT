@@ -374,14 +374,13 @@ pub const NAMESPACE: &str = "guild_settings";
 
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
-#[derive(Debug)]
 pub struct GuildSettings {
     pub kv: KVStore,
     pub _data: Value,
     pub _loaded: bool,
     pub _loaded_at: Option<f64>,
-    pub _lock: Option<Value>,
-    pub _update_locks: Value,
+    pub _lock: Option<Lock>,
+    pub _update_locks: HashMap<String, Lock>,
     pub reload_interval: f64,
 }
 impl GuildSettings {
@@ -400,7 +399,7 @@ impl GuildSettings {
             _loaded: false,
             _loaded_at: None,
             _lock: None,
-            _update_locks: serde_json::Value::Null,
+            _update_locks: std::collections::HashMap::new(),
             reload_interval: 0.0f64,
         };
         __this.kv = {
@@ -418,7 +417,7 @@ impl GuildSettings {
         __this._loaded = false;
         __this._loaded_at = None;
         __this._lock = None;
-        __this._update_locks = serde_json::Value::Object(vec![].into_iter().collect());
+        __this._update_locks = HashMap::new();
         __this.reload_interval = RELOAD_INTERVAL;
         __this
     }
@@ -436,7 +435,7 @@ impl GuildSettings {
             return;
         }
         if self._lock.is_none() {
-            self._lock = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
+            self._lock = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/guild_settings.py:65:8)
     }
@@ -516,7 +515,7 @@ impl GuildSettings {
     ) -> Value {
         (self.ensure_loaded()).await;
         let mut key = format!("{}", guild_id);
-        let mut lock = __get(&self._update_locks, &key);
+        let mut lock = self._update_locks.get(&key).cloned();
         if lock.is_none() {
             // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/guild_settings.py:121:12)
         }
@@ -789,19 +788,19 @@ pub fn __data_NEWS_DEFAULTS() -> &'static Value {
                 ),
                 (
                     ("seen").to_string(),
-                    serde_json::to_value(&(vec![])).unwrap(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 ),
                 (
                     ("custom_feeds").to_string(),
-                    serde_json::to_value(&(vec![])).unwrap(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 ),
                 (
                     ("custom_seen").to_string(),
-                    serde_json::to_value(&(vec![])).unwrap(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 ),
                 (
                     ("custom_seeded").to_string(),
-                    serde_json::to_value(&(vec![])).unwrap(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 ),
             ]
             .into_iter()
@@ -884,14 +883,14 @@ pub fn news_settings(guild_id: i64) -> Value {
                         })
                         .clone();
                         if __v {
-                            **key
+                            (**key)
                         } else {
                             serde_json::to_value(&(__v)).unwrap()
                         }
                     }),
                 )
             })
-            .map(|key| *key)
+            .map(|key| (*key).clone())
             .collect::<Vec<_>>();
         if !(cleaned).is_empty() {
             result["feeds"] = serde_json::to_value(&(cleaned)).unwrap();
@@ -915,14 +914,14 @@ pub fn news_settings(guild_id: i64) -> Value {
                                 })
                                 .clone();
                                 if __v {
-                                    **link
+                                    (**link)
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
                             }),
                         )
                     })
-                    .map(|link| *link)
+                    .map(|link| (*link).clone())
                     .collect::<Vec<_>>(),
                 Some(-NEWS_SEEN_LIMIT as i64),
                 None,
@@ -1001,14 +1000,14 @@ pub fn news_settings(guild_id: i64) -> Value {
                                 })
                                 .clone();
                                 if __v {
-                                    **link
+                                    (**link)
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
                             }),
                         )
                     })
-                    .map(|link| *link)
+                    .map(|link| (*link).clone())
                     .collect::<Vec<_>>(),
                 Some(-NEWS_SEEN_LIMIT as i64),
                 None,
@@ -1035,14 +1034,14 @@ pub fn news_settings(guild_id: i64) -> Value {
                                 })
                                 .clone();
                                 if __v {
-                                    **u
+                                    (**u)
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
                             }),
                         )
                     })
-                    .map(|u| *u)
+                    .map(|u| (*u).clone())
                     .collect::<Vec<_>>(),
                 None,
                 Some(MAX_CUSTOM_FEEDS as i64),

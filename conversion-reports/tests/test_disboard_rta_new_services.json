@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta_new_services.py",
  "from": "python",
  "to": "rust",
- "total": 273,
- "full": 204,
+ "total": 302,
+ "full": 240,
  "partial": 7,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_disboard_rta_new_services.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): author_id, title, description"
+   "reason": "function `make_message` has unannotated parameter(s): title, description"
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:58:16",
@@ -103,12 +103,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_disboard_rta_new_services.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_disboard_rta_new_services.py:104:16",
    "node": "Call",
    "rule": null,
@@ -163,12 +157,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_disboard_rta_new_services.py:123:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_disboard_rta_new_services.py:130:16",
    "node": "Call",
    "rule": null,
@@ -212,12 +200,6 @@
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:146:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -283,18 +265,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_disboard_rta_new_services.py:186:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:189:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_disboard_rta_new_services.py:203:16",
    "node": "Call",
    "rule": null,
@@ -350,18 +320,6 @@
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:224:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:229:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:232:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -2,8 +2,8 @@
  "source": "core/game/sokunuke_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 93,
- "full": 56,
+ "total": 99,
+ "full": 62,
  "partial": 7,
  "unsupported": [
   {
@@ -103,10 +103,10 @@
    "reason": "function `_human_voice_states` has unannotated parameter(s): guild"
   },
   {
-   "src": "core/game/sokunuke_rta/cog.py:183:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/sokunuke_rta/cog.py:184:48",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/sokunuke_rta/cog.py:186:4",

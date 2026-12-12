@@ -1625,12 +1625,12 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
     let mut rows = __data__ROW_SPLIT_RE()
         .split(&s)
         .iter()
-        .map(|r| *r.trim().to_string())
+        .map(|r| (*r).trim().to_string())
         .collect::<Vec<_>>();
     rows = rows
         .iter()
         .filter(|r| !(**r).is_empty())
-        .map(|r| *r)
+        .map(|r| (*r).clone())
         .collect::<Vec<_>>();
     if !(!(rows).is_empty()) {
         __xlate_raise(
@@ -2028,7 +2028,7 @@ pub fn _script(kind: String, mut body: String) -> String {
                     &(body
                         .chars()
                         .map(|__c| __c.to_string())
-                        .all(|ch| table.contains_key(&*ch))),
+                        .all(|ch| table.contains_key(&(*ch)))),
                 )
                 .unwrap()
             } else {
@@ -2163,7 +2163,7 @@ pub async fn _process(answer: String) -> LatexResult {
             parts.push(__xlate_slice_str(&segment, Some(pos as i64), None, None));
         }
     }
-    let mut images: Vec<MathImage> = vec![];
+    let mut images: Vec<MathImage> = Vec::<MathImage>::new();
     for part in parts {
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             continue;

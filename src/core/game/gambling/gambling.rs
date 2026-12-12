@@ -1390,7 +1390,7 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             .unwrap()
             .clone()
             .iter()
-            .map(|u| __str_of(&*u))
+            .map(|u| __str_of(&(*u)))
             .collect::<Vec<_>>()
     } else {
         vec![]

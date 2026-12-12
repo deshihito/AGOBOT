@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 296,
- "full": 250,
- "partial": 12,
+ "total": 301,
+ "full": 255,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:20:0",
@@ -35,12 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function make_deck: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:55:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `card_spec_of` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/babanuki/cog.py:60:0",
@@ -241,6 +235,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:55:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `card_spec_of` inferred as `(String, String)`"
   },
   {
    "src": "core/game/babanuki/cog.py:100:0",

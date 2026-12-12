@@ -3362,7 +3362,9 @@ impl GameSelect {
         }
         let mut options = __xlate_index(&pages, page as i64)
             .iter()
-            .map(|g| __XlateSelectOption::new(select_label(*g), *g, None, None, *g == selected))
+            .map(|g| {
+                __XlateSelectOption::new(select_label((*g)), (*g), None, None, (*g) == selected)
+            })
             .collect::<Vec<_>>();
         let mut placeholder = "ゲームを選択してください";
         if ((pages).len() as i64) > 1 {
@@ -4933,11 +4935,11 @@ impl ChessDifficultySelect {
             .iter()
             .map(|level| {
                 __XlateSelectOption::new(
-                    format!("CPU難易度 {}/10", *level),
-                    format!("{}", *level),
+                    format!("CPU難易度 {}/10", (*level)),
+                    format!("{}", (*level)),
                     None,
                     None,
-                    *level == selected,
+                    (*level) == selected,
                 )
             })
             .collect::<Vec<_>>();
@@ -5429,7 +5431,7 @@ impl GameHub {
                 todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id,
                 "game".to_string(),
                 10,
-                (),
+                { None },
             );
         }
         let mut view = GameHubView::new(

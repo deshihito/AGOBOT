@@ -1112,10 +1112,9 @@ pub fn is_missing_table(error: Exception) -> bool {
         ]
         .into_iter()
     }
-    .any(|s| text.contains(&*s))
+    .any(|s| text.contains(&(*s)))
 }
 
-#[derive(Clone)]
 pub struct KVStore {
     pub namespace: String,
     pub client: Value,
@@ -1128,9 +1127,9 @@ pub struct KVStore {
     pub _warned: bool,
     pub _remote_down: bool,
     pub _pending: Value,
-    pub _locks: Value,
-    pub _tasks: HashSet<Value>,
-    pub _retry_task: (),
+    pub _locks: HashMap<String, Lock>,
+    pub _tasks: HashSet<Task>,
+    pub _retry_task: Option<Task>,
     pub _local_versions: HashMap<String, i64>,
 }
 impl KVStore {
@@ -1147,9 +1146,9 @@ impl KVStore {
             _warned: false,
             _remote_down: false,
             _pending: serde_json::Value::Null,
-            _locks: serde_json::Value::Null,
+            _locks: std::collections::HashMap::new(),
             _tasks: std::collections::HashSet::new(),
-            _retry_task: (),
+            _retry_task: None,
             _local_versions: std::collections::HashMap::new(),
         }
     }
@@ -1245,9 +1244,9 @@ impl KVStore {
             } else {
                 self._load_pending()
             },
-            _locks: serde_json::Value::Object(vec![].into_iter().collect()),
+            _locks: HashMap::new(),
             _tasks: std::collections::HashSet::new(),
-            _retry_task: (),
+            _retry_task: None,
             _local_versions: HashMap::new(),
         }
     }
@@ -1292,7 +1291,64 @@ impl KVStore {
             ));
         }
     }
-    // UNIMPLEMENTED: function `_wait_for_thread` has unannotated parameter(s): future (core/support/storage.py:137:4)
+    pub async fn _wait_for_thread(&self, future: Future) -> bool {
+        let mut cancelled = false;
+        while true {
+            if future.done() {
+                break;
+            }
+            // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/storage.py:148:12)
+        }
+        if !(future.cancelled()) {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<bool> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                        future.exception();
+                        None
+                    }));
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_11 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
+                                );
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return __v;
+                }
+            }
+        }
+        cancelled
+    }
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): build (core/support/storage.py:162:4)
     pub fn _row(&self, key: String, value: &Value) -> Value {
         serde_json::Value::Object(
@@ -1371,7 +1427,13 @@ impl KVStore {
         }))
         .await;
     }
-    // UNIMPLEMENTED: function _lock_for_key: return type annotation has no Rust equivalent in v1 (core/support/storage.py:226:4)
+    pub fn _lock_for_key(&self, key: String) -> Lock {
+        let mut lock = self._locks.get(&key).cloned();
+        if lock.is_none() {
+            // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/storage.py:229:12)
+        }
+        (lock).unwrap()
+    }
     // UNIMPLEMENTED: function `_spawn` has unannotated parameter(s): coro (core/support/storage.py:232:4)
     pub async fn _write_key(&self, key: String) -> bool {
         while true {
@@ -1390,7 +1452,7 @@ impl KVStore {
         if self._retry_task.is_some() && !(self._retry_task.done()) {
             return;
         }
-        self._retry_task = self._spawn(self._retry_loop());
+        self._retry_task = Some(self._spawn(self._retry_loop()));
     }
     pub async fn _retry_loop(&self) {
         let mut delay = self.retry_delay;
@@ -1464,7 +1526,9 @@ impl KVStore {
         }
         !(__truthy(&(self._pending)))
             && done.into_iter().all(|task| {
-                *task.cancelled() == false && *task.exception().is_none() && *task.result() == true
+                (*task).cancelled() == false
+                    && (*task).exception().is_none()
+                    && (*task).result() == true
             })
     }
     pub async fn aclose(&self) {
@@ -1479,13 +1543,13 @@ impl KVStore {
     // UNIMPLEMENTED: function _read_file: return type annotation has no Rust equivalent in v1 (core/support/storage.py:318:4)
     // UNIMPLEMENTED: function `_write_file` has unannotated parameter(s): data (core/support/storage.py:329:4)
     pub fn load_local(&self) -> Value {
-        let __lock_8 = {
+        let __lock_12 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut section = self._read_file().get(self.namespace);
-        drop(__lock_8);
+        drop(__lock_12);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             dict(section)
         } else {
@@ -1494,13 +1558,13 @@ impl KVStore {
     }
     // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
     pub fn _load_pending(&self) -> Value {
-        let __lock_9 = {
+        let __lock_13 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut data = self._read_file();
-        drop(__lock_9);
+        drop(__lock_13);
         let mut group = data.get(PENDING_SECTION);
         let mut raw = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             group.get(self.namespace)
@@ -1543,7 +1607,7 @@ impl KVStore {
         pending
     }
     pub fn _persist_pending(&self) {
-        let __lock_10 = {
+        let __lock_14 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -1564,7 +1628,7 @@ impl KVStore {
             data.pop(PENDING_SECTION, ());
         }
         self._write_file(data);
-        drop(__lock_10);
+        drop(__lock_14);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
         if self.client.is_none() && !(__truthy(&(self._pending))) {
@@ -1750,13 +1814,13 @@ pub async fn flush_all(timeout: f64) -> bool {
         return true;
     }
     let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-    results.into_iter().all(|result| *result == true)
+    results.into_iter().all(|result| (*result) == true)
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_instances` has an unsupported type annotation (core/support/storage.py:43:0)
+        let mut _instances: WeakSet = weakref.WeakSet();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

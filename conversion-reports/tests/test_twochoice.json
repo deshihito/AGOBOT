@@ -2,8 +2,8 @@
  "source": "tests/test_twochoice.py",
  "from": "python",
  "to": "rust",
- "total": 113,
- "full": 98,
+ "total": 115,
+ "full": 100,
  "partial": 8,
  "unsupported": [
   {

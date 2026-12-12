@@ -384,7 +384,14 @@ pub fn main() {
             __v
         }
         .iter()
-        .map(|i| __xlate_slice_value(&items, Some(*i as i64), Some(*i + BATCH_SIZE as i64), None))
+        .map(|i| {
+            __xlate_slice_value(
+                &items,
+                Some((*i) as i64),
+                Some((*i) + BATCH_SIZE as i64),
+                None,
+            )
+        })
         .collect::<Vec<_>>();
         let mut merged = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)

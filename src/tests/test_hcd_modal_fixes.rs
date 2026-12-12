@@ -2874,10 +2874,7 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
-        _ => match (__xlate_py_num(__a), __xlate_py_num(__b)) {
-            (Some(__x), Some(__y)) => __x == __y,
-            _ => false,
-        },
+        _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
 fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
@@ -2908,11 +2905,7 @@ fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Or
             }
             Some(__x.len().cmp(&__y.len()))
         }
-        _ => {
-            let __x = __xlate_py_num(__a)?;
-            let __y = __xlate_py_num(__b)?;
-            __x.partial_cmp(&__y)
-        }
+        _ => __xlate_py_num_cmp(__a, __b),
     }
 }
 fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
@@ -2999,6 +2992,134 @@ fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
     __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
     __XlatePyVal::List(__items)
 }
+fn __xlate_py_int_val(__v: &__XlatePyVal) -> Option<i128> {
+    match __v {
+        __XlatePyVal::Bool(__b) => Some(if *__b { 1 } else { 0 }),
+        __XlatePyVal::Int(__n) => Some(*__n),
+        _ => None,
+    }
+}
+fn __xlate_py_is_num(__v: &__XlatePyVal) -> bool {
+    matches!(
+        __v,
+        __XlatePyVal::Bool(_) | __XlatePyVal::Int(_) | __XlatePyVal::Float(_)
+    )
+}
+fn __xlate_py_num_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
+    // Exact int/float comparison (CPython semantics): no f64
+    // rounding of large ints.  None for NaN or non-numeric.
+    use std::cmp::Ordering::*;
+    let __ai = __xlate_py_int_val(__a);
+    let __bi = __xlate_py_int_val(__b);
+    match (__ai, __bi) {
+        (Some(__x), Some(__y)) => return Some(__x.cmp(&__y)),
+        _ => {}
+    }
+    let __int_float = |__i: i128, __f: f64| -> Option<std::cmp::Ordering> {
+        if __f.is_nan() {
+            return None;
+        }
+        if __f == f64::INFINITY {
+            return Some(Less);
+        }
+        if __f == f64::NEG_INFINITY {
+            return Some(Greater);
+        }
+        // 2^127: first f64 above every i128.
+        if __f >= 170141183460469231731687303715884105728.0 {
+            return Some(Less);
+        }
+        if __f < -170141183460469231731687303715884105728.0 {
+            return Some(Greater);
+        }
+        let __fi = __f as i128;
+        match __i.cmp(&__fi) {
+            Equal => {
+                if __f == __fi as f64 {
+                    Some(Equal)
+                } else if __f > 0.0 {
+                    Some(Less)
+                } else {
+                    Some(Greater)
+                }
+            }
+            __o => Some(__o),
+        }
+    };
+    match (__a, __b) {
+        (_, __XlatePyVal::Float(__f)) if __ai.is_some() => __int_float(__ai.unwrap(), *__f),
+        (__XlatePyVal::Float(__f), _) if __bi.is_some() => {
+            __int_float(__bi.unwrap(), *__f).map(|__o| __o.reverse())
+        }
+        (__XlatePyVal::Float(__x), __XlatePyVal::Float(__y)) => __x.partial_cmp(__y),
+        _ => None,
+    }
+}
+fn __xlate_py_compare(__op: &str, __a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
+    use std::cmp::Ordering::*;
+    match __op {
+        "==" => __xlate_py_eq(__a, __b),
+        "!=" => !__xlate_py_eq(__a, __b),
+        "in" => __xlate_py_contains(__b, __a),
+        "not in" => !__xlate_py_contains(__b, __a),
+        "is" => __xlate_py_is(__a, __b),
+        "is not" => !__xlate_py_is(__a, __b),
+        "<" | "<=" | ">" | ">=" => match __xlate_py_cmp(__a, __b) {
+            Some(__o) => match __op {
+                "<" => __o == Less,
+                "<=" => __o != Greater,
+                ">" => __o == Greater,
+                _ => __o != Less,
+            },
+            None => {
+                if __xlate_py_is_num(__a) && __xlate_py_is_num(__b) {
+                    // NaN comparison is False, not an error.
+                    false
+                } else if matches!((__a, __b), (__XlatePyVal::Set(_), __XlatePyVal::Set(_))) {
+                    // Set ordering is subset comparison.
+                    let (__x, __y) = match (__a, __b) {
+                        (__XlatePyVal::Set(__x), __XlatePyVal::Set(__y)) => (__x, __y),
+                        _ => unreachable!(),
+                    };
+                    let __subset = __x
+                        .iter()
+                        .all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)));
+                    let __superset = __y
+                        .iter()
+                        .all(|__u| __x.iter().any(|__w| __xlate_py_eq(__u, __w)));
+                    match __op {
+                        "<=" => __subset,
+                        "<" => __subset && !__superset,
+                        ">=" => __superset,
+                        _ => __superset && !__subset,
+                    }
+                } else {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'{}' not supported between instances of '{}' and '{}'",
+                            __op,
+                            __xlate_py_type_name(__a),
+                            __xlate_py_type_name(__b)
+                        ),
+                    )
+                }
+            }
+        },
+        _ => false,
+    }
+}
+fn __xlate_py_is(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
+    // Identity is only modelled for the singletons; the
+    // converter emits this only when one side is a singleton
+    // literal, where identity and the checks below coincide.
+    use __XlatePyVal::*;
+    match (__a, __b) {
+        (Null, Null) => true,
+        (Bool(__x), Bool(__y)) => __x == __y,
+        _ => false,
+    }
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3012,16 +3133,169 @@ fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) 
     };
     __xlate_raise("AssertionError", __text)
 }
-fn __xlate_diff_caret(__a: &str, __b: &str) -> String {
-    // difflib-style caret line under the first differing position,
-    // as CPython's assertSequenceEqual/assertDictEqual emit it.
+fn __xlate_matching_blocks(__a: &[char], __b: &[char]) -> Vec<(usize, usize, usize)> {
+    // difflib.SequenceMatcher matching blocks (gestalt), with
+    // the autojunk heuristic for long sequences.
+    use std::collections::{HashMap, HashSet};
+    let mut __b2j: HashMap<char, Vec<usize>> = HashMap::new();
+    for (__j, __c) in __b.iter().enumerate() {
+        __b2j.entry(*__c).or_default().push(__j);
+    }
+    if __b.len() >= 200 {
+        let __test = __b.len() / 100 + 1;
+        __b2j.retain(|_, __idx| __idx.len() <= __test);
+    }
+    fn longest(
+        __a: &[char],
+        __b: &[char],
+        __b2j: &std::collections::HashMap<char, Vec<usize>>,
+        __alo: usize,
+        __ahi: usize,
+        __blo: usize,
+        __bhi: usize,
+    ) -> (usize, usize, usize) {
+        let (mut __besti, mut __bestj, mut __bestsize) = (__alo, __blo, 0usize);
+        let mut __j2len: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+        for __i in __alo..__ahi {
+            let mut __newj2len: std::collections::HashMap<usize, usize> =
+                std::collections::HashMap::new();
+            if let Some(__js) = __b2j.get(&__a[__i]) {
+                for &__j in __js {
+                    if __j < __blo {
+                        continue;
+                    }
+                    if __j >= __bhi {
+                        break;
+                    }
+                    let __k = __j2len.get(&__j.wrapping_sub(1)).copied().unwrap_or(0) + 1;
+                    __newj2len.insert(__j, __k);
+                    if __k > __bestsize {
+                        __besti = __i + 1 - __k;
+                        __bestj = __j + 1 - __k;
+                        __bestsize = __k;
+                    }
+                }
+            }
+            __j2len = __newj2len;
+        }
+        // Extend over junk-free equal elements (no junk set:
+        // autojunk only removes popular elements from b2j, and
+        // difflib still extends matches over them).
+        while __besti > __alo && __bestj > __blo && __a[__besti - 1] == __b[__bestj - 1] {
+            __besti -= 1;
+            __bestj -= 1;
+            __bestsize += 1;
+        }
+        while __besti + __bestsize < __ahi
+            && __bestj + __bestsize < __bhi
+            && __a[__besti + __bestsize] == __b[__bestj + __bestsize]
+        {
+            __bestsize += 1;
+        }
+        let _ = __b;
+        (__besti, __bestj, __bestsize)
+    }
+    fn collect(
+        __a: &[char],
+        __b: &[char],
+        __b2j: &std::collections::HashMap<char, Vec<usize>>,
+        __alo: usize,
+        __ahi: usize,
+        __blo: usize,
+        __bhi: usize,
+        __out: &mut Vec<(usize, usize, usize)>,
+    ) {
+        let (__i, __j, __k) = longest(__a, __b, __b2j, __alo, __ahi, __blo, __bhi);
+        if __k == 0 {
+            return;
+        }
+        if __alo < __i && __blo < __j {
+            collect(__a, __b, __b2j, __alo, __i, __blo, __j, __out);
+        }
+        __out.push((__i, __j, __k));
+        if __i + __k < __ahi && __j + __k < __bhi {
+            collect(__a, __b, __b2j, __i + __k, __ahi, __j + __k, __bhi, __out);
+        }
+    }
+    let mut __blocks = Vec::new();
+    collect(__a, __b, &__b2j, 0, __a.len(), 0, __b.len(), &mut __blocks);
+    // Merge adjacent blocks.
+    let mut __merged: Vec<(usize, usize, usize)> = Vec::new();
+    for __blk in __blocks {
+        if let Some(__last) = __merged.last_mut() {
+            if __last.0 + __last.2 == __blk.0 && __last.1 + __last.2 == __blk.1 {
+                __last.2 += __blk.2;
+                continue;
+            }
+        }
+        __merged.push(__blk);
+    }
+    let _: HashSet<char> = HashSet::new();
+    __merged
+}
+fn __xlate_ndiff_pair(__a: &str, __b: &str) -> String {
+    // difflib.ndiff([a], [b]) joined: caret marker lines only
+    // when the SequenceMatcher ratio reaches 0.75 (batch23:
+    // [1, True, 2.0] vs [1, 2] has no caret lines in CPython).
     let __ac: Vec<char> = __a.chars().collect();
     let __bc: Vec<char> = __b.chars().collect();
-    let mut __i = 0;
-    while __i < __ac.len() && __i < __bc.len() && __ac[__i] == __bc[__i] {
-        __i += 1;
+    let __blocks = __xlate_matching_blocks(&__ac, &__bc);
+    let __matches: usize = __blocks.iter().map(|__blk| __blk.2).sum();
+    let __ratio = if __ac.len() + __bc.len() == 0 {
+        1.0
+    } else {
+        2.0 * __matches as f64 / (__ac.len() + __bc.len()) as f64
+    };
+    if __ratio < 0.75 {
+        return format!("- {}\n+ {}", __a, __b);
     }
-    format!("? {}^", " ".repeat(__i))
+    let mut __ma = vec![' '; __ac.len()];
+    let mut __mb = vec![' '; __bc.len()];
+    let (mut __ai, mut __bi) = (0usize, 0usize);
+    let mut __mark = |__ai: usize,
+                      __aj: usize,
+                      __bi: usize,
+                      __bj: usize,
+                      __ma: &mut Vec<char>,
+                      __mb: &mut Vec<char>| {
+        if __ai < __aj && __bi < __bj {
+            for __x in __ma.iter_mut().take(__aj).skip(__ai) {
+                *__x = '^';
+            }
+            for __x in __mb.iter_mut().take(__bj).skip(__bi) {
+                *__x = '^';
+            }
+        } else if __ai < __aj {
+            for __x in __ma.iter_mut().take(__aj).skip(__ai) {
+                *__x = '-';
+            }
+        } else if __bi < __bj {
+            for __x in __mb.iter_mut().take(__bj).skip(__bi) {
+                *__x = '+';
+            }
+        }
+    };
+    for &(__i, __j, __k) in &__blocks {
+        __mark(__ai, __i, __bi, __j, &mut __ma, &mut __mb);
+        __ai = __i + __k;
+        __bi = __j + __k;
+    }
+    __mark(__ai, __ac.len(), __bi, __bc.len(), &mut __ma, &mut __mb);
+    let __trim = |__m: &[char]| -> String {
+        let __s: String = __m.iter().collect();
+        __s.trim_end().to_string()
+    };
+    let __sa = __trim(&__ma);
+    let __sb = __trim(&__mb);
+    let mut __out = format!("- {}", __a);
+    if !__sa.trim().is_empty() {
+        __out.push_str(&format!("\n? {}\n", __sa));
+    }
+    __out.push_str(&format!("\n+ {}", __b));
+    if !__sb.trim().is_empty() {
+        __out.push_str(&format!("\n? {}\n", __sb));
+    }
+    __out
 }
 fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
     use __XlatePyVal::*;
@@ -3119,30 +3393,11 @@ fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
                     __xlate_py_repr(&__y[__x.len()])
                 ));
             }
-            __out.push_str(&format!("\n- {}\n", __ra));
-            if __first.is_some() {
-                __out.push_str(&format!("{}\n", __xlate_diff_caret(&__ra, &__rb)));
-            }
-            __out.push_str(&format!("\n+ {}", __rb));
-            if __first.is_some() {
-                __out.push_str(&format!("\n{}\n", __xlate_diff_caret(&__rb, &__ra)));
-            }
+            __out.push_str(&format!("\n{}", __xlate_ndiff_pair(&__ra, &__rb)));
             __out
         }
         (Dict(_), Dict(_)) => {
-            let mut __out = format!("{} != {}\n- {}\n", __ra, __rb, __ra);
-            // CPython adds caret lines only when the reprs share a
-            // differing position inside both (same key sets roughly);
-            // approximate by length equality of the shared prefix.
-            let __caret = __ra.len() == __rb.len();
-            if __caret {
-                __out.push_str(&format!("{}\n", __xlate_diff_caret(&__ra, &__rb)));
-            }
-            __out.push_str(&format!("\n+ {}", __rb));
-            if __caret {
-                __out.push_str(&format!("\n{}\n", __xlate_diff_caret(&__rb, &__ra)));
-            }
-            __out
+            format!("{} != {}\n{}", __ra, __rb, __xlate_ndiff_pair(&__ra, &__rb))
         }
         (Set(__x), Set(__y)) => {
             let __only_a: Vec<String> = __x
@@ -3293,6 +3548,60 @@ fn __xlate_assert_cmp(
     let __ord = match __xlate_py_cmp(&__a, &__b) {
         Some(__o) => __o,
         None => {
+            if __xlate_py_is_num(&__a) && __xlate_py_is_num(&__b) {
+                // NaN: every ordering comparison is False, so
+                // the assertion fails (CPython unittest checks
+                // `if not first > second`).
+                let __phrase = match __op {
+                    "greater" => "not greater than",
+                    "greater_equal" => "not greater than or equal to",
+                    "less" => "not less than",
+                    _ => "not less than or equal to",
+                };
+                __xlate_assert_fail(
+                    __long,
+                    format!(
+                        "{} {} {}",
+                        __xlate_py_repr(&__a),
+                        __phrase,
+                        __xlate_py_repr(&__b)
+                    ),
+                    __msg,
+                );
+            }
+            if matches!((&__a, &__b), (__XlatePyVal::Set(_), __XlatePyVal::Set(_))) {
+                // Set ordering is subset comparison; neither
+                // subset nor superset may hold.
+                let __ok = __xlate_py_compare(
+                    match __op {
+                        "greater" => ">",
+                        "greater_equal" => ">=",
+                        "less" => "<",
+                        _ => "<=",
+                    },
+                    &__a,
+                    &__b,
+                );
+                if !__ok {
+                    let __phrase = match __op {
+                        "greater" => "not greater than",
+                        "greater_equal" => "not greater than or equal to",
+                        "less" => "not less than",
+                        _ => "not less than or equal to",
+                    };
+                    __xlate_assert_fail(
+                        __long,
+                        format!(
+                            "{} {} {}",
+                            __xlate_py_repr(&__a),
+                            __phrase,
+                            __xlate_py_repr(&__b)
+                        ),
+                        __msg,
+                    );
+                }
+                return;
+            }
             let __sym = match __op {
                 "greater" => ">",
                 "greater_equal" => ">=",

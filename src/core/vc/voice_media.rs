@@ -123,6 +123,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -423,14 +431,14 @@ pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
         .filter(|frame| !(**frame).is_empty())
         .map(|frame| {
             __xlate_bytes_pad(
-                &__xlate_slice_vec(&*frame, None, Some(FRAME_BYTES as i64), None),
+                &__xlate_slice_vec(&(*frame), None, Some(FRAME_BYTES as i64), None),
                 FRAME_BYTES,
                 &vec![0u8],
                 "ljust",
             )
         })
         .collect::<Vec<_>>();
-    if !(frames) {
+    if !(!(frames).is_empty()) {
         return {
             let __seq = (vec![0u8]);
             let __n = (FRAME_BYTES).max(0) as usize;
@@ -443,7 +451,7 @@ pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
         };
     }
     if ((frames).len() as i64) == 1 {
-        return frames[0 as usize];
+        return __xlate_index(&frames, 0 as i64);
     }
     let mut accum = array.array("i", {
         let __seq = (vec![0]);
@@ -492,7 +500,7 @@ pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
 
 // UNIMPLEMENTED: function `remove_mixer_tap` has unannotated parameter(s): vc (core/vc/voice_media.py:225:0)
 
-// UNIMPLEMENTED: function `add_receive_sink` has unannotated parameter(s): vc, sink (core/vc/voice_media.py:230:0)
+// UNIMPLEMENTED: function `add_receive_sink` has unannotated parameter(s): vc (core/vc/voice_media.py:230:0)
 
 // UNIMPLEMENTED: function `remove_receive_sink` has unannotated parameter(s): vc (core/vc/voice_media.py:242:0)
 

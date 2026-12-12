@@ -169,7 +169,7 @@ impl ThirtyOneGame {
             Some(serde_json::to_value(&(ids.iter().cloned().collect::<Vec<_>>())).unwrap());
         __this.total = 0;
         __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
-        __this.eliminated = vec![];
+        __this.eliminated = Vec::<serde_json::Value>::new();
         __this.last_said = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.finished = false;
         __this.winner = None;

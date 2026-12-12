@@ -3483,7 +3483,7 @@ impl Ito {
             .players
             .iter()
             .filter(|uid| !session.played.contains(&(**uid)))
-            .map(|uid| *uid)
+            .map(|uid| (*uid))
             .collect::<Vec<_>>();
         let mut panel = GamePanelView::new(
             format!("テーマ{}「{}」", session.round_index + 1, session.theme()),

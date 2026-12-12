@@ -2,9 +2,9 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 931,
- "full": 829,
- "partial": 31,
+ "total": 965,
+ "full": 859,
+ "partial": 32,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -43,10 +43,28 @@
    "reason": "method `add` has no rule"
   },
   {
-   "src": "core/support/storage.py:137:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_wait_for_thread` has unannotated parameter(s): future"
+   "src": "core/support/storage.py:146:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `done` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:148:12",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/storage.py:155:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancelled` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:157:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exception` has no rule"
   },
   {
    "src": "core/support/storage.py:162:4",
@@ -133,10 +151,10 @@
    "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/storage.py:226:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock_for_key: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/storage.py:229:12",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
    "src": "core/support/storage.py:232:4",
@@ -427,10 +445,10 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/storage.py:43:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_instances` has an unsupported type annotation"
+   "src": "core/support/storage.py:43:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `weakref.WeakSet` has no rule"
   }
  ],
  "partial_notes": [
@@ -502,6 +520,12 @@
   },
   {
    "src": "core/support/storage.py:42:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/storage.py:98:47",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

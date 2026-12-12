@@ -2827,17 +2827,17 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
                             &(format!(
                                 "{}（情報トークン {}）",
                                 labels
-                                    .get(&*uid)
+                                    .get(&(*uid))
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",
-                                        format!("{:?}", *uid)
+                                        format!("{:?}", (*uid))
                                     ))
                                     .clone(),
                                 game.info_left
-                                    .get(&*uid)
+                                    .get(&(*uid))
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",
-                                        format!("{:?}", *uid)
+                                        format!("{:?}", (*uid))
                                     ))
                                     .clone()
                             )),
@@ -2846,7 +2846,7 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
                     ),
                     (
                         ("slots").to_string(),
-                        serde_json::to_value(&(board_slots(game, *uid))).unwrap(),
+                        serde_json::to_value(&(board_slots(game, (*uid)))).unwrap(),
                     ),
                 ]
                 .into_iter()
@@ -2886,7 +2886,8 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
                     .collect::<Vec<_>>(),
                 )
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>(),
         game.remaining_numbers(),
         fuse_left,
@@ -2911,7 +2912,7 @@ pub fn status_text(game: WireCutGame) -> String {
         let mut cut_count = (0..((game.rack(uid)).len() as i64))
             .collect::<Vec<i64>>()
             .iter()
-            .filter(|i| game.is_cut(uid, **i))
+            .filter(|i| game.is_cut(uid, (**i)))
             .count() as i64;
         lines.push(format!(
             "{} <@{}>（情報 {}／カット済み {}枚）",

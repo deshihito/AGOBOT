@@ -2,8 +2,8 @@
  "source": "tests/test_koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 681,
- "full": 631,
+ "total": 696,
+ "full": 648,
  "partial": 12,
  "unsupported": [
   {
@@ -26,18 +26,6 @@
   },
   {
    "src": "tests/test_koikoi.py:23:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:23:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:24:40",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `values` has no rule"

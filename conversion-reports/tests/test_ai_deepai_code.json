@@ -2,9 +2,9 @@
  "source": "tests/test_ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 786,
- "full": 681,
- "partial": 42,
+ "total": 807,
+ "full": 705,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_ai_deepai_code.py:9:0",
@@ -67,18 +67,6 @@
    "reason": "addCleanup callable form is unsupported"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:113:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:130:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -131,24 +119,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:203:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:204:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:209:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ai_deepai_code.py:213:18",
@@ -481,6 +451,18 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_ai_deepai_code.py:111:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_ai_deepai_code.py:113:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "tests/test_ai_deepai_code.py:115:21",

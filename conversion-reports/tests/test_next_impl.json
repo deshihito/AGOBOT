@@ -2,8 +2,8 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 2750,
- "full": 2571,
+ "total": 2760,
+ "full": 2584,
  "partial": 131,
  "unsupported": [
   {
@@ -209,24 +209,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_loss` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:809:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_next_impl.py:810:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:811:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:821:8",

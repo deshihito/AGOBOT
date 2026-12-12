@@ -859,11 +859,11 @@ pub fn _member_embed(member: &Value, title: String, color: i64) -> __XlateEmbed 
     .iter()
     .filter(|role| {
         !(({
-            let _ = &**role;
+            let _ = &(**role);
             || false
         })())
     })
-    .map(|role| *role)
+    .map(|role| (*role).clone())
     .collect::<Vec<_>>();
     if !(roles).is_empty() {
         embed.add_field(
@@ -997,7 +997,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
         let __v = (message
             .get("attachments")
             .cloned()
-            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+            .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
         .clone();
         if !(__v).is_empty() {
             __v

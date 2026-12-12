@@ -2,8 +2,8 @@
  "source": "tests/test_support_globalchat.py",
  "from": "python",
  "to": "rust",
- "total": 221,
- "full": 164,
+ "total": 226,
+ "full": 170,
  "partial": 37,
  "unsupported": [
   {
@@ -56,12 +56,6 @@
   },
   {
    "src": "tests/test_support_globalchat.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_globalchat.py:77:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

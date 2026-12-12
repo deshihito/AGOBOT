@@ -1041,7 +1041,7 @@ impl CipherGame {
         }
         __this.teams = teams
             .iter()
-            .map(|t| *t.iter().cloned().collect::<Vec<_>>())
+            .map(|t| (*t).iter().cloned().collect::<Vec<_>>())
             .collect::<Vec<_>>();
         __this.keywords = {
             let __t = ((0, 1));
@@ -1070,14 +1070,14 @@ impl CipherGame {
         __this.miscom_tokens = vec![0, 0];
         __this.history = HashMap::from([
             (0, {
-                let __src: Vec<String> = (vec![]);
+                let __src: Vec<String> = (Vec::<serde_json::Value>::new());
                 __src
                     .into_iter()
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
                     .collect::<Vec<Value>>()
             }),
             (1, {
-                let __src: Vec<String> = (vec![]);
+                let __src: Vec<String> = (Vec::<serde_json::Value>::new());
                 __src
                     .into_iter()
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
@@ -1257,8 +1257,12 @@ impl CipherGame {
         self.phase = "done".to_string();
     }
     pub fn hints_by_slot(&mut self, team: i64) -> HashMap<i64, Vec<String>> {
-        let mut slots: HashMap<i64, Vec<String>> =
-            HashMap::from([(1, vec![]), (2, vec![]), (3, vec![]), (4, vec![])]);
+        let mut slots: HashMap<i64, Vec<String>> = HashMap::from([
+            (1, Vec::<String>::new()),
+            (2, Vec::<String>::new()),
+            (3, Vec::<String>::new()),
+            (4, Vec::<String>::new()),
+        ]);
         for entry in self
             .history
             .get(&team)

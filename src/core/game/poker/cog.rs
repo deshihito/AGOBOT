@@ -1424,7 +1424,7 @@ impl BettingRound {
         if ((live).len() as i64) <= 1 {
             return true;
         }
-        live.into_iter().all(|uid| !(self._needs_action(*uid)))
+        live.into_iter().all(|uid| !(self._needs_action((*uid))))
     }
     pub fn current_player(&mut self) -> Option<Value> {
         if ((self.live()).len() as i64) <= 1 {
@@ -1764,7 +1764,7 @@ impl PokerTable {
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.stacks = serde_json::Value::Object(vec![].into_iter().collect());
         __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.deck = vec![];
+        __this.deck = Vec::<serde_json::Value>::new();
         __this.submitted = std::collections::HashSet::new();
         __this.leaving = std::collections::HashSet::new();
         __this.ready = std::collections::HashSet::new();

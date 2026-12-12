@@ -4125,14 +4125,28 @@ pub fn _shogi_background() -> __XlateImage {
     __global__SHOGI_BG_CACHE().lock().unwrap().clone().copy()
 }
 
-pub fn _piece_font(size: i64) -> Value {
-    if !_PIECE_FONT_CACHE.get(&size).is_some() {
+pub fn __global__PIECE_FONT_CACHE() -> &'static std::sync::Mutex<HashMap<i64, FreeTypeFont>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<i64, FreeTypeFont>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn _piece_font(size: i64) -> FreeTypeFont {
+    if !__global__PIECE_FONT_CACHE()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains_key(&size)
+    {
         let mut root = REPO_ROOT;
         // UNIMPLEMENTED: `for ... else` is unsupported (core/game/shogi/cog.py:198:8)
     }
-    (_PIECE_FONT_CACHE)
-        .get((size) as usize)
-        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+    __global__PIECE_FONT_CACHE()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&size)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", size)))
         .clone()
 }
 
@@ -4265,7 +4279,12 @@ impl ShogiRenderer {
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()
     }
-    pub fn render<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn render<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> BytesIO {
         todo!("UNIMPLEMENTED: method `render` has unannotated parameter `labels`")
     }
     pub fn _hand<__T0, __T1, __T2, __T3, __T4>(
@@ -4531,7 +4550,10 @@ impl Shogi {
                                     &(if sente.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(sente)
                                     } else {
-                                        ()
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
                                     }),
                                 )
                                 .unwrap(),
@@ -4542,7 +4564,10 @@ impl Shogi {
                                     &(if gote.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(gote)
                                     } else {
-                                        ()
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
                                     }),
                                 )
                                 .unwrap(),
@@ -4614,7 +4639,6 @@ pub fn main() {
             .map(|__c| __c.to_string())
             .collect::<Vec<_>>();
         let (mut _PIECE_BASE_W, mut _PIECE_BASE_H) = (248, 288);
-        // UNIMPLEMENTED: annotated assignment `_PIECE_FONT_CACHE` has an unsupported type annotation (core/game/shogi/cog.py:192:0)
         let mut ShogiMoveView = ShogiMovePanel;
         let mut ShogiPromoteView = ShogiPromotePanel;
     })) {

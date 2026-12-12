@@ -2,9 +2,9 @@
  "source": "core/general/market/cog.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 75,
- "partial": 10,
+ "total": 255,
+ "full": 231,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/market/cog.py:24:0",
@@ -31,22 +31,22 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view"
   },
   {
-   "src": "core/general/market/cog.py:74:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_market_changes` has unannotated parameter(s): state"
+   "src": "core/general/market/cog.py:81:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/general/market/cog.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_chart_stats` has unannotated parameter(s): store"
+   "reason": "function _chart_stats: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/market/cog.py:109:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_market_embed` has unannotated parameter(s): store"
+   "src": "core/general/market/cog.py:123:59",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_fmt_tokens` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/market/cog.py:162:0",
@@ -115,6 +115,30 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_chart_font_path` inferred as `PathBuf`"
+  },
+  {
+   "src": "core/general/market/cog.py:74:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_market_changes` inferred from same-module call sites/defaults: state: Value"
+  },
+  {
+   "src": "core/general/market/cog.py:76:10",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/market/cog.py:80:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/market/cog.py:112:10",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "core/general/market/cog.py:151:13",

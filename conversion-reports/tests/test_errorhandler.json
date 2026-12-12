@@ -2,8 +2,8 @@
  "source": "tests/test_errorhandler.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 253,
+ "total": 312,
+ "full": 257,
  "partial": 14,
  "unsupported": [
   {

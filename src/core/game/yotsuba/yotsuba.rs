@@ -947,7 +947,7 @@ impl YotsubaGame {
                     .iter()
                     .map(|uid| {
                         (
-                            *uid,
+                            (*uid),
                             {
                                 let __v = ((boards)
                                     .get((*uid) as usize)
@@ -984,7 +984,7 @@ impl YotsubaGame {
         let mut pool = __this
             .players
             .iter()
-            .map(|uid| (*uid, __this.boards[*uid as usize]))
+            .map(|uid| ((*uid), __this.boards[(*uid) as usize]))
             .collect::<Vec<_>>()
             + vec![(
                 (),
@@ -1039,9 +1039,9 @@ impl YotsubaGame {
             return false;
         }
         if cleaned.iter().any(|h| {
-            *h.chars()
+            (*h).chars()
                 .map(|__c| __c.to_string())
-                .any(|ch| (!*ch.is_empty() && *ch.chars().all(|__c| __c.is_whitespace())))
+                .any(|ch| (!(*ch).is_empty() && (*ch).chars().all(|__c| __c.is_whitespace())))
         }) {
             return false;
         }
@@ -1068,8 +1068,8 @@ impl YotsubaGame {
         (0..((self.pool).len() as i64))
             .collect::<Vec<i64>>()
             .iter()
-            .filter(|i| !self.used.contains(&**i))
-            .map(|i| *i)
+            .filter(|i| !self.used.contains(&(**i)))
+            .map(|i| (*i))
             .collect::<Vec<_>>()
     }
     pub fn place(&mut self, solver_id: i64, card_index: i64, rotation: i64) -> Option<Value> {
@@ -1143,7 +1143,7 @@ impl YotsubaGame {
             .collect::<Vec<i64>>()
             .iter()
             .filter(|i| {
-                placed[**i as usize]
+                placed[(**i) as usize]
                     == (self.boards[owner as usize])
                         .get((**i) as usize)
                         .unwrap_or_else(|| {
@@ -1156,7 +1156,7 @@ impl YotsubaGame {
     pub fn total_score(&mut self) -> i64 {
         self.players
             .iter()
-            .map(|uid| self.score_board(*uid))
+            .map(|uid| self.score_board((*uid)))
             .sum::<i64>()
     }
     pub fn max_score(&mut self) -> i64 {

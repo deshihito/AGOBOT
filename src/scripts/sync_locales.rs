@@ -3686,7 +3686,7 @@ pub fn commit_and_push(paths: Vec<PathBuf>, message: String, push: bool, remote:
             ),
         );
     }
-    let mut relative_paths: Vec<String> = vec![];
+    let mut relative_paths: Vec<String> = Vec::<String>::new();
     for path in paths {
         {
             __xlate_install_exc_hook();
@@ -3883,9 +3883,9 @@ pub async fn __py_main() -> i64 {
         .filter(|value| {
             __truthy(
                 &({
-                    let __v = (**value.trim().to_string()).clone();
+                    let __v = ((**value).trim().to_string()).clone();
                     if !(__v).is_empty() {
-                        serde_json::to_value(&(**value.trim().to_string().as_str() != "ja"))
+                        serde_json::to_value(&((**value).trim().to_string().as_str() != "ja"))
                             .unwrap()
                     } else {
                         serde_json::to_value(&(__v)).unwrap()
@@ -3893,7 +3893,7 @@ pub async fn __py_main() -> i64 {
                 }),
             )
         })
-        .map(|value| *value.trim().to_string())
+        .map(|value| (*value).trim().to_string())
         .collect::<Vec<_>>();
     let mut missing: HashMap<String, Vec<String>> = HashMap::new();
     for target in targets {
@@ -3950,7 +3950,7 @@ pub async fn __py_main() -> i64 {
         Some(args.clone().get_string("api_key")),
         30.0,
     );
-    let mut changed_paths: Vec<PathBuf> = vec![];
+    let mut changed_paths: Vec<PathBuf> = Vec::<PathBuf>::new();
     // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (scripts/sync_locales.py:152:4)
     0
 }

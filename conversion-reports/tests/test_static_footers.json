@@ -2,8 +2,8 @@
  "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total": 171,
- "full": 144,
+ "total": 175,
+ "full": 149,
  "partial": 13,
  "unsupported": [
   {
@@ -74,12 +74,6 @@
   },
   {
    "src": "tests/test_static_footers.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_static_footers.py:74:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 921,
- "full": 832,
+ "total": 944,
+ "full": 855,
  "partial": 38,
  "unsupported": [
   {
@@ -199,16 +199,16 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/general/ai/ai_context.py:236:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_download` has unannotated parameter(s): session"
+   "src": "core/general/ai/ai_context.py:240:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_context.py:262:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_read_link` has unannotated parameter(s): session"
+   "src": "core/general/ai/ai_context.py:264:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/general/ai/ai_context.py:296:8",

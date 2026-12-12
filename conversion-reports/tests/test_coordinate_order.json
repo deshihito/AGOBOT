@@ -2,8 +2,8 @@
  "source": "tests/test_coordinate_order.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 267,
+ "total": 318,
+ "full": 273,
  "partial": 7,
  "unsupported": [
   {
@@ -73,12 +73,6 @@
    "reason": "project import `core.game.gomoku.cog` has unresolved symbol(s): MoveView"
   },
   {
-   "src": "tests/test_coordinate_order.py:90:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MoveView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_coordinate_order.py:90:24",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -131,12 +125,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.connect4.cog` has unresolved symbol(s): MoveView"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:105:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MoveView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_coordinate_order.py:105:24",

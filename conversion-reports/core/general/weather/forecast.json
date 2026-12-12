@@ -2,9 +2,9 @@
  "source": "core/general/weather/forecast.py",
  "from": "python",
  "to": "rust",
- "total": 753,
- "full": 727,
- "partial": 18,
+ "total": 795,
+ "full": 763,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/weather/forecast.py:20:0",
@@ -37,10 +37,40 @@
    "reason": "unknown function `_at` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/weather/forecast.py:285:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fetch_forecast` has unannotated parameter(s): session"
+   "src": "core/general/weather/forecast.py:290:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/weather/forecast.py:290:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:293:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/weather/forecast.py:293:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientSession` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:295:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/weather/forecast.py:305:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
   },
   {
    "src": "core/general/weather/forecast.py:29:10",
@@ -163,6 +193,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/forecast.py:289:24",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   }
  ],
  "llm_filled": 0,

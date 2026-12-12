@@ -5,12 +5,8 @@
 //! フォントは盤面画像系と同じ同梱フォント（M PLUS Rounded 1c）を優先し、
 //! 無ければ font.ttf、最後は PIL 既定フォントへ落とす。
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
+use std::path::PathBuf;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -929,6 +925,19 @@ impl __XlateBytesIO {
 
 // project import `core.support.earthquake` resolved via crate::
 
+pub fn __data__BOARD_FONT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        FONT_PATH
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("assets")
+            .join("fonts")
+            .join("MPLUSRounded1c-Regular.ttf")
+    })
+}
+
 pub const BADGE_SIZE: i64 = 480;
 
 pub const BADGE_FILENAME: &str = "earthquake_badge.png";
@@ -980,25 +989,4 @@ pub fn render_badge_png(max_scale: i64) -> Vec<u8> {
     buffer.getvalue()
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _BOARD_FONT_PATH = __truediv(
-            (__truediv(
-                (__truediv((FONT_PATH.parent as f64), ("assets" as f64)) as f64),
-                ("fonts" as f64),
-            ) as f64),
-            ("MPLUSRounded1c-Regular.ttf" as f64),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

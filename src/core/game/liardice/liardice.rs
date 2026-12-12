@@ -734,9 +734,12 @@ pub const DICE_START: i64 = 5;
 
 pub fn count_matching(all_dice: Vec<i64>, face: i64) -> i64 {
     if face == 1 {
-        return all_dice.iter().filter(|d| **d == 1).count() as i64;
+        return all_dice.iter().filter(|d| (**d) == 1).count() as i64;
     }
-    all_dice.iter().filter(|d| **d == face || **d == 1).count() as i64
+    all_dice
+        .iter()
+        .filter(|d| (**d) == face || (**d) == 1)
+        .count() as i64
 }
 
 pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
@@ -804,7 +807,7 @@ impl LiarDiceGame {
         __this.dice_count = __this
             .players
             .iter()
-            .map(|uid| (*uid, DICE_START))
+            .map(|uid| ((*uid), DICE_START))
             .collect::<std::collections::HashMap<_, _>>();
         __this.hands = HashMap::new();
         __this.bid = None;
@@ -822,12 +825,12 @@ impl LiarDiceGame {
             .iter()
             .filter(|uid| {
                 self.dice_count
-                    .get(&**uid)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", **uid)))
+                    .get(&(**uid))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (**uid))))
                     .clone()
                     > 0
             })
-            .map(|uid| *uid)
+            .map(|uid| (*uid))
             .collect::<Vec<_>>()
     }
     pub fn current(&mut self) -> i64 {
@@ -849,7 +852,7 @@ impl LiarDiceGame {
             .sum::<i64>()
     }
     pub fn all_dice(&mut self) -> Vec<i64> {
-        let mut out: Vec<i64> = vec![];
+        let mut out: Vec<i64> = Vec::<i64>::new();
         for uid in self.alive() {
             out.extend(
                 self.hands
@@ -879,11 +882,11 @@ impl LiarDiceGame {
             .iter()
             .map(|uid| {
                 (
-                    *uid,
+                    (*uid),
                     (0..self
                         .dice_count
-                        .get(&*uid)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
+                        .get(&(*uid))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                         .clone())
                         .collect::<Vec<i64>>()
                         .iter()
@@ -953,9 +956,9 @@ impl LiarDiceGame {
             .iter()
             .map(|uid| {
                 (
-                    *uid,
+                    (*uid),
                     self.hands
-                        .get(&*uid)
+                        .get(&(*uid))
                         .cloned()
                         .map(|__v| {
                             let __src: Vec<i64> = (__v);

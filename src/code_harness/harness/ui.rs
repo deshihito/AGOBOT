@@ -6,6 +6,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -726,7 +728,7 @@ pub fn _start_run(
             ),
             (
                 ("log").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
             (("result").to_string(), serde_json::to_value(&(())).unwrap()),
         ]

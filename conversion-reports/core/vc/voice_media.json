@@ -112,7 +112,7 @@
    "src": "core/vc/voice_media.py:230:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `add_receive_sink` has unannotated parameter(s): vc, sink"
+   "reason": "function `add_receive_sink` has unannotated parameter(s): vc"
   },
   {
    "src": "core/vc/voice_media.py:242:0",

@@ -1,5 +1,7 @@
 //! Starboard: repost messages that receive enough star reactions.
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -2539,9 +2541,15 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache_lock() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache_lock() -> &'static std::sync::Mutex<Option<Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Lock>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn reset_cache() {
@@ -2549,7 +2557,8 @@ pub fn reset_cache() {
     *__global__cache().lock().unwrap() = None;
     *__global__cache_lock().lock().unwrap() = None;
     {
-        (_locks).as_object_mut().unwrap().clear();
+        let mut __g = __global__locks().lock().unwrap();
+        __g.clear()
     };
 }
 
@@ -2563,14 +2572,21 @@ pub fn _entry_store() -> KVStore {
 pub async fn _entries_cache() -> Value {
     if __global__cache().lock().unwrap().clone().is_none() {
         if __global__cache_lock().lock().unwrap().clone().is_none() {
-            *__global__cache_lock().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+            *__global__cache_lock().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/starboard.py:59:8)
     }
     (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
-// UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/starboard.py:65:0)
+pub fn _lock_for(key: String) -> Lock {
+    {
+        let __ga0 = key;
+        let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        let mut __g = __global__locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
+}
 
 pub fn _entry_key(guild_id: i64, message_id: i64) -> String {
     format!("{}:{}", guild_id, message_id)
@@ -2720,7 +2736,7 @@ pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -
         let __v = (message
             .get("reactions")
             .cloned()
-            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+            .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
         .clone();
         if !(__v).is_empty() {
             __v
@@ -2902,7 +2918,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
         let __v = (message
             .get("attachments")
             .cloned()
-            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+            .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
         .clone();
         if !(__v).is_empty() {
             __v
@@ -3282,19 +3298,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> StarboardSettingsView {
     StarboardSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/starboard.py:35:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

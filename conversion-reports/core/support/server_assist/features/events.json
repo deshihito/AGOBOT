@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 721,
- "full": 619,
- "partial": 66,
+ "total": 726,
+ "full": 622,
+ "partial": 69,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -25,10 +25,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/support/server_assist/features/events.py:74:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/events.py:75:46",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/server_assist/features/events.py:111:8",
@@ -215,12 +215,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:38:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_locks` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -285,6 +279,18 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/support/server_assist/features/events.py:38:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:38:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/support/server_assist/features/events.py:39:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -319,12 +325,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:48:4",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/server_assist/features/events.py:87:0",

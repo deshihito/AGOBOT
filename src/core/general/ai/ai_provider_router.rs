@@ -726,7 +726,7 @@ pub async fn fetch_kiosapi_models() -> Vec<Value> {
         }
     };
     if !(!(key).is_empty()) {
-        return vec![];
+        return Vec::<serde_json::Value>::new();
     }
     let mut base_url = {
         let __chars = "/";
@@ -779,7 +779,7 @@ pub async fn fetch_apinex_free_models() -> Vec<Value> {
         }
     };
     if !(!(key).is_empty()) {
-        return vec![];
+        return Vec::<serde_json::Value>::new();
     }
     let mut base_url = {
         let __chars = "/";
@@ -872,7 +872,7 @@ pub async fn fetch_numes_models() -> Vec<Value> {
         }
     };
     if !(!(key).is_empty()) {
-        return vec![];
+        return Vec::<serde_json::Value>::new();
     }
     let mut base_url = {
         let __chars = "/";
@@ -923,7 +923,7 @@ pub async fn _ensure_numes_free_model(model: String) {
 
 pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<String> {
     if provider.to_lowercase().as_str() != "apinex" {
-        return vec![];
+        return Vec::<String>::new();
     }
     let mut model_id = {
         let __s = &model.to_lowercase();
@@ -945,7 +945,7 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
     if model_id.starts_with(&supported_families) {
         return vec!["low".to_string(), "medium".to_string(), "high".to_string()];
     }
-    vec![]
+    Vec::<String>::new()
 }
 
 pub fn supports_images(provider: String, model: String, metadata: Option<Value>) -> bool {
@@ -980,7 +980,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
             .into_iter()
         }
         .any(|candidate| {
-            model_id == *candidate || model_id.starts_with(&format!("{}{}", *candidate, "-"))
+            model_id == (*candidate) || model_id.starts_with(&format!("{}{}", (*candidate), "-"))
         });
     }
     if !((metadata).as_ref().map_or(false, |__v| (__v.is_object()))) {
@@ -1050,13 +1050,13 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
     );
     modality_values.into_iter().any(|values| {
         todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && *values.into_iter().any(|value| {
+            && (*values).into_iter().any(|value| {
                 std::collections::HashSet::from([
                     "image".to_string(),
                     "images".to_string(),
                     "vision".to_string(),
                 ])
-                .contains(&format!("{}", *value).to_lowercase())
+                .contains(&format!("{}", (*value)).to_lowercase())
             })
     })
 }

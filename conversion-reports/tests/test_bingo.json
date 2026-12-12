@@ -2,8 +2,8 @@
  "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total": 487,
- "full": 433,
+ "total": 488,
+ "full": 435,
  "partial": 17,
  "unsupported": [
   {
@@ -163,12 +163,6 @@
    "reason": "project import `core.game.bingo.cog` has unresolved symbol(s): CardCheckView"
   },
   {
-   "src": "tests/test_bingo.py:161:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `CardCheckView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_bingo.py:161:29",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -189,8 +183,8 @@
   {
    "src": "tests/test_bingo.py:166:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_bingo.py:168:8",

@@ -15,6 +15,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)

@@ -2,9 +2,9 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3594,
- "full": 3372,
- "partial": 169,
+ "total": 3653,
+ "full": 3427,
+ "partial": 176,
  "unsupported": [
   {
    "src": "tests/test_gambling.py:28:0",
@@ -19,34 +19,16 @@
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "tests/test_gambling.py:63:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _store: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "tests/test_gambling.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _user_state: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_gambling.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _funded_economy: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "tests/test_gambling.py:85:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _slot_session: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "tests/test_gambling.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:538:4",
@@ -367,6 +349,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_gambling.py:63:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_store` inferred from same-module call sites/defaults: rng: Option<_ScriptedRandom>"
+  },
+  {
+   "src": "tests/test_gambling.py:66:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_gambling.py:80:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "tests/test_gambling.py:121:8",

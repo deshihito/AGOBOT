@@ -2,9 +2,9 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 1113,
- "full": 943,
- "partial": 32,
+ "total": 1145,
+ "full": 970,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:18:0",
@@ -79,10 +79,10 @@
    "reason": "function `make_world` has unannotated parameter(s): guild_id"
   },
   {
-   "src": "tests/test_voice_session.py:172:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_bot` cannot be determined uniquely from its return statements"
+   "src": "tests/test_voice_session.py:175:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "tests/test_voice_session.py:182:0",
@@ -107,12 +107,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:209:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_voice_session.py:213:8",
@@ -943,6 +937,24 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_voice_session.py:172:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_bot` inferred as `(__XlateNamespace, VoiceSessionManager)`"
+  },
+  {
+   "src": "tests/test_voice_session.py:173:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voice_session.py:173:37",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_voice_session.py:193:0",

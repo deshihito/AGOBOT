@@ -7,6 +7,27 @@
 //! - 応答期限切れ（10062 Unknown interaction）は想定内として警告1行に落とす（失効した
 //!   インタラクションには何も返せず、トレースバックを残しても直せないため）
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1403,7 +1424,96 @@ pub fn is_unknown_interaction(error: Exception) -> bool {
     todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && err.code == 10062
 }
 
-// UNIMPLEMENTED: function `prefix_usage` has unannotated parameter(s): command (core/support/errorhandler/cog.py:53:0)
+pub fn prefix_usage(command: Option<Command>, prefix: String) -> Option<String> {
+    if command.is_none() {
+        return { None };
+    }
+    let mut usage: Option<Value> = None;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<String>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<String>> {
+                // project import `core.help.help.command_meta` resolved via crate::
+                usage = Some(
+                    (__get(
+                        &{
+                            let __v = (__get(
+                                &crate::core::help::help::command_meta::__data_COMMAND_META(),
+                                &format!("!{}", command.qualified_name),
+                            ))
+                            .clone();
+                            if __truthy(&(__v)) {
+                                (__v).clone()
+                            } else {
+                                serde_json::Value::Object(vec![].into_iter().collect())
+                            }
+                        },
+                        "usage",
+                    ))
+                    .clone(),
+                );
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<String>> {
+                                usage = {
+                                    let _ = (());
+                                    None
+                                };
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    if (usage).as_ref().is_some_and(|__x| __truthy(__x)) {
+        return Some(__str_of(&(usage.clone().unwrap())));
+    }
+    let mut signature = command.signature;
+    Some(format!(
+        "{}{}",
+        format!("{}{}", prefix, command.qualified_name),
+        if signature {
+            format!(" {}", signature)
+        } else {
+            "".to_string()
+        }
+    ))
+}
 
 pub fn _with_usage(text: String, usage: Option<String>) -> String {
     if (usage).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -1624,8 +1734,52 @@ impl ErrorHandler {
             tree.on_error = self._previous_tree_error;
         }
     }
-    // UNIMPLEMENTED: function `on_command_error` has unannotated parameter(s): error (core/support/errorhandler/cog.py:179:4)
-    // UNIMPLEMENTED: function `on_app_command_error` has unannotated parameter(s): interaction, error (core/support/errorhandler/cog.py:201:4)
+    pub async fn on_command_error(&self, ctx: __XlateContext, error: CommandError) {
+        if prefix_has_local_handler(ctx) {
+            return;
+        }
+        let mut usage = prefix_usage(
+            {
+                let _ = (getattr(ctx, "command", ()));
+                None
+            },
+            {
+                let __v = (getattr(ctx, "clean_prefix", ())).clone();
+                if {
+                    let _ = (__v);
+                    false
+                } {
+                    __v
+                } else {
+                    "!"
+                }
+            }
+            .to_string(),
+        );
+        let (mut message, mut unexpected) = classify(error, usage);
+        if unexpected {
+            let mut error_id = new_error_id();
+            let mut original = getattr(error, "original", error);
+            __data_logger().error(
+                "[%s] コマンド %s でエラー（ユーザー %s）",
+                error_id,
+                {
+                    let _ = &getattr(ctx, "command", ());
+                    "?"
+                },
+                {
+                    let _ = &getattr(ctx, "author", ());
+                    "?"
+                },
+            );
+            message = Some(unexpected_message(error_id));
+        }
+        if message.is_none() {
+            return;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/errorhandler/cog.py:195:8)
+    }
+    // UNIMPLEMENTED: function `on_app_command_error` has unannotated parameter(s): interaction (core/support/errorhandler/cog.py:201:4)
 }
 
 pub async fn setup(bot: __XlateBot) {

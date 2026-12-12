@@ -638,16 +638,16 @@ impl LocalGitBackend {
             .filter(|ln| {
                 __truthy(
                     &({
-                        let __v = (**ln.trim().to_string()).clone();
+                        let __v = ((**ln).trim().to_string()).clone();
                         if !(__v).is_empty() {
-                            serde_json::to_value(&(!**ln.contains(".ago-harness"))).unwrap()
+                            serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap()
                         } else {
                             serde_json::to_value(&(__v)).unwrap()
                         }
                     }),
                 )
             })
-            .map(|ln| *ln)
+            .map(|ln| (*ln).clone())
             .collect::<Vec<_>>();
         let mut committed = "";
         if !(dirty).is_empty() {

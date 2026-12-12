@@ -2,8 +2,8 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 1132,
- "full": 1019,
+ "total": 1125,
+ "full": 1013,
  "partial": 41,
  "unsupported": [
   {
@@ -365,12 +365,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_heat_color` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:358:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:360:16",

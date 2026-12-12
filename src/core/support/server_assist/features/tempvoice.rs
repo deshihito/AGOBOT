@@ -2649,8 +2649,8 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
                 .collect::<Vec<Value>>()
         })
         .iter()
-        .filter(|ts| now - **ts < _CHANNEL_EDIT_WINDOW_SECONDS)
-        .map(|ts| *ts)
+        .filter(|ts| now - (**ts) < _CHANNEL_EDIT_WINDOW_SECONDS)
+        .map(|ts| (*ts).clone())
         .collect::<Vec<_>>();
     if ((claims).len() as i64) >= _CHANNEL_EDIT_MAX_PER_WINDOW {
         {

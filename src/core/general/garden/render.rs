@@ -1932,7 +1932,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
         (__xlate_index(&points, -1 as i64)).0,
         (__xlate_index(&points, -1 as i64)).1,
     )]);
-    let mut seen: Vec<(f64, f64)> = vec![];
+    let mut seen: Vec<(f64, f64)> = Vec::<(f64, f64)>::new();
     for (ax, ay) in anchors {
         if seen
             .iter()

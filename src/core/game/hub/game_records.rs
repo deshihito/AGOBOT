@@ -1188,7 +1188,7 @@ pub fn _clean_coop(raw: &Value, fields: Vec<String>) -> HashMap<String, HashMap<
                         (
                             (*f).clone(),
                             ({
-                                let __v = (__get(&entry, &*f)).clone();
+                                let __v = (__get(&entry, &(*f))).clone();
                                 if __truthy(&(__v)) {
                                     (__v).clone()
                                 } else {

@@ -2,15 +2,15 @@
  "source": "tests/test_messages.py",
  "from": "python",
  "to": "rust",
- "total": 147,
- "full": 128,
+ "total": 151,
+ "full": 132,
  "partial": 10,
  "unsupported": [
   {
-   "src": "tests/test_messages.py:35:8",
+   "src": "tests/test_messages.py:36:45",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `Exception` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_messages.py:106:8",

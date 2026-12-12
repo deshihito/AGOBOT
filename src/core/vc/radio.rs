@@ -862,6 +862,7 @@ pub struct RadioState {
     pub channel_id: Option<i64>,
     pub desired: bool,
     pub backoff: f64,
+    pub restart_task: Option<Task>,
 }
 impl std::fmt::Display for RadioState {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -883,6 +884,8 @@ impl std::fmt::Display for RadioState {
         )?;
         write!(__f, ", ")?;
         write!(__f, "backoff={}", __xlate_fmt_f64(self.backoff))?;
+        write!(__f, ", ")?;
+        write!(__f, "restart_task={:?}", self.restart_task)?;
         write!(__f, ")")
     }
 }
@@ -894,6 +897,7 @@ impl RadioState {
             channel_id: None,
             desired: false,
             backoff: 0.0f64,
+            restart_task: None,
         }
     }
     pub fn new(
@@ -902,6 +906,7 @@ impl RadioState {
         channel_id: Option<i64>,
         desired: bool,
         backoff: f64,
+        restart_task: Option<Task>,
     ) -> Self {
         Self {
             guild_id,
@@ -909,9 +914,9 @@ impl RadioState {
             channel_id,
             desired,
             backoff,
+            restart_task,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:111:4)
 }
 
 // UNIMPLEMENTED: class RadioCog: inheritance from commands.Cog is not supported in v1 (core/vc/radio.py:114:0)
@@ -968,9 +973,8 @@ pub fn main() {
         );
         let mut STATION_BY_ID: HashMap<String, Station> = STATIONS
             .iter()
-            .map(|s| ((*s).id, *s))
-            .collect::<std::collections::HashMap<_, _>>(
-        );
+            .map(|s| (((*s).id).clone(), (*s)))
+            .collect::<std::collections::HashMap<_, _>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

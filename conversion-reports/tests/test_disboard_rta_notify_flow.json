@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta_notify_flow.py",
  "from": "python",
  "to": "rust",
- "total": 593,
- "full": 503,
+ "total": 595,
+ "full": 505,
  "partial": 45,
  "unsupported": [
   {

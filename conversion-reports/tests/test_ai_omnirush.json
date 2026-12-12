@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 131,
- "full": 118,
+ "full": 120,
  "partial": 5,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:31:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:32:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
   },
   {
    "src": "tests/test_ai_omnirush.py:42:8",

@@ -2265,7 +2265,7 @@ impl PanelMixin {
             .iter()
             .map(|key| {
                 __XlateChoice::new(
-                    format!("プリセット: {}", *key),
+                    format!("プリセット: {}", (*key)),
                     serde_json::to_value(&(*key)).unwrap(),
                 )
             })
@@ -2280,7 +2280,7 @@ impl PanelMixin {
                         .contains(&current.to_lowercase())
                         || (**choice).value.lower().contains(&current.to_lowercase())
                 })
-                .map(|choice| *choice)
+                .map(|choice| (*choice).clone())
                 .collect::<Vec<_>>(),
             None,
             Some(25 as i64),

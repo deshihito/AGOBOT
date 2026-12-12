@@ -2,8 +2,8 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1482,
- "full": 1366,
+ "total": 1483,
+ "full": 1367,
  "partial": 65,
  "unsupported": [
   {

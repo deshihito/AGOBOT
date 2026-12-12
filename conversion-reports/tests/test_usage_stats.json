@@ -2,8 +2,8 @@
  "source": "tests/test_usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 587,
- "full": 524,
+ "total": 592,
+ "full": 530,
  "partial": 47,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_store` has unannotated parameter(s): tmpdir"
-  },
-  {
-   "src": "tests/test_usage_stats.py:108:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_usage_stats.py:146:17",

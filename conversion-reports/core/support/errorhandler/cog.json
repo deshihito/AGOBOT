@@ -2,8 +2,8 @@
  "source": "core/support/errorhandler/cog.py",
  "from": "python",
  "to": "rust",
- "total": 319,
- "full": 276,
+ "total": 419,
+ "full": 370,
  "partial": 6,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/errorhandler/cog.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prefix_usage` has unannotated parameter(s): command"
   },
   {
    "src": "core/support/errorhandler/cog.py:81:7",
@@ -217,16 +211,58 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/errorhandler/cog.py:179:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_command_error` has unannotated parameter(s): error"
+   "src": "core/support/errorhandler/cog.py:182:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:182:60",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:186:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:189:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:189:87",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:187:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:187:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `error` has no rule"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:195:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/errorhandler/cog.py:201:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `on_app_command_error` has unannotated parameter(s): interaction, error"
+   "reason": "function `on_app_command_error` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

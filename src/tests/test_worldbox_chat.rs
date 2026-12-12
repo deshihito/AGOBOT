@@ -160,8 +160,8 @@ impl FakeKV {
             set_calls: Vec::new(),
         };
         __this.records = Some(serde_json::to_value(&(records)).unwrap_or(serde_json::Value::Null));
-        __this.deleted = vec![];
-        __this.set_calls = vec![];
+        __this.deleted = Vec::<serde_json::Value>::new();
+        __this.set_calls = Vec::<serde_json::Value>::new();
         __this
     }
     // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_worldbox_chat.py:15:4)

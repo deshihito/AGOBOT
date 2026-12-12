@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 1218,
- "full": 1132,
- "partial": 72,
+ "total": 1377,
+ "full": 1279,
+ "partial": 80,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:184:4",
@@ -31,10 +31,34 @@
    "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/general/action_registry.py:244:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `convert_param_input` has unannotated parameter(s): param"
+   "src": "core/general/action_registry.py:253:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/action_registry.py:253:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/action_registry.py:254:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/action_registry.py:255:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/action_registry.py:269:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_integer` has no rule"
   },
   {
    "src": "core/general/action_registry.py:311:16",
@@ -279,6 +303,48 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:244:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `convert_param_input` inferred from same-module call sites/defaults: param: ParamSpec"
+  },
+  {
+   "src": "core/general/action_registry.py:250:4",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/action_registry.py:272:16",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:279:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:281:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:285:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/action_registry.py:289:16",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:308:14",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -516,6 +582,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

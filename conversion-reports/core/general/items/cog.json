@@ -2,9 +2,9 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 182,
- "partial": 10,
+ "total": 529,
+ "full": 472,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/items/cog.py:21:0",
@@ -37,16 +37,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_view, wrap_panel_view"
   },
   {
-   "src": "core/general/items/cog.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_inventory_rows` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/items/cog.py:82:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_effect_rows` has unannotated parameter(s): store"
+   "src": "core/general/items/cog.py:77:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/items/cog.py:110:14",
@@ -67,16 +61,10 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/items/cog.py:121:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `items_panel_png` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/items/cog.py:139:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_items_embed` has unannotated parameter(s): store"
+   "src": "core/general/items/cog.py:124:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `sections` has an unsupported type annotation"
   },
   {
    "src": "core/general/items/cog.py:170:0",
@@ -139,10 +127,118 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/items/cog.py:370:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/general/items/cog.py:376:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_running` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:377:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:380:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_running` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:381:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:382:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:385:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(seconds=items_core.FLUSH_INTERVAL_SECONDS)` is unsupported by default"
+  },
+  {
+   "src": "core/general/items/cog.py:387:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:392:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@flush_loop.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/general/items/cog.py:393:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .wait_until_ready() is unsupported"
+  },
+  {
+   "src": "core/general/items/cog.py:396:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_items` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:406:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_buy` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:409:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_sell` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:412:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_use` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:415:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_boxes` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:421:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/items/cog.py:430:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/general/items/cog.py:478:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/general/items/cog.py:513:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/general/items/cog.py:526:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
   }
  ],
  "partial_notes": [
@@ -189,10 +285,52 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/general/items/cog.py:76:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/items/cog.py:78:37",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/items/cog.py:88:10",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/items/cog.py:89:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/items/cog.py:95:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/general/items/cog.py:107:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/cog.py:150:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/items/cog.py:156:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/general/items/cog.py:244:8",
@@ -205,6 +343,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/cog.py:389:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

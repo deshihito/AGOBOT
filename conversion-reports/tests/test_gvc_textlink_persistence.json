@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_textlink_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 175,
- "full": 132,
- "partial": 36,
+ "total": 79,
+ "full": 52,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_gvc_textlink_persistence.py:14:0",
@@ -31,10 +31,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:83:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "src": "tests/test_gvc_textlink_persistence.py:56:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:90:0",
@@ -133,30 +133,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:58:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:62:51",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:62:27",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:81:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `add_link` inferred as `TextLink`"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:17:20",

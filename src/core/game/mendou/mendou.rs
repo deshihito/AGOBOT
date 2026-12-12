@@ -793,7 +793,7 @@ impl MendouGame {
         __this.hands = __this
             .players
             .iter()
-            .map(|uid| (*uid, Vec::<(String, i64)>::new()))
+            .map(|uid| ((*uid), Vec::<(String, i64)>::new()))
             .collect::<std::collections::HashMap<_, _>>();
         for (i, kind) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             { let __k = kind; if let Some(__e) = __this.hands.get(&__xlate_index(&__this.players, __pymod(i, ((__this.players).len() as i64)) as i64)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", __xlate_index(&__this.players, __pymod(i, ((__this.players).len() as i64)) as i64)))).clone().iter_mut().find(|(__ck, _)| *__ck == __k) { __e.1 += 1; } else { __this.hands.get(&__xlate_index(&__this.players, __pymod(i, ((__this.players).len() as i64)) as i64)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", __xlate_index(&__this.players, __pymod(i, ((__this.players).len() as i64)) as i64)))).clone().push((__k, 1)); } }
@@ -801,7 +801,7 @@ impl MendouGame {
         __this.fronts = __this
             .players
             .iter()
-            .map(|uid| (*uid, Vec::<(String, i64)>::new()))
+            .map(|uid| ((*uid), Vec::<(String, i64)>::new()))
             .collect::<std::collections::HashMap<_, _>>();
         __this.card = None;
         __this.passer = None;
@@ -821,12 +821,12 @@ impl MendouGame {
     }
     pub fn winners(&mut self) -> Vec<i64> {
         if self.loser.is_none() {
-            return vec![];
+            return Vec::<i64>::new();
         }
         self.players
             .iter()
-            .filter(|uid| **uid != self.loser)
-            .map(|uid| *uid)
+            .filter(|uid| (**uid) != self.loser)
+            .map(|uid| (*uid))
             .collect::<Vec<_>>()
     }
     pub fn hand_size(&mut self, user_id: i64) -> i64 {
@@ -848,9 +848,9 @@ impl MendouGame {
         self.players
             .iter()
             .filter(|uid| {
-                **uid != user_id && !self.visited.contains(&**uid) && **uid != self.holder
+                (**uid) != user_id && !self.visited.contains(&(**uid)) && (**uid) != self.holder
             })
-            .map(|uid| *uid)
+            .map(|uid| (*uid))
             .collect::<Vec<_>>()
     }
     pub fn check_starter_can_play(&mut self) -> bool {

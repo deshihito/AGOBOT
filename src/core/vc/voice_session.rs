@@ -500,6 +500,7 @@ pub struct VoiceSession {
     pub cleanup: Option<Cleanup>,
     pub text_channel: Value,
     pub vc: Value,
+    pub idle_task: Option<Task>,
     pub idle_exempt: bool,
     pub shared_leases: HashMap<String, VoiceLease>,
 }
@@ -532,6 +533,8 @@ impl std::fmt::Display for VoiceSession {
         write!(__f, ", ")?;
         write!(__f, "vc={:?}", self.vc)?;
         write!(__f, ", ")?;
+        write!(__f, "idle_task={:?}", self.idle_task)?;
+        write!(__f, ", ")?;
         write!(
             __f,
             "idle_exempt={}",
@@ -554,6 +557,7 @@ impl VoiceSession {
             cleanup: None,
             text_channel: serde_json::Value::Null,
             vc: serde_json::Value::Null,
+            idle_task: None,
             idle_exempt: false,
             shared_leases: std::collections::HashMap::new(),
         }
@@ -568,6 +572,7 @@ impl VoiceSession {
         cleanup: Option<Cleanup>,
         text_channel: &Value,
         vc: &Value,
+        idle_task: Option<Task>,
         idle_exempt: bool,
         shared_leases: HashMap<String, VoiceLease>,
     ) -> Self {
@@ -581,11 +586,11 @@ impl VoiceSession {
             cleanup,
             text_channel,
             vc,
+            idle_task,
             idle_exempt,
             shared_leases,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:123:4)
     pub fn guild_id(&self) -> i64 {
         self.guild.id
     }

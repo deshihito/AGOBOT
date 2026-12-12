@@ -1516,8 +1516,8 @@ pub fn resolve_sarashina_voice(mut value: String) -> String {
     }
     let mut matches = crate::core::general::ai::sarashina::__data_VOICES()
         .iter()
-        .filter(|name| **name.contains(&value))
-        .map(|name| *name)
+        .filter(|name| (**name).contains(&value))
+        .map(|name| (*name).clone())
         .collect::<Vec<_>>();
     if !(!(matches).is_empty()) {
         __xlate_raise(
@@ -1558,7 +1558,7 @@ pub fn resolve_sarashina_voice(mut value: String) -> String {
 }
 
 pub fn _tempo_filters(mut tempo: f64) -> Vec<String> {
-    let mut filters: Vec<String> = vec![];
+    let mut filters: Vec<String> = Vec::<String>::new();
     while tempo > 2.0 {
         filters.push("atempo=2.0".to_string());
         tempo /= 2.0;
@@ -1577,7 +1577,7 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
     } else {
         1.0
     };
-    let mut filters: Vec<String> = vec![];
+    let mut filters: Vec<String> = Vec::<String>::new();
     if factor != 1.0 {
         filters.extend(vec![
             "aresample=48000".to_string(),
@@ -1596,7 +1596,7 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
 }
 
 pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
-    let mut chunks: Vec<String> = vec![];
+    let mut chunks: Vec<String> = Vec::<String>::new();
     let mut current = "";
     for part in __XlatePattern::new(&"(?<=[。！？!?\\n])").split(&__xlate_slice_str(
         &text,

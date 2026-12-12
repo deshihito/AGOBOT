@@ -796,7 +796,7 @@ impl HanabiGame {
             .iter()
             .map(|uid| {
                 (
-                    *uid,
+                    (*uid),
                     (0..size)
                         .collect::<Vec<i64>>()
                         .iter()
@@ -810,11 +810,11 @@ impl HanabiGame {
             .iter()
             .map(|uid| {
                 (
-                    *uid,
+                    (*uid),
                     __this
                         .hands
-                        .get(&*uid)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
+                        .get(&(*uid))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                         .clone()
                         .iter()
                         .map(|_| {
@@ -836,7 +836,7 @@ impl HanabiGame {
             .cloned()
             .map(|color| (color.to_string(), 0))
             .collect::<std::collections::HashMap<_, _>>();
-        __this.discards = vec![];
+        __this.discards = Vec::<(String, i64)>::new();
         __this.hints = MAX_HINTS;
         __this.fuse = MAX_FUSE;
         __this.turn = 0;

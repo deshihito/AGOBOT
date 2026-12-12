@@ -765,7 +765,7 @@ impl RuinsGame {
         };
         __this.banked = players
             .iter()
-            .map(|uid| (*uid, 0))
+            .map(|uid| ((*uid), 0))
             .collect::<std::collections::HashMap<_, _>>();
         __this.removed_hazards = std::collections::HashSet::new();
         __this.round_index = -1;
@@ -773,9 +773,9 @@ impl RuinsGame {
         __this.in_ruin = std::collections::HashSet::new();
         __this.carrying = HashMap::new();
         __this.path_gems = Some(serde_json::to_value(&(0)).unwrap());
-        __this.path_artifacts = vec![];
+        __this.path_artifacts = Vec::<i64>::new();
         __this.seen_hazards = HashMap::new();
-        __this.path = vec![];
+        __this.path = Vec::<serde_json::Value>::new();
         __this.decisions = HashMap::new();
         __this.phase = "done".to_string();
         __this.last_event = None;
@@ -812,12 +812,12 @@ impl RuinsGame {
         self.carrying = self
             .players
             .iter()
-            .map(|uid| (*uid, 0))
+            .map(|uid| ((*uid), 0))
             .collect::<std::collections::HashMap<_, _>>();
         self.path_gems = Some(serde_json::to_value(&(0)).unwrap());
-        self.path_artifacts = vec![];
+        self.path_artifacts = Vec::<i64>::new();
         self.seen_hazards = HashMap::new();
-        self.path = vec![];
+        self.path = Vec::<serde_json::Value>::new();
         self.phase = "decide".to_string();
     }
     pub fn reveal(&mut self) {
@@ -833,7 +833,7 @@ impl RuinsGame {
     pub fn all_decided(&mut self) -> bool {
         self.in_ruin
             .iter()
-            .all(|uid| self.decisions.contains_key(&*uid))
+            .all(|uid| self.decisions.contains_key(&(*uid)))
     }
     pub fn resolve_decisions<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `resolve_decisions` return type annotation has no Rust equivalent")

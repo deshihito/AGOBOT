@@ -790,7 +790,7 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
             __v
         }
         .iter()
-        .map(|i| __xlate_slice_vec(&tiles, Some(*i as i64), Some(*i + 10 as i64), None))
+        .map(|i| __xlate_slice_vec(&tiles, Some((*i) as i64), Some((*i) + 10 as i64), None))
         .collect::<Vec<_>>())
         .clone();
         if !(__v).is_empty() {

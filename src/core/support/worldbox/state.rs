@@ -643,7 +643,7 @@ pub fn build_state_lines(
                 vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
             }
             .filter(|t| {
-                ((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64()) && xp >= **t
+                ((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64()) && xp >= (**t)
             })
             .count() as i64;
         }
@@ -664,7 +664,7 @@ pub fn build_state_lines(
         }
     };
     let mut total = 0;
-    let mut top: Vec<(String, i64)> = vec![];
+    let mut top: Vec<(String, i64)> = Vec::<(String, i64)>::new();
     if (items.is_object()) {
         for (item_id, count) in items.as_object().unwrap().iter() {
             if ((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())

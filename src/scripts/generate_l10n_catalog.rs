@@ -325,7 +325,8 @@ pub fn main() {
                                 ),
                                 (
                                     ("locations").to_string(),
-                                    serde_json::to_value(&(vec![])).unwrap(),
+                                    serde_json::to_value(&(Vec::<serde_json::Value>::new()))
+                                        .unwrap(),
                                 ),
                             ]
                             .into_iter()

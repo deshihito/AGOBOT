@@ -1652,6 +1652,12 @@ pub fn __global__used_nonces() -> &'static std::sync::Mutex<HashMap<String, f64>
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
+pub fn __global__hls_processes() -> &'static std::sync::Mutex<HashMap<String, Popen>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Popen>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
 pub fn __global__hls_last_access() -> &'static std::sync::Mutex<HashMap<String, f64>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
         std::sync::OnceLock::new();
@@ -1997,7 +2003,7 @@ impl std::fmt::Display for _HlsFailed {
 // UNIMPLEMENTED: function `_pick_video_source` has unannotated parameter(s): info (keep_alive.py:233:0)
 
 pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
-    // UNIMPLEMENTED: annotated assignment `process` has an unsupported type annotation (keep_alive.py:252:4)
+    let mut process: Option<Popen> = { None };
     // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (keep_alive.py:253:4)
     {
         __xlate_install_exc_hook();
@@ -2098,15 +2104,31 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                         .into_owned(),
                     manifest.to_string_lossy().into_owned(),
                 ]);
-                let mut process = subprocess.Popen(command);
+                process = subprocess.Popen(command);
                 let __lock_9 = {
                     let __l = (_video_lock).clone();
                     __l.acquire();
                     __XlateLockGuard { lock: __l }
                 };
-                _hls_processes[video_id] = serde_json::to_value(&(process)).unwrap();
+                {
+                    let __k = video_id;
+                    let __v = process;
+                    __global__hls_processes().lock().unwrap().insert(__k, __v);
+                }
                 drop(__lock_9);
-                // UNIMPLEMENTED: function `read_ffmpeg_errors` has unannotated parameter(s): proc (keep_alive.py:298:8)
+                fn read_ffmpeg_errors(proc: Popen) {
+                    if proc.stderr.is_none() {
+                        return Some(());
+                    }
+                    for line in proc.stderr {
+                        line = line.strip();
+                        if line {
+                            stderr_tail.push(line);
+                            __data_logger()
+                                .error(&format!("[ActivityVideo][ffmpeg][{}] {}", video_id, line));
+                        }
+                    }
+                }
                 Thread().start();
                 let mut deadline = __xlate_monotonic() + (_HLS_MANIFEST_WAIT_SECONDS as f64);
                 while !(manifest.exists())
@@ -2259,12 +2281,13 @@ pub fn _hls_cleanup_worker() {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        for (vid, proc) in _hls_processes
-            .as_object()
+        for (vid, proc) in __global__hls_processes()
+            .lock()
             .unwrap()
+            .clone()
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
+            .collect::<Vec<_>>()
             .iter()
             .cloned()
             .collect::<Vec<_>>()
@@ -2284,11 +2307,12 @@ pub fn _hls_cleanup_worker() {
             if proc.poll().is_none() {
                 proc.terminate();
             }
-            (_hls_processes)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&vid)
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            {
+                let __ga0 = vid;
+                let __ga1 = ();
+                let mut __g = __global__hls_processes().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
             {
                 let __ga0 = vid;
                 let __ga1 = ();
@@ -2387,7 +2411,6 @@ pub fn main() {
         let mut _activity_rate_lock = __XlateLock::new();
         let mut _video_lock = __XlateLock::new();
         let mut _video_locks: HashMap<String, Lock> = defaultdict(Lock);
-        // UNIMPLEMENTED: annotated assignment `_hls_processes` has an unsupported type annotation (keep_alive.py:41:0)
         let mut _HLS_CACHE_DIR = std::path::PathBuf::from(
             std::env::var(&"ACTIVITY_VIDEO_CACHE_DIR").unwrap_or_else(|_| {
                 std::env::temp_dir()

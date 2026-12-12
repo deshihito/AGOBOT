@@ -2,9 +2,9 @@
  "source": "tests/test_ito.py",
  "from": "python",
  "to": "rust",
- "total": 157,
- "full": 150,
- "partial": 7,
+ "total": 155,
+ "full": 151,
+ "partial": 4,
  "unsupported": [],
  "partial_notes": [
   {
@@ -12,24 +12,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_ito.py:11:42",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_ito.py:18:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_ito.py:18:33",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_ito.py:19:51",

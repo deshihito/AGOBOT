@@ -986,12 +986,18 @@ pub fn _is_public_url(url: String) -> bool {
         return false;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `socket.gaierror` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/web_search.py:54:4)
-    addresses && addresses.into_iter().all(|address| _is_public_ip(*address))
+    addresses
+        && addresses
+            .into_iter()
+            .all(|address| _is_public_ip((*address)))
 }
 
 // UNIMPLEMENTED: class PublicResolver: inheritance from AbstractResolver is not supported in v1 (core/general/web_search.py:61:0)
 
-// UNIMPLEMENTED: function _safe_session: return type annotation has no Rust equivalent in v1 (core/general/web_search.py:77:0)
+pub fn _safe_session() -> ClientSession {
+    let mut connector = aiohttp.TCPConnector();
+    aiohttp.ClientSession()
+}
 
 pub fn _unwrap_result_url(href: String, base_url: String) -> String {
     let mut absolute = urljoin(base_url, href);
@@ -1057,7 +1063,7 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
     absolute
 }
 
-pub async fn _fetch_html(session: FakeSession, url: String) -> (String, String) {
+pub async fn _fetch_html(session: ClientSession, url: String) -> (String, String) {
     let mut current_url = url;
     for _ in 0..MAX_REDIRECTS + 1 {
         if !(_is_public_url(current_url)) {
@@ -1101,7 +1107,7 @@ pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<Stri
     let mut url = format!("https://html.duckduckgo.com/html/?q={}", quote_plus(query));
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:155:4)
     let mut soup = BeautifulSoup(html, "html.parser");
-    let mut results: Vec<HashMap<String, String>> = vec![];
+    let mut results: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     for result in soup.select(".result") {
         let mut link = result.select_one("a.result__a");
         if !(link) || !(link.get("href")) {
@@ -1167,7 +1173,7 @@ pub fn _extract_text(html: String) -> (String, String) {
 
 pub async fn retrieve(query: String, max_results: i64) -> Vec<HashMap<String, String>> {
     let mut results = (search(query, max_results)).await;
-    let mut documents: Vec<HashMap<String, String>> = vec![];
+    let mut documents: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:214:4)
     documents
 }

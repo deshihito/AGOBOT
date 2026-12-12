@@ -2,8 +2,8 @@
  "source": "tests/test_shogi_self_drawn.py",
  "from": "python",
  "to": "rust",
- "total": 174,
- "full": 158,
+ "total": 170,
+ "full": 153,
  "partial": 14,
  "unsupported": [
   {
@@ -17,6 +17,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_has_red` has unannotated parameter(s): img"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

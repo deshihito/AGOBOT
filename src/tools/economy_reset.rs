@@ -4212,7 +4212,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     }
     .any(|key| {
         ({
-            let __v = (__get(&pool_raw, *key)).clone();
+            let __v = (__get(&pool_raw, (*key))).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
@@ -4225,7 +4225,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     }
     rows.iter().all(|row| {
         ({
-            let __v = (__get(&*row, "balance")).clone();
+            let __v = (__get(&(*row), "balance")).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
@@ -4234,7 +4234,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
         } as i64)
             == RESET_BALANCE
             && ({
-                let __v = (__get(&*row, "debt")).clone();
+                let __v = (__get(&(*row), "debt")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
@@ -4261,7 +4261,7 @@ impl DbApiUsersIO {
         Self { _db: db }
     }
     pub fn fetch_all(&self) -> Vec<Value> {
-        let mut rows: Vec<Value> = vec![];
+        let mut rows: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut offset = 0;
         while true {
             let mut response = self

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 287,
- "full": 273,
- "partial": 10,
+ "full": 278,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_minesweeper.py:30:20",
@@ -55,36 +55,6 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_minesweeper.py:60:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:61:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:63:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:64:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:65:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "tests/test_minesweeper.py:68:8",

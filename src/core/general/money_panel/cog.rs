@@ -1493,7 +1493,7 @@ pub fn __data__BANNER_EMOJI_RE() -> &'static __XlatePattern {
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(MoneyPanelCog::new(bot, (), (), (), { None }).__xlate_cog_meta())
+        __bot.add_cog(MoneyPanelCog::new(bot, (), { None }, { None }, { None }).__xlate_cog_meta())
     };
 }
 

@@ -2,8 +2,8 @@
  "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total": 462,
- "full": 397,
+ "total": 461,
+ "full": 396,
  "partial": 32,
  "unsupported": [
   {

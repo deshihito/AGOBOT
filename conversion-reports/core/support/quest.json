@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 923,
- "full": 830,
- "partial": 27,
+ "total": 942,
+ "full": 849,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/quest.py:6:0",
@@ -277,10 +277,16 @@
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "core/support/quest.py:661:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function quest_lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/quest.py:662:54",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/quest.py:662:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "core/support/quest.py:669:4",
@@ -505,12 +511,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/quest.py:256:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/support/quest.py:262:47",

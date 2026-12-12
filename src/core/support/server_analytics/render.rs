@@ -2454,7 +2454,8 @@ pub fn _heatmap_version(data: HeatmapImage) -> String {
                     .iter()
                     .cloned()
                     .map(|row| row.iter().cloned().collect::<Vec<_>>())
-                    .into_iter()
+                    .iter()
+                    .cloned()
                     .collect::<Vec<_>>()
             )
         )
@@ -2511,24 +2512,50 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
                 .collect::<Vec<_>>()
         }
     };
-    let mut peak = max(matrix.iter().cloned().map(|row| {
-        if !(row).is_empty() {
-            row.iter()
-                .cloned()
-                .reduce(|__a: i64, __b: i64| {
-                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
-                        __b
-                    } else {
-                        __a
-                    }
-                })
-                .unwrap_or_else(|| {
-                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
-                })
+    let mut peak = {
+        let __v = (matrix
+            .iter()
+            .cloned()
+            .map(|row| {
+                if !(row).is_empty() {
+                    row.iter()
+                        .cloned()
+                        .reduce(|__a: i64, __b: i64| {
+                            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                                __b
+                            } else {
+                                __a
+                            }
+                        })
+                        .unwrap_or_else(|| {
+                            __xlate_raise(
+                                "ValueError",
+                                "max() arg is an empty sequence".to_string(),
+                            )
+                        })
+                } else {
+                    0
+                }
+            })
+            .iter()
+            .cloned()
+            .reduce(|__a: i64, __b: i64| {
+                if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+            }))
+        .clone();
+        if (__v != 0) {
+            __v
         } else {
             0
         }
-    })) || (0 != 0);
+    };
     let mut grid_x0 = MARGIN + label_w;
     let mut axis_font = _font(20);
     for hour in (0..24).step_by(3 as usize) {
@@ -2561,7 +2588,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
             } else {
                 0
             };
-            let mut ratio = if peak {
+            let mut ratio = if (peak != 0) {
                 __truediv((value as f64), (peak as f64))
             } else {
                 0.0

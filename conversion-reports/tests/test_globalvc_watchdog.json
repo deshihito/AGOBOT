@@ -2,7 +2,7 @@
  "source": "tests/test_globalvc_watchdog.py",
  "from": "python",
  "to": "rust",
- "total": 95,
+ "total": 91,
  "full": 74,
  "partial": 13,
  "unsupported": [
@@ -19,34 +19,10 @@
    "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:39:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:41:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_globalvc_watchdog.py:43:12",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:46:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:47:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
+   "rule": "py-global",
+   "reason": "subscript assignment to a shared data global is unsupported"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:50:0",

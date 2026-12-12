@@ -11,6 +11,8 @@
 //! 勝敗は「最終的なカード」で判定する。処刑は最多票（同票は全員処刑）。
 //! プレイヤーの中に狼が1人もいない場合は「平和な夜」として村人陣営の勝ち。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

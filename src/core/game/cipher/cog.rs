@@ -3488,7 +3488,16 @@ pub fn history_text(game: CipherGame) -> String {
         let mut slots = game.hints_by_slot(team);
         lines.push(format!(
             "**{}チーム**（傍受 {}・失敗 {}）",
-            TEAM_NAMES[team as usize],
+            {
+                let __tup = TEAM_NAMES;
+                match (team as i64) {
+                    0 => __tup.0.clone(),
+                    1 => __tup.1.clone(),
+                    -2 => __tup.0.clone(),
+                    -1 => __tup.1.clone(),
+                    _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
+                }
+            },
             __xlate_index(&game.intercept_tokens, team as i64),
             __xlate_index(&game.miscom_tokens, team as i64)
         ));
@@ -3695,7 +3704,9 @@ impl CodeSelectView {
         __this.kind = kind.clone();
         let mut options = ALL_CODES
             .iter()
-            .map(|c| __XlateSelectOption::new(code_label(*c), code_label(*c), None, None, false))
+            .map(|c| {
+                __XlateSelectOption::new(code_label((*c)), code_label((*c)), None, None, false)
+            })
             .collect::<Vec<_>>();
         let mut select = {
             let __ui_6 = Some(

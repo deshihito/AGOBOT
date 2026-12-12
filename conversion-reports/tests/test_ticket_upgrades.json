@@ -2,8 +2,8 @@
  "source": "tests/test_ticket_upgrades.py",
  "from": "python",
  "to": "rust",
- "total": 329,
- "full": 308,
+ "total": 330,
+ "full": 309,
  "partial": 9,
  "unsupported": [
   {

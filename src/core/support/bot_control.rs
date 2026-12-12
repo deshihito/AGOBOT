@@ -347,7 +347,7 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
 }
 
 pub fn _clean_channel_ids(values: &Value) -> Vec<i64> {
-    let mut cleaned: Vec<i64> = vec![];
+    let mut cleaned: Vec<i64> = Vec::<i64>::new();
     let mut seen: HashSet<i64> = {
         let __src: HashSet<Value> = (std::collections::HashSet::new());
         __src

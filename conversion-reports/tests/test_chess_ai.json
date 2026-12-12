@@ -2,8 +2,8 @@
  "source": "tests/test_chess_ai.py",
  "from": "python",
  "to": "rust",
- "total": 901,
- "full": 792,
+ "total": 903,
+ "full": 794,
  "partial": 30,
  "unsupported": [
   {

@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 250,
- "full": 205,
- "partial": 16,
+ "total": 268,
+ "full": 219,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",
@@ -61,10 +61,16 @@
    "reason": "function `build_messages` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "core/game/jinrou/ai_fill.py:260:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _global_semaphore: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/jinrou/ai_fill.py:262:11",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:264:21",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:270:4",

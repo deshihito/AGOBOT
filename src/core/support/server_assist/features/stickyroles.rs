@@ -2631,7 +2631,7 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
             let __v = (member
                 .get("roles")
                 .cloned()
-                .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+                .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
             .clone();
             if !(__v).is_empty() {
                 __v
@@ -2714,7 +2714,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         .clone()
         .unwrap()
         .iter()
-        .map(|role_id| member.guild.get_role((*role_id as i64)))
+        .map(|role_id| member.guild.get_role(((*role_id) as i64)))
         .collect::<Vec<_>>();
     roles = _assignable_roles(member.guild, roles);
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/stickyroles.py:108:4)

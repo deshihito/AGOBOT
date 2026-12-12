@@ -3699,7 +3699,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let __v = (message
                 .get("mentions")
                 .cloned()
-                .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+                .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
             .clone();
             if !(__v).is_empty() {
                 __v

@@ -1683,7 +1683,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(GachaCog::new(bot, (), { None }).__xlate_cog_meta())
+        __bot.add_cog(GachaCog::new(bot, { None }, { None }).__xlate_cog_meta())
     };
 }
 

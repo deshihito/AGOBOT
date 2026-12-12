@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 670,
- "full": 574,
- "partial": 55,
+ "full": 575,
+ "partial": 54,
  "unsupported": [
   {
    "src": "tests/test_person_analysis.py:14:0",
@@ -373,12 +373,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_person_analysis.py:178:35",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_person_analysis.py:181:16",

@@ -3842,7 +3842,7 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
     };
     let mut count = ((ordered).len() as i64);
     let mut total = ordered.iter().cloned().sum::<i64>();
-    let mut zero_count = ordered.iter().filter(|v| **v <= 0).count() as i64;
+    let mut zero_count = ordered.iter().filter(|v| (**v) <= 0).count() as i64;
     let mut top10 = if (count != 0) {
         __xlate_slice_vec(&ordered, Some(-10 as i64), None, None)
             .iter()
@@ -3950,7 +3950,7 @@ pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
 
 pub fn fetch_balances() -> Vec<i64> {
     // project import `config` resolved via crate::
-    let mut balances: Vec<i64> = vec![];
+    let mut balances: Vec<i64> = Vec::<i64>::new();
     let mut offset = 0;
     while true {
         let mut response = config
@@ -4074,7 +4074,7 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
         .cloned()
         .collect::<Vec<_>>()
         .iter()
-        .map(|amount| (*amount as i64))
+        .map(|amount| ((*amount) as i64))
         .collect::<Vec<_>>();
     let mut token_dist = compute_distribution(token_values);
     let mut suggestions = suggest_constants(&(dist), ((tokens).len() as i64));

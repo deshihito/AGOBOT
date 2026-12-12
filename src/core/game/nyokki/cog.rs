@@ -1289,7 +1289,7 @@ impl _Match {
         __this.panel_msg = None;
         __this.pending_message = None;
         __this.forced_end = false;
-        __this.eliminated_now = vec![];
+        __this.eliminated_now = Vec::<serde_json::Value>::new();
         __this.over = false;
         __this
     }

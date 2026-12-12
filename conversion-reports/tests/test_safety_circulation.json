@@ -2,8 +2,8 @@
  "source": "tests/test_safety_circulation.py",
  "from": "python",
  "to": "rust",
- "total": 1165,
- "full": 1064,
+ "total": 1166,
+ "full": 1065,
  "partial": 66,
  "unsupported": [
   {

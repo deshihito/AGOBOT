@@ -1411,7 +1411,31 @@ pub fn _weekday(date_text: String) -> String {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                return Some(WEEKDAYS[datetime.strptime(date_text, "%Y-%m-%d").weekday()]);
+                return Some(
+                    {
+                        let __tup = WEEKDAYS;
+                        match (datetime.strptime(date_text, "%Y-%m-%d").weekday() as i64) {
+                            0 => __tup.0.clone(),
+                            1 => __tup.1.clone(),
+                            2 => __tup.2.clone(),
+                            3 => __tup.3.clone(),
+                            4 => __tup.4.clone(),
+                            5 => __tup.5.clone(),
+                            6 => __tup.6.clone(),
+                            -7 => __tup.0.clone(),
+                            -6 => __tup.1.clone(),
+                            -5 => __tup.2.clone(),
+                            -4 => __tup.3.clone(),
+                            -3 => __tup.4.clone(),
+                            -2 => __tup.5.clone(),
+                            -1 => __tup.6.clone(),
+                            _ => {
+                                __xlate_raise("IndexError", "tuple index out of range".to_string())
+                            }
+                        }
+                    }
+                    .to_string(),
+                );
                 None
             }));
         match __try_res_0 {

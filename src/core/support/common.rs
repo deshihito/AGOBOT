@@ -3419,7 +3419,7 @@ pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Val
     DATA.get_or_init(|| {
         __data_SUPPORT_ACTIONS()
             .iter()
-            .map(|choice| ((*choice).value, ((*choice).name, (*choice).value)))
+            .map(|choice| (((*choice).value).clone(), ((*choice).name, (*choice).value)))
             .collect::<std::collections::HashMap<_, _>>()
     })
 }
@@ -3430,8 +3430,8 @@ pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
             .iter()
             .map(|value| {
                 __data__SUPPORT_ACTION_BY_VALUE()
-                    .get(&*value)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *value)))
+                    .get(&(*value))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*value))))
                     .clone()
             })
             .collect::<Vec<_>>());

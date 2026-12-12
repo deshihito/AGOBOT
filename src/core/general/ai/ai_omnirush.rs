@@ -1106,7 +1106,7 @@ pub fn cli_path() -> Option<String> {
         return Some(found.clone().unwrap());
     }
     let mut home = Path.home();
-    let mut candidates: Vec<PathBuf> = vec![];
+    let mut candidates: Vec<PathBuf> = Vec::<PathBuf>::new();
     let mut npm_prefix = {
         let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone();
         if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -1424,7 +1424,7 @@ pub async fn chat(
             ]
             .into_iter()
         }
-        .any(|token| error_text.contains(&*token))
+        .any(|token| error_text.contains(&(*token)))
         {
             __xlate_raise("OmniRushLoginRequired|OmniRushError|RuntimeError|Exception", format!("{}", format!("OmniRush CLIのログインが必要です。CLI出力: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
@@ -1437,7 +1437,7 @@ pub async fn chat(
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         }
-        .any(|token| error_text.contains(&*token))
+        .any(|token| error_text.contains(&(*token)))
         {
             __xlate_raise("OmniRushError|RuntimeError|Exception", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }

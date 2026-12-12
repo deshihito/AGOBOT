@@ -8,10 +8,6 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
-}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -1617,6 +1613,12 @@ pub fn __global__video_locks(
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
+pub fn __global__processes() -> &'static std::sync::Mutex<HashMap<String, Popen>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Popen>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
 pub fn __global__status() -> &'static std::sync::Mutex<HashMap<String, String>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
         std::sync::OnceLock::new();
@@ -1806,7 +1808,7 @@ pub fn _authorized() -> bool {
 }
 
 pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
-    // UNIMPLEMENTED: annotated assignment `process` has an unsupported type annotation (activity_media_worker.py:107:4)
+    let mut process: Option<Popen> = { None };
     // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (activity_media_worker.py:108:4)
     {
         __xlate_install_exc_hook();
@@ -1907,15 +1909,31 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                         .into_owned(),
                     manifest.to_string_lossy().into_owned(),
                 ]);
-                let mut process = subprocess.Popen(command);
+                process = subprocess.Popen(command);
                 let __lock_9 = {
                     let __l = (__data__state_lock()).clone();
                     __l.acquire();
                     __XlateRLockGuard { lock: __l }
                 };
-                _processes[video_id] = serde_json::to_value(&(process)).unwrap();
+                {
+                    let __k = video_id;
+                    let __v = process;
+                    __global__processes().lock().unwrap().insert(__k, __v);
+                }
                 drop(__lock_9);
-                // UNIMPLEMENTED: function `drain_errors` has unannotated parameter(s): proc (activity_media_worker.py:146:8)
+                fn drain_errors(proc: Popen) {
+                    if proc.stderr.is_none() {
+                        return Some(());
+                    }
+                    for line in proc.stderr {
+                        line = line.strip();
+                        if line {
+                            stderr_tail.push(line);
+                            __data_logger()
+                                .error(&format!("[Activity HLS][{}] {}", video_id, line));
+                        }
+                    }
+                }
                 threading.Thread().start();
                 let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
                 while !(manifest.exists())
@@ -1986,7 +2004,14 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                                     "Activity HLS worker failed for {}: {}",
                                     video_id, detail
                                 ));
-                                if process && process.poll().is_none() {
+                                if {
+                                    let __v = (process).clone();
+                                    if (__v).as_ref().is_some_and(|__x| true) {
+                                        process.poll().is_none()
+                                    } else {
+                                        __v
+                                    }
+                                } {
                                     process.terminate();
                                 }
                                 let __lock_12 = {
@@ -2072,7 +2097,12 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         .clone()
         .get(&video_id)
         .cloned();
-    let mut process = __get(&_processes, &video_id);
+    let mut process = __global__processes()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&video_id)
+        .cloned();
     if status == "error" {
         let (mut failed_at, mut detail) = __global__errors()
             .lock()
@@ -2127,11 +2157,12 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
             let mut __g = __global__status().lock().unwrap();
             __g.remove(&__ga0).unwrap_or(__ga1)
         };
-        (_processes)
-            .as_object_mut()
-            .unwrap()
-            .shift_remove(&video_id)
-            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__processes().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
         status = {
             let _ = (());
             None
@@ -2193,12 +2224,13 @@ pub fn _cleanup_worker() {
             __l.acquire();
             __XlateRLockGuard { lock: __l }
         };
-        for (video_id, process) in _processes
-            .as_object()
+        for (video_id, process) in __global__processes()
+            .lock()
             .unwrap()
+            .clone()
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
+            .collect::<Vec<_>>()
             .iter()
             .cloned()
             .collect::<Vec<_>>()
@@ -2218,11 +2250,12 @@ pub fn _cleanup_worker() {
             if process.poll().is_none() {
                 process.terminate();
             }
-            (_processes)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&video_id)
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            {
+                let __ga0 = video_id;
+                let __ga1 = ();
+                let mut __g = __global__processes().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
             {
                 let __ga0 = video_id;
                 let __ga1 = ();
@@ -2314,7 +2347,6 @@ pub fn main() {
             }),
         )
         .join("agobot-activity-hls");
-        // UNIMPLEMENTED: annotated assignment `_processes` has an unsupported type annotation (activity_media_worker.py:41:0)
         logging.basicConfig();
         threading.Thread().start();
         app.run();

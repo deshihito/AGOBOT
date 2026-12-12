@@ -1413,7 +1413,7 @@ pub fn generate(rng: __XlateRandom, difficulty: String) -> (Vec<Vec<i64>>, Vec<V
     let mut solution = _full_solution(rng);
     let mut puzzle = solution
         .iter()
-        .map(|row| __xlate_slice_vec(&*row, None, None, None))
+        .map(|row| __xlate_slice_vec(&(*row), None, None, None))
         .collect::<Vec<_>>();
     let mut cells =
         todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");

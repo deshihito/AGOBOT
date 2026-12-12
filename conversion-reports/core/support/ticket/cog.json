@@ -2,9 +2,9 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1019,
- "full": 934,
- "partial": 37,
+ "total": 699,
+ "full": 621,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/ticket/cog.py:11:0",
@@ -73,100 +73,76 @@
    "reason": "discord.ui.Button keyword 'style' type is not provable"
   },
   {
-   "src": "core/support/ticket/cog.py:256:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:244:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:270:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:261:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:284:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:275:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:294:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:289:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:304:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:299:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:323:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `can_manage` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:310:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:329:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `save_and_refresh` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:338:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:350:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/ticket/cog.py:377:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:363:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
    "src": "core/support/ticket/cog.py:383:0",
-   "node": "Call",
-   "rule": "py-discord-ui",
-   "reason": "discord.ui.ChannelSelect keyword 'default_values' type is not provable"
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:397:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:402:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:421:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `save_and_refresh` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:430:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:436:8",
-   "node": "Assign",
-   "rule": "py-discord-ui",
-   "reason": "assignment to discord UI .callback attribute is unsupported"
-  },
-  {
-   "src": "core/support/ticket/cog.py:439:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_on_select` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/ticket/cog.py:458:8",
-   "node": "Assign",
-   "rule": "py-discord-ui",
-   "reason": "assignment to discord UI .callback attribute is unsupported"
-  },
-  {
-   "src": "core/support/ticket/cog.py:461:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_open_advanced` has unannotated parameter(s): interaction"
+   "src": "core/support/ticket/cog.py:444:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
    "src": "core/support/ticket/cog.py:487:14",
@@ -475,24 +451,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/ticket/cog.py:326:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `embed` inferred as `__XlateEmbed`"
-  },
-  {
-   "src": "core/support/ticket/cog.py:418:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `embed` inferred as `__XlateEmbed`"
-  },
-  {
-   "src": "core/support/ticket/cog.py:469:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `embed` inferred as `__XlateEmbed`"
   }
  ],
  "llm_filled": 0,

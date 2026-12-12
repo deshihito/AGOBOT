@@ -2,9 +2,9 @@
  "source": "core/general/action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 26,
- "full": 12,
- "partial": 6,
+ "total": 46,
+ "full": 29,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/action_usage.py:30:0",
@@ -40,7 +40,7 @@
    "src": "core/general/action_usage.py:78:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `history_panel_specs` has unannotated parameter(s): store, registry"
+   "reason": "function `history_panel_specs` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/action_usage.py:125:4",
@@ -49,10 +49,22 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/general/action_usage.py:141:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function record_safely_in_background: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/action_usage.py:157:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/action_usage.py:161:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_task` has no rule"
+  },
+  {
+   "src": "core/general/action_usage.py:163:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_done_callback` has no rule"
   }
  ],
  "partial_notes": [

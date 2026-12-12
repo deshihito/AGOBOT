@@ -2,21 +2,15 @@
  "source": "tests/test_ngword_options.py",
  "from": "python",
  "to": "rust",
- "total": 326,
+ "total": 324,
  "full": 295,
- "partial": 16,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_ngword_options.py:8:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): choose, fast_time, press, real_sleep"
-  },
-  {
-   "src": "tests/test_ngword_options.py:48:58",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_ngword_options.py:48:58",
@@ -133,12 +127,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_ngword_options.py:32:40",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_ngword_options.py:34:8",

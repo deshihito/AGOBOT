@@ -644,7 +644,7 @@ pub fn _int_list(value: &Value) -> Vec<i64> {
                         (__v.is_boolean() || __v.is_i64() || __v.is_u64())
                     })
                 })
-                .map(|v| *v)
+                .map(|v| (*v).clone())
                 .collect::<Vec<_>>()
         } else {
             {
@@ -680,7 +680,7 @@ pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
                             (__v.is_string())
                         })
                     })
-                    .map(|w| *w)
+                    .map(|w| (*w).clone())
                     .collect::<Vec<_>>()
             } else {
                 {

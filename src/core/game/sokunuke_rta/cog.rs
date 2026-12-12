@@ -1169,11 +1169,10 @@ pub fn _duration(seconds: f64) -> String {
 
 // UNIMPLEMENTED: function `_human_voice_states` has unannotated parameter(s): guild (core/game/sokunuke_rta/cog.py:157:0)
 
-#[derive(Clone)]
 pub struct SokuNukeRta {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub _locks: Value,
+    pub _locks: HashMap<i64, Lock>,
 }
 impl SokuNukeRta {
     pub fn __xlate_placeholder() -> Self {
@@ -1201,7 +1200,7 @@ impl SokuNukeRta {
                 serde_json::Value::Object(__m)
             }),
             bot: __XlateBot::placeholder(),
-            _locks: serde_json::Value::Null,
+            _locks: std::collections::HashMap::new(),
         }
     }
     pub fn new(bot: __XlateBot) -> Self {
@@ -1219,7 +1218,9 @@ impl SokuNukeRta {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:183:4)
+    pub fn _lock(&self, guild_id: i64) -> Lock {
+        self._locks.entry(guild_id).or_insert(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")).clone()
+    }
     // UNIMPLEMENTED: function _get_settings: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:186:4)
     pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await

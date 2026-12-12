@@ -2,8 +2,8 @@
  "source": "tests/test_onboarding_welcome.py",
  "from": "python",
  "to": "rust",
- "total": 347,
- "full": 295,
+ "total": 356,
+ "full": 307,
  "partial": 26,
  "unsupported": [
   {
@@ -125,24 +125,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.Permissions` has no rule"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:171:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_onboarding_welcome.py:182:8",

@@ -64,7 +64,7 @@
    "src": "core/vc/globalvc/connect.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): _persist_join"
   },
   {
    "src": "core/vc/globalvc/connect.py:37:4",

@@ -814,7 +814,7 @@ pub fn start_tasks(cog: &Value) {
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     cog.get("_feature_tasks")
         .cloned()
-        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+        .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())
         .push(task);
 }
 

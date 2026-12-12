@@ -233,9 +233,9 @@ pub fn pagerank(
         .iter()
         .map(|u| {
             (
-                *u,
+                (*u),
                 edges
-                    .get(&*u)
+                    .get(&(*u))
                     .cloned()
                     .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                     .values()
@@ -246,22 +246,22 @@ pub fn pagerank(
         .collect::<std::collections::HashMap<_, _>>();
     let mut rank = nodes
         .iter()
-        .map(|u| (*u, __truediv(1.0, (n as f64))))
+        .map(|u| ((*u), __truediv(1.0, (n as f64))))
         .collect::<std::collections::HashMap<_, _>>();
     let mut base = __truediv(1.0 - damping, (n as f64));
     for _ in 0..max_iter {
         let mut dangling = nodes
             .iter()
-            .filter(|u| out_weight[**u as usize] == 0)
+            .filter(|u| out_weight[(**u) as usize] == 0)
             .map(|u| {
-                rank.get(&*u)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *u)))
+                rank.get(&(*u))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u))))
                     .clone()
             })
             .sum::<i64>();
         let mut new = nodes
             .iter()
-            .map(|v| (*v, base + __truediv(damping * dangling, (n as f64))))
+            .map(|v| ((*v), base + __truediv(damping * dangling, (n as f64))))
             .collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
             let mut weight = out_weight[u as usize];
@@ -290,12 +290,12 @@ pub fn pagerank(
         let mut delta = nodes
             .iter()
             .map(|v| {
-                (new.get(&*v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *v)))
+                (new.get(&(*v))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v))))
                     .clone()
                     - rank
-                        .get(&*v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *v)))
+                        .get(&(*v))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v))))
                         .clone())
                 .abs()
             })
@@ -319,9 +319,9 @@ pub fn betweenness(
     let mut adjacency = nodes
         .iter()
         .map(|u| {
-            (*u, {
+            ((*u), {
                 let mut __v = edges
-                    .get(&*u)
+                    .get(&(*u))
                     .cloned()
                     .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                     .clone();
@@ -335,7 +335,7 @@ pub fn betweenness(
         .collect::<std::collections::HashMap<_, _>>();
     let mut centrality = nodes
         .iter()
-        .map(|v| (*v, 0.0))
+        .map(|v| ((*v), 0.0))
         .collect::<std::collections::HashMap<_, _>>();
     for s in {
         let mut __v = nodes.iter().cloned().collect::<Vec<_>>();
@@ -345,10 +345,10 @@ pub fn betweenness(
         }
         __v
     } {
-        let mut stack: Vec<i64> = vec![];
+        let mut stack: Vec<i64> = Vec::<i64>::new();
         let mut predecessors: HashMap<i64, Vec<i64>> = nodes
             .iter()
-            .map(|w| (*w, vec![]))
+            .map(|w| ((*w), vec![]))
             .collect::<std::collections::HashMap<_, _>>(
         );
         let mut sigma = nodes
@@ -513,7 +513,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
             .map(|__x| (__x).as_i64().unwrap())
             .collect::<HashSet<i64>>()
     };
-    let mut groups: Vec<HashSet<i64>> = vec![];
+    let mut groups: Vec<HashSet<i64>> = Vec::<HashSet<i64>>::new();
     for start in {
         let mut __v = undirected.clone();
         __v.sort();
@@ -561,7 +561,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
     groups.sort_by_cached_key(|g| {
         (
             -((*g).len() as i64),
-            *g.iter()
+            (*g).iter()
                 .cloned()
                 .reduce(|__a: i64, __b: i64| {
                     if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {

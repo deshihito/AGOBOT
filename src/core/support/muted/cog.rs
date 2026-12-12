@@ -1099,7 +1099,6 @@ pub const NAMESPACE: &str = "muted";
 
 // UNIMPLEMENTED: function `parse_guild` has unannotated parameter(s): value (core/support/muted/cog.py:16:0)
 
-#[derive(Clone)]
 pub struct Muted {
     pub __base: __XlateCog,
     pub bot: __XlateBot,

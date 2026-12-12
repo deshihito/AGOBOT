@@ -2,9 +2,9 @@
  "source": "core/general/role_shop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 28,
- "partial": 5,
+ "total": 199,
+ "full": 149,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/role_shop/cog.py:25:0",
@@ -79,10 +79,190 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/role_shop/cog.py:353:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/general/role_shop/cog.py:362:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_running` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:363:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:365:8",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:365:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_task` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:368:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_running` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:369:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:370:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:373:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:383:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _section: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:388:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save_items` has unannotated parameter(s): section"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:393:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function snapshot: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:408:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_shop` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:427:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_manage` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:449:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_bot_can_manage` has unannotated parameter(s): guild, role"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:460:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_operator_can_manage` has unannotated parameter(s): operator"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:465:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `register_product` has unannotated parameter(s): operator"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:484:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `unregister_product` has unannotated parameter(s): guild, operator"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:498:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:505:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `buy` has unannotated parameter(s): guild, member"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:549:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(minutes=10)` is unsupported by default"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:550:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:557:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@sweep_loop.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:558:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .wait_until_ready() is unsupported"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:564:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `expired` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:565:20",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .get_guild() is unsupported"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:567:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:570:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_role` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:571:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:573:16",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:578:16",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:585:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove` has no rule"
   }
  ],
  "partial_notes": [
@@ -115,6 +295,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:562:21",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/role_shop/cog.py:564:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

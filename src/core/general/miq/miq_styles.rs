@@ -2979,7 +2979,7 @@ pub fn render_miq_gif(
     // PIL import (subset mapped)
     let mut src = _miq_open_avatar(avatar_bytes);
     // UNIMPLEMENTED: annotated assignment `raw` has an unsupported type annotation (core/general/miq/miq_styles.py:21:4)
-    let mut durs: Vec<i64> = vec![];
+    let mut durs: Vec<i64> = Vec::<i64>::new();
     for (i, fr) in
         todo!("UNIMPLEMENTED: PIL ImageSequence.Iterator is unsupported (no proven rule)")
             .into_iter()
@@ -3020,7 +3020,7 @@ pub fn render_miq_gif(
     .map(|i| {
         std::cmp::max(
             20,
-            __xlate_slice_vec(&durs, Some(*i as i64), Some(*i + stride as i64), None)
+            __xlate_slice_vec(&durs, Some((*i) as i64), Some((*i) + stride as i64), None)
                 .iter()
                 .cloned()
                 .sum::<i64>(),
@@ -3037,7 +3037,7 @@ pub fn render_miq_gif(
             as i64 as i64);
         let mut small = frames
             .iter()
-            .map(|f| *f.resize((width, height), Image.LANCZOS))
+            .map(|f| (*f).resize((width, height), Image.LANCZOS))
             .collect::<Vec<_>>();
         let mut buf = __XlateBytesIO::new(Vec::new());
         if ((small).len() as i64) == 1 {
@@ -3576,8 +3576,8 @@ pub fn render_miq_xpost_png(
         .map(|i| {
             let __t = &__xlate_slice_str(
                 &digest,
-                Some(*i * 4 as i64),
-                Some((*i + 1) * 4 as i64),
+                Some((*i) * 4 as i64),
+                Some(((*i) + 1) * 4 as i64),
                 None,
             );
             let __b = 16;
@@ -3910,7 +3910,7 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
                 .map(|__s| __s.to_string_lossy().into_owned())
                 .unwrap_or_default()
                 .to_lowercase();
-            if needles.iter().any(|n| lname.contains(&*n.to_lowercase())) {
+            if needles.iter().any(|n| lname.contains(&(*n).to_lowercase())) {
                 return Some(entry.to_string_lossy().into_owned());
             }
         }

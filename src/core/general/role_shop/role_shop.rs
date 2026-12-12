@@ -577,7 +577,7 @@ pub fn products(section: Option<Value>) -> Vec<Value> {
         "items",
     );
     if !(items.is_object()) {
-        return vec![];
+        return Vec::<serde_json::Value>::new();
     }
     let mut result: Vec<Value> = Vec::new();
     for (role_id, entry) in items.as_object().unwrap().iter() {

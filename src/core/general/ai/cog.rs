@@ -3368,7 +3368,7 @@ impl AICog {
     // UNIMPLEMENTED: decorator `@commands.cooldown(1, 5.0, commands.BucketType.user)` is unsupported by default (core/general/ai/cog.py:204:4)
     // UNIMPLEMENTED: return type of `ai` cannot be determined uniquely from its return statements (core/general/ai/cog.py:204:4)
     // UNIMPLEMENTED: decorator `@ai.error` is unsupported by default (core/general/ai/cog.py:428:4)
-    // UNIMPLEMENTED: function `ai_error` has unannotated parameter(s): error (core/general/ai/cog.py:428:4)
+    // UNIMPLEMENTED: return type of `ai_error` cannot be determined uniquely from its return statements (core/general/ai/cog.py:428:4)
     // UNIMPLEMENTED: function `open_chat` has unannotated parameter(s): interaction (core/general/ai/cog.py:444:4)
     // UNIMPLEMENTED: return type of `panel_chat` cannot be determined uniquely from its return statements (core/general/ai/cog.py:447:4)
 }

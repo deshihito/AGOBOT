@@ -3890,7 +3890,7 @@ pub fn _font_covers_japanese(path: String) -> bool {
                     _JP_PROBE
                         .chars()
                         .map(|__c| __c.to_string())
-                        .all(|ch| cmap.contains(&__xlate_ord(&*ch))),
+                        .all(|ch| cmap.contains(&__xlate_ord(&(*ch)))),
                 );
                 None
             }));

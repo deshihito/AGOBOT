@@ -2,9 +2,9 @@
  "source": "tests/test_sarashina_ai.py",
  "from": "python",
  "to": "rust",
- "total": 162,
+ "total": 161,
  "full": 128,
- "partial": 26,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_sarashina_ai.py:9:0",
@@ -181,12 +181,6 @@
    "node": "Assign",
    "rule": "py-stdlib-os",
    "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "tests/test_sarashina_ai.py:288:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_sarashina_ai.py:13:12",

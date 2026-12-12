@@ -2,8 +2,8 @@
  "source": "tests/test_quiz.py",
  "from": "python",
  "to": "rust",
- "total": 326,
- "full": 314,
+ "total": 333,
+ "full": 322,
  "partial": 6,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.quiz.quiz_bank` has unresolved symbol(s): BankQuizSource"
-  },
-  {
-   "src": "tests/test_quiz.py:25:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_quiz.py:61:8",

@@ -1368,7 +1368,7 @@ pub fn kanji_number(number: i64) -> String {
 pub fn _split_columns(mut text: String, max_columns: i64) -> Vec<String> {
     text = text.replace(&" ", &"").replace(&"　", &"");
     if !(!(text).is_empty()) {
-        return vec![];
+        return Vec::<String>::new();
     }
     let mut chunk = -(__floordiv(-((text).chars().count() as i64), max_columns));
     {
@@ -1387,7 +1387,7 @@ pub fn _split_columns(mut text: String, max_columns: i64) -> Vec<String> {
         __v
     }
     .iter()
-    .map(|i| __xlate_slice_str(&text, Some(*i as i64), Some(*i + chunk as i64), None))
+    .map(|i| __xlate_slice_str(&text, Some((*i) as i64), Some((*i) + chunk as i64), None))
     .collect::<Vec<_>>()
 }
 

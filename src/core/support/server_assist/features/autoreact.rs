@@ -2667,8 +2667,8 @@ pub fn __data__seen() -> &'static OrderedDict {
     DATA.get_or_init(|| Vec::new())
 }
 
-pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Task>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Task>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
@@ -2719,7 +2719,7 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub fn parse_emojis(value: &Value) -> Vec<String> {
-    let mut result: Vec<String> = vec![];
+    let mut result: Vec<String> = Vec::<String>::new();
     for token in __data__SPLIT().split(&__str_of(&{
         let __v = (value).clone();
         if __truthy(&(__v)) {

@@ -772,7 +772,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
     };
     let mut status = "";
     let mut run_dir = "";
-    let mut body_lines: Vec<String> = vec![];
+    let mut body_lines: Vec<String> = Vec::<String>::new();
     for line in __xlate_splitlines(&section) {
         let mut stripped = line.trim().to_string();
         if stripped.starts_with(&"status:") {

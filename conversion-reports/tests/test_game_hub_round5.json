@@ -2,8 +2,8 @@
  "source": "tests/test_game_hub_round5.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 109,
+ "total": 131,
+ "full": 111,
  "partial": 13,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.cog` has unresolved symbol(s): game_select_pages"
-  },
-  {
-   "src": "tests/test_game_hub_round5.py:19:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_game_hub_round5.py:23:16",

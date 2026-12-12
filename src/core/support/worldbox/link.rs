@@ -602,7 +602,7 @@ pub fn build_link_status_fields(
     has_nation: bool,
     missing_bot_permissions: Vec<String>,
 ) -> Vec<(String, String)> {
-    let mut fields: Vec<(String, String)> = vec![];
+    let mut fields: Vec<(String, String)> = Vec::<(String, String)>::new();
     if mode.as_str() == "channel" {
         if (channel_name).as_ref().is_some_and(|__x| !__x.is_empty()) {
             fields.push((

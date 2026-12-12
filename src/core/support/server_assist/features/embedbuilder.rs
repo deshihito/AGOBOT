@@ -3282,7 +3282,7 @@ pub fn parse_extra_lines(text: String) -> Value {
             ),
             (
                 ("fields").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
         ]
         .into_iter()
@@ -3320,7 +3320,7 @@ pub fn parse_extra_lines(text: String) -> Value {
                 .map(|__s| __s.to_string())
                 .collect::<Vec<String>>()
                 .iter()
-                .map(|part| *part.trim().to_string())
+                .map(|part| (*part).trim().to_string())
                 .collect::<Vec<_>>();
             if __truthy(
                 &({
@@ -3774,7 +3774,7 @@ impl EmbedCreateModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/embedbuilder.py:201:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/embedbuilder.py:201:4)
 }
 
 // UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/embedbuilder.py:249:0)

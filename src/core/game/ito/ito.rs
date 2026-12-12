@@ -851,7 +851,7 @@ impl ItoSession {
         };
         __this.round_index = -1;
         __this.numbers = HashMap::new();
-        __this.played = vec![];
+        __this.played = Vec::<i64>::new();
         __this.successes = 0;
         __this
     }
@@ -870,8 +870,8 @@ impl ItoSession {
             .iter()
             .map(|uid| {
                 self.numbers
-                    .get(&*uid)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
+                    .get(&(*uid))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                     .clone()
             })
             .collect::<Vec<_>>();
@@ -887,7 +887,7 @@ impl ItoSession {
     }
     pub fn next_round(&mut self) -> Option<String> {
         self.round_index += 1;
-        self.played = vec![];
+        self.played = Vec::<i64>::new();
         if self.finished() {
             return { None };
         }
@@ -923,10 +923,10 @@ impl ItoSession {
             .iter()
             .map(|uid| {
                 (
-                    *uid,
+                    (*uid),
                     self.numbers
-                        .get(&*uid)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
+                        .get(&(*uid))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                         .clone(),
                 )
             })

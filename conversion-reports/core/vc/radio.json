@@ -2,8 +2,8 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 164,
- "full": 150,
+ "total": 165,
+ "full": 152,
  "partial": 5,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function make_stream_source: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/vc/radio.py:111:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/vc/radio.py:114:0",

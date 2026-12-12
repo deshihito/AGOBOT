@@ -2,8 +2,8 @@
  "source": "tests/test_ai_history.py",
  "from": "python",
  "to": "rust",
- "total": 302,
- "full": 283,
+ "total": 313,
+ "full": 299,
  "partial": 8,
  "unsupported": [
   {
@@ -13,28 +13,10 @@
    "reason": "function `ask` has unannotated parameter(s): messages"
   },
   {
-   "src": "tests/test_ai_history.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_history.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ai_history.py:92:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `ask` has unannotated parameter(s): messages"
-  },
-  {
-   "src": "tests/test_ai_history.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ai_history.py:99:8",
@@ -43,22 +25,10 @@
    "reason": "function `ask` has unannotated parameter(s): messages"
   },
   {
-   "src": "tests/test_ai_history.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ai_history.py:106:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `ask` has unannotated parameter(s): messages"
-  },
-  {
-   "src": "tests/test_ai_history.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ai_history.py:127:4",

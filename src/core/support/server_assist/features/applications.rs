@@ -653,6 +653,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
 fn __xlate_discord_auto_id() -> String {
@@ -2537,6 +2600,24 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __global__review_locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn __global__dm_locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub fn __global__apply_locks() -> &'static std::sync::Mutex<HashMap<(i64, i64), Lock>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), Lock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
 pub fn __global__last_apply() -> &'static std::sync::Mutex<HashMap<(i64, i64), f64>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), f64>>> =
         std::sync::OnceLock::new();
@@ -2547,13 +2628,16 @@ pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
     {
-        (_review_locks).as_object_mut().unwrap().clear();
+        let mut __g = __global__review_locks().lock().unwrap();
+        __g.clear()
     };
     {
-        (_dm_locks).as_object_mut().unwrap().clear();
+        let mut __g = __global__dm_locks().lock().unwrap();
+        __g.clear()
     };
     {
-        (_apply_locks).as_object_mut().unwrap().clear();
+        let mut __g = __global__apply_locks().lock().unwrap();
+        __g.clear()
     };
     {
         let mut __g = __global__last_apply().lock().unwrap();
@@ -2561,11 +2645,32 @@ pub fn reset_cache() {
     };
 }
 
-// UNIMPLEMENTED: function _review_lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:50:0)
+pub fn _review_lock(message_id: i64) -> Lock {
+    {
+        let __ga0 = format!("{}", message_id);
+        let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        let mut __g = __global__review_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
+}
 
-// UNIMPLEMENTED: function _dm_lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:54:0)
+pub fn _dm_lock(message_id: i64) -> Lock {
+    {
+        let __ga0 = format!("{}", message_id);
+        let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        let mut __g = __global__dm_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
+}
 
-// UNIMPLEMENTED: function _apply_lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:58:0)
+pub fn _apply_lock(guild_id: i64, user_id: i64) -> Lock {
+    {
+        let __ga0 = (guild_id, user_id);
+        let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        let mut __g = __global__apply_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
+}
 
 pub fn _store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
@@ -3118,16 +3223,104 @@ impl ApplicationModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:194:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/applications.py:194:4)
 }
 
 // UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:246:0)
 
-// UNIMPLEMENTED: function `_can_review` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:255:0)
+pub fn _can_review(interaction: __XlateNamespace) -> bool {
+    let mut permissions = interaction
+        .get_attr("user")
+        .get("guild_permissions")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    {
+        let _ = &permissions;
+        false
+    }
+    || {
+        let _ = &permissions;
+        false
+    }
+}
 
-// UNIMPLEMENTED: function `handle_review` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:263:0)
+pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: String) {
+    if !(_can_review(interaction)) {
+        return (interaction
+            .get_attr("response")
+            .send_message("応募の判定には「サーバーの管理」権限が必要です。"))
+        .await;
+    }
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("応募メッセージを取得できませんでした。"))
+        .await;
+    }
+    let mut status = __get(
+        &serde_json::Value::Object(
+            vec![
+                (
+                    ("accept").to_string(),
+                    serde_json::to_value(&("accepted")).unwrap(),
+                ),
+                (
+                    ("deny").to_string(),
+                    serde_json::to_value(&("denied")).unwrap(),
+                ),
+                (
+                    ("hold").to_string(),
+                    serde_json::to_value(&("on_hold")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+        &action,
+    );
+    if status.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("不明な操作です。"))
+        .await;
+    }
+    (interaction.get_attr("response").defer()).await;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:276:4)
+    (_notify_applicant(cog, interaction, message, entry)).await;
+    if already && edited {
+        return (interaction
+            .get_attr("followup")
+            .send("この応募はすでに判定済みです。表示を更新しました。"))
+        .await;
+    }
+}
 
-// UNIMPLEMENTED: function `_notify_applicant` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:307:0)
+pub async fn _notify_applicant(
+    cog: &Value,
+    interaction: __XlateNamespace,
+    message: &Value,
+    entry: &Value,
+) {
+    if __truthy(
+        &({
+            let __v = (!__data_DECIDED().contains(&__get(&entry, "status"))).clone();
+            if __v {
+                serde_json::to_value(&(__v)).unwrap()
+            } else {
+                (__get(&entry, "notified")).clone()
+            }
+        }),
+    ) {
+        return;
+    }
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:312:4)
+}
 
 #[derive(Clone)]
 pub struct ApplicationPanelButton {
@@ -3225,21 +3418,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> ApplicationSettingsView {
     ApplicationSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_review_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:34:0)
-        // UNIMPLEMENTED: annotated assignment `_dm_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:35:0)
-        // UNIMPLEMENTED: annotated assignment `_apply_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:36:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

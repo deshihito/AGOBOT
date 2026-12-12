@@ -446,7 +446,7 @@ pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value>
                         serde_json::to_value(
                             &(format!("{}", {
                                 let __v =
-                                    (names.get(&_as_int(__get(&*r, "user_id"))).cloned()).clone();
+                                    (names.get(&_as_int(__get(&(*r), "user_id"))).cloned()).clone();
                                 if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                     __v.unwrap()
                                 } else {
@@ -458,7 +458,7 @@ pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value>
                     ),
                     (
                         ("value").to_string(),
-                        serde_json::to_value(&(_as_int(__get(&*r, "elapsed_ms")))).unwrap(),
+                        serde_json::to_value(&(_as_int(__get(&(*r), "elapsed_ms")))).unwrap(),
                     ),
                 ]
                 .into_iter()
@@ -526,7 +526,7 @@ pub fn pool_rta_boards(
     slowest: bool,
     limit: i64,
 ) -> Vec<Value> {
-    let mut pooled: Vec<Value> = vec![];
+    let mut pooled: Vec<Value> = Vec::<serde_json::Value>::new();
     for (service, rows) in boards.iter() {
         for row in rows {
             let mut user_id = _as_int(__get(&row, "user_id"));
@@ -609,7 +609,7 @@ pub fn _rta_board_entries(
     names: HashMap<i64, String>,
     service: String,
 ) -> Vec<Value> {
-    let mut entries: Vec<Value> = vec![];
+    let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in rows {
         entries.push(serde_json::Value::Object(
             vec![
@@ -674,7 +674,7 @@ pub fn _rta_board_entries(
 pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
 pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) -> Vec<Value> {
-    let mut entries: Vec<Value> = vec![];
+    let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in __xlate_slice_vec(
         &rows.iter().cloned().collect::<Vec<_>>(),
         None,
@@ -763,7 +763,7 @@ pub fn build_snapshot(
     server_guild_info: Option<HashMap<i64, Value>>,
 ) -> Value {
     now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
-    let mut exp_entries: Vec<Value> = vec![];
+    let mut exp_entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in __xlate_slice_vec(
         &exp_rows.iter().cloned().collect::<Vec<_>>(),
         None,
@@ -818,7 +818,7 @@ pub fn build_snapshot(
         Some(TOP_N as i64),
         None,
     );
-    let mut coin_entries: Vec<Value> = vec![];
+    let mut coin_entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in coins {
         let mut user_id = _as_int(__get(&row, "user_id"));
         coin_entries.push(serde_json::Value::Object(
@@ -967,11 +967,11 @@ pub fn build_snapshot(
             vec![
                 (
                     ("fast").to_string(),
-                    serde_json::to_value(&(vec![])).unwrap(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 ),
                 (
                     ("slow").to_string(),
-                    serde_json::to_value(&(vec![])).unwrap(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 ),
             ]
             .into_iter()
@@ -1077,8 +1077,8 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     let mut coin_rows = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     fn _fetch_rta_board(event_type: String, slowest: bool) -> Vec<Value> {
         let mut page_size = 1000;
-        let mut events: Vec<Value> = vec![];
-        let mut picked: Vec<Value> = vec![];
+        let mut events: Vec<Value> = Vec::<serde_json::Value>::new();
+        let mut picked: Vec<Value> = Vec::<serde_json::Value>::new();
         for page in 0..3 {
             let mut response = config
                 .db_api
@@ -1124,7 +1124,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         rta_boards.insert(event_type.to_string(), boards);
     }
     let (mut server_boards, mut server_guild_info) = (_collect_server_boards(bot)).await;
-    let mut user_ids: Vec<i64> = vec![];
+    let mut user_ids: Vec<i64> = Vec::<i64>::new();
     for row in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
         user_ids.push(_as_int(row.get("user_id")));
     }

@@ -1027,7 +1027,7 @@ impl DeliverMixin {
             .unwrap()
             .as_secs_f64() as i64);
         // UNIMPLEMENTED: annotated assignment `files` has an unsupported type annotation (core/vc/rec/deliver.py:104:8)
-        let mut skipped: Vec<(String, i64)> = vec![];
+        let mut skipped: Vec<(String, i64)> = Vec::<(String, i64)>::new();
         for label in {
             let mut __v = audio.clone();
             __v.sort();

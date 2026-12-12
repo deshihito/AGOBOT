@@ -2,9 +2,9 @@
  "source": "tests/test_select_menu.py",
  "from": "python",
  "to": "rust",
- "total": 113,
- "full": 89,
- "partial": 7,
+ "total": 129,
+ "full": 109,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_select_menu.py:4:0",
@@ -31,24 +31,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): ShogiMoveView"
   },
   {
-   "src": "tests/test_select_menu.py:12:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ChessMoveView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_select_menu.py:13:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_select_menu.py:16:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloMoveView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_select_menu.py:16:47",
    "node": "Call",
    "rule": null,
@@ -67,22 +49,10 @@
    "reason": "method `endswith` has no rule"
   },
   {
-   "src": "tests/test_select_menu.py:20:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiMoveView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_select_menu.py:21:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_select_menu.py:26:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiMoveView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_select_menu.py:28:8",
@@ -121,6 +91,12 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_select_menu.py:13:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_select_menu.py:16:37",

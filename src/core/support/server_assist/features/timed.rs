@@ -3986,7 +3986,7 @@ pub fn settings(guild_id: i64) -> Value {
             reminders.push(normalized.clone().unwrap().clone());
         }
     }
-    reminders.sort_by_cached_key(|item| *item["due_at"]);
+    reminders.sort_by_cached_key(|item| (*item)["due_at"]);
     serde_json::Value::Object(
         vec![
             (
@@ -4149,7 +4149,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
     if channel.is_none() {
         return;
     }
-    let mut sent_ids: Vec<String> = vec![];
+    let mut sent_ids: Vec<String> = Vec::<String>::new();
     for schedule in due {
         let mut embed = __XlateEmbed::new(
             Some("定期告知".to_string()),
@@ -4251,7 +4251,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
     }
     let mut stale_before = ((now.clone().unwrap())
         - (__XlateTimedelta::from_parts(REMINDER_STALE_DAYS, 0, 0, 0, 0, 0, 0)));
-    let mut done_ids: Vec<String> = vec![];
+    let mut done_ids: Vec<String> = Vec::<String>::new();
     for reminder in due {
         let mut due_at = _parse_due_at(__get(&reminder, "due_at"));
         if due_at.is_some() && due_at.clone().unwrap() < stale_before {
@@ -4320,8 +4320,8 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
     .collect::<Vec<_>>();
     let mut remaining = latest
         .iter()
-        .filter(|item| !done_ids.contains(&(__str_of(&__get(&**item, "id")))))
-        .map(|item| *item)
+        .filter(|item| !done_ids.contains(&(__str_of(&__get(&(**item), "id")))))
+        .map(|item| (*item).clone())
         .collect::<Vec<_>>();
     if ((remaining).len() as i64) != ((latest).len() as i64) {
         (_save_reminders(guild.id, remaining)).await;
@@ -4382,7 +4382,7 @@ pub fn start_tasks(cog: &Value) {
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     cog.get("_feature_tasks")
         .cloned()
-        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+        .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())
         .push(task);
 }
 

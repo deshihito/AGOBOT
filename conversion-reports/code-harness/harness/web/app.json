@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 526,
- "full": 444,
- "partial": 43,
+ "full": 443,
+ "partial": 44,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -369,6 +369,12 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "code-harness/harness/web/app.py:129:51",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "code-harness/harness/web/app.py:130:39",
    "node": "DictLit",
    "rule": "py-dict",
@@ -385,6 +391,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:254:30",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "code-harness/harness/web/app.py:254:8",

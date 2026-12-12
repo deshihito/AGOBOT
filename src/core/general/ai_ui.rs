@@ -2413,8 +2413,8 @@ impl AIDefaultSelect {
         __this.user_id = user_id;
         __this.model_ids = models
             .iter()
-            .filter(|model| __truthy(&(__get(&**model, "id"))))
-            .map(|model| __str_of(&__get(&*model, "id")))
+            .filter(|model| __truthy(&(__get(&(**model), "id"))))
+            .map(|model| __str_of(&__get(&(*model), "id")))
             .collect::<std::collections::HashSet<_>>();
         __this.page = page;
         let mut current = {

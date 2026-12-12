@@ -2,9 +2,9 @@
  "source": "tests/test_items.py",
  "from": "python",
  "to": "rust",
- "total": 1072,
- "full": 1011,
- "partial": 51,
+ "total": 1101,
+ "full": 1041,
+ "partial": 53,
  "unsupported": [
   {
    "src": "tests/test_items.py:26:0",
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): MarketCog"
-  },
-  {
-   "src": "tests/test_items.py:30:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _store: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "tests/test_items.py:39:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items.py:51:16",
@@ -47,12 +35,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_cog` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_items.py:210:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items.py:268:8",
@@ -103,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_items.py:30:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_store` inferred from same-module call sites/defaults: rng: Option<__XlateRandom>"
   },
   {
    "src": "tests/test_items.py:36:8",

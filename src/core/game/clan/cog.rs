@@ -10,6 +10,8 @@
 //! 採掘・合成・ガチャの実行部から core/game/clan/clan.py の award_points 経由で
 //! 貯まる（この cog と同じ共有ストアを見る）。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1332,12 +1334,339 @@ pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
 
 // UNIMPLEMENTED: class KickMemberView: inheritance from discord.ui.View is not supported in v1 (core/game/clan/cog.py:339:0)
 
-// UNIMPLEMENTED: class ClanCog: inheritance from commands.Cog is not supported in v1 (core/game/clan/cog.py:364:0)
+pub struct ClanCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub store: Option<ClanStore>,
+}
+impl ClanCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("ClanCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            store: None,
+        }
+    }
+    pub fn new(bot: __XlateBot, store: Option<ClanStore>) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.store = if store.is_some() {
+            store
+        } else {
+            Some(crate::core::game::clan::clan::shared_store())
+        };
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "ClanCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub async fn cog_load(&self) {
+        if !(self.flush_loop.is_running()) {
+            self.flush_loop.start();
+        }
+    }
+    pub async fn cog_unload(&self) {
+        if self.flush_loop.is_running() {
+            self.flush_loop.cancel();
+        }
+        self.store.flush();
+    }
+    // UNIMPLEMENTED: decorator `@tasks.loop(seconds=clan_core.FLUSH_INTERVAL_SECONDS)` is unsupported by default (core/game/clan/cog.py:381:4)
+    pub async fn flush_loop(&self) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    self.store.maybe_flush();
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "clan: 定期フラッシュに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
+    // UNIMPLEMENTED: decorator `@flush_loop.before_loop` is unsupported by default (core/game/clan/cog.py:388:4)
+    pub async fn _before_flush_loop(&self) {
+        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+    }
+    pub fn _wallet(&self) -> Option<Value> {
+        self.bot.get_cog_meta("WalletCog")
+    }
+    pub async fn _record_history(
+        &self,
+        sender_id: String,
+        receiver_id: String,
+        amount: i64,
+        reason: String,
+    ) {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/clan/cog.py:397:8)
+    }
+    pub async fn create_clan(&self, user_id: i64, mut name: String) -> String {
+        let mut uid = format!("{}", user_id);
+        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
+        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return blocked.clone().unwrap();
+        }
+        if self.store.clan_of(uid).is_some() {
+            return "すでにクランに所属しています。".to_string();
+        }
+        name = format!("{}", name).trim().to_string();
+        if !(!(name).is_empty())
+            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH
+        {
+            return format!(
+                "クラン名は1〜{}文字で入力してください。",
+                crate::core::game::clan::clan::MAX_NAME_LENGTH
+            );
+        }
+        if self.store.name_taken(name) {
+            return "その名前のクランはすでにあります。".to_string();
+        }
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return "ウォレット機能が読み込まれていません。".to_string();
+        }
+        let mut debit = (wallet
+            .clone()
+            .unwrap()
+            ._change_balance(uid, -crate::core::game::clan::clan::CREATE_COST))
+        .await;
+        if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+            return format!(
+                "コインが足りません（{} AGO 必要です）。",
+                __xlate_pyformat_i64(crate::core::game::clan::clan::CREATE_COST, ",")
+            );
+        }
+        if debit.is_none() {
+            return COIN_UPDATE_FAILED_UNCHANGED;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:432:8)
+        (self._record_history(
+            uid,
+            "clan".to_string(),
+            crate::core::game::clan::clan::CREATE_COST,
+            crate::core::game::clan::clan::HISTORY_REASON,
+        ))
+        .await;
+        format!("🏳️ **クラン「{}」を作りました！**", clan["name"])
+    }
+    pub async fn join_clan(&self, user_id: i64, clan_id: String) -> String {
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:451:8)
+        format!("🏳️ **クラン「{}」に参加しました！**", clan["name"])
+    }
+    pub async fn leave_clan(&self, user_id: i64) -> String {
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:458:8)
+        format!("クラン「{}」を脱退しました。", clan["name"])
+    }
+    pub async fn join_clan_by_code(&self, user_id: i64, code: String) -> String {
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:466:8)
+        format!("🏳️ **クラン「{}」に参加しました！**", clan["name"])
+    }
+    pub async fn rename_clan(&self, user_id: i64, mut name: String) -> String {
+        let mut uid = format!("{}", user_id);
+        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
+        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return blocked.clone().unwrap();
+        }
+        let mut clan = self.store.clan_of(uid);
+        if clan.is_none() {
+            return "クランに所属していません。".to_string();
+        }
+        if clan["leader"] != uid {
+            return "改名できるのはリーダーだけです。".to_string();
+        }
+        name = format!("{}", name).trim().to_string();
+        if !(!(name).is_empty())
+            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH
+        {
+            return format!(
+                "クラン名は1〜{}文字で入力してください。",
+                crate::core::game::clan::clan::MAX_NAME_LENGTH
+            );
+        }
+        if self.store.name_taken(name) {
+            return "その名前のクランはすでにあります。".to_string();
+        }
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return "ウォレット機能が読み込まれていません。".to_string();
+        }
+        let mut debit = (wallet
+            .clone()
+            .unwrap()
+            ._change_balance(uid, -crate::core::game::clan::clan::RENAME_COST))
+        .await;
+        if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+            return format!(
+                "コインが足りません（{} AGO 必要です）。",
+                __xlate_pyformat_i64(crate::core::game::clan::clan::RENAME_COST, ",")
+            );
+        }
+        if debit.is_none() {
+            return COIN_UPDATE_FAILED_UNCHANGED;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:496:8)
+        (self._record_history(
+            uid,
+            "clan".to_string(),
+            crate::core::game::clan::clan::RENAME_COST,
+            crate::core::game::clan::clan::HISTORY_REASON_RENAME,
+        ))
+        .await;
+        format!("🏳️ **クラン名を「{}」に変更しました！**", renamed["name"])
+    }
+    pub async fn kick_member(&self, leader_id: i64, target_id: String) -> String {
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:515:8)
+        format!(
+            "<@{}> をクラン「{}」から追放しました。",
+            target_id, clan["name"]
+        )
+    }
+    pub async fn claim_clan_bonus(&self, user_id: i64) -> String {
+        let mut uid = format!("{}", user_id);
+        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
+        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return blocked.clone().unwrap();
+        }
+        if self.store.clan_of(uid).is_none() {
+            return "クランに所属していません。".to_string();
+        }
+        if !(self.store.try_claim_bonus(uid)) {
+            return "今日のクランボーナスは受け取り済みです。".to_string();
+        }
+        let mut items_cog = self.bot.get_cog_meta("ItemsCog");
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<String> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    if items_cog.is_none() {
+                        __xlate_raise("RuntimeError", format!("{}", "items cog not loaded"));
+                    }
+                    items_cog.clone().unwrap().store.add(uid, "treasure_box", 1);
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "clan: クランボーナスの付与に失敗 user={}",
+                                        uid
+                                    ));
+                                    self.store.unclaim_bonus(uid);
+                                    return Some(CLAIM_FAILED_RETRY);
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
+        ("🎁 **クランボーナスを受け取りました！** 宝箱×1").to_string()
+    }
+    pub async fn disband_clan(&self, user_id: i64) -> String {
+        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:543:8)
+        format!("クラン「{}」を解散しました。", clan["name"])
+    }
+    // UNIMPLEMENTED: function `open_manage` has unannotated parameter(s): interaction (core/game/clan/cog.py:550:4)
+    // UNIMPLEMENTED: function `show_clan` has unannotated parameter(s): interaction (core/game/clan/cog.py:559:4)
+}
 
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(ClanCog::new(bot, ()).__xlate_cog_meta())
+        __bot.add_cog(ClanCog::new(bot, { None }).__xlate_cog_meta())
     };
 }
 

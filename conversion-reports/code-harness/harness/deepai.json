@@ -2,8 +2,8 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 443,
- "full": 402,
+ "total": 468,
+ "full": 425,
  "partial": 19,
  "unsupported": [
   {
@@ -49,10 +49,22 @@
    "reason": "return type of `_load_surrogate_helper` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "code-harness/harness/deepai.py:96:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_apply_auth` has unannotated parameter `req`"
+   "src": "code-harness/harness/deepai.py:98:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_header` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:101:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:101:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_surrogate_to_request` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:109:4",

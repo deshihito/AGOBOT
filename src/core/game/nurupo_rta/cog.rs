@@ -884,7 +884,7 @@ pub fn is_nurupo(content: String) -> bool {
         let __t = (NURUPO_PHRASES);
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     }
-    .any(|phrase| text.contains(*phrase))
+    .any(|phrase| text.contains((*phrase)))
 }
 
 pub fn is_ga(content: Option<String>) -> bool {
@@ -897,7 +897,7 @@ pub fn is_ga(content: Option<String>) -> bool {
         let __t = (GA_CHARS);
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     }
-    .any(|c| text.contains(*c))
+    .any(|c| text.contains((*c)))
 }
 
 // UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)
@@ -964,12 +964,11 @@ pub fn _rank_of(elapsed_ms: i64, rows: Vec<Value>, slowest: bool) -> i64 {
         .count() as i64
 }
 
-#[derive(Clone)]
 pub struct NurupoRta {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
     pub _pending: PendingNurupo,
-    pub _locks: Value,
+    pub _locks: HashMap<i64, Lock>,
 }
 impl NurupoRta {
     pub fn __xlate_placeholder() -> Self {
@@ -996,7 +995,7 @@ impl NurupoRta {
             }),
             bot: __XlateBot::placeholder(),
             _pending: PendingNurupo::__xlate_placeholder(),
-            _locks: serde_json::Value::Null,
+            _locks: std::collections::HashMap::new(),
         }
     }
     pub fn new(bot: __XlateBot) -> Self {
@@ -1015,7 +1014,9 @@ impl NurupoRta {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/game/nurupo_rta/cog.py:198:4)
+    pub fn _lock(&self, guild_id: i64) -> Lock {
+        self._locks.entry(guild_id).or_insert(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")).clone()
+    }
     // UNIMPLEMENTED: function _get_settings: return type annotation has no Rust equivalent in v1 (core/game/nurupo_rta/cog.py:201:4)
     pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await

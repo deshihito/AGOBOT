@@ -3591,7 +3591,7 @@ impl ShinkeiGame {
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.cards = Some(serde_json::to_value(&(__truthy(&(cards)) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).unwrap());
         __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.face_up = vec![];
+        __this.face_up = Vec::<i64>::new();
         __this.scores = serde_json::Value::Object(vec![].into_iter().collect());
         __this.turn_index = 0;
         __this.phase = "recruit".to_string();
@@ -3626,7 +3626,7 @@ impl ShinkeiGame {
         todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `uid`")
     }
     pub fn next_turn(&mut self) {
-        self.face_up = vec![];
+        self.face_up = Vec::<i64>::new();
         self.turn_index = __pymod(self.turn_index + 1, ((self.order()).len() as i64));
     }
     pub fn winners(&mut self) {
@@ -3853,11 +3853,15 @@ impl Shinkei {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    if m.is_some() {
+                                    (if m.is_some() {
                                         crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
-                                        ()
-                                    },
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    })
+                                    .unwrap(),
                                 ])
                             })
                             .collect::<Vec<_>>()),

@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 189,
- "full": 154,
- "partial": 24,
+ "total": 162,
+ "full": 131,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_gvc_language.py:37:4",
@@ -17,6 +17,12 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
+  },
+  {
+   "src": "tests/test_gvc_language.py:57:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_gvc_language.py:70:0",
@@ -145,12 +151,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_gvc_language.py:59:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_gvc_language.py:92:0",

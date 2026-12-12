@@ -592,7 +592,7 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
                     if __xlate_exc_matches(&__exc, "OSError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<PathBuf>> {
-                                return Some(vec![]);
+                                return Some(Vec::<PathBuf>::new());
                                 None
                             },
                         ));
@@ -701,10 +701,10 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
             .unwrap()
             .iter()
             .filter(|f| {
-                !(is_denied(&(std::path::PathBuf::from(**f))))
-                    && !(**f.starts_with(&".ago-harness/"))
+                !(is_denied(&(std::path::PathBuf::from((**f)))))
+                    && !((**f).starts_with(&".ago-harness/"))
             })
-            .map(|f| *f)
+            .map(|f| (*f).clone())
             .collect::<Vec<_>>(),
     );
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
@@ -973,7 +973,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
     }
     if files
         .iter()
-        .any(|f| *f.starts_with(&"tests/") || *f.starts_with(&"test/"))
+        .any(|f| (*f).starts_with(&"tests/") || (*f).starts_with(&"test/"))
     {
         found.push(("tests directory present").to_string());
     }

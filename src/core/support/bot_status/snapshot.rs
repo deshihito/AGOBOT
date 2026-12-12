@@ -1409,8 +1409,8 @@ pub fn build_history(
             (
                 (*k).clone(),
                 hours
-                    .get(&*k)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *k)))
+                    .get(&(*k))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*k))))
                     .clone(),
             )
         })

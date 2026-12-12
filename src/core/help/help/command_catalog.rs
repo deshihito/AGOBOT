@@ -240,7 +240,7 @@ pub fn permission_label(name: String) -> String {
 // UNIMPLEMENTED: function `_check_info` has unannotated parameter(s): check (core/help/help/command_catalog.py:99:0)
 
 pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
-    let mut out: Vec<String> = vec![];
+    let mut out: Vec<String> = Vec::<String>::new();
     for items in lists {
         for item in {
             let __v = ({
@@ -272,7 +272,13 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
     out
 }
 
-// UNIMPLEMENTED: function `_slash_root` has unannotated parameter(s): command (core/help/help/command_catalog.py:126:0)
+pub fn _slash_root(command: Command) -> Command {
+    let mut root = command;
+    while getattr(root, "parent", ()).is_some() {
+        root = root.parent;
+    }
+    root
+}
 
 pub fn _clean_description(mut text: Option<String>) -> String {
     text = Some(
@@ -338,13 +344,21 @@ pub fn _slash_usage(name: String, options: Vec<Value>) -> String {
     parts.join(" ")
 }
 
-// UNIMPLEMENTED: function `_slash_entry` has unannotated parameter(s): command (core/help/help/command_catalog.py:166:0)
+// UNIMPLEMENTED: function _slash_entry: return type annotation has no Rust equivalent in v1 (core/help/help/command_catalog.py:166:0)
 
 // UNIMPLEMENTED: function `_annotation_type` has unannotated parameter(s): annotation (core/help/help/command_catalog.py:195:0)
 
-// UNIMPLEMENTED: function `_prefix_summary` has unannotated parameter(s): command (core/help/help/command_catalog.py:222:0)
+pub fn _prefix_summary(command: Command) -> String {
+    for text in (command.brief, command.short_doc, command.description) {
+        text = text || !("").is_empty().strip();
+        if text {
+            return text.splitlines()[0 as usize];
+        }
+    }
+    "".to_string()
+}
 
-// UNIMPLEMENTED: function `_prefix_entry` has unannotated parameter(s): command (core/help/help/command_catalog.py:230:0)
+// UNIMPLEMENTED: function _prefix_entry: return type annotation has no Rust equivalent in v1 (core/help/help/command_catalog.py:230:0)
 
 // UNIMPLEMENTED: function registered_commands: return type annotation has no Rust equivalent in v1 (core/help/help/command_catalog.py:266:0)
 

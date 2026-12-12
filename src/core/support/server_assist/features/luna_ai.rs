@@ -4652,7 +4652,7 @@ pub fn _sarashina_api_keys() -> Vec<String> {
             .map(|__s| __s.to_string())
             .collect::<Vec<String>>(),
     );
-    let mut keys: Vec<String> = vec![];
+    let mut keys: Vec<String> = Vec::<String>::new();
     for candidate in candidates {
         if candidate.is_none() {
             continue;
@@ -4692,7 +4692,7 @@ pub const _sarashina_key_cursor: i64 = 0;
 pub fn _sarashina_key_order() -> Vec<(i64, String)> {
     let mut keys = _sarashina_api_keys();
     if !(!(keys).is_empty()) {
-        return vec![];
+        return Vec::<(i64, String)>::new();
     }
     let mut start = __pymod(_sarashina_key_cursor, ((keys).len() as i64));
     _sarashina_key_cursor += 1;
@@ -4963,7 +4963,7 @@ pub async fn _chat_text(
     } else {
         let mut stream = _kiosapi_chat_stream(messages, max_tokens);
     }
-    let mut parts: Vec<String> = vec![];
+    let mut parts: Vec<String> = Vec::<String>::new();
     let mut started = __xlate_monotonic();
     let mut first_token_at: Option<f64> = { None };
     // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/support/server_assist/features/luna_ai.py:507:4)
@@ -5032,7 +5032,7 @@ pub fn validate_custom(
         let __t = (FORBIDDEN_NAME_WORDS);
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     }
-    .any(|word| lowered.contains(&*word))
+    .any(|word| lowered.contains(&(*word)))
     {
         return (
             { None },
@@ -5929,7 +5929,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
     }
     .collect::<Vec<_>>();
     let mut dup_names = _dup_speaker_names(rows);
-    let mut lines: Vec<String> = vec![];
+    let mut lines: Vec<String> = Vec::<String>::new();
     for turn in rows {
         let mut name = __str_of(&{
             let __v = (__get(&turn, "author_name")).clone();
@@ -6009,7 +6009,7 @@ pub fn build_context_text(
     recent_limit: i64,
     luna_name: String,
 ) -> String {
-    let mut sections: Vec<String> = vec![];
+    let mut sections: Vec<String> = Vec::<String>::new();
     let mut memory = __str_of(&{
         let __v = (memory_text).clone();
         if __truthy(&(__v)) {
@@ -6454,9 +6454,9 @@ pub async fn _db_call(action: String, r#fn: &Value) -> (bool, Value) {
 }
 
 pub fn _split_sections(guide: String) -> Vec<(String, String)> {
-    let mut sections: Vec<(String, String)> = vec![];
+    let mut sections: Vec<(String, String)> = Vec::<(String, String)>::new();
     let mut heading = "概要";
-    let mut body: Vec<String> = vec![];
+    let mut body: Vec<String> = Vec::<String>::new();
     for line in __xlate_splitlines(&format!("{}", {
         let __v = (guide).clone();
         if !(__v).is_empty() {
@@ -6513,7 +6513,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
     if __global__rag_corpus().lock().unwrap().clone().is_some() {
         return (__global__rag_corpus().lock().unwrap().clone()).unwrap();
     }
-    let mut chunks: Vec<Value> = vec![];
+    let mut chunks: Vec<Value> = Vec::<serde_json::Value>::new();
     for (game_id, guide) in crate::core::game::hub::game_guides::__global_GAME_GUIDES()
         .lock()
         .unwrap()
@@ -6742,7 +6742,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
 }
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_24 = *char; ("一" <= __cmp_24.as_str()) && (__cmp_24.as_str() <= "龥") } || { let __cmp_25 = *char; ("ァ" <= __cmp_25.as_str()) && (__cmp_25.as_str() <= "ヶ") } || (*char.isascii() && (!*char.is_empty() && *char.chars().all(|__c| __c.is_alphanumeric()))))
+    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_24 = (*char); ("一" <= __cmp_24.as_str()) && (__cmp_24.as_str() <= "龥") } || { let __cmp_25 = (*char); ("ァ" <= __cmp_25.as_str()) && (__cmp_25.as_str() <= "ヶ") } || ((*char).isascii() && (!(*char).is_empty() && (*char).chars().all(|__c| __c.is_alphanumeric()))))
 }
 
 pub fn _query_terms(query: String) -> HashSet<String> {
@@ -6815,8 +6815,8 @@ pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) 
     }
     .into_iter()
     .any(|key| {
-        ((format!("{}", *key).to_lowercase()).chars().count() as i64) >= 2
-            && query_lower.contains(&format!("{}", *key).to_lowercase())
+        ((format!("{}", (*key)).to_lowercase()).chars().count() as i64) >= 2
+            && query_lower.contains(&format!("{}", (*key)).to_lowercase())
     });
     let mut score = if boosted { RAG_KEY_BOOST } else { 0 };
     let mut title_lower = title.to_lowercase();
@@ -6845,7 +6845,7 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     }
     let mut query_lower = text.to_lowercase();
     let mut terms = _query_terms(text);
-    let mut scored: Vec<(i64, i64, Value)> = vec![];
+    let mut scored: Vec<(i64, i64, Value)> = Vec::<(i64, i64, Value)>::new();
     for (index, chunk) in if corpus.is_some() {
         corpus.clone().unwrap()
     } else {
@@ -6864,7 +6864,7 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
         return "".to_string();
     }
     scored.sort_by_cached_key(|item| (-(*item).0, (*item).1));
-    let mut out: Vec<String> = vec![];
+    let mut out: Vec<String> = Vec::<String>::new();
     let mut used = 0;
     for (_score, _index, chunk) in scored {
         let mut piece = __str_of(&{
@@ -6963,7 +6963,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
         let __t = (SEARCH_CUES_STRONG);
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     }
-    .any(|cue| cleaned.contains(*cue))
+    .any(|cue| cleaned.contains((*cue)))
     {
         return Some(cleaned);
     }
@@ -6981,7 +6981,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
         ]
         .into_iter()
     }
-    .any(|cue| cleaned.contains(*cue))
+    .any(|cue| cleaned.contains((*cue)))
         && {
             let __t = (SEARCH_QUESTION_HINTS);
             vec![
@@ -7000,7 +7000,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
             ]
             .into_iter()
         }
-        .any(|hint| cleaned.contains(*hint))
+        .any(|hint| cleaned.contains((*hint)))
     {
         return Some(cleaned);
     }
@@ -7010,7 +7010,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
 }
 
 pub fn _search_blocks(results: &Value, budget: i64) -> String {
-    let mut blocks: Vec<String> = vec![];
+    let mut blocks: Vec<String> = Vec::<String>::new();
     for (index, result) in __xlate_slice_vec(
         &{
             let __v = ({
@@ -7184,7 +7184,7 @@ pub fn build_system_prompt(persona_prompt: String, has_materials: bool) -> Strin
 }
 
 pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
-    let mut units: Vec<String> = vec![];
+    let mut units: Vec<String> = Vec::<String>::new();
     for line in __xlate_splitlines(&__str_of(&{
         let __v = (text).clone();
         if __truthy(&(__v)) {
@@ -7206,7 +7206,7 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
         }
     }
     if !(!(units).is_empty()) {
-        return vec![];
+        return Vec::<String>::new();
     }
     if ((units).len() as i64) <= max_parts {
         return units;
@@ -7228,7 +7228,9 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
         __v
     }
     .iter()
-    .map(|i| __xlate_slice_vec(&units, Some(*i as i64), Some(*i + group as i64), None).join("\n"))
+    .map(|i| {
+        __xlate_slice_vec(&units, Some((*i) as i64), Some((*i) + group as i64), None).join("\n")
+    })
     .collect::<Vec<_>>();
     if parts
         .iter()
@@ -7236,7 +7238,7 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
     {
         return __xlate_slice_vec(&parts, None, Some(max_parts as i64), None);
     }
-    let mut packed: Vec<String> = vec![];
+    let mut packed: Vec<String> = Vec::<String>::new();
     let mut current = "";
     for unit in units {
         let mut candidate = if !(!(current).is_empty()) {
@@ -7262,9 +7264,12 @@ pub struct _Runtime {
     pub guild_id: i64,
     pub channel: Value,
     pub pending: Vec<Value>,
+    pub append_tasks: Vec<Task>,
     pub last_message_at: Option<f64>,
     pub last_turn_at: Option<f64>,
     pub last_reply_at: Option<f64>,
+    pub task: Option<Task>,
+    pub idle_task: Option<Task>,
     pub seeded: bool,
 }
 impl std::fmt::Display for _Runtime {
@@ -7276,11 +7281,17 @@ impl std::fmt::Display for _Runtime {
         write!(__f, ", ")?;
         write!(__f, "pending={:?}", self.pending)?;
         write!(__f, ", ")?;
+        write!(__f, "append_tasks={:?}", self.append_tasks)?;
+        write!(__f, ", ")?;
         write!(__f, "last_message_at={:?}", self.last_message_at)?;
         write!(__f, ", ")?;
         write!(__f, "last_turn_at={:?}", self.last_turn_at)?;
         write!(__f, ", ")?;
         write!(__f, "last_reply_at={:?}", self.last_reply_at)?;
+        write!(__f, ", ")?;
+        write!(__f, "task={:?}", self.task)?;
+        write!(__f, ", ")?;
+        write!(__f, "idle_task={:?}", self.idle_task)?;
         write!(__f, ", ")?;
         write!(__f, "seeded={}", if self.seeded { "True" } else { "False" })?;
         write!(__f, ")")
@@ -7292,9 +7303,12 @@ impl _Runtime {
             guild_id: 0i64,
             channel: serde_json::Value::Null,
             pending: Vec::new(),
+            append_tasks: Vec::new(),
             last_message_at: None,
             last_turn_at: None,
             last_reply_at: None,
+            task: None,
+            idle_task: None,
             seeded: false,
         }
     }
@@ -7302,28 +7316,35 @@ impl _Runtime {
         guild_id: i64,
         channel: &Value,
         pending: Vec<Value>,
+        append_tasks: Vec<Task>,
         last_message_at: Option<f64>,
         last_turn_at: Option<f64>,
         last_reply_at: Option<f64>,
+        task: Option<Task>,
+        idle_task: Option<Task>,
         seeded: bool,
     ) -> Self {
         Self {
             guild_id,
             channel,
             pending,
+            append_tasks,
             last_message_at,
             last_turn_at,
             last_reply_at,
+            task,
+            idle_task,
             seeded,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_assist/features/luna_ai.py:1343:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_assist/features/luna_ai.py:1347:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_assist/features/luna_ai.py:1348:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_assist/features/luna_ai.py:1349:4)
 }
 
-// UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): task (core/support/server_assist/features/luna_ai.py:1356:0)
+pub fn _cancel(task: Option<Task>) {
+    if task.is_some() && !(task.done()) {
+        task.cancel();
+    }
+}
 
 pub fn reset_runtime(channel_id: i64) -> bool {
     let mut runtime = (_runtimes)
@@ -7427,6 +7448,9 @@ pub async fn on_message(cog: &Value, message: &Value) {
             (guild.id as i64),
             channel,
             Vec::new(),
+            Vec::new(),
+            { None },
+            { None },
             { None },
             { None },
             { None },
@@ -7534,7 +7558,7 @@ pub async fn _build_user_content(prompt: String, attachments: Vec<Value>) -> Val
 }
 
 pub fn _link_blocks(links: Vec<Value>) -> String {
-    let mut blocks: Vec<String> = vec![];
+    let mut blocks: Vec<String> = Vec::<String>::new();
     for (index, link) in links
         .iter()
         .cloned()

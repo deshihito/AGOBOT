@@ -1262,11 +1262,11 @@ impl KoikoiMatch {
                     vec![
                         (
                             __str_of(&(self.players[0 as usize])),
-                            serde_json::to_value(&(vec![])).unwrap(),
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                         ),
                         (
                             __str_of(&(self.players[1 as usize])),
-                            serde_json::to_value(&(vec![])).unwrap(),
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                         ),
                     ]
                     .into_iter()

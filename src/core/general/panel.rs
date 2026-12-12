@@ -2271,8 +2271,8 @@ pub fn general_panel_genres(shortcut_mode: bool) -> Vec<String> {
     }
     genres
         .iter()
-        .filter(|g| !_MERGED_ECONOMY_GENRES.contains(&**g))
-        .map(|g| *g)
+        .filter(|g| !_MERGED_ECONOMY_GENRES.contains(&(**g)))
+        .map(|g| (*g).clone())
         .collect::<Vec<_>>()
 }
 

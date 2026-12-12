@@ -487,7 +487,7 @@ pub fn __data__partner_counter() -> &'static __XlateCount {
 
 pub fn __global__partner_creatives() -> &'static std::sync::Mutex<Vec<Creative>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Vec<Creative>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(vec![]))
+    DATA.get_or_init(|| std::sync::Mutex::new(Vec::<Creative>::new()))
 }
 
 pub fn __global__partner_loaded_at() -> &'static std::sync::Mutex<Option<f64>> {
@@ -495,8 +495,8 @@ pub fn __global__partner_loaded_at() -> &'static std::sync::Mutex<Option<f64>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__partner_refresh_task() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__partner_refresh_task() -> &'static std::sync::Mutex<Option<Task>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Task>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -519,7 +519,7 @@ pub fn partner_creatives_from_records(
     records: &Value,
     registry_guild_ids: HashSet<String>,
 ) -> Vec<Creative> {
-    let mut result: Vec<Creative> = vec![];
+    let mut result: Vec<Creative> = Vec::<Creative>::new();
     for key in {
         let mut __v = records.clone();
         __v.sort();
@@ -630,7 +630,7 @@ pub fn _schedule_refresh() {
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/ads.py:182:4)
     *__global__partner_refresh_task().lock().unwrap() =
-        r#loop.create_task(refresh_partner_ads(false));
+        Some(r#loop.create_task(refresh_partner_ads(false)));
 }
 
 pub fn _pick_house() -> Option<Creative> {

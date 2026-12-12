@@ -421,7 +421,7 @@ pub fn api_keys() -> Vec<String> {
             .map(|__s| __s.to_string())
             .collect::<Vec<String>>(),
     );
-    let mut keys: Vec<String> = vec![];
+    let mut keys: Vec<String> = Vec::<String>::new();
     for candidate in candidates {
         if candidate.is_none() {
             continue;
@@ -530,7 +530,7 @@ pub fn _mark_key_cooldown(key: String, retry_after: Option<String>) {
 pub fn _key_attempt_order() -> Vec<(i64, String)> {
     let mut keys = api_keys();
     if !(!(keys).is_empty()) {
-        return vec![];
+        return Vec::<(i64, String)>::new();
     }
     let mut now = __xlate_monotonic();
     let mut indexed = keys
@@ -590,7 +590,13 @@ pub fn _note_key_429(
 
 // UNIMPLEMENTED: function `_with_key_failover` has unannotated parameter(s): attempt (core/general/ai/sarashina.py:131:0)
 
-// UNIMPLEMENTED: function _transcription_form: return type annotation has no Rust equivalent in v1 (core/general/ai/sarashina.py:152:0)
+pub fn _transcription_form(audio: Vec<u8>, filename: String) -> FormData {
+    let mut form = aiohttp.FormData();
+    form.add_field("model", TRANSCRIPTION_MODEL);
+    form.add_field("response_format", "json");
+    form.add_field("file", audio);
+    form
+}
 
 pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
     let mut timeout = aiohttp.ClientTimeout();

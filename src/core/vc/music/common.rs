@@ -2153,7 +2153,7 @@ pub fn __data_MUSIC_VC_REQUIRED_MESSAGE() -> &'static String {
 
 pub fn build_atempo_filters(speed: f64) -> Vec<String> {
     let mut remaining = (MIN_PLAYBACK_SPEED).max((MAX_PLAYBACK_SPEED).min((speed as f64)));
-    let mut filters: Vec<String> = vec![];
+    let mut filters: Vec<String> = Vec::<String>::new();
     while remaining > 2.0 {
         filters.push("atempo=2.0".to_string());
         remaining /= 2.0;
@@ -2172,7 +2172,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     }
-    .any(|char| filter_text.contains(&*char))
+    .any(|char| filter_text.contains(&(*char)))
     {
         return false;
     }

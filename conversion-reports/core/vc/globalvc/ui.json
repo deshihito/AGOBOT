@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 51,
- "full": 26,
+ "full": 27,
  "partial": 10,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/globalvc/ui.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS"
   },
   {
    "src": "core/vc/globalvc/ui.py:38:0",

@@ -2,8 +2,8 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 620,
- "full": 539,
+ "total": 624,
+ "full": 543,
  "partial": 41,
  "unsupported": [
   {

@@ -2,8 +2,8 @@
  "source": "tests/test_othello_poker.py",
  "from": "python",
  "to": "rust",
- "total": 351,
- "full": 288,
+ "total": 354,
+ "full": 294,
  "partial": 17,
  "unsupported": [
   {
@@ -151,12 +151,6 @@
    "reason": "unknown function `Response` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_othello_poker.py:60:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloMoveView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_othello_poker.py:63:14",
    "node": "MethodCall",
    "rule": null,
@@ -185,12 +179,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Response` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_othello_poker.py:88:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloMoveView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_othello_poker.py:91:14",
@@ -227,12 +215,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Response` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_othello_poker.py:116:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloMoveView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_othello_poker.py:121:14",

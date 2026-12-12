@@ -2,9 +2,9 @@
  "source": "api/app.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 210,
- "partial": 58,
+ "total": 773,
+ "full": 626,
+ "partial": 67,
  "unsupported": [
   {
    "src": "api/app.py:9:0",
@@ -79,22 +79,22 @@
    "reason": "inheritance from BaseModel is not supported in v1"
   },
   {
-   "src": "api/app.py:115:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_columns` has unannotated parameter(s): conn"
+   "src": "api/app.py:121:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "api/app.py:134:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_primary_key` has unannotated parameter(s): conn"
+   "src": "api/app.py:138:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "api/app.py:155:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _identifier: return type annotation has no Rust equivalent in v1"
+   "src": "api/app.py:158:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Identifier` has no rule"
   },
   {
    "src": "api/app.py:162:7",
@@ -121,28 +121,250 @@
    "reason": "unknown function `Json` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:169:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _where: return type annotation has no Rust equivalent in v1"
+   "src": "api/app.py:181:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
   },
   {
-   "src": "api/app.py:210:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _selected_columns: return type annotation has no Rust equivalent in v1"
+   "src": "api/app.py:181:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
   },
   {
-   "src": "api/app.py:220:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_execute_query` has unannotated parameter(s): conn"
+   "src": "api/app.py:183:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
   },
   {
-   "src": "api/app.py:290:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_execute_rpc` has unannotated parameter(s): conn"
+   "src": "api/app.py:183:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:185:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:185:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:189:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:189:63",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:189:104",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:189:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:194:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:196:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:196:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Placeholder` has no rule"
+  },
+  {
+   "src": "api/app.py:196:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "api/app.py:197:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:197:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:200:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:200:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:203:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:203:59",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:203:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:206:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:207:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:207:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:207:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "api/app.py:212:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:214:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "api/app.py:217:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:217:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "api/app.py:222:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Identifier` has no rule"
+  },
+  {
+   "src": "api/app.py:226:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "api/app.py:297:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:297:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:297:63",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Identifier` has no rule"
+  },
+  {
+   "src": "api/app.py:297:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:297:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "api/app.py:298:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SQL` has no rule"
+  },
+  {
+   "src": "api/app.py:298:58",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Identifier` has no rule"
+  },
+  {
+   "src": "api/app.py:298:84",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Identifier` has no rule"
+  },
+  {
+   "src": "api/app.py:298:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "api/app.py:299:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "api/app.py:310:0",
@@ -193,10 +415,28 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:341:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_database_error` has unannotated parameter(s): exc"
+   "src": "api/app.py:342:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "api/app.py:343:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "api/app.py:346:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "api/app.py:346:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `HTTPException` (no rule; not defined in this module)"
   },
   {
    "src": "api/app.py:351:0",
@@ -561,6 +801,36 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "api/app.py:173:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "api/app.py:188:24",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:210:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_selected_columns` inferred from same-module call sites/defaults: value: String"
+  },
+  {
+   "src": "api/app.py:214:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "api/app.py:294:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:311:10",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -571,6 +841,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "api/app.py:345:4",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "api/app.py:351:0",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 658,
- "full": 530,
+ "full": 531,
  "partial": 54,
  "unsupported": [
   {
@@ -154,7 +154,7 @@
    "src": "tests/test_silent_except_logging.py:132:8",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope"
   },
   {
    "src": "tests/test_silent_except_logging.py:136:8",
@@ -227,12 +227,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:199:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_silent_except_logging.py:200:8",

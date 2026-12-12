@@ -259,8 +259,10 @@ pub use crate::core::vc::globalvc::audio::_start_room_playback;
 // UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, GlobalAudioSource (core/vc/globalvc/connect.py:29:0)
 
 pub use crate::core::vc::globalvc::rooms::_clear_join;
+pub use crate::core::vc::globalvc::rooms::_disconnect_and_cleanup;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms (core/vc/globalvc/connect.py:30:0)
+pub use crate::core::vc::globalvc::rooms::_remove_vc_from_rooms;
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): _persist_join (core/vc/globalvc/connect.py:30:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

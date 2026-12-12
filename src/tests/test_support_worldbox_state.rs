@@ -417,11 +417,14 @@ pub fn test_build_state_lines_fallbacks() {
     let mut no_prof = st.build_state_lines();
     if !(no_prof
         .into_iter()
-        .any(|line| *line.contains(&"取得できませんでした")))
+        .any(|line| (*line).contains(&"取得できませんでした")))
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(no_prof.into_iter().any(|line| *line.contains(&"未プレイ"))) {
+    if !(no_prof
+        .into_iter()
+        .any(|line| (*line).contains(&"未プレイ")))
+    {
         __xlate_raise("AssertionError", String::new());
     }
     let mut with_save = st.build_state_lines();

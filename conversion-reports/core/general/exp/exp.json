@@ -2,9 +2,9 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 283,
- "full": 252,
- "partial": 15,
+ "total": 292,
+ "full": 259,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/general/exp/exp.py:42:0",
@@ -19,10 +19,10 @@
    "reason": "function `_as_int` has unannotated parameter(s): value"
   },
   {
-   "src": "core/general/exp/exp.py:83:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _exp_lock: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/exp/exp.py:87:20",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/general/exp/exp.py:91:0",

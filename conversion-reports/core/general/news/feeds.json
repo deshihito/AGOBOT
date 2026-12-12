@@ -2,8 +2,8 @@
  "source": "core/general/news/feeds.py",
  "from": "python",
  "to": "rust",
- "total": 474,
- "full": 419,
+ "total": 506,
+ "full": 450,
  "partial": 18,
  "unsupported": [
   {
@@ -55,16 +55,22 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/general/news/feeds.py:130:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fetch_feed` has unannotated parameter(s): session"
+   "src": "core/general/news/feeds.py:135:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/news/feeds.py:179:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_child_text` has unannotated parameter(s): elem"
+   "src": "core/general/news/feeds.py:180:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `find` has no rule"
+  },
+  {
+   "src": "core/general/news/feeds.py:183:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/general/news/feeds.py:187:4",
@@ -211,10 +217,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/news/feeds.py:271:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fetch_custom_feed` has unannotated parameter(s): session"
+   "src": "core/general/news/feeds.py:273:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/news/feeds.py:62:16",

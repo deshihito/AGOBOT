@@ -1368,7 +1368,18 @@ impl LogViewer {
         }
     }
     // UNIMPLEMENTED: decorator `@logs.error` is unsupported by default (core/support/log_viewer/cog.py:128:4)
-    // UNIMPLEMENTED: function `logs_error` has unannotated parameter(s): error (core/support/log_viewer/cog.py:128:4)
+    pub async fn logs_error(&self, ctx: __XlateContext, error: CommandError) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/log_viewer/cog.py:134:12)
+            return;
+        }
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/log_viewer/cog.py:142:12)
+            return;
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/log_viewer/cog.py:149:8)
+        __data_logger().error(&format!("[LogViewer] logs command error: {}", error));
+    }
 }
 
 pub async fn setup(bot: __XlateBot) {

@@ -634,11 +634,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const INITIAL_DELAY_SECONDS: i64 = 120;
 
-#[derive(Clone)]
 pub struct PublicRankingCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub _initial_task: (),
+    pub _initial_task: Option<Task>,
 }
 impl PublicRankingCog {
     pub fn __xlate_placeholder() -> Self {
@@ -659,13 +658,16 @@ impl PublicRankingCog {
                 serde_json::Value::Object(__m)
             }),
             bot: __XlateBot::placeholder(),
-            _initial_task: (),
+            _initial_task: None,
         }
     }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
-        __this._initial_task = ();
+        __this._initial_task = {
+            let _ = (());
+            None
+        };
         __this
     }
     pub fn __xlate_cog_meta(&self) -> serde_json::Value {

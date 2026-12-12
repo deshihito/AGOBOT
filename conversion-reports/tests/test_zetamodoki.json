@@ -2,9 +2,9 @@
  "source": "tests/test_zetamodoki.py",
  "from": "python",
  "to": "rust",
- "total": 353,
- "full": 310,
- "partial": 3,
+ "total": 401,
+ "full": 370,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_zetamodoki.py:2:0",
@@ -38,18 +38,6 @@
   },
   {
    "src": "tests/test_zetamodoki.py:28:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:30:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:34:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -91,78 +79,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_zetamodoki.py:89:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:90:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:90:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:91:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:91:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:92:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:92:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:97:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:104:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `CharacterSelectView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_zetamodoki.py:105:63",
    "node": "Call",
    "rule": "py-isinstance",
@@ -173,12 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:109:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rebuild` has no rule"
   },
   {
    "src": "tests/test_zetamodoki.py:110:28",
@@ -249,16 +159,34 @@
  ],
  "partial_notes": [
   {
-   "src": "tests/test_zetamodoki.py:38:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
    "src": "tests/test_zetamodoki.py:63:8",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `empty_chat` inferred as `String`"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:96:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:97:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:98:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:100:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_zetamodoki.py:105:23",

@@ -634,13 +634,13 @@ pub fn test_build_directory_entry_caps_and_global() {
                         (
                             ("id").to_string(),
                             serde_json::to_value(
-                                &(format!("9000000000000000{}", __xlate_pyformat_i64(*i, "02d"))),
+                                &(format!("9000000000000000{}", __xlate_pyformat_i64((*i), "02d"))),
                             )
                             .unwrap(),
                         ),
                         (
                             ("name").to_string(),
-                            serde_json::to_value(&(format!("ch{}", *i))).unwrap(),
+                            serde_json::to_value(&(format!("ch{}", (*i)))).unwrap(),
                         ),
                     ]
                     .into_iter()
@@ -1103,7 +1103,7 @@ pub fn test_resolve_receive_channel() {
         vec![
             (
                 ("channels").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
             (
                 ("globalChatChannelId").to_string(),

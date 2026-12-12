@@ -2489,7 +2489,7 @@ pub fn consume_inputs(
             );
         }
     }
-    let mut removed: Vec<String> = vec![];
+    let mut removed: Vec<String> = Vec::<String>::new();
     // UNIMPLEMENTED: except handler for unmodeled exception `ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/craft.py:224:4)
 }
 
@@ -2570,7 +2570,7 @@ pub fn execute_craft(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _RECIPES_BY_KEY: HashMap<(String, String), Value> = __data_RECIPES().iter().map(|recipe| (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), (*recipe).clone())).collect::<std::collections::HashMap<_, _>>();
+        let mut _RECIPES_BY_KEY: HashMap<(String, String), Value> = __data_RECIPES().iter().map(|recipe| (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), ((*recipe)).clone())).collect::<std::collections::HashMap<_, _>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

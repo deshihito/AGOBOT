@@ -810,7 +810,7 @@ pub fn __global__lane_version() -> &'static std::sync::Mutex<Option<String>> {
 
 pub fn __global__models_cache() -> &'static std::sync::Mutex<Vec<Value>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Vec<Value>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(vec![]))
+    DATA.get_or_init(|| std::sync::Mutex::new(Vec::<serde_json::Value>::new()))
 }
 
 #[derive(Clone, Debug)]
@@ -1072,7 +1072,15 @@ pub fn _retry_after(value: Option<String>) -> f64 {
     (1.0).max((seconds).min(30.0))
 }
 
-// UNIMPLEMENTED: function `_request` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:148:0)
+pub async fn _request(
+    session: ClientSession,
+    method: String,
+    path: String,
+    lane: Option<String>,
+    kwargs: HashMap<String, Value>,
+) -> (i64, Value, HashMap<String, String>) {
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:151:4)
+}
 
 pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, String>) {
     if (301, 302, 303, 307, 308).contains(&status) {
@@ -1126,9 +1134,72 @@ pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, 
     );
 }
 
-// UNIMPLEMENTED: function `_resolve_lane` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:196:0)
+pub async fn _resolve_lane(session: ClientSession) -> String {
+    if (__global__lane_version().lock().unwrap().clone())
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
+        return (__global__lane_version().lock().unwrap().clone()).unwrap();
+    }
+    for candidate in {
+        let __t = (LANE_CANDIDATES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+        ]
+        .into_iter()
+    } {
+        let (mut status, mut _payload, mut _headers) = (_request(
+            session,
+            "GET".to_string(),
+            "/deepai_code/models".to_string(),
+            Some(candidate.to_string()),
+            HashMap::new(),
+        ))
+        .await;
+        if status == 426 {
+            continue;
+        }
+        _raise_for_status(status, &(_payload), _headers);
+        *__global__lane_version().lock().unwrap() = Some(candidate);
+        return candidate.to_string();
+    }
+    __xlate_raise(
+        "DeepAICodeError|RuntimeError|Exception",
+        format!("{}", "DeepAI Codeの課金レーン版数を特定できませんでした。"),
+    );
+}
 
-// UNIMPLEMENTED: function `_models_with_lane` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:213:0)
+pub async fn _models_with_lane(session: ClientSession) -> (String, Vec<Value>) {
+    let mut lane = (_resolve_lane(session)).await;
+    let (mut status, mut payload, mut headers) = (_request(
+        session,
+        "GET".to_string(),
+        "/deepai_code/models".to_string(),
+        Some(lane),
+        HashMap::new(),
+    ))
+    .await;
+    if status == 426 {
+        *__global__lane_version().lock().unwrap() = None;
+        lane = (_resolve_lane(session)).await;
+        let (mut status, mut payload, mut headers) = (_request(
+            session,
+            "GET".to_string(),
+            "/deepai_code/models".to_string(),
+            Some(lane),
+            HashMap::new(),
+        ))
+        .await;
+    }
+    _raise_for_status(status, &(payload), headers);
+    (lane, _parse_models(&(payload)))
+}
 
 pub fn _is_free(theos_per_request: &Value) -> bool {
     {
@@ -1288,7 +1359,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
 
 pub async fn fetch_models() -> Vec<Value> {
     if !(!(api_key()).is_empty()) {
-        return vec![];
+        return Vec::<serde_json::Value>::new();
     }
     {
         __xlate_install_exc_hook();
@@ -1331,7 +1402,7 @@ pub async fn fetch_models() -> Vec<Value> {
                                     "{}",
                                     "DeepAI Code: モデル一覧の取得に失敗しました"
                                 ));
-                                return Some(vec![]);
+                                return Some(Vec::<serde_json::Value>::new());
                                 None
                             },
                         ));
@@ -1364,7 +1435,7 @@ pub async fn fetch_models() -> Vec<Value> {
 
 pub async fn model_choices() -> Vec<HashMap<String, String>> {
     if !(!(api_key()).is_empty()) {
-        return vec![];
+        return Vec::<HashMap<String, String>>::new();
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_deepai_code.py:296:4)
     models
@@ -1455,7 +1526,7 @@ pub fn supports_images(model_id: String) -> bool {
                         == Some(bare.as_str()))
                     .clone();
                     if __v {
-                        (__get(&*model, "supports_images")).clone()
+                        (__get(&(*model), "supports_images")).clone()
                     } else {
                         serde_json::to_value(&(__v)).unwrap()
                     }
@@ -1465,7 +1536,7 @@ pub fn supports_images(model_id: String) -> bool {
 }
 
 pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
-    vec![]
+    Vec::<String>::new()
 }
 
 pub async fn _ensure_free_model(bare: String) {

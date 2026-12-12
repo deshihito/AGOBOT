@@ -2,8 +2,8 @@
  "source": "tests/test_board_ai.py",
  "from": "python",
  "to": "rust",
- "total": 966,
- "full": 863,
+ "total": 968,
+ "full": 866,
  "partial": 33,
  "unsupported": [
   {
@@ -52,7 +52,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (dest, source, move, game, promote, drop_type) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (move, promote, game, source, dest, drop_type) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",
@@ -299,12 +299,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:262:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiMoveView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_ai.py:265:8",

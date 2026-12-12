@@ -556,7 +556,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
         let __v = (guild
             .get("text_channels")
             .cloned()
-            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+            .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
         .clone();
         if !(__v).is_empty() {
             __v
@@ -567,7 +567,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
     .iter()
     .cloned()
     .collect::<Vec<_>>();
-    let mut usable: Vec<Value> = vec![];
+    let mut usable: Vec<Value> = Vec::<serde_json::Value>::new();
     for channel in channels {
         if is_hidden_channel(channel) {
             continue;
@@ -763,7 +763,7 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
             .collect::<Vec<_>>();
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_features, package) escape into enclosing scope (core/support/server_assist/__init__.py:151:4)
-    let mut found: Vec<Feature> = vec![];
+    let mut found: Vec<Feature> = Vec::<Feature>::new();
     for info in {
         let mut __v = pkgutil.iter_modules(package.__path__).clone();
         let __kf = |item| item.name;

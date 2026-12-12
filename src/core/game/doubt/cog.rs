@@ -1344,7 +1344,7 @@ impl DoubtEngine {
             )
             .unwrap(),
         );
-        __this.field = vec![];
+        __this.field = Vec::<serde_json::Value>::new();
         __this.current_turn_idx = 0;
         __this.last_claimed_num = None;
         __this.last_player_id = None;

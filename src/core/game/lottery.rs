@@ -1467,7 +1467,7 @@ pub fn _empty_state() -> Value {
             (("round").to_string(), serde_json::to_value(&(())).unwrap()),
             (
                 ("history").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
         ]
         .into_iter()
@@ -1586,7 +1586,7 @@ pub fn _clean_round(raw: &Value) -> Option<Value> {
 }
 
 pub fn _clean_history(raw: &Value) -> Vec<Value> {
-    let mut history: Vec<Value> = vec![];
+    let mut history: Vec<Value> = Vec::<serde_json::Value>::new();
     if !(raw.is_array()) {
         return history;
     }

@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/chat.py",
  "from": "python",
  "to": "rust",
- "total": 43,
- "full": 17,
+ "total": 54,
+ "full": 29,
  "partial": 10,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@commands.Cog.listener(\"on_guild_channel_delete\")` is unsupported by default"
-  },
-  {
-   "src": "core/vc/globalvc/chat.py:203:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_guild_channel_delete` has unannotated parameter(s): channel"
   },
   {
    "src": "core/vc/globalvc/chat.py:27:4",

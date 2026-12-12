@@ -3407,7 +3407,12 @@ impl FlashMentalArithmetic {
         format!(
             "{}{}",
             "\n",
-            crate::core::game::hub::game_records::format_flash_line(entry, count, digits, interval)
+            crate::core::game::hub::game_records::format_flash_line(
+                &(entry.clone().unwrap()),
+                count,
+                digits,
+                interval
+            )
         )
     }
 }

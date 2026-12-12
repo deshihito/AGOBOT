@@ -404,7 +404,7 @@ pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
 
 pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, String, i64)> {
     if ((pcm_bytes).len() as i64) < 3840 {
-        return vec![];
+        return Vec::<(String, String, i64)>::new();
     }
     let mut audio_data = np.frombuffer(pcm_bytes).astype(np.float32);
     let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
@@ -413,11 +413,11 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
     let mut freqs = np.fft.rfftfreq(((mono).len() as i64));
     let mut max_val = np.max(fft_spectrum);
     if max_val < 500 {
-        return vec![];
+        return Vec::<(String, String, i64)>::new();
     }
     let (mut peaks, _) = find_peaks(fft_spectrum);
     if ((peaks).len() as i64) == 0 {
-        return vec![];
+        return Vec::<(String, String, i64)>::new();
     }
     let mut sorted_peaks = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     let (mut results, mut seen_midi) = (vec![], std::collections::HashSet::new());

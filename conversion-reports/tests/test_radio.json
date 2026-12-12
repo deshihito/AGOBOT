@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 538,
- "full": 487,
- "partial": 22,
+ "full": 488,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_radio.py:14:0",
@@ -211,12 +211,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_radio.py:40:39",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_radio.py:44:8",

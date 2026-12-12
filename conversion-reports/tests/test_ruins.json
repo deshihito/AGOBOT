@@ -2,8 +2,8 @@
  "source": "tests/test_ruins.py",
  "from": "python",
  "to": "rust",
- "total": 333,
- "full": 314,
+ "total": 338,
+ "full": 319,
  "partial": 11,
  "unsupported": [
   {

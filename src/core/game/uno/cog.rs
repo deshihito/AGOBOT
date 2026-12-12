@@ -3481,7 +3481,7 @@ impl UnoGame {
         };
         __this.channel_id = Some(channel_id);
         __this.host_id = Some(host_id);
-        __this.players = vec![];
+        __this.players = Vec::<serde_json::Value>::new();
         __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
         __this.deck = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.discard_pile = Some(serde_json::to_value(&(vec![])).unwrap());
@@ -3508,7 +3508,7 @@ impl UnoGame {
         let mut numbers = ((0..10)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| format!("{}", *i))
+            .map(|i| format!("{}", (*i)))
             .collect::<Vec<_>>())
         .iter()
         .cloned()

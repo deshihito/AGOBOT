@@ -1445,7 +1445,7 @@ pub fn panel_action_lines(category_id: String) -> Vec<String> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<String>> {
-                                return Some(vec![]);
+                                return Some(Vec::<String>::new());
                                 None
                             },
                         ));
@@ -1489,7 +1489,7 @@ pub fn panel_action_lines(category_id: String) -> Vec<String> {
                 .map(|__x| serde_json::to_value(&(__x)).unwrap())
                 .collect::<Vec<Value>>()
         });
-    let mut lines: Vec<String> = vec![];
+    let mut lines: Vec<String> = Vec::<String>::new();
     for (root, genre) in targets {
         for spec in specs {
             if spec.root != root {

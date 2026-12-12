@@ -34,10 +34,22 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
 }
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
@@ -3920,11 +3932,11 @@ pub fn git(args: Vec<String>) -> String {
 pub fn is_exempt(path: String) -> bool {
     __data_EXEMPT_PATTERNS()
         .iter()
-        .any(|p| (*p.search(&path)).as_ref().is_some_and(|__x| true))
+        .any(|p| ((*p).search(&path)).as_ref().is_some_and(|__x| true))
 }
 
 pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
-    let mut deleted: Vec<(i64, String)> = vec![];
+    let mut deleted: Vec<(i64, String)> = Vec::<(i64, String)>::new();
     let mut base_lineno = ();
     for line in __xlate_splitlines(&diff_text) {
         if line.starts_with(&"@@") {
@@ -4071,17 +4083,105 @@ pub fn __py_main() -> i64 {
         ..Default::default()
     });
     let mut args = ap.clone().parse_args_ns(None, None);
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (head_time, merge_base, name_status, pr_authors) escape into enclosing scope (tools/pr_overwrite_guard.py:135:4)
-    let mut changed: Vec<String> = vec![];
+    let mut head_time: i64 = 0i64;
+    let mut merge_base: String = String::new();
+    let mut name_status: Vec<String> = Vec::new();
+    let mut pr_authors: HashSet<String> = std::collections::HashSet::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                merge_base = git(vec![
+                    "merge-base".to_string(),
+                    args.clone().get_string("base"),
+                    args.clone().get_string("head"),
+                ])
+                .trim()
+                .to_string();
+                head_time = __xlate_parse_int(
+                    &git(vec![
+                        "log".to_string(),
+                        "-1".to_string(),
+                        "--format=%ct".to_string(),
+                        args.clone().get_string("head"),
+                    ])
+                    .trim()
+                    .to_string(),
+                );
+                pr_authors = __xlate_splitlines(&git(vec![
+                    "log".to_string(),
+                    "--format=%an%n%ae".to_string(),
+                    format!("{}..{}", merge_base, args.clone().get_string("head")),
+                ]))
+                .iter()
+                .filter(|ident| !((**ident).trim().to_string()).is_empty())
+                .map(|ident| (*ident).trim().to_string().to_lowercase())
+                .collect::<std::collections::HashSet<_>>();
+                name_status = __xlate_splitlines(&git(vec![
+                    "diff".to_string(),
+                    "--name-status".to_string(),
+                    merge_base,
+                    args.clone().get_string("head"),
+                ]));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "RuntimeError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                let exc: String = __exc.msg.clone();
+                                eprintln!("overwrite-guard: {}", exc);
+                                return Some(2);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    let mut changed: Vec<String> = Vec::<String>::new();
     for entry in name_status {
-        let mut parts = entry.split("\t");
-        let mut status = parts[0 as usize];
-        if status.startswith("D") || status.startswith("A") {
+        let mut parts = entry
+            .split(&"\t")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>();
+        let mut status = __xlate_index(&parts, 0 as i64);
+        if status.starts_with(&"D") || status.starts_with(&"A") {
             continue;
         }
-        let mut path = parts[-1 as usize];
+        let mut path = __xlate_index(&parts, -1 as i64);
         if !(is_exempt(path)) {
-            changed.push(path);
+            changed.push(path.clone());
         }
     }
     let mut numstat = serde_json::Value::Object(vec![].into_iter().collect());
@@ -4105,8 +4205,8 @@ pub fn __py_main() -> i64 {
             .unwrap();
         }
     }
-    let mut flagged: Vec<String> = vec![];
-    let mut report: Vec<String> = vec![];
+    let mut flagged: Vec<String> = Vec::<String>::new();
+    let mut report: Vec<String> = Vec::<String>::new();
     for path in changed {
         if (__get_or(
             &numstat,
@@ -4143,7 +4243,7 @@ pub fn __py_main() -> i64 {
                 .map(|ln| ln.strip()),
         );
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tools/pr_overwrite_guard.py:188:8)
-        let mut foreign: Vec<(i64, String, String)> = vec![];
+        let mut foreign: Vec<(i64, String, String)> = Vec::<(i64, String, String)>::new();
         let mut recent = 0;
         let mut subjects: HashMap<String, String> = HashMap::new();
         for (lineno, content) in deleted {
@@ -4182,9 +4282,18 @@ pub fn __py_main() -> i64 {
             } else {
                 9999
             };
-            let mut author_foreign = !(pr_authors
-                .into_iter()
-                .any(|token| *token && author.contains(&*token)));
+            let mut author_foreign = !(pr_authors.iter().any(|token| {
+                __truthy(
+                    &({
+                        let __v = (*token).clone();
+                        if !(__v).is_empty() {
+                            serde_json::to_value(&(author.contains(&(*token)))).unwrap()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                )
+            }));
             if age_days <= BULK_DAYS {
                 recent += 1;
             }
@@ -4193,9 +4302,9 @@ pub fn __py_main() -> i64 {
                 if !subjects.contains_key(&sha) {
                     {
                         __xlate_install_exc_hook();
-                        let mut __try_ret_1: Option<i64> = None;
-                        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let mut __try_ret_5: Option<i64> = None;
+                        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 subjects.insert(
                                     sha,
@@ -4211,10 +4320,10 @@ pub fn __py_main() -> i64 {
                                 None
                             },
                         ));
-                        match __try_res_0 {
+                        match __try_res_4 {
                             Ok(__r) => {
                                 if __r.is_some() {
-                                    __try_ret_1 = __r;
+                                    __try_ret_5 = __r;
                                 } else {
                                 }
                             }
@@ -4222,32 +4331,32 @@ pub fn __py_main() -> i64 {
                                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                     let __exc = __exc.clone();
                                     if __xlate_exc_matches(&__exc, "RuntimeError") {
-                                        let __h_res_3 = std::panic::catch_unwind(
+                                        let __h_res_7 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                                 subjects.insert(sha, "".to_string());
                                                 None
                                             }),
                                         );
-                                        match __h_res_3 {
+                                        match __h_res_7 {
                                             Ok(__hr) => {
-                                                __try_ret_1 = __hr;
+                                                __try_ret_5 = __hr;
                                             }
                                             Err(__hp) => {
-                                                __try_pend_2 = Some(__hp);
+                                                __try_pend_6 = Some(__hp);
                                             }
                                         }
                                     } else {
-                                        __try_pend_2 = Some(__payload);
+                                        __try_pend_6 = Some(__payload);
                                     }
                                 } else {
-                                    __try_pend_2 = Some(__payload);
+                                    __try_pend_6 = Some(__payload);
                                 }
                             }
                         }
-                        if let Some(__p) = __try_pend_2 {
+                        if let Some(__p) = __try_pend_6 {
                             std::panic::resume_unwind(__p);
                         }
-                        if let Some(__v) = __try_ret_1 {
+                        if let Some(__v) = __try_ret_5 {
                             return __v;
                         }
                     }

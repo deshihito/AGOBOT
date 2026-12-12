@@ -2,9 +2,9 @@
  "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total": 618,
- "full": 544,
- "partial": 30,
+ "total": 635,
+ "full": 562,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_hanafuda_image.py:12:0",
@@ -241,24 +241,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hanafuda_image.py:180:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:182:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:191:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -441,6 +423,12 @@
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "tests/test_hanafuda_image.py:180:70",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_hanafuda_image.py:181:28",
    "node": "Call",
    "rule": "py-builtin-next",
@@ -451,6 +439,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:185:61",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

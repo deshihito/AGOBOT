@@ -2602,7 +2602,7 @@ pub fn _empty_state() -> Value {
             ),
             (
                 ("used").to_string(),
-                serde_json::to_value(&(vec![])).unwrap(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
             (("chain").to_string(), serde_json::to_value(&(0)).unwrap()),
             (("best").to_string(), serde_json::to_value(&(0)).unwrap()),
@@ -2657,7 +2657,7 @@ pub fn _normalize_state(raw: &Value) -> Value {
                         (__v.is_string())
                     })
                 })
-                .map(|word| __str_of(&*word))
+                .map(|word| __str_of(&(*word)))
                 .collect::<Vec<_>>()),
         )
         .unwrap();

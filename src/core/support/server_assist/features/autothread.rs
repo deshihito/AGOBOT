@@ -503,8 +503,8 @@ pub fn __data__seen() -> &'static OrderedDict {
     DATA.get_or_init(|| Vec::new())
 }
 
-pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
+pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Task>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Task>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 

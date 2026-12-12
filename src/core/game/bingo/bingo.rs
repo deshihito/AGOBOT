@@ -1021,7 +1021,7 @@ impl BingoCard {
                 (0..SIZE)
                     .collect::<Vec<i64>>()
                     .iter()
-                    .map(|c| (r, *c))
+                    .map(|c| (r, (*c)))
                     .collect::<Vec<_>>(),
             );
         }
@@ -1030,7 +1030,7 @@ impl BingoCard {
                 (0..SIZE)
                     .collect::<Vec<i64>>()
                     .iter()
-                    .map(|r| (*r, c))
+                    .map(|r| ((*r), c))
                     .collect::<Vec<_>>(),
             );
         }
@@ -1038,21 +1038,21 @@ impl BingoCard {
             (0..SIZE)
                 .collect::<Vec<i64>>()
                 .iter()
-                .map(|i| (*i, *i))
+                .map(|i| ((*i), (*i)))
                 .collect::<Vec<_>>(),
         );
         lines.push(
             (0..SIZE)
                 .collect::<Vec<i64>>()
                 .iter()
-                .map(|i| (*i, SIZE - 1 - *i))
+                .map(|i| ((*i), SIZE - 1 - (*i)))
                 .collect::<Vec<_>>(),
         );
         lines
     }
     pub fn has_bingo(&mut self) -> bool {
         self._lines().iter().any(|line| {
-            *line
+            (*line)
                 .chars()
                 .map(|__c| __c.to_string())
                 .all(|(r, c)| __xlate_index(&__xlate_index(&self.marked, r as i64), c as i64))
@@ -1063,7 +1063,7 @@ impl BingoCard {
             return false;
         }
         self._lines().iter().any(|line| {
-            *line
+            (*line)
                 .chars()
                 .map(|__c| __c.to_string())
                 .filter(|(r, c)| !(__xlate_index(&__xlate_index(&self.marked, r as i64), c as i64)))

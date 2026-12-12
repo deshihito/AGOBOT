@@ -1271,7 +1271,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             .push(point.clone());
     }
     if !(!(by_scale).is_empty()) {
-        return vec![];
+        return Vec::<(i64, Vec<String>, i64)>::new();
     }
     let mut top_scale = (by_scale)
         .keys()
@@ -1288,7 +1288,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
         .unwrap_or_else(|| {
             __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
         });
-    let mut groups: Vec<(i64, Vec<String>, i64)> = vec![];
+    let mut groups: Vec<(i64, Vec<String>, i64)> = Vec::<(i64, Vec<String>, i64)>::new();
     for scale in {
         let mut __v = by_scale.clone();
         __v.sort();
@@ -1301,7 +1301,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             .get(&scale)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale)))
             .clone();
-        let mut names: Vec<String> = vec![];
+        let mut names: Vec<String> = Vec::<String>::new();
         let mut seen: HashSet<String> = {
             let __src: HashSet<Value> = (std::collections::HashSet::new());
             __src

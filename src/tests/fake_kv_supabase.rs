@@ -156,7 +156,7 @@ impl _Query {
         __this.payload = ();
         __this.filters = vec![];
         __this.window = None;
-        __this.contains_filters = vec![];
+        __this.contains_filters = Vec::<serde_json::Value>::new();
         __this
     }
     pub fn select(&mut self, columns: String) -> _Query {
@@ -232,7 +232,7 @@ impl _Query {
                 .filter(|r| !(self._match(r)))
                 .map(|r| r)
                 .collect::<Vec<_>>();
-            return _Result::new(serde_json::to_value(&(vec![])).unwrap());
+            return _Result::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
         }
         __xlate_raise("AssertionError", format!("{}", self.op));
     }
@@ -288,7 +288,7 @@ impl FakeKVSupabase {
             .unwrap(),
         );
         __this.error = Some(error);
-        __this.calls = vec![];
+        __this.calls = Vec::<serde_json::Value>::new();
         __this.gate = None;
         __this.gate_used = true;
         __this.gate_ops = serde_json::to_value(&(())).unwrap();

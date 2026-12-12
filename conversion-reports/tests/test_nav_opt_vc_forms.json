@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_vc_forms.py",
  "from": "python",
  "to": "rust",
- "total": 289,
- "full": 260,
+ "total": 290,
+ "full": 261,
  "partial": 8,
  "unsupported": [
   {

@@ -1658,11 +1658,11 @@ impl AutoplayMixin {
         .iter()
         .filter(|m| {
             !({
-                let _ = &**m;
+                let _ = &(**m);
                 false
             })
         })
-        .map(|m| *m)
+        .map(|m| (*m).clone())
         .collect::<Vec<_>>();
         if !(!(members).is_empty()) {
             return false;
@@ -1684,7 +1684,7 @@ impl AutoplayMixin {
             .map(|m| {
                 ((*m).id, {
                     let __v = ({
-                        let _ = &*m;
+                        let _ = &(*m);
                         ()
                     })
                     .clone();
@@ -1696,7 +1696,7 @@ impl AutoplayMixin {
                     } else {
                         {
                             let __v = ({
-                                let _ = &*m;
+                                let _ = &(*m);
                                 ""
                             })
                             .clone();

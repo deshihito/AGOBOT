@@ -2530,7 +2530,7 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     if embed.is_none() {
         return "(表示内容がありません)".to_string();
     }
-    let mut parts: Vec<String> = vec![];
+    let mut parts: Vec<String> = Vec::<String>::new();
     if (embed.clone().unwrap().title)
         .as_ref()
         .is_some_and(|__x| !__x.is_empty())
@@ -2613,7 +2613,7 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
     if embed.is_none() {
         return { None };
     }
-    let mut urls: Vec<String> = vec![];
+    let mut urls: Vec<String> = Vec::<String>::new();
     for holder in {
         let __t = ((
             getattr(embed.clone().unwrap(), "image", ()),
@@ -2657,7 +2657,7 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
 
 pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     let mut explicit: HashMap<i64, Vec<__XlateUiItem>> = HashMap::new();
-    let mut auto: Vec<__XlateUiItem> = vec![];
+    let mut auto: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
     for item in items {
         let mut row = getattr(item, "row", ());
         if row.is_none() {
@@ -2681,16 +2681,16 @@ pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     .iter()
     .map(|r| {
         explicit
-            .get(&*r)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *r)))
+            .get(&(*r))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r))))
             .clone()
     })
     .collect::<Vec<_>>();
     if !(auto).is_empty() {
         groups.push(auto.clone());
     }
-    let mut rows: Vec<Vec<__XlateUiItem>> = vec![];
-    let mut buffer: Vec<__XlateUiItem> = vec![];
+    let mut rows: Vec<Vec<__XlateUiItem>> = Vec::<Vec<__XlateUiItem>>::new();
+    let mut buffer: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
     for group in groups {
         for item in group {
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {

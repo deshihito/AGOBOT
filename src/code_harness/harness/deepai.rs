@@ -772,8 +772,17 @@ impl DeepAIClient {
         __this
     }
     // UNIMPLEMENTED: return type of `_load_surrogate_helper` cannot be determined uniquely from its return statements (code-harness/harness/deepai.py:82:4)
-    pub fn _apply_auth<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_apply_auth` has unannotated parameter `req`")
+    pub fn _apply_auth(&mut self, req: Request) {
+        if (self._api_key).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            req.add_header("Api-Key", self._api_key);
+            return;
+        }
+        if self._surrogate_helper.is_some() {
+            self._surrogate_helper
+                .add_surrogate_to_request(req, "custom.deepai-code");
+            return;
+        }
+        __xlate_raise("DeepAIError|RuntimeError|Exception", format!("{}", "no DeepAI credential: set DEEPAI_API_KEY or run inside Muse with the custom.deepai-code connector registered"));
     }
     pub fn _call<__T0, __T1, __T2, __T3>(
         &mut self,

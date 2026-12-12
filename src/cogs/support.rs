@@ -883,25 +883,15 @@ pub use crate::core::support::ticket::cog::build_transcript;
 pub use crate::core::support::ticket::cog::format_ticket_types;
 pub use crate::core::support::ticket::cog::get_ticket_settings;
 pub use crate::core::support::ticket::cog::parse_ticket_types;
-pub use crate::core::support::ticket::cog::TicketAdvancedButton;
-pub use crate::core::support::ticket::cog::TicketAdvancedSettingsView;
-pub use crate::core::support::ticket::cog::TicketAssignView;
-pub use crate::core::support::ticket::cog::TicketCategorySelect;
-pub use crate::core::support::ticket::cog::TicketChannelSelect;
 pub use crate::core::support::ticket::cog::TicketCog;
-pub use crate::core::support::ticket::cog::TicketIdsModal;
-pub use crate::core::support::ticket::cog::TicketModeSelect;
 pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
-pub use crate::core::support::ticket::cog::TicketSettingsView;
-pub use crate::core::support::ticket::cog::TicketTranscriptChannelSelect;
-pub use crate::core::support::ticket::cog::TicketTypesModal;
-pub use crate::core::support::ticket::cog::TicketViewerRoleSelect;
 pub use crate::core::support::ticket::cog::MAX_TICKET_TYPES;
 pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
 pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
 pub use crate::core::support::ticket::cog::TICKET_SECTION;
 pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
+// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;

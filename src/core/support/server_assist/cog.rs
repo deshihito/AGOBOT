@@ -707,7 +707,7 @@ impl ServerAssistCog {
         __this.by_key = __this
             .features
             .iter()
-            .map(|feature| ((*feature).key, *feature))
+            .map(|feature| (((*feature).key).clone(), (*feature)))
             .collect::<std::collections::HashMap<_, _>>();
         __this.modules = serde_json::Value::Object(vec![].into_iter().collect());
         __this._feature_tasks = {
@@ -907,8 +907,12 @@ impl ServerAssistCog {
     // UNIMPLEMENTED: function `on_message_delete` has unannotated parameter(s): message (core/support/server_assist/cog.py:240:4)
     // UNIMPLEMENTED: function `on_guild_role_create` has unannotated parameter(s): role (core/support/server_assist/cog.py:244:4)
     // UNIMPLEMENTED: function `on_guild_role_delete` has unannotated parameter(s): role (core/support/server_assist/cog.py:248:4)
-    // UNIMPLEMENTED: function `on_guild_channel_create` has unannotated parameter(s): channel (core/support/server_assist/cog.py:252:4)
-    // UNIMPLEMENTED: function `on_guild_channel_delete` has unannotated parameter(s): channel (core/support/server_assist/cog.py:256:4)
+    pub async fn on_guild_channel_create(&self, channel: GuildChannel) {
+        (self._dispatch("on_guild_channel_create".to_string(), vec![channel])).await;
+    }
+    pub async fn on_guild_channel_delete(&self, channel: GuildChannel) {
+        (self._dispatch("on_guild_channel_delete".to_string(), vec![channel])).await;
+    }
     // UNIMPLEMENTED: function `on_invite_create` has unannotated parameter(s): invite (core/support/server_assist/cog.py:260:4)
     // UNIMPLEMENTED: function `on_invite_delete` has unannotated parameter(s): invite (core/support/server_assist/cog.py:264:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/support/server_assist/cog.py:268:4)
