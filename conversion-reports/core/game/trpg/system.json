@@ -28,7 +28,7 @@
    "src": "core/game/trpg/system.py:114:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `create_character` has unannotated parameter(s): pack, interest_skills"
+   "reason": "function `create_character` has unannotated parameter(s): pack"
   },
   {
    "src": "core/game/trpg/system.py:155:0",

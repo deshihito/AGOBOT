@@ -1279,6 +1279,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2562,7 +2621,7 @@ impl FakeMember {
         __this.display_name = "あおい".to_string();
         __this.name = "aoi".to_string();
         __this.roles = vec![];
-        __this.add_roles = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.add_roles = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2609,16 +2668,14 @@ impl FakeGuild {
         __this.name = "テストサーバー".to_string();
         __this.me = __XlateNamespace::new(vec![(
             "top_role".to_string(),
-            serde_json::json!(FakeRole::new(999, "AGOBOT", 999, false)),
+            serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, false))).unwrap(),
         )]);
         __this.role = FakeRole::new(50, "Lv5", 10, false);
         __this.high_role = FakeRole::new(60, "Lv10", 20, false);
         __this.too_high = FakeRole::new(70, "上すぎ", 1000, false);
-        __this.roles = Some(serde_json::json!(vec![
-            __this.role,
-            __this.high_role,
-            __this.too_high
-        ]));
+        __this.roles = Some(
+            serde_json::to_value(&(vec![__this.role, __this.high_role, __this.too_high])).unwrap(),
+        );
         __this
     }
     pub fn get_role<__T0>(&mut self, __arg0: __T0) {
@@ -2716,36 +2773,48 @@ impl LevelingGeneralIntegrationTest {
     pub async fn test_general_on_message_notifies_rewards(&mut self) {
         // project import `core.general` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_server_assist_leveling.py:178:8)
-        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("get".to_string(), serde_json::json!(|_guild_id, _section| serde_json::json!({  })))]);
+        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("get".to_string(), serde_json::to_value(&(|_guild_id, _section| serde_json::Value::Object(vec![].into_iter().collect()))).unwrap())]);
         let mut cog = GeneralCog(__XlateNamespace::new(vec![(
             "user".to_string(),
-            serde_json::json!(()),
+            serde_json::to_value(&(())).unwrap(),
         )]));
         cog._notify_level_rewards = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         cog._spawn = |coro| coro.close();
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("bot".to_string(), serde_json::json!(false)),
-                    ("id".to_string(), serde_json::json!(1))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                        ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                    ])),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(1)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "channel".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(10)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("content".to_string(), serde_json::json!("hello")),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("hello")).unwrap(),
+            ),
         ]);
         let mut user = HashMap::from([("chat_exp".to_string(), 0), ("vc_exp".to_string(), 0)]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_server_assist_leveling.py:194:8)
@@ -2756,15 +2825,20 @@ impl LevelingGeneralIntegrationTest {
         let mut handler = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut assist = __XlateNamespace::new(vec![(
             "handle_level_rewards".to_string(),
-            serde_json::json!(handler),
+            serde_json::to_value(&(handler)).unwrap(),
         )]);
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "ServerAssistCog" {
-                assist
-            } else {
-                ()
-            }),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "ServerAssistCog" {
+                        assist
+                    } else {
+                        ()
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut cog = GeneralCog(bot);
         let (mut guild, mut member) = (FakeGuild::new(), FakeMember::new(1));
@@ -2777,7 +2851,7 @@ impl LevelingGeneralIntegrationTest {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_server_assist_leveling.py:218:8)
         let mut cog = GeneralCog(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|_name| ()),
+            serde_json::to_value(&(|_name| ())).unwrap(),
         )]));
         (cog._notify_level_rewards(FakeGuild::new(), FakeMember::new(1), 1, 2)).await;
     }

@@ -2,9 +2,9 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 858,
- "full": 655,
- "partial": 88,
+ "total": 874,
+ "full": 676,
+ "partial": 90,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -173,12 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:173:41",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:174:75",
@@ -625,18 +619,6 @@
    "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "tests/test_all_commands.py:534:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:534:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "tests/test_all_commands.py:535:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -644,30 +626,6 @@
   },
   {
    "src": "tests/test_all_commands.py:536:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_all_commands.py:537:62",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:537:62",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:538:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_all_commands.py:539:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1077,6 +1035,24 @@
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "tests/test_all_commands.py:538:32",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:539:32",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:539:56",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_all_commands.py:542:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -1135,36 +1111,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "tests/test_all_commands.py:59:13",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:64:13",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:65:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:68:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:69:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

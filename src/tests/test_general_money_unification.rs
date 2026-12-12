@@ -10,6 +10,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -112,15 +114,6 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
-}
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1205,6 +1198,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2479,9 +2531,10 @@ pub use crate::core::general::panel::general_panel_genres;
 pub async fn _drain_background_records() {
     let mut tasks = action_usage
         ._background_tasks
-        .into_iter()
+        .iter()
+        .cloned()
         .collect::<Vec<_>>();
-    if tasks {
+    if !(tasks).is_empty() {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
 }
@@ -2544,28 +2597,28 @@ impl MoneyGenreDisplayTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(__xlate_index(&genres, 0 as i64).to_string()),
-            __XlatePyVal::Str("money".to_string()),
+            __XlatePyVal::Str((__xlate_index(&genres, 0 as i64)).to_string()),
+            __XlatePyVal::Str(("money").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("trade_craft".to_string()),
+            __XlatePyVal::Str(("trade_craft").to_string()),
             __XlatePyVal::List(
-                genres
+                (genres)
                     .iter()
-                    .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("play".to_string()),
+            __XlatePyVal::Str(("play").to_string()),
             __XlatePyVal::List(
-                genres
+                (genres)
                     .iter()
-                    .map(|__pyv_3| __XlatePyVal::Str(__pyv_3.to_string()))
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2573,35 +2626,33 @@ impl MoneyGenreDisplayTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                genres
+                (genres
                     .iter()
                     .map(|g| {
-                        __xlate_str_index(
-                            &GENERAL_GENRES
-                                .iter()
-                                .find(|(__k, _)| *__k == *g)
-                                .map(|(_, __v)| *__v)
-                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *g))),
-                            0 as i64,
-                        )
+                        (GENERAL_GENRES
+                            .iter()
+                            .find(|(__k, _)| *__k == *g)
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *g))))
+                        .0
                     })
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_5| __XlatePyVal::Str(__pyv_5.to_string()))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                .collect(),
             ),
             __XlatePyVal::List(vec![
-                __XlatePyVal::Str("マネー".to_string()),
-                __XlatePyVal::Str("ランキング".to_string()),
-                __XlatePyVal::Str("boardNotify RTA".to_string()),
-                __XlatePyVal::Str("EXP・レベル".to_string()),
-                __XlatePyVal::Str("fujo status".to_string()),
-                __XlatePyVal::Str("栽培".to_string()),
-                __XlatePyVal::Str("占い".to_string()),
-                __XlatePyVal::Str("ユーティリティ".to_string()),
-                __XlatePyVal::Str("設定・AI".to_string()),
-                __XlatePyVal::Str("ZetaModoki".to_string()),
-                __XlatePyVal::Str("画像作成".to_string()),
+                __XlatePyVal::Str(("マネー").to_string()),
+                __XlatePyVal::Str(("ランキング").to_string()),
+                __XlatePyVal::Str(("boardNotify RTA").to_string()),
+                __XlatePyVal::Str(("EXP・レベル").to_string()),
+                __XlatePyVal::Str(("fujo status").to_string()),
+                __XlatePyVal::Str(("栽培").to_string()),
+                __XlatePyVal::Str(("占い").to_string()),
+                __XlatePyVal::Str(("ユーティリティ").to_string()),
+                __XlatePyVal::Str(("設定・AI").to_string()),
+                __XlatePyVal::Str(("ZetaModoki").to_string()),
+                __XlatePyVal::Str(("画像作成").to_string()),
             ]),
             self.__base.long_message,
             None,
@@ -2663,7 +2714,10 @@ impl MoneyGenreDisplayTest {
         );
     }
     pub fn test_old_economy_genres_open_as_money(&mut self) {
-        for old in ("trade_craft", "play").into_iter() {
+        for old in {
+            let __t = (("trade_craft", "play"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut panel = GeneralPanel(());
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut select = _action_select(panel);
@@ -2678,8 +2732,7 @@ impl MoneyGenreDisplayTest {
                     .find(|(__k, _)| *__k == "money")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "money"))))
-                .chars()
-                .count() as i64) as i128,
+                .len() as i64) as i128,
             ),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
@@ -2692,8 +2745,7 @@ impl MoneyGenreDisplayTest {
                     .find(|(__k, _)| *__k == "trade_craft")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "trade_craft"))))
-                .chars()
-                .count() as i64) as i128,
+                .len() as i64) as i128,
             ),
             __XlatePyVal::Int((15) as i128),
             self.__base.long_message,
@@ -2706,8 +2758,7 @@ impl MoneyGenreDisplayTest {
                     .find(|(__k, _)| *__k == "play")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "play"))))
-                .chars()
-                .count() as i64) as i128,
+                .len() as i64) as i128,
             ),
             __XlatePyVal::Int((11) as i128),
             self.__base.long_message,
@@ -2775,22 +2826,22 @@ impl ShortcutModeCatalogTest {
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("trade_craft".to_string()),
+            __XlatePyVal::Str(("trade_craft").to_string()),
             __XlatePyVal::List(
-                general_panel_genres(true)
+                (general_panel_genres(true))
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str(__pyv_9.to_string()))
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("play".to_string()),
+            __XlatePyVal::Str(("play").to_string()),
             __XlatePyVal::List(
-                general_panel_genres(true)
+                (general_panel_genres(true))
                     .iter()
-                    .map(|__pyv_11| __XlatePyVal::Str(__pyv_11.to_string()))
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2895,11 +2946,11 @@ impl MoneyCategoryDispatchTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `panel_cog`")
     }
     pub fn _interaction(&mut self) -> __XlateNamespace {
-        __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(123)), ("guild".to_string(), serde_json::json!(())), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(456))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))])
+        __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())])
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (panel_cog, cog, calls) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, cog, panel_cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -2999,24 +3050,42 @@ impl ShowPanelCategoryTest {
     pub fn _panel_cog<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_panel_cog` has unannotated parameter `tmp`")
     }
-    // UNIMPLEMENTED: return type of `_interaction` cannot be determined uniquely from its return statements (tests/test_general_money_unification.py:197:4)
+    pub fn _interaction(&mut self) -> __XlateNamespace {
+        let mut response = __XlateNamespace::new(vec![
+            ("sent".to_string(), serde_json::to_value(&(vec![])).unwrap()),
+            (
+                "deferred".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+        ]);
+        async fn send_message(args: Vec<Value>, kwargs: HashMap<String, Value>) {
+            response.get_attr("sent").push((args, kwargs));
+        }
+        async fn original_response() -> __XlateNamespace {
+            __XlateNamespace::new(vec![])
+        }
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(send_message)).unwrap()), ("original_response".to_string(), serde_json::to_value(&(original_response)).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        interaction.set_attr("response_sent", response.get_attr("sent"));
+        interaction
+    }
     pub fn _sent_panel<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_sent_panel` has unannotated parameter `interaction`")
     }
     pub async fn test_show_panel_opens_at_given_category(&mut self) {
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
         let mut cog = self._panel_cog(tmp);
-        for (category, label) in
-            (("market", "買う"), ("play", "スロット"), ("more", "送金")).into_iter()
-        {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, interaction, panel) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+        for (category, label) in {
+            let __t = ((("market", "買う"), ("play", "スロット"), ("more", "送金")));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, panel, interaction) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
         }
-        __td_12.exit();
+        __td_14.exit();
     }
     pub async fn test_show_panel_defaults_to_home(&mut self) {
-        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_13.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
         (cog.show_panel(interaction)).await;
@@ -3028,7 +3097,7 @@ impl ShowPanelCategoryTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_13.exit();
+        __td_15.exit();
     }
 }
 

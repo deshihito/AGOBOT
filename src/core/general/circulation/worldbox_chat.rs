@@ -11,6 +11,237 @@
 //! だけ古く残ったエントリは「投稿済みか不明」なので再送せず破棄する
 //! （安全側。チャット1行の欠落より二重投稿の害が大きい）。
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -327,14 +558,195 @@ pub fn _now_ms() -> i64 {
         * 1000.0 as i64)
 }
 
-// UNIMPLEMENTED: function `parse_outbox_entry` has unannotated parameter(s): raw (core/general/circulation/worldbox_chat.py:47:0)
+pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
+    if (raw.is_string()) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Option<Value>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<Value>> {
+                    raw = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+                    None
+                },
+            ));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    return Some(None);
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+    }
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut entry_id = __get(&raw, "id");
+    let mut channel_id = __get(&raw, "channelId");
+    let mut name = __get(&raw, "name");
+    let mut text = __get(&raw, "text");
+    let mut at = __get(&raw, "at");
+    if !(entry_id.is_string()) || !(__truthy(&entry_id)) {
+        return None;
+    }
+    if !(channel_id.is_string()) || !((__data__CHANNEL_ID_RE().match_(&channel_id)).is_some()) {
+        return None;
+    }
+    if !(name.is_string()) || !(text.is_string()) || !(__truthy(&text)) {
+        return None;
+    }
+    if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
+        return None;
+    }
+    let mut status = __get(&raw, "status");
+    if !((), "pending", "sending").contains(&status) {
+        return None;
+    }
+    let mut kind = if __get(&raw, "kind").as_str() == Some("event") {
+        "event"
+    } else {
+        "chat"
+    };
+    let mut max_len = if kind == "event" {
+        TEXT_MAX_EVENT
+    } else {
+        TEXT_MAX_CHAT
+    };
+    let mut claim = __get(&raw, "claim");
+    Some(serde_json::Value::Object(
+        vec![
+            (("id").to_string(), (entry_id).clone()),
+            (("channelId").to_string(), (channel_id).clone()),
+            (
+                ("name").to_string(),
+                (__xlate_slice_value(&name, None, Some(24 as i64), None)).clone(),
+            ),
+            (
+                ("text").to_string(),
+                (__xlate_slice_value(&text, None, Some(max_len as i64), None)).clone(),
+            ),
+            (
+                ("at").to_string(),
+                serde_json::to_value(&(at as f64)).unwrap(),
+            ),
+            (("kind").to_string(), serde_json::to_value(&(kind)).unwrap()),
+            (
+                ("status").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (status).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            "pending"
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("claim").to_string(),
+                serde_json::to_value(&(if (claim.is_object()) { claim } else { () })).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+}
 
-// UNIMPLEMENTED: function `claim_is_fresh` has unannotated parameter(s): claim (core/general/circulation/worldbox_chat.py:91:0)
+pub fn claim_is_fresh(claim: &Value, now_seconds: f64) -> bool {
+    if !(claim.is_object()) {
+        return false;
+    }
+    let mut at = __get(&claim, "at");
+    if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
+        return false;
+    }
+    now_seconds * 1000.0 - (at as f64) < CLAIM_STALE_SECONDS * 1000.0
+}
 
-// UNIMPLEMENTED: function `is_stale_sending_claim` has unannotated parameter(s): raw (core/general/circulation/worldbox_chat.py:101:0)
+pub fn is_stale_sending_claim(raw: &Value, now_seconds: f64) -> bool {
+    let mut entry = parse_outbox_entry(raw);
+    if entry.is_none() || entry.get("status") != "sending" {
+        return false;
+    }
+    !(claim_is_fresh(entry.get("claim"), now_seconds))
+}
 
-// UNIMPLEMENTED: function `select_pending` has unannotated parameter(s): records (core/general/circulation/worldbox_chat.py:109:0)
+pub fn select_pending(
+    records: &Value,
+    now_seconds: f64,
+    limit: i64,
+) -> Vec<(String, Option<Value>)> {
+    let mut chosen: Vec<(String, Option<Value>)> = vec![];
+    for (key, raw) in records.as_object().unwrap().iter() {
+        let mut entry = parse_outbox_entry(raw);
+        if entry.is_none() {
+            chosen.push((key, ()));
+            continue;
+        }
+        if entry.get("status") == "sending" {
+            if claim_is_fresh(entry.get("claim"), now_seconds) {
+                continue;
+            }
+            chosen.push((key, ()));
+            continue;
+        }
+        if now_seconds - __truediv((entry["at"] as f64), 1000.0) > __data_ENTRY_MAX_AGE_SECONDS() {
+            chosen.push((key, ()));
+            continue;
+        }
+        chosen.push((key, entry));
+    }
+    chosen.sort_by_cached_key(|kv| {
+        if ((*kv).1).is_some() {
+            (*kv).1["at"]
+        } else {
+            0.0
+        }
+    });
+    __xlate_slice_vec(&chosen, None, Some(limit as i64), None)
+        .iter()
+        .filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            Some((k, v))
+        })
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: class WorldBoxChatWorker: field `_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_chat.py:138:0)
+// UNIMPLEMENTED: class WorldBoxChatWorker: field `_channel_sender` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_chat.py:138:0)
 
 fn main() {}

@@ -88,7 +88,7 @@
    "src": "core/vc/voicechanger/session.py:92:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_send_status` has unannotated parameter(s): session"
+   "reason": "return type of `_send_status` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/vc/voicechanger/session.py:103:4",

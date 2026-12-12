@@ -209,6 +209,22 @@ pub const ROLE_GUIDE_BASE_URL: &str = "https://agobot.app/jinrou/roles";
 
 pub const ROLE_URL_USE_SLUG: bool = true;
 
+pub fn __data_WOLF_SIDE() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "人狼".to_string(),
+            "デカ狼".to_string(),
+            "狂人".to_string(),
+            "狂信者".to_string(),
+            "ヤンデレ".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub const WIN_OVERRIDES: &[(&str, &str)] = &[
     (
         "ハゲ",
@@ -331,7 +347,7 @@ pub fn win_condition(role: String) -> String {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role)))
             .to_string();
     }
-    if WOLF_SIDE.contains(&role) {
+    if __data_WOLF_SIDE().contains(&role) {
         return "人狼の数が村人と同じ以上になれば、人狼陣営の勝ちです。".to_string();
     }
     if team_of(role).as_str() == "第三者陣営" {
@@ -404,28 +420,4 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
 
 // UNIMPLEMENTED: class PhaseHelpButton: inheritance from discord.ui.Button is not supported in v1 (core/game/jinrou/jinrou_guide.py:140:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut WOLF_SIDE = std::collections::HashSet::from([
-            "人狼".to_string(),
-            "デカ狼".to_string(),
-            "狂人".to_string(),
-            "狂信者".to_string(),
-            "ヤンデレ".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

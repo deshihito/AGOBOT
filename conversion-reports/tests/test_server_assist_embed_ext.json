@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_embed_ext.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 118,
+ "total": 159,
+ "full": 144,
  "partial": 10,
  "unsupported": [
   {
@@ -11,48 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:21:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_extra_lines` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:28:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:29:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:31:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:32:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:36:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_extra_lines` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:47:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_embed_from_spec` has no rule"
   },
   {
    "src": "tests/test_server_assist_embed_ext.py:48:8",
@@ -71,18 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:56:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_embed_from_spec` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:61:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_embed_from_spec` has no rule"
   },
   {
    "src": "tests/test_server_assist_embed_ext.py:64:0",

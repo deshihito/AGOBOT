@@ -1,5 +1,17 @@
 //! !ai  のチャットモデルを呼び出す機能。バグが多すぎてつかれたんだよー(ちいかわ)
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +106,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
@@ -212,6 +233,129 @@ impl __XlateLogger {
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
     }
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -451,9 +595,85 @@ pub fn __data__JUDGE_POSITIVE_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"必要"))
 }
 
-// UNIMPLEMENTED: function _first_json_object: return type annotation has no Rust equivalent in v1 (core/general/ai/cog.py:78:0)
+pub fn _first_json_object(text: String) -> Option<Value> {
+    let mut start = __xlate_str_find(&text, &"{");
+    while start >= 0 {
+        let mut depth = 0;
+        let mut in_string = false;
+        let mut escaped = false;
+        let mut end = -1;
+        for index in start..((text).chars().count() as i64) {
+            let mut char = __xlate_str_index(&text, index as i64);
+            if in_string {
+                if escaped {
+                    escaped = false;
+                } else if char.as_str() == "\\" {
+                    escaped = true;
+                } else if char.as_str() == "\"" {
+                    in_string = false;
+                }
+                continue;
+            }
+            if char.as_str() == "\"" {
+                in_string = true;
+            } else if char.as_str() == "{" {
+                depth += 1;
+            } else if char.as_str() == "}" {
+                depth -= 1;
+                if depth == 0 {
+                    end = index;
+                    break;
+                }
+            }
+        }
+        if end < 0 {
+            return None;
+        }
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/cog.py:112:8)
+        return Some(
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                data
+            } else {
+                ()
+            },
+        );
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `_as_bool` has unannotated parameter(s): value (core/general/ai/cog.py:121:0)
+pub fn _as_bool(value: &Value) -> Option<bool> {
+    if (value.is_boolean()) {
+        return Some(value);
+    }
+    if (value.is_string()) {
+        let mut lowered = value.strip().lower();
+        if std::collections::HashSet::from([
+            "true".to_string(),
+            "yes".to_string(),
+            "on".to_string(),
+            "1".to_string(),
+        ])
+        .contains(&lowered)
+        {
+            return Some(true);
+        }
+        if std::collections::HashSet::from([
+            "false".to_string(),
+            "no".to_string(),
+            "off".to_string(),
+            "0".to_string(),
+        ])
+        .contains(&lowered)
+        {
+            return Some(false);
+        }
+        return None;
+    }
+    if ((value.is_i64() || value.is_u64()) || value.is_f64()) {
+        return Some(__truthy(&value));
+    }
+    None
+}
 
 pub fn _parse_history_decision(text: String) -> i64 {
     let mut raw = {

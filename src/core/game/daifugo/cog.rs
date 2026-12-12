@@ -1076,8 +1076,8 @@ impl DaifugoGame {
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.hands = Some(serde_json::json!({}));
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.hands = Some(serde_json::Value::Object(vec![].into_iter().collect()));
         __this.finished = vec![];
         __this.phase = "recruit".to_string();
         __this.turn = None;
@@ -1090,7 +1090,7 @@ impl DaifugoGame {
         __this.eight_cut = false;
         __this.rule_eight_cut = true;
         __this.rule_spade3 = false;
-        __this.human_pass_streak = serde_json::json!({});
+        __this.human_pass_streak = serde_json::Value::Object(vec![].into_iter().collect());
         __this.auto_ended = false;
         __this
     }
@@ -1136,20 +1136,41 @@ impl DaifugoGame {
             return;
         }
         if !(humans.into_iter().all(|u| {
-            __get_or(&self.human_pass_streak, *u, serde_json::json!(0))
-                >= DaifugoGame::AUTO_END_HUMAN_PASSES
+            __get_or(
+                &self.human_pass_streak,
+                *u,
+                serde_json::to_value(&(0)).unwrap(),
+            ) >= DaifugoGame::AUTO_END_HUMAN_PASSES
         })) {
             return;
         }
-        let mut order = self
-            .players
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>();
+        let mut order = {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
         let mut rest = {
             let mut __v = active.clone();
-            let __kf = |u| (((self.hands.get(u, vec![])).len() as i64), order.index(u));
+            let __kf = |u| {
+                (((self.hands.get(u, vec![])).len() as i64), {
+                    let __v = u;
+                    match order.iter().position(|__x| __x == &__v) {
+                        Some(__p) => __p as i64,
+                        None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                    }
+                })
+            };
             __v.sort_by(|__a, __b| {
                 __kf(__a)
                     .partial_cmp(&__kf(__b))

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 279,
- "full": 208,
+ "full": 209,
  "partial": 25,
  "unsupported": [
   {
@@ -185,12 +185,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_optout.py:137:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.commentgacha.cog` has unresolved symbol(s): _eligible"
   },
   {
    "src": "tests/test_optout.py:143:8",

@@ -2,9 +2,9 @@
  "source": "tests/test_chess_ai.py",
  "from": "python",
  "to": "rust",
- "total": 769,
- "full": 621,
- "partial": 24,
+ "total": 810,
+ "full": 663,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_chess_ai.py:3:0",
@@ -46,7 +46,7 @@
    "src": "tests/test_chess_ai.py:21:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope"
   },
   {
    "src": "tests/test_chess_ai.py:29:16",
@@ -241,12 +241,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:80:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `board` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_chess_ai.py:90:16",
    "node": "Call",
    "rule": null,
@@ -295,12 +289,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:101:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_chess_ai.py:102:16",
    "node": "Call",
    "rule": null,
@@ -317,18 +305,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_chess_ai.py:108:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_chess_ai.py:109:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_chess_ai.py:110:8",
@@ -485,12 +461,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_chess_ai.py:169:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `queen_board` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_chess_ai.py:177:0",
@@ -801,6 +771,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_chess_ai.py:80:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `board` inferred as `Vec<Vec<String>>`"
+  },
+  {
    "src": "tests/test_chess_ai.py:117:17",
    "node": "SetLit",
    "rule": "py-set",
@@ -823,6 +799,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_chess_ai.py:169:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `queen_board` inferred as `Vec<Vec<String>>`"
   },
   {
    "src": "tests/test_chess_ai.py:186:17",

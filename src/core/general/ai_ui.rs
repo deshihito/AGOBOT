@@ -1,5 +1,28 @@
 //! AI 既定値・推論設定の UI。元 cogs/general.py から分割。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +117,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -1769,7 +1884,182 @@ pub use crate::core::general::common::*;
 
 pub const MODEL_PAGE_SIZE: i64 = 25;
 
-// UNIMPLEMENTED: class AIDefaultSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/ai_ui.py:10:0)
+#[derive(Clone)]
+pub struct AIDefaultSelect {
+    pub __base: __XlateSelect,
+    pub user_id: i64,
+    pub model_ids: HashSet<String>,
+    pub page: i64,
+}
+impl AIDefaultSelect {
+    pub fn new(user_id: i64, models: Vec<Value>, page: i64) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            user_id: 0i64,
+            model_ids: std::collections::HashSet::new(),
+            page: 0i64,
+        };
+        __this.user_id = user_id;
+        __this.model_ids = models
+            .iter()
+            .filter(|model| __truthy(&__get(&**model, "id")))
+            .map(|model| __str_of(&__get(&*model, "id")))
+            .collect::<std::collections::HashSet<_>>();
+        __this.page = page;
+        let mut current = {
+            let __v = (crate::core::general::ai::ai_preferences::get_model(user_id)).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                crate::core::general::ai::ai_deepai_code::default_prefixed_model()
+            }
+        };
+        let mut start = page * MODEL_PAGE_SIZE;
+        let mut page_models = __xlate_slice_vec(
+            &models,
+            Some(start as i64),
+            Some(start + MODEL_PAGE_SIZE as i64),
+            None,
+        );
+        let mut options = vec![];
+        for model in page_models {
+            let mut model_id = __str_of(
+                &(model)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone(),
+            );
+            let mut label = format!("{}", {
+                let __v = (__get(&model, "name")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    model_id
+                }
+            });
+            if __truthy(&__get(&model, "requires_training_optin")) {
+                label.push_str("（同意が必要）");
+            }
+            options.push(__XlateSelectOption::new(
+                __xlate_slice_str(&label, None, Some(100 as i64), None),
+                model_id,
+                None,
+                None,
+                model_id == current,
+            ));
+        }
+        if !(!(options).is_empty()) {
+            let mut default_model =
+                crate::core::general::ai::ai_deepai_code::default_prefixed_model();
+            options = vec![__XlateSelectOption::new(
+                default_model,
+                default_model,
+                None,
+                None,
+                false,
+            )];
+        }
+        __this.__base =
+            todo!("UNIMPLEMENTED: discord.ui.Select keyword 'options' type is not provable");
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/ai_ui.py:32:4)
+}
 
 #[derive(Clone)]
 pub struct AIDefaultPageButton {
@@ -1788,10 +2078,10 @@ impl AIDefaultPageButton {
             "次のページ"
         };
         __this.__base = {
-            let __ui_0 = Some(label.to_string());
-            let __ui_1 = 2i64;
-            let __ui_2 = Some(1);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_1 = Some(label.to_string());
+            let __ui_2 = 2i64;
+            let __ui_3 = Some(1);
+            __XlateButton::new(__ui_2, __ui_1, false, None, None, None, __ui_3, None, None)
         };
         __this
     }
@@ -1874,8 +2164,8 @@ impl ReasoningView {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_3 = Some(300 as f64);
-            __XlateView::new(__ui_3)
+            let __ui_4 = Some(300 as f64);
+            __XlateView::new(__ui_4)
         };
         // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/ai_ui.py:196:8)
         // UNIMPLEMENTED: assignment to discord UI .model_id attribute is unsupported (core/general/ai_ui.py:196:8)

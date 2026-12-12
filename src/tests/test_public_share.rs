@@ -5,6 +5,10 @@
 //! - EXPステータスは本人だけが操作でき、「公開で出す」で公開できる
 //! - 公開化した EXPランキングの「更新」は誰が押しても同じ公開データを再表示する
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1036,6 +1040,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2393,8 +2456,11 @@ impl PublicShareViewTest {
             None,
         );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_share_supports_callable_factory(&mut self) {
@@ -2475,18 +2541,21 @@ impl RatingShareWiringTest {
     pub async fn test_rating_response_is_public_with_share_view(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_public_share.py:71:8)
         let mut embed = __XlateEmbed::new(Some("レート".to_string()), None, None, None, None);
-        let mut jinrou_cog = __XlateNamespace::new(vec![("rating_embed".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut jinrou_cog = __XlateNamespace::new(vec![("rating_embed".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = __XlateNamespace::new(vec![(
             "bot".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "get_cog".to_string(),
-                serde_json::json!(|_name| jinrou_cog)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "get_cog".to_string(),
+                    serde_json::to_value(&(|_name| jinrou_cog)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut view = GameDetailView(cog, "jinrou");
         let (mut interaction, mut sent, mut _channel_sent) = fake_interaction(456, true);
         // UNIMPLEMENTED: function `followup_send` has unannotated parameter(s): content (tests/test_public_share.py:79:8)
-        interaction.followup.send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        interaction.get_attr("followup").send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut button = view
             .children
             .into_iter()
@@ -2496,8 +2565,19 @@ impl RatingShareWiringTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (button.callback(interaction)).await;
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_is_instance(
+            __xlate_py_from_json((__get(&sent, "view"))),
+            &["PublicShareView"],
+            false,
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
 }
@@ -2613,8 +2693,11 @@ impl ExpStatusShareTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2695,8 +2778,15 @@ impl PublicRankingRefreshTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (button.callback(interaction)).await;
-        interaction.response.edit_message.assert_awaited_once();
-        let mut kwargs = interaction.response.edit_message.call_args.kwargs;
+        interaction
+            .get_attr("response")
+            .edit_message
+            .assert_awaited_once();
+        let mut kwargs = interaction
+            .get_attr("response")
+            .edit_message
+            .call_args
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

@@ -1322,6 +1322,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2577,7 +2636,33 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_exp_save.py:19:0)
 
-// UNIMPLEMENTED: return type of `_user` cannot be determined uniquely from its return statements (tests/test_exp_save.py:22:0)
+pub fn _user(overrides: HashMap<String, Value>) -> Value {
+    let mut user = serde_json::Value::Object(
+        vec![
+            (
+                ("chat_exp").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (("vc_exp").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (
+                ("last_chat_grant").to_string(),
+                serde_json::to_value(&(0.0)).unwrap(),
+            ),
+            (
+                ("vc_accum_sec").to_string(),
+                serde_json::to_value(&(0.0)).unwrap(),
+            ),
+            (
+                ("vc_last_tick").to_string(),
+                serde_json::to_value(&(0.0)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    user.update(overrides);
+    user
+}
 
 #[derive(Debug)]
 pub struct _FakeChannel {
@@ -2592,7 +2677,7 @@ impl _FakeChannel {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }),
         );
@@ -2614,11 +2699,27 @@ impl _FakeGuild {
             stage_channels: Vec::new(),
         };
         __this.id = guild_id;
-        __this.voice_channels = Some(serde_json::json!(channels
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this.voice_channels = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (channels);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.stage_channels = vec![];
         __this
     }
@@ -2754,22 +2855,67 @@ impl ExpVcTickSaveTests {
             .as_secs_f64();
         let mut user = _user(HashMap::from([(
             "vc_last_tick".to_string(),
-            serde_json::json!(now - 60.0),
+            serde_json::to_value(&(now - 60.0)).unwrap(),
         )]));
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut guild = _FakeGuild::new(
             1,
-            serde_json::json!(vec![_FakeChannel::new(serde_json::json!(
-                serde_json::json!({ 42: __XlateObject::new() })
-            ))]),
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &(_FakeChannel::new(
+                        serde_json::to_value(
+                            &(serde_json::Value::Object(
+                                vec![(
+                                    (42).to_string(),
+                                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            )),
+                        )
+                        .unwrap(),
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
         );
         let mut save = (self._run_tick(data, guild)).await;
         save.assert_not_awaited();
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_accum_sec")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_accum_sec")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            "greater",
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_exp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_exp")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_tick_with_grant_saves(&mut self) {
@@ -2778,28 +2924,86 @@ impl ExpVcTickSaveTests {
             .unwrap()
             .as_secs_f64();
         let mut user = _user(HashMap::from([
-            ("vc_last_tick".to_string(), serde_json::json!(now - 60.0)),
-            ("vc_accum_sec".to_string(), serde_json::json!(280.0)),
+            (
+                "vc_last_tick".to_string(),
+                serde_json::to_value(&(now - 60.0)).unwrap(),
+            ),
+            (
+                "vc_accum_sec".to_string(),
+                serde_json::to_value(&(280.0)).unwrap(),
+            ),
         ]));
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut guild = _FakeGuild::new(
             1,
-            serde_json::json!(vec![_FakeChannel::new(serde_json::json!(
-                serde_json::json!({ 42: __XlateObject::new() })
-            ))]),
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &(_FakeChannel::new(
+                        serde_json::to_value(
+                            &(serde_json::Value::Object(
+                                vec![(
+                                    (42).to_string(),
+                                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            )),
+                        )
+                        .unwrap(),
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
         );
         let mut save = (self._run_tick(data, guild)).await;
         save.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_exp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_exp")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((crate::core::general::common::VC_EXP_PER_GRANT) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_tick_with_nobody_in_vc_does_not_save(&mut self) {
-        let mut data =
-            serde_json::json!({ "1": serde_json::json!({ "42": _user(HashMap::new()) }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (_user(HashMap::new())).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut guild = _FakeGuild::new(
             1,
-            serde_json::json!(vec![_FakeChannel::new(serde_json::Value::Null)]),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap(),
+                ]),
+            )
+            .unwrap(),
         );
         let mut save = (self._run_tick(data, guild)).await;
         save.assert_not_awaited();
@@ -2811,17 +3015,42 @@ impl ExpVcTickSaveTests {
             .as_secs_f64();
         let mut user = _user(HashMap::from([(
             "vc_last_tick".to_string(),
-            serde_json::json!(now - 60.0),
+            serde_json::to_value(&(now - 60.0)).unwrap(),
         )]));
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut guild = _FakeGuild::new(
             1,
-            serde_json::json!(vec![_FakeChannel::new(serde_json::Value::Null)]),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap(),
+                ]),
+            )
+            .unwrap(),
         );
         let mut save = (self._run_tick(data, guild)).await;
         save.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_last_tick")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_last_tick")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2960,11 +3189,32 @@ impl ExpVoiceStateSaveTests {
     }
     pub async fn test_join_saves_measurement_start(&mut self) {
         let mut user = _user(HashMap::new());
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut save = (self._run_update(data, 42, (), __XlateObject::new())).await;
         save.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_last_tick")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_last_tick")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            "greater",
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_leave_with_grant_saves(&mut self) {
@@ -2973,17 +3223,51 @@ impl ExpVoiceStateSaveTests {
             .unwrap()
             .as_secs_f64();
         let mut user = _user(HashMap::from([
-            ("vc_last_tick".to_string(), serde_json::json!(now - 120.0)),
-            ("vc_accum_sec".to_string(), serde_json::json!(200.0)),
+            (
+                "vc_last_tick".to_string(),
+                serde_json::to_value(&(now - 120.0)).unwrap(),
+            ),
+            (
+                "vc_accum_sec".to_string(),
+                serde_json::to_value(&(200.0)).unwrap(),
+            ),
         ]));
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut save = (self._run_update(data, 42, __XlateObject::new(), ())).await;
         save.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_exp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_exp")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((crate::core::general::common::VC_EXP_PER_GRANT) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_last_tick")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_last_tick")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_leave_without_grant_still_saves_measurement_stop(&mut self) {
@@ -2993,25 +3277,73 @@ impl ExpVoiceStateSaveTests {
             .as_secs_f64();
         let mut user = _user(HashMap::from([(
             "vc_last_tick".to_string(),
-            serde_json::json!(now - 60.0),
+            serde_json::to_value(&(now - 60.0)).unwrap(),
         )]));
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut save = (self._run_update(data, 42, __XlateObject::new(), ())).await;
         save.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_exp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_exp")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_last_tick")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_last_tick")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_leave_without_any_change_does_not_save(&mut self) {
         let mut user = _user(HashMap::new());
-        let mut data = serde_json::json!({ "1": serde_json::json!({ "42": user }) });
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("42").to_string(), (user).clone())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut save = (self._run_update(data, 42, __XlateObject::new(), ())).await;
         save.assert_not_awaited();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((user)
+                    .get("vc_last_tick")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_last_tick")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3066,28 +3398,173 @@ impl StoreFetchGuildSettingsTests {
         todo!("UNIMPLEMENTED: method `_make_store` has unannotated parameter `data`")
     }
     pub fn test_top_level_exp_entry_is_returned(&mut self) {
-        let mut legacy = serde_json::json!({ "1": serde_json::json!({ "42": HashMap::from([("chat_exp".to_string(), 5), ("vc_exp".to_string(), 0)]) }) });
-        let mut store = self._make_store(serde_json::json!({ "exp": legacy }));
+        let mut legacy = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("42").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("chat_exp").to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                ),
+                                (("vc_exp").to_string(), serde_json::to_value(&(0)).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        let mut store = self._make_store(serde_json::Value::Object(
+            vec![(("exp").to_string(), (legacy).clone())]
+                .into_iter()
+                .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_per_guild_exp_sections_are_aggregated(&mut self) {
-        let mut store = self._make_store(serde_json::json!({ "1": serde_json::json!({ "exp": serde_json::json!({ "42": HashMap::from([("chat_exp".to_string(), 5)]) }), "auth": HashMap::from([("role_id".to_string(), 1)]) }), "2": serde_json::json!({ "exp": serde_json::json!({ "7": HashMap::from([("chat_exp".to_string(), 9)]) }) }), "3": serde_json::json!({ "auth": HashMap::from([("role_id".to_string(), 2)]) }) }));
+        let mut store = self._make_store(serde_json::Value::Object(
+            vec![
+                (
+                    ("1").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("exp").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("42").to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("chat_exp").to_string(),
+                                                serde_json::to_value(&(5)).unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("auth").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("role_id").to_string(),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("2").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("exp").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("7").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("chat_exp").to_string(),
+                                            serde_json::to_value(&(9)).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("3").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("auth").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("role_id").to_string(),
+                                    serde_json::to_value(&(2)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         let mut result = general_module._store_fetch(store, "exp");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_no_legacy_data_returns_none_without_warning(&mut self) {
-        let mut store = self._make_store(serde_json::json!({ "1": serde_json::json!({ "auth": HashMap::from([("role_id".to_string(), 1)]) }) }));
+        let mut store = self._make_store(serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("auth").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(("role_id").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                .into_iter()
+                                .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope (tests/test_exp_save.py:209:8)
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_empty_store_returns_none_without_warning(&mut self) {
-        let mut store = self._make_store(serde_json::json!({}));
+        let mut store = self._make_store(serde_json::Value::Object(vec![].into_iter().collect()));
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope (tests/test_exp_save.py:215:8)
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -3140,9 +3617,28 @@ impl StoreFetchCompatTests {
     pub fn test_dict_like_store_get_is_used(&mut self) {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(
-                |key| serde_json::json!({ "1": serde_json::json!({ "42": serde_json::json!({  }) }) })
-            ),
+            serde_json::to_value(
+                &(|key| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("42").to_string(),
+                                    (serde_json::Value::Object(vec![].into_iter().collect()))
+                                        .clone(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
+            )
+            .unwrap(),
         )]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3219,8 +3715,11 @@ impl ExpFilePathTests {
             .map(|__s| __s.to_string_lossy().into_owned())
             .unwrap_or_default(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((exp_mod.EXP_FILE).display().to_string()),
+            __XlatePyVal::Path((root.join("data").join("exp.json")).display().to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_exp_root_merges_stray_file(&mut self) {
@@ -3229,8 +3728,77 @@ impl ExpFilePathTests {
         let tmp = __td_0.name();
         let mut main = std::path::PathBuf::from(tmp).join("exp.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
-        std::fs::write(&main, &serde_json::to_string(&serde_json::json!({ "9101": serde_json::json!({ "42": _user(HashMap::from([("chat_exp".to_string(), serde_json::json!(100))])) }) })).unwrap()).unwrap();
-        std::fs::write(&stray, &serde_json::to_string(&serde_json::json!({ "9101": serde_json::json!({ "42": _user(HashMap::from([("chat_exp".to_string(), serde_json::json!(250)), ("vc_exp".to_string(), serde_json::json!(30))])) }), "9102": serde_json::json!({ "7": _user(HashMap::from([("chat_exp".to_string(), serde_json::json!(5))])) }) })).unwrap()).unwrap();
+        std::fs::write(
+            &main,
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![(
+                    ("9101").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("42").to_string(),
+                            (_user(HashMap::from([(
+                                "chat_exp".to_string(),
+                                serde_json::to_value(&(100)).unwrap(),
+                            )])))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        )
+        .unwrap();
+        std::fs::write(
+            &stray,
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![
+                    (
+                        ("9101").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("42").to_string(),
+                                (_user(HashMap::from([
+                                    (
+                                        "chat_exp".to_string(),
+                                        serde_json::to_value(&(250)).unwrap(),
+                                    ),
+                                    ("vc_exp".to_string(), serde_json::to_value(&(30)).unwrap()),
+                                ])))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("9102").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("7").to_string(),
+                                (_user(HashMap::from([(
+                                    "chat_exp".to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                )])))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        )
+        .unwrap();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_exp_save.py:275:12)
         __td_0.exit();
         todo!(

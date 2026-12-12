@@ -2,9 +2,9 @@
  "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total": 280,
- "full": 203,
- "partial": 39,
+ "total": 312,
+ "full": 235,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/game/poker/cog.py:35:0",
@@ -107,12 +107,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_needs_action` has unannotated parameter `uid`"
-  },
-  {
-   "src": "core/game/poker/cog.py:186:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `current_player` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/poker/cog.py:195:4",
@@ -331,6 +325,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_complete` inferred as `bool`"
+  },
+  {
+   "src": "core/game/poker/cog.py:186:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current_player` inferred as `Option<Value>`"
   },
   {
    "src": "core/game/poker/cog.py:279:0",

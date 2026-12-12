@@ -486,7 +486,7 @@
    "src": "tests/test_economy_pool_db.py:103:23",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "tests/test_economy_pool_db.py:164:20",

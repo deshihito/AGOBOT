@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_events.py",
  "from": "python",
  "to": "rust",
- "total": 89,
- "full": 64,
- "partial": 15,
+ "total": 123,
+ "full": 97,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_server_assist_events.py:10:0",
@@ -55,10 +55,10 @@
    "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_server_assist_events.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `entry` cannot be determined uniquely from its return statements"
+   "src": "tests/test_server_assist_events.py:74:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_server_assist_events.py:78:0",
@@ -127,6 +127,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_events.py:67:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `entry` inferred as `Value`"
   },
   {
    "src": "tests/test_server_assist_events.py:13:15",

@@ -10,6 +10,21 @@
 
 use std::collections::HashMap;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -259,7 +274,7 @@ pub fn labels(game: MendouGame) -> HashMap<i64, String> {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
         .collect::<Vec<_>>()
-        .into_iter()
+        .iter()
         .filter_map(|__comp_item| {
             let (i, uid) = __comp_item.clone();
             Some((uid, format!("プレイヤー{}", i + 1)))
@@ -292,22 +307,26 @@ pub fn status_text(game: MendouGame) -> String {
     }
     if game.last_result.is_some() {
         let mut r = game.last_result;
-        let mut truth_text = if r["truth"] { "本当" } else { "嘘" };
-        let mut guess_text = if r["guessed_right"] {
+        let mut truth_text = if __truthy(&r["truth"]) {
+            "本当"
+        } else {
+            "嘘"
+        };
+        let mut guess_text = if __truthy(&r["guessed_right"]) {
             "見抜きました！"
         } else {
             "騙されました…"
         };
         lines.push(format!(
             "\n直近の判定: カードは『{}』、宣言は{}でした。{}{} <@{}> が引き取りました。",
-            r["card"],
+            __str_of(&r["card"]),
             truth_text,
             guess_text,
             names
                 .get(&r["taker"])
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", r["taker"])))
                 .clone(),
-            r["taker"]
+            __str_of(&r["taker"])
         ));
     }
     if game.chain_active {

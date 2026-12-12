@@ -2,9 +2,9 @@
  "source": "tests/test_shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 460,
- "full": 364,
- "partial": 38,
+ "total": 439,
+ "full": 344,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_shortcuts.py:3:0",
@@ -37,7 +37,7 @@
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
-   "src": "tests/test_shortcuts.py:28:8",
+   "src": "tests/test_shortcuts.py:29:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -499,12 +499,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_shortcuts.py:163:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_shortcuts.py:168:17",

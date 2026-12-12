@@ -12,6 +12,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -825,6 +833,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2124,36 +2191,190 @@ impl NormalizeTest {
         __errs
     }
     pub fn test_defaults(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::commentgacha::settings::normalize_settings(())),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("cooldown_seconds").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("blocked_source_channel_ids").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+                (
+                    __XlatePyVal::Str(("blocked_trigger_channel_ids").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::commentgacha::settings::normalize_settings(
+                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                )),
+            ),
+            __xlate_py_from_json(
+                &(crate::core::general::commentgacha::settings::normalize_settings(())),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_valid_values_kept(&mut self) {
-        let mut result = gacha_settings.normalize_settings(serde_json::json!({ "enabled": false, "cooldown_seconds": 60, "blocked_source_channel_ids": vec![10, 20], "blocked_trigger_channel_ids": vec![30] }));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut result = crate::core::general::commentgacha::settings::normalize_settings(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("cooldown_seconds").to_string(),
+                        serde_json::to_value(&(60)).unwrap(),
+                    ),
+                    (
+                        ("blocked_source_channel_ids").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&(10)).unwrap(),
+                                serde_json::to_value(&(20)).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("blocked_trigger_channel_ids").to_string(),
+                        serde_json::to_value(&(vec![serde_json::to_value(&(30)).unwrap()]))
+                            .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("cooldown_seconds").to_string()),
+                    __XlatePyVal::Int((60) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("blocked_source_channel_ids").to_string()),
+                    __XlatePyVal::List(vec![
+                        __XlatePyVal::Int((10) as i128),
+                        __XlatePyVal::Int((20) as i128),
+                    ]),
+                ),
+                (
+                    __XlatePyVal::Str(("blocked_trigger_channel_ids").to_string()),
+                    __XlatePyVal::List(vec![__XlatePyVal::Int((30) as i128)]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_values_fall_back(&mut self) {
-        let mut result = gacha_settings.normalize_settings(serde_json::json!({ "enabled": "yes", "cooldown_seconds": 7, "blocked_source_channel_ids": vec![10, "20".to_string(), true, 10, ()], "blocked_trigger_channel_ids": "123" }));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut result = crate::core::general::commentgacha::settings::normalize_settings(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&("yes")).unwrap(),
+                    ),
+                    (
+                        ("cooldown_seconds").to_string(),
+                        serde_json::to_value(&(7)).unwrap(),
+                    ),
+                    (
+                        ("blocked_source_channel_ids").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&(10)).unwrap(),
+                                serde_json::to_value(&("20")).unwrap(),
+                                serde_json::to_value(&(true)).unwrap(),
+                                serde_json::to_value(&(10)).unwrap(),
+                                serde_json::to_value(&(())).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("blocked_trigger_channel_ids").to_string(),
+                        serde_json::to_value(&("123")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("cooldown_seconds").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("blocked_source_channel_ids").to_string()),
+                    __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),
+                ),
+                (
+                    __XlatePyVal::Str(("blocked_trigger_channel_ids").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_blocked_cap_25(&mut self) {
-        let mut result = gacha_settings.normalize_settings(HashMap::from([(
-            "blocked_source_channel_ids".to_string(),
-            (1..40)
-                .collect::<Vec<i64>>()
-                .iter()
-                .cloned()
-                .collect::<Vec<_>>(),
-        )]));
+        let mut result = crate::core::general::commentgacha::settings::normalize_settings(
+            &serde_json::Value::Object(
+                vec![(
+                    ("blocked_source_channel_ids").to_string(),
+                    serde_json::to_value(
+                        &((1..40)
+                            .collect::<Vec<i64>>()
+                            .iter()
+                            .cloned()
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((result["blocked_source_channel_ids"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(result)
+                        .get("blocked_source_channel_ids")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "blocked_source_channel_ids"))
+                        })
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((25) as i128),
             self.__base.long_message,
             None,
@@ -2162,9 +2383,25 @@ impl NormalizeTest {
     pub fn test_get_settings_via_store(&mut self) {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(
-                |guild_id, section| serde_json::json!({ "enabled": false, "cooldown_seconds": 300 })
-            ),
+            serde_json::to_value(
+                &(|guild_id, section| {
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("enabled").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            ),
+                            (
+                                ("cooldown_seconds").to_string(),
+                                serde_json::to_value(&(300)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
+            )
+            .unwrap(),
         )]);
         let mut result = gacha_settings.get_settings(store, 1);
         todo!(
@@ -2309,10 +2546,10 @@ impl DispatchTest {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportCog (tests/test_commentgacha_settings.py:109:8)
         let mut cog = SupportCog(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| ()),
+            serde_json::to_value(&(|name| ())).unwrap(),
         )]));
         cog.show_commentgacha_settings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(42)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(true)), ("manage_roles".to_string(), serde_json::json!(true)), ("manage_channels".to_string(), serde_json::json!(true)), ("manage_messages".to_string(), serde_json::json!(true))])))]))), ("guild_id".to_string(), serde_json::json!(1)), ("guild".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_channels".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_messages".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (cog.dispatch(interaction, "commentgacha")).await;
         cog.show_commentgacha_settings
             .assert_awaited_once_with(interaction);
@@ -2328,7 +2565,7 @@ pub struct FakeWebhook {
 impl FakeWebhook {
     pub fn new() -> Self {
         let mut __this = Self { send: None };
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2339,25 +2576,35 @@ impl FakeWebhook {
 
 pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     __XlateNamespace::new(vec![
-        ("id".to_string(), serde_json::json!(1)),
+        ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
         (
             "me".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(5)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(5)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         ),
         (
             "text_channels".to_string(),
-            serde_json::json!(channels.iter().cloned().collect::<Vec<_>>()),
+            serde_json::to_value(&(channels.iter().cloned().collect::<Vec<_>>())).unwrap(),
         ),
-        ("threads".to_string(), serde_json::json!(vec![])),
+        (
+            "threads".to_string(),
+            serde_json::to_value(&(vec![])).unwrap(),
+        ),
     ])
 }
 
 // UNIMPLEMENTED: class FakeMessage: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
 
-// UNIMPLEMENTED: return type of `settings_dict` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:201:0)
+pub fn settings_dict(overrides: HashMap<String, Value>) -> Value {
+    let mut base = crate::core::general::commentgacha::settings::normalize_settings(());
+    base.update(overrides);
+    base
+}
 
 pub struct CogSettingsGateTest {
     pub __base: __XlateTestCase,
@@ -2527,7 +2774,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             settings_dict(HashMap::from([(
                 "enabled".to_string(),
-                serde_json::json!(false),
+                serde_json::to_value(&(false)).unwrap(),
             )])),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
@@ -2539,7 +2786,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             settings_dict(HashMap::from([(
                 "blocked_trigger_channel_ids".to_string(),
-                serde_json::json!(vec![100]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(100)).unwrap()])).unwrap(),
             )])),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
@@ -2551,7 +2798,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
-                serde_json::json!(vec![100]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(100)).unwrap()])).unwrap(),
             )])),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
@@ -2564,13 +2811,16 @@ impl CogSettingsGateTest {
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
-            make_guild(vec![serde_json::json!(here), serde_json::json!(there)]),
+            make_guild(vec![
+                serde_json::to_value(&(here)).unwrap(),
+                serde_json::to_value(&(there)).unwrap(),
+            ]),
             (),
         );
         (self.run_with(
             settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
-                serde_json::json!(vec![200]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(200)).unwrap()])).unwrap(),
             )])),
             message,
         ))
@@ -2583,13 +2833,16 @@ impl CogSettingsGateTest {
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
-            make_guild(vec![serde_json::json!(here), serde_json::json!(there)]),
+            make_guild(vec![
+                serde_json::to_value(&(here)).unwrap(),
+                serde_json::to_value(&(there)).unwrap(),
+            ]),
             (),
         );
         (self.run_with(
             settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
-                serde_json::json!(vec![999]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(999)).unwrap()])).unwrap(),
             )])),
             message,
         ))
@@ -2622,11 +2875,11 @@ pub struct FakeKV {
 impl FakeKV {
     pub fn new() -> Self {
         Self {
-            remote: serde_json::json!({}),
+            remote: serde_json::Value::Object(vec![].into_iter().collect()),
         }
     }
     pub fn load_local(&self) -> Value {
-        serde_json::json!({})
+        serde_json::Value::Object(vec![].into_iter().collect())
     }
     // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:283:4)
     // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_commentgacha_settings.py:286:4)
@@ -2758,10 +3011,10 @@ impl PanelTest {
     pub fn setUp(&mut self) {
         // project import `core.support` resolved via crate::
         use crate::core::support::guild_settings::GuildSettings;
-        self._guild_settings = Some(serde_json::json!(guild_settings));
-        self._old_store = Some(serde_json::json!(
-            crate::core::support::guild_settings::get_store()
-        ));
+        self._guild_settings = Some(serde_json::to_value(&(guild_settings)).unwrap());
+        self._old_store = Some(
+            serde_json::to_value(&(crate::core::support::guild_settings::get_store())).unwrap(),
+        );
         self.kv = FakeKV::new();
         crate::core::support::guild_settings::set_store(GuildSettings::new(self.kv));
     }
@@ -2771,7 +3024,7 @@ impl PanelTest {
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:309:4)
     pub fn test_view_structure(&mut self) {
         // UNIMPLEMENTED: project import `core.support.commentgacha` has unresolved symbol(s): _CooldownSelect (tests/test_commentgacha_settings.py:315:8)
-        let mut view = self.make_view(serde_json::json!({}));
+        let mut view = self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut selects = view
             .children
             .into_iter()
@@ -2813,29 +3066,27 @@ impl PanelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn make_interaction(&mut self) -> __XlateNamespace {
-        __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(false)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| true)), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])
+        __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
     }
     pub async fn test_toggle_saves_disabled(&mut self) {
-        let mut view = self.make_view(serde_json::json!({}));
+        let mut view = self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut interaction = self.make_interaction();
         (view._toggle(interaction)).await;
-        let mut saved = self
-            .kv
-            .remote
+        let mut saved = ((self.kv.remote)
             .get("1")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1")))
-            .clone()
-            .get("commentgacha")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commentgacha")))
-            .clone();
+            .clone())
+        .get("commentgacha")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commentgacha")))
+        .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &saved
+                &((saved)
                     .get("enabled")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Bool(false),
+            __XlatePyVal::Bool((false)),
             self.__base.long_message,
             None,
         );
@@ -2845,7 +3096,7 @@ impl PanelTest {
     }
     pub async fn test_cooldown_select_saves(&mut self) {
         // UNIMPLEMENTED: project import `core.support.commentgacha` has unresolved symbol(s): _CooldownSelect (tests/test_commentgacha_settings.py:350:8)
-        let mut view = self.make_view(serde_json::json!({}));
+        let mut view = self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut interaction = self.make_interaction();
         let mut select = view
             .children
@@ -2857,23 +3108,21 @@ impl PanelTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         select._values = vec!["300".to_string()];
         (select.callback(interaction)).await;
-        let mut saved = self
-            .kv
-            .remote
+        let mut saved = ((self.kv.remote)
             .get("1")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1")))
-            .clone()
-            .get("commentgacha")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commentgacha")))
-            .clone();
+            .clone())
+        .get("commentgacha")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commentgacha")))
+        .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &saved
+                &((saved)
                     .get("cooldown_seconds")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "cooldown_seconds"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((300) as i128),
             self.__base.long_message,
@@ -2881,13 +3130,16 @@ impl PanelTest {
         );
     }
     pub async fn test_non_manager_cannot_save(&mut self) {
-        let mut view = self.make_view(serde_json::json!({}));
+        let mut view = self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut interaction = self.make_interaction();
-        interaction.user.guild_permissions.manage_guild = false;
+        interaction.get_attr("user").guild_permissions.manage_guild = false;
         (view._toggle(interaction)).await;
-        interaction.response.send_message.assert_awaited_once();
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.kv.remote),
+            __xlate_py_from_json(&(self.kv.remote)),
             __XlatePyVal::Dict(vec![]),
             self.__base.long_message,
             None,

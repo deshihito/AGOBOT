@@ -2,8 +2,8 @@
  "source": "core/general/shortcut_settings.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 27,
+ "total": 102,
+ "full": 86,
  "partial": 5,
  "unsupported": [
   {
@@ -19,28 +19,46 @@
    "reason": "function `for_user` has unannotated parameter(s): store"
   },
   {
-   "src": "core/general/shortcut_settings.py:25:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `effective_params` has unannotated parameter(s): item"
+   "src": "core/general/shortcut_settings.py:34:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/shortcut_settings.py:43:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_validate_params` has unannotated parameter(s): action, params"
+   "src": "core/general/shortcut_settings.py:35:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/shortcut_settings.py:36:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/general/shortcut_settings.py:39:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/general/shortcut_settings.py:54:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/shortcut_settings.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `add` has unannotated parameter(s): store, action, params"
+   "reason": "function `add` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/shortcut_settings.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `update` has unannotated parameter(s): store, action, params"
+   "reason": "function `update` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/shortcut_settings.py:113:0",

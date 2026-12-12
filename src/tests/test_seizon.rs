@@ -1145,6 +1145,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2388,6 +2447,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): FujoSurvival, _is_gateway_html_error, _is_transient_error, _parse_ts, altitude_band, altitude_boost, compute_altitude, hours_until_crash (tests/test_seizon.py:13:0)
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| seizon.JST)
+}
+
 #[derive(Clone, Debug)]
 pub struct _HtmlError {
     pub message: String,
@@ -2490,14 +2554,15 @@ impl TransientErrorTests {
         );
     }
     pub fn test_transient_by_class_name(&mut self) {
-        for name in (
-            "ConnectionTerminated",
-            "ConnectError",
-            "ReadTimeout",
-            "PoolTimeout",
-        )
-            .into_iter()
-        {
+        for name in {
+            let __t = ((
+                "ConnectionTerminated",
+                "ConnectError",
+                "ReadTimeout",
+                "PoolTimeout",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2622,8 +2687,8 @@ impl CalculateTitleTests {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cog = Some(serde_json::json!(_cog(())));
-        self.noon = __XlateDatetime::new(2026, 1, 5, 12, 0, 0, 0, Some(JST));
+        self.cog = Some(serde_json::to_value(&(_cog(()))).unwrap());
+        self.noon = __XlateDatetime::new(2026, 1, 5, 12, 0, 0, 0, Some(__data_JST()));
     }
     pub fn test_few_records_is_general_survivor(&mut self) {
         todo!(
@@ -2631,7 +2696,7 @@ impl CalculateTitleTests {
         );
     }
     pub fn test_night_owl(&mut self) {
-        let mut night = __XlateDatetime::new(2026, 1, 5, 2, 0, 0, 0, Some(JST));
+        let mut night = __XlateDatetime::new(2026, 1, 5, 2, 0, 0, 0, Some(__data_JST()));
         let mut records = (0..10)
             .collect::<Vec<i64>>()
             .iter()
@@ -2642,31 +2707,45 @@ impl CalculateTitleTests {
         );
     }
     pub fn test_voice_heavy(&mut self) {
-        let mut records = (0..5)
+        let mut records = ((0..5)
             .collect::<Vec<i64>>()
             .iter()
             .map(|_| _record(self.noon, "VOICE"))
-            .collect::<Vec<_>>()
-            + (0..5)
+            .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            ((0..5)
                 .collect::<Vec<i64>>()
                 .iter()
                 .map(|_| _record(self.noon, "PRESENCE"))
-                .collect::<Vec<_>>();
+                .collect::<Vec<_>>())
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_message_heavy(&mut self) {
-        let mut records = (0..5)
+        let mut records = ((0..5)
             .collect::<Vec<i64>>()
             .iter()
             .map(|_| _record(self.noon, "MESSAGE"))
-            .collect::<Vec<_>>()
-            + (0..5)
+            .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            ((0..5)
                 .collect::<Vec<i64>>()
                 .iter()
                 .map(|_| _record(self.noon, "PRESENCE"))
-                .collect::<Vec<_>>();
+                .collect::<Vec<_>>())
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2805,9 +2884,24 @@ impl StreakUpdateTests {
         todo!("UNIMPLEMENTED: method `_run` has unannotated parameter `user_row`")
     }
     pub async fn test_first_activity_starts_streak(&mut self) {
-        let (mut user, _) = (self._run(
-            serde_json::json!({ "streak_count": 0, "is_frozen": false, "last_streak_date": () }),
-        ))
+        let (mut user, _) = (self._run(serde_json::Value::Object(
+            vec![
+                (
+                    ("streak_count").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("is_frozen").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("last_streak_date").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
         .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2818,21 +2912,87 @@ impl StreakUpdateTests {
     }
     pub async fn test_yesterday_continues_streak(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, _) = (self._run(serde_json::json!({ "streak_count": 3, "is_frozen": false, "last_streak_date": ((today ) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))).isoformat() }))).await;
+        let (mut user, _) = (self._run(serde_json::Value::Object(
+            vec![
+                (
+                    ("streak_count").to_string(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+                (
+                    ("is_frozen").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("last_streak_date").to_string(),
+                    serde_json::to_value(
+                        &(((today) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))
+                            .isoformat()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_gap_resets_streak(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, _) = (self._run(serde_json::json!({ "streak_count": 9, "is_frozen": false, "last_streak_date": ((today ) - (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0))).isoformat() }))).await;
+        let (mut user, _) = (self._run(serde_json::Value::Object(
+            vec![
+                (
+                    ("streak_count").to_string(),
+                    serde_json::to_value(&(9)).unwrap(),
+                ),
+                (
+                    ("is_frozen").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("last_streak_date").to_string(),
+                    serde_json::to_value(
+                        &(((today) - (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))
+                            .isoformat()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_freeze_covers_one_day_gap_and_is_consumed(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, _) = (self._run(serde_json::json!({ "streak_count": 5, "is_frozen": true, "last_streak_date": ((today ) - (__XlateTimedelta::from_parts(2, 0, 0, 0, 0, 0, 0))).isoformat() }))).await;
+        let (mut user, _) = (self._run(serde_json::Value::Object(
+            vec![
+                (
+                    ("streak_count").to_string(),
+                    serde_json::to_value(&(5)).unwrap(),
+                ),
+                (
+                    ("is_frozen").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("last_streak_date").to_string(),
+                    serde_json::to_value(
+                        &(((today) - (__XlateTimedelta::from_parts(2, 0, 0, 0, 0, 0, 0)))
+                            .isoformat()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2842,7 +3002,29 @@ impl StreakUpdateTests {
     }
     pub async fn test_same_day_keeps_streak_and_clears_pester(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, mut updates) = (self._run(serde_json::json!({ "streak_count": 2, "is_frozen": false, "last_streak_date": today.isoformat(), "last_pester_level": 2 }))).await;
+        let (mut user, mut updates) = (self._run(serde_json::Value::Object(
+            vec![
+                (
+                    ("streak_count").to_string(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ),
+                (
+                    ("is_frozen").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("last_streak_date").to_string(),
+                    serde_json::to_value(&(today.isoformat())).unwrap(),
+                ),
+                (
+                    ("last_pester_level").to_string(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2851,9 +3033,9 @@ impl StreakUpdateTests {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                updates
+                (updates
                     .into_iter()
-                    .any(|u| *u.get("last_pester_level") == 0),
+                    .any(|u| *u.get("last_pester_level") == 0)),
             ),
             self.__base.long_message,
             None,
@@ -2947,7 +3129,7 @@ impl RecordActivityGateTests {
         __errs
     }
     pub async fn test_unregistered_user_is_ignored(&mut self) {
-        let mut cog = _cog(serde_json::json!({}));
+        let mut cog = _cog(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(123, "MESSAGE", "online")).await;
@@ -2956,7 +3138,14 @@ impl RecordActivityGateTests {
         );
     }
     pub async fn test_throttled_within_interval(&mut self) {
-        let mut cog = _cog(serde_json::json!({ 5: serde_json::json!({  }) }));
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (5).to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_seizon.py:177:8)
         let mut spawned = vec![];
         cog._spawn = spawned.append;
@@ -2966,7 +3155,14 @@ impl RecordActivityGateTests {
         );
     }
     pub async fn test_registered_user_is_spawned(&mut self) {
-        let mut cog = _cog(serde_json::json!({ 5: serde_json::json!({  }) }));
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (5).to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(5, "VOICE", "online")).await;
@@ -3104,17 +3300,26 @@ impl StatusEmbedTests {
         }
     }
     pub async fn test_unregistered_returns_none(&mut self) {
-        let mut cog = _cog(serde_json::json!({}));
+        let mut cog = _cog(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut target = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(8)),
-            ("display_name".to_string(), serde_json::json!("未登録")),
-            ("mention".to_string(), serde_json::json!("<@8>")),
+            ("id".to_string(), serde_json::to_value(&(8)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("未登録")).unwrap(),
+            ),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@8>")).unwrap(),
+            ),
             (
                 "display_avatar".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "url".to_string(),
-                    serde_json::json!("")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "url".to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         todo!(
@@ -3122,18 +3327,34 @@ impl StatusEmbedTests {
         );
     }
     pub async fn test_no_activity_yet(&mut self) {
-        let mut cog = _cog(serde_json::json!({ 7: serde_json::json!({  }) }));
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (7).to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         cog._latest_activity = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut target = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(7)),
-            ("display_name".to_string(), serde_json::json!("誰か")),
-            ("mention".to_string(), serde_json::json!("<@7>")),
+            ("id".to_string(), serde_json::to_value(&(7)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("誰か")).unwrap(),
+            ),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@7>")).unwrap(),
+            ),
             (
                 "display_avatar".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "url".to_string(),
-                    serde_json::json!("")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "url".to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut embed = (cog.status_embed_for(target)).await;
@@ -3391,7 +3612,7 @@ impl HindoAltitudeDisplayTests {
             self.__base.long_message,
             None,
         );
-        let mut embed = replies[0 as usize];
+        let mut embed = __xlate_index(&replies, 0 as i64);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3487,24 +3708,64 @@ impl RankingAltitudeTests {
         __errs
     }
     pub async fn test_active_ranking_uses_altitude(&mut self) {
-        let mut cog =
-            _cog(serde_json::json!({ 7: serde_json::json!({  }), 8: serde_json::json!({  }) }));
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![
+                (
+                    (7).to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    (8).to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         let mut rows = vec![
-            serde_json::json!({ "user_id": 7, "detected_at": now.isoformat(), "signal_type": "VOICE" }),
-            serde_json::json!({ "user_id": 8, "detected_at": now.isoformat(), "signal_type": "PRESENCE" }),
+            serde_json::Value::Object(
+                vec![
+                    (("user_id").to_string(), serde_json::to_value(&(7)).unwrap()),
+                    (
+                        ("detected_at").to_string(),
+                        serde_json::to_value(&(now.isoformat())).unwrap(),
+                    ),
+                    (
+                        ("signal_type").to_string(),
+                        serde_json::to_value(&("VOICE")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (("user_id").to_string(), serde_json::to_value(&(8)).unwrap()),
+                    (
+                        ("detected_at").to_string(),
+                        serde_json::to_value(&(now.isoformat())).unwrap(),
+                    ),
+                    (
+                        ("signal_type").to_string(),
+                        serde_json::to_value(&("PRESENCE")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
         cog._fetch_all = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut replies = vec![];
         // UNIMPLEMENTED: function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, file (tests/test_seizon.py:342:8)
         cog._reply = fake_reply;
         // project import `core.game.seizon.cog` resolved via crate::
-        let mut captured = serde_json::json!({});
+        let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         let mut real_render = seizon_cog.render_leaderboard_png;
         // UNIMPLEMENTED: return type of `spy_render` cannot be determined uniquely from its return statements (tests/test_seizon.py:351:8)
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         seizon_cog.render_leaderboard_png = spy_render;
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::json!(())), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (cog.ranking(interaction, "active")).await;
         let (mut embed, mut file) = __xlate_index(&replies, 0 as i64);
         todo!(
@@ -3514,22 +3775,33 @@ impl RankingAltitudeTests {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        let mut board_rows = captured
+        let mut board_rows = (((captured)
             .get("sections")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sections")))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
-            .get(1 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
-        let mut values = board_rows
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|row| row.value)
-            .collect::<Vec<_>>();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone())
+        .get((1) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+        let mut values = {
+            let __v = (board_rows);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|row| row.value)
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3537,8 +3809,8 @@ impl RankingAltitudeTests {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("回".to_string()),
-            __XlatePyVal::Str(values.join(" ").to_string()),
+            __XlatePyVal::Str(("回").to_string()),
+            __XlatePyVal::Str((values.join(" ")).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3606,22 +3878,57 @@ impl HourlyProfileTests {
     }
     pub fn setUp(&mut self) {
         // project import `core.game.seizon` resolved via crate::
-        self.analysis = Some(serde_json::json!(analysis));
-        self.now = __XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(JST))
+        self.analysis = Some(serde_json::to_value(&(analysis)).unwrap());
+        self.now = __XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(__data_JST()))
             .astimezone(__XlateTimezone::utc());
     }
     pub fn _rec(&mut self, jst_dt: __XlateDatetime) -> Value {
-        serde_json::json!({ "detected_at": jst_dt.astimezone(__XlateTimezone::utc()).isoformat() })
+        serde_json::Value::Object(
+            vec![(
+                ("detected_at").to_string(),
+                serde_json::to_value(&(jst_dt.astimezone(__XlateTimezone::utc()).isoformat()))
+                    .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn test_averages_from_daily_counts(&mut self) {
         let mut a = self.analysis;
-        let mut records = vec![];
+        let mut records: Vec<Value> = Vec::new();
         for _ in 0..3 {
-            records.push(self._rec(__XlateDatetime::new(2026, 11, 6, 21, 30, 0, 0, Some(JST))));
+            records.push(self._rec(__XlateDatetime::new(
+                2026,
+                11,
+                6,
+                21,
+                30,
+                0,
+                0,
+                Some(__data_JST()),
+            )));
         }
-        records.push(self._rec(__XlateDatetime::new(2026, 11, 5, 21, 5, 0, 0, Some(JST))));
+        records.push(self._rec(__XlateDatetime::new(
+            2026,
+            11,
+            5,
+            21,
+            5,
+            0,
+            0,
+            Some(__data_JST()),
+        )));
         for _ in 0..2 {
-            records.push(self._rec(__XlateDatetime::new(2026, 11, 4, 9, 15, 0, 0, Some(JST))));
+            records.push(self._rec(__XlateDatetime::new(
+                2026,
+                11,
+                4,
+                9,
+                15,
+                0,
+                0,
+                Some(__data_JST()),
+            )));
         }
         let mut profile = a.average_hourly_profile(records, self.now);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
@@ -3655,15 +3962,55 @@ impl HourlyProfileTests {
         let mut records = (0..5)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| self._rec(__XlateDatetime::new(2026, 11, 7, 10, 0, 0, 0, Some(JST))))
+            .map(|_| {
+                self._rec(__XlateDatetime::new(
+                    2026,
+                    11,
+                    7,
+                    10,
+                    0,
+                    0,
+                    0,
+                    Some(__data_JST()),
+                ))
+            })
             .collect::<Vec<_>>();
         records += (0..2)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| self._rec(__XlateDatetime::new(2026, 11, 6, 10, 0, 0, 0, Some(JST))))
+            .map(|_| {
+                self._rec(__XlateDatetime::new(
+                    2026,
+                    11,
+                    6,
+                    10,
+                    0,
+                    0,
+                    0,
+                    Some(__data_JST()),
+                ))
+            })
             .collect::<Vec<_>>();
-        records += vec![self._rec(__XlateDatetime::new(2026, 11, 5, 10, 0, 0, 0, Some(JST)))];
-        records += vec![self._rec(__XlateDatetime::new(2026, 11, 4, 10, 0, 0, 0, Some(JST)))];
+        records += vec![self._rec(__XlateDatetime::new(
+            2026,
+            11,
+            5,
+            10,
+            0,
+            0,
+            0,
+            Some(__data_JST()),
+        ))];
+        records += vec![self._rec(__XlateDatetime::new(
+            2026,
+            11,
+            4,
+            10,
+            0,
+            0,
+            0,
+            Some(__data_JST()),
+        ))];
         let mut profile = a.average_hourly_profile(records, self.now);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3676,7 +4023,10 @@ impl HourlyProfileTests {
     pub fn test_utc_records_convert_to_jst_hours(&mut self) {
         let mut a = self.analysis;
         let mut records: Vec<Value> = Vec::new();
-        for day in (3, 4, 5).into_iter() {
+        for day in {
+            let __t = ((3, 4, 5));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             records.push(HashMap::from([(
                 "detected_at".to_string(),
                 __XlateDatetime::new(2026, 11, day, 16, 0, 0, 0, Some(__XlateTimezone::utc()))
@@ -3698,12 +4048,34 @@ impl HourlyProfileTests {
         let mut records = (0..3)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| self._rec(__XlateDatetime::new(2026, 9, 1, 12, 0, 0, 0, Some(JST))))
+            .map(|_| {
+                self._rec(__XlateDatetime::new(
+                    2026,
+                    9,
+                    1,
+                    12,
+                    0,
+                    0,
+                    0,
+                    Some(__data_JST()),
+                ))
+            })
             .collect::<Vec<_>>();
         records += (0..3)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| self._rec(__XlateDatetime::new(2026, 12, 1, 12, 0, 0, 0, Some(JST))))
+            .map(|_| {
+                self._rec(__XlateDatetime::new(
+                    2026,
+                    12,
+                    1,
+                    12,
+                    0,
+                    0,
+                    0,
+                    Some(__data_JST()),
+                ))
+            })
             .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -3714,12 +4086,34 @@ impl HourlyProfileTests {
         let mut records = (0..10)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| self._rec(__XlateDatetime::new(2026, 11, 6, 12, 0, 0, 0, Some(JST))))
+            .map(|_| {
+                self._rec(__XlateDatetime::new(
+                    2026,
+                    11,
+                    6,
+                    12,
+                    0,
+                    0,
+                    0,
+                    Some(__data_JST()),
+                ))
+            })
             .collect::<Vec<_>>();
         records += (0..10)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| self._rec(__XlateDatetime::new(2026, 11, 5, 12, 0, 0, 0, Some(JST))))
+            .map(|_| {
+                self._rec(__XlateDatetime::new(
+                    2026,
+                    11,
+                    5,
+                    12,
+                    0,
+                    0,
+                    0,
+                    Some(__data_JST()),
+                ))
+            })
             .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -3730,8 +4124,11 @@ impl HourlyProfileTests {
     }
     pub fn test_chart_renders_png(&mut self) {
         let mut a = self.analysis;
-        let mut records = vec![];
-        for day in (4, 5, 6).into_iter() {
+        let mut records: Vec<Value> = Vec::new();
+        for day in {
+            let __t = ((4, 5, 6));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             for _ in 0..2 {
                 records.push(self._rec(__XlateDatetime::new(
                     2026,
@@ -3741,7 +4138,7 @@ impl HourlyProfileTests {
                     45,
                     0,
                     0,
-                    Some(JST),
+                    Some(__data_JST()),
                 )));
             }
         }
@@ -3833,26 +4230,54 @@ impl AnalysisActionTests {
         __errs
     }
     pub async fn test_insufficient_data_branch(&mut self) {
-        let mut cog = _cog(
-            serde_json::json!({ 7: serde_json::json!({ "streak_count": 1, "is_frozen": false }) }),
-        );
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (7).to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("streak_count").to_string(),
+                            serde_json::to_value(&(1)).unwrap(),
+                        ),
+                        (
+                            ("is_frozen").to_string(),
+                            serde_json::to_value(&(false)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         cog._activities_since = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut replies = vec![];
         // UNIMPLEMENTED: function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, view (tests/test_seizon.py:463:8)
         cog._reply = fake_reply;
         let mut user = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(7)),
-            ("display_name".to_string(), serde_json::json!("誰か")),
-            ("mention".to_string(), serde_json::json!("<@7>")),
+            ("id".to_string(), serde_json::to_value(&(7)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("誰か")).unwrap(),
+            ),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@7>")).unwrap(),
+            ),
         ]);
         let mut interaction = __XlateNamespace::new(vec![
-            ("user".to_string(), serde_json::json!(user)),
+            ("user".to_string(), serde_json::to_value(&(user)).unwrap()),
             (
                 "response".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "is_done".to_string(),
-                    serde_json::json!(|| true)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "is_done".to_string(),
+                        serde_json::to_value(&(|| true)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         (cog.analysis(interaction)).await;
@@ -3870,40 +4295,82 @@ impl AnalysisActionTests {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_chart_branch_sends_view_and_file(&mut self) {
-        let mut cog = _cog(
-            serde_json::json!({ 7: serde_json::json!({ "streak_count": 1, "is_frozen": false }) }),
-        );
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (7).to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("streak_count").to_string(),
+                            serde_json::to_value(&(1)).unwrap(),
+                        ),
+                        (
+                            ("is_frozen").to_string(),
+                            serde_json::to_value(&(false)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         let mut records: Vec<Value> = Vec::new();
-        for days_ago in (1, 2, 3).into_iter() {
-            let mut ts = ((now) - (timedelta()));
-            records.push(
-                serde_json::json!({ "detected_at": ts.isoformat(), "signal_type": "MESSAGE" }),
-            );
+        for days_ago in {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let mut ts = ((now) - (__XlateTimedelta::from_parts(days_ago, 0, 0, 0, 0, 0, 0)));
+            records.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("detected_at").to_string(),
+                        serde_json::to_value(&(ts.isoformat())).unwrap(),
+                    ),
+                    (
+                        ("signal_type").to_string(),
+                        serde_json::to_value(&("MESSAGE")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         }
         cog._activities_since = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut sent = serde_json::json!({});
+        let mut sent = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_reply_view` has unannotated parameter(s): interaction, view, file (tests/test_seizon.py:489:8)
         cog._reply_view = fake_reply_view;
         let mut user = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(7)),
-            ("display_name".to_string(), serde_json::json!("誰か")),
-            ("mention".to_string(), serde_json::json!("<@7>")),
+            ("id".to_string(), serde_json::to_value(&(7)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("誰か")).unwrap(),
+            ),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@7>")).unwrap(),
+            ),
         ]);
         let mut interaction = __XlateNamespace::new(vec![
-            ("user".to_string(), serde_json::json!(user)),
+            ("user".to_string(), serde_json::to_value(&(user)).unwrap()),
             (
                 "response".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "is_done".to_string(),
-                    serde_json::json!(|| true)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "is_done".to_string(),
+                        serde_json::to_value(&(|| true)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         (cog.analysis(interaction)).await;
         __xlate_assert_in(
-            __XlatePyVal::Str("view".to_string()),
-            __xlate_py_from_json(&sent),
+            __XlatePyVal::Str(("view").to_string()),
+            __xlate_py_from_json(&(sent)),
             self.__base.long_message,
             None,
         );
@@ -3964,7 +4431,6 @@ impl SimpleEmbedTests {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut JST = seizon.JST;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

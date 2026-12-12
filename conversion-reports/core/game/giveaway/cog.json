@@ -2,8 +2,8 @@
  "source": "core/game/giveaway/cog.py",
  "from": "python",
  "to": "rust",
- "total": 92,
- "full": 64,
+ "total": 258,
+ "full": 231,
  "partial": 8,
  "unsupported": [
   {
@@ -34,7 +34,7 @@
    "src": "core/game/giveaway/cog.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT, coin_embed"
+   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "core/game/giveaway/cog.py:41:11",
@@ -43,16 +43,10 @@
    "reason": "method `sample` has no rule"
   },
   {
-   "src": "core/game/giveaway/cog.py:44:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_embed` has unannotated parameter(s): g"
-  },
-  {
-   "src": "core/game/giveaway/cog.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): g"
+   "src": "core/game/giveaway/cog.py:54:48",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/giveaway/cog.py:89:8",

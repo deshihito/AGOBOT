@@ -3707,6 +3707,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -5112,10 +5171,13 @@ impl _FakeInteraction {
             guild: None,
             guild_id: None,
         };
-        __this.user = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(user_id))]);
+        __this.user = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(user_id)).unwrap(),
+        )]);
         __this.response = _FakeResponse::new();
         __this.followup = _FakeFollowup::new();
-        __this.data = serde_json::json!({});
+        __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         __this.guild = None;
         __this.guild_id = None;
         __this
@@ -5186,7 +5248,7 @@ impl StatusAggregationTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 12345)]));
         let mut env = _build(tmp, wallet);
         _seed(env);
-        let mut status = __xlate_block_on(env.panel_cog.collect_status(1));
+        let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5241,7 +5303,7 @@ impl StatusAggregationTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 12345)]));
         let mut env = _build(tmp, wallet);
         _seed(env);
-        let mut status = __xlate_block_on(env.panel_cog.collect_status(1));
+        let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
         let mut embed = status_embed(status);
         let mut fields = embed
             .fields
@@ -5255,7 +5317,7 @@ impl StatusAggregationTest {
         __td_1.exit();
     }
     pub fn test_missing_cogs_degrade_to_balance_only(&mut self) {
-        let mut bot = _FakeBot::new(serde_json::json!({}));
+        let mut bot = _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut panel_cog = MoneyPanelCog(bot);
         let mut status = __xlate_block_on(panel_cog.collect_status(9));
         todo!(
@@ -5309,7 +5371,7 @@ impl ViewStructureTest {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
-        let mut view = MoneyPanelView(env.panel_cog, 1);
+        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
         for (value, _label) in CATEGORIES {
             view.category = value;
             view.refresh();
@@ -5325,7 +5387,13 @@ impl ViewStructureTest {
                 rows.insert(child.row, rows.get(&child.row).cloned().unwrap_or(0) + 1);
             }
             for (row, count) in rows.iter() {
-                todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_cmp(
+                    __XlatePyVal::Int((count) as i128),
+                    __XlatePyVal::Int((5) as i128),
+                    "less_equal",
+                    self.__base.long_message,
+                    Some(format!("{}", (value, row))),
+                );
             }
             let mut selects = view
                 .children
@@ -5354,7 +5422,7 @@ impl ViewStructureTest {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
-        let mut view = MoneyPanelView(env.panel_cog, 1);
+        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
         let mut interaction = _FakeInteraction::new(1);
         interaction.data = HashMap::from([("values".to_string(), vec!["market".to_string()])]);
         async fn _run() {
@@ -5375,14 +5443,14 @@ impl ViewStructureTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         {
-            let __v = match &interaction.response.edited {
+            let __v = match &(interaction.response.edited) {
                 Some(__pyv_7) => __XlatePyVal::Dict(
-                    __pyv_7
+                    (__pyv_7)
                         .iter()
                         .map(|(__pyk_8, __pyv_9)| {
                             (
-                                __XlatePyVal::Str(__pyk_8.to_string()),
-                                __xlate_py_from_json(__pyv_9),
+                                __XlatePyVal::Str((__pyk_8).to_string()),
+                                __xlate_py_from_json((__pyv_9)),
                             )
                         })
                         .collect(),
@@ -5473,16 +5541,25 @@ impl DispatchTest {
         let tmp = __td_11.name();
         let (mut env, mut view) = self._view(tmp, "play".to_string());
         let mut interaction = _FakeInteraction::new(1);
-        for label in (
-            "スロット",
-            "ダブルアップ",
-            "ブラックジャック",
-            "ダイスベット",
-            "宝くじを買う",
-            "盗む",
-        )
+        for label in {
+            let __t = ((
+                "スロット",
+                "ダブルアップ",
+                "ブラックジャック",
+                "ダイスベット",
+                "宝くじを買う",
+                "盗む",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
             .into_iter()
-        {
+        } {
             __xlate_block_on(todo!(
                 "UNIMPLEMENTED: discord UI method callback has no rule"
             ));
@@ -5518,8 +5595,8 @@ impl DispatchTest {
         ));
         let mut modal = interaction.response.modal;
         {
-            let __v = match &modal {
-                Some(__pyv_15) => __xlate_py_from_json(__pyv_15),
+            let __v = match &(modal) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -5582,15 +5659,15 @@ impl DirectExecutionTest {
         let tmp = __td_16.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut env = _build(tmp, wallet);
-        env.economy_store.add_loss(100000);
-        let mut view = MoneyPanelView(env.panel_cog, 1);
+        env.get_attr("economy_store").add_loss(100000);
+        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(
             "UNIMPLEMENTED: discord UI method callback has no rule"
         ));
         __xlate_assert_true(
-            __XlatePyVal::Bool(interaction.response.deferred),
+            __XlatePyVal::Bool((interaction.response.deferred)),
             self.__base.long_message,
             None,
         );
@@ -5609,7 +5686,7 @@ impl DirectExecutionTest {
             self.__base.long_message,
             None,
         );
-        let mut status = __xlate_block_on(env.panel_cog.collect_status(1));
+        let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -5619,7 +5696,7 @@ impl DirectExecutionTest {
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
-        let mut view = MoneyPanelView(env.panel_cog, 1);
+        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(

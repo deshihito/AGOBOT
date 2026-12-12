@@ -2,9 +2,9 @@
  "source": "core/general/market/worldbox_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 103,
- "full": 87,
- "partial": 12,
+ "total": 519,
+ "full": 456,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/market/worldbox_bridge.py:26:0",
@@ -13,22 +13,268 @@
    "reason": "import `typing` has runtime use (Any, Awaitable, Callable) and is not erased"
   },
   {
-   "src": "core/general/market/worldbox_bridge.py:57:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_market_op` has unannotated parameter(s): raw"
+   "src": "core/general/market/worldbox_bridge.py:99:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
   },
   {
-   "src": "core/general/market/worldbox_bridge.py:96:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_snapshot` has unannotated parameter(s): store"
+   "src": "core/general/market/worldbox_bridge.py:100:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `halt_status` has no rule"
   },
   {
-   "src": "core/general/market/worldbox_bridge.py:126:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_kv` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/general/market/worldbox_bridge.py:103:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:103:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:103:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:103:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:102:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:102:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:106:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:110:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `trade_cap_aga` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:113:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:113:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:113:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:113:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:115:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:115:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:145:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_snapshot` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:145:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:145:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:149:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:150:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:156:42",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:158:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:163:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:164:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:165:44",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:165:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:165:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:173:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:182:36",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:182:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:182:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:191:32",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:191:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:191:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:197:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_one` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:198:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:198:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:201:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:211:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:212:21",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:214:21",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:220:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:220:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   }
  ],
  "partial_notes": [
@@ -103,6 +349,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_KINDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:98:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:101:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:111:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:153:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

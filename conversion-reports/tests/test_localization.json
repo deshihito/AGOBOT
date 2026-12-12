@@ -2,8 +2,8 @@
  "source": "tests/test_localization.py",
  "from": "python",
  "to": "rust",
- "total": 152,
- "full": 106,
+ "total": 159,
+ "full": 120,
  "partial": 4,
  "unsupported": [
   {
@@ -17,24 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.support` has unresolved symbol(s): LanguageView, LocalizationCog"
-  },
-  {
-   "src": "tests/test_localization.py:11:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_localization.py:12:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_localization.py:13:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_localization.py:14:8",
@@ -133,12 +115,6 @@
    "reason": "return type of `_layout` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_localization.py:60:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `localize_object` has no rule"
-  },
-  {
    "src": "tests/test_localization.py:61:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -193,12 +169,6 @@
    "reason": "discord UI add_item argument type is not a provable item"
   },
   {
-   "src": "tests/test_localization.py:75:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `localize_object` has no rule"
-  },
-  {
    "src": "tests/test_localization.py:76:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -223,12 +193,6 @@
    "reason": "assignment to discord UI .embed attribute is unsupported"
   },
   {
-   "src": "tests/test_localization.py:87:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `localize_object` has no rule"
-  },
-  {
    "src": "tests/test_localization.py:90:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -239,12 +203,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `collect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_localization.py:103:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `localize_object` has no rule"
   },
   {
    "src": "tests/test_localization.py:104:8",

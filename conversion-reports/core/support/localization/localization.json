@@ -2,21 +2,15 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 286,
- "partial": 7,
+ "total": 630,
+ "full": 569,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/localization/localization.py:4:0",
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Mapping) and is not erased"
-  },
-  {
-   "src": "core/support/localization/localization.py:88:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `normalize_locale` has unannotated parameter(s): value"
   },
   {
    "src": "core/support/localization/localization.py:92:0",
@@ -67,34 +61,124 @@
    "reason": "method `format` has no rule"
   },
   {
-   "src": "core/support/localization/localization.py:136:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `guild_id_for_sender` has unannotated parameter(s): sender"
+   "src": "core/support/localization/localization.py:150:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/localization/localization.py:148:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_translate_embed` has unannotated parameter(s): embed"
+   "src": "core/support/localization/localization.py:152:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `setattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/localization/localization.py:163:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_translate_view` has unannotated parameter(s): view"
+   "src": "core/support/localization/localization.py:155:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/localization/localization.py:191:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `localize_kwargs` has unannotated parameter(s): sender, kwargs"
+   "src": "core/support/localization/localization.py:155:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_footer` has no rule"
   },
   {
-   "src": "core/support/localization/localization.py:220:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `localize_object` has unannotated parameter(s): value"
+   "src": "core/support/localization/localization.py:158:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/localization/localization.py:158:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_author` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:160:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/localization/localization.py:160:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_field_at` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:168:27",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/localization/localization.py:168:79",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `id` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/localization/localization.py:170:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `id` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/localization/localization.py:172:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/localization/localization.py:175:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `setattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/localization/localization.py:184:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/localization/localization.py:198:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (locale) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/localization/localization.py:206:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/localization/localization.py:207:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/localization/localization.py:208:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:212:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:215:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/localization/localization.py:71:4",
@@ -157,6 +241,60 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:149:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:159:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:165:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/localization/localization.py:171:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:178:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:183:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:186:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:210:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:222:44",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
   },
   {
    "src": "core/support/localization/localization.py:25:17",

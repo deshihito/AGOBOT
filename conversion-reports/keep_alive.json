@@ -2,9 +2,9 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 463,
- "full": 360,
- "partial": 40,
+ "total": 677,
+ "full": 556,
+ "partial": 53,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -41,12 +41,6 @@
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@app.route(\"/\")` is unsupported by default"
-  },
-  {
-   "src": "keep_alive.py:132:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `configure_coder` has unannotated parameter(s): bot"
   },
   {
    "src": "keep_alive.py:141:16",
@@ -91,10 +85,10 @@
    "reason": "global variable has no statically known type/initial value"
   },
   {
-   "src": "keep_alive.py:161:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "keep_alive.py:165:20",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "keep_alive.py:178:8",
@@ -109,16 +103,64 @@
    "reason": "module function `requests.append` has no rule"
   },
   {
-   "src": "keep_alive.py:188:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "keep_alive.py:191:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `requests.popleft` has no rule"
   },
   {
-   "src": "keep_alive.py:198:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _fetch_activity_music_snapshot: return type annotation has no Rust equivalent in v1"
+   "src": "keep_alive.py:194:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `requests.append` has no rule"
+  },
+  {
+   "src": "keep_alive.py:201:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_guild` has no rule"
+  },
+  {
+   "src": "keep_alive.py:204:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "keep_alive.py:205:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "keep_alive.py:210:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "keep_alive.py:214:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_connected` has no rule"
+  },
+  {
+   "src": "keep_alive.py:219:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_cog` has no rule"
+  },
+  {
+   "src": "keep_alive.py:222:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "keep_alive.py:222:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `activity_snapshot` has no rule"
   },
   {
    "src": "keep_alive.py:233:0",
@@ -145,12 +187,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "keep_alive.py:269:71",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "keep_alive.py:291:18",
    "node": "Call",
    "rule": null,
@@ -161,12 +197,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `subprocess.Popen` has no rule"
-  },
-  {
-   "src": "keep_alive.py:295:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "keep_alive.py:298:8",
@@ -223,12 +253,6 @@
    "reason": "method `terminate` has no rule"
   },
   {
-   "src": "keep_alive.py:321:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "keep_alive.py:327:35",
    "node": "MethodCall",
    "rule": null,
@@ -239,12 +263,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `terminate` has no rule"
-  },
-  {
-   "src": "keep_alive.py:329:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "keep_alive.py:340:4",
@@ -289,10 +307,22 @@
    "reason": "return type of `activity_music_video` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "keep_alive.py:538:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "keep_alive.py:543:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "keep_alive.py:544:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `terminate` has no rule"
+  },
+  {
+   "src": "keep_alive.py:545:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
    "src": "keep_alive.py:553:33",
@@ -561,10 +591,64 @@
    "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
+   "src": "keep_alive.py:161:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "keep_alive.py:163:47",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "keep_alive.py:163:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "keep_alive.py:188:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "keep_alive.py:295:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "keep_alive.py:321:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
    "src": "keep_alive.py:326:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "keep_alive.py:329:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "keep_alive.py:538:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "keep_alive.py:539:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "keep_alive.py:550:21",

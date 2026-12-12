@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 fn __len(v: &serde_json::Value) -> i64 {
@@ -810,6 +812,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2048,10 +2109,11 @@ fn __xlate_assert_count_eq(
 
 // import zipfile (mapped)
 
+pub use crate::core::general::ai::ai_input::has_image_attachment;
 pub use crate::core::general::ai::ai_input::AttachmentInputError;
-// UNIMPLEMENTED: project import `core.general.ai.ai_input` has unresolved symbol(s): build_user_content, has_image_attachment (tests/test_ai_input.py:5:0)
+// UNIMPLEMENTED: project import `core.general.ai.ai_input` has unresolved symbol(s): build_user_content (tests/test_ai_input.py:5:0)
 
-// UNIMPLEMENTED: project import `core.general.ai.ai_provider_router` has unresolved symbol(s): supports_images (tests/test_ai_input.py:6:0)
+pub use crate::core::general::ai::ai_provider_router::supports_images;
 
 #[derive(Debug)]
 pub struct FakeAttachment {
@@ -2198,11 +2260,12 @@ impl AiInputTest {
     }
     pub async fn test_image_is_encoded_as_data_uri_for_supported_models(&mut self) {
         let mut image = FakeAttachment::new(
-            serde_json::json!("picture.png"),
-            serde_json::json!("image/png"),
-            serde_json::json!(vec![
-                112u8, 110u8, 103u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8
-            ]),
+            serde_json::to_value(&("picture.png")).unwrap(),
+            serde_json::to_value(&("image/png")).unwrap(),
+            serde_json::to_value(
+                &(vec![112u8, 110u8, 103u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]),
+            )
+            .unwrap(),
         );
         let mut content = (build_user_content("これ何？", vec![image])).await;
         todo!(
@@ -2215,13 +2278,20 @@ impl AiInputTest {
     }
     pub async fn test_image_is_rejected_for_unsupported_models(&mut self) {
         let mut image = FakeAttachment::new(
-            serde_json::json!("picture.png"),
-            serde_json::json!("image/png"),
-            serde_json::json!(vec![
-                112u8, 110u8, 103u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8
-            ]),
+            serde_json::to_value(&("picture.png")).unwrap(),
+            serde_json::to_value(&("image/png")).unwrap(),
+            serde_json::to_value(
+                &(vec![112u8, 110u8, 103u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]),
+            )
+            .unwrap(),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (has_image_attachment(vec![serde_json::to_value(&(image)).unwrap()])),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let __ut_res_0 = __xlate_catch_future(async {
             (build_user_content("説明して", vec![image])).await;
         })
@@ -2237,9 +2307,9 @@ impl AiInputTest {
     }
     pub async fn test_text_file_is_included_for_text_models(&mut self) {
         let mut text_file = FakeAttachment::new(
-            serde_json::json!("notes.md"),
-            serde_json::json!("text/markdown"),
-            serde_json::json!("内容です".as_bytes().to_vec()),
+            serde_json::to_value(&("notes.md")).unwrap(),
+            serde_json::to_value(&("text/markdown")).unwrap(),
+            serde_json::to_value(&("内容です".as_bytes().to_vec())).unwrap(),
         );
         let mut content = (build_user_content("要約", vec![text_file])).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2249,18 +2319,18 @@ impl AiInputTest {
         let mut archive = zip::ZipArchive::new(std::fs::File::open(buffer).unwrap()).unwrap();
         archive.writestr("word/document.xml", "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>文書の内容</w:t></w:r></w:p></w:body></w:document>");
         let mut attachment = FakeAttachment::new(
-            serde_json::json!("report.docx"),
+            serde_json::to_value(&("report.docx")).unwrap(),
             serde_json::Value::Null,
-            serde_json::json!(buffer.getvalue()),
+            serde_json::to_value(&(buffer.getvalue())).unwrap(),
         );
         let mut content = (build_user_content("要約", vec![attachment])).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_unsupported_binary_is_rejected(&mut self) {
         let mut attachment = FakeAttachment::new(
-            serde_json::json!("archive.zip"),
-            serde_json::json!("application/zip"),
-            serde_json::json!(vec![122u8, 105u8, 112u8]),
+            serde_json::to_value(&("archive.zip")).unwrap(),
+            serde_json::to_value(&("application/zip")).unwrap(),
+            serde_json::to_value(&(vec![122u8, 105u8, 112u8])).unwrap(),
         );
         let __ut_res_1 = __xlate_catch_future(async {
             (build_user_content("見て", vec![attachment])).await;
@@ -2276,13 +2346,70 @@ impl AiInputTest {
         );
     }
     pub fn test_image_capability_requires_provider_evidence(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (supports_images(
+                    "kiosapi".to_string(),
+                    "vision-model".to_string(),
+                    serde_json::Value::Object(
+                        vec![(
+                            ("chat_capabilities").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("input_modalities").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![
+                                            serde_json::to_value(&("text")).unwrap(),
+                                            serde_json::to_value(&("image")).unwrap(),
+                                        ]),
+                                    )
+                                    .unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (supports_images(
+                    "apinex".to_string(),
+                    "free/gemini-3.8-flash".to_string(),
+                    None,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (supports_images(
+                    "apinex".to_string(),
+                    "free/muse-spark-1.3".to_string(),
+                    None,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (supports_images(
+                    "kiosapi".to_string(),
+                    "claude-example".to_string(),
+                    HashMap::from([("id".to_string(), "claude-example")]),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

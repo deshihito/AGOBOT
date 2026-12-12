@@ -16,8 +16,16 @@
 //! 読み込み時に落とす。保存は data/server_analytics.json へ、person_analysis
 //! と同じバッチフラッシュ方式（core/store_flush.py の DirtyFlushMixin）。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -112,6 +120,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -852,9 +974,14 @@ pub fn __data__UNICODE_EMOJI_RE() -> &'static __XlatePattern {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"SERVER_ANALYTICS_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"SERVER_ANALYTICS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: function `server_analytics_setting` has unannotated parameter(s): store, guild_id (core/support/server_analytics/store.py:81:0)
@@ -878,15 +1005,240 @@ pub fn extract_emojis(content: Option<String>) -> Vec<String> {
     keys
 }
 
-// UNIMPLEMENTED: function _empty_day: return type annotation has no Rust equivalent in v1 (core/support/server_analytics/store.py:154:0)
+pub fn _empty_day() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("messages").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("users").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("vc_seconds").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("new_members").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("emojis").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("reacted").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("mentioned").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("hours").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![0]);
+                        let __n = (24).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_counter` has unannotated parameter(s): raw (core/support/server_analytics/store.py:167:0)
+pub fn _clean_counter(raw: &Value) -> HashMap<String, i64> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    raw.as_object()
+        .unwrap()
+        .iter()
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (key, value) = __comp_item.clone();
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && value > 0
+            {
+                Some((format!("{}", key), (value as i64)))
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashMap<_, _>>()
+}
 
-// UNIMPLEMENTED: function `_clean_day` has unannotated parameter(s): raw (core/support/server_analytics/store.py:177:0)
+pub fn _clean_day(raw: &Value) -> Value {
+    let mut day = _empty_day();
+    if !(raw.is_object()) {
+        return day;
+    }
+    if (__get(&raw, "messages").is_i64() || __get(&raw, "messages").is_u64())
+        && (raw)
+            .get("messages")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+            .clone()
+            > 0
+    {
+        day["messages"] = serde_json::to_value(
+            &((raw)
+                .get("messages")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    if (__get(&raw, "new_members").is_i64() || __get(&raw, "new_members").is_u64())
+        && (raw)
+            .get("new_members")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "new_members")))
+            .clone()
+            > 0
+    {
+        day["new_members"] = serde_json::to_value(
+            &((raw)
+                .get("new_members")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "new_members")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    for key in {
+        let __t = (("users", "vc_seconds", "emojis", "reacted", "mentioned"));
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
+        .into_iter()
+    } {
+        day[key] = serde_json::to_value(&(_clean_counter(__get(&raw, key)))).unwrap();
+    }
+    let mut hours = __get(&raw, "hours");
+    if (hours.is_array()) {
+        let mut cleaned = {
+            let __v = (__xlate_slice_value(&hours, None, Some(24 as i64), None));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|v| {
+            if (v.is_i64() || v.is_u64()) && v > 0 {
+                (v as i64)
+            } else {
+                0
+            }
+        })
+        .collect::<Vec<_>>();
+        cleaned += {
+            let __seq = (vec![0]);
+            let __n = (24 - ((cleaned).len() as i64)).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
+        day["hours"] = serde_json::to_value(&(cleaned)).unwrap();
+    }
+    day
+}
 
-// UNIMPLEMENTED: function `_prune_days` has unannotated parameter(s): days (core/support/server_analytics/store.py:196:0)
+pub fn _prune_days(days: &Value, today: __XlateDate) -> Value {
+    let mut cutoff =
+        ((today) - (__XlateTimedelta::from_parts(RETENTION_DAYS - 1, 0, 0, 0, 0, 0, 0)));
+    let mut kept: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (key, value) in days.as_object().unwrap().iter() {
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_analytics/store.py:201:8)
+        if day >= cutoff {
+            kept[key] = serde_json::to_value(&(value)).unwrap();
+        }
+    }
+    kept
+}
 
-// UNIMPLEMENTED: function `_clean_data` has unannotated parameter(s): raw (core/support/server_analytics/store.py:210:0)
+pub fn _clean_data(raw: &Value, today: __XlateDate) -> Value {
+    let mut guilds: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    if (raw.is_object()) && (__get(&raw, "guilds").is_object()) {
+        for (guild_id, entry) in (raw)
+            .get("guilds")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guilds")))
+            .clone()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut started_at = __get(&entry, "started_at");
+            let mut raw_days = __get(&entry, "days");
+            let mut days = serde_json::Value::Object(vec![].into_iter().collect());
+            if (raw_days.is_object()) {
+                days = serde_json::Value::Object(
+                    raw_days
+                        .as_object()
+                        .unwrap()
+                        .iter()
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (k, v) = __comp_item.clone();
+                            Some((format!("{}", k), (_clean_day(v)).clone()))
+                        })
+                        .collect::<serde_json::Map<_, _>>(),
+                );
+            }
+            guilds[format!("{}", guild_id)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("started_at").to_string(),
+                            serde_json::to_value(
+                                &(if (started_at.is_string()) {
+                                    started_at
+                                } else {
+                                    ""
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (("days").to_string(), (_prune_days(&days, today)).clone()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+    }
+    serde_json::Value::Object(
+        vec![(("guilds").to_string(), (guilds).clone())]
+            .into_iter()
+            .collect(),
+    )
+}
 
 // UNIMPLEMENTED: class ServerAnalyticsStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/server_analytics/store.py:228:0)
 

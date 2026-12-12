@@ -1224,6 +1224,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2481,13 +2540,13 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 pub struct ApplyWordTest {
     pub __base: __XlateTestCase,
-    pub state: Option<Value>,
+    pub state: Value,
 }
 impl ApplyWordTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            state: None,
+            state: serde_json::Value::Null,
         };
         __this
     }
@@ -2537,104 +2596,392 @@ impl ApplyWordTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.state = Some(serde_json::json!(resident._empty_state()));
+        self.state =
+            crate::core::support::server_assist::features::shiritori_resident::_empty_state();
     }
     pub fn test_non_kana_is_ignored(&mut self) {
-        for text in ("hello", "今日は暑いですね", "あ", "", "123").into_iter() {
-            let (mut kind, _, _) = resident.apply_word(self.state, text, 1);
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        for text in {
+            let __t = (("hello", "今日は暑いですね", "あ", "", "123"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            let (mut kind, _, _) =
+                crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                    &self.state,
+                    text,
+                    1,
+                );
+            __xlate_assert_eq(
+                __XlatePyVal::Str((kind).to_string()),
+                __XlatePyVal::Str(("ignore").to_string()),
+                self.__base.long_message,
+                Some(format!("{}", text)),
+            );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("chain")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_chain_start_and_continue(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_1 =
+                    (crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                        &self.state,
+                        "りんご",
+                        1,
+                    ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_1.2)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("start").to_string()),
+                __XlatePyVal::Str(("").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_3 =
+                    (crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                        &self.state,
+                        "ごりら",
+                        2,
+                    ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_3.2)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("accept").to_string()),
+                __XlatePyVal::Str(("").to_string()),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_5 =
+                    (crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                        &self.state,
+                        "らくだ",
+                        1,
+                    ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_5.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_5.2)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("accept").to_string()),
+                __XlatePyVal::Str(("").to_string()),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("best")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("players")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("1").to_string()),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_wrong_start_breaks_chain(&mut self) {
-        resident.apply_word(self.state, "りんご", 1);
-        let (mut kind, mut reason, mut achieved) = resident.apply_word(self.state, "すし", 2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::shiritori_resident::apply_word(
+            &self.state,
+            "りんご",
+            1,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut kind, mut reason, mut achieved) =
+            crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                &self.state,
+                "すし",
+                2,
+            );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((kind).to_string()),
+            __XlatePyVal::Str(("break").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((achieved) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("こ").to_string()),
+            __XlatePyVal::Str((reason).to_string()),
+            self.__base.long_message,
+            None,
         );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("chain")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = __xlate_py_from_json(
+                &((self.state)
+                    .get("last_word")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_n_ending_breaks_chain(&mut self) {
-        resident.apply_word(self.state, "りんご", 1);
-        resident.apply_word(self.state, "ごりら", 1);
-        let (mut kind, mut reason, mut achieved) = resident.apply_word(self.state, "らっぱん", 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::shiritori_resident::apply_word(
+            &self.state,
+            "りんご",
+            1,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::shiritori_resident::apply_word(
+            &self.state,
+            "ごりら",
+            1,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut kind, mut reason, mut achieved) =
+            crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                &self.state,
+                "らっぱん",
+                1,
+            );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((kind).to_string()),
+            __XlatePyVal::Str(("break").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((achieved) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ん").to_string()),
+            __XlatePyVal::Str((reason).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("best")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_duplicate_breaks_chain(&mut self) {
-        for word in ("あいす", "すいか", "かめら", "らくだ", "だんご", "ごりら").into_iter()
-        {
-            let (mut kind, _, _) = resident.apply_word(self.state, word, 1);
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        for word in {
+            let __t = (("あいす", "すいか", "かめら", "らくだ", "だんご", "ごりら"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
+            .into_iter()
+        } {
+            let (mut kind, _, _) =
+                crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                    &self.state,
+                    word,
+                    1,
+                );
+            __xlate_assert_eq(
+                __XlatePyVal::Str((kind).to_string()),
+                __XlatePyVal::Str(
+                    (if word.as_str() != "あいす" {
+                        "accept"
+                    } else {
+                        "start"
+                    })
+                    .to_string(),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", word)),
+            );
         }
-        let (mut kind, mut reason, mut achieved) = resident.apply_word(self.state, "らくだ", 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut kind, mut reason, mut achieved) =
+            crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                &self.state,
+                "らくだ",
+                1,
+            );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((kind).to_string()),
+            __XlatePyVal::Str(("break").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("同じ言葉").to_string()),
+            __XlatePyVal::Str((reason).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((achieved) as i128),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_n_word_cannot_start(&mut self) {
-        let (mut kind, mut reason, mut achieved) = resident.apply_word(self.state, "らいおん", 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut kind, mut reason, mut achieved) =
+            crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                &self.state,
+                "らいおん",
+                1,
+            );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((kind).to_string()),
+            __XlatePyVal::Str(("break").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((achieved) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("chain")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("breaks")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "breaks")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_break_then_new_chain_starts_fresh(&mut self) {
-        resident.apply_word(self.state, "りんご", 1);
-        resident.apply_word(self.state, "すし", 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::shiritori_resident::apply_word(
+            &self.state,
+            "りんご",
+            1,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::shiritori_resident::apply_word(
+            &self.state,
+            "すし",
+            1,
+        );
+        __xlate_assert_eq(
+            {
+                let __pyt_7 =
+                    (crate::core::support::server_assist::features::shiritori_resident::apply_word(
+                        &self.state,
+                        "しか",
+                        2,
+                    ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_7.2)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("start").to_string()),
+                __XlatePyVal::Str(("").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((self.state)
+                    .get("used")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "used")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("しか").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2671,7 +3018,7 @@ impl FakeChannel {
             send: None,
         };
         __this.id = channel_id;
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2704,16 +3051,19 @@ impl FakeMessage {
         __this.content = Some(content);
         __this.guild = FakeGuild::new();
         __this.channel = FakeChannel::new(channel_id);
-        __this.author = Some(serde_json::json!(
-            ({
-                let __v = (author).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    FakeAuthor::new(2, false)
-                }
-            })
-        ));
+        __this.author = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (author).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        FakeAuthor::new(2, false)
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         __this
     }
 }

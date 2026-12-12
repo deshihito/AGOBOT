@@ -26,6 +26,11 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -789,15 +794,26 @@ impl KoikoiMatch {
             round_over: false,
             round_result: serde_json::Value::Null,
         };
-        let mut ids = player_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>();
+        let mut ids = {
+            let __v = (player_ids);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
         if ((ids).len() as i64) != 2 {
             __xlate_raise("ValueError", format!("{}", "こいこいは2人です"));
         }
-        __this.players = Some(serde_json::json!(ids));
+        __this.players = Some(serde_json::to_value(&(ids)).unwrap());
         __this.rng = {
             let __v = (rng).clone();
             if __v {
@@ -806,11 +822,15 @@ impl KoikoiMatch {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.scores = Some(serde_json::json!(ids
-            .into_iter()
-            .map(|pid| (pid, 0))
-            .collect::<std::collections::HashMap<_, _>>(
-        )));
+        __this.scores = Some(
+            serde_json::to_value(
+                &(ids
+                    .iter()
+                    .map(|pid| ((*pid).clone(), 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.round_no = 0;
         __this.match_winner = None;
         __this.start_round();
@@ -819,7 +839,7 @@ impl KoikoiMatch {
     pub fn start_round(&mut self) {
         self.round_no += 1;
         let mut dealer = self.players[__pymod(self.round_no - 1, 2) as usize];
-        self.dealer = Some(serde_json::json!(dealer));
+        self.dealer = Some(dealer);
         while true {
             let mut deck = (0..48)
                 .collect::<Vec<i64>>()
@@ -827,11 +847,27 @@ impl KoikoiMatch {
                 .cloned()
                 .collect::<Vec<_>>();
             self.rng.shuffle(&mut deck);
-            self.hands = serde_json::json!({ self.players[0 as usize]: vec![], self.players[1 as usize]: vec![] });
+            self.hands = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            __str_of(&(self.players[0 as usize])),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        ),
+                        (
+                            __str_of(&(self.players[1 as usize])),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
             for _ in 0..8 {
                 for pid in self.players.into_iter() {
-                    self.hands
-                        .get(pid as usize)
+                    (self.hands)
+                        .get((pid) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
@@ -839,38 +875,63 @@ impl KoikoiMatch {
                         .push(deck.pop().unwrap());
                 }
             }
-            self.field = Some(serde_json::json!((0..8)
-                .collect::<Vec<i64>>()
-                .iter()
-                .map(|_| deck.pop().unwrap())
-                .collect::<Vec<_>>()));
-            let mut counts = serde_json::json!({});
+            self.field = Some(
+                serde_json::to_value(
+                    &((0..8)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| deck.pop().unwrap())
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            );
+            let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
             for c in self.field.into_iter() {
-                counts[CARDS[c]["month"]] = serde_json::json!(
-                    __get_or(&counts, CARDS[c]["month"], serde_json::json!(0)) + 1
-                );
+                counts[CARDS[c]["month"]] = serde_json::to_value(
+                    &(__get_or(
+                        &counts,
+                        CARDS[c]["month"],
+                        serde_json::to_value(&(0)).unwrap(),
+                    ) + 1),
+                )
+                .unwrap();
             }
             if max(counts.as_object().unwrap().values()) < 3 {
-                self.deck = Some(serde_json::json!(deck));
+                self.deck = Some(serde_json::to_value(&(deck)).unwrap());
                 break;
             }
         }
-        self.captured = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .map(|pid| (pid, vec![]))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.koikoi_counts = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .map(|pid| (pid, 0))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.checked_points = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .map(|pid| (pid, 0))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.current = Some(serde_json::json!(dealer));
+        self.captured = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, vec![]))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.koikoi_counts = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.checked_points = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.current = Some(dealer);
         self.phase = "play".to_string();
         self.pending = serde_json::Value::Null;
         self.round_over = false;
@@ -987,12 +1048,21 @@ pub fn main() {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (i, (m, k, n, t)) = __comp_item.clone();
                 Some((
                     i,
-                    serde_json::json!({ "month": m, "kind": k, "name": n, "tag": t }),
+                    serde_json::Value::Object(
+                        vec![
+                            (("month").to_string(), serde_json::to_value(&(m)).unwrap()),
+                            (("kind").to_string(), serde_json::to_value(&(k)).unwrap()),
+                            (("name").to_string(), serde_json::to_value(&(n)).unwrap()),
+                            (("tag").to_string(), serde_json::to_value(&(t)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
                 ))
             })
             .collect::<std::collections::HashMap<_, _>>();

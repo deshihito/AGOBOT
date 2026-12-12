@@ -1287,6 +1287,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2565,7 +2624,7 @@ impl FakeUser {
             name: "poster".to_string(),
             display_avatar: __XlateNamespace::new(vec![(
                 "url".to_string(),
-                serde_json::json!("https://example.com/avatar.png"),
+                serde_json::to_value(&("https://example.com/avatar.png")).unwrap(),
             )]),
         }
     }
@@ -2586,22 +2645,25 @@ impl FakeReaction {
         };
         __this.emoji = emoji;
         __this.count = count;
-        __this._users = Some(serde_json::json!(
-            ({
-                let __v = (users).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    (2..2 + count)
-                        .collect::<Vec<i64>>()
-                        .iter()
-                        .map(|user_id| FakeUser::new(*user_id, false))
-                        .collect::<Vec<_>>()
+        __this._users = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (users).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        (2..2 + count)
+                            .collect::<Vec<i64>>()
+                            .iter()
+                            .map(|user_id| FakeUser::new(*user_id, false))
+                            .collect::<Vec<_>>()
+                    }
                 }
-            }
-            .into_iter()
-            .collect::<Vec<_>>())
-        ));
+                .into_iter()
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub async fn users(&mut self) {
@@ -2644,16 +2706,35 @@ impl FakeGuild {
             text_channels: None,
         };
         __this.id = 1;
-        __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(999))]);
+        __this.me = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(999)).unwrap(),
+        )]);
         __this.source = FakeChannel::new(10, "一般", ());
         __this.board = FakeChannel::new(
             20,
             "starboard",
             FakeMessage::new(900, (), "こんにちは", 0, ()),
         );
-        __this.channels =
-            serde_json::json!(serde_json::json!({ 10: __this.source, 20: __this.board }));
-        __this.text_channels = Some(serde_json::json!(vec![__this.source, __this.board]));
+        __this.channels = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        (10).to_string(),
+                        serde_json::to_value(&(__this.source)).unwrap(),
+                    ),
+                    (
+                        (20).to_string(),
+                        serde_json::to_value(&(__this.board)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
+        __this.text_channels =
+            Some(serde_json::to_value(&(vec![__this.source, __this.board])).unwrap());
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {

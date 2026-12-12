@@ -2,9 +2,9 @@
  "source": "core/support/person_analysis/store.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 42,
- "partial": 18,
+ "total": 217,
+ "full": 182,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/support/person_analysis/store.py:46:0",
@@ -13,28 +13,10 @@
    "reason": "function `person_analysis_enabled` has unannotated parameter(s): store, guild_id"
   },
   {
-   "src": "core/support/person_analysis/store.py:60:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_guild: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_edges` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:85:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_hours` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:100:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_data` has unannotated parameter(s): raw"
+   "src": "core/support/person_analysis/store.py:78:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/person_analysis/store.py:115:0",
@@ -115,6 +97,72 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:70:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:71:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:72:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:75:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:87:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:88:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:89:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:92:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:93:28",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:93:28",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:103:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/person_analysis/store.py:199:0",

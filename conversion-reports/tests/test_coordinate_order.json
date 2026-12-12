@@ -2,8 +2,8 @@
  "source": "tests/test_coordinate_order.py",
  "from": "python",
  "to": "rust",
- "total": 313,
- "full": 256,
+ "total": 314,
+ "full": 262,
  "partial": 7,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "function `owner` has unannotated parameter(s): uid"
   },
   {
-   "src": "tests/test_coordinate_order.py:45:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
-  },
-  {
    "src": "tests/test_coordinate_order.py:47:16",
    "node": "Call",
    "rule": null,
@@ -53,30 +47,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:47:53",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:47:53",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MinesweeperBoard` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:64:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): generate"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:66:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `generate` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_coordinate_order.py:67:15",

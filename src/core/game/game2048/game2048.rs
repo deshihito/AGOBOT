@@ -1111,20 +1111,45 @@ impl Game2048 {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.board = Some(serde_json::json!(if __truthy(&board) {
-            board
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .map(|row| __xlate_slice_value(&row, None, None, None))
-                .collect::<Vec<_>>()
-        } else {
-            (0..SIZE)
-                .collect::<Vec<i64>>()
-                .iter()
-                .map(|_| vec![0] * SIZE)
-                .collect::<Vec<_>>()
-        }));
+        __this.board = Some(
+            serde_json::to_value(
+                &(if __truthy(&board) {
+                    {
+                        let __v = (board);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|row| __xlate_slice_value(&row, None, None, None))
+                    .collect::<Vec<_>>()
+                } else {
+                    (0..SIZE)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| {
+                            let __seq = (vec![0]);
+                            let __n = (SIZE).max(0) as usize;
+                            __seq
+                                .iter()
+                                .cloned()
+                                .cycle()
+                                .take(__seq.len() * __n)
+                                .collect::<Vec<_>>()
+                        })
+                        .collect::<Vec<_>>()
+                }),
+            )
+            .unwrap(),
+        );
         __this.score = 0;
         __this.moves = 0;
         __this.won = false;
@@ -1141,7 +1166,8 @@ impl Game2048 {
             return;
         }
         let (mut r, mut c) = self.rng.choice(empty);
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/game2048/game2048.py:51:8)
+        self.board[r][c] =
+            serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
     }
     pub fn max_tile(&mut self) -> i64 {
         max(self.board.into_iter().map(|row| max(row)))
@@ -1161,19 +1187,33 @@ impl Game2048 {
                 .into_iter()
                 .filter_map(|__comp_item| {
                     let (r, c) = __comp_item.clone();
-                    Some(self.board[r][c])
+                    Some(
+                        (self.board[r])
+                            .get((c) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                    )
                 })
                 .collect::<Vec<_>>();
             let (mut merged, mut score) = _merge_line(line);
             total_score += score;
             for ((r, c), value) in coords
                 .into_iter()
-                .zip(merged.into_iter())
+                .zip(merged.iter())
                 .map(|(__a, __b)| (__a.clone(), __b.clone()))
                 .collect::<Vec<_>>()
             {
                 // UNIMPLEMENTED: assignment target is unsupported (core/game/game2048/game2048.py:80:16)
-                if value != self.board[r][c] {
+                if value
+                    != (self.board[r])
+                        .get((c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                {
                     changed = true;
                 }
             }
@@ -1181,7 +1221,7 @@ impl Game2048 {
         if !(changed) {
             return false;
         }
-        self.board = Some(serde_json::json!(new_board));
+        self.board = Some(serde_json::to_value(&(new_board)).unwrap());
         self.score += total_score;
         self.moves += 1;
         if self.max_tile() >= 2048 {
@@ -1193,16 +1233,45 @@ impl Game2048 {
     pub fn game_over(&mut self) -> bool {
         for r in 0..SIZE {
             for c in 0..SIZE {
-                if self.board[r as usize][c as usize] == 0 {
+                if (self.board[r as usize])
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    == 0
+                {
                     return false;
                 }
                 if c + 1 < SIZE
-                    && self.board[r as usize][c as usize] == self.board[r as usize][c + 1 as usize]
+                    && (self.board[r as usize])
+                        .get((c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        == (self.board[r as usize])
+                            .get((c + 1) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
                 {
                     return false;
                 }
                 if r + 1 < SIZE
-                    && self.board[r as usize][c as usize] == self.board[r + 1 as usize][c as usize]
+                    && (self.board[r as usize])
+                        .get((c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        == (self.board[r + 1 as usize])
+                            .get((c) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
                 {
                     return false;
                 }

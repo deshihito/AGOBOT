@@ -2,8 +2,8 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1088,
- "full": 914,
+ "total": 1087,
+ "full": 909,
  "partial": 37,
  "unsupported": [
   {
@@ -511,6 +511,12 @@
    "reason": "method `match` has no rule"
   },
   {
+   "src": "core/support/sns.py:348:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lstrip` has no rule"
+  },
+  {
    "src": "core/support/sns.py:356:11",
    "node": "Call",
    "rule": null,
@@ -571,6 +577,18 @@
    "reason": "method `strip` has no rule"
   },
   {
+   "src": "core/support/sns.py:515:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:515:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
    "src": "core/support/sns.py:516:20",
    "node": "Call",
    "rule": null,
@@ -587,6 +605,24 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:521:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:521:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:523:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lstrip` has no rule"
   },
   {
    "src": "core/support/sns.py:526:51",
@@ -635,18 +671,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_github_json` has unannotated parameter `params`"
-  },
-  {
-   "src": "core/support/sns.py:611:45",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/sns.py:611:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/sns.py:614:4",

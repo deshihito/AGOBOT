@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 66,
- "partial": 28,
+ "total": 498,
+ "full": 430,
+ "partial": 39,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): as_int, register_persistent_views, get_settings, has_manage_permission, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/events.py:16:0",
@@ -49,16 +37,28 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/events.py:61:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _cache_data: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/events.py:64:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/events.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_put_entry` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/events.py:64:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:71:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:71:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
    "src": "core/support/server_assist/features/events.py:74:0",
@@ -67,52 +67,52 @@
    "reason": "function _lock: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_assist/features/events.py:78:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/events.py:111:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (candidate) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/events.py:94:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_start_time` has unannotated parameter(s): when_text"
+   "src": "core/support/server_assist/features/events.py:115:23",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/events.py:124:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_sync_create` has unannotated parameter(s): guild, entry"
+   "src": "core/support/server_assist/features/events.py:117:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (start) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/events.py:147:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_sync_delete` has unannotated parameter(s): guild, entry"
+   "src": "core/support/server_assist/features/events.py:131:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/events.py:165:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_users` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/events.py:144:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/events.py:172:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_status_label` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/events.py:152:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/events.py:187:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_embed` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/events.py:156:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/events.py:211:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/features/events.py:218:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `create` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:222:0",
@@ -127,46 +127,40 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/events.py:251:0",
+   "src": "core/support/server_assist/features/events.py:275:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `register_views` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:255:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:328:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_create` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:337:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_handle_rsvp` has unannotated parameter(s): cog, interaction"
+   "reason": "function `_handle_rsvp` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:374:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_rsvp` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_rsvp` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:378:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_close` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_close` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:414:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_refresh` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_refresh` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:441:4",
@@ -179,12 +173,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:488:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
    "src": "core/support/server_assist/features/events.py:38:0",
@@ -331,6 +319,30 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:101:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:126:28",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:150:48",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:169:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

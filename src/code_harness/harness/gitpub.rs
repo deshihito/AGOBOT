@@ -16,6 +16,25 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -599,7 +618,7 @@ pub fn _current_branch(d: &PathBuf) -> String {
 pub struct LocalGitBackend {}
 impl LocalGitBackend {
     pub fn push(&self, root: &PathBuf, message: Option<String>, repo: Option<String>) -> String {
-        let mut d = _resolve_repo(std::path::PathBuf::from(root), repo);
+        let mut d = _resolve_repo(&std::path::PathBuf::from(root), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             return d;
         }
@@ -684,7 +703,7 @@ impl LocalGitBackend {
         body: Option<String>,
         repo: Option<String>,
     ) -> String {
-        let mut d = _resolve_repo(std::path::PathBuf::from(root), repo);
+        let mut d = _resolve_repo(&std::path::PathBuf::from(root), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             return d;
         }
@@ -752,7 +771,7 @@ impl GatewayGitBackend {
         __this.timeout = timeout;
         __this
     }
-    pub fn _post<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _post<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> (i64, Value) {
         todo!("UNIMPLEMENTED: method `_post` has unannotated parameter `payload`")
     }
     pub fn push(
@@ -766,15 +785,27 @@ impl GatewayGitBackend {
             HashMap::from([("message".to_string(), message), ("repo".to_string(), repo)]),
         );
         if code != 200 {
-            return format!(
-                "ERROR: {}",
-                body.get("error") || !(format!("push failed (HTTP {})", code)).is_empty()
-            );
+            return format!("ERROR: {}", {
+                let __v = (__get(&body, "error")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    format!("push failed (HTTP {})", code)
+                }
+            });
         }
         format!(
             "OK: pushed branch {} ({})",
-            body.get("branch"),
-            body.get("pushed") || !(vec![]).is_empty().join(", ")
+            __str_of(&__get(&body, "branch")),
+            {
+                let __v = (__get(&body, "pushed")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    vec![]
+                }
+            }
+            .join(", ")
         )
     }
     pub fn pull_request(
@@ -793,12 +824,23 @@ impl GatewayGitBackend {
             ]),
         );
         if code != 200 {
-            return format!(
-                "ERROR: {}",
-                resp.get("error") || !(format!("PR creation failed (HTTP {})", code)).is_empty()
-            );
+            return format!("ERROR: {}", {
+                let __v = (__get(&resp, "error")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    format!("PR creation failed (HTTP {})", code)
+                }
+            });
         }
-        let mut urls = resp.get("pr_urls") || !(vec![]).is_empty();
+        let mut urls = {
+            let __v = (__get(&resp, "pr_urls")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        };
         format!("{}{}", "OK: pull request created: ", {
             let __v = (urls.join(", ")).clone();
             if !__v.is_empty() {

@@ -2,9 +2,9 @@
  "source": "core/game/rta/clock.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 6,
- "partial": 8,
+ "total": 47,
+ "full": 22,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/rta/clock.py:4:0",
@@ -91,10 +91,10 @@
    "reason": "function `_query_ntp_once` has unannotated parameter(s): addr, timeout"
   },
   {
-   "src": "core/game/rta/clock.py:179:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_query_ntp_offset` cannot be determined uniquely from its return statements"
+   "src": "core/game/rta/clock.py:187:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (addr, best, last_error, sample) escape into enclosing scope"
   }
  ],
  "partial_notes": [
@@ -145,6 +145,18 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/game/rta/clock.py:179:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_query_ntp_offset` inferred as `()`"
+  },
+  {
+   "src": "core/game/rta/clock.py:186:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

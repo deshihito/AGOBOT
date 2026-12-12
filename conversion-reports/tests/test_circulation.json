@@ -2,9 +2,9 @@
  "source": "tests/test_circulation.py",
  "from": "python",
  "to": "rust",
- "total": 1774,
- "full": 1359,
- "partial": 127,
+ "total": 1775,
+ "full": 1362,
+ "partial": 126,
  "unsupported": [
   {
    "src": "tests/test_circulation.py:33:0",
@@ -518,12 +518,6 @@
   },
   {
    "src": "tests/test_circulation.py:212:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_circulation.py:222:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -2017,12 +2011,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_circulation.py:333:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_circulation.py:349:12",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 255,
- "full": 193,
- "partial": 18,
+ "full": 195,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_bot_status_snapshot.py:18:0",
@@ -319,18 +319,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:61:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:62:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_bot_status_snapshot.py:64:16",

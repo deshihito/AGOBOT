@@ -36,8 +36,39 @@
 //! 環境変数 GAMBLING_DATA_PATH で変更可）にメモリ主体＋バッチフラッシュ
 //! ＋原子差し替え。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -976,23 +1007,467 @@ pub fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -
     if six_suppressed {
         six = std::cmp::max(1, ((six as f64) * six_multiplier as i64));
     }
-    vec![SLOT_WEIGHT_OTHER] * 6 + vec![six, SLOT_WEIGHT_SEVEN] + vec![SLOT_WEIGHT_OTHER] * 2
+    (({
+        let __seq = (vec![SLOT_WEIGHT_OTHER]);
+        let __n = (6).max(0) as usize;
+        __seq
+            .iter()
+            .cloned()
+            .cycle()
+            .take(__seq.len() * __n)
+            .collect::<Vec<_>>()
+    })
+    .iter()
+    .cloned()
+    .chain((vec![six, SLOT_WEIGHT_SEVEN]).iter().cloned())
+    .collect::<Vec<_>>())
+    .iter()
+    .cloned()
+    .chain(
+        ({
+            let __seq = (vec![SLOT_WEIGHT_OTHER]);
+            let __n = (2).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        })
+        .iter()
+        .cloned(),
+    )
+    .collect::<Vec<_>>()
 }
 
-// UNIMPLEMENTED: function _empty_user: return type annotation has no Rust equivalent in v1 (core/game/gambling/gambling.py:170:0)
+pub fn _empty_user() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (("kakuhen").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (
+                ("six_counter").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("lose_streak").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("win_streak").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("internal_mode").to_string(),
+                serde_json::to_value(&("NORMAL")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_user` has unannotated parameter(s): raw (core/game/gambling/gambling.py:180:0)
+pub fn _clean_user(raw: &Value) -> Value {
+    let mut user = _empty_user();
+    if !(raw.is_object()) {
+        return user;
+    }
+    for key in {
+        let __t = (("kakuhen", "six_counter", "lose_streak", "win_streak"));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        let mut value = __get(&raw, key);
+        if (value.is_i64() || value.is_u64()) && value > 0 {
+            user[key] = serde_json::to_value(&(value)).unwrap();
+        }
+    }
+    let mut mode = __get(&raw, "internal_mode");
+    if INTERNAL_MODES.contains(&mode) {
+        user["internal_mode"] = serde_json::to_value(&(mode)).unwrap();
+    }
+    user
+}
 
-// UNIMPLEMENTED: function `_clean_session` has unannotated parameter(s): raw (core/game/gambling/gambling.py:194:0)
+pub fn _clean_session(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut kind = __get(&raw, "kind");
+    if kind.as_str() == Some("slot") {
+        let mut remaining = __get(&raw, "remaining");
+        let mut total = __get(&raw, "total");
+        if (remaining.is_i64() || remaining.is_u64())
+            && remaining > 0
+            && (total.is_i64() || total.is_u64())
+        {
+            return Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("slot")).unwrap(),
+                    ),
+                    (("remaining").to_string(), (remaining).clone()),
+                    (("total").to_string(), (total).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        return None;
+    }
+    if kind.as_str() == Some("double") {
+        let mut bet = __get(&raw, "bet");
+        let mut multiplier = __get(&raw, "multiplier");
+        let mut streak = __get(&raw, "streak");
+        if (bet.is_i64() || bet.is_u64())
+            && bet > 0
+            && ((multiplier.is_i64() || multiplier.is_u64()) || multiplier.is_f64())
+            && multiplier >= 1.0
+            && (streak.is_i64() || streak.is_u64())
+            && streak >= 0
+        {
+            return Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("double")).unwrap(),
+                    ),
+                    (("bet").to_string(), (bet).clone()),
+                    (
+                        ("multiplier").to_string(),
+                        serde_json::to_value(&(multiplier as f64)).unwrap(),
+                    ),
+                    (("streak").to_string(), (streak).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        return None;
+    }
+    if kind.as_str() == Some("blackjack") {
+        let mut bet = __get(&raw, "bet");
+        let mut player = __get(&raw, "player");
+        let mut dealer = __get(&raw, "dealer");
+        if (bet.is_i64() || bet.is_u64())
+            && bet > 0
+            && (player.is_array())
+            && __len(&player) >= 2
+            && {
+                let __v = (player);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .all(|c| (*c.is_i64() || *c.is_u64()))
+            && (dealer.is_array())
+            && __len(&dealer) >= 2
+            && {
+                let __v = (dealer);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .all(|c| (*c.is_i64() || *c.is_u64()))
+        {
+            return Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("blackjack")).unwrap(),
+                    ),
+                    (("bet").to_string(), (bet).clone()),
+                    (
+                        ("player").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = (player);
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .collect::<Vec<_>>()),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("dealer").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = (dealer);
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .collect::<Vec<_>>()),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        return None;
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `_clean_duel` has unannotated parameter(s): raw (core/game/gambling/gambling.py:229:0)
+pub fn _clean_duel(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut bet = __get(&raw, "bet");
+    let mut creator = __get(&raw, "creator");
+    if !({
+        let __v = (bet.is_i64() || bet.is_u64()).clone();
+        if __v {
+            {
+                let __v = (bet > 0).clone();
+                if __v {
+                    creator
+                } else {
+                    __v
+                }
+            }
+        } else {
+            __v
+        }
+    }) {
+        return None;
+    }
+    let mut challenger = __get(&raw, "challenger");
+    let mut hands_raw = __get(&raw, "hands");
+    let mut hands: HashMap<String, Vec<i64>> = HashMap::new();
+    if (hands_raw.is_object()) {
+        for (uid, cards) in hands_raw.as_object().unwrap().iter() {
+            if (cards.is_array()) && {
+                let __v = (cards);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .all(|c| (*c.is_i64() || *c.is_u64()))
+            {
+                hands.insert(
+                    format!("{}", uid),
+                    {
+                        let __v = (cards);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .collect::<Vec<_>>(),
+                );
+            }
+        }
+    }
+    let mut stood_raw = __get(&raw, "stood");
+    let mut stood = if (stood_raw.is_array()) {
+        {
+            let __v = (stood_raw);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|u| __str_of(&u))
+        .collect::<Vec<_>>()
+    } else {
+        vec![]
+    };
+    let mut created = __get(&raw, "created_at");
+    Some(serde_json::Value::Object(
+        vec![
+            (
+                ("bet").to_string(),
+                serde_json::to_value(&(bet as i64)).unwrap(),
+            ),
+            (
+                ("creator").to_string(),
+                serde_json::to_value(&(__str_of(&creator))).unwrap(),
+            ),
+            (
+                ("challenger").to_string(),
+                serde_json::to_value(
+                    &(if __truthy(&challenger) {
+                        __str_of(&challenger)
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("hands").to_string(),
+                serde_json::to_value(&(hands)).unwrap(),
+            ),
+            (
+                ("stood").to_string(),
+                serde_json::to_value(&(stood)).unwrap(),
+            ),
+            (
+                ("state").to_string(),
+                serde_json::to_value(
+                    &(if __truthy(&challenger) {
+                        "playing"
+                    } else {
+                        "waiting"
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("created_at").to_string(),
+                serde_json::to_value(
+                    &(if ((created.is_i64() || created.is_u64()) || created.is_f64()) {
+                        (created as f64)
+                    } else {
+                        0.0
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+}
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/gambling/gambling.py:257:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("users").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("sessions").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("duels").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gambling/gambling.py:261:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if (users.is_object()) {
+        for (uid, entry) in users.as_object().unwrap().iter() {
+            (state)
+                .get("users")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                .clone()[format!("{}", uid)] = serde_json::to_value(&(_clean_user(entry))).unwrap();
+        }
+    }
+    let mut sessions = __get(&raw, "sessions");
+    if (sessions.is_object()) {
+        for (uid, entry) in sessions.as_object().unwrap().iter() {
+            let mut cleaned = _clean_session(entry);
+            if cleaned.is_some() {
+                (state)
+                    .get("sessions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sessions")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+            }
+        }
+    }
+    let mut duels = __get(&raw, "duels");
+    if (duels.is_object()) {
+        for (key, entry) in duels.as_object().unwrap().iter() {
+            let mut cleaned = _clean_duel(entry);
+            if cleaned.is_some() {
+                (state)
+                    .get("duels")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duels")))
+                    .clone()[format!("{}", key)] = serde_json::to_value(&(cleaned)).unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"GAMBLING_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"GAMBLING_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: class GamblingStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gambling/gambling.py:294:0)

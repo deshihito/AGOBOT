@@ -1448,6 +1448,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2765,9 +2824,18 @@ impl LogicTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (crate::core::game::shinkei::cog::ROW_SIZES
+                ({
+                    let __t = (crate::core::game::shinkei::cog::ROW_SIZES);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                    ]
                     .into_iter()
-                    .sum::<i64>()) as i128,
+                }
+                .sum::<i64>()) as i128,
             ),
             __XlatePyVal::Int((24) as i128),
             self.__base.long_message,
@@ -2785,13 +2853,23 @@ impl LogicTest {
         }
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (0, 4, 5, 19, 20, 23)
+                ({
+                    let __t = ((0, 4, 5, 19, 20, 23));
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                    ]
                     .into_iter()
-                    .map(|i| crate::core::game::shinkei::cog::row_of(i))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_1| __XlatePyVal::Int((*__pyv_1) as i128))
-                    .collect(),
+                }
+                .map(|i| crate::core::game::shinkei::cog::row_of(i))
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Int((0) as i128),
@@ -2805,7 +2883,19 @@ impl LogicTest {
             None,
         );
     }
-    // UNIMPLEMENTED: return type of `game` cannot be determined uniquely from its return statements (tests/test_shinkei_flow.py:28:4)
+    pub fn game(&mut self, n: i64) -> ShinkeiGame {
+        let mut g = crate::core::game::shinkei::cog::ShinkeiGame::new(
+            1,
+            1,
+            1,
+            ORDERED.into_iter().collect::<Vec<_>>(),
+        );
+        for uid in 1..n + 1 {
+            // UNIMPLEMENTED: assignment target is unsupported (tests/test_shinkei_flow.py:31:12)
+        }
+        g.phase = "playing";
+        g
+    }
     pub fn test_flip_match_keeps_turn(&mut self) {
         let mut g = self.game(2);
         todo!(
@@ -2875,50 +2965,50 @@ impl LogicTest {
     }
     pub fn test_registered(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::hub::party_ranking::is_ranked(
-                "shinkei".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::party_ranking::is_ranked("shinkei".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("shinkei".to_string()),
+            __XlatePyVal::Str(("shinkei").to_string()),
             {
-                let __pyt_3 = crate::core::game::hub::party_ranking::KNOWN_GAMES;
+                let __pyt_3 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_3.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.18.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.19.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.20.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.21.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.22.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.23.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.24.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.25.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.26.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.27.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.28.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.29.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.30.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.31.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.32.to_string()),
+                    __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.32).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -3122,7 +3212,7 @@ impl ShinkeiFlowTest {
         self.channel = FakeChannel::new(900, self.guild, "game".to_string());
         self.m1 = FakeMember::new(1, self.guild, ());
         self.m2 = FakeMember::new(2, self.guild, ());
-        self.cog = Some(serde_json::json!(s.Shinkei(__XlateNamespace::new(vec![]))));
+        self.cog = Some(serde_json::to_value(&(s.Shinkei(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn start<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
@@ -3136,7 +3226,10 @@ impl ShinkeiFlowTest {
     pub async fn test_two_player_game_records_winner(&mut self) {
         let mut before = crate::core::game::hub::party_ranking::shared()
             .memory
-            .get((99, "shinkei"), serde_json::json!({}))
+            .get(
+                (99, "shinkei"),
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            )
             .get(1, 0);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shinkei_flow.py:101:8)
         todo!(
@@ -3165,12 +3258,12 @@ impl ShinkeiFlowTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shinkei_flow.py:142:8)
         let mut texts = self.channel.texts();
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"手番を飛ばします"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"手番を飛ばします")))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"だれもめくらない"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"だれもめくらない")))),
             self.__base.long_message,
             None,
         );
@@ -3183,10 +3276,11 @@ impl ShinkeiFlowTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                self.channel
+                (self
+                    .channel
                     .texts()
                     .into_iter()
-                    .any(|t| *t.contains(&"放置したため")),
+                    .any(|t| *t.contains(&"放置したため"))),
             ),
             self.__base.long_message,
             None,

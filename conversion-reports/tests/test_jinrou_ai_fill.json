@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 649,
- "full": 565,
- "partial": 23,
+ "total": 660,
+ "full": 577,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_jinrou_ai_fill.py:12:0",
@@ -55,22 +55,22 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:69:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:70:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:75:8",
+   "src": "tests/test_jinrou_ai_fill.py:75:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `Counter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_ai_fill.py:75:55",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Counter` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:80:8",
@@ -95,12 +95,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_context` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:101:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:102:8",
@@ -283,12 +277,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:198:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:204:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -299,12 +287,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:216:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:221:8",

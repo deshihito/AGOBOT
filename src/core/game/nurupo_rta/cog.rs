@@ -199,7 +199,7 @@ impl PendingNurupo {
             _queues: serde_json::Value::Null,
         };
         __this.window = (window_seconds as f64);
-        __this._queues = serde_json::json!({});
+        __this._queues = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
     pub fn _prune<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {

@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1676,11 +1678,90 @@ impl PlaylistsMixin {
         let mut view = PlaylistLibraryView(self, embed);
         (r.send((), (), as_panel_v2(view), (), true, false, false, ())).await;
     }
-    // UNIMPLEMENTED: return type of `_serialize_personal_playlist` cannot be determined uniquely from its return statements (core/vc/music/playlists.py:56:4)
+    pub fn _serialize_personal_playlist(&self, guild_id: i64) -> Vec<String> {
+        let mut state = self.get_state(guild_id);
+        let mut tracks: Vec<Value> = Vec::new();
+        let mut current = state.get("current_track");
+        if current {
+            let (mut stream_url, mut title, mut _duration, mut b62_id, mut is_yt) = current;
+            let mut source_input = if is_yt {
+                state.get("current_yt_page_url")
+            } else {
+                b62_id || stream_url
+            };
+            if source_input {
+                tracks.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("input").to_string(),
+                            serde_json::to_value(&(source_input)).unwrap(),
+                        ),
+                        (
+                            ("title").to_string(),
+                            serde_json::to_value(&(title)).unwrap(),
+                        ),
+                        (
+                            ("attachment_id").to_string(),
+                            serde_json::to_value(&(b62_id)).unwrap(),
+                        ),
+                        (
+                            ("is_youtube").to_string(),
+                            serde_json::to_value(&(is_yt)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            }
+        }
+        for (source_input, title, b62_id, is_yt) in
+            state["queue"]._queue.into_iter().collect::<Vec<_>>()
+        {
+            tracks.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("input").to_string(),
+                        serde_json::to_value(
+                            &(if is_yt {
+                                source_input
+                            } else {
+                                b62_id || source_input
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&(title)).unwrap(),
+                    ),
+                    (
+                        ("attachment_id").to_string(),
+                        serde_json::to_value(&(b62_id)).unwrap(),
+                    ),
+                    (
+                        ("is_youtube").to_string(),
+                        serde_json::to_value(&(is_yt)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        tracks
+    }
     pub fn _server_playlist_key(guild_id: i64, name: String) -> String {
         format!("{}:{}", guild_id, name)
     }
-    // UNIMPLEMENTED: return type of `_server_playlist_ids` cannot be determined uniquely from its return statements (core/vc/music/playlists.py:86:4)
+    pub fn _server_playlist_ids(&self, guild_id: i64) -> Vec<String> {
+        let mut state = self.get_state(guild_id);
+        let mut entries = vec![];
+        // UNIMPLEMENTED: function `add` has unannotated parameter(s): track, is_current (core/vc/music/playlists.py:96:8)
+        add(state.get("current_track"));
+        for item in state["queue"]._queue.into_iter().collect::<Vec<_>>() {
+            add(item);
+        }
+        entries
+    }
     // UNIMPLEMENTED: function `_playlist_impl` has unannotated parameter(s): file (core/vc/music/playlists.py:124:4)
     // UNIMPLEMENTED: function `_play_server_playlist` has unannotated parameter(s): file (core/vc/music/playlists.py:231:4)
 }

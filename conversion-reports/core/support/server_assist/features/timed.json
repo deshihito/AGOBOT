@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/timed.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 133,
- "partial": 15,
+ "total": 915,
+ "full": 832,
+ "partial": 41,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:11:0",
@@ -25,18 +25,6 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/timed.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
-  },
-  {
    "src": "core/support/server_assist/features/timed.py:18:0",
    "node": "Import",
    "rule": "project-import",
@@ -49,10 +37,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize` has unannotated parameter(s): raw"
+   "src": "core/support/server_assist/features/timed.py:63:35",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/timed.py:72:34",
@@ -61,70 +49,130 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:83:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_parse_due_at` has unannotated parameter(s): value"
+   "src": "core/support/server_assist/features/timed.py:80:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:93:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize_reminder` has unannotated parameter(s): raw"
+   "src": "core/support/server_assist/features/timed.py:80:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:110:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/timed.py:84:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:140:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_save` has unannotated parameter(s): schedules"
+   "src": "core/support/server_assist/features/timed.py:89:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:144:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_save_reminders` has unannotated parameter(s): reminders"
+   "src": "core/support/server_assist/features/timed.py:89:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:148:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `due_schedules` has unannotated parameter(s): current"
+   "src": "core/support/server_assist/features/timed.py:102:35",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:162:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `send_due` has unannotated parameter(s): guild, current"
+   "src": "core/support/server_assist/features/timed.py:106:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:197:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `due_reminders` has unannotated parameter(s): current"
+   "src": "core/support/server_assist/features/timed.py:106:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:206:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `send_due_reminders` has unannotated parameter(s): guild, current"
+   "src": "core/support/server_assist/features/timed.py:169:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:250:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_runner` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/timed.py:179:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:263:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `start_tasks` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/timed.py:190:72",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `date` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:190:72",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:191:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `date` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:191:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:215:19",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:223:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:231:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:251:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait_until_ready` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:254:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:260:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:264:11",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/server_assist/features/timed.py:268:0",
@@ -169,16 +217,28 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:475:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/support/server_assist/features/timed.py:482:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:507:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/features/timed.py:483:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:475:0",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Select keyword 'options' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:491:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/timed.py:517:4",
@@ -191,12 +251,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/timed.py:588:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
    "src": "core/support/server_assist/features/timed.py:32:0",
@@ -279,10 +333,160 @@
    "reason": "module-level data `REMINDER_MAX_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/server_assist/features/timed.py:62:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:63:35",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
+  },
+  {
    "src": "core/support/server_assist/features/timed.py:77:23",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:102:35",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:113:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:117:11",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:119:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:125:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:126:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:152:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:165:18",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:165:70",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:173:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:176:24",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:189:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:199:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:211:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:217:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:245:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:253:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:253:66",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:254:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:480:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:485:36",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
   }
  ],
  "llm_filled": 0,

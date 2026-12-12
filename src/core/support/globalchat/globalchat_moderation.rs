@@ -8,6 +8,24 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -298,8 +316,8 @@ pub fn normalize(text: String) -> String {
             }
         })
         .lower();
-    let mut out = vec![];
-    for ch in text.chars().map(|__c| __c.to_string()) {
+    let mut out: Vec<String> = Vec::new();
+    for ch in text {
         let mut code = __xlate_ord(&ch);
         if {
             let __cmp_0 = code;
@@ -307,14 +325,30 @@ pub fn normalize(text: String) -> String {
         } {
             ch = __xlate_chr(code - 96);
         }
-        if !(!ch.is_empty() && ch.chars().all(|__c| __c.is_whitespace())) {
+        if !(ch.isspace()) {
             out.push(ch);
         }
     }
     out.join("")
 }
 
-// UNIMPLEMENTED: function `find_ng_word` has unannotated parameter(s): words (core/support/globalchat/globalchat_moderation.py:40:0)
+pub fn find_ng_word(text: String, words: Vec<String>) -> Option<String> {
+    let mut body = normalize(text);
+    for word in words {
+        let mut w = normalize(word);
+        if {
+            let __v = (w).clone();
+            if !__v.is_empty() {
+                body.contains(&w)
+            } else {
+                __v
+            }
+        } {
+            return Some(word);
+        }
+    }
+    None
+}
 
 pub fn parse_words(text: String) -> Vec<String> {
     let (mut seen, mut result) = (std::collections::HashSet::new(), vec![]);
@@ -363,15 +397,72 @@ pub fn parse_ids(text: String) -> Vec<i64> {
     __xlate_slice_vec(&result, None, Some(MAX_BLOCKS as i64), None)
 }
 
-// UNIMPLEMENTED: function `_int_list` has unannotated parameter(s): value (core/support/globalchat/globalchat_moderation.py:71:0)
+pub fn _int_list(value: &Value) -> Vec<i64> {
+    if (value.is_array()) {
+        {
+            let __v = (value);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|v| (v.is_i64() || v.is_u64()))
+        .map(|v| v)
+        .collect::<Vec<_>>()
+    } else {
+        vec![]
+    }
+}
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/globalchat/globalchat_moderation.py:75:0)
+pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
+    let mut raw = get_store().get(guild_id, SECTION);
+    let mut words = raw.get("ng_words");
+    HashMap::from([
+        (
+            "ng_words".to_string(),
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                words
+                    .into_iter()
+                    .filter(|w| {
+                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    })
+                    .map(|w| w)
+                    .collect::<Vec<_>>()
+            } else {
+                vec![]
+            },
+        ),
+        (
+            "blocked_users".to_string(),
+            _int_list(raw.get("blocked_users")),
+        ),
+        (
+            "blocked_guilds".to_string(),
+            _int_list(raw.get("blocked_guilds")),
+        ),
+    ])
+}
 
 // UNIMPLEMENTED: function save: return type annotation has no Rust equivalent in v1 (core/support/globalchat/globalchat_moderation.py:85:0)
 
 pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -> bool {
     let mut s = settings(target_guild_id);
-    s["blocked_users"].contains(&user_id) || s["blocked_guilds"].contains(&source_guild_id)
+    s.get("blocked_users")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users")))
+        .clone()
+        .contains(&user_id)
+        || s.get("blocked_guilds")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds")))
+            .clone()
+            .contains(&source_guild_id)
 }
 
 #[derive(Debug)]
@@ -394,7 +485,7 @@ impl RateLimiter {
         __this.cooldown = cooldown;
         __this.max_cooldown = max_cooldown;
         __this.clock = Some(clock);
-        __this._hits = Some(serde_json::json!(defaultdict(deque)));
+        __this._hits = Some(serde_json::to_value(&(defaultdict(deque))).unwrap());
         __this._until = HashMap::new();
         __this._strikes = defaultdict(int);
         __this
@@ -405,7 +496,10 @@ impl RateLimiter {
         if now < until {
             self._until.insert(
                 user_id,
-                (until + __truediv((self.cooldown as f64), 2.0)).min(now + self.max_cooldown),
+                std::cmp::min(
+                    until + __truediv((self.cooldown as f64), 2.0),
+                    now + self.max_cooldown,
+                ),
             );
             return (
                 false,
@@ -418,10 +512,23 @@ impl RateLimiter {
             );
         }
         let mut hits = self._hits[user_id as usize];
-        while hits && now - hits[0 as usize] > self.window {
+        while {
+            let __v = (hits).clone();
+            if __truthy(&__v) {
+                now - (hits)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    > self.window
+            } else {
+                __v
+            }
+        } {
             hits.popleft();
         }
-        if ((hits).len() as i64) >= self.limit {
+        if __len(&hits) >= self.limit {
             self._strikes
                 .get(&user_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
@@ -439,7 +546,7 @@ impl RateLimiter {
             hits.clear();
             return (false, length, true);
         }
-        if !(hits) && now - until > self.max_cooldown {
+        if !(__truthy(&hits)) && now - until > self.max_cooldown {
             self._strikes.remove(&user_id).unwrap_or(());
         }
         hits.push(now);

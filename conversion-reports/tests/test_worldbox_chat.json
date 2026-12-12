@@ -2,8 +2,8 @@
  "source": "tests/test_worldbox_chat.py",
  "from": "python",
  "to": "rust",
- "total": 580,
- "full": 491,
+ "total": 595,
+ "full": 516,
  "partial": 23,
  "unsupported": [
   {
@@ -31,46 +31,10 @@
    "reason": "method `delete` has unannotated parameter `key`"
   },
   {
-   "src": "tests/test_worldbox_chat.py:30:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `entry` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:45:11",
+   "src": "tests/test_worldbox_chat.py:40:4",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:46:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:47:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:48:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:49:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:50:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:56:4",
@@ -307,18 +271,6 @@
    "reason": "method `poll_once` has no rule"
   },
   {
-   "src": "tests/test_worldbox_chat.py:192:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:193:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_chat.py:195:23",
    "node": "MethodCall",
    "rule": null,
@@ -359,18 +311,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:222:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:227:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_outbox_entry` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:235:4",
@@ -423,10 +363,10 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_worldbox_chat.py:30:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `entry` inferred as `Value`"
   },
   {
    "src": ":0:0",
@@ -459,7 +399,7 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_worldbox_chat.py:86:18",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

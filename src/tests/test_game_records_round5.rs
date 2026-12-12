@@ -1,7 +1,3 @@
-use std::path::PathBuf;
-
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1116,6 +1112,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2354,19 +2409,23 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.game.hub.game_records` has unresolved symbol(s): GameRecordsStore (tests/test_game_records_round5.py:6:0)
+pub use crate::core::game::hub::game_records::GameRecordsStore;
 
 pub struct Round5RecordsTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub store: Option<Value>,
+    pub store: GameRecordsStore,
 }
 impl Round5RecordsTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
-            store: None,
+            store: crate::core::game::hub::game_records::GameRecordsStore::new(
+                serde_json::Value::Null,
+                0i64,
+                0.0f64,
+            ),
         };
         __this
     }
@@ -2408,59 +2467,192 @@ impl Round5RecordsTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(GameRecordsStore(
-            std::path::PathBuf::from(self.tmp.name()).join("records.json")
-        )));
+        self.store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
     }
     pub fn test_wirecut(&mut self) {
         let mut entry = self.store.record_wirecut(42, true);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(entry)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("plays").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("clears").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         entry = self.store.record_wirecut(42, false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(entry)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("plays").to_string()),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("clears").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(self.store.get_wirecut(42)) {
+                Some(__pyv_3) => __XlatePyVal::Dict(
+                    (__pyv_3)
+                        .iter()
+                        .map(|(__pyk_4, __pyv_5)| {
+                            (
+                                __XlatePyVal::Str((__pyk_4).to_string()),
+                                __XlatePyVal::Int((*(__pyv_5)) as i128),
+                            )
+                        })
+                        .collect(),
+                ),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("plays").to_string()),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("clears").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(self.store.get_wirecut(99)) {
+                Some(__pyv_9) => __XlatePyVal::Dict(
+                    (__pyv_9)
+                        .iter()
+                        .map(|(__pyk_10, __pyv_11)| {
+                            (
+                                __XlatePyVal::Str((__pyk_10).to_string()),
+                                __XlatePyVal::Int((*(__pyv_11)) as i128),
+                            )
+                        })
+                        .collect(),
+                ),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_yotsuba_best_and_total(&mut self) {
         let mut entry = self.store.record_yotsuba(42, 9);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("best_score")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_score")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((9) as i128),
+            self.__base.long_message,
+            None,
         );
         entry = self.store.record_yotsuba(42, 5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("best_score")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_score")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((9) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("best_updated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_updated")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("total_score")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_score")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((14) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("plays")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_reload(&mut self) {
         self.store.record_wirecut(7, true);
         self.store.record_yotsuba(7, 11);
         self.store.flush();
-        let mut loaded =
-            GameRecordsStore(std::path::PathBuf::from(self.tmp.name()).join("records.json"));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut loaded = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            match &(loaded.get_wirecut(7)) {
+                Some(__pyv_15) => __XlatePyVal::Dict(
+                    (__pyv_15)
+                        .iter()
+                        .map(|(__pyk_16, __pyv_17)| {
+                            (
+                                __XlatePyVal::Str((__pyk_16).to_string()),
+                                __XlatePyVal::Int((*(__pyv_17)) as i128),
+                            )
+                        })
+                        .collect(),
+                ),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("plays").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("clears").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((loaded.get_yotsuba(7)["best_score"]) as i128),
+            __XlatePyVal::Int((11) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

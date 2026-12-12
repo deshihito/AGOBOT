@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 418,
- "full": 378,
+ "full": 385,
  "partial": 10,
  "unsupported": [
   {
@@ -115,12 +115,6 @@
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "core/vc/transcription/buffer.py:116:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extend` has no rule"
-  },
-  {
    "src": "core/vc/transcription/buffer.py:117:12",
    "node": "MethodCall",
    "rule": null,
@@ -133,52 +127,16 @@
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/transcription/buffer.py:121:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extend` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:126:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extend` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:129:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extend` has no rule"
-  },
-  {
    "src": "core/vc/transcription/buffer.py:131:31",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/transcription/buffer.py:131:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extend` has no rule"
-  },
-  {
    "src": "core/vc/transcription/buffer.py:151:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:151:20",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:153:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "core/vc/transcription/buffer.py:26:4",

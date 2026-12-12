@@ -14,8 +14,27 @@
 //!     store.get(guild_id, "auth")                 # -> {"role_id": ..., ...}
 //!     await store.update(guild_id, "auth", role_id=123)
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -110,6 +129,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
@@ -266,7 +377,7 @@ pub const RELOAD_INTERVAL: f64 = 60.0;
 #[derive(Debug)]
 pub struct GuildSettings {
     pub kv: Option<Value>,
-    pub _data: Option<Value>,
+    pub _data: Value,
     pub _loaded: bool,
     pub _loaded_at: Option<f64>,
     pub _lock: Option<Value>,
@@ -277,24 +388,25 @@ impl GuildSettings {
     pub fn new(kv: Option<KVStore>) -> Self {
         let mut __this = Self {
             kv: None,
-            _data: None,
+            _data: serde_json::Value::Null,
             _loaded: false,
             _loaded_at: None,
             _lock: None,
             _update_locks: serde_json::Value::Null,
             reload_interval: 0.0f64,
         };
-        __this.kv = Some(serde_json::json!((kv).is_some() || KVStore(NAMESPACE)));
-        __this._data = Some(serde_json::json!(
-            ({
+        __this.kv = Some(serde_json::to_value(&((kv).is_some() || KVStore(NAMESPACE))).unwrap());
+        __this._data = serde_json::to_value(
+            &({
                 let _ = &__this;
                 GuildSettings::_clean(__this.kv.load_local())
-            })
-        ));
+            }),
+        )
+        .unwrap();
         __this._loaded = false;
         __this._loaded_at = None;
         __this._lock = None;
-        __this._update_locks = serde_json::json!({});
+        __this._update_locks = serde_json::Value::Object(vec![].into_iter().collect());
         __this.reload_interval = RELOAD_INTERVAL;
         __this
     }
@@ -312,27 +424,77 @@ impl GuildSettings {
             return;
         }
         if self._lock.is_none() {
-            self._lock = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")));
+            self._lock = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/guild_settings.py:65:8)
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `get` return type annotation has no Rust equivalent")
+    pub fn get(&mut self, guild_id: i64, section: String) -> Value {
+        __get_or(
+            &__get_or(
+                &self._data,
+                format!("{}", guild_id),
+                serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                    .unwrap(),
+            ),
+            section,
+            serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                .unwrap(),
+        )
+        .clone()
     }
-    pub fn all_sections<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `all_sections` return type annotation has no Rust equivalent")
+    pub fn all_sections(&mut self, section: String) -> Value {
+        self._data
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (guild_id, sections) = __comp_item.clone();
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    Some((guild_id, copy.deepcopy(sections[section])))
+                } else {
+                    None
+                }
+            })
+            .collect::<std::collections::HashMap<_, _>>()
     }
-    pub async fn _read_latest<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_read_latest` return type annotation has no Rust equivalent")
+    pub async fn _read_latest(&mut self, key: String) -> Value {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_settings.py:94:8)
+        let mut latest = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        {
+            copy.deepcopy(value)
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        };
+        if latest
+            != __get_or(
+                &self._data,
+                key,
+                serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                    .unwrap(),
+            )
+        {
+            __data_logger().info(&format!(
+                "サーバー設定 {} は外部で更新されていたため、最新に合わせて保存します",
+                key
+            ));
+        }
+        latest
     }
-    pub async fn update<__T0, __T1, __T2, __T3>(
+    pub async fn update(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `update` return type annotation has no Rust equivalent")
+        guild_id: i64,
+        section: String,
+        background: bool,
+        values: HashMap<String, Value>,
+    ) -> Value {
+        (self.ensure_loaded()).await;
+        let mut key = format!("{}", guild_id);
+        let mut lock = __get(&self._update_locks, key);
+        if lock.is_none() {
+            // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/guild_settings.py:121:12)
+        }
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/guild_settings.py:122:8)
     }
 }
 
@@ -382,10 +544,117 @@ pub const WEATHER_SECTION: &str = "weather";
 
 pub fn __data_WEATHER_DEFAULTS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "default_area": (), "post_enabled": false, "post_channel_id": (), "post_time": (), "posted_date": () }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("default_area").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("post_enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("post_channel_id").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("post_time").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("posted_date").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
-// UNIMPLEMENTED: function weather_settings: return type annotation has no Rust equivalent in v1 (core/support/guild_settings.py:190:0)
+pub fn weather_settings(guild_id: i64) -> Value {
+    let mut raw = get_store().get(guild_id, WEATHER_SECTION.to_string());
+    let mut result =
+        serde_json::to_value(&(__data_WEATHER_DEFAULTS())).unwrap_or(serde_json::Value::Null);
+    if {
+        let __v = (__get(&raw, "default_area").is_string()).clone();
+        if __v {
+            (raw)
+                .get("default_area")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area")))
+                .clone()
+        } else {
+            __v
+        }
+    } {
+        result["default_area"] = serde_json::to_value(
+            &((raw)
+                .get("default_area")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    if (__get(&raw, "post_enabled").is_boolean()) {
+        result["post_enabled"] = serde_json::to_value(
+            &((raw)
+                .get("post_enabled")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_enabled")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    if (__get(&raw, "post_channel_id").is_i64() || __get(&raw, "post_channel_id").is_u64()) {
+        result["post_channel_id"] = serde_json::to_value(
+            &((raw)
+                .get("post_channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_channel_id")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    if {
+        let __v = (__get(&raw, "post_time").is_string()).clone();
+        if __v {
+            (raw)
+                .get("post_time")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time")))
+                .clone()
+        } else {
+            __v
+        }
+    } {
+        result["post_time"] = serde_json::to_value(
+            &((raw)
+                .get("post_time")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    if {
+        let __v = (__get(&raw, "posted_date").is_string()).clone();
+        if __v {
+            (raw)
+                .get("posted_date")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date")))
+                .clone()
+        } else {
+            __v
+        }
+    } {
+        result["posted_date"] = serde_json::to_value(
+            &((raw)
+                .get("posted_date")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    result
+}
 
 // UNIMPLEMENTED: function `weather_post_due` has unannotated parameter(s): now (core/support/guild_settings.py:207:0)
 
@@ -393,13 +662,272 @@ pub const NEWS_SECTION: &str = "news";
 
 pub fn __data_NEWS_DEFAULTS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "enabled": false, "channel_id": (), "feeds": vec!["top".to_string()], "seen": vec![], "custom_feeds": vec![], "custom_seen": vec![], "custom_seeded": vec![] }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("feeds").to_string(),
+                    serde_json::to_value(&(vec![serde_json::to_value(&("top")).unwrap()])).unwrap(),
+                ),
+                (
+                    ("seen").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("custom_feeds").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("custom_seen").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("custom_seeded").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub const NEWS_SEEN_LIMIT: i64 = 60;
 
 pub const MAX_CUSTOM_FEEDS: i64 = 3;
 
-// UNIMPLEMENTED: function news_settings: return type annotation has no Rust equivalent in v1 (core/support/guild_settings.py:246:0)
+pub fn news_settings(guild_id: i64) -> Value {
+    let mut raw = get_store().get(guild_id, NEWS_SECTION.to_string());
+    let mut result =
+        serde_json::to_value(&(__data_NEWS_DEFAULTS())).unwrap_or(serde_json::Value::Null);
+    result["feeds"] = serde_json::to_value(
+        &({
+            let __v = ((__data_NEWS_DEFAULTS())
+                .get("feeds")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "feeds")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>()),
+    )
+    .unwrap();
+    result["seen"] = serde_json::to_value(&(vec![])).unwrap();
+    result["custom_feeds"] = serde_json::to_value(&(vec![])).unwrap();
+    result["custom_seen"] = serde_json::to_value(&(vec![])).unwrap();
+    result["custom_seeded"] = serde_json::to_value(&(vec![])).unwrap();
+    if (__get(&raw, "enabled").is_boolean()) {
+        result["enabled"] = serde_json::to_value(
+            &((raw)
+                .get("enabled")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64()) {
+        result["channel_id"] = serde_json::to_value(
+            &((raw)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    let mut feeds = __get(&raw, "feeds");
+    if (feeds.is_array()) {
+        let mut cleaned = {
+            let __v = (feeds);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|key| {
+            let __v = (key.is_string()).clone();
+            if __v {
+                key
+            } else {
+                __v
+            }
+        })
+        .map(|key| key)
+        .collect::<Vec<_>>();
+        if !(cleaned).is_empty() {
+            result["feeds"] = serde_json::to_value(&(cleaned)).unwrap();
+        }
+    }
+    let mut seen = __get(&raw, "seen");
+    if (seen.is_array()) {
+        result["seen"] = serde_json::to_value(
+            &(__xlate_slice_vec(
+                &{
+                    let __v = (seen);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter(|link| {
+                    let __v = (link.is_string()).clone();
+                    if __v {
+                        link
+                    } else {
+                        __v
+                    }
+                })
+                .map(|link| link)
+                .collect::<Vec<_>>(),
+                Some(-NEWS_SEEN_LIMIT as i64),
+                None,
+                None,
+            )),
+        )
+        .unwrap();
+    }
+    let mut raw_feeds = __get(&raw, "custom_feeds");
+    if (raw_feeds.is_array()) {
+        let mut cleaned_feeds: Vec<Value> = Vec::new();
+        for entry in {
+            let __v = (raw_feeds);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut name = __get(&entry, "name");
+            let mut url = __get(&entry, "url");
+            if (name.is_string())
+                && name.strip()
+                && (url.is_string())
+                && url.startswith(("https://", "http://"))
+            {
+                cleaned_feeds.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("url").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap())].into_iter().collect()));
+            }
+            if ((cleaned_feeds).len() as i64) >= MAX_CUSTOM_FEEDS {
+                break;
+            }
+        }
+        result["custom_feeds"] = serde_json::to_value(&(cleaned_feeds)).unwrap();
+    }
+    let mut custom_seen = __get(&raw, "custom_seen");
+    if (custom_seen.is_array()) {
+        result["custom_seen"] = serde_json::to_value(
+            &(__xlate_slice_vec(
+                &{
+                    let __v = (custom_seen);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter(|link| {
+                    let __v = (link.is_string()).clone();
+                    if __v {
+                        link
+                    } else {
+                        __v
+                    }
+                })
+                .map(|link| link)
+                .collect::<Vec<_>>(),
+                Some(-NEWS_SEEN_LIMIT as i64),
+                None,
+                None,
+            )),
+        )
+        .unwrap();
+    }
+    let mut custom_seeded = __get(&raw, "custom_seeded");
+    if (custom_seeded.is_array()) {
+        result["custom_seeded"] = serde_json::to_value(
+            &(__xlate_slice_vec(
+                &{
+                    let __v = (custom_seeded);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter(|u| {
+                    let __v = (u.is_string()).clone();
+                    if __v {
+                        u
+                    } else {
+                        __v
+                    }
+                })
+                .map(|u| u)
+                .collect::<Vec<_>>(),
+                None,
+                Some(MAX_CUSTOM_FEEDS as i64),
+                None,
+            )),
+        )
+        .unwrap();
+    }
+    result
+}
 
 fn main() {}

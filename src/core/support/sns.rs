@@ -4,6 +4,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -98,23 +102,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
-}
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
-    }
-    xs[i as usize].clone()
-}
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -1179,11 +1166,7 @@ pub fn parse_x_username(raw: String) -> String {
     let mut name = if (r#match).is_some() {
         r#match.as_ref().unwrap().group(1)
     } else {
-        {
-            let __chars = "@";
-            raw.trim_start_matches(|__c: char| __chars.contains(__c))
-                .to_string()
-        }
+        raw.lstrip("@")
     };
     if !((__data__X_USER_RE().fullmatch(&name)).is_some()) {
         __xlate_raise(
@@ -1226,7 +1209,7 @@ pub fn _sns_fx_base() -> String {
 // UNIMPLEMENTED: function `_fx_media` has unannotated parameter(s): row (core/support/sns.py:386:0)
 
 pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
-    let mut parts = (("👁", item.views), ("❤️", item.likes), ("🔁", item.reposts)).into_iter().filter_map(|__comp_item| { let (emoji, value) = __comp_item.clone(); if value.is_some() { Some(format!("{} {}", emoji, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))) } else { None } }).collect::<Vec<_>>();
+    let mut parts = { let __t = ((("👁", item.views), ("❤️", item.likes), ("🔁", item.reposts))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (emoji, value) = __comp_item.clone(); if value.is_some() { Some(format!("{} {}", emoji, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))) } else { None } }).collect::<Vec<_>>();
     if !(!(parts).is_empty())
         || !(({
             let __v = (item.views).clone();
@@ -1280,7 +1263,7 @@ impl SnsFetcher {
             }
         }
         .strip();
-        if !(!(raw).is_empty()) {
+        if !(raw) {
             __xlate_raise(
                 "SnsError|Exception|Exception",
                 format!(
@@ -1297,9 +1280,7 @@ impl SnsFetcher {
         if (r#match).is_some() {
             return r#match.as_ref().unwrap().group(1);
         }
-        if (raw.to_lowercase().starts_with(&"http://")
-            || raw.to_lowercase().starts_with(&"https://"))
-        {
+        if raw.lower().startswith(("http://", "https://")) {
             let mut host = urlparse(raw).hostname || !("").is_empty().lower();
             if !(host == "youtube.com" || host.endswith(".youtube.com")) {
                 __xlate_raise(
@@ -1307,7 +1288,7 @@ impl SnsFetcher {
                     format!("{}", "YouTubeのURLではありません。"),
                 );
             }
-            if raw.contains("/watch") || host.contains(&"youtu.be") {
+            if raw.contains(&"/watch") || host.contains(&"youtu.be") {
                 __xlate_raise(
                     "SnsError|Exception|Exception",
                     format!(
@@ -1316,24 +1297,9 @@ impl SnsFetcher {
                     ),
                 );
             }
-            let mut page_url = __xlate_index(
-                &__xlate_index(
-                    &raw.split(&"?")
-                        .map(|__s| __s.to_string())
-                        .collect::<Vec<String>>(),
-                    0 as i64,
-                )
-                .split(&"#")
-                .map(|__s| __s.to_string())
-                .collect::<Vec<String>>(),
-                0 as i64,
-            );
+            let mut page_url = raw.split("?")[0 as usize].split("#")[0 as usize];
         } else {
-            let mut handle = {
-                let __chars = "@";
-                raw.trim_start_matches(|__c: char| __chars.contains(__c))
-                    .to_string()
-            };
+            let mut handle = raw.lstrip("@");
             if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle)).is_some()) {
                 __xlate_raise(
                     "SnsError|Exception|Exception",
@@ -1367,7 +1333,10 @@ impl SnsFetcher {
             );
         }
         let mut text = body.decode("utf-8");
-        for pattern in ("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"", "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"", "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\"").into_iter() {
+        for pattern in {
+            let __t = (("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"", "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"", "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\""));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut found = __XlatePattern::new(&pattern).search(&text);
             if (found).is_some() {
                 return found.as_ref().unwrap().group(1);
@@ -1428,12 +1397,11 @@ impl SnsFetcher {
     pub async fn resolve_github(&mut self, raw: String) -> String {
         let mut full_name = parse_github_repo(raw);
         let mut data = (self._github_json(format!("/repos/{}", full_name), ())).await;
-        let mut canonical =
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                data.get("full_name")
-            } else {
-                ()
-            };
+        let mut canonical = if (data.is_object()) {
+            __get(&data, "full_name")
+        } else {
+            ()
+        };
         if canonical {
             format!("{}", canonical)
         } else {
@@ -1510,14 +1478,15 @@ impl SnsSupportMixin {
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1223:8)
         format!(
             "{}「{}」を追加しました。",
-            __xlate_str_index(
-                &SNS_PLATFORMS
-                    .iter()
-                    .find(|(__k, _)| *__k == platform)
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", platform))),
-                "label" as i64
-            ),
+            SNS_PLATFORMS
+                .iter()
+                .find(|(__k, _)| *__k == platform)
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", platform)))
+                .iter()
+                .find(|(__k, _)| *__k == "label")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "label"))),
             found["name"]
         )
     }

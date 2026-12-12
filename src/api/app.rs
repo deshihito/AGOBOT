@@ -249,9 +249,280 @@ pub fn __data_log() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("api.app"))
 }
 
+pub fn __data_TABLES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "bot_kv".to_string(),
+            "users".to_string(),
+            "transaction_history".to_string(),
+            "bump_rta_settings".to_string(),
+            "bump_rta_records".to_string(),
+            "bump_rta_worst_records".to_string(),
+            "bump_rta_events".to_string(),
+            "bump_rta_pending".to_string(),
+            "bump_rta_reminders".to_string(),
+            "jinrou_ratings".to_string(),
+            "fujo_users".to_string(),
+            "fujo_activities".to_string(),
+            "playlists".to_string(),
+            "user_music_playlists".to_string(),
+            "party_game_ranking".to_string(),
+            "party_game_monthly_ranking".to_string(),
+            "luna_ai_memories".to_string(),
+            "luna_ai_turns".to_string(),
+            "lll_profiles".to_string(),
+            "lll_battles".to_string(),
+            "economy_pool_state".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn __data_RPC_ARGUMENTS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "transfer_coins": std::collections::HashSet::from(["p_sender_id".to_string(), "p_receiver_id".to_string(), "p_amount".to_string(), "p_new_user_balance".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "record_bump_rta_best": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "record_bump_rta_worst": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_ranking": std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_slowest_ranking": std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_combined_ranking": std::collections::HashSet::from(["p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_combined_slowest_ranking": std::collections::HashSet::from(["p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_record_ranks": std::collections::HashSet::from(["p_guild_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "party_game_record_win": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_game".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_seed": std::collections::HashSet::from(["p_pool".to_string(), "p_treasury".to_string(), "p_total_recycled".to_string(), "p_total_paid".to_string(), "p_total_released".to_string(), "p_total_boosted".to_string(), "p_lottery_boost_pending".to_string(), "p_total_house_paid".to_string(), "p_last_release_date".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_pay_house": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_refund_house": std::collections::HashSet::from(["p_pool_part".to_string(), "p_treasury_part".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_add_loss": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_pay": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_refund": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>() }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("transfer_coins").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_sender_id".to_string(),
+                            "p_receiver_id".to_string(),
+                            "p_amount".to_string(),
+                            "p_new_user_balance".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("record_bump_rta_best").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_guild_id".to_string(),
+                            "p_user_id".to_string(),
+                            "p_event_type".to_string(),
+                            "p_elapsed_ms".to_string(),
+                            "p_completed_at".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("record_bump_rta_worst").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_guild_id".to_string(),
+                            "p_user_id".to_string(),
+                            "p_event_type".to_string(),
+                            "p_elapsed_ms".to_string(),
+                            "p_completed_at".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("get_bump_rta_global_ranking").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_event_type".to_string(),
+                            "p_limit".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("get_bump_rta_global_slowest_ranking").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_event_type".to_string(),
+                            "p_limit".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("get_bump_rta_global_combined_ranking").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["p_limit".to_string()])
+                            .iter()
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("get_bump_rta_global_combined_slowest_ranking").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["p_limit".to_string()])
+                            .iter()
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("get_bump_rta_record_ranks").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_guild_id".to_string(),
+                            "p_event_type".to_string(),
+                            "p_elapsed_ms".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("party_game_record_win").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_guild_id".to_string(),
+                            "p_user_id".to_string(),
+                            "p_game".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("economy_pool_seed").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_pool".to_string(),
+                            "p_treasury".to_string(),
+                            "p_total_recycled".to_string(),
+                            "p_total_paid".to_string(),
+                            "p_total_released".to_string(),
+                            "p_total_boosted".to_string(),
+                            "p_lottery_boost_pending".to_string(),
+                            "p_total_house_paid".to_string(),
+                            "p_last_release_date".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("economy_pool_pay_house").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["p_amount".to_string()])
+                            .iter()
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("economy_pool_refund_house").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "p_pool_part".to_string(),
+                            "p_treasury_part".to_string(),
+                        ])
+                        .iter()
+                        .cloned()
+                        .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("economy_pool_add_loss").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["p_amount".to_string()])
+                            .iter()
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("economy_pool_pay").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["p_amount".to_string()])
+                            .iter()
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("economy_pool_refund").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["p_amount".to_string()])
+                            .iter()
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
+pub fn __data_RPC_SCALAR_RESULTS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "transfer_coins".to_string(),
+            "party_game_record_win".to_string(),
+            "economy_pool_refund_house".to_string(),
+            "economy_pool_pay".to_string(),
+            "economy_pool_refund".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_FILTER_OPERATORS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "eq".to_string(),
+            "neq".to_string(),
+            "gt".to_string(),
+            "gte".to_string(),
+            "lt".to_string(),
+            "lte".to_string(),
+            "like".to_string(),
+            "ilike".to_string(),
+            "contains".to_string(),
+            "is".to_string(),
+            "in".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
 }
 
 pub const MAX_LIMIT: i64 = 10000;
@@ -304,7 +575,15 @@ pub fn __data__primary_key_cache() -> &'static HashMap<String, (f64, Vec<String>
 
 // UNIMPLEMENTED: function _identifier: return type annotation has no Rust equivalent in v1 (api/app.py:155:0)
 
-// UNIMPLEMENTED: function `_adapt` has unannotated parameter(s): value (api/app.py:161:0)
+pub fn _adapt(value: &Value, column: String, types: HashMap<String, String>) -> Value {
+    if todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent") == "jsonb" {
+        return Jsonb(value);
+    }
+    if todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent") == "json" {
+        return Json(value);
+    }
+    value.clone()
+}
 
 // UNIMPLEMENTED: function _where: return type annotation has no Rust equivalent in v1 (api/app.py:169:0)
 
@@ -431,7 +710,14 @@ pub fn healthz(request: Request) -> Value {
             return __v;
         }
     }
-    serde_json::json!({ "status": "ok" })
+    serde_json::Value::Object(
+        vec![(
+            ("status").to_string(),
+            serde_json::to_value(&("ok")).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    )
 }
 
 // UNIMPLEMENTED: decorator `@app.post("/v1/query")` is unsupported by default (api/app.py:363:0)
@@ -453,58 +739,6 @@ pub fn rpc(request: Request, body: RPCRequest, authorization: Option<String>) ->
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut TABLES = std::collections::HashSet::from([
-            "bot_kv".to_string(),
-            "users".to_string(),
-            "transaction_history".to_string(),
-            "bump_rta_settings".to_string(),
-            "bump_rta_records".to_string(),
-            "bump_rta_worst_records".to_string(),
-            "bump_rta_events".to_string(),
-            "bump_rta_pending".to_string(),
-            "bump_rta_reminders".to_string(),
-            "jinrou_ratings".to_string(),
-            "fujo_users".to_string(),
-            "fujo_activities".to_string(),
-            "playlists".to_string(),
-            "user_music_playlists".to_string(),
-            "party_game_ranking".to_string(),
-            "party_game_monthly_ranking".to_string(),
-            "luna_ai_memories".to_string(),
-            "luna_ai_turns".to_string(),
-            "lll_profiles".to_string(),
-            "lll_battles".to_string(),
-            "economy_pool_state".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut RPC_SCALAR_RESULTS = std::collections::HashSet::from([
-            "transfer_coins".to_string(),
-            "party_game_record_win".to_string(),
-            "economy_pool_refund_house".to_string(),
-            "economy_pool_pay".to_string(),
-            "economy_pool_refund".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut FILTER_OPERATORS = std::collections::HashSet::from([
-            "eq".to_string(),
-            "neq".to_string(),
-            "gt".to_string(),
-            "gte".to_string(),
-            "lt".to_string(),
-            "lte".to_string(),
-            "like".to_string(),
-            "ilike".to_string(),
-            "contains".to_string(),
-            "is".to_string(),
-            "in".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
         let mut app = FastAPI();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

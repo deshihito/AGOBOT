@@ -732,6 +732,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1990,7 +2049,7 @@ pub struct MemoryStore {
 impl MemoryStore {
     pub fn new() -> Self {
         Self {
-            data: serde_json::json!({}),
+            data: serde_json::Value::Object(vec![].into_iter().collect()),
         }
     }
     // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_shortcut_params.py:31:4)
@@ -2309,26 +2368,169 @@ impl EffectiveParamsTest {
         __errs
     }
     pub fn test_legacy_options_become_params(&mut self) {
-        let mut item = serde_json::json!({ "action": serde_json::json!({ "root": "game", "value": "game:uno", "options": HashMap::from([("wordlist".to_string(), "standard")]) }) });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = serde_json::Value::Object(
+            vec![(
+                ("action").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("root").to_string(),
+                            serde_json::to_value(&("game")).unwrap(),
+                        ),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("game:uno")).unwrap(),
+                        ),
+                        (
+                            ("options").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("wordlist").to_string(),
+                                    serde_json::to_value(&("standard")).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::shortcut_settings::effective_params(&item)),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("wordlist").to_string()),
+                __XlatePyVal::Str(("standard").to_string()),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_v2_params_override_options_on_same_key(&mut self) {
-        let mut item = serde_json::json!({ "action": serde_json::json!({ "root": "game", "value": "game:uno", "options": serde_json::json!({ "wordlist": "standard", "wager": 10 }) }), "params": HashMap::from([("wordlist".to_string(), "hard")]) });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("game")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("game:uno")).unwrap(),
+                            ),
+                            (
+                                ("options").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("wordlist").to_string(),
+                                            serde_json::to_value(&("standard")).unwrap(),
+                                        ),
+                                        (
+                                            ("wager").to_string(),
+                                            serde_json::to_value(&(10)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("params").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("wordlist").to_string(),
+                            serde_json::to_value(&("hard")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::shortcut_settings::effective_params(&item)),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("wordlist").to_string()),
+                    __XlatePyVal::Str(("hard").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("wager").to_string()),
+                    __XlatePyVal::Int((10) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_missing_or_broken_shapes_yield_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::shortcut_settings::effective_params(
+                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                )),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::shortcut_settings::effective_params(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("action").to_string(),
+                            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::shortcut_settings::effective_params(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("params").to_string(),
+                            serde_json::to_value(&("broken")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2460,9 +2662,46 @@ impl ExecuteShortcutParamsTest {
         __errs
     }
     pub async fn test_vc_receives_only_filtered_valid_params(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = _cog(HashMap::from([("VoiceHub".to_string(), hub)]));
-        let mut item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "vc"), ("value".to_string(), "echo_start")]), "params": HashMap::from([("delay".to_string(), 5), ("pitch".to_string(), 3), ("bogus".to_string(), 1)]) });
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("echo_start")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("params").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("delay").to_string(), serde_json::to_value(&(5)).unwrap()),
+                            (("pitch").to_string(), serde_json::to_value(&(3)).unwrap()),
+                            (("bogus").to_string(), serde_json::to_value(&(1)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut result = (cog.execute_shortcut(_message(10), item)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2476,9 +2715,42 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_vc_invalid_values_are_dropped_not_fatal(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = _cog(HashMap::from([("VoiceHub".to_string(), hub)]));
-        let mut item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "vc"), ("value".to_string(), "echo_start")]), "params": HashMap::from([("delay".to_string(), 999)]) });
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("echo_start")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("params").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(("delay").to_string(), serde_json::to_value(&(999)).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut result = (cog.execute_shortcut(_message(10), item)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2489,9 +2761,33 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_vc_without_params_calls_as_before(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = _cog(HashMap::from([("VoiceHub".to_string(), hub)]));
-        let mut item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "vc"), ("value".to_string(), "join")]) });
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("join")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         (cog.execute_shortcut(_message(10), item)).await;
         let (mut _args, mut kwargs) = hub.get_attr("dispatch_voice_action").call_args;
         todo!(
@@ -2499,9 +2795,48 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_game_legacy_options_are_passed(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = _cog(HashMap::from([("GameHub".to_string(), hub)]));
-        let mut item = serde_json::json!({ "user_id": 10, "action": serde_json::json!({ "root": "game", "value": "game:uno", "options": HashMap::from([("wordlist".to_string(), "standard")]) }) });
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("game")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("game:uno")).unwrap(),
+                            ),
+                            (
+                                ("options").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("wordlist").to_string(),
+                                        serde_json::to_value(&("standard")).unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut result = (cog.execute_shortcut(_message(10), item)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2515,9 +2850,48 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_game_v2_params_are_passed(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = _cog(HashMap::from([("GameHub".to_string(), hub)]));
-        let mut item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "game"), ("value".to_string(), "game:uno")]), "params": HashMap::from([("wordlist".to_string(), "hard")]) });
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("game")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("game:uno")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("params").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("wordlist").to_string(),
+                            serde_json::to_value(&("hard")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         (cog.execute_shortcut(_message(10), item)).await;
         let (mut _args, mut kwargs) = hub.get_attr("start_game").call_args;
         todo!(
@@ -2525,10 +2899,46 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_general_and_support_called_without_params(&mut self) {
-        let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = _cog(HashMap::from([("SupportCog".to_string(), support)]));
         cog.dispatch_general = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut general_item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "general"), ("value".to_string(), "miq_help")]), "params": HashMap::from([("delay".to_string(), 5)]) });
+        let mut general_item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("general")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("miq_help")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("params").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(("delay").to_string(), serde_json::to_value(&(5)).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2539,7 +2949,43 @@ impl ExecuteShortcutParamsTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut support_item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "support"), ("value".to_string(), "ticket")]), "params": HashMap::from([("delay".to_string(), 5)]) });
+        let mut support_item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("support")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("ticket")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("params").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(("delay").to_string(), serde_json::to_value(&(5)).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1118,6 +1116,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2481,15 +2538,150 @@ impl ImportBotKVTest {
         self.temp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.snapshot = std::path::PathBuf::from(self.temp.name()).join("bot_kv.json");
-        std::fs::write(&self.snapshot, &serde_json::to_string(&serde_json::json!({ "guild_settings": serde_json::json!({ "123": HashMap::from([("enabled".to_string(), true)]) }), "__pending__": serde_json::json!({ "guild_settings": serde_json::json!({ "456": serde_json::json!({ "value": HashMap::from([("enabled".to_string(), false)]) }), "789": HashMap::from([("deleted".to_string(), true)]) }) }) })).unwrap()).unwrap();
+        std::fs::write(
+            &self.snapshot,
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_settings").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("123").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("enabled").to_string(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("__pending__").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("guild_settings").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("456").to_string(),
+                                            (serde_json::Value::Object(
+                                                vec![(
+                                                    ("value").to_string(),
+                                                    (serde_json::Value::Object(
+                                                        vec![(
+                                                            ("enabled").to_string(),
+                                                            serde_json::to_value(&(false)).unwrap(),
+                                                        )]
+                                                        .into_iter()
+                                                        .collect(),
+                                                    ))
+                                                    .clone(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ))
+                                            .clone(),
+                                        ),
+                                        (
+                                            ("789").to_string(),
+                                            (serde_json::Value::Object(
+                                                vec![(
+                                                    ("deleted").to_string(),
+                                                    serde_json::to_value(&(true)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ))
+                                            .clone(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        )
+        .unwrap();
     }
     pub fn test_snapshot_parses_namespaces_and_pending_journal(&mut self) {
-        let (mut normal, mut pending) = importer.read_snapshot(self.snapshot);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut normal, mut pending) =
+            crate::tools::import_bot_kv_json::read_snapshot(&self.snapshot);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (normal)
+                    .iter()
+                    .map(|__pyv_2| {
+                        let __pyt_3 = (__pyv_2);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                            __xlate_py_from_json((&__pyt_3.2)),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("guild_settings").to_string()),
+                __XlatePyVal::Str(("123").to_string()),
+                __XlatePyVal::Dict(vec![(
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                )]),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (pending)
+                    .iter()
+                    .map(|__pyv_6| {
+                        let __pyt_7 = (__pyv_6);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                            __XlatePyVal::Bool(*(&__pyt_7.2)),
+                            __xlate_py_from_json((&__pyt_7.3)),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("guild_settings").to_string()),
+                    __XlatePyVal::Str(("456").to_string()),
+                    __XlatePyVal::Bool((false)),
+                    __XlatePyVal::Dict(vec![(
+                        __XlatePyVal::Str(("enabled").to_string()),
+                        __XlatePyVal::Bool((false)),
+                    )]),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("guild_settings").to_string()),
+                    __XlatePyVal::Str(("789").to_string()),
+                    __XlatePyVal::Bool((true)),
+                    __XlatePyVal::Null,
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_refuses_non_local_database_target(&mut self) {
@@ -2510,8 +2702,8 @@ impl ImportBotKVTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                sql.into_iter()
-                    .any(|statement| *statement.startswith(("INSERT", "UPDATE", "DELETE"))),
+                (sql.into_iter()
+                    .any(|statement| *statement.startswith(("INSERT", "UPDATE", "DELETE")))),
             ),
             self.__base.long_message,
             None,
@@ -2559,15 +2751,8 @@ impl ImportBotKVTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (dml.into_iter()
-                    .map(|statement| statement.lstrip().upper().startswith("DELETE"))
-                    .sum::<i64>()) as i128,
-            ),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
 }

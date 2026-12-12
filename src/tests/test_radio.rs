@@ -3,6 +3,8 @@
 //! 局リストの健全性・設定の正規化・セッション管理の自動退出免除・
 //! パネルの構築・開始/停止の流れを、実ネットワークなし（フェイク）で検証する。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -1123,6 +1125,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2375,8 +2436,11 @@ fn __xlate_assert_count_eq(
 
 // project import `core.vc` resolved via crate::
 
+pub use crate::core::vc::radio::clean_radio_settings;
+pub use crate::core::vc::radio::radio_settings;
+pub use crate::core::vc::radio::save_radio_settings;
 pub use crate::core::vc::radio::DEFAULT_STATION;
-// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): STATIONS, STATION_BY_ID, RadioCog, RadioPanelView, clean_radio_settings, radio_settings, save_radio_settings (tests/test_radio.py:21:0)
+// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): STATIONS, STATION_BY_ID, RadioCog, RadioPanelView (tests/test_radio.py:21:0)
 
 pub use crate::core::vc::voice_session::VoiceSession;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceSessionManager (tests/test_radio.py:25:0)
@@ -2487,40 +2551,170 @@ impl CleanSettingsTest {
     }
     pub fn test_defaults(&mut self) {
         let mut cfg = clean_radio_settings(());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cfg)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("station").to_string()),
+                    __XlatePyVal::Str((DEFAULT_STATION).to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Null,
+                ),
+                (
+                    __XlatePyVal::Str(("always_on").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("playing").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(clean_radio_settings(&serde_json::Value::Object(vec![].into_iter().collect()))),
+            ),
+            __xlate_py_from_json(&(cfg)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_values_fall_back(&mut self) {
-        let mut cfg = clean_radio_settings(
-            serde_json::json!({ "station": "nope", "channel_id": -5, "always_on": 1, "playing": 0 }),
+        let mut cfg = clean_radio_settings(&serde_json::Value::Object(
+            vec![
+                (
+                    ("station").to_string(),
+                    serde_json::to_value(&("nope")).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(-5)).unwrap(),
+                ),
+                (
+                    ("always_on").to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+                (("playing").to_string(), serde_json::to_value(&(0)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str((DEFAULT_STATION).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((cfg)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("always_on")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("playing")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_valid_values_kept(&mut self) {
-        let mut cfg = clean_radio_settings(
-            serde_json::json!({ "station": "lush", "channel_id": 123, "always_on": true, "playing": true }),
+        let mut cfg = clean_radio_settings(&serde_json::Value::Object(
+            vec![
+                (
+                    ("station").to_string(),
+                    serde_json::to_value(&("lush")).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(123)).unwrap(),
+                ),
+                (
+                    ("always_on").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("playing").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("lush").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((123) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("always_on")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("playing")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2608,21 +2802,91 @@ impl SettingsRoundtripTest {
         use_temp_settings(self);
     }
     pub async fn test_save_and_read(&mut self) {
-        (save_radio_settings(42)).await;
+        (save_radio_settings(
+            42,
+            HashMap::from([
+                (
+                    "station".to_string(),
+                    serde_json::to_value(&("lush")).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(777)).unwrap(),
+                ),
+                (
+                    "always_on".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "playing".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
         let mut cfg = radio_settings(42);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("lush").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((777) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("always_on")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("playing")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_other_guild_unaffected(&mut self) {
-        (save_radio_settings(42)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        (save_radio_settings(
+            42,
+            HashMap::from([(
+                "station".to_string(),
+                serde_json::to_value(&("lush")).unwrap(),
+            )]),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((radio_settings(43))
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str((DEFAULT_STATION).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2648,7 +2912,14 @@ impl FakeChannel {
         __this.mention = "<#10>".to_string();
         __this
     }
-    // UNIMPLEMENTED: return type of `connect` cannot be determined uniquely from its return statements (tests/test_radio.py:99:4)
+    pub async fn connect(&mut self, kwargs: HashMap<String, Value>) -> FakeVoiceClient {
+        let mut vc = FakeVoiceClient::new(
+            serde_json::to_value(&(self.guild)).unwrap(),
+            serde_json::to_value(&(self)).unwrap(),
+        );
+        self.guild.voice_client = vc;
+        vc
+    }
 }
 
 #[derive(Debug)]
@@ -2711,7 +2982,7 @@ impl FakeGuild {
         };
         __this.id = guild_id;
         __this.voice_client = None;
-        __this.channel = FakeChannel::new(serde_json::json!(__this), 10);
+        __this.channel = FakeChannel::new(serde_json::to_value(&(__this)).unwrap(), 10);
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
@@ -2945,17 +3216,41 @@ impl RadioFlowTest {
         // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): has_audio_source (tests/test_radio.py:196:8)
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut cfg = radio_settings(guild.id);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("playing")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cfg)
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("lush").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut released = (cog.stop_radio(guild.id)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((radio_settings(guild.id))
+                    .get("playing")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_always_on_sets_idle_exempt(&mut self) {
@@ -2963,7 +3258,14 @@ impl RadioFlowTest {
         let mut cog = RadioCog(bot);
         let mut guild = FakeGuild::new(1);
         bot.get_guild = |gid| if gid == guild.id { guild } else { () };
-        (save_radio_settings(guild.id)).await;
+        (save_radio_settings(
+            guild.id,
+            HashMap::from([(
+                "always_on".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
         (cog.start_radio(guild, guild.channel, FakeUser::new(), "lush")).await;
         let mut session = cog.manager.get(guild.id);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

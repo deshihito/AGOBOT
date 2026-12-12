@@ -926,33 +926,75 @@ impl NyokkiSession {
             round_over: false,
             _cpu_plans: serde_json::Value::Null,
         };
-        __this.players = Some(serde_json::json!(player_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this.cpu_ids = Some(serde_json::json!(cpu_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()));
-        __this.rng = Some(serde_json::json!(if rng.is_some() {
-            rng
-        } else {
-            __XlateRandom::new_unseeded()
-        }));
-        __this.outs = Some(serde_json::json!(__this
-            .players
-            .into_iter()
-            .map(|uid| (uid, 0))
-            .collect::<std::collections::HashMap<_, _>>()));
+        __this.players = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (player_ids);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this.cpu_ids = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (cpu_ids);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
+        );
+        __this.rng = Some(
+            serde_json::to_value(
+                &(if rng.is_some() {
+                    rng
+                } else {
+                    __XlateRandom::new_unseeded()
+                }),
+            )
+            .unwrap(),
+        );
+        __this.outs = Some(
+            serde_json::to_value(
+                &(__this
+                    .players
+                    .into_iter()
+                    .map(|uid| (uid, 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.eliminated = std::collections::HashSet::new();
         __this.round_no = 0;
         __this.finished = false;
-        __this.champions = Some(serde_json::json!(vec![]));
+        __this.champions = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.draw = false;
-        __this.active = Some(serde_json::json!(vec![]));
+        __this.active = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.escaped = std::collections::HashSet::new();
         __this.round_out = std::collections::HashSet::new();
         __this.target = 1;
@@ -960,7 +1002,7 @@ impl NyokkiSession {
         __this.window_start = 0.0;
         __this.extended = false;
         __this.round_over = true;
-        __this._cpu_plans = serde_json::json!({});
+        __this._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
     pub fn remaining(&mut self) {
@@ -977,12 +1019,17 @@ impl NyokkiSession {
             return;
         }
         self.round_no += 1;
-        self.active = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .filter(|uid| !self.eliminated.contains(&uid))
-            .map(|uid| uid)
-            .collect::<Vec<_>>()));
+        self.active = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .filter(|uid| !self.eliminated.contains(&uid))
+                    .map(|uid| uid)
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         self.escaped = std::collections::HashSet::new();
         self.round_out = std::collections::HashSet::new();
         self.target = 1;
@@ -1015,14 +1062,16 @@ impl NyokkiSession {
         todo!("UNIMPLEMENTED: method `_finish_round` return type annotation has no Rust equivalent")
     }
     pub fn _plan_cpu(&mut self, now: f64) {
-        self._cpu_plans = serde_json::json!({});
+        self._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
         for uid in self.remaining() {
             if !self.cpu_ids.contains(&uid) {
                 continue;
             }
             if self.rng.random() < CPU_DECLARE_CHANCE {
-                self._cpu_plans[uid] =
-                    serde_json::json!((now as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0));
+                self._cpu_plans[uid] = serde_json::to_value(
+                    &((now as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0)),
+                )
+                .unwrap();
             }
         }
     }

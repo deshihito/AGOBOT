@@ -1234,6 +1234,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2544,17 +2603,17 @@ impl HoshiFlowTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(g.challenge(10, 1)),
+            __XlatePyVal::Bool((g.challenge(10, 1))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.place(10, FLOWER)),
+            __XlatePyVal::Bool((g.place(10, FLOWER))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(g.place(10, FLOWER)),
+            __XlatePyVal::Bool((g.place(10, FLOWER))),
             self.__base.long_message,
             None,
         );
@@ -2566,23 +2625,23 @@ impl HoshiFlowTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.challenge(10, 2)),
+            __XlatePyVal::Bool((g.challenge(10, 2))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.pass_bid(20)),
+            __XlatePyVal::Bool((g.pass_bid(20))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.pass_bid(30)),
+            __XlatePyVal::Bool((g.pass_bid(30))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(g.phase.to_string()),
-            __XlatePyVal::Str("reveal".to_string()),
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("reveal").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2608,8 +2667,8 @@ impl HoshiFlowTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(g.phase.to_string()),
-            __XlatePyVal::Str("place".to_string()),
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("place").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2655,13 +2714,13 @@ impl HoshiFlowTest {
         place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
         g.challenge(10, 1);
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.raise_bid(20, 2)),
+            __XlatePyVal::Bool((g.raise_bid(20, 2))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &g.challenger {
-                Some(__pyv_1) => __XlatePyVal::Int((*__pyv_1) as i128),
+            match &(g.challenger) {
+                Some(__pyv_1) => __XlatePyVal::Int((*(__pyv_1)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((20) as i128),
@@ -2669,18 +2728,18 @@ impl HoshiFlowTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.pass_bid(30)),
+            __XlatePyVal::Bool((g.pass_bid(30))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(g.pass_bid(10)),
+            __XlatePyVal::Bool((g.pass_bid(10))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(g.phase.to_string()),
-            __XlatePyVal::Str("reveal".to_string()),
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("reveal").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2699,14 +2758,14 @@ impl HoshiFlowTest {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
         __xlate_assert_eq(
-            __XlatePyVal::Str(g.phase.to_string()),
-            __XlatePyVal::Str("done".to_string()),
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("done").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &g.winner {
-                Some(__pyv_3) => __XlatePyVal::Int((*__pyv_3) as i128),
+            match &(g.winner) {
+                Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((10) as i128),
@@ -2743,9 +2802,9 @@ impl HoshiFlowTest {
         __xlate_assert_in(
             __XlatePyVal::Int((10) as i128),
             __XlatePyVal::Set(
-                g.eliminated
+                (g.eliminated)
                     .iter()
-                    .map(|__pyv_5| __XlatePyVal::Int((*__pyv_5) as i128))
+                    .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
                     .collect(),
             ),
             self.__base.long_message,

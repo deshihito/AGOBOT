@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 28,
- "partial": 6,
+ "total": 369,
+ "full": 334,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/invites.py:8:0",
@@ -13,82 +13,94 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:11:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
-  },
-  {
    "src": "core/support/server_assist/features/invites.py:12:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/invites.py:58:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait_until_ready` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:48:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_remember` has unannotated parameter(s): invites"
+   "src": "core/support/server_assist/features/invites.py:59:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:57:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prime` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/invites.py:60:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `start_tasks` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/invites.py:69:11",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_invite_create` has unannotated parameter(s): cog, invite"
+   "src": "core/support/server_assist/features/invites.py:92:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_invite_delete` has unannotated parameter(s): cog, invite"
+   "src": "core/support/server_assist/features/invites.py:101:58",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_embed` has unannotated parameter(s): member, invite"
+   "src": "core/support/server_assist/features/invites.py:102:55",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:111:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_member_join` has unannotated parameter(s): cog, member"
+   "src": "core/support/server_assist/features/invites.py:107:60",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format_dt` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:119:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:129:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:133:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:139:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:142:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/server_assist/features/invites.py:148:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:173:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -121,6 +133,24 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:49:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:59:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:128:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/server_assist/features/invites.py:28:20",

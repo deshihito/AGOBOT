@@ -2864,6 +2864,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -4156,7 +4215,7 @@ impl FakeTable {
         };
         __this._db = Some(db);
         __this._name = Some(name);
-        __this._filters = serde_json::json!({});
+        __this._filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this._action = "select".to_string();
         __this._values = None;
         __this._on_conflict = None;
@@ -4207,18 +4266,22 @@ impl FakeTable {
         if self._action.as_str() == "select" {
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::json!(rows
-                    .into_iter()
-                    .filter(|r| self._match(r))
-                    .map(|r| dict(r))
-                    .collect::<Vec<_>>()),
+                serde_json::to_value(
+                    &(rows
+                        .into_iter()
+                        .filter(|r| self._match(r))
+                        .map(|r| dict(r))
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
             )]);
         }
         if self._action.as_str() == "insert" {
             rows.push(dict(self._values));
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::json!(vec![self._values]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(self._values)).unwrap()]))
+                    .unwrap(),
             )]);
         }
         if self._action.as_str() == "upsert" {
@@ -4246,14 +4309,16 @@ impl FakeTable {
                     }
                     return __XlateNamespace::new(vec![(
                         "data".to_string(),
-                        serde_json::json!(vec![row]),
+                        serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap()]))
+                            .unwrap(),
                     )]);
                 }
             }
             rows.push(dict(self._values));
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::json!(vec![self._values]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(self._values)).unwrap()]))
+                    .unwrap(),
             )]);
         }
         if self._action.as_str() == "update" {
@@ -4262,13 +4327,22 @@ impl FakeTable {
                     row.update(self._values);
                 }
             }
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(vec![]))]);
+            return __XlateNamespace::new(vec![(
+                "data".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            )]);
         }
         if self._action.as_str() == "delete" {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_disboard_rta_notify_flow.py:207:12)
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(vec![]))]);
+            return __XlateNamespace::new(vec![(
+                "data".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            )]);
         }
-        __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(vec![]))])
+        __XlateNamespace::new(vec![(
+            "data".to_string(),
+            serde_json::to_value(&(vec![])).unwrap(),
+        )])
     }
 }
 
@@ -4283,7 +4357,7 @@ impl FakeDB {
             tables: serde_json::Value::Null,
             rpc_calls: Vec::new(),
         };
-        __this.tables = serde_json::json!({});
+        __this.tables = serde_json::Value::Object(vec![].into_iter().collect());
         __this.rpc_calls = vec![];
         __this
     }
@@ -4311,7 +4385,7 @@ impl FakeChannel {
             _next_id: 0i64,
         };
         __this.id = Some(cid);
-        __this.r#type = Some(serde_json::json!(0i64));
+        __this.r#type = Some(serde_json::to_value(&(0i64)).unwrap());
         __this.sent = vec![];
         __this._next_id = __pypow_i64(10 as i64, 18 as u32);
         __this
@@ -4320,10 +4394,14 @@ impl FakeChannel {
         self.sent.push(kwargs);
         self._next_id += 1;
         __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(self._next_id)),
+            (
+                "id".to_string(),
+                serde_json::to_value(&(self._next_id)).unwrap(),
+            ),
             (
                 "created_at".to_string(),
-                serde_json::json!(__XlateDatetime::now(Some(__XlateTimezone::utc()))),
+                serde_json::to_value(&(__XlateDatetime::now(Some(__XlateTimezone::utc()))))
+                    .unwrap(),
             ),
         ])
     }
@@ -4724,9 +4802,12 @@ impl SendFailureVisibilityTest {
         let mut bot = __XlateNamespace::new(vec![
             (
                 "db_api".to_string(),
-                serde_json::json!(__XlateObject::new()),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
             ),
-            ("get_channel".to_string(), serde_json::json!(|cid| channel)),
+            (
+                "get_channel".to_string(),
+                serde_json::to_value(&(|cid| channel)).unwrap(),
+            ),
         ]);
         let mut cog = BumpRta(bot);
         cog.db = db;
@@ -4734,9 +4815,35 @@ impl SendFailureVisibilityTest {
         cog._sleep_until = |target| gate.wait();
         cog._send_lead = || 0.0;
         let mut t0 = __XlateDatetime::new(2026, 11, 8, 1, 0, 0, 0, Some(__XlateTimezone::utc()));
-        db.tables["bump_rta_pending"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": format!("{}", GUILD_ID), "user_id": format!("{}", USER_ID), "event_type": "dcafe", "bump_message_id": format!("{}", _snowflake(t0)), "bump_at": t0.isoformat() })
-        ]);
+        db.tables["bump_rta_pending"] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&(format!("{}", GUILD_ID))).unwrap(),
+                    ),
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(format!("{}", USER_ID))).unwrap(),
+                    ),
+                    (
+                        ("event_type").to_string(),
+                        serde_json::to_value(&("dcafe")).unwrap(),
+                    ),
+                    (
+                        ("bump_message_id").to_string(),
+                        serde_json::to_value(&(format!("{}", _snowflake(t0)))).unwrap(),
+                    ),
+                    (
+                        ("bump_at").to_string(),
+                        serde_json::to_value(&(t0.isoformat())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
         let mut t1 = ((t0) + (__XlateTimedelta::from_parts(0, 5, 0, 0, 0, 2, 0)));
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 40i64);
         let __ut_res_0 = __xlate_catch_future(async {
@@ -4757,7 +4864,7 @@ impl SendFailureVisibilityTest {
                 (__len(&__get_or(
                     &db.tables,
                     "bump_rta_events",
-                    serde_json::json!(vec![]),
+                    serde_json::to_value(&(vec![])).unwrap(),
                 ))) as i128,
             ),
             __XlatePyVal::Int((1) as i128),
@@ -4767,17 +4874,20 @@ impl SendFailureVisibilityTest {
     }
     pub async fn test_unresolvable_channel_logs_warning_and_stays_unsent(&mut self) {
         let mut db = FakeDB::new();
-        let mut channel = FakeChannel::new(serde_json::json!(CHANNEL_ID));
+        let mut channel = FakeChannel::new(serde_json::to_value(&(CHANNEL_ID)).unwrap());
         // UNIMPLEMENTED: function `fetch_channel` has unannotated parameter(s): cid (tests/test_disboard_rta_notify_flow.py:410:8)
         let mut bot = __XlateNamespace::new(vec![
             (
                 "db_api".to_string(),
-                serde_json::json!(__XlateObject::new()),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
             ),
-            ("get_channel".to_string(), serde_json::json!(|cid| ())),
+            (
+                "get_channel".to_string(),
+                serde_json::to_value(&(|cid| ())).unwrap(),
+            ),
             (
                 "fetch_channel".to_string(),
-                serde_json::json!(fetch_channel),
+                serde_json::to_value(&(fetch_channel)).unwrap(),
             ),
         ]);
         let mut cog = BumpRta(bot);
@@ -4811,9 +4921,10 @@ impl SendFailureVisibilityTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .iter()
-                    .any(|line| *line.contains("could not be resolved")),
+                    .any(|line| *line.contains("could not be resolved"))),
             ),
             self.__base.long_message,
             Some(format!(
@@ -4824,16 +4935,15 @@ impl SendFailureVisibilityTest {
                 )
             )),
         );
-        let mut row = db
-            .tables
+        let mut row = ((db.tables)
             .get("bump_rta_reminders")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_reminders")))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         {
-            let __v = __xlate_py_from_json(__get(&row, "sent_at"));
+            let __v = __xlate_py_from_json((__get(&row, "sent_at")));
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -4849,9 +4959,12 @@ impl SendFailureVisibilityTest {
         let mut bot = __XlateNamespace::new(vec![
             (
                 "db_api".to_string(),
-                serde_json::json!(__XlateObject::new()),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
             ),
-            ("get_channel".to_string(), serde_json::json!(|cid| channel)),
+            (
+                "get_channel".to_string(),
+                serde_json::to_value(&(|cid| channel)).unwrap(),
+            ),
         ]);
         let mut cog = BumpRta(bot);
         cog.db = db;
@@ -4884,9 +4997,10 @@ impl SendFailureVisibilityTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .iter()
-                    .any(|line| *line.contains("send rejected")),
+                    .any(|line| *line.contains("send rejected"))),
             ),
             self.__base.long_message,
             Some(format!(

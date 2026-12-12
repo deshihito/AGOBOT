@@ -1,7 +1,5 @@
 //! 表示モダン化 §4.1-5/6: we() 共通化と shortcuts の ephemeral 消失ガード。
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -106,6 +104,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -723,6 +729,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2008,20 +2073,20 @@ impl SharedEmbedFactoryTest {
     pub fn test_shared_we_defaults_to_white(&mut self) {
         let mut embed = shared_we("説明");
         __xlate_assert_eq(
-            match &embed.description {
-                Some(__pyv_1) => __XlatePyVal::Str(__pyv_1.to_string()),
+            match &(embed.description) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("説明".to_string()),
+            __XlatePyVal::Str(("説明").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &embed.title {
-                Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+            match &(embed.title) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("題".to_string()),
+            __XlatePyVal::Str(("題").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2061,16 +2126,25 @@ impl SharedEmbedFactoryTest {
             .Path(std::path::PathBuf::from(file!()))
             .resolve()
             .parents[1 as usize];
-        for rel in (
-            "core/vc/music/common.py",
-            "core/game/doubt/cog.py",
-            "core/vc/karaoke/entry.py",
-            "core/vc/rec/entry.py",
-            "core/vc/transcription/entry.py",
-            "core/vc/voicechanger/entry.py",
-        )
+        for rel in {
+            let __t = ((
+                "core/vc/music/common.py",
+                "core/game/doubt/cog.py",
+                "core/vc/karaoke/entry.py",
+                "core/vc/rec/entry.py",
+                "core/vc/transcription/entry.py",
+                "core/vc/voicechanger/entry.py",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
             .into_iter()
-        {
+        } {
             let mut text = __truediv((root as f64), (rel as f64)).read_text();
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
@@ -2118,15 +2192,39 @@ impl MessageShortcutGuardTest {
         __errs
     }
     pub fn test_blocked_ids_are_personal_general_actions(&mut self) {
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
+            __xlate_assert_true(
+                __XlatePyVal::Bool((action_id.starts_with(&"general:"))),
+                self.__base.long_message,
+                Some(format!("{}", action_id)),
+            );
         }
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:miq_settings").to_string()),
+            __XlatePyVal::Set(
+                (action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS)
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:status").to_string()),
+            __XlatePyVal::Set(
+                (action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS)
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_blocked_actions_have_no_shortcut_surface(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS {
+        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
             let mut spec = registry.get(action_id);
             todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
@@ -2136,15 +2234,19 @@ impl MessageShortcutGuardTest {
         }
     }
     pub fn test_shortcut_roots_exclude_blocked_values(&mut self) {
-        let mut roots = action_registry.build_shortcut_roots();
-        let mut values = roots["general"][1 as usize]
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_label, value) = __comp_item.clone();
-                Some(value)
-            })
-            .collect::<std::collections::HashSet<_>>();
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS {
+        let mut roots = crate::core::general::action_registry::build_shortcut_roots(None);
+        let mut values = (roots
+            .get("general")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general")))
+            .clone())
+        .1
+        .iter()
+        .filter_map(|__comp_item| {
+            let (_label, value) = __comp_item.clone();
+            Some(value)
+        })
+        .collect::<std::collections::HashSet<_>>();
+        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2217,12 +2319,42 @@ impl ExecuteShortcutGuardTest {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_embeds_and_shortcut_guard.py:66:8)
         let mut cog = GeneralCog.__new__(GeneralCog);
         cog.bot = __XlateNamespace::new(vec![
-            ("user".to_string(), serde_json::json!(())),
-            ("get_cog".to_string(), serde_json::json!(|_name| ())),
+            ("user".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "get_cog".to_string(),
+                serde_json::to_value(&(|_name| ())).unwrap(),
+            ),
         ]);
         cog.dispatch_general = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(42))]))), ("guild".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(7))]))), ("channel".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(9)), ("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("content".to_string(), serde_json::json!("status"))]);
-        let mut item = serde_json::json!({ "user_id": 42, "action": HashMap::from([("root".to_string(), "general"), ("value".to_string(), "status")]) });
+        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("status")).unwrap())]);
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(42)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("general")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("status")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut result = (cog.execute_shortcut(message, item)).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"

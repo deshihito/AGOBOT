@@ -2,9 +2,9 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 1815,
+ "total": 1820,
  "full": 1545,
- "partial": 29,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:18:0",
@@ -673,10 +673,16 @@
    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_voice_session.py:372:12",
-   "node": "With",
+   "src": "tests/test_voice_session.py:373:16",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "subTest parameter type cannot be proven"
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voice_session.py:374:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_voice_session.py:378:19",

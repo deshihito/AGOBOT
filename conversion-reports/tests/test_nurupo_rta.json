@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1194,
- "full": 986,
- "partial": 48,
+ "full": 985,
+ "partial": 49,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:16:0",
@@ -1041,18 +1041,6 @@
    "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
-   "src": "tests/test_nurupo_rta.py:181:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:183:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:194:16",
    "node": "DictLit",
    "rule": "py-dict",
@@ -1071,22 +1059,40 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_nurupo_rta.py:332:23",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:347:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:353:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_nurupo_rta.py:358:29",

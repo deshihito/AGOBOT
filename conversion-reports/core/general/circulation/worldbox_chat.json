@@ -2,39 +2,39 @@
  "source": "core/general/circulation/worldbox_chat.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 32,
- "partial": 9,
+ "total": 322,
+ "full": 302,
+ "partial": 15,
  "unsupported": [
   {
-   "src": "core/general/circulation/worldbox_chat.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_outbox_entry` has unannotated parameter(s): raw"
+   "src": "core/general/circulation/worldbox_chat.py:104:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_chat.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `claim_is_fresh` has unannotated parameter(s): claim"
+   "src": "core/general/circulation/worldbox_chat.py:106:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_chat.py:101:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `is_stale_sending_claim` has unannotated parameter(s): raw"
+   "src": "core/general/circulation/worldbox_chat.py:125:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_chat.py:109:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `select_pending` has unannotated parameter(s): records"
+   "src": "core/general/circulation/worldbox_chat.py:126:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/circulation/worldbox_chat.py:138:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `_kv` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `_channel_sender` has no usable type annotation (from the __init__ parameter)"
   }
  ],
  "partial_notes": [
@@ -91,6 +91,30 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:82:16",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:83:16",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:119:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:135:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

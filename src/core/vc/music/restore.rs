@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1400,7 +1402,185 @@ impl RestoreMixin {
             }
         }
     }
-    // UNIMPLEMENTED: function _serialize_music_state: return type annotation has no Rust equivalent in v1 (core/vc/music/restore.py:62:4)
+    pub fn _serialize_music_state(&self, guild_id: i64) -> Option<Value> {
+        let mut state = self.states.get(guild_id);
+        if state.is_none() {
+            return None;
+        }
+        let mut queue_items = vec![];
+        for item in state["queue"]._queue.into_iter().collect::<Vec<_>>() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:78:12)
+            queue_items.push(vec![target_input, filename, b62_id, is_yt]);
+        }
+        let mut current = ();
+        let mut track = state.get("current_track");
+        if track {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, duration, filename, is_yt, stream_url) escape into enclosing scope (core/vc/music/restore.py:86:12)
+            if stream_url.is_some() {
+                let mut elapsed = (state.get("elapsed_offset", 0) || (0 != 0) as f64);
+                if !(state.get("is_paused")) && state.get("start_time") {
+                    elapsed += (0.0).max(
+                        std::time::SystemTime::now()
+                            .duration_since(std::time::UNIX_EPOCH)
+                            .unwrap()
+                            .as_secs_f64()
+                            - (state["start_time"] as f64),
+                    ) * (state.get("speed", 1.0) || (1.0 != 0.0) as f64);
+                }
+                if duration {
+                    elapsed = (elapsed).min((duration as f64));
+                }
+                current = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("filename").to_string(),
+                            serde_json::to_value(&(filename)).unwrap(),
+                        ),
+                        (
+                            ("duration").to_string(),
+                            serde_json::to_value(&(duration)).unwrap(),
+                        ),
+                        (
+                            ("b62_id").to_string(),
+                            serde_json::to_value(&(b62_id)).unwrap(),
+                        ),
+                        (
+                            ("is_yt").to_string(),
+                            serde_json::to_value(&(is_yt)).unwrap(),
+                        ),
+                        (
+                            ("page_url").to_string(),
+                            serde_json::to_value(&(state.get("current_yt_page_url"))).unwrap(),
+                        ),
+                        (
+                            ("stream_url").to_string(),
+                            serde_json::to_value(&(if is_yt { () } else { stream_url })).unwrap(),
+                        ),
+                        (
+                            ("elapsed").to_string(),
+                            serde_json::to_value(&((0.0).max(elapsed))).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
+            }
+        }
+        if current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled")) {
+            return None;
+        }
+        let mut session = self.voice_sessions.get(guild_id);
+        let mut panel = state.get("panel_message");
+        let mut panel_ref = ();
+        if panel.is_some() && getattr(panel, "id", ()).is_some() {
+            let mut panel_channel = getattr(panel, "channel", ());
+            if panel_channel.is_some() {
+                panel_ref = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("channel_id").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let _ = &panel_channel;
+                                    ()
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("message_id").to_string(),
+                            serde_json::to_value(&(panel.id)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
+            }
+        }
+        Some(serde_json::Value::Object(
+            vec![
+                (
+                    ("voice_channel_id").to_string(),
+                    serde_json::to_value(&(if session { session.channel_id } else { () })).unwrap(),
+                ),
+                (
+                    ("text_channel_id").to_string(),
+                    serde_json::to_value(
+                        &(if session {
+                            getattr(session.text_channel, "id", ())
+                        } else {
+                            ()
+                        }),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(if session { session.user_id } else { () })).unwrap(),
+                ),
+                (
+                    ("user_name").to_string(),
+                    serde_json::to_value(&(if session { session.user_name } else { () })).unwrap(),
+                ),
+                (
+                    ("queue").to_string(),
+                    serde_json::to_value(&(queue_items)).unwrap(),
+                ),
+                (
+                    ("current").to_string(),
+                    serde_json::to_value(&(current)).unwrap(),
+                ),
+                (
+                    ("is_paused").to_string(),
+                    serde_json::to_value(&(state.get("is_paused"))).unwrap(),
+                ),
+                (
+                    ("volume").to_string(),
+                    serde_json::to_value(&(state.get("volume", self.default_volume))).unwrap(),
+                ),
+                (
+                    ("speed").to_string(),
+                    serde_json::to_value(&(state.get("speed", self.default_speed))).unwrap(),
+                ),
+                (
+                    ("eq").to_string(),
+                    serde_json::to_value(&(state.get("eq", self.default_eq))).unwrap(),
+                ),
+                (
+                    ("custom_eq_filter").to_string(),
+                    serde_json::to_value(&(state.get("custom_eq_filter"))).unwrap(),
+                ),
+                (
+                    ("loop_mode").to_string(),
+                    serde_json::to_value(&(state.get("loop_mode", "off"))).unwrap(),
+                ),
+                (
+                    ("shuffle_enabled").to_string(),
+                    serde_json::to_value(&(state.get("shuffle_enabled"))).unwrap(),
+                ),
+                (
+                    ("autoplay_enabled").to_string(),
+                    serde_json::to_value(&(state.get("autoplay_enabled"))).unwrap(),
+                ),
+                (
+                    ("panel").to_string(),
+                    serde_json::to_value(&(panel_ref)).unwrap(),
+                ),
+                (
+                    ("saved_at").to_string(),
+                    serde_json::to_value(
+                        &(std::time::SystemTime::now()
+                            .duration_since(std::time::UNIX_EPOCH)
+                            .unwrap()
+                            .as_secs_f64()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
+    }
     pub fn _save_music_snapshot(&self, guild_id: i64) {
         {
             __xlate_install_exc_hook();

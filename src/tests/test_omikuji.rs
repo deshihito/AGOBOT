@@ -1475,6 +1475,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2782,7 +2841,7 @@ impl RankWeightsTest {
     }
     pub fn test_weights_sum_to_100(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((F.RANK_WEIGHTS.into_iter().sum::<i64>()) as i128),
+            __XlatePyVal::Int((F.RANK_WEIGHTS.iter().cloned().sum::<i64>()) as i128),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
             None,
@@ -2827,7 +2886,32 @@ impl RankWeightsTest {
             (100, "大凶"),
         ];
         for (roll, expected) in boundaries {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:58:12)
+            let __ut_label_1 = vec![format!(
+                "roll={}",
+                __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
+            )]
+            .join(", ");
+            let __ut_res_0 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str(
+                        (crate::core::general::omikuji::fortunes::pick_rank(
+                            _FixedRoll::new(serde_json::to_value(&(roll)).unwrap()),
+                            "normal".to_string(),
+                        ))
+                        .to_string(),
+                    ),
+                    __XlatePyVal::Str((expected).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_0 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_1, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
 }
@@ -2882,10 +2966,16 @@ impl PoolCoverageTest {
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
         for rank in F.RANKS {
-            for (name, texts) in F.ITEM_FORTUNES[rank].iter() {
+            for (name, texts) in F
+                .ITEM_FORTUNES
+                .get(&rank)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                .clone()
+                .iter()
+            {
                 for text in texts {
                     __xlate_assert_cmp(
-                        __XlatePyVal::Int(((text).len() as i64) as i128),
+                        __XlatePyVal::Int(((text).chars().count() as i64) as i128),
                         __XlatePyVal::Int((15) as i128),
                         "less_equal",
                         self.__base.long_message,
@@ -2893,11 +2983,19 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            for (kami, shimo) in F.WAKA[rank] {
-                for part in (kami, shimo) {
-                    let mut visible = part.replace(" ", "").replace("　", "");
+            for (kami, shimo) in F
+                .WAKA
+                .get(&rank)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                .clone()
+            {
+                for part in {
+                    let __t = ((kami, shimo));
+                    vec![__t.0.clone(), __t.1.clone()].into_iter()
+                } {
+                    let mut visible = part.replace(&" ", &"").replace(&"　", &"");
                     __xlate_assert_cmp(
-                        __XlatePyVal::Int(((visible).len() as i64) as i128),
+                        __XlatePyVal::Int(((visible).chars().count() as i64) as i128),
                         __XlatePyVal::Int((16) as i128),
                         "less_equal",
                         self.__base.long_message,
@@ -2905,9 +3003,14 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            for summary in F.SUMMARIES[rank] {
+            for summary in F
+                .SUMMARIES
+                .get(&rank)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                .clone()
+            {
                 __xlate_assert_cmp(
-                    __XlatePyVal::Int(((summary).len() as i64) as i128),
+                    __XlatePyVal::Int(((summary).chars().count() as i64) as i128),
                     __XlatePyVal::Int((45) as i128),
                     "less_equal",
                     self.__base.long_message,
@@ -2918,23 +3021,102 @@ impl PoolCoverageTest {
     }
     pub fn test_bad_ranks_have_no_contradictory_texts(&mut self) {
         let mut bad_ranks = ("凶", "小凶", "半凶", "末凶", "大凶");
-        for rank in bad_ranks.into_iter() {
-            for (name, texts) in F.ITEM_FORTUNES[rank].iter() {
+        for rank in {
+            let __t = (bad_ranks);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            for (name, texts) in F
+                .ITEM_FORTUNES
+                .get(&rank)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                .clone()
+                .iter()
+            {
                 for text in texts {
-                    todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-                    todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-                    todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_not_in(
+                        __XlatePyVal::Str(("絶好").to_string()),
+                        __XlatePyVal::Str((text).to_string()),
+                        self.__base.long_message,
+                        Some(format!("{}", (rank, name, text))),
+                    );
+                    __xlate_assert_not_in(
+                        __XlatePyVal::Str(("大いに良し").to_string()),
+                        __XlatePyVal::Str((text).to_string()),
+                        self.__base.long_message,
+                        Some(format!("{}", (rank, name, text))),
+                    );
+                    __xlate_assert_not_in(
+                        __XlatePyVal::Str(("大いに利").to_string()),
+                        __XlatePyVal::Str((text).to_string()),
+                        self.__base.long_message,
+                        Some(format!("{}", (rank, name, text))),
+                    );
                 }
             }
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(
+                __XlatePyVal::Str(("叶う").to_string()),
+                __XlatePyVal::Str(
+                    (__xlate_index(
+                        &__xlate_index(
+                            &F.ITEM_FORTUNES
+                                .get(&rank)
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                                .clone()
+                                .get("願望")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("{:?}", "願望"))
+                                })
+                                .clone(),
+                            0 as i64,
+                        )
+                        .split(&"。")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>(),
+                        0 as i64,
+                    )
+                    .replace(&"叶わない", &"")
+                    .replace(&"叶い難い", &""))
+                    .to_string(),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", (rank, "願望"))),
+            );
         }
     }
     pub fn test_daikichi_has_no_negative_texts(&mut self) {
         let mut negatives = ("叶わない", "来ない", "出ない", "控えよ", "諦め");
-        for (name, texts) in F.ITEM_FORTUNES["大吉"].iter() {
+        for (name, texts) in F
+            .ITEM_FORTUNES
+            .get("大吉")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大吉")))
+            .clone()
+            .iter()
+        {
             for text in texts {
-                for word in negatives.into_iter() {
-                    todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+                for word in {
+                    let __t = (negatives);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                    ]
+                    .into_iter()
+                } {
+                    __xlate_assert_not_in(
+                        __XlatePyVal::Str((word).to_string()),
+                        __XlatePyVal::Str((text).to_string()),
+                        self.__base.long_message,
+                        Some(format!("{}", (name, text))),
+                    );
                 }
             }
         }
@@ -3012,8 +3194,16 @@ impl DailyFixTest {
     pub fn test_same_day_same_result(&mut self) {
         let (mut first, mut created1) = self.store.get_or_draw(111, 222, "2026-11-09");
         let (mut second, mut created2) = self.store.get_or_draw(111, 222, "2026-11-09");
-        __xlate_assert_true(__XlatePyVal::Bool(created1), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool(created2), self.__base.long_message, None);
+        __xlate_assert_true(
+            __XlatePyVal::Bool((created1)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((created2)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3021,14 +3211,18 @@ impl DailyFixTest {
     pub fn test_next_day_redraws(&mut self) {
         let (mut _first, _) = self.store.get_or_draw(111, 222, "2026-11-09");
         let (mut _second, mut created) = self.store.get_or_draw(111, 222, "2026-11-10");
-        __xlate_assert_true(__XlatePyVal::Bool(created), self.__base.long_message, None);
+        __xlate_assert_true(
+            __XlatePyVal::Bool((created)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_users_are_independent(&mut self) {
         let (mut _a, mut created_a) = self.store.get_or_draw(111, 222, "2026-11-09");
         let (mut _b, mut created_b) = self.store.get_or_draw(111, 333, "2026-11-09");
         let (mut _c, mut created_c) = self.store.get_or_draw(999, 222, "2026-11-09");
         __xlate_assert_true(
-            __XlatePyVal::Bool(created_a && created_b && created_c),
+            __XlatePyVal::Bool((created_a && created_b && created_c)),
             self.__base.long_message,
             None,
         );
@@ -3045,10 +3239,12 @@ impl DailyFixTest {
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool({
-                let __cmp_1 = a.number;
-                (1 <= __cmp_1) && (__cmp_1 <= 100)
-            }),
+            __XlatePyVal::Bool(
+                ({
+                    let __cmp_2 = a.number;
+                    (1 <= __cmp_2) && (__cmp_2 <= 100)
+                }),
+            ),
             self.__base.long_message,
             None,
         );
@@ -3065,7 +3261,11 @@ impl DailyFixTest {
                 .into_owned(),
         );
         let (mut second, mut created) = reloaded.get_or_draw(111, 222, "2026-11-09");
-        __xlate_assert_false(__XlatePyVal::Bool(created), self.__base.long_message, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool((created)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3144,12 +3344,12 @@ impl UnlimitedUserTest {
         // UNIMPLEMENTED: project import `core.general.omikuji.store` has unresolved symbol(s): UNLIMITED_USER_IDS (tests/test_omikuji.py:162:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_unlimited_user(UnlimitedUserTest::EXEMPT_ID)),
+            __XlatePyVal::Bool((is_unlimited_user(UnlimitedUserTest::EXEMPT_ID))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_unlimited_user(222)),
+            __XlatePyVal::Bool((is_unlimited_user(222))),
             self.__base.long_message,
             None,
         );
@@ -3159,12 +3359,20 @@ impl UnlimitedUserTest {
             let (mut _fortune, mut created) =
                 self.store
                     .get_or_draw(111, UnlimitedUserTest::EXEMPT_ID, "2026-11-09");
-            __xlate_assert_true(__XlatePyVal::Bool(created), self.__base.long_message, None);
+            __xlate_assert_true(
+                __XlatePyVal::Bool((created)),
+                self.__base.long_message,
+                None,
+            );
         }
         let mut reloaded = OmikujiStore::new(self.path);
         let (mut _fortune, mut created) =
             reloaded.get_or_draw(111, UnlimitedUserTest::EXEMPT_ID, "2026-11-09");
-        __xlate_assert_true(__XlatePyVal::Bool(created), self.__base.long_message, None);
+        __xlate_assert_true(
+            __XlatePyVal::Bool((created)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_exempt_draws_vary(&mut self) {
         let mut results = std::collections::HashSet::new();
@@ -3187,8 +3395,16 @@ impl UnlimitedUserTest {
     pub fn test_normal_user_stays_fixed_in_same_store(&mut self) {
         let (mut first, mut created1) = self.store.get_or_draw(111, 222, "2026-11-09");
         let (mut second, mut created2) = self.store.get_or_draw(111, 222, "2026-11-09");
-        __xlate_assert_true(__XlatePyVal::Bool(created1), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool(created2), self.__base.long_message, None);
+        __xlate_assert_true(
+            __XlatePyVal::Bool((created1)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((created2)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3247,21 +3463,73 @@ impl RenderTest {
             (100, "百"),
         ]);
         for (number, expected) in cases.iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:200:12)
+            let __ut_label_4 = vec![format!(
+                "number={}",
+                __xlate_py_repr(&__XlatePyVal::Int((number) as i128))
+            )]
+            .join(", ");
+            let __ut_res_3 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str(
+                        (crate::core::general::omikuji::render::kanji_number(number)).to_string(),
+                    ),
+                    __XlatePyVal::Str((expected).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_3 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_4, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_render_every_rank(&mut self) {
         for rank in F.RANKS {
-            let mut pools = F.ITEM_FORTUNES[rank];
+            let mut pools = F
+                .ITEM_FORTUNES
+                .get(&rank)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                .clone();
             let mut fortune = crate::core::general::omikuji::fortunes::Fortune::new(
                 100,
                 rank,
-                F.WAKA[rank][0 as usize],
-                F.SUMMARIES[rank][0 as usize],
+                __xlate_index(
+                    &F.WAKA
+                        .get(&rank)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                        .clone(),
+                    0 as i64,
+                ),
+                __xlate_index(
+                    &F.SUMMARIES
+                        .get(&rank)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                        .clone(),
+                    0 as i64,
+                ),
                 F.ITEMS
-                    .into_iter()
-                    .map(|name| (name, pools[name][0 as usize]))
-                    .into_iter()
+                    .iter()
+                    .cloned()
+                    .map(|name| {
+                        (
+                            name.clone(),
+                            __xlate_index(
+                                &pools
+                                    .get(&name)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("{:?}", name))
+                                    })
+                                    .clone(),
+                                0 as i64,
+                            ),
+                        )
+                    })
+                    .iter()
+                    .cloned()
                     .collect::<Vec<_>>(),
                 "normal",
             );
@@ -3270,16 +3538,42 @@ impl RenderTest {
         }
     }
     pub fn test_longest_items_do_not_reach_footer(&mut self) {
-        let mut pools = F.ITEM_FORTUNES["大凶"];
+        let mut pools = F
+            .ITEM_FORTUNES
+            .get("大凶")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
+            .clone();
         let mut fortune = crate::core::general::omikuji::fortunes::Fortune::new(
             23,
             "大凶",
-            F.WAKA["大凶"][0 as usize],
-            F.SUMMARIES["大凶"][0 as usize],
+            __xlate_index(
+                &F.WAKA
+                    .get("大凶")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
+                    .clone(),
+                0 as i64,
+            ),
+            __xlate_index(
+                &F.SUMMARIES
+                    .get("大凶")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
+                    .clone(),
+                0 as i64,
+            ),
             F.ITEMS
-                .into_iter()
-                .map(|name| (name, max(pools[name])))
-                .into_iter()
+                .iter()
+                .cloned()
+                .map(|name| {
+                    (
+                        name.clone(),
+                        max(pools
+                            .get(&name)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
+                            .clone()),
+                    )
+                })
+                .iter()
+                .cloned()
                 .collect::<Vec<_>>(),
             "normal",
         );
@@ -3491,7 +3785,7 @@ impl TriggerTest {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         // UNIMPLEMENTED: project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog (tests/test_omikuji.py:257:8)
         self.now = vec![1000.0];
-        self.cog = Some(serde_json::json!(OmikujiCog()));
+        self.cog = Some(serde_json::to_value(&(OmikujiCog())).unwrap());
     }
     pub fn tearDown(&mut self) {
         self._tmp.cleanup();
@@ -3509,7 +3803,12 @@ impl TriggerTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("file").to_string()),
+            __XlatePyVal::Str((__xlate_index(&replies, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_bot_fixer_blocked_guild_does_not_trigger(&mut self) {
         let (mut message, mut replies) =
@@ -3519,47 +3818,95 @@ impl TriggerTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (replies)
+                    .iter()
+                    .map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_non_ja_guild_does_not_trigger(&mut self) {
         let (mut message, mut replies) =
             _fake_message(111, 222, "おみくじ引きたい", false, (), false);
         (self._dispatch(message, "en".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (replies)
+                    .iter()
+                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_bot_author_does_not_trigger(&mut self) {
         let (mut message, mut replies) =
             _fake_message(111, 222, "おみくじ引きたい", true, (), false);
         (self._dispatch(message, "ja".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (replies)
+                    .iter()
+                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_webhook_does_not_trigger(&mut self) {
         let (mut message, mut replies) =
             _fake_message(111, 222, "おみくじ引きたい", false, 999, false);
         (self._dispatch(message, "ja".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (replies)
+                    .iter()
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_dm_does_not_trigger(&mut self) {
         let (mut message, mut replies) =
             _fake_message(111, 222, "おみくじ引きたい", false, (), true);
         (self._dispatch(message, "ja".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (replies)
+                    .iter()
+                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_no_trigger_phrase_no_post(&mut self) {
         let (mut message, mut replies) = _fake_message(111, 222, "こんにちは", false, (), false);
         (self._dispatch(message, "ja".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (replies)
+                    .iter()
+                    .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_exempt_user_can_trigger_repeatedly(&mut self) {
@@ -3599,8 +3946,12 @@ impl TriggerTest {
             self.__base.long_message,
             None,
         );
-        let mut first_bytes = replies[0 as usize]["file"].fp.getvalue();
-        let mut second_bytes = replies[1 as usize]["file"].fp.getvalue();
+        let mut first_bytes = __xlate_str_index(&__xlate_index(&replies, 0 as i64), "file" as i64)
+            .fp
+            .getvalue();
+        let mut second_bytes = __xlate_str_index(&__xlate_index(&replies, 1 as i64), "file" as i64)
+            .fp
+            .getvalue();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3701,15 +4052,27 @@ impl PanelTest {
             }
         }
         let mut interaction = __XlateNamespace::new(vec![
-            ("guild_id".to_string(), serde_json::json!(111)),
+            (
+                "guild_id".to_string(),
+                serde_json::to_value(&(111)).unwrap(),
+            ),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::json!(222)),
-                    ("display_name".to_string(), serde_json::json!("テスト"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(222)).unwrap()),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&("テスト")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
-            ("response".to_string(), serde_json::json!(_Response())),
+            (
+                "response".to_string(),
+                serde_json::to_value(&(_Response())).unwrap(),
+            ),
         ]);
         (cog.open_panel(interaction)).await;
         __xlate_assert_eq(
@@ -3748,15 +4111,30 @@ impl PanelTest {
             }
         }
         let mut interaction = __XlateNamespace::new(vec![
-            ("guild_id".to_string(), serde_json::json!(111)),
+            (
+                "guild_id".to_string(),
+                serde_json::to_value(&(111)).unwrap(),
+            ),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::json!(1320705325686587408)),
-                    ("display_name".to_string(), serde_json::json!("本人"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        (
+                            "id".to_string(),
+                            serde_json::to_value(&(1320705325686587408)).unwrap(),
+                        ),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&("本人")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
-            ("response".to_string(), serde_json::json!(_Response())),
+            (
+                "response".to_string(),
+                serde_json::to_value(&(_Response())).unwrap(),
+            ),
         ]);
         (cog.open_panel(interaction)).await;
         (cog.open_panel(interaction)).await;
@@ -3830,8 +4208,21 @@ impl FormatWeightsTest {
         __errs
     }
     pub fn test_format_weights_sum_to_100(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (F.FORMATS)
+                    .iter()
+                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("normal").to_string()),
+                __XlatePyVal::Str(("luxury").to_string()),
+                __XlatePyVal::Str(("spicy").to_string()),
+                __XlatePyVal::Str(("gaming").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((F.FORMAT_WEIGHTS).len() as i64) as i128),
@@ -3840,7 +4231,7 @@ impl FormatWeightsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((F.FORMAT_WEIGHTS.into_iter().sum::<i64>()) as i128),
+            __XlatePyVal::Int((F.FORMAT_WEIGHTS.iter().cloned().sum::<i64>()) as i128),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
             None,
@@ -3858,15 +4249,68 @@ impl FormatWeightsTest {
             (100, "gaming"),
         ];
         for (roll, expected) in boundaries {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:413:12)
+            let __ut_label_20 = vec![format!(
+                "roll={}",
+                __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
+            )]
+            .join(", ");
+            let __ut_res_19 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str(
+                        (crate::core::general::omikuji::fortunes::pick_format(_FixedRoll::new(
+                            serde_json::to_value(&(roll)).unwrap(),
+                        )))
+                        .to_string(),
+                    ),
+                    __XlatePyVal::Str((expected).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_19 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_20, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_each_format_rank_table_sums_to_100(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::Dict(
+                (F.FORMAT_RANK_WEIGHTS)
+                    .iter()
+                    .map(|(__pyk_24, __pyv_25)| {
+                        (
+                            __XlatePyVal::Str((__pyk_24).to_string()),
+                            __XlatePyVal::List(
+                                (__pyv_25)
+                                    .iter()
+                                    .map(|__pyv_26| __XlatePyVal::Int((*(__pyv_26)) as i128))
+                                    .collect(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            )),
+            __xlate_py_set_of(__XlatePyVal::List(
+                (F.FORMATS)
+                    .iter()
+                    .map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string()))
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
         for fmt in F.FORMATS {
-            let mut weights = F.FORMAT_RANK_WEIGHTS[fmt];
+            let mut weights = F
+                .FORMAT_RANK_WEIGHTS
+                .get(&fmt)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", fmt)))
+                .clone();
             __xlate_assert_eq(
                 __XlatePyVal::Int(((weights).len() as i64) as i128),
                 __XlatePyVal::Int(((F.RANKS).len() as i64) as i128),
@@ -3874,14 +4318,30 @@ impl FormatWeightsTest {
                 Some(format!("{}", fmt)),
             );
             __xlate_assert_eq(
-                __XlatePyVal::Int((weights.into_iter().sum::<i64>()) as i128),
+                __XlatePyVal::Int((weights.iter().cloned().sum::<i64>()) as i128),
                 __XlatePyVal::Int((100) as i128),
                 self.__base.long_message,
                 Some(format!("{}", fmt)),
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (F.FORMAT_RANK_WEIGHTS
+                    .get("normal")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
+                    .clone())
+                .iter()
+                .map(|__pyv_29| __XlatePyVal::Int((*(__pyv_29)) as i128))
+                .collect(),
+            ),
+            __XlatePyVal::List(
+                (F.RANK_WEIGHTS)
+                    .iter()
+                    .map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_luxury_rank_boundaries(&mut self) {
@@ -3905,23 +4365,50 @@ impl FormatWeightsTest {
             (100, "小凶"),
         ];
         for (roll, expected) in boundaries {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:434:12)
+            let __ut_label_33 = vec![format!(
+                "roll={}",
+                __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
+            )]
+            .join(", ");
+            let __ut_res_32 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str(
+                        (crate::core::general::omikuji::fortunes::pick_rank(
+                            _FixedRoll::new(serde_json::to_value(&(roll)).unwrap()),
+                            "luxury".to_string(),
+                        ))
+                        .to_string(),
+                    ),
+                    __XlatePyVal::Str((expected).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_32 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_33, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_luxury_never_picks_zero_weight_ranks(&mut self) {
         for roll in 1..101 {
             __xlate_assert_not_in(
                 __XlatePyVal::Str(
-                    crate::core::general::omikuji::fortunes::pick_rank(
-                        _FixedRoll::new(serde_json::json!(roll)),
+                    (crate::core::general::omikuji::fortunes::pick_rank(
+                        _FixedRoll::new(serde_json::to_value(&(roll)).unwrap()),
                         "luxury".to_string(),
-                    )
+                    ))
                     .to_string(),
                 ),
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("半凶".to_string()),
-                    __XlatePyVal::Str("末凶".to_string()),
-                    __XlatePyVal::Str("大凶".to_string()),
+                    __XlatePyVal::Str(("半凶").to_string()),
+                    __XlatePyVal::Str(("末凶").to_string()),
+                    __XlatePyVal::Str(("大凶").to_string()),
                 ]),
                 self.__base.long_message,
                 None,
@@ -3951,20 +4438,47 @@ impl FormatWeightsTest {
             (100, "大凶"),
         ];
         for (roll, expected) in boundaries {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:452:12)
+            let __ut_label_35 = vec![format!(
+                "roll={}",
+                __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
+            )]
+            .join(", ");
+            let __ut_res_34 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str(
+                        (crate::core::general::omikuji::fortunes::pick_rank(
+                            _FixedRoll::new(serde_json::to_value(&(roll)).unwrap()),
+                            "gaming".to_string(),
+                        ))
+                        .to_string(),
+                    ),
+                    __XlatePyVal::Str((expected).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_34 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_35, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_gaming_never_picks_suekyou(&mut self) {
         for roll in 1..101 {
             __xlate_assert_ne(
                 __XlatePyVal::Str(
-                    crate::core::general::omikuji::fortunes::pick_rank(
-                        _FixedRoll::new(serde_json::json!(roll)),
+                    (crate::core::general::omikuji::fortunes::pick_rank(
+                        _FixedRoll::new(serde_json::to_value(&(roll)).unwrap()),
                         "gaming".to_string(),
-                    )
+                    ))
                     .to_string(),
                 ),
-                __XlatePyVal::Str("末凶".to_string()),
+                __XlatePyVal::Str(("末凶").to_string()),
                 self.__base.long_message,
                 None,
             );
@@ -3998,7 +4512,34 @@ impl FormatWeightsTest {
             (100, "大凶"),
         ];
         for (roll, expected) in boundaries {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:470:12)
+            let __ut_label_37 = vec![format!(
+                "roll={}",
+                __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
+            )]
+            .join(", ");
+            let __ut_res_36 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str(
+                        (crate::core::general::omikuji::fortunes::pick_rank(
+                            _FixedRoll::new(serde_json::to_value(&(roll)).unwrap()),
+                            "spicy".to_string(),
+                        ))
+                        .to_string(),
+                    ),
+                    __XlatePyVal::Str((expected).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_36 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_37, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
 }
@@ -4165,13 +4706,21 @@ impl FormatDailyFixTest {
     pub fn test_format_is_fixed_within_a_day(&mut self) {
         let (mut first, _) = self.store.get_or_draw(111, 222, "2026-11-09");
         let (mut second, mut created) = self.store.get_or_draw(111, 222, "2026-11-09");
-        __xlate_assert_false(__XlatePyVal::Bool(created), self.__base.long_message, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool((created)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut reloaded = OmikujiStore::new(self.path);
         let (mut third, mut created3) = reloaded.get_or_draw(111, 222, "2026-11-09");
-        __xlate_assert_false(__XlatePyVal::Bool(created3), self.__base.long_message, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool((created3)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4250,7 +4799,10 @@ impl RenderFormatTest {
             ("gaming".to_string(), (247, 242, 231)),
         ]);
         for fmt in F.FORMATS {
-            for rank in ("大吉", "大凶").into_iter() {
+            for rank in {
+                let __t = (("大吉", "大凶"));
+                vec![__t.0.clone(), __t.1.clone()].into_iter()
+            } {
                 let mut data = crate::core::general::omikuji::render::render_omikuji_png(
                     self._fortune(fmt, rank),
                 );
@@ -4325,13 +4877,13 @@ impl RenderGamingTest {
             self._fortune("gaming", "大吉".to_string()),
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(filename.to_string()),
-            __XlatePyVal::Str("omikuji.gif".to_string()),
+            __XlatePyVal::Str((filename).to_string()),
+            __XlatePyVal::Str(("omikuji.gif").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(data.starts_with(&vec![71u8, 73u8, 70u8, 56u8])),
+            __XlatePyVal::Bool((data.starts_with(&vec![71u8, 73u8, 70u8, 56u8]))),
             self.__base.long_message,
             None,
         );
@@ -4362,12 +4914,41 @@ impl RenderGamingTest {
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
     }
     pub fn test_other_formats_stay_png(&mut self) {
-        for fmt in ("normal", "luxury", "spicy").into_iter() {
+        for fmt in {
+            let __t = (("normal", "luxury", "spicy"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let (mut data, mut filename) =
                 crate::core::general::omikuji::render::render_omikuji_image(
                     self._fortune(fmt, "大吉".to_string()),
                 );
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_omikuji.py:606:12)
+            let __ut_label_39 = vec![format!(
+                "format={}",
+                __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_38 = __xlate_catch(|| {
+                __xlate_assert_eq(
+                    __XlatePyVal::Str((filename).to_string()),
+                    __XlatePyVal::Str(("omikuji.png").to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+                __xlate_assert_true(
+                    __XlatePyVal::Bool((data.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_38 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_39, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
 }
@@ -4414,17 +4995,15 @@ impl RegistryTest {
         use crate::core::general::common::GENERAL_GENRES;
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "fortune")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fortune"))),
-                    0 as i64,
-                )
-                .to_string(),
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "fortune")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fortune"))))
+                .0)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("占い".to_string()),
+            __XlatePyVal::Str(("占い").to_string()),
             self.__base.long_message,
             None,
         );

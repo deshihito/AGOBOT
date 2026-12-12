@@ -763,6 +763,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2211,7 +2270,7 @@ impl EchoSinkTest {
         sink.cleanup();
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_true(
-            __XlatePyVal::Bool(tasks.into_iter().all(|t| *t.cancelled() || *t.done())),
+            __XlatePyVal::Bool((tasks.into_iter().all(|t| *t.cancelled() || *t.done()))),
             self.__base.long_message,
             None,
         );
@@ -2349,7 +2408,11 @@ impl ChangerSinkTest {
                     todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
                     vc.fail_play = false;
                     sink._ensure_playing();
-                    todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_true(
+                        __XlatePyVal::Bool((vc.is_playing())),
+                        self.__base.long_message,
+                        None,
+                    );
                     todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
                     None
                 },
@@ -2383,15 +2446,27 @@ impl ChangerSinkTest {
             let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
-                    sink._resolve_pcm = |user_id, data| vec![0u8] * CHUNK;
+                    sink._resolve_pcm = |user_id, data| {
+                        let __seq = (vec![0u8]);
+                        let __n = (CHUNK).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    };
                     // UNIMPLEMENTED: function `boom` has unannotated parameter(s): pcm, pitch (tests/test_vc_effects_stability.py:130:12)
                     sink.shifter.process = boom;
                     let mut data = __XlateNamespace::new(vec![(
                         "opus".to_string(),
-                        serde_json::json!(vec![248u8, 255u8, 254u8]),
+                        serde_json::to_value(&(vec![248u8, 255u8, 254u8])).unwrap(),
                     )]);
                     sink.write(
-                        __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(7))]),
+                        __XlateNamespace::new(vec![(
+                            "id".to_string(),
+                            serde_json::to_value(&(7)).unwrap(),
+                        )]),
                         data,
                     );
                     todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2433,14 +2508,26 @@ impl ChangerSinkTest {
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
-                    sink._resolve_pcm = |user_id, data| vec![0u8] * CHUNK;
+                    sink._resolve_pcm = |user_id, data| {
+                        let __seq = (vec![0u8]);
+                        let __n = (CHUNK).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    };
                     sink.shifter.process = |pcm, pitch| pcm;
                     let mut data = __XlateNamespace::new(vec![(
                         "opus".to_string(),
-                        serde_json::json!(vec![248u8, 255u8, 254u8]),
+                        serde_json::to_value(&(vec![248u8, 255u8, 254u8])).unwrap(),
                     )]);
                     sink.write(
-                        __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(7))]),
+                        __XlateNamespace::new(vec![(
+                            "id".to_string(),
+                            serde_json::to_value(&(7)).unwrap(),
+                        )]),
                         data,
                     );
                     todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2537,10 +2624,22 @@ impl ShifterTest {
     }
     pub fn setUp(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (tests/test_vc_effects_stability.py:167:8)
-        self.shifter = Some(serde_json::json!(AdaptiveWSOLAPitchShifter()));
+        self.shifter = Some(serde_json::to_value(&(AdaptiveWSOLAPitchShifter())).unwrap());
     }
     pub fn test_zero_pitch_preserves_length_and_silence(&mut self) {
-        let mut out = self.shifter.process(vec![0u8] * CHUNK, 0.0);
+        let mut out = self.shifter.process(
+            {
+                let __seq = (vec![0u8]);
+                let __n = (CHUNK).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            0.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2571,7 +2670,19 @@ impl ShifterTest {
         );
     }
     pub fn test_unaligned_input_does_not_raise(&mut self) {
-        let mut out = self.shifter.process(vec![0u8] * (CHUNK + 1), 5.0);
+        let mut out = self.shifter.process(
+            {
+                let __seq = (vec![0u8]);
+                let __n = (CHUNK + 1).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            5.0,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int((__pymod(((out).len() as i64), 4)) as i128),
             __XlatePyVal::Int((0) as i128),
@@ -2587,9 +2698,33 @@ impl ShifterTest {
         );
     }
     pub fn test_mark_gap_then_process(&mut self) {
-        self.shifter.process(vec![0u8] * CHUNK, 3.0);
+        self.shifter.process(
+            {
+                let __seq = (vec![0u8]);
+                let __n = (CHUNK).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            3.0,
+        );
         self.shifter.mark_gap();
-        let mut out = self.shifter.process(vec![0u8] * CHUNK, 3.0);
+        let mut out = self.shifter.process(
+            {
+                let __seq = (vec![0u8]);
+                let __n = (CHUNK).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            3.0,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(((out).len() as i64) as i128),
             __XlatePyVal::Int((CHUNK) as i128),
@@ -2639,7 +2774,16 @@ impl WaitSourceTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        source.feed(vec![2u8] * CHUNK);
+        source.feed({
+            let __seq = (vec![2u8]);
+            let __n = (CHUNK).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        });
         let mut chunk = source.read();
         __xlate_assert_eq(
             __XlatePyVal::Int(((chunk).len() as i64) as i128),

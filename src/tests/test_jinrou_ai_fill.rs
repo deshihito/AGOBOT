@@ -112,6 +112,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1313,6 +1321,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2576,8 +2643,11 @@ impl FakeChannel {
         };
         __this.sent = vec![];
         __this.guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(777)),
-            ("get_member".to_string(), serde_json::json!(|uid| ())),
+            ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
+            (
+                "get_member".to_string(),
+                serde_json::to_value(&(|uid| ())).unwrap(),
+            ),
         ]);
         __this
     }
@@ -2644,15 +2714,15 @@ impl FillAndRolesTest {
     pub fn test_fill_seats_to_seven(&mut self) {
         let mut game = make_ai_game(2, 7);
         __xlate_assert_eq(
-            __XlatePyVal::Int(((game.ai_players).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&game.ai_players)) as i128),
             __XlatePyVal::Int((5) as i128),
             self.__base.long_message,
             None,
         );
         let mut names = game
             .players
-            .into_iter()
-            .map(|p| p.display_name)
+            .iter()
+            .map(|p| (*p).display_name)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -2669,6 +2739,8 @@ impl FillAndRolesTest {
         let mut strengths = {
             let mut __v = game
                 .ai_players
+                .as_object()
+                .unwrap()
                 .values()
                 .into_iter()
                 .map(|p| p["strength"])
@@ -2686,8 +2758,31 @@ impl FillAndRolesTest {
     pub fn test_preset_roles(&mut self) {
         let mut game = make_ai_game(2, 7);
         // import collections (mapped)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (Counter(game.roles.as_object().unwrap().values()))
+                    .iter()
+                    .map(|(__k, __v)| {
+                        (
+                            __XlatePyVal::Str(__k.clone()),
+                            __XlatePyVal::Int(*__v as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(
+                (Counter(crate::core::game::jinrou::ai_fill::ROLE_PRESET))
+                    .iter()
+                    .map(|(__k, __v)| {
+                        (
+                            __XlatePyVal::Str(__k.clone()),
+                            __XlatePyVal::Int(*__v as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_fill_when_enough_humans(&mut self) {
@@ -2701,7 +2796,7 @@ impl FillAndRolesTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __xlate_py_from_json(&game.ai_players),
+            __xlate_py_from_json(&(game.ai_players)),
             __XlatePyVal::Dict(vec![]),
             self.__base.long_message,
             None,
@@ -2759,15 +2854,35 @@ impl ContextIsolationTest {
         let mut game = make_ai_game(2, 7);
         let mut villager = game
             .players
-            .into_iter()
-            .filter(|p| ai_fill.is_ai(game, p.id) && game.roles[p.id] == "一般通過あごむに")
+            .iter()
+            .cloned()
+            .filter(|p| {
+                ai_fill.is_ai(game, p.id)
+                    && (game.roles)
+                        .get((p.id) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        .as_str()
+                        == Some("一般通過あごむに")
+            })
             .map(|p| p)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx = ai_fill.build_context(game, villager.id, "discussion");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("roles").to_string()),
+            __XlatePyVal::Set(
+                (self._all_keys(ctx))
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2786,17 +2901,29 @@ impl ContextIsolationTest {
         ai_fill._set_seer_action(game, seer.id, wolf.id);
         let mut villager = game
             .players
-            .into_iter()
-            .filter(|p| !(seer.id, wolf.id).contains(&p.id) && game.roles[p.id] != "人狼")
+            .iter()
+            .cloned()
+            .filter(|p| {
+                !(seer.id, wolf.id).contains(&p.id)
+                    && (game.roles)
+                        .get((p.id) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        .as_str()
+                        != Some("人狼")
+            })
             .map(|p| p)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx_text =
             serde_json::to_string(&ai_fill.build_context(game, villager.id, "vote")).unwrap();
         __xlate_assert_not_in(
-            __XlatePyVal::Str("divine_results\": [{\"day\"".to_string()),
-            __XlatePyVal::Str(ctx_text.replace(&" ", &"").to_string()),
+            __XlatePyVal::Str(("divine_results\": [{\"day\"").to_string()),
+            __XlatePyVal::Str((ctx_text.replace(&" ", &"")).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2812,11 +2939,20 @@ impl ContextIsolationTest {
         let mut game = make_ai_game(2, 7);
         let mut wolves = game
             .players
-            .into_iter()
-            .filter(|p| game.roles[p.id] == "人狼")
-            .map(|p| p)
+            .iter()
+            .filter(|p| {
+                (game.roles)
+                    .get(((**p).id) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("人狼")
+            })
+            .map(|p| *p)
             .collect::<Vec<_>>();
-        let mut ctx = ai_fill.build_context(game, wolves[0 as usize].id, "night");
+        let mut ctx = ai_fill.build_context(game, __xlate_index(&wolves, 0 as i64).id, "night");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2881,7 +3017,11 @@ impl ParseResponseTest {
         let mut out = ai_fill.parse_response(
             format!(
                 "{}{}",
-                format!("{}{}", "```json\n{\"speech\": \"", "あ" * 200),
+                format!(
+                    "{}{}",
+                    "```json\n{\"speech\": \"",
+                    ("あ").repeat((200).max(0) as usize)
+                ),
                 "\"}\n```"
             ),
             "discussion",
@@ -2959,27 +3099,51 @@ impl FallbackTest {
     }
     pub fn test_fallback_speech_names_a_suspect(&mut self) {
         let mut game = make_ai_game(2, 7);
-        let mut speaker = game.alive_players[2 as usize];
+        let mut speaker = __xlate_index(&game.alive_players, 2 as i64);
         let mut speech = ai_fill.fallback_speech(game, speaker.id);
         let mut others = game
             .alive_players
-            .into_iter()
-            .filter(|p| p.id != speaker.id)
-            .map(|p| p.display_name)
+            .iter()
+            .filter(|p| (**p).id != speaker.id)
+            .map(|p| (*p).display_name)
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_true(
-            __XlatePyVal::Bool(others.into_iter().any(|name| speech.contains(&*name))),
+            __XlatePyVal::Bool((others.into_iter().any(|name| speech.contains(&*name)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_fallback_vote_picks_most_suspected(&mut self) {
         let mut game = make_ai_game(2, 7);
-        let mut target = game.alive_players[3 as usize];
-        let mut voter = game.alive_players[0 as usize];
+        let mut target = __xlate_index(&game.alive_players, 3 as i64);
+        let mut voter = __xlate_index(&game.alive_players, 0 as i64);
         game.ai_public_log = vec![
-            serde_json::json!({ "name": "x", "text": format!("{}さんが怪しい", target.display_name) }),
-            serde_json::json!({ "name": "y", "text": format!("やっぱり{}さんだと思う", target.display_name) }),
+            serde_json::Value::Object(
+                vec![
+                    (("name").to_string(), serde_json::to_value(&("x")).unwrap()),
+                    (
+                        ("text").to_string(),
+                        serde_json::to_value(&(format!("{}さんが怪しい", target.display_name)))
+                            .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (("name").to_string(), serde_json::to_value(&("y")).unwrap()),
+                    (
+                        ("text").to_string(),
+                        serde_json::to_value(
+                            &(format!("やっぱり{}さんだと思う", target.display_name)),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2989,8 +3153,20 @@ impl FallbackTest {
         let mut game = make_ai_game(2, 7);
         let mut wolf = role_of(game, "人狼");
         let mut seer = role_of(game, "占い師");
-        game.ai_claims =
-            vec![serde_json::json!({ "name": seer.display_name, "claim": "占い師です" })];
+        game.ai_claims = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&(seer.display_name)).unwrap(),
+                ),
+                (
+                    ("claim").to_string(),
+                    serde_json::to_value(&("占い師です")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3077,15 +3253,24 @@ impl OrchestrationFallbackTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_jinrou_ai_fill.py:179:8)
         let mut wolves = game
             .players
-            .into_iter()
-            .filter(|p| game.roles[p.id] == "人狼")
-            .map(|p| p)
+            .iter()
+            .filter(|p| {
+                (game.roles)
+                    .get(((**p).id) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("人狼")
+            })
+            .map(|p| *p)
             .collect::<Vec<_>>();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                wolves
-                    .into_iter()
-                    .any(|w| game.night_actions.contains(&(*w).id)),
+                (wolves
+                    .iter()
+                    .any(|w| game.night_actions.get(&(*w).id).is_some())),
             ),
             self.__base.long_message,
             None,
@@ -3093,24 +3278,59 @@ impl OrchestrationFallbackTest {
         let mut seer = role_of(game, "占い師");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __XlatePyVal::Int(((game.ai_private[seer.id]["divine"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &((game.ai_private)
+                        .get((seer.id) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                    .get("divine")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "divine")))
+                    .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
         for p in game.players {
-            if ai_fill.is_ai(game, p.id) && ("占い師", "騎士").contains(&game.roles[p.id]) {
+            if ai_fill.is_ai(game, p.id)
+                && ("占い師", "騎士").contains(
+                    &(game.roles)
+                        .get((p.id) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                )
+            {
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             }
         }
         for p in game.players {
             if ai_fill.is_ai(game, p.id) {
-                let mut voted = (game.voted_count[p.id] as i64);
+                let mut voted = ((game.voted_count)
+                    .get((p.id) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone() as i64);
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
             }
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (game.ai_fallbacks)
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_discussion_posts_speeches_and_log(&mut self) {
         let mut game = make_ai_game(2, 7);
@@ -3132,9 +3352,9 @@ impl OrchestrationFallbackTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                speeches
+                (speeches
                     .into_iter()
-                    .all(|c| format!("{}", *c).contains("🤖")),
+                    .all(|c| format!("{}", *c).contains("🤖"))),
             ),
             self.__base.long_message,
             None,
@@ -3145,8 +3365,35 @@ impl OrchestrationFallbackTest {
             self.__base.long_message,
             None,
         );
-        for pid in game.ai_players {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        for pid in {
+            let __v = (game.ai_players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            __xlate_assert_eq(
+                __xlate_py_from_json(
+                    &(((game.ai_private)
+                        .get((pid).as_str().unwrap_or(""))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
+                        .clone())
+                    .get("memo")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "memo")))
+                    .clone()),
+                ),
+                __XlatePyVal::Str(("メモ").to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
 }
@@ -3259,13 +3506,16 @@ impl SnapshotAiTest {
     pub fn test_snapshot_roundtrip_keeps_ai_state(&mut self) {
         let mut game = make_ai_game(2, 7);
         game.game_channel = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(555)),
+            ("id".to_string(), serde_json::to_value(&(555)).unwrap()),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(777)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(777)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut seer = role_of(game, "占い師");
@@ -3290,7 +3540,7 @@ impl SnapshotAiTest {
         let mut restored = JinrouGame::new();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(restored.ai_fill),
+            __XlatePyVal::Bool((restored.ai_fill)),
             self.__base.long_message,
             None,
         );
@@ -3302,38 +3552,37 @@ impl SnapshotAiTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &restored
-                    .ai_private
-                    .get(seer.id as usize)
+                &(((((restored.ai_private)
+                    .get((seer.id) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone()
-                    .get("divine")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "divine")))
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("result")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result")))
-                    .clone(),
+                    .clone())
+                .get("divine")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "divine")))
+                .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("result")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result")))
+                .clone()),
             ),
-            __XlatePyVal::Str("黒".to_string()),
+            __XlatePyVal::Str(("黒").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                restored
+                (restored
                     .players
                     .iter()
                     .filter(|p| restored.ai_players.get(&(**p).id).is_some())
                     .all(|p| {
                         todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    }),
+                    })),
             ),
             self.__base.long_message,
             None,

@@ -13,6 +13,8 @@
 //! コードブロック・インラインコードの中身は一切変換しない。
 //! 依存: matplotlib（無い場合は画像化せずコードブロック表示にフォールバック）。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
@@ -875,7 +877,7 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         );
     }
     for (pattern, repl) in __data__PREPARE_SUBS() {
-        s = pattern.sub(repl, s);
+        s = pattern.sub(&repl, &s);
     }
     s = __data__TEXT_RE().sub(
         &|m| {
@@ -895,11 +897,11 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         .map(|r| *r.trim().to_string())
         .collect::<Vec<_>>();
     rows = rows
-        .into_iter()
-        .filter(|r| r)
-        .map(|r| r)
+        .iter()
+        .filter(|r| !(**r).is_empty())
+        .map(|r| *r)
         .collect::<Vec<_>>();
-    if !(rows) {
+    if !(!(rows).is_empty()) {
         __xlate_raise(
             "LatexRenderError|Exception|Exception",
             format!("{}", "空の式"),
@@ -1289,7 +1291,7 @@ pub fn _script(kind: String, body: String) -> String {
         if !__v.is_empty() {
             body.chars()
                 .map(|__c| __c.to_string())
-                .all(|ch| table.contains(&*ch))
+                .all(|ch| table.contains_key(&*ch))
         } else {
             __v
         }
@@ -1297,7 +1299,12 @@ pub fn _script(kind: String, body: String) -> String {
         return body
             .chars()
             .map(|__c| __c.to_string())
-            .map(|ch| table[ch])
+            .map(|ch| {
+                table
+                    .get(&ch)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch)))
+                    .clone()
+            })
             .join("");
     }
     if ((body).chars().count() as i64) == 1 {
@@ -1505,26 +1512,26 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _SUP = dict(
-            "0123456789+-=()ni"
-                .chars()
-                .map(|__c| __c.to_string())
-                .zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ".chars().map(|__c| __c.to_string()))
-                .map(|(__a, __b)| (__a.clone(), __b.clone()))
-                .collect::<Vec<_>>(),
-        );
-        let mut _SUB = dict(
-            "0123456789+-=()aehijklmnoprstuvx"
-                .chars()
-                .map(|__c| __c.to_string())
-                .zip(
-                    "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"
-                        .chars()
-                        .map(|__c| __c.to_string()),
-                )
-                .map(|(__a, __b)| (__a.clone(), __b.clone()))
-                .collect::<Vec<_>>(),
-        );
+        let mut _SUP = "0123456789+-=()ni"
+            .chars()
+            .map(|__c| __c.to_string())
+            .zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ".chars().map(|__c| __c.to_string()))
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut _SUB = "0123456789+-=()aehijklmnoprstuvx"
+            .chars()
+            .map(|__c| __c.to_string())
+            .zip(
+                "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"
+                    .chars()
+                    .map(|__c| __c.to_string()),
+            )
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .collect::<std::collections::HashMap<_, _>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

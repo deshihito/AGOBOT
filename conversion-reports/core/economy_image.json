@@ -88,7 +88,7 @@
    "src": "core/economy_image.py:320:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `render_market_chart_png` has unannotated parameter(s): buckets, ma, stats"
+   "reason": "function `render_market_chart_png` has unannotated parameter(s): buckets, ma"
   },
   {
    "src": "core/economy_image.py:341:0",

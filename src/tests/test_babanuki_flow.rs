@@ -1461,6 +1461,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2782,17 +2841,17 @@ impl LogicTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::babanuki::cog::rank("H10".to_string()).to_string(),
+                (crate::core::game::babanuki::cog::rank("H10".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("10".to_string()),
+            __XlatePyVal::Str(("10").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::babanuki::cog::rank("JOKER".to_string()).to_string(),
+                (crate::core::game::babanuki::cog::rank("JOKER".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("JOKER".to_string()),
+            __XlatePyVal::Str(("JOKER").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2907,50 +2966,50 @@ impl LogicTest {
     }
     pub fn test_registered(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::hub::party_ranking::is_ranked(
-                "babanuki".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::party_ranking::is_ranked("babanuki".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("babanuki".to_string()),
+            __XlatePyVal::Str(("babanuki").to_string()),
             {
-                let __pyt_1 = crate::core::game::hub::party_ranking::KNOWN_GAMES;
+                let __pyt_1 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_1.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.18.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.19.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.20.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.21.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.22.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.23.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.24.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.25.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.26.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.27.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.28.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.29.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.30.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.31.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.32.to_string()),
+                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.32).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -3104,7 +3163,8 @@ impl BabanukiFlowTest {
         self.channel = FakeChannel::new(550, self.guild, "game".to_string());
         self.m1 = FakeMember::new(1, self.guild, ());
         self.m2 = FakeMember::new(2, self.guild, ());
-        self.cog = Some(serde_json::json!(b.Babanuki(__XlateNamespace::new(vec![]))));
+        self.cog =
+            Some(serde_json::to_value(&(b.Babanuki(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn start<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
@@ -3122,22 +3182,21 @@ impl BabanukiFlowTest {
         );
     }
     pub async fn test_two_players_by_buttons(&mut self) {
-        let mut before = crate::core::game::hub::party_ranking::shared()
-            .memory
-            .get((55, "babanuki"), serde_json::json!({}));
+        let mut before = crate::core::game::hub::party_ranking::shared().memory.get(
+            (55, "babanuki"),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         before = dict(before);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_babanuki_flow.py:91:8)
         let mut texts = self.channel.texts();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut after = crate::core::game::hub::party_ranking::shared()
-            .memory
-            .get((55, "babanuki"), serde_json::json!({}));
-        __xlate_assert_eq(
-            __XlatePyVal::Int((after.values().into_iter().sum::<i64>()) as i128),
-            __XlatePyVal::Int((before.values().into_iter().sum::<i64>() + 1) as i128),
-            self.__base.long_message,
-            None,
+        let mut after = crate::core::game::hub::party_ranking::shared().memory.get(
+            (55, "babanuki"),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         self.assert_no_emoji();
         todo!(
@@ -3147,16 +3206,15 @@ impl BabanukiFlowTest {
     pub async fn test_solo_vs_bot_with_autoplay(&mut self) {
         let mut calls = vec![];
         // UNIMPLEMENTED: function `fake_idle` has unannotated parameter(s): channel (tests/test_babanuki_flow.py:128:8)
-        let mut before = dict(
-            crate::core::game::hub::party_ranking::shared()
-                .memory
-                .get((55, "babanuki"), serde_json::json!({})),
-        );
+        let mut before = dict(crate::core::game::hub::party_ranking::shared().memory.get(
+            (55, "babanuki"),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_babanuki_flow.py:134:8)
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut texts = self.channel.texts();
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"放置したため"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"放置したため")))),
             self.__base.long_message,
             None,
         );
@@ -3170,7 +3228,7 @@ impl BabanukiFlowTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_babanuki_flow.py:145:8)
         let mut texts = self.channel.texts();
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"ランダムに"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"ランダムに")))),
             self.__base.long_message,
             None,
         );

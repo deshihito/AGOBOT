@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 330,
- "full": 267,
- "partial": 28,
+ "total": 344,
+ "full": 282,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/vc/globalvc/rooms.py:2:0",
@@ -133,22 +133,10 @@
    "reason": "function `_remove_vc_from_rooms` has unannotated parameter(s): vc"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:257:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/vc/globalvc/rooms.py:258:12",
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:265:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/globalvc/rooms.py:272:20",
@@ -163,10 +151,10 @@
    "reason": "function `_disconnect_and_cleanup` has unannotated parameter(s): vc"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:290:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_watchdog_interval_seconds` has unannotated parameter(s): rooms"
+   "src": "core/vc/globalvc/rooms.py:297:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
    "src": "core/vc/globalvc/rooms.py:308:38",

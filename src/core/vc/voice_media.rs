@@ -123,14 +123,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
-    }
-    xs[i as usize].clone()
-}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -417,13 +409,31 @@ pub fn _mix_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
             )
         })
         .collect::<Vec<_>>();
-    if !(!(frames).is_empty()) {
-        return vec![0u8] * FRAME_BYTES;
+    if !(frames) {
+        return {
+            let __seq = (vec![0u8]);
+            let __n = (FRAME_BYTES).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
     }
     if ((frames).len() as i64) == 1 {
-        return __xlate_index(&frames, 0 as i64);
+        return frames[0 as usize];
     }
-    let mut accum = array.array("i", vec![0] * __floordiv(FRAME_BYTES, 2));
+    let mut accum = array.array("i", {
+        let __seq = (vec![0]);
+        let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
+        __seq
+            .iter()
+            .cloned()
+            .cycle()
+            .take(__seq.len() * __n)
+            .collect::<Vec<_>>()
+    });
     for frame in frames {
         let mut samples = array.array("h");
         samples.frombytes(frame);

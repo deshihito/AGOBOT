@@ -2,21 +2,75 @@
  "source": "core/vc/vc_feature_restore.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 53,
- "partial": 6,
+ "total": 180,
+ "full": 145,
+ "partial": 13,
  "unsupported": [
   {
-   "src": "core/vc/vc_feature_restore.py:37:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `save_feature` has unannotated parameter(s): entry"
+   "src": "core/vc/vc_feature_restore.py:42:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_store` has no rule"
   },
   {
-   "src": "core/vc/vc_feature_restore.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `update_settings` has unannotated parameter(s): settings"
+   "src": "core/vc/vc_feature_restore.py:44:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:45:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:46:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_entry` has no rule"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:47:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:58:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_store` has no rule"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:59:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_entry` has no rule"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:62:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:63:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:64:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_entry` has no rule"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:65:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
   },
   {
    "src": "core/vc/vc_feature_restore.py:76:16",
@@ -37,10 +91,22 @@
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "core/vc/vc_feature_restore.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function feature_entries: return type annotation has no Rust equivalent in v1"
+   "src": "core/vc/vc_feature_restore.py:88:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (section) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:96:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:98:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/vc/vc_feature_restore.py:110:8",
@@ -64,13 +130,13 @@
    "src": "core/vc/vc_feature_restore.py:121:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `resolve_user` has unannotated parameter(s): guild, snapshot"
+   "reason": "function `resolve_user` has unannotated parameter(s): guild"
   },
   {
    "src": "core/vc/vc_feature_restore.py:133:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user, settings"
+   "reason": "function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user"
   }
  ],
  "partial_notes": [
@@ -99,10 +165,40 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/vc/vc_feature_restore.py:49:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:67:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/vc/vc_feature_restore.py:80:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:87:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:94:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:95:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/vc/vc_feature_restore.py:112:8",

@@ -12,8 +12,39 @@
 //!   候補（その場にいるユーザーの履歴、関連曲、全体集計）を注入すれば
 //!   ネットワークも Discord も無しに単体テストできる。
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -108,6 +139,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -880,9 +919,14 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 pub const HISTORY_TOP_PER_USER: i64 = 25;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
@@ -967,11 +1011,189 @@ pub fn get_store() -> MusicHistoryStore {
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/vc/music/history.py:290:0)
 
-// UNIMPLEMENTED: function `_weighted_pick` has unannotated parameter(s): items (core/vc/music/history.py:298:0)
+pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
+    if !(!(items).is_empty()) {
+        return None;
+    }
+    let mut weights = items
+        .iter()
+        .map(|item| {
+            std::cmp::max(
+                0,
+                ({
+                    let __v = (__get(&*item, "count")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        0
+                    }
+                } as i64),
+            )
+        })
+        .collect::<Vec<_>>();
+    let mut total = weights.iter().cloned().sum::<i64>();
+    if total <= 0 {
+        return Some(__xlate_index(
+            &items,
+            rng.randrange(0, ((items).len() as i64), 1) as i64,
+        ));
+    }
+    Some(__xlate_index(
+        &rng.choices(
+            &items,
+            Some(
+                &(weights)
+                    .iter()
+                    .map(|__x| *__x as f64)
+                    .collect::<Vec<f64>>(),
+            ),
+            None,
+            1,
+        ),
+        0 as i64,
+    ))
+}
 
-// UNIMPLEMENTED: function `_as_candidate` has unannotated parameter(s): track (core/vc/music/history.py:309:0)
+pub fn _as_candidate(track: &Value, user_id: Option<i64>) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (("key").to_string(), (__get(&track, "key")).clone()),
+            (("input").to_string(), (__get(&track, "input")).clone()),
+            (("title").to_string(), (__get(&track, "title")).clone()),
+            (("artist").to_string(), (__get(&track, "artist")).clone()),
+            (("source").to_string(), (__get(&track, "source")).clone()),
+            (
+                ("is_yt").to_string(),
+                serde_json::to_value(&(__truthy(&__get(&track, "is_yt")))).unwrap(),
+            ),
+            (("b62_id").to_string(), (__get(&track, "b62_id")).clone()),
+            (
+                ("count").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get(&track, "count")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            0
+                        }
+                    } as i64),
+                )
+                .unwrap(),
+            ),
+            (
+                ("user_id").to_string(),
+                serde_json::to_value(&(user_id)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `select_autoplay_candidate` has unannotated parameter(s): histories, related, global_pool, exclude_keys (core/vc/music/history.py:323:0)
+pub fn select_autoplay_candidate(
+    histories: Option<HashMap<i64, Vec<Value>>>,
+    related: Option<Vec<Value>>,
+    global_pool: Option<Vec<Value>>,
+    exclude_keys: &Value,
+    rng: Option<__XlateRandom>,
+    last_user_id: Option<i64>,
+) -> Option<(Value, String)> {
+    rng = {
+        let __v = (rng).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __XlateRandom::new_unseeded()
+        }
+    };
+    let mut exclude = {
+        let __v = (exclude_keys).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ()
+        }
+    }
+    .into_iter()
+    .copied()
+    .collect::<std::collections::HashSet<_>>();
+    histories = {
+        let __v = (histories).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut user_ids = {
+        let mut __v = histories
+            .items()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (uid, tracks) = __comp_item.clone();
+                if tracks {
+                    Some(uid)
+                } else {
+                    None
+                }
+            })
+            .clone();
+        __v.sort();
+        if false {
+            __v.reverse();
+        }
+        __v
+    };
+    if user_ids {
+        if user_ids.contains(&last_user_id) {
+            let mut start = __pymod(user_ids.index(last_user_id) + 1, ((user_ids).len() as i64));
+            let mut order = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+        } else {
+            let mut order = user_ids;
+        }
+        for user_id in order {
+            let mut eligible = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter(|track| !exclude.contains(&track.get("key")) && track.get("input")).map(|track| track).collect::<Vec<_>>();
+            if !(eligible) {
+                continue;
+            }
+            let mut picked = _weighted_pick(eligible, rng);
+            if picked.is_some() {
+                return Some((_as_candidate(picked, user_id), "history"));
+            }
+        }
+    }
+    for track in {
+        let __v = (related).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        if exclude.contains(&track.get("key")) || !(track.get("input")) {
+            continue;
+        }
+        return Some((_as_candidate(track, None), "related"));
+    }
+    let mut eligible_global = {
+        let __v = (global_pool).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .into_iter()
+    .filter(|track| !exclude.contains(&track.get("key")) && track.get("input"))
+    .map(|track| track)
+    .collect::<Vec<_>>();
+    let mut picked = _weighted_pick(eligible_global, rng);
+    if picked.is_some() {
+        return Some((_as_candidate(picked, None), "global"));
+    }
+    None
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

@@ -363,7 +363,7 @@ pub fn render_tiles(
         let mut x = PAD;
         for (label, color) in row {
             draw.rounded_rectangle(vec![x, y, x + tile, y + tile]);
-            if label {
+            if !(label).is_empty() {
                 let mut bbox = draw.textbbox((0, 0), label);
                 let (mut tw, mut th) = (
                     bbox[2 as usize] - bbox[0 as usize],
@@ -371,8 +371,8 @@ pub fn render_tiles(
                 );
                 draw.text(
                     (
-                        (x as f64) + __truediv((tile - tw as f64), 2.0) - bbox[0 as usize],
-                        (y as f64) + __truediv((tile - th as f64), 2.0) - bbox[1 as usize],
+                        x + __truediv((tile - tw as f64), 2.0) - bbox[0 as usize],
+                        y + __truediv((tile - th as f64), 2.0) - bbox[1 as usize],
                     ),
                     label,
                 );
@@ -417,7 +417,7 @@ pub fn render_gauge(
         let mut bbox = draw.textbbox((0, 0), label);
         draw.text(
             (
-                (x as f64) + __truediv((cell - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0)
+                x + __truediv((cell - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0)
                     - bbox[0 as usize],
                 y0 + 16 - bbox[1 as usize],
             ),
@@ -681,7 +681,62 @@ pub const HANA_TAN_PLAIN: (i64, i64, i64) = (238, 228, 196);
 
 pub fn __data__HANA_MOTIFS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ 1: _motif_pine, 2: _motif_plum, 3: _motif_cherry, 4: _motif_wisteria, 5: _motif_iris, 6: _motif_peony, 7: _motif_hagi, 8: _motif_susuki, 9: _motif_chrysanth, 10: _motif_maple, 11: _motif_rain, 12: _motif_paulownia }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (1).to_string(),
+                    serde_json::to_value(&(_motif_pine)).unwrap(),
+                ),
+                (
+                    (2).to_string(),
+                    serde_json::to_value(&(_motif_plum)).unwrap(),
+                ),
+                (
+                    (3).to_string(),
+                    serde_json::to_value(&(_motif_cherry)).unwrap(),
+                ),
+                (
+                    (4).to_string(),
+                    serde_json::to_value(&(_motif_wisteria)).unwrap(),
+                ),
+                (
+                    (5).to_string(),
+                    serde_json::to_value(&(_motif_iris)).unwrap(),
+                ),
+                (
+                    (6).to_string(),
+                    serde_json::to_value(&(_motif_peony)).unwrap(),
+                ),
+                (
+                    (7).to_string(),
+                    serde_json::to_value(&(_motif_hagi)).unwrap(),
+                ),
+                (
+                    (8).to_string(),
+                    serde_json::to_value(&(_motif_susuki)).unwrap(),
+                ),
+                (
+                    (9).to_string(),
+                    serde_json::to_value(&(_motif_chrysanth)).unwrap(),
+                ),
+                (
+                    (10).to_string(),
+                    serde_json::to_value(&(_motif_maple)).unwrap(),
+                ),
+                (
+                    (11).to_string(),
+                    serde_json::to_value(&(_motif_rain)).unwrap(),
+                ),
+                (
+                    (12).to_string(),
+                    serde_json::to_value(&(_motif_paulownia)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 // UNIMPLEMENTED: function `_paint_hanafuda` has unannotated parameter(s): canvas, x, y, w, h, card_id (core/game/hub/board_image.py:1302:0)

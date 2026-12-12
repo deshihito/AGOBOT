@@ -246,6 +246,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -665,6 +728,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2038,7 +2160,7 @@ impl VcPanelFallbackTest {
     }
     pub fn setUp(&mut self) {
         let mut bot = commands.Bot();
-        self.cog = Some(serde_json::json!(hub.VoiceHub(bot)));
+        self.cog = Some(serde_json::to_value(&(hub.VoiceHub(bot))).unwrap());
     }
     pub async fn run_vc<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `run_vc` has unannotated parameter `interaction`")
@@ -2046,11 +2168,11 @@ impl VcPanelFallbackTest {
     pub async fn test_normal_path_uses_followup(&mut self) {
         let mut interaction = make_interaction(());
         (self.run_vc(interaction)).await;
-        interaction.followup.send.assert_awaited_once();
+        interaction.get_attr("followup").send.assert_awaited_once();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        interaction.channel.send.assert_not_awaited();
+        interaction.get_attr("channel").send.assert_not_awaited();
     }
     pub async fn test_unknown_interaction_falls_back_to_channel_message(&mut self) {
         let mut interaction = make_interaction(not_found(10062));
@@ -2069,15 +2191,15 @@ impl VcPanelFallbackTest {
             self.__base.long_message,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(logs.output.iter().any(|line| *line.contains("期限切れ"))),
+            __XlatePyVal::Bool((logs.output.iter().any(|line| *line.contains("期限切れ")))),
             self.__base.long_message,
             None,
         );
-        interaction.channel.send.assert_awaited_once();
+        interaction.get_attr("channel").send.assert_awaited_once();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        interaction.followup.send.assert_not_awaited();
+        interaction.get_attr("followup").send.assert_not_awaited();
     }
     pub async fn test_other_not_found_still_raises(&mut self) {
         let mut interaction = make_interaction(not_found(10008));
@@ -2093,8 +2215,8 @@ impl VcPanelFallbackTest {
             self.__base.long_message,
             None,
         );
-        interaction.channel.send.assert_not_awaited();
-        interaction.followup.send.assert_not_awaited();
+        interaction.get_attr("channel").send.assert_not_awaited();
+        interaction.get_attr("followup").send.assert_not_awaited();
     }
 }
 

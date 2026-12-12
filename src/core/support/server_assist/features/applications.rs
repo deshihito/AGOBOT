@@ -4,8 +4,30 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
 }
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
@@ -106,6 +128,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -1901,11 +2015,14 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/applications.py:10:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::register_persistent_views;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings (core/support/server_assist/features/applications.py:12:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/applications.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/applications.py:14:0)
 
@@ -1934,8 +2051,8 @@ pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1966,11 +2083,72 @@ pub fn _store() -> KVStore {
     __global__entries().lock().unwrap().clone().unwrap()
 }
 
-// UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:69:0)
+pub async fn _cache_data() -> Value {
+    if __global__cache().lock().unwrap().clone().is_none() {
+        *__global__cache().lock().unwrap() = Some(dict((_store().load_all()).await));
+    }
+    __global__cache().lock().unwrap().clone().unwrap()
+}
 
-// UNIMPLEMENTED: function `_put_entry` has unannotated parameter(s): entry (core/support/server_assist/features/applications.py:76:0)
+pub async fn _put_entry(message_id: i64, entry: &Value) {
+    let mut key = format!("{}", message_id);
+    let mut cache = (_cache_data()).await;
+    cache[key] =
+        serde_json::to_value(&(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)))
+            .unwrap();
+    (_store().set(
+        key,
+        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:85:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("panel_channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "panel_channel_id").is_i64()
+                        || __get(&raw, "panel_channel_id").is_u64())
+                    {
+                        __get(&raw, "panel_channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("review_channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "review_channel_id").is_i64()
+                        || __get(&raw, "review_channel_id").is_u64())
+                    {
+                        __get(&raw, "review_channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn _status_label(status: String) -> String {
     __str_of(&__get_or(
@@ -1981,7 +2159,7 @@ pub fn _status_label(status: String) -> String {
             ("on_hold".to_string(), "保留"),
         ]),
         status,
-        serde_json::json!(status),
+        serde_json::to_value(&(status)).unwrap(),
     ))
 }
 
@@ -1989,23 +2167,319 @@ pub fn build_panel_embed() -> __XlateEmbed {
     __XlateEmbed::new(Some("スタッフ応募".to_string()), Some("応募内容はレビュー先チャンネルに投稿されます。閲覧範囲はそのチャンネルの権限に従います。".to_string()), None, Some(16777215), None)
 }
 
-// UNIMPLEMENTED: function `build_application_embed` has unannotated parameter(s): entry (core/support/server_assist/features/applications.py:113:0)
+pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("スタッフ応募".to_string()),
+        Some(format!(
+            "応募者: <@{}>",
+            __str_of(&__get(&entry, "applicant_id"))
+        )),
+        None,
+        Some(16777215),
+        None,
+    );
+    embed.add_field(
+        "名前 / 呼び名".to_string(),
+        __xlate_slice_str(
+            &format!("{}", {
+                let __v = (__get(&entry, "name")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    "未記入"
+                }
+            }),
+            None,
+            Some(1024 as i64),
+            None,
+        ),
+        false,
+    );
+    embed.add_field(
+        "応募理由".to_string(),
+        __xlate_slice_str(
+            &format!("{}", {
+                let __v = (__get(&entry, "reason")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    "未記入"
+                }
+            }),
+            None,
+            Some(1024 as i64),
+            None,
+        ),
+        false,
+    );
+    embed.add_field(
+        "経験・得意なこと".to_string(),
+        __xlate_slice_str(
+            &format!("{}", {
+                let __v = (__get(&entry, "experience")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    "未記入"
+                }
+            }),
+            None,
+            Some(1024 as i64),
+            None,
+        ),
+        false,
+    );
+    embed.add_field(
+        "状態".to_string(),
+        _status_label(format!("{}", {
+            let __v = (__get(&entry, "status")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                "pending"
+            }
+        })),
+        true,
+    );
+    if __truthy(&__get(&entry, "decided_by")) {
+        embed.add_field(
+            "判定者".to_string(),
+            format!(
+                "<@{}>",
+                __str_of(
+                    &(entry)
+                        .get("decided_by")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "decided_by")))
+                        .clone()
+                )
+            ),
+            true,
+        );
+    }
+    embed.set_footer(
+        Some(__xlate_slice_str(
+            &format!("Application ID: {}", __get_str(&entry, "id", "")),
+            None,
+            Some(2048 as i64),
+            None,
+        )),
+        None,
+    );
+    embed
+}
 
-// UNIMPLEMENTED: class ApplicationPanelView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/applications.py:129:0)
+#[derive(Clone)]
+pub struct ApplicationPanelView {
+    pub __base: __XlateView,
+    pub create: __XlateButton,
+    pub cog: Value,
+}
+impl ApplicationPanelView {
+    pub fn new(cog: Value) -> Self {
+        let __item_create: __XlateButton = {
+            let __ui_0 = Some("応募する".to_string());
+            let __ui_1 = 1i64;
+            let __ui_2 = Some("assist:application:create".to_string());
+            let __ui_3 = Some(0);
+            __XlateButton::new(
+                __ui_1, __ui_0, false, __ui_2, None, None, __ui_3, None, None,
+            )
+        };
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            create: __item_create.clone(),
+            cog: serde_json::Value::Null,
+        };
+        __this.cog = cog;
+        __this.__base = {
+            let __ui_4 = None;
+            __XlateView::new(__ui_4)
+        };
+        __this
+            .__base
+            .init_children(vec![__item_create.clone().into_item()]);
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `create` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:136:4)
+}
 
 // UNIMPLEMENTED: class ApplicationReviewView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/applications.py:140:0)
 
-// UNIMPLEMENTED: function `register_views` has unannotated parameter(s): cog (core/support/server_assist/features/applications.py:164:0)
+pub fn register_views(cog: &Value) {
+    register_persistent_views(
+        cog,
+        "応募フォームの永続ビューを登録できませんでした".to_string(),
+        vec![
+            serde_json::to_value(&(ApplicationPanelView)).unwrap(),
+            serde_json::to_value(&(ApplicationReviewView)).unwrap(),
+        ],
+    );
+}
 
-// UNIMPLEMENTED: class ApplicationModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/applications.py:168:0)
+#[derive(Clone)]
+pub struct ApplicationModal {
+    pub __base: __XlateModal,
+    pub cog: Value,
+    pub guild_id: i64,
+    pub name_input: __XlateTextInput,
+    pub reason_input: __XlateTextInput,
+    pub experience_input: __XlateTextInput,
+}
+impl ApplicationModal {
+    pub fn new(cog: Value, guild_id: i64) -> Self {
+        let __base: __XlateModal = {
+            let __ui_5 = Some("スタッフ応募".to_string());
+            __XlateModal::new(__ui_5, None, None)
+        };
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+            guild_id: 0i64,
+            name_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            reason_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            experience_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        };
+        __this.__base = {
+            let __ui_6 = Some("スタッフ応募".to_string());
+            __XlateModal::new(__ui_6, None, None)
+        };
+        __this.cog = cog;
+        __this.guild_id = guild_id;
+        __this.name_input = {
+            let __ui_7 = Some("名前 / 呼び名".to_string());
+            let __ui_8 = Some(100);
+            let __ui_9 = true;
+            __XlateTextInput::new(
+                __ui_7, 1i64, None, None, None, __ui_9, None, __ui_8, None, None,
+            )
+        };
+        __this.reason_input = {
+            let __ui_10 = Some("応募理由".to_string());
+            let __ui_11 = 2i64;
+            let __ui_12 = Some(1000);
+            let __ui_13 = true;
+            __XlateTextInput::new(
+                __ui_10, __ui_11, None, None, None, __ui_13, None, __ui_12, None, None,
+            )
+        };
+        __this.experience_input = {
+            let __ui_14 = Some("経験・得意なこと".to_string());
+            let __ui_15 = 2i64;
+            let __ui_16 = Some(1000);
+            let __ui_17 = true;
+            __XlateTextInput::new(
+                __ui_14, __ui_15, None, None, None, __ui_17, None, __ui_16, None, None,
+            )
+        };
+        __this.clone().add_item(__this.name_input.into_item());
+        __this.clone().add_item(__this.reason_input.into_item());
+        __this.clone().add_item(__this.experience_input.into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:194:4)
+}
 
-// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/applications.py:246:0)
+// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:246:0)
 
 // UNIMPLEMENTED: function `_can_review` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:255:0)
 
-// UNIMPLEMENTED: function `handle_review` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/applications.py:263:0)
+// UNIMPLEMENTED: function `handle_review` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:263:0)
 
-// UNIMPLEMENTED: function `_notify_applicant` has unannotated parameter(s): cog, interaction, message, entry (core/support/server_assist/features/applications.py:307:0)
+// UNIMPLEMENTED: function `_notify_applicant` has unannotated parameter(s): interaction (core/support/server_assist/features/applications.py:307:0)
 
 #[derive(Clone)]
 pub struct ApplicationPanelButton {
@@ -2017,10 +2491,12 @@ impl ApplicationPanelButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("パネルを送信".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some(2);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_18 = Some("パネルを送信".to_string());
+            let __ui_19 = 1i64;
+            let __ui_20 = Some(2);
+            __XlateButton::new(
+                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
+            )
         };
         __this
     }
@@ -2092,7 +2568,9 @@ impl ApplicationPanelButton {
 
 // UNIMPLEMENTED: class ApplicationSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/applications.py:378:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/applications.py:406:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> ApplicationSettingsView {
+    ApplicationSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

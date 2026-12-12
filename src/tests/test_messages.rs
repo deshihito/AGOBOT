@@ -728,6 +728,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2031,8 +2090,17 @@ impl SharedMessageValuesTest {
         __errs
     }
     pub fn test_voice_not_joined(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((messages.VOICE_NOT_JOINED).to_string()),
+            __XlatePyVal::Str(
+                (format!(
+                    "{} ボイスチャンネルに参加してから実行してください。",
+                    FAILED
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_voice_connection_failed(&mut self) {
@@ -2042,20 +2110,22 @@ impl SharedMessageValuesTest {
     }
     pub fn test_recruit_join_prompt(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::messages::recruit_join_prompt(30).to_string()),
-            __XlatePyVal::Str("募集時間: 30秒".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::messages::recruit_join_prompt(30)).to_string(),
+            ),
+            __XlatePyVal::Str(("募集時間: 30秒").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                format!(
+                (format!(
                     "{}（2〜5人）。",
                     crate::core::support::messages::recruit_join_prompt(30)
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("募集時間: 30秒（2〜5人）。".to_string()),
+            __XlatePyVal::Str(("募集時間: 30秒（2〜5人）。").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2063,20 +2133,21 @@ impl SharedMessageValuesTest {
     pub fn test_role_hierarchy_messages(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET.to_string(),
+                (crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET).to_string(),
             ),
             __XlatePyVal::Str(
-                "ロールの管理権限、または自分より上のロールが設定されています。".to_string(),
+                ("ロールの管理権限、または自分より上のロールが設定されています。").to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET.to_string(),
+                (crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET).to_string(),
             ),
             __XlatePyVal::Str(
-                "ロールの管理権限、または自分より上のロールを設定しようとしています。".to_string(),
+                ("ロールの管理権限、または自分より上のロールを設定しようとしています。")
+                    .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -2085,10 +2156,10 @@ impl SharedMessageValuesTest {
     pub fn test_image_unsupported_message(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::ai::ai_input::IMAGE_UNSUPPORTED_MESSAGE.to_string(),
+                (crate::core::general::ai::ai_input::IMAGE_UNSUPPORTED_MESSAGE).to_string(),
             ),
             __XlatePyVal::Str(
-                "選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。"
+                ("選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。")
                     .to_string(),
             ),
             self.__base.long_message,
@@ -2098,10 +2169,10 @@ impl SharedMessageValuesTest {
     pub fn test_api_not_configured_message(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::api_client::API_NOT_CONFIGURED_MESSAGE.to_string(),
+                (crate::core::support::api_client::API_NOT_CONFIGURED_MESSAGE).to_string(),
             ),
             __XlatePyVal::Str(
-                "BOT_API_BASE_URL または BOT_API_KEY が設定されていません".to_string(),
+                ("BOT_API_BASE_URL または BOT_API_KEY が設定されていません").to_string(),
             ),
             self.__base.long_message,
             None,
@@ -2109,38 +2180,38 @@ impl SharedMessageValuesTest {
     }
     pub fn test_emoji_values(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(SUCCESS.to_string()),
-            __XlatePyVal::Str("<:success:1490985168100659322>".to_string()),
+            __XlatePyVal::Str((SUCCESS).to_string()),
+            __XlatePyVal::Str(("<:success:1490985168100659322>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(FAILED.to_string()),
-            __XlatePyVal::Str("<:failed:1490986584676368535>".to_string()),
+            __XlatePyVal::Str((FAILED).to_string()),
+            __XlatePyVal::Str(("<:failed:1490986584676368535>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(TICKET.to_string()),
-            __XlatePyVal::Str("<:PREMIUM_AGO_TICKET:1559334882809872474>".to_string()),
+            __XlatePyVal::Str((TICKET).to_string()),
+            __XlatePyVal::Str(("<:PREMIUM_AGO_TICKET:1559334882809872474>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(CROCK.to_string()),
-            __XlatePyVal::Str("<:crock:1561710960387956757>".to_string()),
+            __XlatePyVal::Str((CROCK).to_string()),
+            __XlatePyVal::Str(("<:crock:1561710960387956757>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(BACK.to_string()),
-            __XlatePyVal::Str("<:Back:1561700549236097034>".to_string()),
+            __XlatePyVal::Str((BACK).to_string()),
+            __XlatePyVal::Str(("<:Back:1561700549236097034>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(MUSIC.to_string()),
-            __XlatePyVal::Str("<:music:1561710964238450809>".to_string()),
+            __XlatePyVal::Str((MUSIC).to_string()),
+            __XlatePyVal::Str(("<:music:1561710964238450809>").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2230,9 +2301,15 @@ impl UnifiedCallSitesTest {
     }
     pub async fn _build_content_error(&mut self) {
         let mut attachment = __XlateNamespace::new(vec![
-            ("filename".to_string(), serde_json::json!("image.png")),
-            ("content_type".to_string(), serde_json::json!("image/png")),
-            ("size".to_string(), serde_json::json!(10)),
+            (
+                "filename".to_string(),
+                serde_json::to_value(&("image.png")).unwrap(),
+            ),
+            (
+                "content_type".to_string(),
+                serde_json::to_value(&("image/png")).unwrap(),
+            ),
+            ("size".to_string(), serde_json::to_value(&(10)).unwrap()),
         ]);
         (ai_input.build_user_content("本文", vec![attachment])).await;
     }
@@ -2250,9 +2327,9 @@ impl UnifiedCallSitesTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(format!("{}", ctx.exception).to_string()),
+            __XlatePyVal::Str((format!("{}", ctx.exception)).to_string()),
             __XlatePyVal::Str(
-                "選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。"
+                ("選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。")
                     .to_string(),
             ),
             self.__base.long_message,
@@ -2262,8 +2339,8 @@ impl UnifiedCallSitesTest {
     pub fn test_d1_endpoint_default(&mut self) {
         use crate::core::game::hub::autoplay::DEFAULT_D1_ENDPOINT;
         __xlate_assert_eq(
-            __XlatePyVal::Str(DEFAULT_D1_ENDPOINT.to_string()),
-            __XlatePyVal::Str("http://127.0.0.1:8082/v1/systemone".to_string()),
+            __XlatePyVal::Str((DEFAULT_D1_ENDPOINT).to_string()),
+            __XlatePyVal::Str(("http://127.0.0.1:8082/v1/systemone").to_string()),
             self.__base.long_message,
             None,
         );

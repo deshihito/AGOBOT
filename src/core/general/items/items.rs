@@ -26,6 +26,27 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1370,44 +1391,450 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-pub fn __data_ITEM_DEFS() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| { let mut __m = serde_json::Map::new(); __m.insert("scrap".to_string(), serde_json::json!({ "name": "スクラップ", "desc": "最下位の素材。合成の材料。", "price": 50, "duration_hours": (), "kind": "material", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("metal_piece".to_string(), serde_json::json!({ "name": "金属片", "desc": "合成の材料になる金属素材。", "price": 400, "duration_hours": (), "kind": "material", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("circuit_piece".to_string(), serde_json::json!({ "name": "回路片", "desc": "合成の材料になる電子部品。", "price": 1200, "duration_hours": (), "kind": "material", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("reinforced_alloy".to_string(), serde_json::json!({ "name": "強化合金", "desc": "上位素材。合成でのみ作れる。", "price": 5000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("mystery_crystal".to_string(), serde_json::json!({ "name": "謎の結晶", "desc": "レア素材。宝箱や合成で手に入る。", "price": 20000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("alloy_plate".to_string(), serde_json::json!({ "name": "合金プレート", "desc": "中間素材。合成で作る。", "price": 2500, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("circuit_board".to_string(), serde_json::json!({ "name": "電子基板", "desc": "中間素材。合成で作る。", "price": 3500, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("precision_parts".to_string(), serde_json::json!({ "name": "精密部品", "desc": "上位素材。合成で作る。", "price": 6000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("reinforced_frame".to_string(), serde_json::json!({ "name": "強化フレーム", "desc": "上位素材。合成で作る。", "price": 9000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("ago_core".to_string(), serde_json::json!({ "name": "アゴコア", "desc": "合成チェーンの最終素材。売却額が高い。", "price": 100000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("gold_scrap".to_string(), serde_json::json!({ "name": "金のスクラップ", "desc": "換金用コレクション。", "price": 10000, "duration_hours": (), "kind": "collectible", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("silver_scrap".to_string(), serde_json::json!({ "name": "銀のスクラップ", "desc": "換金用コレクション。", "price": 2000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("platinum_scrap".to_string(), serde_json::json!({ "name": "プラチナスクラップ", "desc": "換金用コレクション。滅多に出ない。", "price": 50000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("computing_unit".to_string(), serde_json::json!({ "name": "演算ユニット", "desc": "上位素材。合成で作る。", "price": 12000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("enhanced_ago_core".to_string(), serde_json::json!({ "name": "強化アゴコア", "desc": "アゴコアの上位。売却額が最も高い。", "price": 300000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("mining_drink".to_string(), serde_json::json!({ "name": "採掘ドリンク", "desc": "使うと1時間、採掘で追加でもう1回掘れる。", "price": 500, "duration_hours": 1, "kind": "consumable", "purchasable": true, "effect": MINING_BOOST_EFFECT, "box_drop": true })); __m.insert("craft_catalyst".to_string(), serde_json::json!({ "name": "合成触媒", "desc": "使うと2時間、合成でレアな結果が出やすくなる。", "price": 1500, "duration_hours": 2, "kind": "consumable", "purchasable": true, "effect": CRAFT_CATALYST_EFFECT, "box_drop": true })); __m.insert("steal_charm".to_string(), serde_json::json!({ "name": "防犯チャーム", "desc": "使うと24時間、自分への盗みが自動で失敗する。", "price": 2000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": STEAL_GUARD_EFFECT, "box_drop": false })); __m.insert("confiscation_guard".to_string(), serde_json::json!({ "name": "没収ガード", "desc": "使うと24時間、スロットの全額没収を1回だけ防ぐ。", "price": 5000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": CONFISCATION_GUARD_EFFECT, "box_drop": false })); __m.insert("workshop_oil".to_string(), serde_json::json!({ "name": "加速オイル", "desc": "使うと4時間、工房の生産が速く貯まる。", "price": 2000, "duration_hours": 4, "kind": "consumable", "purchasable": true, "effect": WORKSHOP_HASTE_EFFECT, "box_drop": true })); __m.insert("trade_vip".to_string(), serde_json::json!({ "name": "優待パス", "desc": "使うと24時間、市場の取引上限が広がる。", "price": 4000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": TRADE_VIP_EFFECT, "box_drop": false })); __m.insert("fee_pass".to_string(), serde_json::json!({ "name": "手数料パス", "desc": "使うと24時間、市場の売買手数料が半額になる。", "price": 3000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": FEE_DISCOUNT_EFFECT, "box_drop": true })); __m.insert("mud_hat".to_string(), serde_json::json!({ "name": "泥帽", "desc": "持って盗むと成功時に大きく上乗せして奪える。失敗すると逮捕される。盗み1回で消滅。", "price": 8000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("dai_mud_hat".to_string(), serde_json::json!({ "name": "大泥帽", "desc": "泥帽の上位。成功時の上乗せと成功率がさらに上がる。失敗時の逮捕も長い。盗み1回で消滅。", "price": 80000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("baton".to_string(), serde_json::json!({ "name": "警棒", "desc": "持っていると、盗みに来た相手を撃退して逮捕できることがある。発動で消滅。", "price": 5000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("dai_baton".to_string(), serde_json::json!({ "name": "大警棒", "desc": "警棒の上位。盗みに来た相手を必ず撃退し、長く逮捕する。発動で消滅。", "price": 100000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("master_thief".to_string(), serde_json::json!({ "name": "大怪盗", "desc": "使うと12時間、盗みの成功率と奪える額が上がる。", "price": 50000, "duration_hours": 12, "kind": "consumable", "purchasable": true, "effect": THIEF_EFFECT, "box_drop": false })); __m.insert("oharai_bou".to_string(), serde_json::json!({ "name": "お祓い棒", "desc": "使うと1時間、スロットで不穏な数字が出にくくなる。", "price": 2000, "duration_hours": 1, "kind": "consumable", "purchasable": true, "effect": SIX_SUPPRESS_EFFECT, "box_drop": true })); __m.insert("devil_reward".to_string(), serde_json::json!({ "name": "悪魔的な報酬", "desc": "持っていると、全額没収のときに一度だけ思いがけない見返りがあるかもしれない。", "price": 5000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("anti_cavein".to_string(), serde_json::json!({ "name": "落盤対策", "desc": "使うと1時間、採掘で空振りしなくなる。", "price": 1500, "duration_hours": 1, "kind": "consumable", "purchasable": true, "effect": MINING_NO_FAIL_EFFECT, "box_drop": true })); __m.insert("direct_dig".to_string(), serde_json::json!({ "name": "直下掘り", "desc": "次の採掘1回だけ真下へ一気に掘る。大きく当たるか、大きく外すか。", "price": 2000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": DIRECT_DIG_EFFECT, "box_drop": false })); __m.insert("prison_miner".to_string(), serde_json::json!({ "name": "プリズンマイナー", "desc": "逮捕中でも採掘だけはできる不思議な許可証。採掘1回ごとに1枚使う。", "price": 3000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("treasure_box".to_string(), serde_json::json!({ "name": "宝箱", "desc": "開けるとコインや素材が出る。", "price": BOX_PRICE, "duration_hours": (), "kind": "box", "purchasable": true, "effect": (), "box_drop": false })); serde_json::Value::Object(__m) })
+pub fn __data_BOX_NEVER_DROP() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from(["treasure_box".to_string()])
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_BOX_DROPS() -> &'static Vec<Value> {
+    static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("coins")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(30)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(300)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("scrap")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.35)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(3)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("metal_piece")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.15)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("circuit_piece")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.06)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("fee_pass")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.04)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("gold_scrap")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.02)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("reinforced_alloy")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.015)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("mystery_crystal")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.003)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("silver_scrap")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.01)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("platinum_scrap")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.0005)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("mining_drink")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.02)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("craft_catalyst")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.015)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("workshop_oil")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.01)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("baton")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.01)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("mud_hat")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.005)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("oharai_bou")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.01)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("item")).unwrap(),
+                    ),
+                    (
+                        ("item").to_string(),
+                        serde_json::to_value(&("anti_cavein")).unwrap(),
+                    ),
+                    (
+                        ("chance").to_string(),
+                        serde_json::to_value(&(0.01)).unwrap(),
+                    ),
+                    (("min").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        )
+    })
 }
 
 pub fn box_expected_value() -> f64 {
     let mut total = 0.0;
-    for row in BOX_DROPS {
-        if row["kind"] == "coins" {
-            total += __truediv((row["chance"] * (row["min"] + row["max"]) as f64), 2.0);
+    for row in __data_BOX_DROPS() {
+        if (row)
+            .get("kind")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+            .clone()
+            .as_str()
+            == Some("coins")
+        {
+            total += __truediv(
+                ((row)
+                    .get("chance")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chance")))
+                    .clone()
+                    * ((row)
+                        .get("min")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "min")))
+                        .clone()
+                        + (row)
+                            .get("max")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max")))
+                            .clone()) as f64),
+                2.0,
+            );
         } else {
-            let mut item = __data_ITEM_DEFS()
-                .get(row["item"] as usize)
+            let mut item = (ITEM_DEFS)
+                .get(
+                    ((row)
+                        .get("item")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                        .clone())
+                    .as_str()
+                    .unwrap_or(""),
+                )
                 .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            (row)
+                                .get("item")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "item")
+                                ))
+                                .clone()
+                        ),
+                    )
                 })
                 .clone();
-            let mut value = if item
+            let mut value = if (item)
                 .get("sell_price")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
                 .clone()
                 .is_some()
             {
-                item.get("sell_price")
+                (item)
+                    .get("sell_price")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
                     .clone()
             } else {
-                item.get("price")
+                (item)
+                    .get("price")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
                     .clone()
             };
-            total += __truediv((row["chance"] * (row["min"] + row["max"]) as f64), 2.0) * value;
+            total += __truediv(
+                ((row)
+                    .get("chance")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chance")))
+                    .clone()
+                    * ((row)
+                        .get("min")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "min")))
+                        .clone()
+                        + (row)
+                            .get("max")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max")))
+                            .clone()) as f64),
+                2.0,
+            ) * value;
         }
     }
     total
 }
 
-// UNIMPLEMENTED: function item_def: return type annotation has no Rust equivalent in v1 (core/general/items/items.py:528:0)
+pub fn item_def(item_id: String) -> Option<Value> {
+    Some(__get(&ITEM_DEFS, item_id))
+}
 
 pub fn resolve_item_id(text: String) -> Option<String> {
     text = {
@@ -1419,16 +1846,15 @@ pub fn resolve_item_id(text: String) -> Option<String> {
         }
     }
     .strip();
-    if __data_ITEM_DEFS().get(&text).is_some() {
+    if ITEM_DEFS.get(&text).is_some() {
         return Some(text);
     }
-    for (item_id, definition) in __data_ITEM_DEFS().as_object().unwrap().iter() {
-        if definition
+    for (item_id, definition) in ITEM_DEFS.as_object().unwrap().iter() {
+        if (definition)
             .get("name")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
             .clone()
-            .as_str()
-            == Some(text.as_str())
+            == text
         {
             return Some(item_id.to_string());
         }
@@ -1452,12 +1878,115 @@ impl std::fmt::Display for ItemError {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"ITEMS_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"ITEMS_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/items/items.py:557:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("users").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("effects").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/items/items.py:561:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if (users.is_object()) {
+        for (uid, entries) in users.as_object().unwrap().iter() {
+            if !(entries.is_object()) {
+                continue;
+            }
+            let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
+            for (item_id, entry) in entries.as_object().unwrap().iter() {
+                if !ITEM_DEFS.get(item_id).is_some() || !(entry.is_object()) {
+                    continue;
+                }
+                let mut count = __get(&entry, "count");
+                if !((count.is_i64() || count.is_u64()) || count.is_f64()) || (count as i64) <= 0 {
+                    continue;
+                }
+                let mut expires = __get(&entry, "expires");
+                cleaned[item_id] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("count").to_string(),
+                                serde_json::to_value(&(count as i64)).unwrap(),
+                            ),
+                            (
+                                ("expires").to_string(),
+                                serde_json::to_value(
+                                    &(if (expires.is_string()) { expires } else { () }),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+            if __truthy(&cleaned) {
+                (state)
+                    .get("users")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+            }
+        }
+    }
+    let mut effects = __get(&raw, "effects");
+    if (effects.is_object()) {
+        for (uid, user_effects) in effects.as_object().unwrap().iter() {
+            if !(user_effects.is_object()) {
+                continue;
+            }
+            let mut cleaned = serde_json::Value::Object(
+                user_effects
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .into_iter()
+                    .filter_map(|__comp_item| {
+                        let (k, v) = __comp_item.clone();
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                            Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<serde_json::Map<_, _>>(),
+            );
+            if __truthy(&cleaned) {
+                (state)
+                    .get("effects")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "effects")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn __data_EFFECT_HANDLERS() -> &'static HashMap<String, EffectHandler> {
     static DATA: std::sync::OnceLock<HashMap<String, EffectHandler>> = std::sync::OnceLock::new();
@@ -1467,10 +1996,59 @@ pub fn __data_EFFECT_HANDLERS() -> &'static HashMap<String, EffectHandler> {
 // UNIMPLEMENTED: function register_effect: return type annotation has no Rust equivalent in v1 (core/general/items/items.py:610:0)
 
 // UNIMPLEMENTED: decorator `@register_effect(FEE_DISCOUNT_EFFECT)` is unsupported by default (core/general/items/items.py:619:0)
-// UNIMPLEMENTED: function `_fee_discount_handler` has unannotated parameter(s): definition (core/general/items/items.py:619:0)
+pub fn _fee_discount_handler(
+    store: ItemStore,
+    user_id: String,
+    definition: &Value,
+    now: __XlateDatetime,
+) -> String {
+    let mut hours = {
+        let __v = (__get(&definition, "duration_hours")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    };
+    format!(
+        "{}を使いました。{}時間、市場の売買手数料が半額になります。",
+        __str_of(
+            &(definition)
+                .get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()
+        ),
+        hours
+    )
+}
 
 pub fn _timed_effect_handler(verb: String) -> EffectHandler {
-    // UNIMPLEMENTED: function `handler` has unannotated parameter(s): definition (core/general/items/items.py:627:4)
+    fn handler(
+        store: ItemStore,
+        user_id: String,
+        definition: &Value,
+        now: __XlateDatetime,
+    ) -> String {
+        let mut hours = {
+            let __v = (__get(&definition, "duration_hours")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        };
+        format!(
+            "{}を使いました。{}時間、{}。",
+            __str_of(
+                &(definition)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            ),
+            hours,
+            verb
+        )
+    }
     handler
 }
 
@@ -1479,21 +2057,20 @@ pub fn _timed_effect_handler(verb: String) -> EffectHandler {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        for _definition in __data_ITEM_DEFS().as_object().unwrap().values() {
-            _definition["sell_price"] = serde_json::json!(__floordiv(
-                (_definition
-                    .get("price")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
-                    .clone() as i64),
-                2
-            ));
+        let mut ITEM_DEFS: Value = serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("スクラップ")).unwrap()), (("desc").to_string(), serde_json::to_value(&("最下位の素材。合成の材料。")).unwrap()), (("price").to_string(), serde_json::to_value(&(50)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("metal_piece").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("金属片")).unwrap()), (("desc").to_string(), serde_json::to_value(&("合成の材料になる金属素材。")).unwrap()), (("price").to_string(), serde_json::to_value(&(400)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("circuit_piece").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("回路片")).unwrap()), (("desc").to_string(), serde_json::to_value(&("合成の材料になる電子部品。")).unwrap()), (("price").to_string(), serde_json::to_value(&(1200)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("reinforced_alloy").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("強化合金")).unwrap()), (("desc").to_string(), serde_json::to_value(&("上位素材。合成でのみ作れる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(5000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("mystery_crystal").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("謎の結晶")).unwrap()), (("desc").to_string(), serde_json::to_value(&("レア素材。宝箱や合成で手に入る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(20000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("alloy_plate").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("合金プレート")).unwrap()), (("desc").to_string(), serde_json::to_value(&("中間素材。合成で作る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(2500)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("circuit_board").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("電子基板")).unwrap()), (("desc").to_string(), serde_json::to_value(&("中間素材。合成で作る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(3500)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("precision_parts").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("精密部品")).unwrap()), (("desc").to_string(), serde_json::to_value(&("上位素材。合成で作る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(6000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("reinforced_frame").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("強化フレーム")).unwrap()), (("desc").to_string(), serde_json::to_value(&("上位素材。合成で作る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(9000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("ago_core").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("アゴコア")).unwrap()), (("desc").to_string(), serde_json::to_value(&("合成チェーンの最終素材。売却額が高い。")).unwrap()), (("price").to_string(), serde_json::to_value(&(100000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("collectible")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("gold_scrap").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("金のスクラップ")).unwrap()), (("desc").to_string(), serde_json::to_value(&("換金用コレクション。")).unwrap()), (("price").to_string(), serde_json::to_value(&(10000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("collectible")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("silver_scrap").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("銀のスクラップ")).unwrap()), (("desc").to_string(), serde_json::to_value(&("換金用コレクション。")).unwrap()), (("price").to_string(), serde_json::to_value(&(2000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("collectible")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("platinum_scrap").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("プラチナスクラップ")).unwrap()), (("desc").to_string(), serde_json::to_value(&("換金用コレクション。滅多に出ない。")).unwrap()), (("price").to_string(), serde_json::to_value(&(50000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("collectible")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("computing_unit").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("演算ユニット")).unwrap()), (("desc").to_string(), serde_json::to_value(&("上位素材。合成で作る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(12000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("material")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("enhanced_ago_core").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("強化アゴコア")).unwrap()), (("desc").to_string(), serde_json::to_value(&("アゴコアの上位。売却額が最も高い。")).unwrap()), (("price").to_string(), serde_json::to_value(&(300000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("collectible")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(false)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("mining_drink").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("採掘ドリンク")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと1時間、採掘で追加でもう1回掘れる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(500)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(1)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(MINING_BOOST_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("craft_catalyst").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("合成触媒")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと2時間、合成でレアな結果が出やすくなる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(1500)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(2)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(CRAFT_CATALYST_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("steal_charm").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("防犯チャーム")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと24時間、自分への盗みが自動で失敗する。")).unwrap()), (("price").to_string(), serde_json::to_value(&(2000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(24)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(STEAL_GUARD_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("confiscation_guard").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("没収ガード")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと24時間、スロットの全額没収を1回だけ防ぐ。")).unwrap()), (("price").to_string(), serde_json::to_value(&(5000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(24)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(CONFISCATION_GUARD_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("workshop_oil").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("加速オイル")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと4時間、工房の生産が速く貯まる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(2000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(4)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(WORKSHOP_HASTE_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("trade_vip").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("優待パス")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと24時間、市場の取引上限が広がる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(4000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(24)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(TRADE_VIP_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("fee_pass").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("手数料パス")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと24時間、市場の売買手数料が半額になる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(3000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(24)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(FEE_DISCOUNT_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("mud_hat").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("泥帽")).unwrap()), (("desc").to_string(), serde_json::to_value(&("持って盗むと成功時に大きく上乗せして奪える。失敗すると逮捕される。盗み1回で消滅。")).unwrap()), (("price").to_string(), serde_json::to_value(&(8000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("dai_mud_hat").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("大泥帽")).unwrap()), (("desc").to_string(), serde_json::to_value(&("泥帽の上位。成功時の上乗せと成功率がさらに上がる。失敗時の逮捕も長い。盗み1回で消滅。")).unwrap()), (("price").to_string(), serde_json::to_value(&(80000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("baton").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("警棒")).unwrap()), (("desc").to_string(), serde_json::to_value(&("持っていると、盗みに来た相手を撃退して逮捕できることがある。発動で消滅。")).unwrap()), (("price").to_string(), serde_json::to_value(&(5000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("dai_baton").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("大警棒")).unwrap()), (("desc").to_string(), serde_json::to_value(&("警棒の上位。盗みに来た相手を必ず撃退し、長く逮捕する。発動で消滅。")).unwrap()), (("price").to_string(), serde_json::to_value(&(100000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("master_thief").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("大怪盗")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと12時間、盗みの成功率と奪える額が上がる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(50000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(12)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(THIEF_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("oharai_bou").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("お祓い棒")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと1時間、スロットで不穏な数字が出にくくなる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(2000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(1)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(SIX_SUPPRESS_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("devil_reward").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("悪魔的な報酬")).unwrap()), (("desc").to_string(), serde_json::to_value(&("持っていると、全額没収のときに一度だけ思いがけない見返りがあるかもしれない。")).unwrap()), (("price").to_string(), serde_json::to_value(&(5000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("anti_cavein").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("落盤対策")).unwrap()), (("desc").to_string(), serde_json::to_value(&("使うと1時間、採掘で空振りしなくなる。")).unwrap()), (("price").to_string(), serde_json::to_value(&(1500)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(1)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(MINING_NO_FAIL_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("direct_dig").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("直下掘り")).unwrap()), (("desc").to_string(), serde_json::to_value(&("次の採掘1回だけ真下へ一気に掘る。大きく当たるか、大きく外すか。")).unwrap()), (("price").to_string(), serde_json::to_value(&(2000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(24)).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(DIRECT_DIG_EFFECT)).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("prison_miner").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("プリズンマイナー")).unwrap()), (("desc").to_string(), serde_json::to_value(&("逮捕中でも採掘だけはできる不思議な許可証。採掘1回ごとに1枚使う。")).unwrap()), (("price").to_string(), serde_json::to_value(&(3000)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("consumable")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("treasure_box").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("宝箱")).unwrap()), (("desc").to_string(), serde_json::to_value(&("開けるとコインや素材が出る。")).unwrap()), (("price").to_string(), serde_json::to_value(&(BOX_PRICE)).unwrap()), (("duration_hours").to_string(), serde_json::to_value(&(())).unwrap()), (("kind").to_string(), serde_json::to_value(&("box")).unwrap()), (("purchasable").to_string(), serde_json::to_value(&(true)).unwrap()), (("effect").to_string(), serde_json::to_value(&(())).unwrap()), (("box_drop").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect());
+        for _definition in ITEM_DEFS.as_object().unwrap().values() {
+            _definition["sell_price"] = serde_json::to_value(
+                &(__floordiv(
+                    ((_definition)
+                        .get("price")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                        .clone() as i64),
+                    2,
+                )),
+            )
+            .unwrap();
         }
         // UNIMPLEMENTED: statement Delete is not supported in v1 (core/general/items/items.py:477:0)
-        let mut BOX_NEVER_DROP = std::collections::HashSet::from(["treasure_box".to_string()])
-            .iter()
-            .cloned()
-            .collect::<std::collections::HashSet<_>>();
-        // UNIMPLEMENTED: annotated assignment `BOX_DROPS` has an unsupported type annotation (core/general/items/items.py:494:0)
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("items.json".to_string());
         let mut _STRAY_PATH = data_paths.stray_path(

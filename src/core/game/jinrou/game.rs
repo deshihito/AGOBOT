@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use serde_json::Value;
@@ -935,20 +933,20 @@ impl JinrouGame {
         };
         __this.is_running = false;
         __this.players = vec![];
-        __this.roles = serde_json::json!({});
-        __this.display_roles = serde_json::json!({});
-        __this.ura_reveal_triggers = serde_json::json!({});
-        __this.aho_fake_role = serde_json::json!({});
+        __this.roles = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.display_roles = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.ura_reveal_triggers = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.aho_fake_role = serde_json::Value::Object(vec![].into_iter().collect());
         __this.alive_players = vec![];
-        __this.last_speak_time = serde_json::json!({});
-        __this.night_actions = serde_json::json!({});
-        __this.voted_count = serde_json::json!({});
+        __this.last_speak_time = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.night_actions = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.voted_count = serde_json::Value::Object(vec![].into_iter().collect());
         __this.last_executed = None;
         __this.game_channel = None;
         __this.used_hadouhou = false;
         __this.day_count = 0;
-        __this.wan_owner = serde_json::json!({});
-        __this.masai_evasion = serde_json::json!({});
+        __this.wan_owner = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.masai_evasion = serde_json::Value::Object(vec![].into_iter().collect());
         __this.silenced_players = std::collections::HashSet::new();
         __this.chairman_skip_event = None;
         __this.chairman_ketsugu_used = false;
@@ -958,22 +956,22 @@ impl JinrouGame {
         __this.in_discussion = false;
         __this.in_night_phase = false;
         __this.riacchu_pairs = vec![];
-        __this.kizoku_slave = serde_json::json!({});
+        __this.kizoku_slave = serde_json::Value::Object(vec![].into_iter().collect());
         __this.musician_party_used = false;
         __this.required_roles = vec![];
         __this.excluded_roles = vec![];
         __this.host_id = None;
         __this.game_mode = "プロ".to_string();
         __this.mokumoku_turns = 0;
-        __this.yandere_targets = serde_json::json!({});
+        __this.yandere_targets = serde_json::Value::Object(vec![].into_iter().collect());
         __this.is_global = false;
         __this.channels = vec![];
         __this._original_channel = None;
         __this.review = vec![];
-        __this.review_divines = serde_json::json!({});
+        __this.review_divines = serde_json::Value::Object(vec![].into_iter().collect());
         __this.ai_fill = false;
-        __this.ai_players = serde_json::json!({});
-        __this.ai_private = serde_json::json!({});
+        __this.ai_players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.ai_private = serde_json::Value::Object(vec![].into_iter().collect());
         __this.ai_public_log = vec![];
         __this.ai_claims = vec![];
         __this.ai_fallbacks = vec![];
@@ -995,12 +993,16 @@ impl JinrouGame {
         .clone()
     }
     pub fn reset_for_new_game(&mut self) {
-        let mut kept = JinrouGame::__classvar__KEEP_ON_RESET()
-            .into_iter()
-            .map(|name| (name, getattr(self, name)))
-            .collect::<std::collections::HashMap<_, _>>();
+        let mut kept = serde_json::Value::Object(
+            {
+                let __t = (JinrouGame::__classvar__KEEP_ON_RESET());
+                vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+            }
+            .map(|name| (name, (getattr(self, name)).clone()))
+            .collect::<serde_json::Map<_, _>>(),
+        );
         self.__init__();
-        for (name, value) in kept.iter() {
+        for (name, value) in kept.as_object().unwrap().iter() {
             setattr(self, name, value);
         }
     }

@@ -174,7 +174,7 @@ pub fn _row_height(sub_lines: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_chart_version` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:308:0)
 
-// UNIMPLEMENTED: function `render_market_chart_png` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:320:0)
+// UNIMPLEMENTED: function `render_market_chart_png` has unannotated parameter(s): buckets, ma (core/economy_image.py:320:0)
 
 // UNIMPLEMENTED: function `_draw_chart` has unannotated parameter(s): buckets, ma, token_name, stats (core/economy_image.py:341:0)
 

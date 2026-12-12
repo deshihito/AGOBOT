@@ -1328,6 +1328,8 @@ pub use crate::core::support::emojis::SUCCESS;
 
 pub use crate::core::support::embeds::we;
 pub use crate::core::vc::music::common::build_atempo_filters;
+pub use crate::core::vc::music::common::build_ffmpeg_headers;
+pub use crate::core::vc::music::common::decode_full_id;
 pub use crate::core::vc::music::common::encode_full_id;
 pub use crate::core::vc::music::common::is_safe_custom_audio_filter;
 pub use crate::core::vc::music::common::niconico_url_kind;
@@ -1340,7 +1342,7 @@ pub use crate::core::vc::music::common::MIN_PLAYBACK_SPEED;
 pub use crate::core::vc::music::common::PANEL_TIMEOUT_SECONDS;
 pub use crate::core::vc::music::common::SNAPSHOT_INTERVAL_SECONDS;
 pub use crate::core::vc::music::common::YTDL_OPTIONS;
-// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): logger, YTDL_COOKIE_FILE, BASE62, SPOTIFY_PLAYLIST_RE, SOUNDCLOUD_URL_RE, NICOVIDEO_URL_RE, LOOP_CHOICES, PLAYLIST_ACTION_CHOICES, PLAYLIST_SCOPE_CHOICES, SAFE_CUSTOM_AUDIO_FILTERS, EQ_SETTINGS, FFMPEG_REALTIME_PRESETS, build_ffmpeg_headers, FFmpegPCMAudioDiagnostics, decode_full_id (core/vc/music/entry.py:34:0)
+// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): logger, YTDL_COOKIE_FILE, BASE62, SPOTIFY_PLAYLIST_RE, SOUNDCLOUD_URL_RE, NICOVIDEO_URL_RE, LOOP_CHOICES, PLAYLIST_ACTION_CHOICES, PLAYLIST_SCOPE_CHOICES, SAFE_CUSTOM_AUDIO_FILTERS, EQ_SETTINGS, FFMPEG_REALTIME_PRESETS, FFmpegPCMAudioDiagnostics (core/vc/music/entry.py:34:0)
 
 pub use crate::core::vc::music::autoplay::AutoplayMixin;
 // UNIMPLEMENTED: project import `core.vc.music.autoplay` has unresolved symbol(s): logger (core/vc/music/entry.py:35:0)

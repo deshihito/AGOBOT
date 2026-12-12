@@ -812,6 +812,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -1231,6 +1294,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2542,7 +2664,18 @@ impl DiceParsingTest {
         );
     }
     pub fn test_non_matching_messages_are_ignored(&mut self) {
-        for content in ("d100", "-1d10", "1D100", "1dany please", "hello1d6", "1d").into_iter() {
+        for content in {
+            let __t = (("d100", "-1d10", "1D100", "1dany please", "hello1d6", "1d"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
+            .into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2565,10 +2698,12 @@ impl DiceParsingTest {
         for _ in 0..100 {
             let mut result = roll_dice(6, rng);
             __xlate_assert_true(
-                __XlatePyVal::Bool({
-                    let __cmp_0 = result;
-                    (1 <= __cmp_0) && (__cmp_0 <= 6)
-                }),
+                __XlatePyVal::Bool(
+                    ({
+                        let __cmp_0 = result;
+                        (1 <= __cmp_0) && (__cmp_0 <= 6)
+                    }),
+                ),
                 self.__base.long_message,
                 None,
             );
@@ -2718,14 +2853,16 @@ impl DiceCogTest {
         let mut cog = DiceCog(());
         let mut message = self.message("1d6");
         (cog.on_message(message)).await;
-        let mut text = message.reply.await_args.args[0 as usize];
+        let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut value = (text.split("**")[1 as usize].split("**")[0 as usize] as i64);
         __xlate_assert_true(
-            __XlatePyVal::Bool({
-                let __cmp_1 = value;
-                (1 <= __cmp_1) && (__cmp_1 <= 6)
-            }),
+            __XlatePyVal::Bool(
+                ({
+                    let __cmp_1 = value;
+                    (1 <= __cmp_1) && (__cmp_1 <= 6)
+                }),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2734,18 +2871,20 @@ impl DiceCogTest {
         let mut cog = DiceCog(());
         let mut message = self.message("-1d10");
         (cog.on_message(message)).await;
-        message.reply.assert_not_awaited();
+        message.get_attr("reply").assert_not_awaited();
         message = self.message("3d8");
         (cog.on_message(message)).await;
-        let mut text = message.reply.await_args.args[0 as usize];
+        let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut value = (text.split("**")[1 as usize].split("**")[0 as usize] as i64);
         __xlate_assert_true(
-            __XlatePyVal::Bool({
-                let __cmp_2 = value;
-                (3 <= __cmp_2) && (__cmp_2 <= 24)
-            }),
+            __XlatePyVal::Bool(
+                ({
+                    let __cmp_2 = value;
+                    (3 <= __cmp_2) && (__cmp_2 <= 24)
+                }),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2754,7 +2893,7 @@ impl DiceCogTest {
         let mut cog = DiceCog(());
         let mut message = self.message("4id7");
         (cog.on_message(message)).await;
-        let mut text = message.reply.await_args.args[0 as usize];
+        let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -2762,7 +2901,7 @@ impl DiceCogTest {
         let mut cog = DiceCog(());
         let mut message = self.message("1d8 int8");
         (cog.on_message(message)).await;
-        let mut text = message.reply.await_args.args[0 as usize];
+        let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertRegex: argument type cannot be proven for assertion comparison"
@@ -2772,22 +2911,26 @@ impl DiceCogTest {
         let mut cog = DiceCog(());
         let mut message = self.message("3dany");
         (cog.on_message(message)).await;
-        let mut text = message.reply.await_args.args[0 as usize];
+        let mut text = message.get_attr("reply").await_args.args[0 as usize];
         let mut sides = (text.split("3d")[1 as usize].split("`")[0 as usize] as i64);
         let mut value = (text.split("**")[1 as usize].split("**")[0 as usize] as i64);
         __xlate_assert_true(
-            __XlatePyVal::Bool({
-                let __cmp_3 = sides;
-                (3 <= __cmp_3) && (__cmp_3 <= MAX_SIDES)
-            }),
+            __XlatePyVal::Bool(
+                ({
+                    let __cmp_3 = sides;
+                    (3 <= __cmp_3) && (__cmp_3 <= MAX_SIDES)
+                }),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool({
-                let __cmp_4 = value;
-                (3 <= __cmp_4) && (__cmp_4 <= sides * 3)
-            }),
+            __XlatePyVal::Bool(
+                ({
+                    let __cmp_4 = value;
+                    (3 <= __cmp_4) && (__cmp_4 <= sides * 3)
+                }),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2795,9 +2938,9 @@ impl DiceCogTest {
     pub async fn test_bot_messages_are_ignored(&mut self) {
         let mut cog = DiceCog(());
         let mut message = self.message("1d6");
-        message.author.bot = true;
+        message.get_attr("author").bot = true;
         (cog.on_message(message)).await;
-        message.reply.assert_not_awaited();
+        message.get_attr("reply").assert_not_awaited();
     }
     pub async fn test_invalid_sides_get_feedback(&mut self) {
         let mut cog = DiceCog(());

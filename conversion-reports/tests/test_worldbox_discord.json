@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 916,
- "full": 778,
- "partial": 88,
+ "total": 924,
+ "full": 823,
+ "partial": 74,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:19:4",
@@ -25,154 +25,16 @@
    "reason": "function `make_worker` has unannotated parameter(s): nations, settings, directory, board, guild_channels, global_ids"
   },
   {
-   "src": "tests/test_worldbox_discord.py:45:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `snapshot` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:65:12",
+   "src": "tests/test_worldbox_discord.py:56:4",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `build_directory_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:70:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_directory_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:73:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_directory_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:79:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_nation_guild_ids` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:80:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_nation_guild_ids` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:81:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_nation_guild_ids` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:82:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_nation_guild_ids` has no rule"
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_worldbox_discord.py:92:28",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `publish_directory_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:103:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:104:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:105:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:106:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:108:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:109:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:110:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:111:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_union_link` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:116:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_receive_channel_id` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:117:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_receive_channel_id` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:118:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_receive_channel_id` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:119:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_receive_channel_id` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:142:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:142:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_board_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:143:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `append_board_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:146:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `append_board_entry` has no rule"
   },
   {
    "src": "tests/test_worldbox_discord.py:157:23",
@@ -333,6 +195,12 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_worldbox_discord.py:45:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `snapshot` inferred as `Value`"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:63:16",
    "node": "DictLit",
    "rule": "py-dict",
@@ -369,18 +237,6 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "tests/test_worldbox_discord.py:73:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:73:67",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:73:95",
    "node": "Call",
    "rule": "py-builtin-set",
@@ -391,18 +247,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:78:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:78:70",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_discord.py:79:45",
@@ -430,12 +274,6 @@
   },
   {
    "src": "tests/test_worldbox_discord.py:86:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:86:63",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -469,42 +307,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:103:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:104:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:105:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:106:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:108:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:109:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_discord.py:111:42",
@@ -609,12 +411,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_worldbox_discord.py:183:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:184:12",
    "node": "DictLit",
    "rule": "py-dict",
@@ -669,12 +465,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_worldbox_discord.py:241:63",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:242:10",
    "node": "DictLit",
    "rule": "py-dict",
@@ -682,18 +472,6 @@
   },
   {
    "src": "tests/test_worldbox_discord.py:265:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:265:63",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:265:87",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

@@ -44,7 +44,11 @@
 //!     seizon（大規模 RPG で別途設計対象）、guess / flash / dice
 //!     （セッション自体が無い一発勝負）。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
+
+use serde_json::Value;
 
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -349,12 +353,46 @@ pub const FLUSH_EVERY_EVENTS: i64 = 5;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"GAME_RESTORE_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"GAME_RESTORE_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
-// UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/game/hub/game_restore.py:84:0)
+pub fn _empty_data() -> Value {
+    serde_json::Value::Object(
+        {
+            let __t = (GAME_IDS);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+                __t.9.clone(),
+                __t.10.clone(),
+                __t.11.clone(),
+                __t.12.clone(),
+            ]
+            .into_iter()
+        }
+        .map(|name| {
+            (
+                name.to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )
+        })
+        .collect::<serde_json::Map<_, _>>(),
+    )
+}
 
 // UNIMPLEMENTED: class GameRestoreStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/game_restore.py:88:0)
 
@@ -384,17 +422,56 @@ pub fn get_store() -> GameRestoreStore {
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/hub/game_restore.py:209:0)
 
-// UNIMPLEMENTED: function `save_session` has unannotated parameter(s): state (core/game/hub/game_restore.py:221:0)
-
-pub fn clear_session(game_id: String, channel_id: i64) -> bool {
+pub fn save_session(
+    game_id: String,
+    channel_id: i64,
+    guild_id: Option<i64>,
+    state: &Value,
+) -> bool {
     {
         __xlate_install_exc_hook();
         let mut __try_ret_2: Option<bool> = None;
         let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_1 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                let mut entry = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("game").to_string(),
+                            serde_json::to_value(&(game_id)).unwrap(),
+                        ),
+                        (
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&(channel_id as i64)).unwrap(),
+                        ),
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(
+                                &(if guild_id.is_some() {
+                                    (guild_id as i64)
+                                } else {
+                                    ()
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("saved_at").to_string(),
+                            serde_json::to_value(
+                                &(std::time::SystemTime::now()
+                                    .duration_since(std::time::UNIX_EPOCH)
+                                    .unwrap()
+                                    .as_secs_f64()),
+                            )
+                            .unwrap(),
+                        ),
+                        (("state").to_string(), (state.clone()).clone()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
                 let mut store = get_store();
-                store.set_entry(game_id, (channel_id as i64), ());
+                store.set_entry(game_id, (channel_id as i64), entry);
                 store.maybe_flush();
                 return Some(true);
                 None
@@ -412,7 +489,7 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
-                                __data_logger().warning(&format!("game_restore: {} (channel {}) のスナップショット削除に失敗しました", game_id, channel_id));
+                                __data_logger().warning(&format!("game_restore: {} (channel {}) のスナップショット保存に失敗しました", game_id, channel_id));
                                 return Some(false);
                                 None
                             },
@@ -443,16 +520,17 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function session_entries: return type annotation has no Rust equivalent in v1 (core/game/hub/game_restore.py:255:0)
-
-pub fn flush_store() -> bool {
+pub fn clear_session(game_id: String, channel_id: i64) -> bool {
     {
         __xlate_install_exc_hook();
         let mut __try_ret_6: Option<bool> = None;
         let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_5 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                return Some(get_store().flush());
+                let mut store = get_store();
+                store.set_entry(game_id, (channel_id as i64), None);
+                store.maybe_flush();
+                return Some(true);
                 None
             }));
         match __try_res_5 {
@@ -468,10 +546,7 @@ pub fn flush_store() -> bool {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
-                                __data_logger().warning(&format!(
-                                    "{}",
-                                    "game_restore: スナップショットの保存に失敗しました"
-                                ));
+                                __data_logger().warning(&format!("game_restore: {} (channel {}) のスナップショット削除に失敗しました", game_id, channel_id));
                                 return Some(false);
                                 None
                             },
@@ -496,6 +571,76 @@ pub fn flush_store() -> bool {
             std::panic::resume_unwind(__p);
         }
         if let Some(__v) = __try_ret_6 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
+
+pub fn session_entries(game_id: String) -> HashMap<i64, Value> {
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (section) escape into enclosing scope (core/game/hub/game_restore.py:257:4)
+    let mut entries: HashMap<i64, Value> = HashMap::new();
+    for (key, value) in section.iter() {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            continue;
+        }
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/hub/game_restore.py:267:8)
+        entries.insert(channel_id, value);
+    }
+    entries
+}
+
+pub fn flush_store() -> bool {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_10: Option<bool> = None;
+        let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_9 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                return Some(get_store().flush());
+                None
+            }));
+        match __try_res_9 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_10 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                __data_logger().warning(&format!(
+                                    "{}",
+                                    "game_restore: スナップショットの保存に失敗しました"
+                                ));
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_12 {
+                            Ok(__hr) => {
+                                __try_ret_10 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_11 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_11 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_11 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_11 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_10 {
             return __v;
         }
     }

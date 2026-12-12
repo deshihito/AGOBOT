@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 170,
- "full": 115,
- "partial": 16,
+ "full": 116,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/globalvc/audio.py:2:0",
@@ -301,12 +301,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:109:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_SILENCE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/globalvc/audio.py:120:8",

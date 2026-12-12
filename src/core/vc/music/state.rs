@@ -1338,7 +1338,10 @@ impl StateMixin {
     pub fn cog_unload(&self) {
         self._snapshot_loop.cancel();
         for state in self.states.values() {
-            for task_name in ("playlist_load_task", "progress_task").into_iter() {
+            for task_name in {
+                let __t = (("playlist_load_task", "progress_task"));
+                vec![__t.0.clone(), __t.1.clone()].into_iter()
+            } {
                 let mut task = state.get(task_name);
                 if task && !(task.done()) {
                     task.cancel();
@@ -1350,7 +1353,10 @@ impl StateMixin {
     // UNIMPLEMENTED: function activity_snapshot: return type annotation has no Rust equivalent in v1 (core/vc/music/state.py:102:4)
     pub fn _reset_playback(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
-        for task_name in ("playlist_load_task", "progress_task").into_iter() {
+        for task_name in {
+            let __t = (("playlist_load_task", "progress_task"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut task = state.get(task_name);
             if task && !(task.done()) {
                 task.cancel();

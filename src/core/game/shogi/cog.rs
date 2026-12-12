@@ -813,7 +813,7 @@ pub use crate::core::paths::asset_path;
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
 
-// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): schedule_message_delete (core/game/shogi/cog.py:10:0)
+pub use crate::core::support::legacy::schedule_message_delete;
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/shogi/cog.py:12:0)
 
@@ -874,7 +874,46 @@ pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
 pub fn __data_SHOGI_VALUES() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ PieceType.PAWN: 100, PieceType.LANCE: 300, PieceType.KNIGHT: 350, PieceType.SILVER: 500, PieceType.GOLD: 600, PieceType.BISHOP: 800, PieceType.ROOK: 1000, PieceType.KING: 20000 }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (PieceType.PAWN).to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+                (
+                    (PieceType.LANCE).to_string(),
+                    serde_json::to_value(&(300)).unwrap(),
+                ),
+                (
+                    (PieceType.KNIGHT).to_string(),
+                    serde_json::to_value(&(350)).unwrap(),
+                ),
+                (
+                    (PieceType.SILVER).to_string(),
+                    serde_json::to_value(&(500)).unwrap(),
+                ),
+                (
+                    (PieceType.GOLD).to_string(),
+                    serde_json::to_value(&(600)).unwrap(),
+                ),
+                (
+                    (PieceType.BISHOP).to_string(),
+                    serde_json::to_value(&(800)).unwrap(),
+                ),
+                (
+                    (PieceType.ROOK).to_string(),
+                    serde_json::to_value(&(1000)).unwrap(),
+                ),
+                (
+                    (PieceType.KING).to_string(),
+                    serde_json::to_value(&(20000)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 // UNIMPLEMENTED: function `_is_forced_promotion` has unannotated parameter(s): piece, to_rank (core/game/shogi/cog.py:82:0)
@@ -892,7 +931,16 @@ pub fn __global__SHOGI_BG_CACHE() -> &'static std::sync::Mutex<()> {
 
 // UNIMPLEMENTED: function _shogi_background: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:160:0)
 
-// UNIMPLEMENTED: return type of `_piece_font` cannot be determined uniquely from its return statements (core/game/shogi/cog.py:195:0)
+pub fn _piece_font(size: i64) -> Value {
+    if !_PIECE_FONT_CACHE.get(&size).is_some() {
+        let mut root = REPO_ROOT;
+        // UNIMPLEMENTED: `for ... else` is unsupported (core/game/shogi/cog.py:198:8)
+    }
+    (_PIECE_FONT_CACHE)
+        .get((size) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()
+}
 
 // UNIMPLEMENTED: function _draw_piece_base: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:208:0)
 
@@ -900,12 +948,78 @@ pub fn __global__SHOGI_BG_CACHE() -> &'static std::sync::Mutex<()> {
 
 pub fn __data__PIECE_TEXT() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ PieceType.ROOK: "飛", PieceType.BISHOP: "角", PieceType.GOLD: "金", PieceType.SILVER: "銀", PieceType.KNIGHT: "桂", PieceType.LANCE: "香", PieceType.PAWN: "歩" }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (PieceType.ROOK).to_string(),
+                    serde_json::to_value(&("飛")).unwrap(),
+                ),
+                (
+                    (PieceType.BISHOP).to_string(),
+                    serde_json::to_value(&("角")).unwrap(),
+                ),
+                (
+                    (PieceType.GOLD).to_string(),
+                    serde_json::to_value(&("金")).unwrap(),
+                ),
+                (
+                    (PieceType.SILVER).to_string(),
+                    serde_json::to_value(&("銀")).unwrap(),
+                ),
+                (
+                    (PieceType.KNIGHT).to_string(),
+                    serde_json::to_value(&("桂")).unwrap(),
+                ),
+                (
+                    (PieceType.LANCE).to_string(),
+                    serde_json::to_value(&("香")).unwrap(),
+                ),
+                (
+                    (PieceType.PAWN).to_string(),
+                    serde_json::to_value(&("歩")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub fn __data__PIECE_TEXT_PROMOTED() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ PieceType.ROOK: "龍", PieceType.BISHOP: "馬", PieceType.SILVER: "成銀", PieceType.KNIGHT: "成桂", PieceType.LANCE: "成香", PieceType.PAWN: "と金" }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (PieceType.ROOK).to_string(),
+                    serde_json::to_value(&("龍")).unwrap(),
+                ),
+                (
+                    (PieceType.BISHOP).to_string(),
+                    serde_json::to_value(&("馬")).unwrap(),
+                ),
+                (
+                    (PieceType.SILVER).to_string(),
+                    serde_json::to_value(&("成銀")).unwrap(),
+                ),
+                (
+                    (PieceType.KNIGHT).to_string(),
+                    serde_json::to_value(&("成桂")).unwrap(),
+                ),
+                (
+                    (PieceType.LANCE).to_string(),
+                    serde_json::to_value(&("成香")).unwrap(),
+                ),
+                (
+                    (PieceType.PAWN).to_string(),
+                    serde_json::to_value(&("と金")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 #[derive(Debug)]
@@ -921,13 +1035,15 @@ impl ShogiRenderer {
             font_hand: None,
             cache: serde_json::Value::Null,
         };
-        __this.font_label = Some(serde_json::json!(
-            ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 16)
-        ));
-        __this.font_hand = Some(serde_json::json!(
-            ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 18)
-        ));
-        __this.cache = serde_json::json!({});
+        __this.font_label = Some(
+            serde_json::to_value(&(ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 16)))
+                .unwrap(),
+        );
+        __this.font_hand = Some(
+            serde_json::to_value(&(ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 18)))
+                .unwrap(),
+        );
+        __this.cache = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
     pub fn _piece_img<__T0>(&mut self, __arg0: __T0) {
@@ -969,7 +1085,7 @@ pub struct ShogiSession {
     pub current_msg: Option<Value>,
     pub pending_notice: Option<Value>,
     pub mode: String,
-    pub difficulty: Option<Value>,
+    pub difficulty: i64,
 }
 impl ShogiSession {
     pub fn new(
@@ -996,12 +1112,12 @@ impl ShogiSession {
             current_msg: None,
             pending_notice: None,
             mode: String::new(),
-            difficulty: None,
+            difficulty: 0i64,
         };
         __this.channel_id = Some(channel_id);
         __this.guild_id = Some(guild_id);
         __this.host_id = Some(host_id);
-        __this.players = serde_json::json!({});
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.game = ShogiGame::new();
         __this.phase = "recruit".to_string();
         __this.state = "select_piece".to_string();
@@ -1014,10 +1130,7 @@ impl ShogiSession {
         __this.current_msg = None;
         __this.pending_notice = None;
         __this.mode = mode;
-        __this.difficulty = Some(serde_json::json!(std::cmp::max(
-            1,
-            std::cmp::min(10, (difficulty as i64))
-        )));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
         __this
     }
 }

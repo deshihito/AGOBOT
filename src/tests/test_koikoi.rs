@@ -1236,6 +1236,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2619,7 +2678,7 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(yaku.into_iter().any(|y| *y.contains(&"三光"))),
+            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"三光")))),
             self.__base.long_message,
             None,
         );
@@ -2631,33 +2690,48 @@ impl EvaluateTest {
         );
     }
     pub fn test_four_and_five_lights(&mut self) {
-        let mut four = ("crane", "curtain", "moon", "phoenix")
-            .into_iter()
-            .map(|t| by_tag(t))
-            .collect::<Vec<_>>();
+        let mut four = {
+            let __t = (("crane", "curtain", "moon", "phoenix"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .map(|t| by_tag(t))
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut four_rain = ("crane", "curtain", "moon", "rain")
-            .into_iter()
-            .map(|t| by_tag(t))
-            .collect::<Vec<_>>();
+        let mut four_rain = {
+            let __t = (("crane", "curtain", "moon", "rain"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .map(|t| by_tag(t))
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut five = ("crane", "curtain", "moon", "rain", "phoenix")
+        let mut five = {
+            let __t = (("crane", "curtain", "moon", "rain", "phoenix"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-            .map(|t| by_tag(t))
-            .collect::<Vec<_>>();
+        }
+        .map(|t| by_tag(t))
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_inoshikacho_and_extra_tane(&mut self) {
-        let mut base = ("boar", "butterfly", "deer")
-            .into_iter()
-            .map(|t| by_tag(t))
-            .collect::<Vec<_>>();
+        let mut base = {
+            let __t = (("boar", "butterfly", "deer"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|t| by_tag(t))
+        .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2699,7 +2773,7 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(yaku.into_iter().any(|y| *y.contains(&"赤短"))),
+            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"赤短")))),
             self.__base.long_message,
             None,
         );
@@ -2726,7 +2800,7 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(yaku.into_iter().any(|y| *y.contains(&"青短"))),
+            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"青短")))),
             self.__base.long_message,
             None,
         );
@@ -2755,7 +2829,7 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(yaku.into_iter().any(|y| *y.contains(&"月見"))),
+            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"月見")))),
             self.__base.long_message,
             None,
         );
@@ -2764,7 +2838,7 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(yaku.into_iter().any(|y| *y.contains(&"花見"))),
+            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"花見")))),
             self.__base.long_message,
             None,
         );
@@ -2838,7 +2912,13 @@ impl MatchFlowTest {
     }
     pub fn test_cpu_vs_cpu_match_completes(&mut self) {
         for seed in 0..5 {
-            let mut r#match = KoikoiMatch::new(vec![1, 2], __XlateRandom::new_seeded(seed));
+            let mut r#match = KoikoiMatch::new(
+                vec![
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ],
+                __XlateRandom::new_seeded(seed),
+            );
             let mut steps = 0;
             while r#match.phase.as_str() != "match_end" && steps < 5000 {
                 steps += 1;
@@ -2852,8 +2932,7 @@ impl MatchFlowTest {
                         cpu_choose_capture(
                             r#match,
                             r#match.current,
-                            r#match
-                                .pending
+                            (r#match.pending)
                                 .get("candidates")
                                 .unwrap_or_else(|| {
                                     __xlate_raise("KeyError", format!("'{}'", "candidates"))
@@ -2867,8 +2946,7 @@ impl MatchFlowTest {
                         cpu_decide(
                             r#match,
                             r#match.current,
-                            r#match
-                                .pending
+                            (r#match.pending)
                                 .get("points")
                                 .unwrap_or_else(|| {
                                     __xlate_raise("KeyError", format!("'{}'", "points"))
@@ -2879,8 +2957,8 @@ impl MatchFlowTest {
                 }
             }
             __xlate_assert_eq(
-                __XlatePyVal::Str(r#match.phase.to_string()),
-                __XlatePyVal::Str("match_end".to_string()),
+                __XlatePyVal::Str((r#match.phase).to_string()),
+                __XlatePyVal::Str(("match_end").to_string()),
                 self.__base.long_message,
                 None,
             );
@@ -2892,18 +2970,29 @@ impl MatchFlowTest {
             );
             if r#match.match_winner.is_some() {
                 let mut loser = if r#match.match_winner == 1 { 2 } else { 1 };
-                todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
+                __xlate_assert_cmp(
+                    __xlate_py_from_json(&(r#match.scores[r#match.match_winner])),
+                    __xlate_py_from_json(&(r#match.scores[loser as usize])),
+                    "greater",
+                    self.__base.long_message,
+                    None,
+                );
             }
         }
     }
     pub fn test_play_validation(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![1, 2], __XlateRandom::new_seeded(0));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(0),
+        );
         let mut not_in_hand = CARDS
             .into_iter()
             .filter(|i| {
-                !r#match
-                    .hands
-                    .get(r#match.current as usize)
+                !(r#match.hands)
+                    .get((r#match.current) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
@@ -2930,18 +3019,17 @@ impl MatchFlowTest {
         let __ut_res_1 = __xlate_catch(|| {
             r#match.play_hand(
                 other,
-                r#match
-                    .hands
-                    .get(other as usize)
+                ((r#match.hands)
+                    .get((other) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
             );
         });
         let _ = __xlate_check_raises(
@@ -2954,16 +3042,21 @@ impl MatchFlowTest {
         );
     }
     pub fn test_capture_same_month(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![1, 2], __XlateRandom::new_seeded(0));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(0),
+        );
         let mut pid = r#match.current;
-        let mut hand_card = r#match
-            .hands
-            .get(pid as usize)
+        let mut hand_card = ((r#match.hands)
+            .get((pid) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         let mut month = CARDS[hand_card]["month"];
         let mut field_card = CARDS
             .items()
@@ -2972,18 +3065,16 @@ impl MatchFlowTest {
                 let (i, c) = __comp_item.clone();
                 if c["month"] == month
                     && i != hand_card
-                    && !r#match
-                        .hands
-                        .get(1 as usize)
+                    && !(r#match.hands)
+                        .get((1) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone()
                         .get(&i)
                         .is_some()
-                    && !r#match
-                        .hands
-                        .get(2 as usize)
+                    && !(r#match.hands)
+                        .get((2) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
@@ -3007,18 +3098,16 @@ impl MatchFlowTest {
                 let (i, c) = __comp_item.clone();
                 if c["month"] != month
                     && !(hand_card, field_card).contains(&i)
-                    && !r#match
-                        .hands
-                        .get(1 as usize)
+                    && !(r#match.hands)
+                        .get((1) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone()
                         .get(&i)
                         .is_some()
-                    && !r#match
-                        .hands
-                        .get(2 as usize)
+                    && !(r#match.hands)
+                        .get((2) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
@@ -3037,7 +3126,12 @@ impl MatchFlowTest {
         r#match.deck = vec![deck_card];
         r#match.captured = HashMap::from([(1, vec![]), (2, vec![])]);
         let mut event = r#match.play_hand(pid, hand_card);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __xlate_py_from_json(&(hand_card)),
+            __xlate_py_from_json(&(r#match.captured[pid])),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

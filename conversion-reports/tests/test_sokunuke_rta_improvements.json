@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1169,
- "full": 886,
- "partial": 117,
+ "full": 896,
+ "partial": 107,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -1107,40 +1107,10 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:94:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:99:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:102:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:116:18",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:119:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:123:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:127:23",
@@ -1179,12 +1149,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:172:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:173:26",
    "node": "Call",
    "rule": "py-import-types",
@@ -1201,18 +1165,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:188:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:193:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:198:31",
@@ -1347,12 +1299,6 @@
    "reason": "naive now() modelled in UTC"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:361:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:365:22",
    "node": "Call",
    "rule": "py-import-types",
@@ -1483,12 +1429,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:509:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:510:31",

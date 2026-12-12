@@ -46,8 +46,224 @@
 //! kv・wallet・原資ストア・履歴記録は CirculationCog から差し込む
 //! （テストはフェイクで差し替える）。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -186,9 +402,226 @@ pub const METRICS_NAMESPACE: &str = "worldbox_metrics_econ";
 
 pub const APPLIED_NAMESPACE: &str = "worldbox_economy_applied";
 
-// UNIMPLEMENTED: function `apply_metric` has unannotated parameter(s): record, op (core/general/circulation/worldbox_economy.py:70:0)
+pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i64>) -> Value {
+    let mut out: Value = serde_json::Value::Object(
+        vec![
+            (
+                ("earn").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("spend").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("bankroll").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if (record.is_object()) {
+        if ((__get(&record, "bankroll").is_i64() || __get(&record, "bankroll").is_u64())
+            || __get(&record, "bankroll").is_f64())
+        {
+            out["bankroll"] = serde_json::to_value(
+                &((record)
+                    .get("bankroll")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bankroll")))
+                    .clone() as i64),
+            )
+            .unwrap();
+        }
+        if (__get(&record, "earn").is_object()) {
+            out["earn"] = serde_json::to_value(
+                &((record)
+                    .get("earn")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
+                    .clone()
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .into_iter()
+                    .filter_map(|__comp_item| {
+                        let (k, v) = __comp_item.clone();
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                            Some((format!("{}", k), (v as i64)))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap();
+        }
+        if (__get(&record, "spend").is_object()) {
+            out["spend"] = serde_json::to_value(
+                &((record)
+                    .get("spend")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
+                    .clone()
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .into_iter()
+                    .filter_map(|__comp_item| {
+                        let (k, v) = __comp_item.clone();
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                            Some((format!("{}", k), (v as i64)))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap();
+        }
+    }
+    let mut kind = __get(&op, "kind");
+    let mut reason = format!("{}", {
+        let __v = (__get(&op, "reason")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            "unknown"
+        }
+    });
+    if kind.as_str() == Some("earn") {
+        (out)
+            .get("earn")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
+            .clone()[reason] = serde_json::to_value(
+            &(__get_or(
+                &(out)
+                    .get("earn")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
+                    .clone(),
+                reason,
+                serde_json::to_value(&(0)).unwrap(),
+            ) + (applied as i64)),
+        )
+        .unwrap();
+    } else if kind.as_str() == Some("spend") {
+        (out)
+            .get("spend")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
+            .clone()[reason] = serde_json::to_value(
+            &(__get_or(
+                &(out)
+                    .get("spend")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
+                    .clone(),
+                reason,
+                serde_json::to_value(&(0)).unwrap(),
+            ) + (applied as i64)),
+        )
+        .unwrap();
+    } else if kind.as_str() == Some("gamble") {
+        (out)
+            .get("spend")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
+            .clone()["casino_bet"] = serde_json::to_value(
+            &(__get_or(
+                &(out)
+                    .get("spend")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
+                    .clone(),
+                "casino_bet",
+                serde_json::to_value(&(0)).unwrap(),
+            ) + ({
+                let __v = (__get(&op, "amount")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64)),
+        )
+        .unwrap();
+        (out)
+            .get("earn")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
+            .clone()["casino_payout"] = serde_json::to_value(
+            &(__get_or(
+                &(out)
+                    .get("earn")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
+                    .clone(),
+                "casino_payout",
+                serde_json::to_value(&(0)).unwrap(),
+            ) + (applied as i64)),
+        )
+        .unwrap();
+    }
+    if bankroll.is_some() {
+        out["bankroll"] = serde_json::to_value(&(bankroll as i64)).unwrap();
+    }
+    out
+}
 
 pub const WORLDBOX_ID: &str = "WORLD_BOX";
+
+pub fn __data_EARN_REASONS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "harvest".to_string(),
+            "guild_shop_sale".to_string(),
+            "arena_prize".to_string(),
+            "arena_pvp_prize".to_string(),
+            "arena_pvp_fee_refund".to_string(),
+            "arena_tournament_prize".to_string(),
+            "arena_tournament_refund".to_string(),
+            "casino_tournament_prize".to_string(),
+            "casino_tournament_refund".to_string(),
+            "shop_sale".to_string(),
+            "guild_request_reward".to_string(),
+            "guild_request_refund".to_string(),
+            "ruins_complete".to_string(),
+            "dungeon_clear".to_string(),
+            "nation_treasury_withdraw".to_string(),
+            "token_sell".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_GAMBLE_REASONS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "casino_slot".to_string(),
+            "casino_roulette".to_string(),
+            "casino_dice".to_string(),
+            "casino_slot7".to_string(),
+            "casino_blackjack".to_string(),
+            "casino_double".to_string(),
+            "horse_racing".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_OP_KINDS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "spend".to_string(),
+            "earn".to_string(),
+            "transfer".to_string(),
+            "steal".to_string(),
+            "gamble".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
 
 pub const AMOUNT_MIN: i64 = 1;
 
@@ -214,6 +647,16 @@ pub const MAX_BATCH: i64 = 100;
 
 pub const CLAIM_STALE_SECONDS: f64 = 90.0;
 
+pub fn __data_RPC_FALLBACK_CODES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from(["RPC_NOT_ALLOWED".to_string(), "42883".to_string()])
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn _now_ms() -> i64 {
     (std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -222,11 +665,262 @@ pub fn _now_ms() -> i64 {
         * 1000.0 as i64)
 }
 
-// UNIMPLEMENTED: function `_is_discord_id` has unannotated parameter(s): value (core/general/circulation/worldbox_economy.py:146:0)
+pub fn _is_discord_id(value: &Value) -> bool {
+    (value.is_string()) && value.isdigit() && {
+        let __cmp_0 = __len(&value);
+        (5 <= __cmp_0) && (__cmp_0 <= 25)
+    }
+}
 
-// UNIMPLEMENTED: function `parse_op` has unannotated parameter(s): raw (core/general/circulation/worldbox_economy.py:154:0)
+pub fn parse_op(raw: &Value) -> Option<Value> {
+    let mut value = raw;
+    if (value.is_string()) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<Option<Value>> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<Value>> {
+                    value = serde_json::from_str::<serde_json::Value>(&value).unwrap();
+                    None
+                },
+            ));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    return Some(None);
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+        }
+    }
+    if !(value.is_object()) {
+        return None;
+    }
+    let mut op_id = __get(&value, "id");
+    let mut kind = __get(&value, "kind");
+    let mut discord_id = __get(&value, "discordId");
+    let mut amount = __get(&value, "amount");
+    let mut reason = __get(&value, "reason");
+    let mut created_at = __get(&value, "createdAt");
+    if !(op_id.is_string()) || !(__truthy(&op_id)) {
+        return None;
+    }
+    if !__data_OP_KINDS().contains(&kind) {
+        return None;
+    }
+    if !(_is_discord_id(discord_id)) {
+        return None;
+    }
+    if (amount.is_boolean()) || !(amount.is_i64() || amount.is_u64()) {
+        return None;
+    }
+    if !({
+        let __cmp_5 = amount;
+        (AMOUNT_MIN <= __cmp_5) && (__cmp_5 <= AMOUNT_MAX)
+    }) {
+        return None;
+    }
+    if !(reason.is_string())
+        || !({
+            let __cmp_6 = ((reason.strip()).len() as i64);
+            (1 <= __cmp_6) && (__cmp_6 <= REASON_MAX)
+        })
+    {
+        return None;
+    }
+    if (created_at.is_boolean())
+        || !((created_at.is_i64() || created_at.is_u64()) || created_at.is_f64())
+    {
+        return None;
+    }
+    let mut op: Value = serde_json::Value::Object(
+        vec![
+            (("id").to_string(), (op_id).clone()),
+            (("kind").to_string(), (kind).clone()),
+            (
+                ("userKey").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&value, "userKey").is_string()) {
+                        __get(&value, "userKey")
+                    } else {
+                        ""
+                    }),
+                )
+                .unwrap(),
+            ),
+            (("discordId").to_string(), (discord_id).clone()),
+            (("amount").to_string(), (amount).clone()),
+            (
+                ("reason").to_string(),
+                serde_json::to_value(&(reason.strip())).unwrap(),
+            ),
+            (("status").to_string(), (__get(&value, "status")).clone()),
+            (
+                ("createdAt").to_string(),
+                serde_json::to_value(&(created_at as i64)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if kind.as_str() == Some("transfer") {
+        let mut to_id = __get(&value, "toDiscordId");
+        if !(_is_discord_id(to_id)) || to_id == discord_id {
+            return None;
+        }
+        op["toDiscordId"] = serde_json::to_value(&(to_id)).unwrap();
+    }
+    if kind.as_str() == Some("steal") {
+        let mut from_id = __get(&value, "fromDiscordId");
+        if !(_is_discord_id(from_id)) || from_id == discord_id {
+            return None;
+        }
+        op["fromDiscordId"] = serde_json::to_value(&(from_id)).unwrap();
+    }
+    if kind.as_str() == Some("gamble") {
+        let mut payout = __get(&value, "payout");
+        if (payout.is_boolean()) || !(payout.is_i64() || payout.is_u64()) {
+            return None;
+        }
+        if !({
+            let __cmp_7 = payout;
+            (0 <= __cmp_7) && (__cmp_7 <= PAYOUT_MAX)
+        }) {
+            return None;
+        }
+        op["payout"] = serde_json::to_value(&(payout)).unwrap();
+        if __get(&value, "prepaid") == true {
+            op["prepaid"] = serde_json::to_value(&(true)).unwrap();
+        }
+    }
+    Some(op)
+}
 
-// UNIMPLEMENTED: function `select_pending` has unannotated parameter(s): records (core/general/circulation/worldbox_economy.py:220:0)
+pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, Value)> {
+    let mut candidates: Vec<(String, Value, i64)> = vec![];
+    for (key, raw) in records.as_object().unwrap().iter() {
+        let mut value = raw;
+        if (value.is_string()) {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<Vec<(String, Value)>> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<(String, Value)>> {
+                        value = serde_json::from_str::<serde_json::Value>(&value).unwrap();
+                        None
+                    },
+                ));
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                                let __h_res_11 =
+                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                        || -> Option<Vec<(String, Value)>> {
+                                            value = ();
+                                            None
+                                        },
+                                    ));
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return __v;
+                }
+            }
+        }
+        if !(value.is_object()) {
+            candidates.push((key, raw, 0));
+            continue;
+        }
+        if __get(&value, "status").as_str() != Some("pending") {
+            continue;
+        }
+        let mut claim = __get(&value, "claim");
+        if (claim.is_object()) {
+            let mut claimed_at = __get(&claim, "at");
+            if ((claimed_at.is_i64() || claimed_at.is_u64()) || claimed_at.is_f64())
+                && (now_ms - (claimed_at as i64) as f64) < CLAIM_STALE_SECONDS * 1000.0
+            {
+                continue;
+            }
+        }
+        let mut created = __get(&value, "createdAt");
+        let mut sort_key = if ((created.is_i64() || created.is_u64()) || created.is_f64())
+            && !(created.is_boolean())
+        {
+            (created as i64)
+        } else {
+            0
+        };
+        candidates.push((key, raw, sort_key));
+    }
+    candidates.sort_by_cached_key(|item| ((*item).2, (*item).0));
+    __xlate_slice_vec(&candidates, None, Some(limit as i64), None)
+        .iter()
+        .filter_map(|__comp_item| {
+            let (key, raw, _) = __comp_item.clone();
+            Some((key, raw))
+        })
+        .collect::<Vec<_>>()
+}
 
 #[derive(Clone, Debug)]
 pub struct _OpFailed {
@@ -243,7 +937,7 @@ impl std::fmt::Display for _OpFailed {
     }
 }
 
-// UNIMPLEMENTED: class WorldBoxEconomyWorker: field `_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:261:0)
+// UNIMPLEMENTED: class WorldBoxEconomyWorker: field `_wallet_provider` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:261:0)
 
 pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
     if handled >= MAX_BATCH {
@@ -257,53 +951,4 @@ pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
 
 // UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_before` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:876:0)
 
-pub fn main() {
-    let mut EARN_REASONS = std::collections::HashSet::from([
-        "harvest".to_string(),
-        "guild_shop_sale".to_string(),
-        "arena_prize".to_string(),
-        "arena_pvp_prize".to_string(),
-        "arena_pvp_fee_refund".to_string(),
-        "arena_tournament_prize".to_string(),
-        "arena_tournament_refund".to_string(),
-        "casino_tournament_prize".to_string(),
-        "casino_tournament_refund".to_string(),
-        "shop_sale".to_string(),
-        "guild_request_reward".to_string(),
-        "guild_request_refund".to_string(),
-        "ruins_complete".to_string(),
-        "dungeon_clear".to_string(),
-        "nation_treasury_withdraw".to_string(),
-        "token_sell".to_string(),
-    ])
-    .iter()
-    .cloned()
-    .collect::<std::collections::HashSet<_>>();
-    let mut GAMBLE_REASONS = std::collections::HashSet::from([
-        "casino_slot".to_string(),
-        "casino_roulette".to_string(),
-        "casino_dice".to_string(),
-        "casino_slot7".to_string(),
-        "casino_blackjack".to_string(),
-        "casino_double".to_string(),
-        "horse_racing".to_string(),
-    ])
-    .iter()
-    .cloned()
-    .collect::<std::collections::HashSet<_>>();
-    let mut OP_KINDS = std::collections::HashSet::from([
-        "spend".to_string(),
-        "earn".to_string(),
-        "transfer".to_string(),
-        "steal".to_string(),
-        "gamble".to_string(),
-    ])
-    .iter()
-    .cloned()
-    .collect::<std::collections::HashSet<_>>();
-    let mut RPC_FALLBACK_CODES =
-        std::collections::HashSet::from(["RPC_NOT_ALLOWED".to_string(), "42883".to_string()])
-            .iter()
-            .cloned()
-            .collect::<std::collections::HashSet<_>>();
-}
+fn main() {}

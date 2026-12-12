@@ -2,9 +2,9 @@
  "source": "core/game/clan/clan.py",
  "from": "python",
  "to": "rust",
- "total": 208,
- "full": 172,
- "partial": 25,
+ "total": 503,
+ "full": 463,
+ "partial": 32,
  "unsupported": [
   {
    "src": "core/game/clan/clan.py:30:0",
@@ -41,24 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/game/clan/clan.py:128:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/clan/clan.py:133:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_stats` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/game/clan/clan.py:143:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
    "src": "core/game/clan/clan.py:212:0",
@@ -154,6 +136,48 @@
   },
   {
    "src": "core/game/clan/clan.py:107:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:134:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/clan/clan.py:136:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:149:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:155:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:183:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:191:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:199:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

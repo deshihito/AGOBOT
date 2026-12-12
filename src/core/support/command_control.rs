@@ -29,6 +29,23 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -266,6 +283,20 @@ pub const COMMAND_CONTROL_SECTION: &str = "command_control";
 
 pub const SELF_ACTION_ID: &str = "support:bot_fixer";
 
+pub fn __data_SELF_ACTION_IDS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            SELF_ACTION_ID.to_string(),
+            "support:bot_fixer_bots".to_string(),
+            "support:bot_fixer_rates".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub const OMIKUJI_ACTION_ID: &str = "general:omikuji";
 
 pub const IMAKITA_ACTION_ID: &str = "general:imakita";
@@ -298,13 +329,137 @@ pub fn __data_RATE_MAX_WINDOW_SECONDS() -> &'static i64 {
     DATA.get_or_init(|| 7 * 24 * 60 * 60)
 }
 
-// UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/support/command_control.py:73:0)
+pub fn normalize_settings(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut mode = __get(&raw, "mode");
+    if !__data_MODES().contains(&mode) {
+        mode = MODE_OFF;
+    }
+    let mut actions: Vec<String> = vec![];
+    let mut seen: HashSet<String> = std::collections::HashSet::new();
+    for item in {
+        let __v = (__get(&raw, "actions")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && item
+            && !__data_SELF_ACTION_IDS().contains(&item)
+            && !seen.contains(&item)
+        {
+            {
+                seen.insert(item);
+            };
+            actions.push(item);
+        }
+    }
+    let mut rates: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    let mut raw_rates = __get(&raw, "rates");
+    if (raw_rates.is_object()) {
+        for (action_id, rule) in raw_rates.as_object().unwrap().iter() {
+            if !({
+                let _ = &action_id;
+                true
+            }) || __data_SELF_ACTION_IDS().contains(action_id)
+            {
+                continue;
+            }
+            if !(rule.is_object()) {
+                continue;
+            }
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/command_control.py:94:12)
+            if {
+                let __cmp_0 = count;
+                (1 <= __cmp_0) && (__cmp_0 <= RATE_MAX_COUNT)
+            } && {
+                let __cmp_1 = window;
+                (1 <= __cmp_1) && (__cmp_1 <= __data_RATE_MAX_WINDOW_SECONDS())
+            } {
+                rates.insert(
+                    action_id,
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("count").to_string(),
+                                serde_json::to_value(&(count)).unwrap(),
+                            ),
+                            (
+                                ("window_seconds").to_string(),
+                                serde_json::to_value(&(window)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                );
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (("mode").to_string(), (mode).clone()),
+            (
+                ("actions").to_string(),
+                serde_json::to_value(&(actions)).unwrap(),
+            ),
+            (
+                ("rates").to_string(),
+                serde_json::to_value(&(rates)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 // UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/support/command_control.py:104:0)
 
-// UNIMPLEMENTED: function `is_manager` has unannotated parameter(s): user (core/support/command_control.py:109:0)
+pub fn is_manager(user: &Value) -> bool {
+    let mut perms = user
+        .get("guild_permissions")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    {
+        let _ = &perms;
+        false
+    }
+    || {
+        let _ = &perms;
+        false
+    }
+}
 
-// UNIMPLEMENTED: function `mode_blocks` has unannotated parameter(s): settings (core/support/command_control.py:117:0)
+pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
+    if __data_SELF_ACTION_IDS().contains(&action_id) {
+        return false;
+    }
+    let mut mode = __get_or(
+        &settings,
+        "mode",
+        serde_json::to_value(&(MODE_OFF)).unwrap(),
+    );
+    let mut listed = {
+        let __v = (__get(&settings, "actions")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .contains(&action_id);
+    if mode.as_str() == Some(MODE_DENY) {
+        return listed;
+    }
+    if mode.as_str() == Some(MODE_ALLOW) {
+        return !(listed);
+    }
+    false
+}
 
 #[derive(Debug)]
 pub struct RateCounter {
@@ -318,7 +473,7 @@ impl RateCounter {
             _hits: serde_json::Value::Null,
         };
         __this._clock = Some(clock);
-        __this._hits = serde_json::json!({});
+        __this._hits = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
     pub fn _prune<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
@@ -340,7 +495,7 @@ impl RateCounter {
             return Some((0.0).max(window_seconds - (now - hits[0 as usize])));
         }
         hits.push(now);
-        self._hits[key] = serde_json::json!(hits);
+        self._hits[key] = serde_json::to_value(&(hits)).unwrap();
         None
     }
     pub fn reset(&mut self) {
@@ -379,7 +534,52 @@ impl Verdict {
     }
 }
 
-// UNIMPLEMENTED: function `check` has unannotated parameter(s): settings (core/support/command_control.py:173:0)
+pub fn check(
+    settings: &Value,
+    action_id: String,
+    guild_id: i64,
+    user_id: i64,
+    manager: bool,
+    counter: Option<RateCounter>,
+    now: Option<f64>,
+) -> Verdict {
+    if manager || __data_SELF_ACTION_IDS().contains(&action_id) {
+        return Verdict::new(true, None, None);
+    }
+    if mode_blocks(settings, action_id) {
+        return Verdict::new(false, "restricted", None);
+    }
+    let mut rule = {
+        let __v = (__get(&settings, "rates")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    .get(action_id);
+    if rule {
+        counter = {
+            let __v = (counter).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                _DEFAULT_COUNTER
+            }
+        };
+        let mut retry = counter.check_and_record(
+            guild_id,
+            user_id,
+            action_id,
+            rule["count"],
+            rule["window_seconds"],
+        );
+        if retry.is_some() {
+            return Verdict::new(false, "rate", retry);
+        }
+    }
+    Verdict::new(true, None, None)
+}
 
 pub fn format_retry_after(seconds: f64) -> String {
     let mut total = std::cmp::max(1, ((seconds as f64).ceil() as i64));
@@ -399,14 +599,6 @@ pub fn format_retry_after(seconds: f64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SELF_ACTION_IDS = std::collections::HashSet::from([
-            SELF_ACTION_ID.to_string(),
-            "support:bot_fixer_bots".to_string(),
-            "support:bot_fixer_rates".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
         let mut MESSAGE_ONLY_ACTION_LABELS = HashMap::from([
             (IMAKITA_ACTION_ID.to_string(), "今北産業"),
             (COMMENTGACHA_ACTION_ID.to_string(), "コメントガチャ"),
@@ -416,7 +608,8 @@ pub fn main() {
             (MODE_DENY.to_string(), "禁止リスト"),
             (MODE_ALLOW.to_string(), "許可リストのみ"),
         ]);
-        let mut _DEFAULT_COUNTER = RateCounter::new(serde_json::json!(time.monotonic));
+        let mut _DEFAULT_COUNTER =
+            RateCounter::new(serde_json::to_value(&(time.monotonic)).unwrap());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

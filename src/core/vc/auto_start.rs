@@ -347,7 +347,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
 
 // UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings (core/vc/auto_start.py:103:0)
 
-// UNIMPLEMENTED: function `_flatten_send` has unannotated parameter(s): content, embed (core/vc/auto_start.py:125:0)
+// UNIMPLEMENTED: function `_flatten_send` has unannotated parameter(s): embed (core/vc/auto_start.py:125:0)
 
 #[derive(Debug)]
 pub struct _CaptureContext {
@@ -370,8 +370,12 @@ impl _CaptureContext {
         __this.sent = vec![];
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
+    pub async fn send(&mut self, content: &Value, kwargs: HashMap<String, Value>) {
+        let mut text = _flatten_send(content, kwargs.get("embed").cloned(), HashMap::new());
+        if !(text).is_empty() {
+            self.sent.push(text);
+        }
+        ()
     }
 }
 
@@ -387,7 +391,26 @@ impl _CaptureContext {
 
 pub fn __data__STARTERS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "tts": _start_tts, "transcribe": _start_transcribe, "music_panel": _start_music_panel }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("tts").to_string(),
+                    serde_json::to_value(&(_start_tts)).unwrap(),
+                ),
+                (
+                    ("transcribe").to_string(),
+                    serde_json::to_value(&(_start_transcribe)).unwrap(),
+                ),
+                (
+                    ("music_panel").to_string(),
+                    serde_json::to_value(&(_start_music_panel)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 // UNIMPLEMENTED: function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user, settings (core/vc/auto_start.py:215:0)

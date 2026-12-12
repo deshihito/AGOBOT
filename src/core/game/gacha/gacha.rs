@@ -22,6 +22,33 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -116,6 +143,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -874,16 +1001,199 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub const _CAST: &[(&str, &str, &str, &str, &str)] = &[("villager", "一般通過あごむに", "村人陣営", "空気。", "N"), ("tough-muni", "タフむに", "村人陣営", "殺された時に最後の一撃で相手を道連れにする根性の一般通過。", "N"), ("nyurou", "入狼", "村人陣営", "人狼のような名前の村人。占われると黒判定が出る不幸なやつ。", "N"), ("baker", "パン屋", "村人陣営", "生きていれば朝にパンを配る。飯を食え。", "N"), ("marble-breaker", "ビー玉ブレイカー", "村人陣営", "占い師の判定が30%の確率でひっくり返る。", "N"), ("netizen", "ネット民", "村人陣営", "一般の役職と違い夜に発言でき昼に発言できない。", "N"), ("aho", "アホ", "村人陣営", "役職効果はなく村人陣営。占うと白判定となる。表示上はメンヘラ、ハゲ、狂人のいずれかに偽装されている。", "N"), ("slave", "奴隷", "村人陣営", "貴族とセットで発生。貴族が死ぬと代わりに死ぬ。貴族が誰か分かる。", "N"), ("seer", "占い師", "村人陣営", "毎晩1人を占える。安物のビー玉を使って白か黒かを見抜く。", "R"), ("medium", "霊媒師", "村人陣営", "昨日追放された者が白か黒か分かる。占い師とは商売敵なので中が悪い。", "R"), ("knight", "騎士", "村人陣営", "毎晩1人をつまようじで守る。自分は守れない不器用なやつ。", "R"), ("maasai", "マサイ族", "村人陣営", "夜に1人を観察する。もし対象が人狼なら襲撃を50%で回避する準備を整える。真偽は誰にもわからない。", "R"), ("madman", "狂人", "人狼陣営", "人狼の味方をする人間。人狼が誰かは知らないが、とにかく場を乱す。", "R"), ("hage", "ハゲ", "第三者陣営", "追放されたら勝利。髪の毛が観測できないバグのせいで目立ちすぎる。", "R"), ("noble", "貴族", "村人陣営", "奴隷とセットで発生。死亡判定を自動的に奴隷に肩代わりさせることができる（奴隷が存在する場合）。奴隷が誰か分かる。", "R"), ("lovers", "リア充", "村人陣営", "2人1組で存在し、お互いが誰かを知っている。片方が死ぬともう片方も道連れになる。実は片方が不倫しているが見た目が同じにしか見えないのでどちらかかは分からない", "R"), ("chairman", "議長", "村人陣営", "会議中に『スキップ』で議論を即終了→通常投票へ。ゲーム中一回だけ『強制投票』と発言すると議長専用の投票箱が設置され、議長が直接追放対象を選べる。", "R"), ("party-person", "陽キャ", "村人陣営", "毎晩1人をℳ𝓎𝒽ℴ𝓂ℯに連れ込む。相手が人狼/デカ狼なら陽キャが死ぬ。相手がメンヘラなら2人ともリア充に変化。それ以外は酔い潰してそのプレイヤーの夜のアクションをキャンセルする。", "R"), ("great-medium", "大霊媒師", "村人陣営", "霊媒師の上位職。追放者の白黒を自動通知に加え、夜に死者ならば誰でも調べられ役職まで判明する。", "SR"), ("trapper", "罠師", "村人陣営", "騎士の上位職。対象を守るだけでなく、狼が守った対象を襲撃した場合にその狼を返り討ちにする。", "SR"), ("big-wolf", "デカ狼", "人狼陣営", "占い師を賄賂で黙らせる人狼。占い師に白判定を出させる。霊媒師には黒と出る。", "SR"), ("fanatic", "狂信者", "人狼陣営", "人狼とデカ狼が誰かを知っている熱狂的なファン。人狼陣営の参謀。", "SR"), ("musician", "ミュージシャン", "村人陣営", "陽キャの発展職。ゲーム中1度だけ夜にパーティを開催してランダムに4人を招待できる。招待者は殺されなくなり夜のアクションもキャンセル。ただし人狼/デカ狼が混じっていた場合30%で招待者の中の非狼陣営が1人死亡。", "SR"), ("wankoro", "ワンころ", "第三者陣営", "最初に飼い主を決める。飼い主が死ぬかいない場合は野良化して人狼になる。占うと黒判定が出る。", "SR"), ("bat-muni", "コウモリむに", "第三者陣営", "ハゲの上位職。ただし最後まで生き残れば追加勝利できる。", "SR"), ("mokumoku", "もくもく", "第三者陣営", "ビー玉ブレイカーの発展職。3フェーズ全員の役職構成が非公開になる。死ぬと即時に役職構成が公開される。夜の行動ログももくもくになる", "SR"), ("werewolf", "人狼", "人狼陣営", "村人を食べる。仲間同士は誰が人狼か知っている。", "SSR"), ("menhera", "メンヘラ", "第三者陣営", "自分に関与した（占う、守る、食べる）者を物理的に消去する。占うと黒判定が出る。", "SSR"), ("yandere", "ヤンデレ", "人狼陣営", "メンヘラの発展職、人狼1人をランダムに選びその人狼に夜干渉した人間を殺す。", "SSR"), ("agomuni-cannon", "あごむに破道砲", "第三者陣営", "自爆して対象を道連れにする。さらにもう1人も誤発で巻き込む。（※3日目の夜以降に使用可能）", "SSR")];
 
-// UNIMPLEMENTED: function _roll_one: return type annotation has no Rust equivalent in v1 (core/game/gacha/gacha.py:152:0)
+pub fn __data_CHARACTER_BY_ID() -> &'static HashMap<Value, Value> {
+    static DATA: std::sync::OnceLock<HashMap<Value, Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        CHARACTERS
+            .iter()
+            .map(|c| {
+                (
+                    (*c).get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                    (*c).clone(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>()
+    })
+}
 
-// UNIMPLEMENTED: function roll_characters: return type annotation has no Rust equivalent in v1 (core/game/gacha/gacha.py:159:0)
+pub fn _roll_one(rng: __XlateRandom) -> Value {
+    let mut rarities = (RARITY_WEIGHTS).iter().cloned().collect::<Vec<_>>();
+    let mut weights = rarities
+        .iter()
+        .map(|r| {
+            RARITY_WEIGHTS
+                .iter()
+                .find(|(__k, _)| *__k == *r)
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *r)))
+        })
+        .collect::<Vec<_>>();
+    let mut rarity = __xlate_index(&rng.choices(rarities), 0 as i64);
+    rng.choice(
+        &_BY_RARITY
+            .get(&rarity)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity)))
+            .clone(),
+    )
+}
 
-// UNIMPLEMENTED: function roll_pulls: return type annotation has no Rust equivalent in v1 (core/game/gacha/gacha.py:169:0)
+pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
+    let mut results = (0..std::cmp::max(0, (count as i64)))
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|_| _roll_one(rng))
+        .collect::<Vec<_>>();
+    if {
+        let __v = (count == TEN_COUNT).clone();
+        if __v {
+            {
+                let __v = (results).clone();
+                if !__v.is_empty() {
+                    results.iter().all(|c| {
+                        (*c).get("rarity")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+                            .clone()
+                            .as_str()
+                            == Some("N")
+                    })
+                } else {
+                    __v
+                }
+            }
+        } else {
+            __v
+        }
+    } {
+        let mut pool = ((_BY_RARITY
+            .get("R")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "R")))
+            .clone())
+        .iter()
+        .cloned()
+        .chain(
+            (_BY_RARITY
+                .get("SR")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SR")))
+                .clone())
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            (_BY_RARITY
+                .get("SSR")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SSR")))
+                .clone())
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>();
+        results[-1 as usize] = rng.choice(&pool);
+    }
+    results
+}
+
+pub fn roll_pulls(rng: __XlateRandom, count: i64, pity: i64) -> (Vec<Value>, i64) {
+    pity = std::cmp::max(0, (pity as i64));
+    let mut results: Vec<Value> = vec![];
+    for _ in 0..std::cmp::max(0, (count as i64)) {
+        if pity + 1 >= PITY_LIMIT {
+            results.push(
+                rng.choice(
+                    &_BY_RARITY
+                        .get("SSR")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SSR")))
+                        .clone(),
+                ),
+            );
+            pity = 0;
+            continue;
+        }
+        let mut character = _roll_one(rng);
+        results.push(character);
+        pity = if (character)
+            .get("rarity")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+            .clone()
+            .as_str()
+            == Some("SSR")
+        {
+            0
+        } else {
+            pity + 1
+        };
+    }
+    if {
+        let __v = (count == TEN_COUNT).clone();
+        if __v {
+            {
+                let __v = (results).clone();
+                if !__v.is_empty() {
+                    results.iter().all(|c| {
+                        (*c).get("rarity")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+                            .clone()
+                            .as_str()
+                            == Some("N")
+                    })
+                } else {
+                    __v
+                }
+            }
+        } else {
+            __v
+        }
+    } {
+        let mut pool = ((_BY_RARITY
+            .get("R")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "R")))
+            .clone())
+        .iter()
+        .cloned()
+        .chain(
+            (_BY_RARITY
+                .get("SR")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SR")))
+                .clone())
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            (_BY_RARITY
+                .get("SSR")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SSR")))
+                .clone())
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>();
+        results[-1 as usize] = rng.choice(&pool);
+        if (__xlate_index(&results, -1 as i64))
+            .get("rarity")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+            .clone()
+            .as_str()
+            == Some("SSR")
+        {
+            pity = 0;
+        }
+    }
+    (results, pity)
+}
 
 pub fn party_power_of(party_ids: Vec<String>) -> i64 {
     let mut total = 0;
     for char_id in party_ids {
-        let mut character = CHARACTER_BY_ID.get(format!("{}", char_id));
+        let mut character = __data_CHARACTER_BY_ID()
+            .get(&format!("{}", char_id))
+            .cloned();
         if character.is_some() {
             total += RARITY_POINTS
                 .iter()
@@ -895,11 +1205,153 @@ pub fn party_power_of(party_ids: Vec<String>) -> i64 {
     total
 }
 
-// UNIMPLEMENTED: function `character_line` has unannotated parameter(s): character (core/game/gacha/gacha.py:208:0)
+pub fn character_line(character: &Value) -> String {
+    let mut emoji = if __truthy(&__get(&character, "emoji")) {
+        format!(
+            "{} ",
+            __str_of(
+                &(character)
+                    .get("emoji")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
+                    .clone()
+            )
+        )
+    } else {
+        ""
+    };
+    format!(
+        "{}**{}**（{}／{}）",
+        emoji,
+        __str_of(
+            &(character)
+                .get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()
+        ),
+        __str_of(
+            &(character)
+                .get("rarity")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+                .clone()
+        ),
+        __str_of(
+            &(character)
+                .get("faction")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "faction")))
+                .clone()
+        )
+    )
+}
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/gacha/gacha.py:218:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![(
+            ("users").to_string(),
+            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+        )]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gacha/gacha.py:222:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if (users.is_object()) {
+        for (uid, entry) in users.as_object().unwrap().iter() {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut owned_raw = __get(&entry, "owned");
+            let mut owned = serde_json::Value::Object(vec![].into_iter().collect());
+            if (owned_raw.is_object()) {
+                for (char_id, count) in owned_raw.as_object().unwrap().iter() {
+                    if __data_CHARACTER_BY_ID().contains_key(char_id)
+                        && (count.is_i64() || count.is_u64())
+                        && count > 0
+                    {
+                        owned[format!("{}", char_id)] = serde_json::to_value(&(count)).unwrap();
+                    }
+                }
+            }
+            let mut party_raw = __get(&entry, "party");
+            let mut party = if (party_raw.is_array()) {
+                __xlate_slice_vec(
+                    &{
+                        let __v = (party_raw);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .filter(|char_id| {
+                        (party_raw.is_array()) && owned.get(&__str_of(&char_id)).is_some()
+                    })
+                    .map(|char_id| __str_of(&char_id))
+                    .collect::<Vec<_>>(),
+                    None,
+                    Some(PARTY_MAX as i64),
+                    None,
+                )
+            } else {
+                vec![]
+            };
+            let mut pulls = __get(&entry, "total_pulls");
+            let mut pity = __get(&entry, "pity");
+            (state)
+                .get("users")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                .clone()[format!("{}", uid)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (("owned").to_string(), (owned).clone()),
+                        (
+                            ("party").to_string(),
+                            serde_json::to_value(&(party)).unwrap(),
+                        ),
+                        (
+                            ("total_pulls").to_string(),
+                            serde_json::to_value(
+                                &(if (pulls.is_i64() || pulls.is_u64()) && pulls > 0 {
+                                    (pulls as i64)
+                                } else {
+                                    0
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("pity").to_string(),
+                            serde_json::to_value(
+                                &(if (pity.is_i64() || pity.is_u64()) && pity > 0 {
+                                    (pity as i64)
+                                } else {
+                                    0
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+    }
+    state
+}
 
 pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -963,12 +1415,61 @@ pub fn main() {
                 crate::core::support::emojis::AGOMUNIMUNI,
             ),
         ]);
-        // UNIMPLEMENTED: annotated assignment `CHARACTERS` has an unsupported type annotation (core/game/gacha/gacha.py:134:0)
-        let mut CHARACTER_BY_ID = CHARACTERS
-            .into_iter()
-            .map(|c| (c["id"], c))
-            .collect::<std::collections::HashMap<_, _>>();
-        // UNIMPLEMENTED: annotated assignment `_BY_RARITY` has an unsupported type annotation (core/game/gacha/gacha.py:146:0)
+        let mut CHARACTERS: Vec<Value> = (_CAST)
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (char_id, name, faction, desc, rarity) = __comp_item.clone();
+                Some(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&(char_id)).unwrap(),
+                        ),
+                        (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+                        (
+                            ("faction").to_string(),
+                            serde_json::to_value(&(faction)).unwrap(),
+                        ),
+                        (("desc").to_string(), serde_json::to_value(&(desc)).unwrap()),
+                        (
+                            ("rarity").to_string(),
+                            serde_json::to_value(&(rarity)).unwrap(),
+                        ),
+                        (
+                            ("emoji").to_string(),
+                            serde_json::to_value(&(__get_str(&_EMOJI_BY_ID, char_id, ""))).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+            })
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+        let mut _BY_RARITY: HashMap<String, Vec<Value>> = {
+            let __t = (RARITY_ORDER);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .map(|rarity| {
+            (
+                rarity.to_string(),
+                CHARACTERS
+                    .iter()
+                    .filter(|c| {
+                        (**c)
+                            .get("rarity")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+                            .clone()
+                            .as_str()
+                            == Some(rarity)
+                    })
+                    .map(|c| *c)
+                    .collect::<Vec<_>>(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

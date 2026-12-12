@@ -2,15 +2,15 @@
  "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total": 190,
- "full": 149,
- "partial": 20,
+ "total": 163,
+ "full": 125,
+ "partial": 17,
  "unsupported": [
   {
-   "src": "tests/test_game_records.py:30:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GameRecordsStore` has no rule"
+   "src": "tests/test_game_records.py:26:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_game_records.py:36:0",
@@ -26,9 +26,9 @@
   },
   {
    "src": "tests/test_game_records.py:84:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GameRecordsStore` has no rule"
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_game_records.py:94:14",
@@ -157,12 +157,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_game_records.py:28:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_game_records.py:82:19",

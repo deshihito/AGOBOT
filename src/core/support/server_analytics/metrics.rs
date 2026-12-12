@@ -88,7 +88,7 @@ impl Overview {
 
 // UNIMPLEMENTED: function `_window` has unannotated parameter(s): snapshot (core/support/server_analytics/metrics.py:33:0)
 
-// UNIMPLEMENTED: function `_merge_counter` has unannotated parameter(s): window (core/support/server_analytics/metrics.py:43:0)
+// UNIMPLEMENTED: function _merge_counter: return type annotation has no Rust equivalent in v1 (core/support/server_analytics/metrics.py:43:0)
 
 // UNIMPLEMENTED: function `_top` has unannotated parameter(s): counter (core/support/server_analytics/metrics.py:51:0)
 

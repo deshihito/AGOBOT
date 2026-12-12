@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 316,
- "full": 258,
- "partial": 3,
+ "full": 250,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_dice.py:4:0",

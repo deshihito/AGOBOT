@@ -6,6 +6,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -825,12 +827,25 @@ pub const VOICE_GENRES: &[(&str, (&str, &str))] = &[
 pub const VC_GENRE_ALIASES: &[(&str, &str)] = &[("community", "gvc_rooms")];
 
 pub fn vc_genre_for_action(value: String) -> Option<String> {
-    for (genre, items) in VOICE_ACTIONS_BY_GENRE.iter() {
-        if items
-            .into_iter()
-            .any(|(_label, item_value)| item_value == value)
+    for (genre, items) in VOICE_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
+        if {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .any(|(_label, item_value)| item_value == value)
         {
-            return Some(genre);
+            return Some(genre.to_string());
         }
     }
     None
@@ -985,36 +1000,90 @@ pub fn main() {
             }
         }
         let mut CONNECTION_ACTIONS = vec![
-            __XlateChoice::new("参加".to_string(), serde_json::json!("join")),
-            __XlateChoice::new("退出".to_string(), serde_json::json!("leave")),
-            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
+            __XlateChoice::new("参加".to_string(), serde_json::to_value(&("join")).unwrap()),
+            __XlateChoice::new(
+                "退出".to_string(),
+                serde_json::to_value(&("leave")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
         ];
         let mut STUDIO_FEATURES = vec![
-            __XlateChoice::new("録音".to_string(), serde_json::json!("record")),
-            __XlateChoice::new("やまびこ".to_string(), serde_json::json!("echo")),
-            __XlateChoice::new("文字起こし".to_string(), serde_json::json!("transcribe")),
-            __XlateChoice::new("カラオケ".to_string(), serde_json::json!("karaoke")),
+            __XlateChoice::new(
+                "録音".to_string(),
+                serde_json::to_value(&("record")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "やまびこ".to_string(),
+                serde_json::to_value(&("echo")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "文字起こし".to_string(),
+                serde_json::to_value(&("transcribe")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "カラオケ".to_string(),
+                serde_json::to_value(&("karaoke")).unwrap(),
+            ),
         ];
         let mut STUDIO_ACTIONS = vec![
-            __XlateChoice::new("開始".to_string(), serde_json::json!("start")),
-            __XlateChoice::new("停止/終了".to_string(), serde_json::json!("stop")),
-            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
-            __XlateChoice::new("音程解析".to_string(), serde_json::json!("pitch")),
-            __XlateChoice::new("遅延変更".to_string(), serde_json::json!("delay")),
-            __XlateChoice::new("採点".to_string(), serde_json::json!("score")),
+            __XlateChoice::new(
+                "開始".to_string(),
+                serde_json::to_value(&("start")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "停止/終了".to_string(),
+                serde_json::to_value(&("stop")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "音程解析".to_string(),
+                serde_json::to_value(&("pitch")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "遅延変更".to_string(),
+                serde_json::to_value(&("delay")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "採点".to_string(),
+                serde_json::to_value(&("score")).unwrap(),
+            ),
         ];
         let mut EFFECT_ACTIONS = vec![
-            __XlateChoice::new("開始".to_string(), serde_json::json!("start")),
-            __XlateChoice::new("停止".to_string(), serde_json::json!("stop")),
-            __XlateChoice::new("状態/設定変更".to_string(), serde_json::json!("status")),
+            __XlateChoice::new(
+                "開始".to_string(),
+                serde_json::to_value(&("start")).unwrap(),
+            ),
+            __XlateChoice::new("停止".to_string(), serde_json::to_value(&("stop")).unwrap()),
+            __XlateChoice::new(
+                "状態/設定変更".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
         ];
         let mut COMMUNITY_NETWORKS = vec![
-            __XlateChoice::new("ランダム通話".to_string(), serde_json::json!("match")),
-            __XlateChoice::new("グローバルVC".to_string(), serde_json::json!("global")),
+            __XlateChoice::new(
+                "ランダム通話".to_string(),
+                serde_json::to_value(&("match")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "グローバルVC".to_string(),
+                serde_json::to_value(&("global")).unwrap(),
+            ),
         ];
         let mut COMMUNITY_ACTIONS = vec![
-            __XlateChoice::new("開始/参加".to_string(), serde_json::json!("start")),
-            __XlateChoice::new("終了/退出".to_string(), serde_json::json!("stop")),
+            __XlateChoice::new(
+                "開始/参加".to_string(),
+                serde_json::to_value(&("start")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "終了/退出".to_string(),
+                serde_json::to_value(&("stop")).unwrap(),
+            ),
         ];
         let mut VOICE_ACTIONS_BY_GENRE = HashMap::from([
             (
@@ -1036,37 +1105,55 @@ pub fn main() {
             ),
             (
                 "studio".to_string(),
-                (
-                    ("開始", "start"),
-                    ("停止", "stop"),
-                    ("状態", "status"),
-                    ("音程解析", "pitch"),
-                )
-                    .into_iter()
-                    .filter_map(|__comp_item| {
-                        let (label, value) = __comp_item.clone();
-                        Some((format!("録音: {}", label), format!("record_{}", value)))
-                    })
-                    .collect::<Vec<_>>()
-                    + (
+                (({
+                    let __t = ((
                         ("開始", "start"),
                         ("停止", "stop"),
                         ("状態", "status"),
-                        ("遅延変更", "delay"),
-                    )
-                        .into_iter()
-                        .filter_map(|__comp_item| {
-                            let (label, value) = __comp_item.clone();
-                            Some((format!("やまびこ: {}", label), format!("echo_{}", value)))
-                        })
-                        .collect::<Vec<_>>()
-                    + vec![
+                        ("音程解析", "pitch"),
+                    ));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (label, value) = __comp_item.clone();
+                    Some((format!("録音: {}", label), format!("record_{}", value)))
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .cloned()
+                .chain(
+                    ({
+                        let __t = ((
+                            ("開始", "start"),
+                            ("停止", "stop"),
+                            ("状態", "status"),
+                            ("遅延変更", "delay"),
+                        ));
+                        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+                    }
+                    .filter_map(|__comp_item| {
+                        let (label, value) = __comp_item.clone();
+                        Some((format!("やまびこ: {}", label), format!("echo_{}", value)))
+                    })
+                    .collect::<Vec<_>>())
+                    .iter()
+                    .cloned(),
+                )
+                .collect::<Vec<_>>())
+                .iter()
+                .cloned()
+                .chain(
+                    (vec![
                         ("文字起こし: 開始", "transcribe_start"),
                         ("文字起こし: 停止", "transcribe_stop"),
                         ("カラオケ: 開始", "karaoke_start"),
                         ("カラオケ: 停止", "karaoke_stop"),
                         ("カラオケ: 採点", "karaoke_score"),
-                    ],
+                    ])
+                    .iter()
+                    .cloned(),
+                )
+                .collect::<Vec<_>>(),
             ),
             (
                 "effects".to_string(),

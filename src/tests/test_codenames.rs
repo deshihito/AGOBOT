@@ -2,6 +2,11 @@
 
 use std::collections::HashSet;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1235,6 +1240,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2526,8 +2590,9 @@ impl BankAndSetupTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((WORD_BANK
-                    .into_iter()
+                (((WORD_BANK)
+                    .iter()
+                    .cloned()
                     .copied()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
@@ -2643,8 +2708,8 @@ impl HintTest {
     pub fn test_hint_flow_and_validation(&mut self) {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(1));
         __xlate_assert_eq(
-            __XlatePyVal::Str(game.phase.to_string()),
-            __XlatePyVal::Str("hint".to_string()),
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("hint").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2660,7 +2725,7 @@ impl HintTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            game.give_hint("red".to_string(), game.words[0 as usize], 1);
+            game.give_hint("red".to_string(), __str_of(&game.words[0 as usize]), 1);
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2683,8 +2748,8 @@ impl HintTest {
         );
         game.give_hint("red".to_string(), "手がかり".to_string(), 2);
         __xlate_assert_eq(
-            __XlatePyVal::Str(game.phase.to_string()),
-            __XlatePyVal::Str("guess".to_string()),
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("guess").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2755,51 +2820,85 @@ impl GuessTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make` cannot be determined uniquely from its return statements (tests/test_codenames.py:50:4)
+    pub fn make(&mut self, seed: i64) -> CodenamesGame {
+        let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(seed));
+        game.give_hint("red".to_string(), "ヒント".to_string(), 9);
+        game
+    }
     pub fn test_own_color_continues(&mut self) {
         let mut game = self.make(2);
-        let mut ev = game.guess("red", indices_of(game, "red")[0 as usize]);
+        let mut ev = game.guess("red".to_string(), indices_of(game, "red")[0 as usize]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.turn).to_string()),
+            __XlatePyVal::Str(("red").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.remaining("red".to_string())) as i128),
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_neutral_ends_turn(&mut self) {
         let mut game = self.make(2);
-        game.guess("red", indices_of(game, "neutral")[0 as usize]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.guess("red".to_string(), indices_of(game, "neutral")[0 as usize]);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.turn).to_string()),
+            __XlatePyVal::Str(("blue").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("hint").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_opponent_color_ends_turn_and_helps_opponent(&mut self) {
         let mut game = self.make(2);
-        game.guess("red", indices_of(game, "blue")[0 as usize]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.guess("red".to_string(), indices_of(game, "blue")[0 as usize]);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.turn).to_string()),
+            __XlatePyVal::Str(("blue").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.remaining("blue".to_string())) as i128),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_assassin_instant_loss(&mut self) {
         let mut game = self.make(2);
-        let mut ev = game.guess("red", indices_of(game, "assassin")[0 as usize]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut ev = game.guess("red".to_string(), indices_of(game, "assassin")[0 as usize]);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.winner) {
+                Some(__pyv_4) => __xlate_py_from_json((__pyv_4)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("blue").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.loser_reason).to_string()),
+            __XlatePyVal::Str(("assassin").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
@@ -2814,26 +2913,32 @@ impl GuessTest {
         );
         game.guess("red".to_string(), indices_of(game, "red")[0 as usize]);
         __xlate_assert_eq(
-            __XlatePyVal::Str(game.turn.to_string()),
-            __XlatePyVal::Str("blue".to_string()),
+            __XlatePyVal::Str((game.turn).to_string()),
+            __XlatePyVal::Str(("blue").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(game.phase.to_string()),
-            __XlatePyVal::Str("hint".to_string()),
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("hint").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_pass_turn(&mut self) {
         let mut game = self.make(2);
-        game.pass_turn("red");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.pass_turn("red".to_string());
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.turn).to_string()),
+            __XlatePyVal::Str(("blue").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("hint").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_guessing_all_own_wins(&mut self) {
@@ -2845,17 +2950,17 @@ impl GuessTest {
             game.guess("red".to_string(), i);
         }
         __xlate_assert_eq(
-            __XlatePyVal::Str(game.phase.to_string()),
-            __XlatePyVal::Str("done".to_string()),
+            __XlatePyVal::Str((game.phase).to_string()),
+            __XlatePyVal::Str(("done").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &game.winner {
-                Some(__pyv_4) => __xlate_py_from_json(__pyv_4),
+            match &(game.winner) {
+                Some(__pyv_6) => __xlate_py_from_json((__pyv_6)),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("red".to_string()),
+            __XlatePyVal::Str(("red").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2863,12 +2968,12 @@ impl GuessTest {
     pub fn test_revealed_word_cannot_be_guessed_again(&mut self) {
         let mut game = self.make(2);
         let mut idx = indices_of(game, "red")[0 as usize];
-        game.guess("red", idx);
-        let __ut_res_5 = __xlate_catch(|| {
-            game.guess("red", idx);
+        game.guess("red".to_string(), idx);
+        let __ut_res_7 = __xlate_catch(|| {
+            game.guess("red".to_string(), idx);
         });
         let _ = __xlate_check_raises(
-            __ut_res_5,
+            __ut_res_7,
             "ValueError",
             "ValueError",
             None,

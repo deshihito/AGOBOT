@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_textlink_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 147,
- "full": 106,
- "partial": 16,
+ "total": 166,
+ "full": 132,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_gvc_textlink_persistence.py:14:0",
@@ -49,37 +49,7 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:62:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:62:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:63:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_gvc_textlink_persistence.py:64:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:66:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
@@ -92,30 +62,6 @@
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:70:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:71:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:72:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:73:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:74:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
@@ -139,10 +85,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:81:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `add_link` cannot be determined uniquely from its return statements"
+   "src": "tests/test_gvc_textlink_persistence.py:83:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:90:0",
@@ -201,10 +147,22 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
+   "src": "tests/test_gvc_textlink_persistence.py:62:51",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_gvc_textlink_persistence.py:62:27",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:81:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `add_link` inferred as `TextLink`"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:17:20",

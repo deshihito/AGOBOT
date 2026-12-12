@@ -820,6 +820,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2078,7 +2137,7 @@ pub struct FakeWebhook {
 impl FakeWebhook {
     pub fn new() -> Self {
         let mut __this = Self { send: None };
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2089,26 +2148,37 @@ impl FakeWebhook {
 
 pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     __XlateNamespace::new(vec![
-        ("id".to_string(), serde_json::json!(1)),
+        ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
         (
             "me".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(5)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(5)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         ),
         (
             "text_channels".to_string(),
-            serde_json::json!(channels.iter().cloned().collect::<Vec<_>>()),
+            serde_json::to_value(&(channels.iter().cloned().collect::<Vec<_>>())).unwrap(),
         ),
-        ("threads".to_string(), serde_json::json!(vec![])),
+        (
+            "threads".to_string(),
+            serde_json::to_value(&(vec![])).unwrap(),
+        ),
         (
             "get_channel".to_string(),
-            serde_json::json!(|cid| channels
-                .iter()
-                .map(|c| ((*c).id, (*c).clone()))
-                .collect::<std::collections::HashMap<_, _>>()
-                .get(cid)),
+            serde_json::to_value(
+                &(|cid| {
+                    channels
+                        .iter()
+                        .map(|c| ((*c).id, (*c).clone()))
+                        .collect::<std::collections::HashMap<_, _>>()
+                        .get(cid)
+                }),
+            )
+            .unwrap(),
         ),
     ])
 }
@@ -2569,8 +2639,11 @@ impl CommentGachaCogTest {
     pub async fn test_repost_neutralizes_mentions(&mut self) {
         let mut mentioned_user = make_author("タロウ", false, 42);
         let mut role = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(55)),
-            ("name".to_string(), serde_json::json!("お知らせ")),
+            ("id".to_string(), serde_json::to_value(&(55)).unwrap()),
+            (
+                "name".to_string(),
+                serde_json::to_value(&("お知らせ")).unwrap(),
+            ),
         ]);
         let mut channel = FakeChannel::new(
             vec![hist_message(
@@ -2621,7 +2694,10 @@ impl CommentGachaCogTest {
             "コメントガチャ <#200>".to_string(),
             here,
             false,
-            make_guild(vec![serde_json::json!(here), serde_json::json!(there)]),
+            make_guild(vec![
+                serde_json::to_value(&(here)).unwrap(),
+                serde_json::to_value(&(there)).unwrap(),
+            ]),
             vec![there],
         );
         (cog.on_message(message)).await;
@@ -2645,7 +2721,10 @@ impl CommentGachaCogTest {
             "コメントガチャ#雑談".to_string(),
             here,
             false,
-            make_guild(vec![serde_json::json!(here), serde_json::json!(there)]),
+            make_guild(vec![
+                serde_json::to_value(&(here)).unwrap(),
+                serde_json::to_value(&(there)).unwrap(),
+            ]),
             (),
         );
         (cog.on_message(message)).await;
@@ -2667,7 +2746,7 @@ impl CommentGachaCogTest {
             "コメントガチャ#存在しない".to_string(),
             here,
             false,
-            make_guild(vec![serde_json::json!(here)]),
+            make_guild(vec![serde_json::to_value(&(here)).unwrap()]),
             (),
         );
         (cog.on_message(message)).await;
@@ -2752,9 +2831,9 @@ impl CommentGachaCogTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                calls.iter().all(|c| {
+                (calls.iter().all(|c| {
                     *c.get("limit") == crate::core::general::commentgacha::cog::DRAW_WINDOW
-                }),
+                })),
             ),
             self.__base.long_message,
             None,

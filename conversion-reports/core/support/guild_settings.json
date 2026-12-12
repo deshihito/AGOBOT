@@ -2,9 +2,9 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 158,
- "full": 129,
- "partial": 13,
+ "total": 506,
+ "full": 459,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/guild_settings.py:25:0",
@@ -43,28 +43,46 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/support/guild_settings.py:75:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get` return type annotation has no Rust equivalent"
+   "src": "core/support/guild_settings.py:84:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/guild_settings.py:79:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `all_sections` return type annotation has no Rust equivalent"
+   "src": "core/support/guild_settings.py:82:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `copy.deepcopy` has no rule"
   },
   {
-   "src": "core/support/guild_settings.py:87:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_read_latest` return type annotation has no Rust equivalent"
+   "src": "core/support/guild_settings.py:94:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/guild_settings.py:108:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `update` return type annotation has no Rust equivalent"
+   "src": "core/support/guild_settings.py:103:41",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/guild_settings.py:103:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `copy.deepcopy` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:121:12",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
+  },
+  {
+   "src": "core/support/guild_settings.py:122:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/support/guild_settings.py:171:4",
@@ -85,22 +103,46 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/guild_settings.py:190:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function weather_settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/support/guild_settings.py:207:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `weather_post_due` has unannotated parameter(s): now"
   },
   {
-   "src": "core/support/guild_settings.py:246:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function news_settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/guild_settings.py:276:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:278:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:280:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:280:29",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/guild_settings.py:280:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:280:55",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [
@@ -141,6 +183,18 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "core/support/guild_settings.py:81:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/guild_settings.py:105:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/support/guild_settings.py:143:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -157,6 +211,36 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `NEWS_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/guild_settings.py:261:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/guild_settings.py:266:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/guild_settings.py:271:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/guild_settings.py:286:32",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/guild_settings.py:290:34",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

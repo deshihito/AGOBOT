@@ -2,6 +2,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -291,14 +293,25 @@ pub fn main() {
         let mut SOURCE = __truediv((ROOT as f64), ("core/locales/ja_to_en_source.json" as f64));
         let mut OUTPUT = __truediv((ROOT as f64), ("core/locales/ja_to_en.json" as f64));
         let mut items = serde_json::from_str::<serde_json::Value>(&SOURCE.read_text()).unwrap();
-        for (index, item) in items
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        for (index, item) in {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            item["id"] = serde_json::json!(index);
+            item["id"] = serde_json::to_value(&(index)).unwrap();
         }
         let mut batches = {
             let __start = 0;
@@ -318,43 +331,57 @@ pub fn main() {
         .iter()
         .map(|i| __xlate_slice_value(&items, Some(*i as i64), Some(*i + BATCH_SIZE as i64), None))
         .collect::<Vec<_>>();
-        let mut merged = serde_json::json!({});
+        let mut merged = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)
-        let mut catalog = items
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|item| {
-                (
-                    item.get("text")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
-                        .clone(),
-                    merged
-                        .get(
-                            item.get("id")
-                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                                .clone()
-                                .as_str()
-                                .unwrap_or(""),
+        let mut catalog = {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|item| {
+            (
+                (item)
+                    .get("text")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+                    .clone(),
+                (merged)
+                    .get(
+                        ((item)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (item)
+                                    .get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
                         )
-                        .unwrap_or_else(|| {
-                            __xlate_raise(
-                                "KeyError",
-                                format!(
-                                    "'{}'",
-                                    item.get("id")
-                                        .unwrap_or_else(|| __xlate_raise(
-                                            "KeyError",
-                                            format!("'{}'", "id")
-                                        ))
-                                        .clone()
-                                ),
-                            )
-                        })
-                        .clone(),
-                )
-            })
-            .collect::<std::collections::HashMap<_, _>>();
+                    })
+                    .clone(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
         OUTPUT.write_text(format!(
             "{}{}",
             serde_json::to_string(&catalog).unwrap(),

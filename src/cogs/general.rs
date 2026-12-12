@@ -371,12 +371,13 @@ pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
     DATA.get_or_init(|| HashMap::new())
 }
 
+pub use crate::core::general::wallet::cog::coin_embed;
 pub use crate::core::general::wallet::cog::BALANCE_UPDATE_ATTEMPTS;
 pub use crate::core::general::wallet::cog::COIN_COLOR;
 pub use crate::core::general::wallet::cog::COIN_FILENAME;
 pub use crate::core::general::wallet::cog::COIN_SETTER_USER_ID;
 pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
-// UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH, coin_embed, WalletCog (cogs/general.py:72:0)
+// UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH, WalletCog (cogs/general.py:72:0)
 
 pub use crate::core::general::entry::*;
 

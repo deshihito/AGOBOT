@@ -747,6 +747,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2029,59 +2088,80 @@ impl PathsBaseTest {
         __errs
     }
     pub fn test_repo_root_detection(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((paths.REPO_ROOT).display().to_string()),
+            __XlatePyVal::Path((std::path::PathBuf::from(ROOT)).display().to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((paths.REPO_ROOT.join("font.ttf").is_file())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((paths.REPO_ROOT.join("assets").join("fonts").is_dir())),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_constants_exist(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((paths.DEFAULT_FONT_PATH.is_file())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((paths.FONTS_DIR.is_dir())),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::paths::asset_path(vec!["reversi".to_string()]).is_dir(),
+                (crate::core::paths::asset_path(vec!["reversi".to_string()]).is_dir()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::paths::asset_path(vec!["wordle".to_string()]).is_dir()),
+            __XlatePyVal::Bool(
+                (crate::core::paths::asset_path(vec!["wordle".to_string()]).is_dir()),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::paths::asset_path(vec![
+                (crate::core::paths::asset_path(vec![
                     "chess".to_string(),
                     "IMG_4904.png".to_string(),
                 ])
-                .is_file(),
+                .is_file()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::paths::shared_asset_path(vec![
+                (crate::core::paths::shared_asset_path(vec![
                     "hrtf".to_string(),
                     "kemar_hrir_48k.npz".to_string(),
                 ])
-                .is_file(),
+                .is_file()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::paths::shared_asset_path(vec!["spatial".to_string()]).is_dir(),
+                (crate::core::paths::shared_asset_path(vec!["spatial".to_string()]).is_dir()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::paths::font_path("DelaGothicOne-Regular.ttf".to_string()).is_file(),
+                (crate::core::paths::font_path("DelaGothicOne-Regular.ttf".to_string()).is_file()),
             ),
             self.__base.long_message,
             None,
@@ -2089,17 +2169,24 @@ impl PathsBaseTest {
     }
     pub fn test_data_path(&mut self) {
         let mut p = crate::core::paths::data_path("example.json".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path(
+                (p.parent().unwrap_or(std::path::Path::new("")).to_path_buf())
+                    .display()
+                    .to_string(),
+            ),
+            __XlatePyVal::Path((paths.REPO_ROOT.join("data")).display().to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                p.file_name()
+                (p.file_name()
                     .map(|__s| __s.to_string_lossy().into_owned())
-                    .unwrap_or_default()
-                    .to_string(),
+                    .unwrap_or_default())
+                .to_string(),
             ),
-            __XlatePyVal::Str("example.json".to_string()),
+            __XlatePyVal::Str(("example.json").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2154,17 +2241,24 @@ impl MigratedModulesTest {
     }
     pub fn test_data_paths_agrees(&mut self) {
         // project import `core.support` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path(
+                (crate::core::support::data_paths::repo_root())
+                    .display()
+                    .to_string(),
+            ),
+            __XlatePyVal::Path((paths.REPO_ROOT).display().to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Path(
-                crate::core::support::data_paths::data_path("x.json".to_string())
+                (crate::core::support::data_paths::data_path("x.json".to_string()))
                     .display()
                     .to_string(),
             ),
             __XlatePyVal::Path(
-                crate::core::paths::data_path("x.json".to_string())
+                (crate::core::paths::data_path("x.json".to_string()))
                     .display()
                     .to_string(),
             ),
@@ -2203,14 +2297,23 @@ impl MigratedModulesTest {
         // project import `core.general.exp` resolved via crate::
         // project import `core.general.miq` resolved via crate::
         // project import `core.support.server_assist.features` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((exp._REPO_ROOT).display().to_string()),
+            __XlatePyVal::Path((paths.REPO_ROOT).display().to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((miq._MIQ_ASSET_FONTS).display().to_string()),
+            __XlatePyVal::Path((paths.FONTS_DIR).display().to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((welcome._REPO_ROOT).display().to_string()),
+            __XlatePyVal::Path((paths.REPO_ROOT).display().to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_market_and_luna_and_music(&mut self) {

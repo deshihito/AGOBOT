@@ -2,9 +2,9 @@
  "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total": 404,
- "full": 322,
- "partial": 30,
+ "total": 420,
+ "full": 343,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_db_health_regressions.py:12:0",
@@ -121,18 +121,6 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_db_health_regressions.py:96:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:105:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_db_health_regressions.py:110:8",
    "node": "Import",
    "rule": "project-import",
@@ -149,12 +137,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:123:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_db_health_regressions.py:127:12",
@@ -393,12 +375,6 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_db_health_regressions.py:70:80",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_db_health_regressions.py:78:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -421,12 +397,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:101:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_db_health_regressions.py:113:8",

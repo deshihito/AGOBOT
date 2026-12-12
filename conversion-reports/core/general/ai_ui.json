@@ -2,15 +2,21 @@
  "source": "core/general/ai_ui.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 47,
- "partial": 2,
+ "total": 140,
+ "full": 124,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/general/ai_ui.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Select keyword 'options' type is not provable"
+  },
+  {
+   "src": "core/general/ai_ui.py:32:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/ai_ui.py:54:8",
@@ -79,6 +85,18 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/ai_ui.py:13:25",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai_ui.py:19:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/ai_ui.py:231:4",

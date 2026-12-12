@@ -95,6 +95,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1233,6 +1333,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2469,8 +2628,10 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
+pub use crate::core::game::sudoku::sudoku::daily_puzzle;
+pub use crate::core::game::sudoku::sudoku::generate;
 pub use crate::core::game::sudoku::sudoku::DIFFICULTIES;
-// UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): count_solutions, daily_puzzle, generate, is_complete_and_valid, solve (tests/test_sudoku.py:6:0)
+// UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): count_solutions, is_complete_and_valid, solve (tests/test_sudoku.py:6:0)
 
 // UNIMPLEMENTED: function `givens_count` has unannotated parameter(s): grid (tests/test_sudoku.py:9:0)
 
@@ -2516,17 +2677,23 @@ impl GenerateTest {
     }
     pub fn test_difficulties_remove_expected_counts(&mut self) {
         for (key, (_, removed)) in DIFFICULTIES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (r, puzzle, solution, c) escape into enclosing scope (tests/test_sudoku.py:16:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (puzzle, c, solution, r) escape into enclosing scope (tests/test_sudoku.py:16:12)
         }
     }
     pub fn test_generated_puzzles_have_unique_solution(&mut self) {
-        for key in DIFFICULTIES.into_iter() {
+        for key in (DIFFICULTIES).iter().cloned() {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (puzzle, _) escape into enclosing scope (tests/test_sudoku.py:28:12)
         }
     }
     pub fn test_solve_roundtrip(&mut self) {
-        let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(5), "normal");
-        let mut solved = solve(puzzle.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>());
+        let (mut puzzle, mut solution) =
+            generate(__XlateRandom::new_seeded(5), "normal".to_string());
+        let mut solved = solve(
+            puzzle
+                .iter()
+                .map(|row| __xlate_slice_vec(&*row, None, None, None))
+                .collect::<Vec<_>>(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2571,17 +2738,67 @@ impl DailyTest {
         __errs
     }
     pub fn test_same_date_same_puzzle(&mut self) {
-        let (mut p1, mut s1) = daily_puzzle("2026-11-06");
-        let (mut p2, mut s2) = daily_puzzle("2026-11-06");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut p1, mut s1) = daily_puzzle("2026-11-06".to_string());
+        let (mut p2, mut s2) = daily_puzzle("2026-11-06".to_string());
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (p1).iter()
+                    .map(|__pyv_2| {
+                        __XlatePyVal::List(
+                            (__pyv_2)
+                                .iter()
+                                .map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128))
+                                .collect(),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(
+                (p2).iter()
+                    .map(|__pyv_6| {
+                        __XlatePyVal::List(
+                            (__pyv_6)
+                                .iter()
+                                .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
+                                .collect(),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (s1).iter()
+                    .map(|__pyv_10| {
+                        __XlatePyVal::List(
+                            (__pyv_10)
+                                .iter()
+                                .map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128))
+                                .collect(),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(
+                (s2).iter()
+                    .map(|__pyv_14| {
+                        __XlatePyVal::List(
+                            (__pyv_14)
+                                .iter()
+                                .map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128))
+                                .collect(),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_daily_is_normal_difficulty(&mut self) {
-        let (mut puzzle, _) = daily_puzzle("2026-11-06");
+        let (mut puzzle, _) = daily_puzzle("2026-11-06".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2626,14 +2843,20 @@ impl ValidityTest {
         __errs
     }
     pub fn test_broken_grid_is_invalid(&mut self) {
-        let (_, mut solution) = generate(__XlateRandom::new_seeded(3), "easy");
-        let mut broken = solution.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_sudoku.py:55:8)
+        let (_, mut solution) = generate(__XlateRandom::new_seeded(3), "easy".to_string());
+        let mut broken = solution
+            .iter()
+            .map(|row| __xlate_slice_vec(&*row, None, None, None))
+            .collect::<Vec<_>>();
+        broken[0 as usize][0 as usize] = __xlate_index(&__xlate_index(&broken, 0 as i64), 1 as i64);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        let mut incomplete = solution.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_sudoku.py:58:8)
+        let mut incomplete = solution
+            .iter()
+            .map(|row| __xlate_slice_vec(&*row, None, None, None))
+            .collect::<Vec<_>>();
+        incomplete[0 as usize][0 as usize] = 0;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

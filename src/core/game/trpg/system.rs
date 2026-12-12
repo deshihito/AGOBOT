@@ -792,10 +792,20 @@ pub fn is_success(level: String) -> bool {
 
 pub fn roll_abilities(rng: Option<__XlateRandom>) -> HashMap<String, i64> {
     let mut r = (rng).is_some() || random;
-    ABILITIES
+    {
+        let __t = (ABILITIES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+        ]
         .into_iter()
-        .map(|name| (name, roll_dice(3, 6, r) * 5))
-        .collect::<std::collections::HashMap<_, _>>()
+    }
+    .map(|name| (name.to_string(), roll_dice(3, 6, r) * 5))
+    .collect::<std::collections::HashMap<_, _>>()
 }
 
 pub fn max_hp_for(abilities: HashMap<String, i64>) -> i64 {
@@ -808,7 +818,7 @@ pub fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
 
 // UNIMPLEMENTED: function `skill_table_for_pack` has unannotated parameter(s): pack (core/game/trpg/system.py:104:0)
 
-// UNIMPLEMENTED: function `create_character` has unannotated parameter(s): pack, interest_skills (core/game/trpg/system.py:114:0)
+// UNIMPLEMENTED: function `create_character` has unannotated parameter(s): pack (core/game/trpg/system.py:114:0)
 
 // UNIMPLEMENTED: function `abilities_text` has unannotated parameter(s): abilities (core/game/trpg/system.py:155:0)
 

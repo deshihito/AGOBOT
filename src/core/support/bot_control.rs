@@ -22,6 +22,121 @@
 //!
 //! レートのカウンタはメモリ内（再起動でリセットされる）。
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -152,18 +267,161 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const BOT_CONTROL_SECTION: &str = "bot_control";
 
-// UNIMPLEMENTED: function `_clean_rate` has unannotated parameter(s): rule (core/support/bot_control.py:40:0)
+pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
+    if !(rule.is_object()) {
+        return None;
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (count, window) escape into enclosing scope (core/support/bot_control.py:43:4)
+    if {
+        let __cmp_0 = count;
+        (1 <= __cmp_0) && (__cmp_0 <= RATE_MAX_COUNT)
+    } && {
+        let __cmp_1 = window;
+        (1 <= __cmp_1) && (__cmp_1 <= RATE_MAX_WINDOW_SECONDS)
+    } {
+        return Some(serde_json::Value::Object(
+            vec![
+                (
+                    ("count").to_string(),
+                    serde_json::to_value(&(count)).unwrap(),
+                ),
+                (
+                    ("window_seconds").to_string(),
+                    serde_json::to_value(&(window)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `_clean_channel_ids` has unannotated parameter(s): values (core/support/bot_control.py:53:0)
+pub fn _clean_channel_ids(values: &Value) -> Vec<i64> {
+    let mut cleaned: Vec<i64> = vec![];
+    let mut seen: HashSet<i64> = std::collections::HashSet::new();
+    for value in {
+        let __v = (values).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/bot_control.py:57:8)
+        if channel_id > 0 && !seen.contains(&channel_id) {
+            {
+                seen.insert(channel_id);
+            };
+            cleaned.push(channel_id);
+        }
+    }
+    cleaned
+}
 
-// UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/support/bot_control.py:67:0)
+pub fn normalize_settings(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        return serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (bot_id, entry) in raw.as_object().unwrap().iter() {
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/bot_control.py:77:8)
+        if !(entry.is_object()) {
+            continue;
+        }
+        let mut channels = _clean_channel_ids(__get(&entry, "allowed_channel_ids"));
+        if !(!(channels).is_empty()) {
+            continue;
+        }
+        cleaned[bot_key] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("allowed_channel_ids").to_string(),
+                        serde_json::to_value(&(channels)).unwrap(),
+                    ),
+                    (
+                        ("rate").to_string(),
+                        serde_json::to_value(&(_clean_rate(__get(&entry, "rate")))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
+    }
+    cleaned
+}
 
 // UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/support/bot_control.py:93:0)
 
-// UNIMPLEMENTED: function `plan` has unannotated parameter(s): settings (core/support/bot_control.py:98:0)
+pub fn plan(
+    settings: &Value,
+    guild_id: i64,
+    bot_id: i64,
+    channel_id: i64,
+    counter: Option<RateCounter>,
+    now: Option<f64>,
+) -> Option<String> {
+    let mut entry = __get(&settings, format!("{}", bot_id));
+    if entry.is_none() {
+        return None;
+    }
+    if !(entry)
+        .get("allowed_channel_ids")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allowed_channel_ids")))
+        .clone()
+        .get(&channel_id)
+        .is_some()
+    {
+        return Some("channel".to_string());
+    }
+    let mut rule = __get(&entry, "rate");
+    if __truthy(&rule) {
+        counter = {
+            let __v = (counter).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                _counter
+            }
+        };
+        let mut retry = counter.check_and_record(
+            guild_id,
+            bot_id,
+            "bot_control",
+            (rule)
+                .get("count")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
+                .clone(),
+            (rule)
+                .get("window_seconds")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
+                .clone(),
+        );
+        if retry.is_some() {
+            return Some("rate".to_string());
+        }
+    }
+    None
+}
 
 // UNIMPLEMENTED: function `enforce_message` has unannotated parameter(s): message, store (core/support/bot_control.py:117:0)
 
 pub fn main() {
-    let mut _counter = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _counter = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

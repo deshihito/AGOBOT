@@ -2,27 +2,15 @@
  "source": "core/general/money_panel/starter.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 31,
- "partial": 14,
+ "total": 91,
+ "full": 74,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/money_panel/starter.py:26:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "core/general/money_panel/starter.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/money_panel/starter.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
    "src": "core/general/money_panel/starter.py:69:0",
@@ -85,6 +73,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/money_panel/starter.py:56:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/money_panel/starter.py:62:0",

@@ -111,6 +111,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1963,6 +1971,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3258,18 +3325,54 @@ impl LocalizationCatalogTest {
         __errs
     }
     pub fn test_key_catalogs_are_loaded(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Dict(
+                (localization
+                    ._KEY_CATALOGS
+                    .get("en")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
+                    .clone())
+                .iter()
+                .map(|(__pyk_0, __pyv_1)| {
+                    (
+                        __XlatePyVal::Str((__pyk_0).to_string()),
+                        __XlatePyVal::Str((__pyv_1).to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Dict(
+                (localization
+                    ._KEY_CATALOGS
+                    .get("ja")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
+                    .clone())
+                .iter()
+                .map(|(__pyk_2, __pyv_3)| {
+                    (
+                        __XlatePyVal::Str((__pyk_2).to_string()),
+                        __XlatePyVal::Str((__pyv_3).to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::localization::localization::text(
+                (crate::core::support::localization::localization::text(
                     "language_settings_title".to_string(),
                     "en".to_string(),
                     HashMap::new(),
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("Language settings".to_string()),
+            __XlatePyVal::Str(("Language settings").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3284,17 +3387,17 @@ impl LocalizationCatalogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::localization::localization::translate_text(
+                (crate::core::support::localization::localization::translate_text(
                     "言語設定".to_string(),
                     "en".to_string(),
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("Language Settings".to_string()),
+            __XlatePyVal::Str(("Language Settings").to_string()),
             self.__base.long_message,
             None,
         );
-        __xlate_assert_ne(__XlatePyVal::Str(crate::core::support::localization::localization::translate_text("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。".to_string(), "en".to_string()).to_string()), __XlatePyVal::Str("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。".to_string()), self.__base.long_message, None);
+        __xlate_assert_ne(__XlatePyVal::Str((crate::core::support::localization::localization::translate_text("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。".to_string(), "en".to_string())).to_string()), __XlatePyVal::Str(("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。").to_string()), self.__base.long_message, None);
     }
 }
 
@@ -3365,20 +3468,29 @@ impl AllStatsGateTest {
         // UNIMPLEMENTED: project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog, is_all_stats_allowed (tests/test_safety_misc.py:59:8)
         let mut allowed = __XlateNamespace::new(vec![(
             "author".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(iter(ALLOWED_USER_IDS)
-                    .into_iter()
-                    .next()
-                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(
+                        &(iter(ALLOWED_USER_IDS)
+                            .into_iter()
+                            .next()
+                            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
+                    )
+                    .unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut denied = __XlateNamespace::new(vec![(
             "author".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(999999999999999999)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(999999999999999999)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3503,62 +3615,96 @@ impl AtomicSaveTest {
     }
     pub fn test_voice_trigger_save_is_atomic(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerCog (tests/test_safety_misc.py:98:8)
-        let __td_0 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_0.name();
+        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_4.name();
         let mut target = std::path::PathBuf::from(tmp).join("meta.json");
         let mut cog = object.__new__(VoiceTriggerCog);
-        cog.triggers = serde_json::json!({ 42: serde_json::json!({ "word": HashMap::from([("ecdc".to_string(), "x.ecdc")]) }) });
+        cog.triggers = serde_json::Value::Object(
+            vec![(
+                (42).to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("word").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("ecdc").to_string(),
+                                serde_json::to_value(&("x.ecdc")).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         cog._meta_path = |guild_id| target;
         cog._save(42);
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &serde_json::from_str::<serde_json::Value>(
+                &(serde_json::from_str::<serde_json::Value>(
                     &std::fs::read_to_string(&target).unwrap(),
                 )
-                .unwrap(),
+                .unwrap()),
             ),
             __XlatePyVal::Dict(vec![(
-                __XlatePyVal::Str("word".to_string()),
+                __XlatePyVal::Str(("word").to_string()),
                 __XlatePyVal::Dict(vec![(
-                    __XlatePyVal::Str("ecdc".to_string()),
-                    __XlatePyVal::Str("x.ecdc".to_string()),
+                    __XlatePyVal::Str(("ecdc").to_string()),
+                    __XlatePyVal::Str(("x.ecdc").to_string()),
                 )]),
             )]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(std::path::PathBuf::from(tmp).join("meta.json.tmp").exists()),
+            __XlatePyVal::Bool((std::path::PathBuf::from(tmp).join("meta.json.tmp").exists())),
             self.__base.long_message,
             None,
         );
-        __td_0.exit();
+        __td_4.exit();
     }
     pub fn test_globalchat_save_is_atomic(&mut self) {
         // UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog (tests/test_safety_misc.py:112:8)
-        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_1.name();
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
         let mut target = std::path::PathBuf::from(tmp).join("global_channels.json");
         let mut cog = object.__new__(GlobalChatCog);
         cog.save_file = target.to_string_lossy().into_owned();
         cog.active_channels = std::collections::HashSet::from([11, 22]);
         cog.save_channels();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__xlate_py_from_json(
+                &(serde_json::from_str::<serde_json::Value>(
+                    &std::fs::read_to_string(&target).unwrap(),
+                )
+                .unwrap()),
+            )),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Int((11) as i128),
+                __XlatePyVal::Int((22) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                std::path::PathBuf::from(format!("{}.tmp", target.display())).exists(),
+                (std::path::PathBuf::from(format!("{}.tmp", target.display())).exists()),
             ),
             self.__base.long_message,
             None,
         );
-        __td_1.exit();
+        __td_5.exit();
     }
     pub fn test_globalchat_load_failure_never_overwrites(&mut self) {
         // UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog (tests/test_safety_misc.py:125:8)
-        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_2.name();
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
         let mut target = std::path::PathBuf::from(tmp).join("global_channels.json");
         std::fs::write(&target, &"{壊れたJSON").unwrap();
         let mut cog = object.__new__(GlobalChatCog);
@@ -3570,12 +3716,12 @@ impl AtomicSaveTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         cog.save_channels();
         __xlate_assert_eq(
-            __XlatePyVal::Str(std::fs::read_to_string(&target).unwrap().to_string()),
-            __XlatePyVal::Str("{壊れたJSON".to_string()),
+            __XlatePyVal::Str((std::fs::read_to_string(&target).unwrap()).to_string()),
+            __XlatePyVal::Str(("{壊れたJSON").to_string()),
             self.__base.long_message,
             None,
         );
-        __td_2.exit();
+        __td_6.exit();
     }
 }
 
@@ -3694,14 +3840,14 @@ impl MainLoaderLoggingTest {
         )
         .unwrap();
         __xlate_assert_in(
-            __XlatePyVal::Str("Cog の読み込みに失敗しました".to_string()),
-            __XlatePyVal::Str(source.to_string()),
+            __XlatePyVal::Str(("Cog の読み込みに失敗しました").to_string()),
+            __XlatePyVal::Str((source).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("exc_info=True".to_string()),
-            __XlatePyVal::Str(source.to_string()),
+            __XlatePyVal::Str(("exc_info=True").to_string()),
+            __XlatePyVal::Str((source).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3749,7 +3895,10 @@ impl MusicVoiceCheckTest {
     }
     pub fn test_pure_helper(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): is_same_voice_channel (tests/test_safety_misc.py:181:8)
-        let mut user = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]);
+        let mut user = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(1)).unwrap(),
+        )]);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3768,35 +3917,50 @@ impl MusicVoiceCheckTest {
         // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): is_same_voice_channel (tests/test_safety_misc.py:192:8)
         let mut vc = __XlateNamespace::new(vec![(
             "channel".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![
-                ("id".to_string(), serde_json::json!(900)),
-                ("members".to_string(), serde_json::json!(()))
-            ])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(900)).unwrap()),
+                    ("members".to_string(), serde_json::to_value(&(())).unwrap()),
+                ])),
+            )
+            .unwrap(),
         )]);
         let mut inside = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "voice".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "channel".to_string(),
-                    serde_json::json!(__XlateNamespace::new(vec![(
-                        "id".to_string(),
-                        serde_json::json!(900)
-                    )]))
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(
+                            &(__XlateNamespace::new(vec![(
+                                "id".to_string(),
+                                serde_json::to_value(&(900)).unwrap(),
+                            )])),
+                        )
+                        .unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut outside = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
             (
                 "voice".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "channel".to_string(),
-                    serde_json::json!(__XlateNamespace::new(vec![(
-                        "id".to_string(),
-                        serde_json::json!(901)
-                    )]))
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(
+                            &(__XlateNamespace::new(vec![(
+                                "id".to_string(),
+                                serde_json::to_value(&(901)).unwrap(),
+                            )])),
+                        )
+                        .unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -3818,7 +3982,7 @@ impl _MusicCog {
             state: None,
         };
         use crate::core::vc::music::playback::PlaybackMixin;
-        __this._impl = Some(serde_json::json!(PlaybackMixin.__new__(PlaybackMixin)));
+        __this._impl = Some(serde_json::to_value(&(PlaybackMixin.__new__(PlaybackMixin))).unwrap());
         __this._impl.get_state = |guild_id| state;
         __this._impl.update_panel = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this._impl._save_music_snapshot = |guild_id| ();
@@ -3925,19 +4089,45 @@ impl MusicImplGateTest {
     }
     pub async fn test_skip_denied_for_non_member_and_allowed_for_member(&mut self) {
         use crate::core::vc::music::playback::PlaybackMixin;
-        let mut state = serde_json::json!({ "is_paused": true, "current_track": ("u", "t", 10, (), false), "elapsed_offset": 0, "start_time": 0 });
+        let mut state = serde_json::Value::Object(
+            vec![
+                (
+                    ("is_paused").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("current_track").to_string(),
+                    serde_json::to_value(&(("u", "t", 10, (), false))).unwrap(),
+                ),
+                (
+                    ("elapsed_offset").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("start_time").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut cog = _MusicCog::new(state);
         let mut vc = _vc(vec![2]);
         let mut outsider = self._interaction(1, vc);
         (cog._impl._skip_impl(outsider)).await;
-        let mut sent = outsider.response.send_message.await_args;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut sent = outsider.get_attr("response").send_message.await_args;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ボイスチャンネルに参加").to_string()),
+            __XlatePyVal::Str((_kwargs_text(sent.kwargs)).to_string()),
+            self.__base.long_message,
+            None,
+        );
         {
             let __v = __xlate_py_from_json(
-                &state
+                &((state)
                     .get("current_track")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "current_track")))
-                    .clone(),
+                    .clone()),
             );
             if matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -3949,14 +4139,19 @@ impl MusicImplGateTest {
         };
         let mut member = self._interaction(2, vc);
         (cog._impl._skip_impl(member)).await;
-        sent = member.response.send_message.await_args;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        sent = member.get_attr("response").send_message.await_args;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("スキップしました").to_string()),
+            __XlatePyVal::Str((_kwargs_text(sent.kwargs)).to_string()),
+            self.__base.long_message,
+            None,
+        );
         {
             let __v = __xlate_py_from_json(
-                &state
+                &((state)
                     .get("current_track")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "current_track")))
-                    .clone(),
+                    .clone()),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -3970,8 +4165,29 @@ impl MusicImplGateTest {
     pub async fn test_stop_denied_for_non_member(&mut self) {
         // UNIMPLEMENTED: import `queue` has no Rust mapping (tests/test_safety_misc.py:265:8)
         use crate::core::support::legacy::Responder;
-        let mut state = serde_json::json!({ "current_track": ("u", "t", 10, (), false), "elapsed_offset": 0, "is_paused": false, "queue": queue_module.Queue() });
-        state
+        let mut state = serde_json::Value::Object(
+            vec![
+                (
+                    ("current_track").to_string(),
+                    serde_json::to_value(&(("u", "t", 10, (), false))).unwrap(),
+                ),
+                (
+                    ("elapsed_offset").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("is_paused").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("queue").to_string(),
+                    serde_json::to_value(&(queue_module.Queue())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        (state)
             .get("queue")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue")))
             .clone()
@@ -3979,29 +4195,40 @@ impl MusicImplGateTest {
         let mut cog = _MusicCog::new(state);
         let mut vc = _vc(vec![2]);
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(10)),
-            ("voice_client".to_string(), serde_json::json!(vc)),
+            ("id".to_string(), serde_json::to_value(&(10)).unwrap()),
+            (
+                "voice_client".to_string(),
+                serde_json::to_value(&(vc)).unwrap(),
+            ),
         ]);
         let mut sent = vec![];
         async fn send(kwargs: HashMap<String, Value>) {
             sent.push(kwargs);
         }
         let mut ctx = __XlateNamespace::new(vec![
-            ("guild".to_string(), serde_json::json!(guild)),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(1)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("send".to_string(), serde_json::json!(send)),
+            ("send".to_string(), serde_json::to_value(&(send)).unwrap()),
         ]);
         (cog._impl._stop_impl(Responder::new(ctx))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ボイスチャンネルに参加").to_string()),
+            __XlatePyVal::Str((_kwargs_text(__xlate_index(&sent, 0 as i64))).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -4090,8 +4317,8 @@ impl RoleShopDefenseTest {
     }
     pub async fn test_register_denied_without_manage_roles(&mut self) {
         // UNIMPLEMENTED: project import `tests.test_role_shop` has unresolved symbol(s): _Member (tests/test_safety_misc.py:302:8)
-        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_3.name();
+        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_7.name();
         let (mut cog, mut guild, mut role) = self._setup_cog(tmp);
         let mut plain = _Member(7);
         let mut message = (cog.register_product(guild, role, 1000, 30)).await;
@@ -4114,16 +4341,16 @@ impl RoleShopDefenseTest {
         );
         message = (cog.unregister_product(guild, role.id)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_3.exit();
+        __td_7.exit();
     }
     pub async fn test_sub_views_restrict_to_opener(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): DeleteProductView, RegisterRoleView (tests/test_safety_misc.py:328:8)
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_8.name();
         let (mut cog, mut guild, mut role) = self._setup_cog(tmp);
         let mut register_view = RegisterRoleView(cog, guild, 42);
-        let mut owner = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(42))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
-        let mut other = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(43))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut owner = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut other = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(43)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -4131,14 +4358,27 @@ impl RoleShopDefenseTest {
         let mut delete_view = DeleteProductView(
             cog,
             guild,
-            vec![serde_json::json!({ "name": "VIP", "role_id": 10 })],
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("VIP")).unwrap(),
+                    ),
+                    (
+                        ("role_id").to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
             42,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_4.exit();
+        __td_8.exit();
     }
 }
 
@@ -4211,17 +4451,17 @@ impl GiveawayManageViewTest {
         let mut view = ManageView::new(__XlateObject::new(), 123, RUNNING, 10);
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id, manage_guild (tests/test_safety_misc.py:357:8)
         __xlate_assert_true(
-            __XlatePyVal::Bool((view.interaction_check(interaction(10))).await),
+            __XlatePyVal::Bool(((view.interaction_check(interaction(10))).await)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((view.interaction_check(interaction(99))).await),
+            __XlatePyVal::Bool(((view.interaction_check(interaction(99))).await)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((view.interaction_check(interaction(99))).await),
+            __XlatePyVal::Bool(((view.interaction_check(interaction(99))).await)),
             self.__base.long_message,
             None,
         );
@@ -4307,11 +4547,11 @@ impl PokerPrisonTest {
     }
     pub async fn test_buy_in_and_cash_out_blocked_while_imprisoned(&mut self) {
         // project import `core.game.hub` resolved via crate::
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
+        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_9.name();
         let (mut cog, mut wallet, mut table, mut user) = self._make(tmp);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:406:12)
-        __td_5.exit();
+        __td_9.exit();
     }
 }
 
@@ -4443,10 +4683,10 @@ impl JankenPrisonTest {
     pub async fn test_collect_wagers_precheck_blocks_all_debits(&mut self) {
         // project import `core.game.hub` resolved via crate::
         // project import `core.game.janken.cog` resolved via crate::
-        let mut wallet = __XlateNamespace::new(vec![("_change_balance".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut wallet = __XlateNamespace::new(vec![("_change_balance".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "WalletCog" { wallet } else { () }),
+            serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
         )]);
         let mut cog = j.Janken(bot);
         let mut game = crate::core::game::janken::cog::JankenGame::new(700, 77, 1);
@@ -4454,11 +4694,17 @@ impl JankenPrisonTest {
         game.players = HashMap::from([
             (
                 1,
-                __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]),
+                __XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                )]),
             ),
             (
                 2,
-                __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(2))]),
+                __XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(2)).unwrap(),
+                )]),
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:478:8)
@@ -4515,7 +4761,7 @@ impl AIToolsRiskTest {
             })
             .map(|spec| spec.id)
             .collect::<std::collections::HashSet<_>>();
-        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS {
+        for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4574,28 +4820,30 @@ impl SystemRandomTest {
     }
     pub fn test_lottery_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `core.game.lottery` has unresolved symbol(s): LotteryStore (tests/test_safety_misc.py:516:8)
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
+        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_10.name();
         let mut path = std::path::PathBuf::from(tmp).join("lottery.json");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut injected = __XlateRandom::new_seeded(42);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __td_6.exit();
+        __td_10.exit();
     }
     pub fn test_gacha_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GachaCog (tests/test_safety_misc.py:526:8)
         // project import `core.game.gacha` resolved via crate::
-        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_7.name();
+        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_11.name();
         let mut store = gacha_core.GachaStore(std::path::PathBuf::from(tmp).join("gacha.json"));
-        let mut bot =
-            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::json!(|name| ()))]);
+        let mut bot = __XlateNamespace::new(vec![(
+            "get_cog".to_string(),
+            serde_json::to_value(&(|name| ())).unwrap(),
+        )]);
         let mut cog = GachaCog(bot);
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut injected = __XlateRandom::new_seeded(7);
         cog = GachaCog(bot);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __td_7.exit();
+        __td_11.exit();
     }
 }
 
@@ -4669,13 +4917,26 @@ impl RefundFailureTest {
         // project import `core.general.workshop` resolved via crate::
         // project import `core.general.items` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_safety_misc.py:573:8)
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
-        let mut price = workshop_core.MACHINE_TIERS["small"]["price"];
-        let mut wallet = _CreditFailWallet::new(serde_json::json!({ "1": price + 500 }));
+        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_12.name();
+        let mut price = ((workshop_core.MACHINE_TIERS)
+            .get("small")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+            .clone())
+        .get("price")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+        .clone();
+        let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                serde_json::to_value(&(price + 500)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "WalletCog" { wallet } else { () }),
+            serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
         )]);
         let mut cog = WorkshopCog(bot);
         // UNIMPLEMENTED: function `fail_add` has unannotated parameter(s): uid, tier_id (tests/test_safety_misc.py:587:12)
@@ -4683,17 +4944,21 @@ impl RefundFailureTest {
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope (tests/test_safety_misc.py:591:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_8.exit();
+        __td_12.exit();
     }
     pub fn test_clan_create_refund_failure_is_reported(&mut self) {
         // project import `core.game.clan` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ClanCog (tests/test_safety_misc.py:598:8)
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
-        let mut wallet = _CreditFailWallet::new(serde_json::json!({ "1": 20000 }));
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
+        let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(20000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "WalletCog" { wallet } else { () }),
+            serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
         )]);
         let mut cog = ClanCog(bot);
         // UNIMPLEMENTED: function `fail_create` has unannotated parameter(s): uid, name (tests/test_safety_misc.py:607:12)
@@ -4701,7 +4966,7 @@ impl RefundFailureTest {
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope (tests/test_safety_misc.py:611:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_9.exit();
+        __td_13.exit();
     }
 }
 
@@ -4757,9 +5022,13 @@ impl GachaCreditFailureTest {
     pub fn test_duplicate_credit_failure_is_not_shown_as_success(&mut self) {
         use crate::tests::test_gacha::_Wallet;
         // UNIMPLEMENTED: project import `tests.test_gacha` has unresolved symbol(s): _FixedRandom (tests/test_safety_misc.py:629:8)
-        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_10.name();
-        let mut wallet = _Wallet::new(serde_json::json!({ "1": 10000 }));
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut cog = self._cog(tmp, wallet, _FixedRandom("seer"));
         __xlate_block_on(cog.execute_pull(1, 1));
         let mut original = wallet._change_balance;
@@ -4769,21 +5038,28 @@ impl GachaCreditFailureTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_10.exit();
+        __td_14.exit();
     }
     pub fn test_exception_after_debit_refunds(&mut self) {
         use crate::tests::test_gacha::_Wallet;
         // UNIMPLEMENTED: class ExplodingRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_misc.py:653:8)
-        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_11.name();
-        let mut wallet = _Wallet::new(serde_json::json!({ "1": 10000 }));
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut cog = self._cog(tmp, wallet, ExplodingRandom());
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int((10000) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_11.exit();
+        __td_15.exit();
     }
 }
 
@@ -4871,28 +5147,28 @@ impl PanelCooldownTest {
         use crate::core::game::hub::game_v2::InteractionCooldown;
         let mut cooldown = InteractionCooldown::new(1.0);
         __xlate_assert_true(
-            __XlatePyVal::Bool(cooldown.check(1, 100.0)),
+            __XlatePyVal::Bool((cooldown.check(1, 100.0))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(cooldown.check(1, 100.5)),
+            __XlatePyVal::Bool((cooldown.check(1, 100.5))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(cooldown.check(2, 100.5)),
+            __XlatePyVal::Bool((cooldown.check(2, 100.5))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(cooldown.check(1, 101.0)),
+            __XlatePyVal::Bool((cooldown.check(1, 101.0))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float(cooldown.remaining(1, 101.5)),
-            __XlatePyVal::Float(0.5),
+            __XlatePyVal::Float((cooldown.remaining(1, 101.5))),
+            __XlatePyVal::Float((0.5)),
             None,
             None,
             false,
@@ -4912,7 +5188,10 @@ impl PanelCooldownTest {
     }
     pub async fn test_board_entry_panel_chains_super_check(&mut self) {
         // UNIMPLEMENTED: project import `core.game.minesweeper.cog` has unresolved symbol(s): DifficultyPanel (tests/test_safety_misc.py:694:8)
-        let mut owner = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]);
+        let mut owner = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(1)).unwrap(),
+        )]);
         let mut panel = DifficultyPanel((), owner);
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id (tests/test_safety_misc.py:699:8)
         todo!(

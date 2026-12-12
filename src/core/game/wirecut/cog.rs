@@ -12,6 +12,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -276,7 +278,39 @@ pub fn player_labels(game: WireCutGame) -> HashMap<i64, String> {
 
 pub fn board_png(game: WireCutGame) -> Vec<u8> {
     let mut labels = player_labels(game);
-    let mut players = game.players.into_iter().map(|uid| serde_json::json!({ "label": format!("{}（情報トークン {}）", labels.get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), game.info_left[uid]), "slots": board_slots(game, uid) })).collect::<Vec<_>>();
+    let mut players = game
+        .players
+        .into_iter()
+        .map(|uid| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("label").to_string(),
+                        serde_json::to_value(
+                            &(format!(
+                                "{}（情報トークン {}）",
+                                labels
+                                    .get(&uid)
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("{:?}", uid)
+                                    ))
+                                    .clone(),
+                                game.info_left[uid]
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("slots").to_string(),
+                        serde_json::to_value(&(board_slots(game, uid))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .collect::<Vec<_>>();
     let mut fuse_left = game.max_miss - game.misses;
     let mut key = (
         "wirecut",
@@ -285,16 +319,28 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
             .cloned()
             .map(|p| {
                 (
-                    p.get("label")
+                    (p).get("label")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
                         .clone(),
-                    p.get("slots")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots")))
-                        .clone()
-                        .as_array()
-                        .into_iter()
-                        .flat_map(|__a| __a.iter().cloned())
-                        .collect::<Vec<_>>(),
+                    {
+                        let __v = ((p)
+                            .get("slots")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots")))
+                            .clone());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .collect::<Vec<_>>(),
                 )
             })
             .into_iter()

@@ -2,9 +2,9 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 362,
- "full": 301,
- "partial": 30,
+ "total": 366,
+ "full": 304,
+ "partial": 31,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:12:0",
@@ -109,10 +109,10 @@
    "reason": "method `__eq__` has unannotated parameter `other`"
   },
   {
-   "src": "tests/game_fakes.py:149:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `__hash__` cannot be determined uniquely from its return statements"
+   "src": "tests/game_fakes.py:150:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hash` (no rule; not defined in this module)"
   },
   {
    "src": "tests/game_fakes.py:162:4",
@@ -295,6 +295,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/game_fakes.py:149:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__hash__` inferred as `i64`"
   },
   {
    "src": "tests/game_fakes.py:153:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_globalvc_watchdog.py",
  "from": "python",
  "to": "rust",
- "total": 162,
- "full": 114,
- "partial": 11,
+ "total": 182,
+ "full": 136,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_globalvc_watchdog.py:13:0",
@@ -19,24 +19,6 @@
    "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:30:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_globalvc_watchdog.py:39:16",
    "node": "Call",
    "rule": null,
@@ -49,22 +31,10 @@
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:42:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_globalvc_watchdog.py:43:12",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:44:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:46:12",
@@ -247,6 +217,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:33:56",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:36:56",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:36:66",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:43:40",

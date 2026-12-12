@@ -1,5 +1,29 @@
 //! Starboard: repost messages that receive enough star reactions.
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +118,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -1887,11 +2025,13 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: project import `core.channel_safety` has unresolved symbol(s): channel_display_name (core/support/server_assist/features/starboard.py:10:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/starboard.py:11:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/starboard.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/starboard.py:13:0)
 
@@ -1918,8 +2058,8 @@ pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1942,7 +2082,15 @@ pub fn _entry_store() -> KVStore {
     __global__entries().lock().unwrap().clone().unwrap()
 }
 
-// UNIMPLEMENTED: function _entries_cache: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/starboard.py:54:0)
+pub async fn _entries_cache() -> Value {
+    if __global__cache().lock().unwrap().clone().is_none() {
+        if __global__cache_lock().lock().unwrap().clone().is_none() {
+            *__global__cache_lock().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
+        }
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/starboard.py:59:8)
+    }
+    __global__cache().lock().unwrap().clone().unwrap()
+}
 
 // UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/starboard.py:65:0)
 
@@ -1950,17 +2098,261 @@ pub fn _entry_key(guild_id: i64, message_id: i64) -> String {
     format!("{}:{}", guild_id, message_id)
 }
 
-// UNIMPLEMENTED: function `_put_entry` has unannotated parameter(s): entry (core/support/server_assist/features/starboard.py:73:0)
+pub async fn _put_entry(guild_id: i64, message_id: i64, entry: &Value) {
+    let mut cache = (_entries_cache()).await;
+    let mut key = _entry_key(guild_id, message_id);
+    cache[key] =
+        serde_json::to_value(&(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)))
+            .unwrap();
+    (_entry_store().set(
+        key,
+        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function _pop_entry: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/starboard.py:80:0)
+pub async fn _pop_entry(guild_id: i64, message_id: i64) -> Option<Value> {
+    let mut cache = (_entries_cache()).await;
+    let mut key = _entry_key(guild_id, message_id);
+    let mut entry = cache.pop(key, ());
+    if entry.is_some() {
+        (_entry_store().delete(key)).await;
+    }
+    Some(entry)
+}
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/starboard.py:89:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (threshold) escape into enclosing scope (core/support/server_assist/features/starboard.py:91:4)
+    let mut threshold = std::cmp::max(1, std::cmp::min(10, threshold));
+    let mut emoji = __get(&raw, "emoji");
+    if !(emoji.is_string()) || !(emoji.strip()) {
+        emoji = DEFAULT_EMOJI;
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
+                    {
+                        __get(&raw, "channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("emoji").to_string(),
+                (__xlate_slice_value(&emoji, None, Some(64 as i64), None)).clone(),
+            ),
+            (
+                ("threshold").to_string(),
+                serde_json::to_value(&(threshold)).unwrap(),
+            ),
+            (
+                ("allow_self").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "allow_self",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_reaction_count` has unannotated parameter(s): message (core/support/server_assist/features/starboard.py:108:0)
+pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -> i64 {
+    for reaction in {
+        let __v = (message
+            .get("reactions")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        if format!("{}", {
+            let _ = &reaction;
+            ""
+        }) == emoji
+        {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (total) escape into enclosing scope (core/support/server_assist/features/starboard.py:111:12)
+            if allow_self {
+                return total;
+            }
+            let mut author_id = {
+                let _ = &message
+                    .get("author")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap());
+                ()
+            };
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (users) escape into enclosing scope (core/support/server_assist/features/starboard.py:118:12)
+            return users
+                .into_iter()
+                .filter(|user| getattr(user, "id", ()) != author_id)
+                .count() as i64;
+        }
+    }
+    0
+}
 
-// UNIMPLEMENTED: function `_author_icon` has unannotated parameter(s): message (core/support/server_assist/features/starboard.py:126:0)
+pub fn _author_icon(message: &Value) -> Option<String> {
+    let mut author = message
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut avatar = {
+        let _ = &author;
+        ()
+    };
+    Some({
+        let _ = &avatar;
+        ()
+    })
+}
 
-// UNIMPLEMENTED: function `build_board_embed` has unannotated parameter(s): message (core/support/server_assist/features/starboard.py:132:0)
+pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateEmbed {
+    let mut content = {
+        let __v = (message
+            .get("content")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .trim()
+    .to_string();
+    if !(!(content).is_empty()) {
+        content = "*本文なし（添付ファイルのみ）*";
+    }
+    let mut embed = __XlateEmbed::new(
+        None,
+        Some(__xlate_slice_str(
+            &content,
+            None,
+            Some(MAX_DESCRIPTION as i64),
+            None,
+        )),
+        None,
+        Some(16777215),
+        None,
+    );
+    let mut author = message
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut name = {
+        let __v = ({
+            let _ = &author;
+            ()
+        })
+        .clone();
+        if __v {
+            __v
+        } else {
+            {
+                let _ = &author;
+                "メンバー"
+            }
+        }
+    };
+    let mut icon = _author_icon(message);
+    if (icon).is_some() {
+        embed.set_author(format!("{}", name), None, icon.clone());
+    } else {
+        embed.set_author(format!("{}", name), None, None);
+    }
+    let mut channel = message
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut jump_url = message
+        .get("jump_url")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut channel_name = channel_display_name(channel);
+    if jump_url {
+        embed.add_field(
+            "元メッセージ".to_string(),
+            format!("[#{} へ飛ぶ]({})", channel_name, jump_url),
+            false,
+        );
+    }
+    let mut attachments = {
+        let __v = (message
+            .get("attachments")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .iter()
+    .cloned()
+    .collect::<Vec<_>>();
+    let mut image = attachments
+        .iter()
+        .cloned()
+        .filter(|item| {
+            format!("{}", {
+                let _ = &item;
+                ""
+            })
+            .starts_with(&"image/")
+        })
+        .map(|item| item)
+        .iter()
+        .cloned()
+        .next()
+        .unwrap_or(());
+    if image.is_some() {
+        embed.set_image(
+            {
+                let _ = &image;
+                ""
+            }
+            .to_string(),
+        );
+    }
+    embed.set_footer(Some(format!("{} {}", emoji, count)), None);
+    let mut created_at = message
+        .get("created_at")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if created_at.is_some() {
+        embed.timestamp = created_at;
+    }
+    embed
+}
 
 // UNIMPLEMENTED: class StarboardEmojiSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/starboard.py:160:0)
 
@@ -2051,19 +2443,240 @@ impl StarboardSelfButton {
 
 // UNIMPLEMENTED: class StarboardSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/starboard.py:226:0)
 
-// UNIMPLEMENTED: function `_delete_board` has unannotated parameter(s): guild, entry (core/support/server_assist/features/starboard.py:257:0)
+pub async fn _delete_board(guild: &Value, entry: &Value) {
+    let mut channel = guild.get_channel(__get(&entry, "channel_id"));
+    let mut board_id = __get(&entry, "board_id");
+    if channel.is_none() || !(__truthy(&board_id)) {
+        return;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/starboard.py:262:4)
+}
 
-// UNIMPLEMENTED: function `_handle` has unannotated parameter(s): cog, payload (core/support/server_assist/features/starboard.py:269:0)
+pub async fn _handle(cog: &Value, payload: &Value) {
+    let mut guild = (getattr(cog.bot, "get_guild", |_id| ()))(
+        payload
+            .get("guild_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+    );
+    if guild.is_none() {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) || (current)
+        .get("channel_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+        .clone()
+        .is_none()
+    {
+        return;
+    }
+    if format!(
+        "{}",
+        payload
+            .get("emoji")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap())
+    ) != (current)
+        .get("emoji")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
+        .clone()
+    {
+        return;
+    }
+    if payload
+        .get("channel_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+        == (current)
+            .get("channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+            .clone()
+    {
+        return;
+    }
+    let mut source_channel = guild.get_channel(
+        payload
+            .get("channel_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+    );
+    if source_channel.is_none() {
+        source_channel = (getattr(cog.bot, "get_channel", |_id| ()))(
+            payload
+                .get("channel_id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()),
+        );
+    }
+    if source_channel.is_none() {
+        return;
+    }
+    let mut lock_key = format!(
+        "{}:{}",
+        guild.id,
+        payload
+            .get("message_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(0)).unwrap())
+    );
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/starboard.py:286:4)
+}
 
-// UNIMPLEMENTED: function `_handle_locked` has unannotated parameter(s): guild, payload, current, source_channel (core/support/server_assist/features/starboard.py:290:0)
+pub async fn _handle_locked(
+    guild: &Value,
+    payload: &Value,
+    current: &Value,
+    source_channel: &Value,
+) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/starboard.py:291:4)
+    if {
+        let _ = &getattr(message, "author", ());
+        false
+    } {
+        return;
+    }
+    if !(__truthy(
+        &(current)
+            .get("allow_self")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self")))
+            .clone(),
+    )) && {
+        let _ = &getattr(message, "author", ());
+        ()
+    } == payload
+        .get("user_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+    {
+        return;
+    }
+    let mut count = (_reaction_count(
+        message,
+        __str_of(
+            &(current)
+                .get("emoji")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
+                .clone(),
+        ),
+        (current)
+            .get("allow_self")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self")))
+            .clone(),
+    ))
+    .await;
+    let mut key_guild = guild.id;
+    let mut key_message = (payload.message_id as i64);
+    let mut entry = __get(
+        &(_entries_cache()).await,
+        _entry_key(key_guild, key_message),
+    );
+    if count
+        < (current)
+            .get("threshold")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "threshold")))
+            .clone()
+    {
+        if entry.is_some() {
+            (_delete_board(guild, entry)).await;
+            (_pop_entry(key_guild, key_message)).await;
+        }
+        return;
+    }
+    let mut board_channel = guild.get_channel(
+        (current)
+            .get("channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+            .clone(),
+    );
+    if board_channel.is_none() {
+        return;
+    }
+    let mut embed = build_board_embed(
+        message,
+        count,
+        __str_of(
+            &(current)
+                .get("emoji")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
+                .clone(),
+        ),
+    );
+    if entry.is_some() {
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/starboard.py:314:8)
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/starboard.py:325:4)
+    (_put_entry(
+        key_guild,
+        key_message,
+        &serde_json::Value::Object(
+            vec![
+                (
+                    ("board_id").to_string(),
+                    serde_json::to_value(&(getattr(board, "id", 0) as i64)).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    ((current)
+                        .get("channel_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                        .clone())
+                    .clone(),
+                ),
+                (
+                    ("count").to_string(),
+                    serde_json::to_value(&(count)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function `on_raw_reaction_add` has unannotated parameter(s): cog, payload (core/support/server_assist/features/starboard.py:337:0)
+pub async fn on_raw_reaction_add(cog: &Value, payload: &Value) {
+    (_handle(cog, payload)).await;
+}
 
-// UNIMPLEMENTED: function `on_raw_reaction_remove` has unannotated parameter(s): cog, payload (core/support/server_assist/features/starboard.py:341:0)
+pub async fn on_raw_reaction_remove(cog: &Value, payload: &Value) {
+    (_handle(cog, payload)).await;
+}
 
-// UNIMPLEMENTED: function `on_raw_message_delete` has unannotated parameter(s): cog, payload (core/support/server_assist/features/starboard.py:345:0)
+pub async fn on_raw_message_delete(cog: &Value, payload: &Value) {
+    let mut guild_id = payload
+        .get("guild_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut message_id = payload
+        .get("message_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild_id.is_none() || message_id.is_none() {
+        return;
+    }
+    let mut entry = __get(
+        &(_entries_cache()).await,
+        _entry_key(guild_id, (message_id as i64)),
+    );
+    if entry.is_none() {
+        return;
+    }
+    let mut guild = (getattr(cog.bot, "get_guild", |_id| ()))(guild_id);
+    if guild.is_some() {
+        (_delete_board(guild, entry)).await;
+    }
+    (_pop_entry(guild_id, (message_id as i64))).await;
+}
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/starboard.py:359:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> StarboardSettingsView {
+    StarboardSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

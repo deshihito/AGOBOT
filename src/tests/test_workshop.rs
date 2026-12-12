@@ -11,26 +11,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
     }
     a / b
-}
-fn __floordiv(a: i64, b: i64) -> i64 {
-    if b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
-    }
-    let q = a / b;
-    let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) {
-        q - 1
-    } else {
-        q
-    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -2151,6 +2141,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3462,63 +3511,313 @@ impl TierDefinitionTest {
         __errs
     }
     pub fn test_tiers_are_consistent(&mut self) {
-        for (tier_id, tier) in workshop.MACHINE_TIERS.iter() {
-            todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        for (tier_id, tier) in workshop.MACHINE_TIERS.as_object().unwrap().iter() {
             __xlate_assert_cmp(
-                __XlatePyVal::Int((__floordiv(tier["storage_hours"], tier["cycle_hours"])) as i128),
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("price")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                        .clone()),
+                ),
+                __XlatePyVal::Int((0) as i128),
+                "greater",
+                self.__base.long_message,
+                Some(format!("{}", tier_id)),
+            );
+            __xlate_assert_cmp(
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("cycle_hours")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))
+                        })
+                        .clone()),
+                ),
+                __XlatePyVal::Int((0) as i128),
+                "greater",
+                self.__base.long_message,
+                Some(format!("{}", tier_id)),
+            );
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
+            for (item_id, weight) in {
+                let __v = ((tier)
+                    .get("production")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production")))
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
+            }
+            __xlate_assert_in(
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("rare_item")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_item")))
+                        .clone()),
+                ),
+                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                self.__base.long_message,
+                Some(format!("{}", tier_id)),
+            );
+            __xlate_assert_cmp(
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("rare_rate")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+                        .clone()),
+                ),
+                __XlatePyVal::Float((0.0)),
+                "greater_equal",
+                self.__base.long_message,
+                Some(format!("{}", tier_id)),
+            );
+            __xlate_assert_cmp(
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("rare_rate")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+                        .clone()),
+                ),
+                __XlatePyVal::Float((1.0)),
+                "less",
+                self.__base.long_message,
+                Some(format!("{}", tier_id)),
+            );
+            __xlate_assert_cmp(
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("commission_slots")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "commission_slots"))
+                        })
+                        .clone()),
+                ),
                 __XlatePyVal::Int((1) as i128),
                 "greater_equal",
                 self.__base.long_message,
                 Some(format!("{}", tier_id)),
             );
-            for (item_id, weight) in tier["production"] {
-                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-                todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
-            }
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_cmp(
+                __xlate_py_from_json(
+                    &((tier)
+                        .get("lifespan_cycles")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))
+                        })
+                        .clone()),
+                ),
+                __XlatePyVal::Int((0) as i128),
+                "greater",
+                self.__base.long_message,
+                Some(format!("{}", tier_id)),
             );
-            todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
-            let mut span_days =
-                __truediv((tier["lifespan_cycles"] * tier["cycle_hours"] as f64), 24.0);
+            let mut span_days = __truediv(
+                ((tier)
+                    .get("lifespan_cycles")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))
+                    })
+                    .clone()
+                    * (tier)
+                        .get("cycle_hours")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))
+                        })
+                        .clone() as f64),
+                24.0,
+            );
             todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_rare_rates_match_spec(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((workshop.MACHINE_TIERS)
+                    .get("small")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+                    .clone())
+                .get("rare_rate")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+                .clone()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((workshop.MACHINE_TIERS)
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
+                    .clone())
+                .get("rare_rate")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+                .clone()),
+            ),
+            __XlatePyVal::Float((0.05)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((workshop.MACHINE_TIERS)
+                    .get("large")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
+                    .clone())
+                .get("rare_rate")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+                .clone()),
+            ),
+            __XlatePyVal::Float((0.12)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_from_json(
+                    &(((workshop.MACHINE_TIERS)
+                        .get("small")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+                        .clone())
+                    .get("cycle_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours")))
+                    .clone()),
+                ),
+                __xlate_py_from_json(
+                    &(((workshop.MACHINE_TIERS)
+                        .get("small")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+                        .clone())
+                    .get("storage_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours")))
+                    .clone()),
+                ),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((8) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_from_json(
+                    &(((workshop.MACHINE_TIERS)
+                        .get("auto")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
+                        .clone())
+                    .get("cycle_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours")))
+                    .clone()),
+                ),
+                __xlate_py_from_json(
+                    &(((workshop.MACHINE_TIERS)
+                        .get("auto")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
+                        .clone())
+                    .get("storage_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours")))
+                    .clone()),
+                ),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((6) as i128),
+                __XlatePyVal::Int((12) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_from_json(
+                    &(((workshop.MACHINE_TIERS)
+                        .get("large")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
+                        .clone())
+                    .get("cycle_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours")))
+                    .clone()),
+                ),
+                __xlate_py_from_json(
+                    &(((workshop.MACHINE_TIERS)
+                        .get("large")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
+                        .clone())
+                    .get("storage_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours")))
+                    .clone()),
+                ),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((8) as i128),
+                __XlatePyVal::Int((24) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((workshop.MACHINE_TIERS)
+                    .get("large")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "large")))
+                    .clone())
+                .get("commission_slots")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commission_slots")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_lifetime_value_exceeds_price(&mut self) {
-        for tier_id in workshop.MACHINE_TIERS {
-            let mut total =
-                crate::core::general::workshop::workshop::lifetime_expected_value(tier_id);
-            let mut price = workshop.MACHINE_TIERS[tier_id]["price"];
-            todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
+        for tier_id in {
+            let __v = (workshop.MACHINE_TIERS);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            let mut total = crate::core::general::workshop::workshop::lifetime_expected_value(
+                __str_of(&tier_id),
+            );
+            let mut price = ((workshop.MACHINE_TIERS)
+                .get((tier_id).as_str().unwrap_or(""))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id)))
+                .clone())
+            .get("price")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+            .clone();
+            __xlate_assert_cmp(
+                __XlatePyVal::Float((total)),
+                __xlate_py_from_json(&(price)),
+                "greater",
+                self.__base.long_message,
+                Some(__str_of(&tier_id)),
+            );
             let mut ratio = __truediv((price as f64), total);
             todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
@@ -3604,11 +3903,8 @@ impl ProductionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((result["items"].values().into_iter().sum::<i64>()) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3751,34 +4047,26 @@ impl StreakTest {
     }
     pub fn test_streak_bonus_caps_at_25_percent(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::workshop::streak_bonus_rate(
-                1,
-            )),
-            __XlatePyVal::Float(0.0),
+            __XlatePyVal::Float((crate::core::general::workshop::workshop::streak_bonus_rate(1))),
+            __XlatePyVal::Float((0.0)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::workshop::streak_bonus_rate(
-                2,
-            )),
-            __XlatePyVal::Float(0.05),
+            __XlatePyVal::Float((crate::core::general::workshop::workshop::streak_bonus_rate(2))),
+            __XlatePyVal::Float((0.05)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::workshop::streak_bonus_rate(
-                6,
-            )),
-            __XlatePyVal::Float(0.25),
+            __XlatePyVal::Float((crate::core::general::workshop::workshop::streak_bonus_rate(6))),
+            __XlatePyVal::Float((0.25)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::workshop::streak_bonus_rate(
-                30,
-            )),
-            __XlatePyVal::Float(0.25),
+            __XlatePyVal::Float((crate::core::general::workshop::workshop::streak_bonus_rate(30))),
+            __XlatePyVal::Float((0.25)),
             self.__base.long_message,
             None,
         );
@@ -4059,7 +4347,13 @@ impl DurabilityTest {
         let tmp = __td_16.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(7));
         store.add_machine("1", "small");
-        let mut lifespan = workshop.MACHINE_TIERS["small"]["lifespan_cycles"];
+        let mut lifespan = ((workshop.MACHINE_TIERS)
+            .get("small")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+            .clone())
+        .get("lifespan_cycles")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+        .clone();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4072,8 +4366,11 @@ impl DurabilityTest {
                 break;
             }
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((settled) as i128),
+            __xlate_py_from_json(&(lifespan)),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4097,9 +4394,24 @@ impl DurabilityTest {
         let tmp = __td_17.name();
         let mut store = _raw_store(
             tmp,
-            vec![
-                serde_json::json!({ "tier": "small", "anchor": __data_T0().isoformat(), "cycles_left": 1 }),
-            ],
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("tier").to_string(),
+                        serde_json::to_value(&("small")).unwrap(),
+                    ),
+                    (
+                        ("anchor").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                    (
+                        ("cycles_left").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
         );
         let mut machine = store.machines("1")[0 as usize];
         todo!(
@@ -4142,17 +4454,20 @@ impl DurabilityTest {
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
-        let mut lifespan = workshop.MACHINE_TIERS["small"]["lifespan_cycles"];
+        let mut lifespan = ((workshop.MACHINE_TIERS)
+            .get("small")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+            .clone())
+        .get("lifespan_cycles")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+        .clone();
         let mut remaining = store
             .machines("1")
             .into_iter()
             .map(|m| m["cycles_left"])
             .sum::<i64>();
-        __xlate_assert_eq(
-            __XlatePyVal::Int((remaining) as i128),
-            __XlatePyVal::Int((10 * lifespan - total_cycles) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __td_18.exit();
     }
@@ -4162,9 +4477,24 @@ impl DurabilityTest {
         let mut item_store = _item_store(tmp);
         let mut store = _raw_store(
             tmp,
-            vec![
-                serde_json::json!({ "tier": "small", "anchor": __data_T0().isoformat(), "cycles_left": 1 }),
-            ],
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("tier").to_string(),
+                        serde_json::to_value(&("small")).unwrap(),
+                    ),
+                    (
+                        ("anchor").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                    (
+                        ("cycles_left").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
         );
         store.claim_production("1");
         todo!(
@@ -4233,7 +4563,20 @@ impl MigrationTest {
         let tmp = __td_21.name();
         let mut store = _raw_store(
             tmp,
-            vec![serde_json::json!({ "tier": "auto", "anchor": __data_T0().isoformat() })],
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("tier").to_string(),
+                        serde_json::to_value(&("auto")).unwrap(),
+                    ),
+                    (
+                        ("anchor").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
         );
         let mut machines = store.machines("1");
         __xlate_assert_eq(
@@ -4260,8 +4603,42 @@ impl MigrationTest {
         let mut store = _raw_store(
             tmp,
             vec![
-                serde_json::json!({ "tier": "small", "anchor": __data_T0().isoformat(), "cycles_left": 0 }),
-                serde_json::json!({ "tier": "large", "anchor": __data_T0().isoformat(), "cycles_left": 9999 }),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("tier").to_string(),
+                            serde_json::to_value(&("small")).unwrap(),
+                        ),
+                        (
+                            ("anchor").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                        (
+                            ("cycles_left").to_string(),
+                            serde_json::to_value(&(0)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("tier").to_string(),
+                            serde_json::to_value(&("large")).unwrap(),
+                        ),
+                        (
+                            ("anchor").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                        (
+                            ("cycles_left").to_string(),
+                            serde_json::to_value(&(9999)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ],
         );
         let mut machines = store.machines("1");
@@ -4444,7 +4821,13 @@ impl BuyMachineFlowTest {
     pub fn test_buy_moves_coins_and_adds_machine(&mut self) {
         let __td_24 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_24.name();
-        let mut price = workshop.MACHINE_TIERS["small"]["price"];
+        let mut price = ((workshop.MACHINE_TIERS)
+            .get("small")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
+            .clone())
+        .get("price")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+        .clone();
         let (mut cog, mut wallet, mut ws_store) =
             self._cog(tmp, HashMap::from([("1".to_string(), price + 500)]));
         let mut message = __xlate_block_on(cog.execute_buy_machine(1, "small"));
@@ -4489,13 +4872,8 @@ impl BuyMachineFlowTest {
         ws_store.add_machine("1", "small");
         let mut message = cog.execute_claim(1);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (item_store.inventory("1").values().into_iter().sum::<i64>()) as i128,
-            ),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut empty = cog.execute_claim(1);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4544,13 +4922,14 @@ impl RegistryTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        for action_id in (
-            "general:machine_buy",
-            "general:workshop_claim",
-            "general:craft",
-        )
-            .into_iter()
-        {
+        for action_id in {
+            let __t = ((
+                "general:machine_buy",
+                "general:workshop_claim",
+                "general:craft",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut spec = registry.by_id(action_id);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

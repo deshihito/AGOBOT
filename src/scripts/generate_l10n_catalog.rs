@@ -2,6 +2,14 @@
 
 use std::path::PathBuf;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -300,7 +308,20 @@ pub fn main() {
                     }
                     let mut entry = values.setdefault(
                         value,
-                        serde_json::json!({ "text": value, "locations": vec![] }),
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("text").to_string(),
+                                    serde_json::to_value(&(value)).unwrap(),
+                                ),
+                                (
+                                    ("locations").to_string(),
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
                     );
                     let mut locations = entry["locations"];
                     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
@@ -315,14 +336,18 @@ pub fn main() {
         OUT.parent.mkdir();
         OUT.write_text(format!(
             "{}{}",
-            serde_json::to_string(&values.values().into_iter().collect::<Vec<_>>()).unwrap(),
+            serde_json::to_string(
+                &values
+                    .as_object()
+                    .unwrap()
+                    .values()
+                    .into_iter()
+                    .collect::<Vec<_>>()
+            )
+            .unwrap(),
             "\n"
         ));
-        println!(
-            "wrote {} source strings to {}",
-            ((values).len() as i64),
-            OUT
-        );
+        println!("wrote {} source strings to {}", __len(&values), OUT);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

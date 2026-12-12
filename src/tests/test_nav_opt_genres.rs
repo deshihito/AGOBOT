@@ -649,6 +649,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1925,24 +1984,40 @@ impl GenreAbsorptionTest {
     pub fn test_general_translation_absorbed_into_custom(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
         use crate::core::general::common::GENERAL_GENRES;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("translation").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
+                    .iter()
+                    .map(|__pyv_0| {
+                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
+                            let __pyt_1 = (&__pyv_0.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut values = GENERAL_ACTIONS
+        let mut values = (GENERAL_ACTIONS
             .iter()
             .find(|(__k, _)| *__k == "custom")
             .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
-            .chars()
-            .map(|__c| __c.to_string())
-            .filter_map(|__comp_item| {
-                let (_label, value) = __comp_item.clone();
-                Some(value)
-            })
-            .collect::<Vec<_>>();
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom"))))
+        .iter()
+        .cloned()
+        .filter_map(|__comp_item| {
+            let (_label, value) = __comp_item.clone();
+            Some(value)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut total = GENERAL_ACTIONS
             .iter()
@@ -1961,14 +2036,62 @@ impl GenreAbsorptionTest {
     pub fn test_support_single_action_genres_absorbed(&mut self) {
         use crate::core::support::common::SUPPORT_GENRES;
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:18:8)
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("language").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_3| {
+                        (__XlatePyVal::Str((&__pyv_3.0).to_string()), {
+                            let __pyt_4 = (&__pyv_3.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_4.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_4.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("event").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_5| {
+                        (__XlatePyVal::Str((&__pyv_5.0).to_string()), {
+                            let __pyt_6 = (&__pyv_5.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_6.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_6.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("assist").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_7| {
+                        (__XlatePyVal::Str((&__pyv_7.0).to_string()), {
+                            let __pyt_8 = (&__pyv_7.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_8.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_8.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut automation = SUPPORT_ACTIONS_BY_GENRE["automation"]
             .into_iter()
@@ -1995,8 +2118,24 @@ impl GenreAbsorptionTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("rta").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_9| {
+                        (__XlatePyVal::Str((&__pyv_9.0).to_string()), {
+                            let __pyt_10 = (&__pyv_9.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_10.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_10.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut total = SUPPORT_ACTIONS_BY_GENRE
@@ -2016,92 +2155,92 @@ impl GenreAbsorptionTest {
         use crate::core::support::common::SUPPORT_GENRE_ALIASES;
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                GENERAL_GENRE_ALIASES
+                (GENERAL_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "translation")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "translation")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "translation"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("custom".to_string()),
+            __XlatePyVal::Str(("custom").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                SUPPORT_GENRE_ALIASES
+                (SUPPORT_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "language")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "language")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "language"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("automation".to_string()),
+            __XlatePyVal::Str(("automation").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                SUPPORT_GENRE_ALIASES
+                (SUPPORT_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "event")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "event")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "event"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("moderation".to_string()),
+            __XlatePyVal::Str(("moderation").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                SUPPORT_GENRE_ALIASES
+                (SUPPORT_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "assist")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "assist")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "assist"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("automation".to_string()),
+            __XlatePyVal::Str(("automation").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                SUPPORT_GENRE_ALIASES
+                (SUPPORT_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "rta")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("boardnotify".to_string()),
+            __XlatePyVal::Str(("boardnotify").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                SUPPORT_GENRE_ALIASES
+                (SUPPORT_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "bumprta")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bumprta")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bumprta"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("boardnotify".to_string()),
+            __XlatePyVal::Str(("boardnotify").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                SUPPORT_GENRE_ALIASES
+                (SUPPORT_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "sokunuke")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sokunuke")))
-                    .to_string(),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sokunuke"))))
+                .to_string(),
             ),
-            __XlatePyVal::Str("boardnotify".to_string()),
+            __XlatePyVal::Str(("boardnotify").to_string()),
             self.__base.long_message,
             None,
         );

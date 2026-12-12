@@ -22,7 +22,7 @@
    "src": "core/general/user_names.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `resolve_display_names` has unannotated parameter(s): bot, user_ids, stored"
+   "reason": "function `resolve_display_names` has unannotated parameter(s): bot, user_ids"
   },
   {
    "src": "core/general/user_names.py:123:0",

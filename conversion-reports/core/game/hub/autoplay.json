@@ -2,9 +2,9 @@
  "source": "core/game/hub/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 33,
- "partial": 10,
+ "total": 280,
+ "full": 252,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/hub/autoplay.py:36:0",
@@ -13,34 +13,16 @@
    "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "core/game/hub/autoplay.py:55:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/game/hub/autoplay.py:60:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_label` has unannotated parameter(s): action"
-  },
-  {
    "src": "core/game/hub/autoplay.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_build_payload` has unannotated parameter(s): state, legal_actions"
+   "reason": "function `_build_payload` has unannotated parameter(s): state"
   },
   {
-   "src": "core/game/hub/autoplay.py:75:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_extract_answer` has unannotated parameter(s): data"
-  },
-  {
-   "src": "core/game/hub/autoplay.py:94:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_match` has unannotated parameter(s): answer, legal_actions"
+   "src": "core/game/hub/autoplay.py:87:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `iter` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hub/autoplay.py:113:0",
@@ -49,28 +31,34 @@
    "reason": "function `_ask_d1` has unannotated parameter(s): payload"
   },
   {
-   "src": "core/game/hub/autoplay.py:122:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fallback` has unannotated parameter(s): legal_actions, fallback"
+   "src": "core/game/hub/autoplay.py:123:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:125:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `fallback` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hub/autoplay.py:135:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `choose_action_detailed` has unannotated parameter(s): game, state, legal_actions, fallback"
+   "reason": "function `choose_action_detailed` has unannotated parameter(s): state"
   },
   {
    "src": "core/game/hub/autoplay.py:161:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `choose_action` has unannotated parameter(s): game, state, legal_actions, fallback"
+   "reason": "function `choose_action` has unannotated parameter(s): state"
   },
   {
    "src": "core/game/hub/autoplay.py:175:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `take_idle_turn` has unannotated parameter(s): channel, state, legal_actions, describe, fallback, game"
+   "reason": "function `take_idle_turn` has unannotated parameter(s): state, describe"
   }
  ],
  "partial_notes": [
@@ -121,6 +109,48 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `QUESTION_TYPE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:78:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:83:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:87:35",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:98:13",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:104:7",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:108:23",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:129:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 293,
- "full": 262,
+ "full": 265,
  "partial": 8,
  "unsupported": [
   {
@@ -125,24 +125,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_ctx` has unannotated parameter `messages`"
-  },
-  {
-   "src": "tests/test_ai_history.py:146:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `collect_history` has no rule"
-  },
-  {
-   "src": "tests/test_ai_history.py:149:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_history.py:153:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `collect_history` has no rule"
   }
  ],
  "partial_notes": [

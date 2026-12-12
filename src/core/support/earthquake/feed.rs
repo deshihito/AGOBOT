@@ -11,6 +11,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -105,6 +107,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -1060,7 +1154,83 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
 
 // UNIMPLEMENTED: function `prune_state` has unannotated parameter(s): state (core/support/earthquake/feed.py:281:0)
 
-// UNIMPLEMENTED: function `group_points` has unannotated parameter(s): points (core/support/earthquake/feed.py:301:0)
+pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<String>, i64)> {
+    let mut by_scale: HashMap<i64, Vec<QuakePoint>> = HashMap::new();
+    for point in points {
+        by_scale
+            .entry(point.scale)
+            .or_insert(vec![])
+            .clone()
+            .push(point);
+    }
+    if !(!(by_scale).is_empty()) {
+        return vec![];
+    }
+    let mut top_scale = (by_scale)
+        .keys()
+        .cloned()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| {
+            __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+        });
+    let mut groups: Vec<(i64, Vec<String>, i64)> = vec![];
+    for scale in {
+        let mut __v = by_scale.clone();
+        __v.sort();
+        if true {
+            __v.reverse();
+        }
+        __v
+    } {
+        let mut members = by_scale
+            .get(&scale)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale)))
+            .clone();
+        let mut names: Vec<String> = vec![];
+        let mut seen: HashSet<String> = std::collections::HashSet::new();
+        for point in members {
+            if point.is_area || scale == top_scale {
+                let mut name = {
+                    let __v = (point.addr).clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        point.pref
+                    }
+                };
+            } else {
+                let mut name = {
+                    let __v = (point.pref).clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        point.addr
+                    }
+                };
+            }
+            if name && !seen.contains(&name) {
+                {
+                    seen.insert(name);
+                };
+                names.push(name);
+            }
+        }
+        groups.push((
+            scale,
+            __xlate_slice_vec(&names, None, Some(max_names as i64), None),
+            ((names).len() as i64),
+        ));
+    }
+    groups
+}
 
 pub fn format_magnitude(magnitude: Option<f64>) -> String {
     if magnitude.is_none() {

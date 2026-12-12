@@ -2,9 +2,9 @@
  "source": "tests/test_ticket_upgrades.py",
  "from": "python",
  "to": "rust",
- "total": 257,
- "full": 211,
- "partial": 9,
+ "total": 295,
+ "full": 265,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_ticket_upgrades.py:6:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_ticket_upgrades.py:10:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): TicketCog, TicketPanelView, build_transcript, format_ticket_types, get_ticket_settings, parse_ticket_types"
+   "reason": "project import `cogs.support` has unresolved symbol(s): TicketCog, get_ticket_settings"
   },
   {
    "src": "tests/test_ticket_upgrades.py:25:4",
@@ -35,78 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_settings` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:35:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_ticket_types` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:37:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:47:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_ticket_types` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:48:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `format_ticket_types` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:51:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ticket_upgrades.py:61:8",
@@ -143,36 +71,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_message` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:84:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_transcript` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:95:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketPanelView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ticket_upgrades.py:97:8",
@@ -247,6 +145,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:36:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_ticket_upgrades.py:54:14",

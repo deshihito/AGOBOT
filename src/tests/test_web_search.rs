@@ -1323,6 +1323,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2604,11 +2663,27 @@ pub struct ChunkedContent {
 impl ChunkedContent {
     pub fn new(chunks: Value) -> Self {
         let mut __this = Self { _chunks: None };
-        __this._chunks = Some(serde_json::json!(chunks
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this._chunks = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (chunks);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub async fn read(&mut self, n: i64) -> Vec<u8> {
@@ -2632,11 +2707,27 @@ impl FakeSession {
             _responses: None,
             requested: Vec::new(),
         };
-        __this._responses = Some(serde_json::json!(responses
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this._responses = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (responses);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.requested = vec![];
         __this
     }
@@ -2703,13 +2794,14 @@ impl UrlValidationTest {
         }
     }
     pub fn test_allows_public_http_and_https_on_default_ports(&mut self) {
-        for url in (
-            "http://example.com/",
-            "https://example.com/",
-            "https://example.com:443/",
-        )
-            .into_iter()
-        {
+        for url in {
+            let __t = ((
+                "http://example.com/",
+                "https://example.com/",
+                "https://example.com:443/",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:96:12)
         }
     }
@@ -2830,7 +2922,10 @@ impl RedirectTest {
     }
     // UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)
     pub async fn test_redirect_to_private_is_rejected_before_second_request(&mut self) {
-        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new()]));
+        let mut session = FakeSession::new(
+            serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new())).unwrap()]))
+                .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:120:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((session.requested).len() as i64) as i128),
@@ -2840,23 +2935,28 @@ impl RedirectTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&session.requested, 0 as i64)
-                    .get(0 as usize)
+                &((__xlate_index(&session.requested, 0 as i64))
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("https://example.com/".to_string()),
+            __XlatePyVal::Str(("https://example.com/").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_public_relative_redirect_is_followed(&mut self) {
-        let mut session = FakeSession::new(serde_json::json!(vec![
-            FakeResponse::new(),
-            FakeResponse::new()
-        ]));
+        let mut session = FakeSession::new(
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(FakeResponse::new())).unwrap(),
+                    serde_json::to_value(&(FakeResponse::new())).unwrap(),
+                ]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:140:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2870,58 +2970,84 @@ impl RedirectTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&session.requested, 0 as i64)
-                    .get(0 as usize)
+                &((__xlate_index(&session.requested, 0 as i64))
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("https://example.com/".to_string()),
+            __XlatePyVal::Str(("https://example.com/").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&session.requested, 1 as i64)
-                    .get(0 as usize)
+                &((__xlate_index(&session.requested, 1 as i64))
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("https://example.com/next".to_string()),
+            __XlatePyVal::Str(("https://example.com/next").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_oversized_body_is_rejected(&mut self) {
-        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new(
-            200,
-            HashMap::from([("Content-Type".to_string(), "text/html")]),
-            "https://example.com/",
-            vec![120u8] * (crate::core::general::web_search::MAX_BODY_BYTES + 1),
-            (),
-            crate::core::general::web_search::MAX_BODY_BYTES + 1
-        )]));
+        let mut session = FakeSession::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &(FakeResponse::new(
+                        200,
+                        HashMap::from([("Content-Type".to_string(), "text/html")]),
+                        "https://example.com/",
+                        {
+                            let __seq = (vec![120u8]);
+                            let __n = (crate::core::general::web_search::MAX_BODY_BYTES + 1).max(0)
+                                as usize;
+                            __seq
+                                .iter()
+                                .cloned()
+                                .cycle()
+                                .take(__seq.len() * __n)
+                                .collect::<Vec<_>>()
+                        },
+                        (),
+                        crate::core::general::web_search::MAX_BODY_BYTES + 1,
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:158:8)
     }
     pub async fn test_partial_chunks_are_read_to_eof(&mut self) {
-        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new(
-            200,
-            HashMap::from([("Content-Type".to_string(), "text/html")]),
-            "https://example.com/",
-            Vec::<u8>::new(),
-            vec![
-                vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8],
-                vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8],
-                vec![
-                    60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8, 116u8, 109u8,
-                    108u8, 62u8
-                ]
-            ],
-            ()
-        )]));
+        let mut session = FakeSession::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &(FakeResponse::new(
+                        200,
+                        HashMap::from([("Content-Type".to_string(), "text/html")]),
+                        "https://example.com/",
+                        Vec::<u8>::new(),
+                        vec![
+                            vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8],
+                            vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8],
+                            vec![
+                                60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8,
+                                116u8, 109u8, 108u8, 62u8,
+                            ],
+                        ],
+                        (),
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:171:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2932,14 +3058,43 @@ impl RedirectTest {
     }
     pub async fn test_streaming_body_limit_is_enforced(&mut self) {
         let mut half = __floordiv(crate::core::general::web_search::MAX_BODY_BYTES, 2) + 1;
-        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new(
-            200,
-            HashMap::from([("Content-Type".to_string(), "text/html")]),
-            "https://example.com/",
-            Vec::<u8>::new(),
-            vec![vec![120u8] * half, vec![120u8] * half],
-            ()
-        )]));
+        let mut session = FakeSession::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &(FakeResponse::new(
+                        200,
+                        HashMap::from([("Content-Type".to_string(), "text/html")]),
+                        "https://example.com/",
+                        Vec::<u8>::new(),
+                        vec![
+                            {
+                                let __seq = (vec![120u8]);
+                                let __n = (half).max(0) as usize;
+                                __seq
+                                    .iter()
+                                    .cloned()
+                                    .cycle()
+                                    .take(__seq.len() * __n)
+                                    .collect::<Vec<_>>()
+                            },
+                            {
+                                let __seq = (vec![120u8]);
+                                let __n = (half).max(0) as usize;
+                                __seq
+                                    .iter()
+                                    .cloned()
+                                    .cycle()
+                                    .take(__seq.len() * __n)
+                                    .collect::<Vec<_>>()
+                            },
+                        ],
+                        (),
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:187:8)
     }
 }
@@ -3049,7 +3204,17 @@ impl PublicResolverTest {
     }
     pub async fn test_accepts_public_ip_from_actual_connector_resolution(&mut self) {
         let mut resolver = web_search.PublicResolver();
-        let mut records = vec![serde_json::json!({ "host": "93.184.216.34", "port": 80 })];
+        let mut records = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("host").to_string(),
+                    serde_json::to_value(&("93.184.216.34")).unwrap(),
+                ),
+                (("port").to_string(), serde_json::to_value(&(80)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         resolver._resolver = todo!("UNIMPLEMENTED: TestCase method `Resolver` is unsupported");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3109,13 +3274,13 @@ impl ResultUrlTest {
         let mut href = format!("{}{}", "https://www.bing.com/ck/a?u=", encoded);
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::web_search::_unwrap_result_url(
+                (crate::core::general::web_search::_unwrap_result_url(
                     href,
                     "https://www.bing.com/search?q=claude".to_string(),
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str(destination.to_string()),
+            __XlatePyVal::Str((destination).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3124,13 +3289,13 @@ impl ResultUrlTest {
         let mut href = "https://www.bing.com/ck/a?u=a1not-valid";
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::web_search::_unwrap_result_url(
+                (crate::core::general::web_search::_unwrap_result_url(
                     href.to_string(),
                     "https://www.bing.com/search?q=test".to_string(),
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str(href.to_string()),
+            __XlatePyVal::Str((href).to_string()),
             self.__base.long_message,
             None,
         );

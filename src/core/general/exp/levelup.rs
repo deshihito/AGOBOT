@@ -769,7 +769,7 @@ pub fn _levelup_pick_display_font() -> Option<String> {
 // UNIMPLEMENTED: function `_levelup_draw_tracked` has unannotated parameter(s): d, xy, text, font, fill (core/general/exp/levelup.py:178:0)
 
 pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
-    let mut out = vec![];
+    let mut out: Vec<String> = Vec::new();
     for ch in format!("{}", {
         let __v = (name).clone();
         if !__v.is_empty() {
@@ -858,7 +858,7 @@ pub fn render_levelup_card(
     fn px(v: f64) -> i64 {
         (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
     }
-    let mut pal = levelup_card.palette(theme);
+    let mut pal = crate::core::general::exp::levelup_card::palette(theme);
     let mut BG = (
         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         255,
@@ -1074,7 +1074,7 @@ pub fn render_levelup_card(
         } else {
             let mut label = "次のレベルまで";
         }
-        let mut pct_text = format!("{}%", todo!("UNIMPLEMENTED: f-string format spec `.0f` on a value whose type is not statically known is unsupported"));
+        let mut pct_text = format!("{}%", __xlate_pyformat_f64(prog * 100.0, ".0f"));
         let mut label_size = px(21.0);
         let mut lfont = _levelup_font(label_size);
         while label_size > px(14.0)
@@ -1097,7 +1097,7 @@ pub fn render_levelup_card(
             .collect::<Vec<_>>()
             + (255,);
         d.rounded_rectangle(vec![TX, bar_y0, right, bar_y1]);
-        if prog > 0 {
+        if prog > 0.0 {
             let mut fill_w = std::cmp::max(px(16.0), ((right - TX) * prog as i64));
             d.rounded_rectangle(vec![TX, bar_y0, TX + fill_w, bar_y1]);
         }

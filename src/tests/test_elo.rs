@@ -1,9 +1,5 @@
 //! ボード系 Elo（core/game/hub/elo.py）のテスト。
 
-use std::path::PathBuf;
-
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1118,6 +1114,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2427,121 +2482,7 @@ impl EloMathTest {
     }
 }
 
-pub struct EloStoreTest {
-    pub __base: __XlateTestCase,
-    pub tmp: __XlateTempDir,
-    pub store: Option<Value>,
-}
-impl EloStoreTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            tmp: __XlateTempDir::new(None, None, None, true, true),
-            store: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "tearDown" => __xlate_catch(|| {
-                            self.tearDown();
-                        }),
-                        "test_record_match_and_top" => __xlate_catch(|| {
-                            self.test_record_match_and_top();
-                        }),
-                        "test_games_and_guilds_are_separate" => __xlate_catch(|| {
-                            self.test_games_and_guilds_are_separate();
-                        }),
-                        "test_draw_counts" => __xlate_catch(|| {
-                            self.test_draw_counts();
-                        }),
-                        "test_unknown_game_ignored" => __xlate_catch(|| {
-                            self.test_unknown_game_ignored();
-                        }),
-                        "test_persistence" => __xlate_catch(|| {
-                            self.test_persistence();
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(
-            elo.EloStore(std::path::PathBuf::from(self.tmp.name()).join("elo.json"))
-        ));
-    }
-    pub fn tearDown(&mut self) {
-        self.tmp.cleanup();
-    }
-    pub fn test_record_match_and_top(&mut self) {
-        let mut result = self.store.record_match(100, "chess", 1, 2);
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        let mut rows = self.store.top(100, "chess");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_games_and_guilds_are_separate(&mut self) {
-        self.store.record_match(100, "chess", 1, 2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_draw_counts(&mut self) {
-        self.store.record_draw(100, "othello", 1, 2);
-        let mut rows = dict(
-            self.store
-                .top(100, "othello")
-                .into_iter()
-                .map(|r| (r[0 as usize], r)),
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_unknown_game_ignored(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_persistence(&mut self) {
-        self.store.record_match(100, "shogi", 5, 6);
-        let mut reloaded = elo.EloStore(std::path::PathBuf::from(self.tmp.name()).join("elo.json"));
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-    }
-}
+// UNIMPLEMENTED: class EloStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_elo.py:29:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2554,27 +2495,15 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_elo",
-                    &[
-                        (
-                            "EloMathTest",
-                            &[
-                                "test_draw_between_equals_is_zero",
-                                "test_draw_stronger_loses_points",
-                                "test_equal_ratings_change_by_half_k",
-                                "test_underdog_win_gains_more",
-                            ],
-                        ),
-                        (
-                            "EloStoreTest",
-                            &[
-                                "test_draw_counts",
-                                "test_games_and_guilds_are_separate",
-                                "test_persistence",
-                                "test_record_match_and_top",
-                                "test_unknown_game_ignored",
-                            ],
-                        ),
-                    ],
+                    &[(
+                        "EloMathTest",
+                        &[
+                            "test_draw_between_equals_is_zero",
+                            "test_draw_stronger_loses_points",
+                            "test_equal_ratings_change_by_half_k",
+                            "test_underdog_win_gains_more",
+                        ],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_elo");
                 }
@@ -2936,608 +2865,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_underdog_win_gains_more (tests.test_elo.EloMathTest.test_underdog_win_gains_more)", "tests.test_elo.EloMathTest.test_underdog_win_gains_more", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_elo",
-                "EloStoreTest",
-                "test_draw_counts",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_elo",
-                "EloStoreTest",
-                "test_games_and_guilds_are_separate",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_elo",
-                "EloStoreTest",
-                "test_persistence",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_elo",
-                "EloStoreTest",
-                "test_record_match_and_top",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_elo",
-                "EloStoreTest",
-                "test_unknown_game_ignored",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_elo",
-                        "EloStoreTest",
-                        "test_draw_counts",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test(
-                        "test_draw_counts (tests.test_elo.EloStoreTest.test_draw_counts)",
-                    );
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test(
-                            "test_draw_counts (tests.test_elo.EloStoreTest.test_draw_counts)",
-                            "tests.test_elo.EloStoreTest.test_draw_counts",
-                            "skip",
-                            "",
-                            &__ut_reason,
-                            &[],
-                            &[],
-                        );
-                    } else {
-                        let mut __ut_case = EloStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_elo.EloStoreTest.test_draw_counts".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_draw_counts();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test(
-                            "test_draw_counts (tests.test_elo.EloStoreTest.test_draw_counts)",
-                            "tests.test_elo.EloStoreTest.test_draw_counts",
-                            __ut_outcome,
-                            &__ut_body,
-                            &__ut_skip_reason,
-                            &__ut_sub,
-                            &__ut_extra,
-                        );
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_elo",
-                        "EloStoreTest",
-                        "test_games_and_guilds_are_separate",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_games_and_guilds_are_separate (tests.test_elo.EloStoreTest.test_games_and_guilds_are_separate)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_games_and_guilds_are_separate (tests.test_elo.EloStoreTest.test_games_and_guilds_are_separate)", "tests.test_elo.EloStoreTest.test_games_and_guilds_are_separate", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = EloStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_elo.EloStoreTest.test_games_and_guilds_are_separate"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_games_and_guilds_are_separate();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_games_and_guilds_are_separate (tests.test_elo.EloStoreTest.test_games_and_guilds_are_separate)", "tests.test_elo.EloStoreTest.test_games_and_guilds_are_separate", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_elo",
-                        "EloStoreTest",
-                        "test_persistence",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test(
-                        "test_persistence (tests.test_elo.EloStoreTest.test_persistence)",
-                    );
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test(
-                            "test_persistence (tests.test_elo.EloStoreTest.test_persistence)",
-                            "tests.test_elo.EloStoreTest.test_persistence",
-                            "skip",
-                            "",
-                            &__ut_reason,
-                            &[],
-                            &[],
-                        );
-                    } else {
-                        let mut __ut_case = EloStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_elo.EloStoreTest.test_persistence".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_persistence();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test(
-                            "test_persistence (tests.test_elo.EloStoreTest.test_persistence)",
-                            "tests.test_elo.EloStoreTest.test_persistence",
-                            __ut_outcome,
-                            &__ut_body,
-                            &__ut_skip_reason,
-                            &__ut_sub,
-                            &__ut_extra,
-                        );
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_elo",
-                        "EloStoreTest",
-                        "test_record_match_and_top",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_record_match_and_top (tests.test_elo.EloStoreTest.test_record_match_and_top)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_record_match_and_top (tests.test_elo.EloStoreTest.test_record_match_and_top)", "tests.test_elo.EloStoreTest.test_record_match_and_top", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = EloStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_elo.EloStoreTest.test_record_match_and_top".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_record_match_and_top();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_record_match_and_top (tests.test_elo.EloStoreTest.test_record_match_and_top)", "tests.test_elo.EloStoreTest.test_record_match_and_top", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_elo",
-                        "EloStoreTest",
-                        "test_unknown_game_ignored",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_unknown_game_ignored (tests.test_elo.EloStoreTest.test_unknown_game_ignored)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_unknown_game_ignored (tests.test_elo.EloStoreTest.test_unknown_game_ignored)", "tests.test_elo.EloStoreTest.test_unknown_game_ignored", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = EloStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_elo.EloStoreTest.test_unknown_game_ignored".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_unknown_game_ignored();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_unknown_game_ignored (tests.test_elo.EloStoreTest.test_unknown_game_ignored)", "tests.test_elo.EloStoreTest.test_unknown_game_ignored", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

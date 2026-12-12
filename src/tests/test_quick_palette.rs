@@ -719,6 +719,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1965,15 +2024,15 @@ pub fn registry() -> ActionRegistry {
 }
 
 pub fn fake_interaction(user_id: i64) -> __XlateNamespace {
-    let mut response = __XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-    let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-    __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(user_id))]))), ("guild_id".to_string(), serde_json::json!(111)), ("response".to_string(), serde_json::json!(response)), ("followup".to_string(), serde_json::json!(followup)), ("original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])
+    let mut response = __XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+    let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(111)).unwrap()), ("response".to_string(), serde_json::to_value(&(response)).unwrap()), ("followup".to_string(), serde_json::to_value(&(followup)).unwrap()), ("original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
 }
 
 pub fn fake_bot(cogs: HashMap<String, Value>) -> __XlateNamespace {
     __XlateNamespace::new(vec![(
         "get_cog".to_string(),
-        serde_json::json!(|name| cogs.get(&name).cloned()),
+        serde_json::to_value(&(|name| cogs.get(&name).cloned())).unwrap(),
     )])
 }
 
@@ -2038,7 +2097,7 @@ impl AutocompleteFilterTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(choices.into_iter().all(|c| (*c).value)),
+            __XlatePyVal::Bool((choices.into_iter().all(|c| (*c).value))),
             self.__base.long_message,
             None,
         );
@@ -2070,7 +2129,7 @@ impl AutocompleteFilterTest {
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(values.into_iter().all(|v| *v.startswith("support:"))),
+            __XlatePyVal::Bool((values.into_iter().all(|v| *v.startswith("support:")))),
             self.__base.long_message,
             None,
         );
@@ -2093,9 +2152,9 @@ impl AutocompleteFilterTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                specs
+                (specs
                     .into_iter()
-                    .all(|spec| (*spec).surfaces.contains(&"palette")),
+                    .all(|spec| (*spec).surfaces.contains(&"palette"))),
             ),
             self.__base.long_message,
             None,
@@ -2233,10 +2292,10 @@ impl DispatchDelegationTest {
         __errs
     }
     pub async fn test_general_delegates_to_dispatch_general(&mut self) {
-        let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([(
             "GeneralCog".to_string(),
-            serde_json::json!(general),
+            serde_json::to_value(&(general)).unwrap(),
         )]));
         let mut spec = registry().by_id("general:status");
         let mut result = (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
@@ -2250,17 +2309,27 @@ impl DispatchDelegationTest {
         );
     }
     pub async fn test_vc_delegates_with_filtered_params(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([(
             "VoiceHub".to_string(),
-            serde_json::json!(hub),
+            serde_json::to_value(&(hub)).unwrap(),
         )]));
         let mut spec = registry().by_id("vc:changer_status");
         (quick.dispatch_action(
             bot,
             fake_interaction(42),
             spec,
-            serde_json::json!({ "pitch": 3.0, "not_a_param": 1 }),
+            serde_json::Value::Object(
+                vec![
+                    (("pitch").to_string(), serde_json::to_value(&(3.0)).unwrap()),
+                    (
+                        ("not_a_param").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         hub.get_attr("dispatch_voice_action").assert_awaited_once();
@@ -2273,10 +2342,10 @@ impl DispatchDelegationTest {
         );
     }
     pub async fn test_support_delegates_to_dispatch(&mut self) {
-        let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([(
             "SupportCog".to_string(),
-            serde_json::json!(support),
+            serde_json::to_value(&(support)).unwrap(),
         )]));
         let mut spec = registry().by_id("support:muted");
         (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
@@ -2286,10 +2355,10 @@ impl DispatchDelegationTest {
         );
     }
     pub async fn test_game_delegates_with_bare_game_id(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([(
             "GameHub".to_string(),
-            serde_json::json!(hub),
+            serde_json::to_value(&(hub)).unwrap(),
         )]));
         let mut spec = registry().by_id("game:game:uno");
         (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
@@ -2483,7 +2552,7 @@ impl QuickCommandFlowTest {
         todo!("UNIMPLEMENTED: method `run_quick` has unannotated parameter `cog`")
     }
     pub async fn test_unknown_action_replies_error(&mut self) {
-        let mut cog = self.make_cog(serde_json::json!({}));
+        let mut cog = self.make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "general:no_such_action")).await;
         interaction
@@ -2493,14 +2562,14 @@ impl QuickCommandFlowTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_simple_action_dispatches_directly(&mut self) {
-        let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = self.make_cog(HashMap::from([("GeneralCog".to_string(), general)]));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "general:status")).await;
         general.get_attr("dispatch_general").assert_awaited_once();
     }
     pub async fn test_required_param_action_enters_completion_flow(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "vc:karaoke_start")).await;
@@ -2534,7 +2603,7 @@ impl QuickCommandFlowTest {
         );
     }
     pub async fn test_param_modal_submit_validates_and_dispatches(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut spec = registry().by_id("vc:karaoke_start");
         let mut missing = quick.missing_required_params(spec);
@@ -2549,7 +2618,7 @@ impl QuickCommandFlowTest {
         );
     }
     pub async fn test_autocomplete_callback_returns_choices(&mut self) {
-        let mut cog = self.make_cog(serde_json::json!({}));
+        let mut cog = self.make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut choices = (cog.quick_action_autocomplete(fake_interaction(42), "翻訳")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

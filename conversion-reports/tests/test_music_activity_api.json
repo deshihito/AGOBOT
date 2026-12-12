@@ -2,8 +2,8 @@
  "source": "tests/test_music_activity_api.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 207,
+ "total": 270,
+ "full": 210,
  "partial": 19,
  "unsupported": [
   {
@@ -215,12 +215,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:159:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_music_activity_api.py:161:8",

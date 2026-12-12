@@ -967,22 +967,33 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 };
                 let mut values = HashMap::from([("rating".to_string(), new_rating)]);
                 if won.is_some() {
-                    values["wins"] = serde_json::json!(
-                        (row || __truthy(&serde_json::json!({})).get("wins") || (0 != 0) as i64)
-                            + (if (won).is_some() { 1 } else { 0 })
-                    );
-                    values["losses"] = serde_json::json!(
-                        (row || __truthy(&serde_json::json!({})).get("losses") || (0 != 0) as i64)
-                            + (if (won).is_some() { 0 } else { 1 })
-                    );
-                    values["games_played"] = serde_json::json!(
-                        (row || __truthy(&serde_json::json!({})).get("games_played")
+                    values["wins"] = serde_json::to_value(
+                        &((row
+                            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
+                                .get("wins")
                             || (0 != 0) as i64)
-                            + 1
-                    );
+                            + (if (won).is_some() { 1 } else { 0 })),
+                    )
+                    .unwrap();
+                    values["losses"] = serde_json::to_value(
+                        &((row
+                            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
+                                .get("losses")
+                            || (0 != 0) as i64)
+                            + (if (won).is_some() { 0 } else { 1 })),
+                    )
+                    .unwrap();
+                    values["games_played"] = serde_json::to_value(
+                        &((row
+                            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
+                                .get("games_played")
+                            || (0 != 0) as i64)
+                            + 1),
+                    )
+                    .unwrap();
                 }
                 if row {
-                    values["updated_at"] = serde_json::json!("now()");
+                    values["updated_at"] = serde_json::to_value(&("now()")).unwrap();
                     db_api
                         .table(RATINGS_TABLE)
                         .update(values)

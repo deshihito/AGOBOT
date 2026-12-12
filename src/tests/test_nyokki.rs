@@ -1314,6 +1314,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2722,9 +2781,22 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Int((1) as i128),
+            __XlatePyVal::Set(
+                (s.escaped)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((s.target) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_collision_within_grace(&mut self) {
@@ -2734,15 +2806,27 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[1 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[2 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.round_over)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((s.finished)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_same_number_after_grace_is_wrong_number(&mut self) {
@@ -2753,33 +2837,61 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[2 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Int((2) as i128),
+            __XlatePyVal::Set(
+                (s.round_out)
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[3 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.round_over)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_wrong_number_out_and_round_continues(&mut self) {
         let mut s = make_session((1, 2, 3), (), 1, 0.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[1 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((s.round_over)),
+            self.__base.long_message,
+            None,
         );
         s.declare(2, 1, 0.5);
         let mut events = s.tick(0.5 + GRACE_SECONDS);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[3 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_last_one_out_two_players(&mut self) {
@@ -2789,10 +2901,17 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[2 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.round_over)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_window_extends_once_then_forced_end(&mut self) {
         let mut s = make_session((1, 2, 3), (), 1, 0.0);
@@ -2807,7 +2926,7 @@ impl SessionResolutionTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(s.outs.values().into_iter().all(|v| *v == 0)),
+            __XlatePyVal::Bool((s.outs.values().into_iter().all(|v| *v == 0))),
             self.__base.long_message,
             None,
         );
@@ -2849,8 +2968,11 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[1 as usize])),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_wrong_during_grace_then_escape_and_last_one(&mut self) {
@@ -2860,16 +2982,34 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(s.pending) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         events = s.tick(GRACE_SECONDS);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[2 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(s.outs[3 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2927,7 +3067,11 @@ impl MatchOutcomeTest {
         let mut s = make_session((1, 2, 3), (), 1, 0.0);
         s.declare(1, 1, 0.0);
         s.declare(2, 1, 0.5);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.round_over)),
+            self.__base.long_message,
+            None,
+        );
         s.start_round(100.0);
         s.declare(1, 1, 100.0);
         s.declare(2, 1, 100.5);
@@ -2936,20 +3080,40 @@ impl MatchOutcomeTest {
         s.declare(2, 1, 200.5);
         let mut events = s.tick(200.5 + GRACE_SECONDS);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Int((1) as i128),
+            __XlatePyVal::Set(
+                (s.eliminated)
+                    .iter()
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((s.finished)),
+            self.__base.long_message,
+            None,
         );
         s.start_round(300.0);
         events = s.declare(2, 5, 300.0);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.finished)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(s.champions) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![__XlatePyVal::Int((3) as i128)]),
+            self.__base.long_message,
+            None,
         );
+        __xlate_assert_false(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
     }
     pub fn test_draw_when_all_reach_three_together(&mut self) {
         let mut s = make_session((1, 2), (), 1, 0.0);
@@ -2957,17 +3121,42 @@ impl MatchOutcomeTest {
         s.declare(2, 1, 0.5);
         s.start_round(100.0);
         s.declare(1, 9, 100.0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(s.outs) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         s.start_round(200.0);
         s.declare(1, 1, 200.0);
         let mut events = s.declare(2, 1, 200.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
+        __xlate_assert_eq(
+            match &(s.champions) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn _silent_round<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -2981,25 +3170,50 @@ impl MatchOutcomeTest {
         for r in 2..MAX_ROUNDS + 1 {
             self._silent_round(s, (r as f64) * 100.0);
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.finished)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((s.round_no) as i128),
+            __XlatePyVal::Int((MAX_ROUNDS) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(s.champions) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
+        __xlate_assert_false(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
     }
     pub fn test_round_limit_joint_champions(&mut self) {
         let mut s = make_session((1, 2, 3), (), 1, 0.0);
         for r in 2..MAX_ROUNDS + 1 {
             self._silent_round(s, (r as f64) * 100.0);
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(match &(s.champions) {
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                None => __XlatePyVal::Null,
+            }),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3049,10 +3263,10 @@ impl CpuTest {
         let mut due = s.due_cpu(1000.0);
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                due.into_iter()
+                (due.into_iter()
                     .copied()
                     .collect::<std::collections::HashSet<_>>()
-                    <= std::collections::HashSet::from([2, 3]),
+                    <= std::collections::HashSet::from([2, 3])),
             ),
             self.__base.long_message,
             None,
@@ -3078,7 +3292,11 @@ impl CpuTest {
     }
     pub fn test_cpu_only_match_completes(&mut self) {
         let mut s = NyokkiSession::new(
-            vec![1, 2, 3],
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
             std::collections::HashSet::from([1, 2, 3]),
             __XlateRandom::new_seeded(3),
         );
@@ -3099,7 +3317,7 @@ impl CpuTest {
             t += 0.5;
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(s.finished),
+            __XlatePyVal::Bool((s.finished)),
             self.__base.long_message,
             None,
         );
@@ -3112,8 +3330,8 @@ impl CpuTest {
         );
         if !(s.draw) {
             __xlate_assert_true(
-                match &s.champions {
-                    Some(__pyv_1) => __xlate_py_from_json(__pyv_1),
+                match &(s.champions) {
+                    Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -3121,11 +3339,11 @@ impl CpuTest {
             );
             __xlate_assert_true(
                 __XlatePyVal::Bool(
-                    s.champions
+                    (s.champions
                         .into_iter()
                         .copied()
                         .collect::<std::collections::HashSet<_>>()
-                        <= std::collections::HashSet::from([1, 2, 3]),
+                        <= std::collections::HashSet::from([1, 2, 3])),
                 ),
                 self.__base.long_message,
                 None,
@@ -3155,7 +3373,7 @@ pub struct CogMessageTest {
     pub guild: FakeGuild,
     pub channel: FakeChannel,
     pub other_channel: FakeChannel,
-    pub members: Option<Value>,
+    pub members: HashMap<i64, FakeMember>,
     pub cog: Option<Value>,
     pub clock: Vec<f64>,
     pub session: Option<Value>,
@@ -3176,7 +3394,7 @@ impl CogMessageTest {
                 serde_json::Value::Null,
                 String::new(),
             ),
-            members: None,
+            members: std::collections::HashMap::new(),
             cog: None,
             clock: Vec::new(),
             session: None,
@@ -3328,17 +3546,27 @@ impl CogMessageTest {
         self.guild = FakeGuild::new(1);
         self.channel = FakeChannel::new(400, self.guild, "game".to_string());
         self.other_channel = FakeChannel::new(401, self.guild, "game".to_string());
-        self.members = Some(serde_json::json!((1, 2, 3)
-            .into_iter()
-            .map(|uid| (uid, FakeMember::new(uid, self.guild, ())))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.cog = Some(serde_json::json!(Nyokki(__XlateNamespace::new(vec![]))));
+        self.members = {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|uid| (uid, FakeMember::new(uid, self.guild, ())))
+        .collect::<std::collections::HashMap<_, _>>();
+        self.cog = Some(serde_json::to_value(&(Nyokki(__XlateNamespace::new(vec![])))).unwrap());
         self.clock = vec![0.0];
         self.cog._now = || __xlate_index(&self.clock, 0 as i64);
-        let mut session = NyokkiSession::new(vec![1, 2, 3], (), __XlateRandom::new_seeded(1));
+        let mut session = NyokkiSession::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
+            (),
+            __XlateRandom::new_seeded(1),
+        );
         session.start_round(0.0);
-        self.session = Some(serde_json::json!(session));
-        self.r#match = Some(serde_json::json!(_Match(self.channel, session)));
+        self.session = Some(serde_json::to_value(&(session)).unwrap());
+        self.r#match = Some(serde_json::to_value(&(_Match(self.channel, session))).unwrap());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_nyokki.py:319:8)
     }
     pub async fn say<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
@@ -3346,15 +3574,31 @@ impl CogMessageTest {
     }
     pub async fn test_first_declaration_reacts_sprout(&mut self) {
         let mut message = (self.say(1, "1ニョッキ！", ())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message.reactions)
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string())]),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_chat_text_is_not_a_declaration(&mut self) {
         let mut message = (self.say(1, "1ニョッキ！って言えばいいの？", ())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message.reactions)
+                    .iter()
+                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -3364,9 +3608,9 @@ impl CogMessageTest {
         let mut outsider = FakeMember::new(99, self.guild, ());
         let mut message = ReactableMessage::new(
             vec![
-                serde_json::json!(outsider),
-                serde_json::json!(self.channel),
-                serde_json::json!("1ニョッキ！"),
+                serde_json::to_value(&(outsider)).unwrap(),
+                serde_json::to_value(&(self.channel)).unwrap(),
+                serde_json::to_value(&("1ニョッキ！")).unwrap(),
             ],
             HashMap::new(),
         );
@@ -3375,8 +3619,16 @@ impl CogMessageTest {
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
         message = (self.say(1, "1ニョッキ！", self.other_channel)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message.reactions)
+                    .iter()
+                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -3387,9 +3639,9 @@ impl CogMessageTest {
         bot_member.bot = true;
         let mut message = ReactableMessage::new(
             vec![
-                serde_json::json!(bot_member),
-                serde_json::json!(self.channel),
-                serde_json::json!("1ニョッキ！"),
+                serde_json::to_value(&(bot_member)).unwrap(),
+                serde_json::to_value(&(self.channel)).unwrap(),
+                serde_json::to_value(&("1ニョッキ！")).unwrap(),
             ],
             HashMap::new(),
         );
@@ -3401,19 +3653,39 @@ impl CogMessageTest {
     pub async fn test_collision_reactions_and_announcement(&mut self) {
         let mut first = (self.say(1, "1ニョッキ！", ())).await;
         let mut second = (self.say(2, "1ニョッキ！", ())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (first.reactions)
+                    .iter()
+                    .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("🌱").to_string()),
+                __XlatePyVal::Str(("💥").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (second.reactions)
+                    .iter()
+                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                self.channel
+                (self
+                    .channel
                     .texts()
                     .into_iter()
-                    .any(|t| *t.contains(&"カブり")),
+                    .any(|t| *t.contains(&"カブり"))),
             ),
             self.__base.long_message,
             None,
@@ -3423,8 +3695,16 @@ impl CogMessageTest {
         (self.say(1, "1ニョッキ！", ())).await;
         self.clock[0 as usize] = GRACE_SECONDS + 0.5;
         let mut message = (self.say(2, "1ニョッキ！", ())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message.reactions)
+                    .iter()
+                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3515,7 +3795,11 @@ impl CogMatchFlowTest {
         cog._now = clock.now;
         cog._sleep = clock.sleep;
         let mut session = NyokkiSession::new(
-            vec![1, -1001, -1002],
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(-1001)).unwrap(),
+                serde_json::to_value(&(-1002)).unwrap(),
+            ],
             std::collections::HashSet::from([-1001, -1002]),
             __XlateRandom::new_seeded(7),
         );
@@ -3524,22 +3808,22 @@ impl CogMatchFlowTest {
         (cog._run_match(r#match)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(session.finished),
+            __XlatePyVal::Bool((session.finished)),
             self.__base.long_message,
             None,
         );
         let mut texts = channel.texts();
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"最終結果"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"最終結果")))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                channel
+                (channel
                     .sent
                     .iter()
-                    .any(|m| (*m).content || !("").is_empty().contains(&"ニョッキ！")),
+                    .any(|m| (*m).content || !("").is_empty().contains(&"ニョッキ！"))),
             ),
             self.__base.long_message,
             None,
@@ -3579,10 +3863,10 @@ impl CogMatchFlowTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                channel
+                (channel
                     .texts()
                     .into_iter()
-                    .any(|t| *t.contains(&"最終結果")),
+                    .any(|t| *t.contains(&"最終結果"))),
             ),
             self.__base.long_message,
             None,

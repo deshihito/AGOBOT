@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autorole.py",
  "from": "python",
  "to": "rust",
- "total": 45,
- "full": 27,
- "partial": 2,
+ "total": 219,
+ "full": 196,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autorole.py:7:0",
@@ -13,52 +13,34 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/autorole.py:11:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView"
-  },
-  {
    "src": "core/support/server_assist/features/autorole.py:12:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:28:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/autorole.py:45:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:43:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_is_default` has unannotated parameter(s): role"
+   "src": "core/support/server_assist/features/autorole.py:45:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `marker` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:48:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_assignable_roles` has unannotated parameter(s): guild"
+   "src": "core/support/server_assist/features/autorole.py:56:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:65:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_resolve_roles` has unannotated parameter(s): guild"
-  },
-  {
-   "src": "core/support/server_assist/features/autorole.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_roles` has unannotated parameter(s): guild, member"
+   "src": "core/support/server_assist/features/autorole.py:74:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:91:0",
@@ -89,18 +71,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/autorole.py:222:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_member_join` has unannotated parameter(s): cog, member"
-  },
-  {
-   "src": "core/support/server_assist/features/autorole.py:234:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -115,6 +85,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/autorole.py:33:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autorole.py:52:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autorole.py:66:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/server_assist/features/autorole.py:67:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

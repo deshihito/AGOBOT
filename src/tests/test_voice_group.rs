@@ -1145,6 +1145,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2554,33 +2613,44 @@ impl Base {
     pub async fn asyncSetUp(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_group.py:56:8)
         self.bot.db_api = FakeDBAPI::new();
-        self.w = Some(serde_json::json!(make_world()));
-        self.opus = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self.w = Some(serde_json::to_value(&(make_world())).unwrap());
+        self.opus = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.opus.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.music = Some(serde_json::json!(sio_music.VoiceCog(self.bot)));
-        self.rec = Some(serde_json::json!(sio_rec.RecordingCog(self.bot)));
-        self.stt = Some(serde_json::json!(
-            sio_transcription.TranscriptionCog(self.bot)
-        ));
-        self.karaoke = Some(serde_json::json!(sio_karaoke.KaraokeCog(self.bot)));
-        self.changer = Some(serde_json::json!(sio_voicechanger.VoiceChangerCog(self.bot)));
-        self.saito = Some(serde_json::json!(sio_saito.SaitoRelay(self.bot)));
-        self.gvc = Some(serde_json::json!(sio_globalVC.GlobalVCCog(self.bot)));
-        let mut cogs = (
-            self.music,
-            self.rec,
-            self.stt,
-            self.karaoke,
-            self.changer,
-            self.saito,
-            self.gvc,
-        )
+        self.music = Some(serde_json::to_value(&(sio_music.VoiceCog(self.bot))).unwrap());
+        self.rec = Some(serde_json::to_value(&(sio_rec.RecordingCog(self.bot))).unwrap());
+        self.stt =
+            Some(serde_json::to_value(&(sio_transcription.TranscriptionCog(self.bot))).unwrap());
+        self.karaoke = Some(serde_json::to_value(&(sio_karaoke.KaraokeCog(self.bot))).unwrap());
+        self.changer =
+            Some(serde_json::to_value(&(sio_voicechanger.VoiceChangerCog(self.bot))).unwrap());
+        self.saito = Some(serde_json::to_value(&(sio_saito.SaitoRelay(self.bot))).unwrap());
+        self.gvc = Some(serde_json::to_value(&(sio_globalVC.GlobalVCCog(self.bot))).unwrap());
+        let mut cogs = {
+            let __t = ((
+                self.music,
+                self.rec,
+                self.stt,
+                self.karaoke,
+                self.changer,
+                self.saito,
+                self.gvc,
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+            ]
             .into_iter()
-            .map(|c| (r#type(c).__name__, c))
-            .collect::<std::collections::HashMap<_, _>>();
+        }
+        .map(|c| (r#type(c).__name__, c))
+        .collect::<std::collections::HashMap<_, _>>();
         self.bot.get_cog = cogs.get;
-        self.hub = Some(serde_json::json!(sio_voice.VoiceHub(self.bot)));
+        self.hub = Some(serde_json::to_value(&(sio_voice.VoiceHub(self.bot))).unwrap());
     }
     pub async fn asyncTearDown(&mut self) {
         (self.manager.close()).await;

@@ -100,15 +100,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -662,6 +653,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2047,238 +2097,357 @@ impl GenreDescriptionPolicyTest {
     pub fn test_general_genres(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "money")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "money"))),
-                    1 as i64,
-                )
-                .to_string(),
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "money")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "money"))))
+                .1)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "rta")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta"))),
-                    1 as i64,
-                )
-                .to_string(),
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "rta")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta"))))
+                .1)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "custom")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom"))),
-                    1 as i64,
-                )
-                .to_string(),
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "custom")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom"))))
+                .1)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "exp")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "exp"))),
-                    1 as i64,
-                )
-                .to_string(),
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("translation").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
+                    .iter()
+                    .map(|__pyv_0| {
+                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
+                            let __pyt_1 = (&__pyv_0.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
             ),
-            __XlatePyVal::Str("チャット・VC・generalのEXPとレベル".to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "survival")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "survival"))),
-                    1 as i64,
-                )
-                .to_string(),
-            ),
-            __XlatePyVal::Str("メンバーの安否・不在の検知".to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "zeta")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "zeta"))),
-                    1 as i64,
-                )
-                .to_string(),
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "exp")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "exp"))))
+                .1)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("ロールプレイ会話".to_string()),
-            self.__base.long_message,
-            None,
-        );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "make_image")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("{:?}", "make_image"))
-                        }),
-                    0 as i64,
-                )
-                .to_string(),
-            ),
-            __XlatePyVal::Str("画像作成".to_string()),
+            __XlatePyVal::Str(("チャット・VC・generalのEXPとレベル").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &GENERAL_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "make_image")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("{:?}", "make_image"))
-                        }),
-                    1 as i64,
-                )
-                .to_string(),
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "survival")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "survival"))))
+                .1)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(("メンバーの安否・不在の検知").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "zeta")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "zeta"))))
+                .1)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ロールプレイ会話").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("miq").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
+                    .iter()
+                    .map(|__pyv_2| {
+                        (__XlatePyVal::Str((&__pyv_2.0).to_string()), {
+                            let __pyt_3 = (&__pyv_2.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("meme").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
+                    .iter()
+                    .map(|__pyv_4| {
+                        (__XlatePyVal::Str((&__pyv_4.0).to_string()), {
+                            let __pyt_5 = (&__pyv_4.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_5.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "make_image")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
+                .0)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("画像作成").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "make_image")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
+                .1)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_support_genres(&mut self) {
-        for genre in (
-            "moderation",
-            "roles",
-            "logs",
-            "automation",
-            "notices",
-            "boardnotify",
-        )
+        for genre in {
+            let __t = ((
+                "moderation",
+                "roles",
+                "logs",
+                "automation",
+                "notices",
+                "boardnotify",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
             .into_iter()
-        {
+        } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    __xlate_str_index(
-                        &SUPPORT_GENRES
-                            .iter()
-                            .find(|(__k, _)| *__k == genre)
-                            .map(|(_, __v)| *__v)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))),
-                        1 as i64,
-                    )
-                    .to_string(),
+                    ((SUPPORT_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == genre)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))))
+                    .1)
+                        .to_string(),
                 ),
-                __XlatePyVal::Str("".to_string()),
+                __XlatePyVal::Str(("").to_string()),
                 self.__base.long_message,
                 Some(format!("{}", genre)),
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("language").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_6| {
+                        (__XlatePyVal::Str((&__pyv_6.0).to_string()), {
+                            let __pyt_7 = (&__pyv_6.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("event").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_8| {
+                        (__XlatePyVal::Str((&__pyv_8.0).to_string()), {
+                            let __pyt_9 = (&__pyv_8.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_9.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("rta").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_10| {
+                        (__XlatePyVal::Str((&__pyv_10.0).to_string()), {
+                            let __pyt_11 = (&__pyv_10.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_11.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_11.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("assist").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_12| {
+                        (__XlatePyVal::Str((&__pyv_12.0).to_string()), {
+                            let __pyt_13 = (&__pyv_12.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_13.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_13.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_voice_genres(&mut self) {
-        for genre in ("connection", "music", "studio", "trigger", "gvc_rooms").into_iter() {
+        for genre in {
+            let __t = (("connection", "music", "studio", "trigger", "gvc_rooms"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    __xlate_str_index(
-                        &VOICE_GENRES
-                            .iter()
-                            .find(|(__k, _)| *__k == genre)
-                            .map(|(_, __v)| *__v)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))),
-                        1 as i64,
-                    )
-                    .to_string(),
+                    ((VOICE_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == genre)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))))
+                    .1)
+                        .to_string(),
                 ),
-                __XlatePyVal::Str("".to_string()),
+                __XlatePyVal::Str(("").to_string()),
                 self.__base.long_message,
                 Some(format!("{}", genre)),
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                __xlate_str_index(
-                    &VOICE_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "tts")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "tts"))),
-                    1 as i64,
-                )
-                .to_string(),
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("community").to_string()),
+            __XlatePyVal::Dict(
+                VOICE_GENRES
+                    .iter()
+                    .map(|__pyv_14| {
+                        (__XlatePyVal::Str((&__pyv_14.0).to_string()), {
+                            let __pyt_15 = (&__pyv_14.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_15.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_15.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
             ),
-            __XlatePyVal::Str("VOICEVOXによるテキスト読み上げ".to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &VOICE_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "effects")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "effects"))),
-                    1 as i64,
-                )
-                .to_string(),
+                ((VOICE_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "tts")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "tts"))))
+                .1)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("ボイスチェンジャー".to_string()),
+            __XlatePyVal::Str(("VOICEVOXによるテキスト読み上げ").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((VOICE_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "effects")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "effects"))))
+                .1)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ボイスチェンジャー").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2295,8 +2464,12 @@ impl GenreDescriptionPolicyTest {
                     continue;
                 }
                 let mut labels = actions_by_genre
-                    .get(genre, vec![])
-                    .into_iter()
+                    .iter()
+                    .find(|(__k, _)| *__k == genre)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or(vec![])
+                    .chars()
+                    .map(|__c| __c.to_string())
                     .filter_map(|__comp_item| {
                         let (label, _value) = __comp_item.clone();
                         Some(label)

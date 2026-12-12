@@ -13,6 +13,33 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1124,6 +1151,271 @@ impl __XlateLogger {
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
     }
+}
+fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
+    let __neg = __int_part.starts_with('-');
+    let __digits = if __neg { &__int_part[1..] } else { __int_part };
+    let mut __out = String::new();
+    if __neg {
+        __out.push('-');
+    }
+    for (__i, __c) in __digits.chars().enumerate() {
+        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
+            __out.push(__sep);
+        }
+        __out.push(__c);
+    }
+    __out
+}
+struct __XlateSpec {
+    fill: char,
+    align: Option<char>,
+    sign: Option<char>,
+    zero: bool,
+    width: usize,
+    grouping: Option<char>,
+    precision: Option<usize>,
+    ty: Option<char>,
+}
+fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
+    let __chars: Vec<char> = __spec.chars().collect();
+    let mut __i = 0usize;
+    let mut __fill = ' ';
+    let mut __align = None;
+    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
+        __fill = __chars[0];
+        __align = Some(__chars[1]);
+        __i = 2;
+    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
+        __align = Some(__chars[0]);
+        __i = 1;
+    }
+    let mut __sign = None;
+    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
+        __sign = Some(__chars[__i]);
+        __i += 1;
+    }
+    if __i < __chars.len() && __chars[__i] == '#' {
+        __i += 1;
+    }
+    let mut __zero = false;
+    if __i < __chars.len() && __chars[__i] == '0' {
+        __zero = true;
+        __i += 1;
+    }
+    let mut __width = 0usize;
+    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
+        __i += 1;
+    }
+    let mut __grouping = None;
+    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
+        __grouping = Some(__chars[__i]);
+        __i += 1;
+    }
+    let mut __precision = None;
+    if __i < __chars.len() && __chars[__i] == '.' {
+        __i += 1;
+        let mut __p = 0usize;
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
+            __i += 1;
+        }
+        __precision = Some(__p);
+    }
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
+    __XlateSpec {
+        fill: __fill,
+        align: __align,
+        sign: __sign,
+        zero: __zero,
+        width: __width,
+        grouping: __grouping,
+        precision: __precision,
+        ty: __ty,
+    }
+}
+fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
+    let __len = __body.chars().count();
+    if __sp.width <= __len {
+        return __body;
+    }
+    let __pad = __sp.width - __len;
+    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
+    if __sp.zero && __sp.align.is_none() && __numeric {
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
+        return format!(
+            "{}{}{}",
+            &__body[..__sign_len],
+            "0".repeat(__pad),
+            &__body[__sign_len..]
+        );
+    }
+    match __align {
+        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
+        '^' => {
+            let __left = __pad / 2;
+            format!(
+                "{}{}{}",
+                __sp.fill.to_string().repeat(__left),
+                __body,
+                __sp.fill.to_string().repeat(__pad - __left)
+            )
+        }
+        '=' if __numeric => {
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
+            format!(
+                "{}{}{}",
+                &__body[..__sign_len],
+                __sp.fill.to_string().repeat(__pad),
+                &__body[__sign_len..]
+            )
+        }
+        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
+    }
+}
+fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
+    if __neg {
+        format!("-{}", __body)
+    } else {
+        match __sp.sign {
+            Some('+') => format!("+{}", __body),
+            Some(' ') => format!(" {}", __body),
+            _ => __body,
+        }
+    }
+}
+fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
+    if let Some(__sep) = __sp.grouping {
+        let (__int, __rest) = match __body.find('.') {
+            Some(__p) => (&__body[..__p], &__body[__p..]),
+            None => (__body, ""),
+        };
+        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
+    } else {
+        __body.to_string()
+    }
+}
+fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('g');
+    if __v.is_nan() {
+        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    if __v.is_infinite() {
+        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    let __neg = __v.is_sign_negative();
+    let __a = __v.abs();
+    let __body = match __ty {
+        'f' | 'F' => {
+            let __p = __sp.precision.unwrap_or(6);
+            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
+        }
+        '%' => {
+            let __p = __sp.precision.unwrap_or(6);
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
+        }
+        'e' | 'E' => {
+            let __p = __sp.precision.unwrap_or(6);
+            let __raw = format!("{:.*e}", __p, __a);
+            let (__mant, __exp) = __raw.split_once('e').unwrap();
+            let __exp: i32 = __exp.parse().unwrap_or(0);
+            format!(
+                "{}{}{}{:02}",
+                __mant,
+                if __ty == 'E' { 'E' } else { 'e' },
+                if __exp < 0 { '-' } else { '+' },
+                __exp.abs()
+            )
+        }
+        _ => {
+            // 'g' / 'G' / default
+            let __p = __sp.precision.unwrap_or(6).max(1);
+            if __a == 0.0 {
+                "0".to_string()
+            } else {
+                let __exp = __a.log10().floor() as i32;
+                if __exp < -4 || __exp >= __p as i32 {
+                    let __raw = format!("{:.*e}", __p - 1, __a);
+                    let (__mant, __e) = __raw.split_once('e').unwrap();
+                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
+                    let __e: i32 = __e.parse().unwrap_or(0);
+                    format!(
+                        "{}{}{}{:02}",
+                        __mant,
+                        if __ty == 'G' { 'E' } else { 'e' },
+                        if __e < 0 { '-' } else { '+' },
+                        __e.abs()
+                    )
+                } else {
+                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
+                    let __raw = format!("{:.*}", __dec, __a);
+                    let __trimmed = if __raw.contains('.') {
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
+                    } else {
+                        __raw
+                    };
+                    __xlate_group_body(&__trimmed, &__sp)
+                }
+            }
+        }
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('d');
+    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
+        return __xlate_pyformat_f64(__v as f64, __spec);
+    }
+    let __neg = __v < 0;
+    let __a = (__v as i128).unsigned_abs() as u64;
+    let __body = match __ty {
+        'x' => format!("{:x}", __a),
+        'X' => format!("{:X}", __a),
+        'o' => format!("{:o}", __a),
+        'b' => format!("{:b}", __a),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
+        _ => __xlate_group_body(&__a.to_string(), &__sp),
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __body: String = match __sp.precision {
+        Some(__p) => __v.chars().take(__p).collect(),
+        None => __v.to_string(),
+    };
+    __xlate_pad_spec(__body, &__sp, false)
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -2496,7 +2788,8 @@ pub use crate::core::support::emojis::TICKET;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/game/giveaway/cog.py:23:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT, coin_embed (core/game/giveaway/cog.py:24:0)
+pub use crate::core::general::wallet::cog::coin_embed;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/game/giveaway/cog.py:24:0)
 
 pub fn __data_log() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2524,27 +2817,201 @@ pub fn draw(
     exclude: Vec<i64>,
     rng: Option<__XlateRandom>,
 ) -> Vec<i64> {
-    let mut pool = entrants
+    let mut pool = (entrants
         .iter()
         .cloned()
         .map(|__k| (__k.clone(), (serde_json::Value::Null).clone()))
-        .collect::<std::collections::HashMap<i64, Value>>()
-        .into_iter()
-        .filter(|u| {
-            !exclude
-                .iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>()
-                .contains(&u)
-        })
-        .map(|u| u)
-        .collect::<Vec<_>>();
+        .collect::<std::collections::HashMap<i64, Value>>())
+    .keys()
+    .cloned()
+    .collect::<Vec<_>>()
+    .into_iter()
+    .filter(|u| {
+        !exclude
+            .iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+            .contains(&u)
+    })
+    .map(|u| u)
+    .collect::<Vec<_>>();
     (rng).is_some() || random.sample(pool, std::cmp::min(count, ((pool).len() as i64)))
 }
 
-// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): g (core/game/giveaway/cog.py:44:0)
+pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
+    let mut status = (g)
+        .get("status")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+        .clone();
+    let mut title = (serde_json::Value::Object(
+        vec![
+            (
+                (RUNNING).to_string(),
+                serde_json::to_value(&(format!("{} 抽選", TICKET))).unwrap(),
+            ),
+            (
+                (ENDED).to_string(),
+                serde_json::to_value(&("🎉 抽選結果")).unwrap(),
+            ),
+            (
+                (CANCELLED).to_string(),
+                serde_json::to_value(&("🚫 抽選（中止）")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+    .get((status).as_str().unwrap_or(""))
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", status)))
+    .clone();
+    let (mut embed, mut extra) = coin_embed(
+        format!(
+            "{}: {}",
+            __str_of(&title),
+            __str_of(
+                &(g).get("prize")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "prize")))
+                    .clone()
+            )
+        ),
+        None,
+    );
+    embed.add_field(
+        "当選人数".to_string(),
+        format!(
+            "{} 人",
+            __str_of(
+                &(g).get("winners")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners")))
+                    .clone()
+            )
+        ),
+        true,
+    );
+    embed.add_field(
+        "参加者".to_string(),
+        format!(
+            "{} 人",
+            __len(
+                &(g).get("entrants")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "entrants")))
+                    .clone()
+            )
+        ),
+        true,
+    );
+    embed.add_field(
+        "主催".to_string(),
+        format!(
+            "<@{}>",
+            __str_of(
+                &(g).get("host_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "host_id")))
+                    .clone()
+            )
+        ),
+        true,
+    );
+    if __truthy(&__get(&g, "role_id")) {
+        embed.add_field(
+            "参加条件".to_string(),
+            format!(
+                "<@&{}> のロール",
+                __str_of(
+                    &(g).get("role_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id")))
+                        .clone()
+                )
+            ),
+            true,
+        );
+    }
+    if __truthy(&__get(&g, "cost")) {
+        embed.add_field("参加費".to_string(), format!("{} AGO（取り消し・中止なら返金）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+    }
+    if status == RUNNING {
+        embed.description = format!(
+            "下の「参加する」を押して参加。もう一度押すと取り消せます。\n締め切り: <t:{}:R>",
+            ((g).get("ends_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at")))
+                .clone() as i64)
+        );
+    } else if status == ENDED {
+        let mut winners = {
+            let __v = (__get(&g, "winner_ids")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        };
+        embed.description = if winners {
+            format!(
+                "{}{}",
+                "当選: ",
+                winners.into_iter().map(|u| format!("<@{}>", u)).join(" ")
+            )
+        } else {
+            "参加者がいなかったため、当選者はいません。"
+        };
+        if __truthy(&{
+            let __v = (__get(&g, "winner_dm_message")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                __get(&g, "winner_dm_link")
+            }
+        }) {
+            embed.description += "\n当選者へDMで案内を送信します。";
+        }
+    } else {
+        embed.description = "この抽選は中止されました。";
+    }
+    (embed, extra)
+}
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): g (core/game/giveaway/cog.py:67:0)
+pub fn build_view(message_id: i64, g: &Value) -> __XlateView {
+    let mut view = {
+        let __ui_0 = None;
+        __XlateView::new(__ui_0)
+    };
+    if (g)
+        .get("status")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+        .clone()
+        == RUNNING
+    {
+        view.clone().add_item(
+            {
+                let __ui_1 = Some("参加する / 取り消す".to_string());
+                let __ui_2 = Some(__XlatePartialEmoji::from_str(TICKET.clone()));
+                let __ui_3 = 3i64;
+                let __ui_4 = Some(format!("{}{}", JOIN_PREFIX, message_id));
+                __XlateButton::new(
+                    __ui_3, __ui_1, false, __ui_4, None, __ui_2, None, None, None,
+                )
+            }
+            .into_item(),
+        );
+    }
+    if (g)
+        .get("status")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+        .clone()
+        != CANCELLED
+    {
+        view.clone().add_item(
+            {
+                let __ui_5 = Some("管理".to_string());
+                let __ui_6 = 2i64;
+                let __ui_7 = Some(format!("{}{}", MANAGE_PREFIX, message_id));
+                __XlateButton::new(__ui_6, __ui_5, false, __ui_7, None, None, None, None, None)
+            }
+            .into_item(),
+        );
+    }
+    view
+}
 
 #[derive(Clone)]
 pub struct ManageView {
@@ -2559,8 +3026,8 @@ impl ManageView {
             host_id: None,
         };
         __this.__base = {
-            let __ui_0 = Some(300 as f64);
-            __XlateView::new(__ui_0)
+            let __ui_8 = Some(300 as f64);
+            __XlateView::new(__ui_8)
         };
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/giveaway/cog.py:89:8)
         // UNIMPLEMENTED: assignment to discord UI .message_id attribute is unsupported (core/game/giveaway/cog.py:89:8)

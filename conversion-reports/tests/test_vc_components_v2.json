@@ -2,8 +2,8 @@
  "source": "tests/test_vc_components_v2.py",
  "from": "python",
  "to": "rust",
- "total": 214,
- "full": 159,
+ "total": 208,
+ "full": 153,
  "partial": 22,
  "unsupported": [
   {

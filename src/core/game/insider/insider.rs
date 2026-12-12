@@ -850,7 +850,8 @@ impl InsiderGame {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.topic = Some(serde_json::json!((topic).is_some() || rng.choice(TOPICS)));
+        __this.topic =
+            Some(serde_json::to_value(&((topic).is_some() || rng.choice(TOPICS))).unwrap());
         // UNIMPLEMENTED: assignment target is unsupported (core/game/insider/insider.py:46:8)
         __this.question_limit = question_limit;
         __this.answers_used = 0;

@@ -157,7 +157,7 @@ pub const DISCUSS_SECONDS: i64 = 120;
 
 pub const VOTE_SECONDS: i64 = 60;
 
-// UNIMPLEMENTED: class Runtime: field `acted` has no usable type annotation (from the __init__ parameter) (core/game/onenight/cog.py:31:0)
+// UNIMPLEMENTED: class Runtime: field `skip` has no usable type annotation (from the __init__ parameter) (core/game/onenight/cog.py:31:0)
 
 // UNIMPLEMENTED: function `_name` has unannotated parameter(s): bot, guild, user_id (core/game/onenight/cog.py:38:0)
 

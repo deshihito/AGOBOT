@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/autoreact.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 70,
- "partial": 11,
+ "total": 343,
+ "full": 298,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autoreact.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:12:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, update_settings, has_manage_permission"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:14:0",
@@ -37,16 +25,16 @@
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/autoreact.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/autoreact.py:47:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/autoreact.py:56:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_emojis` has unannotated parameter(s): value"
+   "src": "core/support/server_assist/features/autoreact.py:48:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:68:4",
@@ -79,28 +67,64 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/autoreact.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `shutdown` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_add_reactions` has unannotated parameter(s): message"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:100:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_message` has unannotated parameter(s): cog, message"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:149:8",
+   "src": "core/support/server_assist/features/autoreact.py:84:8",
    "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI add_item argument type is not a provable item"
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:86:29",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:86:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:91:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:116:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:117:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:119:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:124:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:133:11",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:135:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_done_callback` has no rule"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:151:4",
@@ -119,12 +143,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:208:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -193,6 +211,36 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:46:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:58:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:83:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:90:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:130:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

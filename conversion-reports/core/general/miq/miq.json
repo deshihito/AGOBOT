@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1126,
- "full": 994,
- "partial": 47,
+ "total": 1186,
+ "full": 1041,
+ "partial": 55,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -37,31 +37,7 @@
    "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "core/general/miq/miq.py:188:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:191:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `iterdir` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:191:66",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:192:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_file` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:192:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
@@ -71,12 +47,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/miq/miq.py:202:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:218:4",
@@ -127,28 +97,88 @@
    "reason": "return type of `_miq_load_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/miq/miq.py:302:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:304:12",
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/general/miq/miq.py:316:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_miq_font_cmap` cannot be determined uniquely from its return statements"
+   "src": "core/general/miq/miq.py:321:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `fontTools.ttLib` has no Rust mapping"
   },
   {
-   "src": "core/general/miq/miq.py:387:0",
+   "src": "core/general/miq/miq.py:323:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `TTFont` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq.py:323:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getBestCmap` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:325:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq.py:325:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:390:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `seen` has an unsupported type annotation"
+  },
+  {
+   "src": "core/general/miq/miq.py:392:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `_miq_fallback_fonts` cannot be determined uniquely from its return statements"
+   "reason": "function `_add` has unannotated parameter(s): path"
+  },
+  {
+   "src": "core/general/miq/miq.py:407:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_add` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq.py:410:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_add` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq.py:412:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq.py:412:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:413:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_add` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq.py:415:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_add` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq.py:419:0",
@@ -531,6 +561,12 @@
    "reason": "module-level data `MIQ_FORMATS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/general/miq/miq.py:79:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_ASSET_FONTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/miq/miq.py:94:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -541,6 +577,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq.py:191:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
   },
   {
    "src": "core/general/miq/miq.py:191:4",
@@ -586,6 +628,30 @@
   },
   {
    "src": "core/general/miq/miq.py:301:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:316:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_miq_font_cmap` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/general/miq/miq.py:387:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_miq_fallback_fonts` inferred as `Vec<String>`"
+  },
+  {
+   "src": "core/general/miq/miq.py:409:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:414:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

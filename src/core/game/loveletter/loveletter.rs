@@ -22,6 +22,17 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -116,15 +127,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
-}
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -744,14 +746,13 @@ pub fn __data_SELF_TARGET_OK() -> &'static HashSet<i64> {
 }
 
 pub fn card_name(rank: i64) -> String {
-    __xlate_str_index(
-        &CARD_INFO
-            .iter()
-            .find(|(__k, _)| *__k == rank)
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))),
-        0 as i64,
-    )
+    (CARD_INFO
+        .iter()
+        .find(|(__k, _)| *__k == rank)
+        .map(|(_, __v)| *__v)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))))
+    .0
+    .to_string()
 }
 
 // UNIMPLEMENTED: function build_deck: return type annotation has no Rust equivalent in v1 (core/game/loveletter/loveletter.py:44:0)
@@ -797,18 +798,29 @@ impl LoveLetterGame {
             round_winners: None,
             drawn: None,
         };
-        let mut ids = player_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>();
+        let mut ids = {
+            let __v = (player_ids);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
         if !({
             let __cmp_0 = ((ids).len() as i64);
             (2 <= __cmp_0) && (__cmp_0 <= 4)
         }) {
             __xlate_raise("ValueError", format!("{}", "2〜4人です"));
         }
-        __this.players = Some(serde_json::json!(ids));
+        __this.players = Some(serde_json::to_value(&(ids)).unwrap());
         __this.rng = {
             let __v = (rng).clone();
             if __v {
@@ -817,60 +829,93 @@ impl LoveLetterGame {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.tokens = Some(serde_json::json!(ids
-            .into_iter()
-            .map(|pid| (pid, 0))
-            .collect::<std::collections::HashMap<_, _>>(
-        )));
+        __this.tokens = Some(
+            serde_json::to_value(
+                &(ids
+                    .iter()
+                    .map(|pid| ((*pid).clone(), 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.round_no = 0;
         __this.game_winner = None;
-        __this.last_round_winners = Some(serde_json::json!(vec![]));
+        __this.last_round_winners = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.start_round(true);
         __this
     }
     pub fn start_round(&mut self, first: bool) {
         self.round_no += 1;
         let mut deck = build_deck(self.rng);
-        self.burn = Some(serde_json::json!(deck.pop()));
-        self.removed = Some(serde_json::json!(vec![]));
+        self.burn = Some(serde_json::to_value(&(deck.pop())).unwrap());
+        self.removed = Some(serde_json::to_value(&(vec![])).unwrap());
         if ((self.players).len() as i64) == 2 {
-            self.removed = Some(serde_json::json!((0..3)
-                .collect::<Vec<i64>>()
-                .iter()
-                .map(|_| deck.pop())
-                .collect::<Vec<_>>()));
+            self.removed = Some(
+                serde_json::to_value(
+                    &((0..3)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| deck.pop())
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            );
         }
-        self.deck = Some(serde_json::json!(deck));
-        self.hands = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .map(|pid| (pid, self.deck.pop()))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.discards = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .map(|pid| (pid, vec![]))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.alive = Some(serde_json::json!(self
-            .players
-            .into_iter()
-            .collect::<Vec<_>>()));
+        self.deck = Some(serde_json::to_value(&(deck)).unwrap());
+        self.hands = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, self.deck.pop()))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.discards = Some(
+            serde_json::to_value(
+                &(self
+                    .players
+                    .into_iter()
+                    .map(|pid| (pid, vec![]))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        self.alive =
+            Some(serde_json::to_value(&(self.players.into_iter().collect::<Vec<_>>())).unwrap());
         self.protected = std::collections::HashSet::new();
         if first || !((self.last_round_winners).is_some()) {
             let mut starter = self.players[0 as usize];
         } else {
             let mut starter = self.last_round_winners[0 as usize];
         }
-        self.turn_index = Some(serde_json::json!(self.players.index(starter)));
+        self.turn_index = Some(serde_json::to_value(&(self.players.index(starter))).unwrap());
         self.round_over = false;
-        self.round_winners = Some(serde_json::json!(vec![]));
+        self.round_winners = Some(serde_json::to_value(&(vec![])).unwrap());
         self.drawn = None;
     }
-    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/loveletter/loveletter.py:86:4)
+    pub fn current(&mut self) -> Option<Value> {
+        if self.round_over {
+            return None;
+        }
+        Some(self.players[__pymod(self.turn_index, ((self.players).len() as i64))])
+    }
     pub fn current_cards<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `current_cards` has unannotated parameter `player`")
     }
-    // UNIMPLEMENTED: return type of `begin_turn` cannot be determined uniquely from its return statements (core/game/loveletter/loveletter.py:99:4)
+    pub fn begin_turn(&mut self) -> Option<Value> {
+        let mut player = self.current();
+        {
+            self.protected.remove(&player);
+        };
+        if (self.deck).is_some() {
+            self.drawn = Some(serde_json::to_value(&(self.deck.pop())).unwrap());
+        } else {
+            self.drawn = None;
+        }
+        player
+    }
     pub fn legal_cards(&mut self) {
         todo!("UNIMPLEMENTED: method `legal_cards` return type annotation has no Rust equivalent")
     }

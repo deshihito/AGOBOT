@@ -2,9 +2,9 @@
  "source": "core/general/commentgacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 23,
- "partial": 12,
+ "total": 371,
+ "full": 323,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/general/commentgacha/cog.py:34:0",
@@ -19,34 +19,52 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/general/commentgacha/cog.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_eligible` has unannotated parameter(s): message, exclude_id"
+   "src": "core/general/commentgacha/cog.py:63:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_opted_out` has no rule"
   },
   {
-   "src": "core/general/commentgacha/cog.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_edge_message` has unannotated parameter(s): channel"
+   "src": "core/general/commentgacha/cog.py:83:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/commentgacha/cog.py:93:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `draw_random_message` has unannotated parameter(s): channel, exclude_id"
+   "src": "core/general/commentgacha/cog.py:88:4",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
-   "src": "core/general/commentgacha/cog.py:146:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_neutralize_mentions` has unannotated parameter(s): source"
+   "src": "core/general/commentgacha/cog.py:116:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/commentgacha/cog.py:178:0",
+   "src": "core/general/commentgacha/cog.py:124:8",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:159:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_resolve_source_channel` has unannotated parameter(s): message"
+   "reason": "function `user_sub` has unannotated parameter(s): match"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:165:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `role_sub` has unannotated parameter(s): match"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:201:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/commentgacha/cog.py:206:0",
@@ -133,6 +151,30 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:156:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:157:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:189:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:200:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

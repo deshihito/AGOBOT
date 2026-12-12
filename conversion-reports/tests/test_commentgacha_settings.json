@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 602,
- "full": 496,
- "partial": 37,
+ "total": 647,
+ "full": 546,
+ "partial": 39,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:15:0",
@@ -23,48 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.commentgacha.cog` has unresolved symbol(s): CommentGachaCog"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:34:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:43:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `normalize_settings` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:57:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `normalize_settings` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:71:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `normalize_settings` has no rule"
   },
   {
    "src": "tests/test_commentgacha_settings.py:79:17",
@@ -205,10 +163,10 @@
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:201:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `settings_dict` cannot be determined uniquely from its return statements"
+   "src": "tests/test_commentgacha_settings.py:203:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_commentgacha_settings.py:208:4",
@@ -441,12 +399,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:71:51",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_commentgacha_settings.py:77:16",
    "node": "Call",
    "rule": "py-import-types",
@@ -517,6 +469,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:201:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `settings_dict` inferred as `Value`"
   },
   {
    "src": ":0:0",

@@ -744,6 +744,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1999,7 +2058,7 @@ pub struct MemoryStore {
 impl MemoryStore {
     pub fn new() -> Self {
         Self {
-            data: serde_json::json!({}),
+            data: serde_json::Value::Object(vec![].into_iter().collect()),
         }
     }
     // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_shortcuts.py:16:4)
@@ -2197,44 +2256,27 @@ impl ShortcutTest {
         __errs
     }
     pub async fn test_custom_genre_and_two_step_builder(&mut self) {
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                GENERAL_ACTIONS
+        __xlate_assert_in(
+            __XlatePyVal::Str(("custom").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
                     .iter()
-                    .find(|(__k, _)| *__k == "custom")
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
-                    .to_string(),
+                    .map(|__pyv_0| {
+                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
+                            let __pyt_1 = (&__pyv_0.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
             ),
-            __XlatePyVal::List(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("ショートカットを管理".to_string()),
-                    __XlatePyVal::Str("shortcut_manage".to_string()),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("チャットAIモデルを設定".to_string()),
-                    __XlatePyVal::Str("ai_default".to_string()),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("AI思考強度を設定".to_string()),
-                    __XlatePyVal::Str("reasoning_default".to_string()),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("自動翻訳を設定".to_string()),
-                    __XlatePyVal::Str("translation_settings".to_string()),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("オプトアウト設定".to_string()),
-                    __XlatePyVal::Str("optout_settings".to_string()),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("AIチャット（!ai）".to_string()),
-                    __XlatePyVal::Str("ai_chat".to_string()),
-                ]),
-            ]),
             self.__base.long_message,
             None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut view = ShortcutRootPanel();
         __xlate_assert_eq(
@@ -2252,7 +2294,7 @@ impl ShortcutTest {
         let mut wrapper = as_panel_v2(panel);
         let mut select = wrapper.children[0 as usize].children[1 as usize].children[0 as usize];
         select._values = vec!["custom".to_string()];
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2277,7 +2319,7 @@ impl ShortcutTest {
         let mut manager = ShortcutManagerView::new((), 1, 2);
         let mut wrapper = as_panel_v2(manager);
         let mut register = wrapper.children[0 as usize].children[1 as usize].children[0 as usize];
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2295,7 +2337,7 @@ impl ShortcutTest {
         let mut genre_select =
             wrapper.children[0 as usize].children[1 as usize].children[0 as usize];
         genre_select._values = vec!["party".to_string()];
-        let mut genre_interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut genre_interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (genre_select.callback(genre_interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2318,7 +2360,7 @@ impl ShortcutTest {
         let mut game_select =
             wrapper.children[0 as usize].children[2 as usize].children[0 as usize];
         game_select._values = vec!["uno".to_string()];
-        let mut game_interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut game_interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (game_select.callback(game_interaction)).await;
         let mut next_view = game_interaction
             .get_attr("response")
@@ -2335,7 +2377,7 @@ impl ShortcutTest {
                 .into_iter()
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (back.callback(interaction)).await;
         let mut next_view = interaction
             .get_attr("response")
@@ -2359,7 +2401,7 @@ impl ShortcutTest {
             ))
             .await;
         }
-        let __ut_res_0 = __xlate_catch_future(async {
+        let __ut_res_2 = __xlate_catch_future(async {
             (shortcuts.add(
                 store,
                 1,
@@ -2374,14 +2416,14 @@ impl ShortcutTest {
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_0,
+            __ut_res_2,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_1 = __xlate_catch_future(async {
+        let __ut_res_3 = __xlate_catch_future(async {
             (shortcuts.add(
                 store,
                 1,
@@ -2396,7 +2438,7 @@ impl ShortcutTest {
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_1,
+            __ut_res_3,
             "ValueError",
             "ValueError",
             None,
@@ -2467,19 +2509,28 @@ impl ShortcutTest {
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::json!(20)),
-                    ("bot".to_string(), serde_json::json!(false))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(20)).unwrap()),
+                        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                    ])),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(1)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("content".to_string(), serde_json::json!("hello")),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("hello")).unwrap(),
+            ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shortcuts.py:155:8)
         cog.execute_shortcut.assert_not_awaited();
@@ -2488,45 +2539,86 @@ impl ShortcutTest {
         let mut cog = GeneralCog(());
         let mut message = __XlateNamespace::new(vec![(
             "author".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(20)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(20)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
-        let mut item = serde_json::json!({ "user_id": 10, "action": HashMap::from([("root".to_string(), "general"), ("value".to_string(), "status")]) });
+        let mut item = serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("root").to_string(),
+                                serde_json::to_value(&("general")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("status")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_shortcut_interaction_preserves_member_voice_state(&mut self) {
         let mut member = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(10)),
+            ("id".to_string(), serde_json::to_value(&(10)).unwrap()),
             (
                 "voice".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "channel".to_string(),
-                    serde_json::json!(__XlateObject::new())
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
-        let mut global_user =
-            __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(10))]);
+        let mut global_user = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(10)).unwrap(),
+        )]);
         let mut bot = __XlateNamespace::new(vec![(
             "get_user".to_string(),
-            serde_json::json!(|user_id| global_user),
+            serde_json::to_value(&(|user_id| global_user)).unwrap(),
         )]);
         let mut message = __XlateNamespace::new(vec![
-            ("author".to_string(), serde_json::json!(member)),
+            (
+                "author".to_string(),
+                serde_json::to_value(&(member)).unwrap(),
+            ),
             (
                 "channel".to_string(),
-                serde_json::json!(__XlateObject::new()),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(1)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut interaction = ShortcutMessageInteraction(bot, message, 10);

@@ -113,6 +113,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1251,6 +1351,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2695,7 +2854,10 @@ impl HanafudaRenderTest {
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
     }
     pub fn test_hikari_red_band(&mut self) {
-        for tag in ("crane", "moon", "phoenix").into_iter() {
+        for tag in {
+            let __t = (("crane", "moon", "phoenix"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let (mut r, mut g, mut b) = card_pixel(render_hanafuda(by_tag(tag)), 0.5, 0.04, 88);
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
@@ -2862,8 +3024,14 @@ impl _Member {
 
 pub fn _members() -> HashMap<i64, _Member> {
     HashMap::from([
-        (111, _Member::new(serde_json::json!("あなた"))),
-        (222, _Member::new(serde_json::json!("あいて"))),
+        (
+            111,
+            _Member::new(serde_json::to_value(&("あなた")).unwrap()),
+        ),
+        (
+            222,
+            _Member::new(serde_json::to_value(&("あいて")).unwrap()),
+        ),
     ])
 }
 
@@ -2919,7 +3087,13 @@ impl KoikoiImageIntegrationTest {
         __errs
     }
     pub fn test_public_rows_exclude_hands(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![111, 222], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(111)).unwrap(),
+                serde_json::to_value(&(222)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(3),
+        );
         let mut rows = koikoi_cog.public_board_rows(r#match, _members());
         let mut shown =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
@@ -2928,39 +3102,91 @@ impl KoikoiImageIntegrationTest {
             .into_iter()
             .copied()
             .collect::<std::collections::HashSet<_>>()
-            | r#match.captured[111 as usize]
-                .into_iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>()
-            | r#match.captured[222 as usize]
-                .into_iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>();
+            | {
+                let __v = (r#match.captured[111 as usize]);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+            | {
+                let __v = (r#match.captured[222 as usize]);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .cloned()
+            .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut hands = r#match
-            .hands
-            .get(111 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()
-            | r#match
-                .hands
-                .get(222 as usize)
+        let mut hands = ({
+            let __v = ((r#match.hands)
+                .get((111) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
-                .clone()
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .cloned()
-                .collect::<std::collections::HashSet<_>>();
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .cloned()
+        .collect::<std::collections::HashSet<_>>())
+        .union(
+            &({
+                let __v = ((r#match.hands)
+                    .get((222) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()),
+        )
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2969,7 +3195,13 @@ impl KoikoiImageIntegrationTest {
         );
     }
     pub fn test_public_rows_grouped_by_kind(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![111, 222], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(111)).unwrap(),
+                serde_json::to_value(&(222)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(3),
+        );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_hanafuda_image.py:155:8)
         let mut rows = dict(koikoi_cog.public_board_rows(r#match, _members()));
         todo!(
@@ -2986,7 +3218,13 @@ impl KoikoiImageIntegrationTest {
         );
     }
     pub fn test_board_file_none_without_public_cards(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![111, 222], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(111)).unwrap(),
+                serde_json::to_value(&(222)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(3),
+        );
         r#match.field = vec![];
         r#match.captured = HashMap::from([(111, vec![]), (222, vec![])]);
         todo!(
@@ -2994,7 +3232,13 @@ impl KoikoiImageIntegrationTest {
         );
     }
     pub fn test_board_file_is_png(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![111, 222], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(111)).unwrap(),
+                serde_json::to_value(&(222)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(3),
+        );
         let mut f = koikoi_cog.public_board_file(r#match, _members());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3004,17 +3248,35 @@ impl KoikoiImageIntegrationTest {
         );
     }
     pub fn test_hand_image_depends_only_on_hand_and_field_months(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![111, 222], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(111)).unwrap(),
+                serde_json::to_value(&(222)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(3),
+        );
         let mut pid = r#match.current;
-        let mut hand = r#match
-            .hands
-            .get(pid as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>();
+        let mut hand = {
+            let __v = ((r#match.hands)
+                .get((pid) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
         let mut months = r#match
             .field
             .into_iter()
@@ -3024,13 +3286,37 @@ impl KoikoiImageIntegrationTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut other = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + vec![(0..48).collect::<Vec<i64>>().iter().cloned().filter(|i| !hand.contains(&i)).map(|i| i).iter().cloned().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))];
+        let mut other = (__xlate_slice_vec(&hand, Some(1 as i64), None, None))
+            .iter()
+            .cloned()
+            .chain(
+                (vec![(0..48)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .cloned()
+                    .filter(|i| !hand.contains(&i))
+                    .map(|i| i)
+                    .iter()
+                    .cloned()
+                    .next()
+                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))])
+                .iter()
+                .cloned(),
+            )
+            .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        let mut match_month = std::collections::HashSet::from([CARDS[hand[0 as usize]]["month"]]);
+        let mut match_month =
+            std::collections::HashSet::from([CARDS[__xlate_index(&hand, 0 as i64)]["month"]]);
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_hand_file_is_png(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![111, 222], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(
+            vec![
+                serde_json::to_value(&(111)).unwrap(),
+                serde_json::to_value(&(222)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(3),
+        );
         let mut f = koikoi_cog.hand_file(r#match, r#match.current);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

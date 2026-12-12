@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/store.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 19,
- "partial": 8,
+ "total": 142,
+ "full": 107,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/earthquake/store.py:38:0",
@@ -19,10 +19,76 @@
    "reason": "function `get_earthquake_settings` has unannotated parameter(s): store, guild_id"
   },
   {
-   "src": "core/support/earthquake/store.py:66:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/earthquake/store.py:78:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/support/earthquake/store.py:88:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/store.py:88:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/store.py:88:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/earthquake/store.py:91:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/earthquake/store.py:98:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/earthquake/store.py:100:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/store.py:101:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/earthquake/store.py:104:46",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/store.py:104:46",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/store.py:105:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/earthquake/store.py:110:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -67,6 +133,42 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/support/earthquake/store.py:85:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/support/earthquake/store.py:88:19",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/earthquake/store.py:103:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/support/earthquake/store.py:109:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/support/earthquake/store.py:110:26",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/support/earthquake/store.py:120:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

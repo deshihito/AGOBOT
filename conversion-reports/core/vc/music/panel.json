@@ -2,9 +2,9 @@
  "source": "core/vc/music/panel.py",
  "from": "python",
  "to": "rust",
- "total": 329,
- "full": 266,
- "partial": 17,
+ "total": 410,
+ "full": 340,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/vc/music/panel.py:1:0",
@@ -271,10 +271,46 @@
    "reason": "unknown function `wrap_panel_view` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/music/panel.py:264:4",
+   "src": "core/vc/music/panel.py:265:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_state` has no rule"
+  },
+  {
+   "src": "core/vc/music/panel.py:266:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/panel.py:275:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/panel.py:277:12",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `build_queue_embed` cannot be determined uniquely from its return statements"
+   "reason": "function `_queue_line` has unannotated parameter(s): i, item"
+  },
+  {
+   "src": "core/vc/music/panel.py:284:77",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/music/panel.py:284:77",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/music/panel.py:284:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_queue_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/panel.py:293:4",
@@ -385,6 +421,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/music/panel.py:264:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `build_queue_embed` inferred as `__XlateEmbed`"
   }
  ],
  "llm_filled": 0,

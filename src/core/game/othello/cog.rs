@@ -876,7 +876,7 @@ pub struct OthelloGame {
     pub acted: bool,
     pub phase: String,
     pub mode: String,
-    pub difficulty: Option<Value>,
+    pub difficulty: i64,
 }
 impl OthelloGame {
     pub fn new(
@@ -894,40 +894,28 @@ impl OthelloGame {
             acted: false,
             phase: String::new(),
             mode: String::new(),
-            difficulty: None,
+            difficulty: 0i64,
         };
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.board = Some(serde_json::json!(new_board()));
-        __this.turn = Some(serde_json::json!(BLACK));
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.board = Some(serde_json::to_value(&(new_board())).unwrap());
+        __this.turn = Some(serde_json::to_value(&(BLACK)).unwrap());
         __this.pass_count = 0;
         __this.acted = false;
         __this.phase = "recruit".to_string();
         __this.mode = mode;
-        __this.difficulty = Some(serde_json::json!(std::cmp::max(
-            1,
-            std::cmp::min(10, (difficulty as i64))
-        )));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
         __this
     }
     pub fn current_user(&mut self) -> Value {
-        self.players
-            .get(if self.turn == BLACK { BLACK } else { WHITE } as usize)
+        (self.players)
+            .get((if self.turn == BLACK { BLACK } else { WHITE }) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()
     }
-    pub fn score(&mut self) -> (i64, i64) {
-        (
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                .into_iter()
-                .sum::<i64>(),
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                .into_iter()
-                .sum::<i64>(),
-        )
-    }
+    // UNIMPLEMENTED: return type of `score` cannot be determined uniquely from its return statements (core/game/othello/cog.py:214:4)
 }
 
 pub fn board_panel(title: String, body: String, filename: String) -> GamePanelView {

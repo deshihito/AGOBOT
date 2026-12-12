@@ -957,7 +957,26 @@ pub const MODEL_CHOICES: (&[(&str, &str)], &[(&str, &str)], &[(&str, &str)]) = (
 
 pub fn __data_MODEL_IDS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "omnirush::gpt-6-astra": (), "omnirush::gpt-6.1-sol": "gpt-6.1-sol", "omnirush::gpt-6-sol": "gpt-6-sol" }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("omnirush::gpt-6-astra").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("omnirush::gpt-6.1-sol").to_string(),
+                    serde_json::to_value(&("gpt-6.1-sol")).unwrap(),
+                ),
+                (
+                    ("omnirush::gpt-6-sol").to_string(),
+                    serde_json::to_value(&("gpt-6-sol")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub const REASONING_EFFORTS: &[&str] = &["minimal", "low", "medium", "high", "xhigh", "max"];
@@ -1129,10 +1148,16 @@ pub fn cli_path() -> Option<String> {
 
 pub fn model_choices() -> Vec<HashMap<String, String>> {
     if (cli_path()).is_some() {
-        MODEL_CHOICES
-            .into_iter()
-            .map(|item| dict(item))
-            .collect::<Vec<_>>()
+        {
+            let __t = (MODEL_CHOICES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|item| {
+            item.iter()
+                .map(|(__k, __v)| (__k.to_string(), __v.to_string()))
+                .collect::<std::collections::HashMap<String, String>>()
+        })
+        .collect::<Vec<_>>()
     } else {
         vec![]
     }
@@ -1201,7 +1226,7 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             ),
         );
     }
-    let mut cli_model = __data_MODEL_IDS()
+    let mut cli_model = (__data_MODEL_IDS())
         .get(model_id.as_str())
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", model_id.as_str())))
         .clone();
@@ -1282,7 +1307,25 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             .map(|__k| (__k.clone(), (serde_json::Value::Null).clone()))
             .collect::<std::collections::HashMap<String, Value>>(),
     );
-    let mut child_env = serde_json::json!({ "HOME": home, "PATH": safe_path, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8" });
+    let mut child_env = serde_json::Value::Object(
+        vec![
+            (("HOME").to_string(), serde_json::to_value(&(home)).unwrap()),
+            (
+                ("PATH").to_string(),
+                serde_json::to_value(&(safe_path)).unwrap(),
+            ),
+            (
+                ("LANG").to_string(),
+                serde_json::to_value(&("C.UTF-8")).unwrap(),
+            ),
+            (
+                ("LC_ALL").to_string(),
+                serde_json::to_value(&("C.UTF-8")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     let mut timeout_seconds = cli_timeout_seconds();
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_omnirush.py:172:4)
     let mut answer = stdout.decode("utf-8").strip();
@@ -1290,20 +1333,31 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
     let mut stdout_text = stdout.decode("utf-8").strip();
     let mut error_text = format!("{}\n{}", stderr_text, stdout_text).to_lowercase();
     if process.returncode != 0 {
-        if ("login", "log in", "sign in", "unauthoriz", "authenticat")
+        if {
+            let __t = (("login", "log in", "sign in", "unauthoriz", "authenticat"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-            .any(|token| error_text.contains(&*token))
+        }
+        .any(|token| error_text.contains(&*token))
         {
             __xlate_raise("OmniRushLoginRequired|OmniRushError|RuntimeError|Exception", format!("{}", format!("OmniRush CLIのログインが必要です。CLI出力: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
-        if (
-            "unknown model",
-            "invalid model",
-            "model not found",
-            "model unavailable",
-        )
-            .into_iter()
-            .any(|token| error_text.contains(&*token))
+        if {
+            let __t = ((
+                "unknown model",
+                "invalid model",
+                "model not found",
+                "model unavailable",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .any(|token| error_text.contains(&*token))
         {
             __xlate_raise("OmniRushError|RuntimeError|Exception", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
@@ -1342,10 +1396,24 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MODEL_NAMES = MODEL_CHOICES
-            .into_iter()
-            .map(|item| (item["id"], item["name"].split(" · ", 1)[1 as usize]))
-            .collect::<std::collections::HashMap<_, _>>();
+        let mut MODEL_NAMES = {
+            let __t = (MODEL_CHOICES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|item| {
+            (
+                item.iter()
+                    .find(|(__k, _)| *__k == "id")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "id"))),
+                item.iter()
+                    .find(|(__k, _)| *__k == "name")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "name")))
+                    .split(" · ", 1)[1 as usize],
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
         let mut _request_lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

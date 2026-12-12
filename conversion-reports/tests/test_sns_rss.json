@@ -2,8 +2,8 @@
  "source": "tests/test_sns_rss.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 117,
+ "total": 139,
+ "full": 118,
  "partial": 10,
  "unsupported": [
   {

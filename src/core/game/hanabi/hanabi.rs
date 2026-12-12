@@ -748,7 +748,7 @@ pub struct HanabiGame {
     pub players: Vec<i64>,
     pub deck: Vec<(String, i64)>,
     pub hands: HashMap<i64, Vec<(String, i64)>>,
-    pub knowledge: Option<Value>,
+    pub knowledge: HashMap<i64, Vec<Value>>,
     pub piles: HashMap<String, i64>,
     pub discards: Vec<(String, i64)>,
     pub hints: i64,
@@ -764,7 +764,7 @@ impl HanabiGame {
             players: Vec::new(),
             deck: Vec::new(),
             hands: std::collections::HashMap::new(),
-            knowledge: None,
+            knowledge: std::collections::HashMap::new(),
             piles: std::collections::HashMap::new(),
             discards: Vec::new(),
             hints: 0i64,
@@ -805,24 +805,29 @@ impl HanabiGame {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        __this.knowledge = Some(serde_json::json!(__this
+        __this.knowledge = __this
             .players
             .iter()
-            .map(|uid| (
-                *uid,
-                __this
-                    .hands
-                    .get(&*uid)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
-                    .clone()
-                    .iter()
-                    .map(|_| HashMap::from([("color".to_string(), ()), ("number".to_string(), ())]))
-                    .collect::<Vec<_>>()
-            ))
-            .collect::<std::collections::HashMap<_, _>>()));
-        __this.piles = COLORS
-            .into_iter()
-            .map(|color| (color, 0))
+            .map(|uid| {
+                (
+                    *uid,
+                    __this
+                        .hands
+                        .get(&*uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
+                        .clone()
+                        .iter()
+                        .map(|_| {
+                            HashMap::from([("color".to_string(), ()), ("number".to_string(), ())])
+                        })
+                        .collect::<Vec<_>>(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        __this.piles = (COLORS)
+            .iter()
+            .cloned()
+            .map(|color| (color.to_string(), 0))
             .collect::<std::collections::HashMap<_, _>>();
         __this.discards = vec![];
         __this.hints = MAX_HINTS;
@@ -865,10 +870,14 @@ impl HanabiGame {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()
                 .push(card);
-            self.knowledge[actor as usize].push(HashMap::from([
-                ("color".to_string(), ()),
-                ("number".to_string(), ()),
-            ]));
+            self.knowledge
+                .get(&actor)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
+                .clone()
+                .push(HashMap::from([
+                    ("color".to_string(), ()),
+                    ("number".to_string(), ()),
+                ]));
             if !(!(self.deck).is_empty()) && self.final_turns_left.is_none() {
                 self.final_turns_left = Some(((self.players).len() as i64));
             }
@@ -900,7 +909,24 @@ impl HanabiGame {
                 .clone()
                 .remove(__pos as usize)
         };
-        self.knowledge[user_id as usize].pop(index);
+        {
+            let __i = index;
+            let __len = self
+                .knowledge
+                .get(&user_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                .clone()
+                .len() as i64;
+            let __pos = if __i < 0 { __len + __i } else { __i };
+            if __pos < 0 || __pos >= __len {
+                __xlate_raise("IndexError", "pop index out of range".to_string());
+            }
+            self.knowledge
+                .get(&user_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                .clone()
+                .remove(__pos as usize)
+        };
         card
     }
     pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {

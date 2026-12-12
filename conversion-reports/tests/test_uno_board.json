@@ -2,8 +2,8 @@
  "source": "tests/test_uno_board.py",
  "from": "python",
  "to": "rust",
- "total": 287,
- "full": 261,
+ "total": 314,
+ "full": 296,
  "partial": 10,
  "unsupported": [
   {
@@ -17,54 +17,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_uno_board.py:35:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_board.py:35:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_board` has no rule"
-  },
-  {
-   "src": "tests/test_uno_board.py:41:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_board.py:41:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_board` has no rule"
-  },
-  {
-   "src": "tests/test_uno_board.py:49:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_board.py:49:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_board` has no rule"
-  },
-  {
-   "src": "tests/test_uno_board.py:56:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_board.py:56:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_board` has no rule"
   },
   {
    "src": "tests/test_uno_board.py:87:14",

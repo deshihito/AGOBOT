@@ -983,6 +983,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2289,7 +2348,7 @@ impl CardRenderTest {
             5,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -2308,14 +2367,14 @@ impl CardRenderTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_card_with_decorative_and_long_names(&mut self) {
         let mut png = render_match_card(
-            format!("{}{}", "𝐎𝐨𝐨のサーバー", "あ" * 40),
+            format!("{}{}", "𝐎𝐨𝐨のサーバー", ("あ").repeat((40).max(0) as usize)),
             "𝕥𝕒𝕕𝕒の部屋".to_string(),
             None,
             None,
@@ -2323,7 +2382,7 @@ impl CardRenderTest {
             2,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -2386,7 +2445,8 @@ impl RelayFormatTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_truncated_to_2000(&mut self) {
-        let mut text = saito.format_match_relay("t", "g", "x" * 5000, vec![]);
+        let mut text =
+            saito.format_match_relay("t", "g", ("x").repeat((5000).max(0) as usize), vec![]);
         __xlate_assert_cmp(
             __XlatePyVal::Int(((text).len() as i64) as i128),
             __XlatePyVal::Int((2000) as i128),
@@ -2455,8 +2515,26 @@ impl MixerTapTest {
     }
     pub fn test_tap_receives_mix_excluding_match_source(&mut self) {
         let mut mixer = SharedAudioSource();
-        let mut music_frame = vec![16u8, 0u8] * __floordiv(FRAME_BYTES, 2);
-        let mut match_frame = vec![127u8, 0u8] * __floordiv(FRAME_BYTES, 2);
+        let mut music_frame = {
+            let __seq = (vec![16u8, 0u8]);
+            let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
+        let mut match_frame = {
+            let __seq = (vec![127u8, 0u8]);
+            let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
         mixer.add("music", _FakeSource::new(music_frame));
         mixer.add("match", _FakeSource::new(match_frame));
         let mut received = vec![];
@@ -2476,7 +2554,16 @@ impl MixerTapTest {
         let mut mixer = SharedAudioSource();
         mixer.add(
             "match",
-            _FakeSource::new(vec![1u8, 0u8] * __floordiv(FRAME_BYTES, 2)),
+            _FakeSource::new({
+                let __seq = (vec![1u8, 0u8]);
+                let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            }),
         );
         let mut received = vec![];
         mixer.add_tap("match", received.append);
@@ -2489,7 +2576,16 @@ impl MixerTapTest {
         let mut mixer = SharedAudioSource();
         mixer.add(
             "music",
-            _FakeSource::new(vec![16u8, 0u8] * __floordiv(FRAME_BYTES, 2)),
+            _FakeSource::new({
+                let __seq = (vec![16u8, 0u8]);
+                let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            }),
         );
         let mut received = vec![];
         mixer.add_tap("match", received.append);
@@ -2624,84 +2720,120 @@ impl ChatRelayTest {
         __errs
     }
     pub async fn test_message_forwarded_to_peer_channel(&mut self) {
-        let mut dest = _FakeTextChannel::new(serde_json::json!(200));
+        let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:146:8)
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("bot".to_string(), serde_json::json!(false)),
-                    ("display_name".to_string(), serde_json::json!("たろう"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&("たろう")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
             (
                 "channel".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(100)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "name".to_string(),
-                    serde_json::json!("A鯖")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&("A鯖")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("content".to_string(), serde_json::json!("やっほー")),
-            ("attachments".to_string(), serde_json::json!(vec![])),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("やっほー")).unwrap(),
+            ),
+            (
+                "attachments".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
         ]);
         (cog._relay_chat_message(message)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                dest.sent
+                (dest.sent)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json(__pyv_3))
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
-                "**たろう**（A鯖）\nやっほー".to_string(),
+                ("**たろう**（A鯖）\nやっほー").to_string(),
             )]),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_bot_message_not_forwarded(&mut self) {
-        let mut dest = _FakeTextChannel::new(serde_json::json!(200));
+        let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:158:8)
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("bot".to_string(), serde_json::json!(true)),
-                    ("display_name".to_string(), serde_json::json!("AGOBOT"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("bot".to_string(), serde_json::to_value(&(true)).unwrap()),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&("AGOBOT")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
             (
                 "channel".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(100)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "name".to_string(),
-                    serde_json::json!("A鯖")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&("A鯖")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("content".to_string(), serde_json::json!("中継文")),
-            ("attachments".to_string(), serde_json::json!(vec![])),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("中継文")).unwrap(),
+            ),
+            (
+                "attachments".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
         ]);
         (cog._relay_chat_message(message)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                dest.sent
+                (dest.sent)
                     .iter()
-                    .map(|__pyv_5| __xlate_py_from_json(__pyv_5))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2710,39 +2842,57 @@ impl ChatRelayTest {
         );
     }
     pub async fn test_unlinked_channel_not_forwarded(&mut self) {
-        let mut dest = _FakeTextChannel::new(serde_json::json!(200));
+        let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("bot".to_string(), serde_json::json!(false)),
-                    ("display_name".to_string(), serde_json::json!("たろう"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&("たろう")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
             (
                 "channel".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(300)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "name".to_string(),
-                    serde_json::json!("A鯖")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&("A鯖")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("content".to_string(), serde_json::json!("hello")),
-            ("attachments".to_string(), serde_json::json!(vec![])),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("hello")).unwrap(),
+            ),
+            (
+                "attachments".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
         ]);
         (cog._relay_chat_message(message)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                dest.sent
+                (dest.sent)
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json(__pyv_7))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2821,37 +2971,77 @@ impl MembersPngTest {
         let mut voice_a = __XlateNamespace::new(vec![
             (
                 "members".to_string(),
-                serde_json::json!(vec![
-                    _fake_member(1, "alice", (), false),
-                    _fake_member(2, "bob", (), false)
-                ]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(_fake_member(1, "alice", (), false))).unwrap(),
+                        serde_json::to_value(&(_fake_member(2, "bob", (), false))).unwrap(),
+                    ]),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "name".to_string(),
-                    serde_json::json!("A鯖")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&("A鯖")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut voice_b = __XlateNamespace::new(vec![
             (
                 "members".to_string(),
-                serde_json::json!(vec![_fake_member(3, "carol", (), false)]),
+                serde_json::to_value(
+                    &(vec![serde_json::to_value(&(_fake_member(3, "carol", (), false))).unwrap()]),
+                )
+                .unwrap(),
             ),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "name".to_string(),
-                    serde_json::json!("B鯖")
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&("B鯖")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut channels = HashMap::from([(900, voice_a), (901, voice_b)]);
         let mut cog = _make_cog(channels);
-        cog.voice_sessions = _FakeManager::new(serde_json::json!(
-            serde_json::json!({ 10: __XlateNamespace::new(vec![("channel_id".to_string(), serde_json::json!(900))]), 20: __XlateNamespace::new(vec![("channel_id".to_string(), serde_json::json!(901))]) })
-        ));
+        cog.voice_sessions = _FakeManager::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            (10).to_string(),
+                            serde_json::to_value(
+                                &(__XlateNamespace::new(vec![(
+                                    "channel_id".to_string(),
+                                    serde_json::to_value(&(900)).unwrap(),
+                                )])),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            (20).to_string(),
+                            serde_json::to_value(
+                                &(__XlateNamespace::new(vec![(
+                                    "channel_id".to_string(),
+                                    serde_json::to_value(&(901)).unwrap(),
+                                )])),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:198:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:199:8)
         let mut png = (cog._members_png(10, 20)).await;

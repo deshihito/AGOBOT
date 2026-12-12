@@ -1479,6 +1479,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2760,7 +2819,7 @@ impl FakeStore {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }
             .as_object()
@@ -2769,7 +2828,7 @@ impl FakeStore {
             .into_iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                Some((format!("{}", k), serde_json::json!(dict(v))))
+                Some((format!("{}", k), serde_json::to_value(&(dict(v))).unwrap()))
             })
             .collect::<serde_json::Map<_, _>>(),
         );
@@ -3089,7 +3148,122 @@ impl PairAggregationTest {
     }
     fn __classvar_RUNS() -> Vec<Value> {
         static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 3000 }), serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1500 }), serde_json::json!({ "nurupo_user_id": "3", "ga_user_id": "2", "elapsed_ms": 2000 }), serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 9000 }), serde_json::json!({ "nurupo_user_id": "2", "elapsed_ms": 100 }), serde_json::json!("junk"), serde_json::json!({ "nurupo_user_id": "4", "ga_user_id": "5", "elapsed_ms": "abc" })]).clone()
+        DATA.get_or_init(|| {
+            vec![
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("nurupo_user_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("ga_user_id").to_string(),
+                            serde_json::to_value(&("3")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(3000)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("nurupo_user_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("ga_user_id").to_string(),
+                            serde_json::to_value(&("3")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(1500)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("nurupo_user_id").to_string(),
+                            serde_json::to_value(&("3")).unwrap(),
+                        ),
+                        (
+                            ("ga_user_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(2000)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("nurupo_user_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("ga_user_id").to_string(),
+                            serde_json::to_value(&("3")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(9000)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("nurupo_user_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(100)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                serde_json::to_value(&("junk")).unwrap(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("nurupo_user_id").to_string(),
+                            serde_json::to_value(&("4")).unwrap(),
+                        ),
+                        (
+                            ("ga_user_id").to_string(),
+                            serde_json::to_value(&("5")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&("abc")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            ]
+        })
+        .clone()
     }
     pub fn test_pair_best_and_reverse_pair_is_another_combo(&mut self) {
         let mut rows = _pair_records(PairAggregationTest::__classvar_RUNS());
@@ -3104,7 +3278,103 @@ impl PairAggregationTest {
         );
     }
     pub fn test_global_merges_guilds(&mut self) {
-        let mut all_settings = serde_json::json!({ "1": HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 3000 })])]), "9": HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1200 }), serde_json::json!({ "nurupo_user_id": "6", "ga_user_id": "7", "elapsed_ms": 800 })])]), "x": "not-a-dict" });
+        let mut all_settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("1").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("records").to_string(),
+                            serde_json::to_value(
+                                &(vec![(serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("nurupo_user_id").to_string(),
+                                            serde_json::to_value(&("2")).unwrap(),
+                                        ),
+                                        (
+                                            ("ga_user_id").to_string(),
+                                            serde_json::to_value(&("3")).unwrap(),
+                                        ),
+                                        (
+                                            ("elapsed_ms").to_string(),
+                                            serde_json::to_value(&(3000)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone()]),
+                            )
+                            .unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("9").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("records").to_string(),
+                            serde_json::to_value(
+                                &(vec![
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("nurupo_user_id").to_string(),
+                                                serde_json::to_value(&("2")).unwrap(),
+                                            ),
+                                            (
+                                                ("ga_user_id").to_string(),
+                                                serde_json::to_value(&("3")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed_ms").to_string(),
+                                                serde_json::to_value(&(1200)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("nurupo_user_id").to_string(),
+                                                serde_json::to_value(&("6")).unwrap(),
+                                            ),
+                                            (
+                                                ("ga_user_id").to_string(),
+                                                serde_json::to_value(&("7")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed_ms").to_string(),
+                                                serde_json::to_value(&(800)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ]),
+                            )
+                            .unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("x").to_string(),
+                    serde_json::to_value(&("not-a-dict")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut rows = _global_pair_records(all_settings);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3338,15 +3608,15 @@ impl OnMessageTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.store = Some(serde_json::json!(use_store(
-            self,
-            FakeStore::new(serde_json::Value::Null)
-        )));
-        self.channel = Some(serde_json::json!(make_channel(10)));
+        self.store = Some(
+            serde_json::to_value(&(use_store(self, FakeStore::new(serde_json::Value::Null))))
+                .unwrap(),
+        );
+        self.channel = Some(serde_json::to_value(&(make_channel(10))).unwrap());
         let mut patcher = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
         patcher.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.cog = Some(serde_json::json!(NurupoRta(__XlateNamespace::new(vec![]))));
+        self.cog = Some(serde_json::to_value(&(NurupoRta(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn say<__T0, __T1, __T2, __T3>(
         &mut self,
@@ -3359,8 +3629,20 @@ impl OnMessageTest {
     }
     // UNIMPLEMENTED: return type of `records` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:232:4)
     pub async fn test_record_and_announce(&mut self) {
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(3, "ｶﾞｯ", 1.5, serde_json::json!({}))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ｶﾞｯ",
+            1.5,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         let mut records = self.records();
         __xlate_assert_eq(
             __XlatePyVal::Int(((records).len() as i64) as i128),
@@ -3392,13 +3674,31 @@ impl OnMessageTest {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_self_ga_does_not_record(&mut self) {
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(2, "ガッ", 1, serde_json::json!({}))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            2,
+            "ガッ",
+            1,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         self.channel.send.assert_not_awaited();
-        (self.say(3, "ガッ", 2, serde_json::json!({}))).await;
+        (self.say(
+            3,
+            "ガッ",
+            2,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3410,19 +3710,49 @@ impl OnMessageTest {
         );
     }
     pub async fn test_expired_nurupo_does_not_record(&mut self) {
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(3, "ガッ", 61, serde_json::json!({}))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ガッ",
+            61,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_six_char_ga_does_not_trigger(&mut self) {
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(3, "ガガガガガガ", 1, serde_json::json!({}))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ガガガガガガ",
+            1,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.say(3, "ガッ", 2, serde_json::json!({}))).await;
+        (self.say(
+            3,
+            "ガッ",
+            2,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3431,10 +3761,34 @@ impl OnMessageTest {
         );
     }
     pub async fn test_fifo_through_messages(&mut self) {
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(3, "ぬるぽ", 1, serde_json::json!({}))).await;
-        (self.say(4, "ガッ", 2, serde_json::json!({}))).await;
-        (self.say(4, "ガッ", 3, serde_json::json!({}))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ぬるぽ",
+            1,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            4,
+            "ガッ",
+            2,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            4,
+            "ガッ",
+            3,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         let mut records = self.records();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3442,8 +3796,20 @@ impl OnMessageTest {
     }
     pub async fn test_other_channel_does_not_pair(&mut self) {
         let mut other = make_channel(20);
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(3, "ガッ", 1, serde_json::json!({ "channel": other }))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ガッ",
+            1,
+            HashMap::from([("channel".to_string(), other)]),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3454,20 +3820,46 @@ impl OnMessageTest {
             9,
             "ぬるぽ",
             0,
-            serde_json::json!({ "bot": true, "channel": ch_a }),
+            serde_json::Value::Object(
+                vec![
+                    (("bot").to_string(), serde_json::to_value(&(true)).unwrap()),
+                    (
+                        ("channel").to_string(),
+                        serde_json::to_value(&(ch_a)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
-        (self.say(3, "ガッ", 1, serde_json::json!({ "channel": ch_a }))).await;
+        (self.say(3, "ガッ", 1, HashMap::from([("channel".to_string(), ch_a)]))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut ch_b = make_channel(30);
-        (self.say(2, "ぬるぽ", 10, serde_json::json!({ "channel": ch_b }))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            10,
+            HashMap::from([("channel".to_string(), ch_b)]),
+        ))
+        .await;
         (self.say(
             9,
             "ガッ",
             11,
-            serde_json::json!({ "bot": true, "channel": ch_b }),
+            serde_json::Value::Object(
+                vec![
+                    (("bot").to_string(), serde_json::to_value(&(true)).unwrap()),
+                    (
+                        ("channel").to_string(),
+                        serde_json::to_value(&(ch_b)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         todo!(
@@ -3478,14 +3870,39 @@ impl OnMessageTest {
             2,
             "ぬるぽ",
             20,
-            serde_json::json!({ "webhook_id": 999, "channel": ch_c }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("webhook_id").to_string(),
+                        serde_json::to_value(&(999)).unwrap(),
+                    ),
+                    (
+                        ("channel").to_string(),
+                        serde_json::to_value(&(ch_c)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
-        (self.say(3, "ガッ", 21, serde_json::json!({ "channel": ch_c }))).await;
+        (self.say(
+            3,
+            "ガッ",
+            21,
+            HashMap::from([("channel".to_string(), ch_c)]),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.say(3, "ガッ", 12, serde_json::json!({ "channel": ch_b }))).await;
+        (self.say(
+            3,
+            "ガッ",
+            12,
+            HashMap::from([("channel".to_string(), ch_b)]),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3520,12 +3937,48 @@ impl OnMessageTest {
         );
     }
     pub async fn test_new_record_flag_only_when_beating_pair_best(&mut self) {
-        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
-        (self.say(3, "ガッ", 3, serde_json::json!({}))).await;
-        (self.say(2, "ぬるぽ", 10, serde_json::json!({}))).await;
-        (self.say(3, "ガッ", 11, serde_json::json!({}))).await;
-        (self.say(2, "ぬるぽ", 20, serde_json::json!({}))).await;
-        (self.say(3, "ガッ", 22, serde_json::json!({}))).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            0,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ガッ",
+            3,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            10,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ガッ",
+            11,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            20,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
+        (self.say(
+            3,
+            "ガッ",
+            22,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         let mut descriptions = self
             .channel
             .send
@@ -3691,13 +4144,201 @@ impl BoardTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.store = Some(serde_json::json!(use_store(
-            self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1500 }), serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 9000 }), serde_json::json!({ "nurupo_user_id": "3", "ga_user_id": "2", "elapsed_ms": 2000 }), serde_json::json!({ "nurupo_user_id": "4", "ga_user_id": "5", "elapsed_ms": 500 })])]) }), "9": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1200 }), serde_json::json!({ "nurupo_user_id": "6", "ga_user_id": "7", "elapsed_ms": 800 })])]) }) })
+        self.store = Some(
+            serde_json::to_value(
+                &(use_store(
+                    self,
+                    FakeStore::new(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("1").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (__data_SECTION()).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("nurupo_user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("ga_user_id").to_string(),
+                                                                    serde_json::to_value(&("3"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed_ms").to_string(),
+                                                                    serde_json::to_value(&(1500))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("nurupo_user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("ga_user_id").to_string(),
+                                                                    serde_json::to_value(&("3"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed_ms").to_string(),
+                                                                    serde_json::to_value(&(9000))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("nurupo_user_id").to_string(),
+                                                                    serde_json::to_value(&("3"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("ga_user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed_ms").to_string(),
+                                                                    serde_json::to_value(&(2000))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("nurupo_user_id").to_string(),
+                                                                    serde_json::to_value(&("4"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("ga_user_id").to_string(),
+                                                                    serde_json::to_value(&("5"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed_ms").to_string(),
+                                                                    serde_json::to_value(&(500))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                    ]),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("9").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (__data_SECTION()).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("nurupo_user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("ga_user_id").to_string(),
+                                                                    serde_json::to_value(&("3"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed_ms").to_string(),
+                                                                    serde_json::to_value(&(1200))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("nurupo_user_id").to_string(),
+                                                                    serde_json::to_value(&("6"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("ga_user_id").to_string(),
+                                                                    serde_json::to_value(&("7"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed_ms").to_string(),
+                                                                    serde_json::to_value(&(800))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                    ]),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )),
             )
-        )));
-        self.cog = Some(serde_json::json!(NurupoRta(__XlateNamespace::new(vec![]))));
+            .unwrap(),
+        );
+        self.cog = Some(serde_json::to_value(&(NurupoRta(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn test_local_fastest_board(&mut self) {
         let (mut embed, mut png) = (self.cog.build_board(1, 2)).await;
@@ -3850,7 +4491,8 @@ impl BoardViewTest {
     }
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:405:4)
     pub fn test_buttons_match_sokunuke_board_layout(&mut self) {
-        let (mut view, mut _cog) = self.make_view(serde_json::json!({}));
+        let (mut view, mut _cog) =
+            self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut labels = view
             .children
             .into_iter()
@@ -3875,9 +4517,10 @@ impl BoardViewTest {
         );
     }
     pub async fn test_scope_switch_reloads_as_pressing_user(&mut self) {
-        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
+        let (mut view, mut cog) =
+            self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         (view.load()).await;
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(9))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         ((view._make_scope("me"))(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3894,8 +4537,9 @@ impl BoardViewTest {
         );
     }
     pub async fn test_speed_switch(&mut self) {
-        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(2))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let (mut view, mut cog) =
+            self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(2)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         ((view._make_speed(true))(interaction)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -4041,13 +4685,13 @@ impl NurupoBoardDispatchTest {
             Some(16777215),
             None,
         );
-        let mut nurupo = __XlateNamespace::new(vec![("build_board".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut nurupo = __XlateNamespace::new(vec![("build_board".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = GeneralCog.__new__(GeneralCog);
         cog.bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "NurupoRta" { nurupo } else { () }),
+            serde_json::to_value(&(|name| if name == "NurupoRta" { nurupo } else { () })).unwrap(),
         )]);
-        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(123)), ("guild".to_string(), serde_json::json!(())), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(456)), ("display_name".to_string(), serde_json::json!("自分"))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_nurupo_rta.py:488:8)
         interaction.get_attr("response").defer.assert_awaited_once();
         let mut kwargs = interaction.get_attr("followup").send.await_args.kwargs;

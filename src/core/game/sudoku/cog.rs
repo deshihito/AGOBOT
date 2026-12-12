@@ -711,8 +711,10 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/sudoku/cog.py:26:0)
 
+pub use crate::core::game::sudoku::sudoku::daily_puzzle;
+pub use crate::core::game::sudoku::sudoku::generate;
 pub use crate::core::game::sudoku::sudoku::DIFFICULTIES;
-// UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): board_text, daily_puzzle, generate, is_complete_and_valid (core/game/sudoku/cog.py:27:0)
+// UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): board_text, is_complete_and_valid (core/game/sudoku/cog.py:27:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/sudoku/cog.py:28:0)
 

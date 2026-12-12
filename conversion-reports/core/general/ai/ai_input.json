@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_input.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 52,
- "partial": 9,
+ "total": 98,
+ "full": 81,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/general/ai/ai_input.py:6:0",
@@ -19,22 +19,28 @@
    "reason": "import `xml.etree.ElementTree` has no Rust mapping"
   },
   {
-   "src": "core/general/ai/ai_input.py:32:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `attachment_mime` has unannotated parameter(s): attachment"
+   "src": "core/general/ai/ai_input.py:33:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
   },
   {
-   "src": "core/general/ai/ai_input.py:39:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `has_image_attachment` has unannotated parameter(s): attachments"
+   "src": "core/general/ai/ai_input.py:33:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_input.py:36:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `mimetypes.guess_type` has no rule"
   },
   {
    "src": "core/general/ai/ai_input.py:43:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_user_content` has unannotated parameter(s): attachments"
+   "reason": "function build_user_content: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [
@@ -96,6 +102,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ]
 }

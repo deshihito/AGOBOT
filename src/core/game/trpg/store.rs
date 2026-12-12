@@ -268,35 +268,56 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"TRPG_CHARACTERS_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"TRPG_CHARACTERS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 #[derive(Debug)]
 pub struct CharacterStore {
     pub _path: PathBuf,
     pub _lock: Option<Value>,
-    pub _data: Option<Value>,
+    pub _data: Value,
 }
 impl CharacterStore {
     pub fn new(path: Value) -> Self {
         let mut __this = Self {
             _path: std::path::PathBuf::new(),
             _lock: None,
-            _data: None,
+            _data: serde_json::Value::Null,
         };
         __this._path = if path.is_some() {
             std::path::PathBuf::from(path)
         } else {
             default_path()
         };
-        __this._lock = Some(serde_json::json!(threading.RLock()));
-        __this._data = Some(serde_json::json!(__this._load()));
+        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
+        __this._data = __this._load();
         __this
     }
-    pub fn _load(&mut self) {
-        todo!("UNIMPLEMENTED: method `_load` return type annotation has no Rust equivalent")
+    pub fn _load(&mut self) -> Value {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/game/trpg/store.py:34:8)
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            return serde_json::Value::Object(vec![].into_iter().collect());
+        }
+        serde_json::Value::Object(
+            raw.items()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
     }
     pub fn _save(&mut self) {
         {
@@ -383,8 +404,8 @@ impl CharacterStore {
     pub fn _key(user_id: i64, pack_id: String) -> String {
         format!("{}:{}", (user_id as i64), pack_id)
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `get` return type annotation has no Rust equivalent")
+    pub fn get(&mut self, user_id: i64, pack_id: String) -> Option<Value> {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/trpg/store.py:59:8)
     }
     pub fn put<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `put` has unannotated parameter `character`")

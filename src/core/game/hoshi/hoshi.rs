@@ -862,16 +862,19 @@ impl HoshiGame {
             __xlate_raise("ValueError", format!("{}", "3〜6人必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(serde_json::json!(
-            ({
-                let __v = (rng).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    __XlateRandom::new_unseeded()
-                }
-            })
-        ));
+        __this.rng = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rng).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        __XlateRandom::new_unseeded()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         __this.owned = players
             .iter()
             .map(|uid| {
@@ -922,8 +925,15 @@ impl HoshiGame {
                 None => __xlate_raise("ValueError", "value is not in list".to_string()),
             }
         };
-        self.turn_order = __xlate_slice_vec(&alive, Some(idx as i64), None, None)
-            + __xlate_slice_vec(&alive, None, Some(idx as i64), None);
+        self.turn_order = (__xlate_slice_vec(&alive, Some(idx as i64), None, None))
+            .iter()
+            .cloned()
+            .chain(
+                (__xlate_slice_vec(&alive, None, Some(idx as i64), None))
+                    .iter()
+                    .cloned(),
+            )
+            .collect::<Vec<_>>();
         self.turn_pos = 0;
         self.stacks = self
             .players
@@ -1014,15 +1024,18 @@ impl HoshiGame {
         self.bid_amount = amount;
         self.bids = HashMap::from([(user_id, amount)]);
         self.passed = std::collections::HashSet::new();
-        self._bid_pos = Some(serde_json::json!(
-            ({
-                let __v = user_id;
-                match self.turn_order.iter().position(|__x| __x == &__v) {
-                    Some(__p) => __p as i64,
-                    None => __xlate_raise("ValueError", "value is not in list".to_string()),
-                }
-            })
-        ));
+        self._bid_pos = Some(
+            serde_json::to_value(
+                &({
+                    let __v = user_id;
+                    match self.turn_order.iter().position(|__x| __x == &__v) {
+                        Some(__p) => __p as i64,
+                        None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         true
     }
     pub fn _bid_turn(&mut self) -> i64 {
@@ -1092,32 +1105,63 @@ impl HoshiGame {
     }
     pub fn _discard_random(&mut self, user_id: i64) -> Option<String> {
         let mut pool = vec![];
-        for kind in (FLOWER, BOMB).into_iter() {
-            pool += vec![kind]
-                * self
+        for kind in {
+            let __t = ((FLOWER, BOMB));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            pool += {
+                let __seq = (vec![kind]);
+                let __n = (self
                     .owned
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                     .clone()
                     .get(&kind)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
-                    .clone();
-            pool += vec![kind] * {
-                let __v = kind;
-                self.stacks
-                    .get(&user_id)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-                    .clone()
+                    .clone())
+                .max(0) as usize;
+                __seq
                     .iter()
-                    .filter(|__x| *__x == &__v)
-                    .count() as i64
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
             };
-            pool += vec![kind]
-                * self
+            pool += {
+                let __seq = (vec![kind]);
+                let __n = ({
+                    let __v = kind;
+                    self.stacks
+                        .get(&user_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                        .clone()
+                        .iter()
+                        .filter(|__x| *__x == &__v)
+                        .count() as i64
+                })
+                .max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            };
+            pool += {
+                let __seq = (vec![kind]);
+                let __n = (self
                     .flipped
                     .iter()
                     .filter(|(owner, k)| owner == user_id && k == kind)
-                    .count() as i64;
+                    .count() as i64)
+                    .max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            };
         }
         if !(!(pool).is_empty()) {
             return None;
@@ -1129,7 +1173,8 @@ impl HoshiGame {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, (owner, k)) = __comp_item.clone();
                 if owner == user_id && k == lost {

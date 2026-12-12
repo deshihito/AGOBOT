@@ -6,8 +6,6 @@
 //!   claim の不一致では適用しない / 古い processing は中断として failed
 //! - MarketStore.apply_convert の保存則（プール＋保有＝総量）
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1144,6 +1142,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2436,52 +2493,293 @@ impl ParseMarketOpTest {
         __errs
     }
     pub fn test_buy_ok(&mut self) {
-        let mut op = bridge.parse_market_op(serde_json::json!({ "id": "op-12345678", "kind": "buy", "userId": "1000302102473613373", "amountAga": 500 }));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut op = crate::core::general::market::worldbox_bridge::parse_market_op(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(&("op-12345678")).unwrap(),
+                    ),
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("buy")).unwrap(),
+                    ),
+                    (
+                        ("userId").to_string(),
+                        serde_json::to_value(&("1000302102473613373")).unwrap(),
+                    ),
+                    (
+                        ("amountAga").to_string(),
+                        serde_json::to_value(&(500)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(op["amountAga"])),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_sell_ok_float(&mut self) {
-        let mut op = bridge.parse_market_op(serde_json::json!({ "id": "op-12345678", "kind": "sell", "userId": "12345", "tokenAmount": 2.5 }));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut op = crate::core::general::market::worldbox_bridge::parse_market_op(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(&("op-12345678")).unwrap(),
+                    ),
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("sell")).unwrap(),
+                    ),
+                    (
+                        ("userId").to_string(),
+                        serde_json::to_value(&("12345")).unwrap(),
+                    ),
+                    (
+                        ("tokenAmount").to_string(),
+                        serde_json::to_value(&(2.5)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(op["tokenAmount"])),
+            __XlatePyVal::Float((2.5)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_convert_ok(&mut self) {
-        let mut op = bridge.parse_market_op(serde_json::json!({ "id": "op-12345678", "kind": "convert", "userId": "12345", "count": 3 }));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut op = crate::core::general::market::worldbox_bridge::parse_market_op(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(&("op-12345678")).unwrap(),
+                    ),
+                    (
+                        ("kind").to_string(),
+                        serde_json::to_value(&("convert")).unwrap(),
+                    ),
+                    (
+                        ("userId").to_string(),
+                        serde_json::to_value(&("12345")).unwrap(),
+                    ),
+                    (("count").to_string(), serde_json::to_value(&(3)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(op["count"])),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rejects_bad_shapes(&mut self) {
-        let mut base = serde_json::json!({ "id": "op-12345678", "kind": "buy", "userId": "12345", "amountAga": 100 });
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        let mut base = serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&("op-12345678")).unwrap(),
+                ),
+                (
+                    ("kind").to_string(),
+                    serde_json::to_value(&("buy")).unwrap(),
+                ),
+                (
+                    ("userId").to_string(),
+                    serde_json::to_value(&("12345")).unwrap(),
+                ),
+                (
+                    ("amountAga").to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(())) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            )) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            )) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            )) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            )) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            )) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            )) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&("op-12345678")).unwrap(),
+                        ),
+                        (
+                            ("kind").to_string(),
+                            serde_json::to_value(&("sell")).unwrap(),
+                        ),
+                        (
+                            ("userId").to_string(),
+                            serde_json::to_value(&("12345")).unwrap(),
+                        ),
+                        (
+                            ("tokenAmount").to_string(),
+                            serde_json::to_value(&(-1)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            )) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&("op-12345678")).unwrap(),
+                        ),
+                        (
+                            ("kind").to_string(),
+                            serde_json::to_value(&("convert")).unwrap(),
+                        ),
+                        (
+                            ("userId").to_string(),
+                            serde_json::to_value(&("12345")).unwrap(),
+                        ),
+                        (("count").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            )) {
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -2499,7 +2797,7 @@ impl FakeKV {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -2629,26 +2927,76 @@ impl PollOnceTest {
         __errs
     }
     pub async fn test_pending_buy_becomes_done_and_snapshot_published(&mut self) {
-        let mut kv = FakeKV::new(
-            serde_json::json!({ "op-12345678": serde_json::json!({ "id": "op-12345678", "kind": "buy", "status": "pending", "userId": "12345", "amountAga": 500 }) }),
-        );
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                ("op-12345678").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&("op-12345678")).unwrap(),
+                        ),
+                        (
+                            ("kind").to_string(),
+                            serde_json::to_value(&("buy")).unwrap(),
+                        ),
+                        (
+                            ("status").to_string(),
+                            serde_json::to_value(&("pending")).unwrap(),
+                        ),
+                        (
+                            ("userId").to_string(),
+                            serde_json::to_value(&("12345")).unwrap(),
+                        ),
+                        (
+                            ("amountAga").to_string(),
+                            serde_json::to_value(&(500)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut handled = (make_bridge(kv, (), (), (), ()).poll_once()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut record = kv.records["op-12345678"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((record)
+                    .get("result")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result")))
+                    .clone())
+                .get("tokens")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tokens")))
+                .clone()),
+            ),
+            __XlatePyVal::Float((4.95)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                crate::core::general::market::worldbox_bridge::SNAPSHOT_KEY.to_string(),
+                (crate::core::general::market::worldbox_bridge::SNAPSHOT_KEY).to_string(),
             ),
-            match &kv.records {
-                Some(__pyv_1) => __xlate_py_from_json(__pyv_1),
+            match &(kv.records) {
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2657,40 +3005,182 @@ impl PollOnceTest {
     }
     pub async fn test_failed_result_becomes_failed_with_error(&mut self) {
         // UNIMPLEMENTED: function `ng_buy` has unannotated parameter(s): user_id, amount (tests/test_worldbox_market_bridge.py:115:8)
-        let mut kv = FakeKV::new(
-            serde_json::json!({ "op-12345678": serde_json::json!({ "id": "op-12345678", "kind": "buy", "status": "pending", "userId": "12345", "amountAga": 500 }) }),
-        );
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                ("op-12345678").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&("op-12345678")).unwrap(),
+                        ),
+                        (
+                            ("kind").to_string(),
+                            serde_json::to_value(&("buy")).unwrap(),
+                        ),
+                        (
+                            ("status").to_string(),
+                            serde_json::to_value(&("pending")).unwrap(),
+                        ),
+                        (
+                            ("userId").to_string(),
+                            serde_json::to_value(&("12345")).unwrap(),
+                        ),
+                        (
+                            ("amountAga").to_string(),
+                            serde_json::to_value(&(500)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (make_bridge(kv, ng_buy, (), (), ()).poll_once()).await;
         let mut record = kv.records["op-12345678"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("error")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "error")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("コインが不足しています。").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_invalid_op_becomes_failed(&mut self) {
-        let mut kv = FakeKV::new(
-            serde_json::json!({ "op-12345678": serde_json::json!({ "id": "op-12345678", "kind": "buy", "status": "pending", "userId": "not-a-number", "amountAga": 500 }) }),
-        );
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                ("op-12345678").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&("op-12345678")).unwrap(),
+                        ),
+                        (
+                            ("kind").to_string(),
+                            serde_json::to_value(&("buy")).unwrap(),
+                        ),
+                        (
+                            ("status").to_string(),
+                            serde_json::to_value(&("pending")).unwrap(),
+                        ),
+                        (
+                            ("userId").to_string(),
+                            serde_json::to_value(&("not-a-number")).unwrap(),
+                        ),
+                        (
+                            ("amountAga").to_string(),
+                            serde_json::to_value(&(500)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (make_bridge(kv, (), (), (), ()).poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((kv.records["op-12345678"])
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_stale_processing_becomes_failed(&mut self) {
-        let mut kv = FakeKV::new(
-            serde_json::json!({ "op-12345678": serde_json::json!({ "id": "op-12345678", "kind": "sell", "status": "processing", "userId": "12345", "tokenAmount": 1.0, "processingAt": 1 }) }),
-        );
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                ("op-12345678").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&("op-12345678")).unwrap(),
+                        ),
+                        (
+                            ("kind").to_string(),
+                            serde_json::to_value(&("sell")).unwrap(),
+                        ),
+                        (
+                            ("status").to_string(),
+                            serde_json::to_value(&("processing")).unwrap(),
+                        ),
+                        (
+                            ("userId").to_string(),
+                            serde_json::to_value(&("12345")).unwrap(),
+                        ),
+                        (
+                            ("tokenAmount").to_string(),
+                            serde_json::to_value(&(1.0)).unwrap(),
+                        ),
+                        (
+                            ("processingAt").to_string(),
+                            serde_json::to_value(&(1)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (make_bridge(kv, (), (), (), ()).poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((kv.records["op-12345678"])
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_snapshot_key_is_not_treated_as_op(&mut self) {
-        let mut kv = FakeKV::new(
-            serde_json::json!({ crate::core::general::market::worldbox_bridge::SNAPSHOT_KEY: HashMap::from([("rate".to_string(), 100.0)]) }),
-        );
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                (crate::core::general::market::worldbox_bridge::SNAPSHOT_KEY).to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("rate").to_string(),
+                        serde_json::to_value(&(100.0)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut handled = (make_bridge(kv, (), (), (), ()).poll_once()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2750,23 +3240,58 @@ impl SnapshotAndConvertTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(market_core.MarketStore()));
+        self.store = Some(serde_json::to_value(&(market_core.MarketStore())).unwrap());
     }
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
     }
     pub fn test_snapshot_shape(&mut self) {
-        let mut snap = bridge.build_snapshot(self.store);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snap =
+            crate::core::general::market::worldbox_bridge::build_snapshot(self.store, None);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("rate")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((crate::core::general::market::market::ANCHOR_RATE)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("history").to_string()),
+            __xlate_py_from_json(&(snap)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("balances").to_string()),
+            __xlate_py_from_json(&(snap)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("halted")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "halted")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("tradeCapAga")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tradeCapAga")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_convert_moves_from_pool_and_keeps_supply(&mut self) {
@@ -2779,14 +3304,14 @@ impl SnapshotAndConvertTest {
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_convert_rejects_more_than_pool(&mut self) {
-        let __ut_res_2 = __xlate_catch(|| {
+        let __ut_res_20 = __xlate_catch(|| {
             self.store.apply_convert(
                 "12345",
                 crate::core::general::market::market::TOTAL_TOKEN_SUPPLY + 1.0,
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_2,
+            __ut_res_20,
             "TradeError",
             "TradeError",
             None,

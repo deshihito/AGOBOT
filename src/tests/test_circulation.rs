@@ -2144,6 +2144,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3429,16 +3488,48 @@ impl _StubRng {
             _floats: None,
             _uniform_value: None,
         };
-        __this._ints = Some(serde_json::json!(ints
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this._floats = Some(serde_json::json!(floats
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this._ints = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (ints);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this._floats = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (floats);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this._uniform_value = Some(uniform_value);
         __this
     }
@@ -3520,39 +3611,50 @@ impl MiningDefinitionTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::game::mining::FAIL_RATE),
-            __XlatePyVal::Float(0.2),
+            __XlatePyVal::Float((crate::core::game::mining::FAIL_RATE)),
+            __XlatePyVal::Float((0.2)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::game::mining::JACKPOT_RATE),
-            __XlatePyVal::Float(0.1),
+            __XlatePyVal::Float((crate::core::game::mining::JACKPOT_RATE)),
+            __XlatePyVal::Float((0.1)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Float(crate::core::game::mining::JACKPOT_POOL_MIN_RATE),
-                __XlatePyVal::Float(crate::core::game::mining::JACKPOT_POOL_MAX_RATE),
+                __XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MIN_RATE)),
+                __XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MAX_RATE)),
             ]),
-            __XlatePyVal::Tuple(vec![__XlatePyVal::Float(0.01), __XlatePyVal::Float(0.1)]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Float((0.01)),
+                __XlatePyVal::Float((0.1)),
+            ]),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_old_daily_caps_are_gone(&mut self) {
-        for name in (
-            "YIELD_TABLE",
-            "DAILY_USER_LIMIT",
-            "COOLDOWN_HOURS",
-            "DAILY_GLOBAL_COIN_CAP",
-            "DAILY_GLOBAL_MATERIAL_CAP",
-        )
+        for name in {
+            let __t = ((
+                "YIELD_TABLE",
+                "DAILY_USER_LIMIT",
+                "COOLDOWN_HOURS",
+                "DAILY_GLOBAL_COIN_CAP",
+                "DAILY_GLOBAL_MATERIAL_CAP",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-        {
+        } {
             __xlate_assert_false(
-                __XlatePyVal::Bool(hasattr(mining, name)),
+                __XlatePyVal::Bool((hasattr(mining, name))),
                 self.__base.long_message,
                 Some(format!("{}", name)),
             );
@@ -3784,7 +3886,62 @@ impl MiningStoreTest {
         let mut path = _write_state(
             tmp,
             "mining.json".to_string(),
-            serde_json::json!({ "users": serde_json::json!({ "7": serde_json::json!({ "last": __data_T0().isoformat(), "day": "2026-01-01", "count": 3 }) }), "daily": serde_json::json!({ "date": "2026-01-01", "coins": 5, "materials": 5 }) }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("users").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("7").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("last").to_string(),
+                                            serde_json::to_value(&(__data_T0().isoformat()))
+                                                .unwrap(),
+                                        ),
+                                        (
+                                            ("day").to_string(),
+                                            serde_json::to_value(&("2026-01-01")).unwrap(),
+                                        ),
+                                        (
+                                            ("count").to_string(),
+                                            serde_json::to_value(&(3)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("daily").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("date").to_string(),
+                                    serde_json::to_value(&("2026-01-01")).unwrap(),
+                                ),
+                                (("coins").to_string(), serde_json::to_value(&(5)).unwrap()),
+                                (
+                                    ("materials").to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         let mut store = mining.MiningStore(path);
         let mut status = store.status("7", __data_T0());
@@ -3837,10 +3994,15 @@ impl LotteryDefinitionTest {
     }
     pub fn test_prize_shares_sum_to_one(&mut self) {
         for (count, shares) in lottery.PRIZE_SHARES.iter() {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Int(((shares).len() as i64) as i128),
+                __XlatePyVal::Int((count) as i128),
+                self.__base.long_message,
+                None,
+            );
             __xlate_assert_almost_eq(
-                __XlatePyVal::Int((shares.into_iter().sum::<i64>()) as i128),
-                __XlatePyVal::Float(1.0),
+                __XlatePyVal::Float((shares.iter().cloned().sum::<i64>())),
+                __XlatePyVal::Float((1.0)),
                 None,
                 None,
                 false,
@@ -4029,7 +4191,37 @@ impl LotteryStoreTest {
         let mut path = _write_state(
             tmp,
             "lottery.json".to_string(),
-            serde_json::json!({ "round": serde_json::json!({ "id": 5, "pool": 300, "tickets": serde_json::json!({  }), "closes_at": "2026-01-01T21:00:00+09:00" }), "history": vec![] }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("round").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (("id").to_string(), serde_json::to_value(&(5)).unwrap()),
+                                (("pool").to_string(), serde_json::to_value(&(300)).unwrap()),
+                                (
+                                    ("tickets").to_string(),
+                                    (serde_json::Value::Object(vec![].into_iter().collect()))
+                                        .clone(),
+                                ),
+                                (
+                                    ("closes_at").to_string(),
+                                    serde_json::to_value(&("2026-01-01T21:00:00+09:00")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("history").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         let mut store = lottery.LotteryStore(path);
         let mut result = store.settle_if_due();
@@ -4157,7 +4349,54 @@ impl LotteryStoreTest {
         let mut path = _write_state(
             tmp,
             "lottery.json".to_string(),
-            serde_json::json!({ "round": serde_json::json!({ "id": 1, "pool": 1009, "tickets": HashMap::from([("a".to_string(), 1), ("b".to_string(), 1), ("c".to_string(), 1)]), "closes_at": "2026-01-01T21:00:00+09:00" }), "history": vec![] }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("round").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (("id").to_string(), serde_json::to_value(&(1)).unwrap()),
+                                (("pool").to_string(), serde_json::to_value(&(1009)).unwrap()),
+                                (
+                                    ("tickets").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("a").to_string(),
+                                                serde_json::to_value(&(1)).unwrap(),
+                                            ),
+                                            (
+                                                ("b").to_string(),
+                                                serde_json::to_value(&(1)).unwrap(),
+                                            ),
+                                            (
+                                                ("c").to_string(),
+                                                serde_json::to_value(&(1)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                                (
+                                    ("closes_at").to_string(),
+                                    serde_json::to_value(&("2026-01-01T21:00:00+09:00")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("history").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         let mut store = lottery.LotteryStore(path);
         let mut result = store.settle_if_due();
@@ -4632,8 +4871,20 @@ impl CogFlowTest {
             tmp,
             wallet,
             _StubRng::new(
-                serde_json::json!(vec![3, 300]),
-                serde_json::json!(vec![0.99, 0.99]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
                 serde_json::Value::Null,
             ),
             (),
@@ -4670,8 +4921,8 @@ impl CogFlowTest {
             tmp,
             wallet,
             _StubRng::new(
-                serde_json::json!(vec![3]),
-                serde_json::json!(()),
+                serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap()])).unwrap(),
+                serde_json::to_value(&(())).unwrap(),
                 serde_json::Value::Null,
             ),
             (),
@@ -4680,15 +4931,14 @@ impl CogFlowTest {
         let mut message = __xlate_block_on(cog.execute_mining(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_not_in(
-            __XlatePyVal::Str("1".to_string()),
+            __XlatePyVal::Str(("1").to_string()),
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_35, __pyv_36)| {
                         (
-                            __XlatePyVal::Str(__pyk_35.to_string()),
-                            __XlatePyVal::Int((*__pyv_36) as i128),
+                            __XlatePyVal::Str((__pyk_35).to_string()),
+                            __XlatePyVal::Int((*(__pyv_36)) as i128),
                         )
                     })
                     .collect(),
@@ -4709,8 +4959,20 @@ impl CogFlowTest {
             tmp,
             wallet,
             _StubRng::new(
-                serde_json::json!(vec![3, 300]),
-                serde_json::json!(vec![0.99, 0.99]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
                 serde_json::Value::Null,
             ),
             (),
@@ -4735,8 +4997,20 @@ impl CogFlowTest {
             tmp,
             wallet,
             _StubRng::new(
-                serde_json::json!(vec![1, 100]),
-                serde_json::json!(vec![0.99, 0.99]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(1)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
                 serde_json::Value::Null,
             ),
             (),
@@ -4885,24 +5159,23 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_46, __pyv_47)| {
                         (
-                            __XlatePyVal::Str(__pyk_46.to_string()),
-                            __XlatePyVal::Int((*__pyv_47) as i128),
+                            __XlatePyVal::Str((__pyk_46).to_string()),
+                            __XlatePyVal::Int((*(__pyv_47)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((10000) as i128),
                 ),
             ]),
@@ -4926,24 +5199,23 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_51, __pyv_52)| {
                         (
-                            __XlatePyVal::Str(__pyk_51.to_string()),
-                            __XlatePyVal::Int((*__pyv_52) as i128),
+                            __XlatePyVal::Str((__pyk_51).to_string()),
+                            __XlatePyVal::Int((*(__pyv_52)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((10000) as i128),
                 ),
             ]),
@@ -4970,24 +5242,23 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_56, __pyv_57)| {
                         (
-                            __XlatePyVal::Str(__pyk_56.to_string()),
-                            __XlatePyVal::Int((*__pyv_57) as i128),
+                            __XlatePyVal::Str((__pyk_56).to_string()),
+                            __XlatePyVal::Int((*(__pyv_57)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int(
                         (crate::core::general::circulation::steal::TARGET_MIN_BALANCE - 1) as i128,
                     ),
@@ -5016,24 +5287,23 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_61, __pyv_62)| {
                         (
-                            __XlatePyVal::Str(__pyk_61.to_string()),
-                            __XlatePyVal::Int((*__pyv_62) as i128),
+                            __XlatePyVal::Str((__pyk_61).to_string()),
+                            __XlatePyVal::Int((*(__pyv_62)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1500) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((9500) as i128),
                 ),
             ]),
@@ -5062,24 +5332,23 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_65, __pyv_66)| {
                         (
-                            __XlatePyVal::Str(__pyk_65.to_string()),
-                            __XlatePyVal::Int((*__pyv_66) as i128),
+                            __XlatePyVal::Str((__pyk_65).to_string()),
+                            __XlatePyVal::Int((*(__pyv_66)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1500) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((9500) as i128),
                 ),
             ]),
@@ -5101,26 +5370,25 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_70, __pyv_71)| {
                         (
-                            __XlatePyVal::Str(__pyk_70.to_string()),
-                            __XlatePyVal::Int((*__pyv_71) as i128),
+                            __XlatePyVal::Str((__pyk_70).to_string()),
+                            __XlatePyVal::Int((*(__pyv_71)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int(
                         (1000 - crate::core::general::circulation::steal::FINE_AMOUNT) as i128,
                     ),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int(
                         (10000 + crate::core::general::circulation::steal::FINE_AMOUNT) as i128,
                     ),
@@ -5158,24 +5426,23 @@ impl CogFlowTest {
         __xlate_block_on(cog.execute_steal(1, 2));
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_75, __pyv_76)| {
                         (
-                            __XlatePyVal::Str(__pyk_75.to_string()),
-                            __XlatePyVal::Int((*__pyv_76) as i128),
+                            __XlatePyVal::Str((__pyk_75).to_string()),
+                            __XlatePyVal::Int((*(__pyv_76)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((0) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((10030) as i128),
                 ),
             ]),
@@ -5227,7 +5494,10 @@ impl RegistryTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        for action_id in ("general:mining", "general:lottery_buy", "general:steal").into_iter() {
+        for action_id in {
+            let __t = (("general:mining", "general:lottery_buy", "general:steal"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut spec = registry.by_id(action_id);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

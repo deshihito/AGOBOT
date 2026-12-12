@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 306,
- "full": 271,
- "partial": 12,
+ "total": 485,
+ "full": 438,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:23:0",
@@ -43,10 +43,64 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/workshop/cog.py:86:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `workshop_panel_content` cannot be determined uniquely from its return statements"
+   "src": "core/general/workshop/cog.py:96:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `machines` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:98:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pending_cycles` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:103:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:108:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:111:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:112:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `sections` has an unsupported type annotation"
+  },
+  {
+   "src": "core/general/workshop/cog.py:113:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `streak_status` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:118:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `commissions` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:123:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:123:50",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/workshop/cog.py:139:11",
@@ -101,12 +155,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:187:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `removeprefix` has no rule"
   },
   {
    "src": "core/general/workshop/cog.py:189:15",
@@ -187,6 +235,30 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:86:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `workshop_panel_content` inferred as `(String, Vec<(String, Vec<PanelRow>)>)`"
+  },
+  {
+   "src": "core/general/workshop/cog.py:93:10",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/workshop/cog.py:96:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:121:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/workshop/cog.py:148:11",

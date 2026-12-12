@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 364,
- "full": 285,
- "partial": 22,
+ "full": 286,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_tts_sarashina_engine.py:15:0",
@@ -379,12 +379,6 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_tts_sarashina_engine.py:77:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_tts_sarashina_engine.py:104:19",

@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 65,
- "partial": 16,
+ "total": 326,
+ "full": 280,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/applications.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:12:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/applications.py:14:0",
@@ -79,34 +67,34 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:69:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _cache_data: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/applications.py:72:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_put_entry` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/applications.py:72:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:85:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/applications.py:82:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_application_embed` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/applications.py:82:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:129:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/features/applications.py:136:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `create` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:140:0",
@@ -115,22 +103,16 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:164:0",
+   "src": "core/support/server_assist/features/applications.py:194:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `register_views` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:168:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:246:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_create` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:255:0",
@@ -142,13 +124,13 @@
    "src": "core/support/server_assist/features/applications.py:263:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_review` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_review` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:307:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_notify_applicant` has unannotated parameter(s): cog, interaction, message, entry"
+   "reason": "function `_notify_applicant` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:360:4",
@@ -161,12 +143,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:406:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
    "src": "core/support/server_assist/features/applications.py:34:0",

@@ -2,22 +2,10 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 229,
+ "total": 416,
+ "full": 352,
  "partial": 35,
  "unsupported": [
-  {
-   "src": "tools/coin_distribution.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function compute_distribution: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "tools/coin_distribution.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `suggest_constants` has unannotated parameter(s): balance_dist"
-  },
   {
    "src": "tools/coin_distribution.py:97:20",
    "node": "MethodCall",

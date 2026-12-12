@@ -2395,6 +2395,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3716,7 +3775,10 @@ impl FakeFollowup {
         kwargs: HashMap<String, Value>,
     ) -> __XlateNamespace {
         self.sent.push((args, kwargs));
-        __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(999))])
+        __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(999)).unwrap(),
+        )])
     }
 }
 
@@ -3951,10 +4013,12 @@ impl AutoDeferDispatchTest {
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): interaction (tests/test_auto_defer.py:127:8)
         let (mut view, mut button) = make_view(slow, HashMap::new());
         let mut errors = vec![];
-        view.on_error = |i, e, item| errors.push(e);
+        // UNIMPLEMENTED: assignment to discord UI .on_error attribute is unsupported (tests/test_auto_defer.py:137:8)
         (self.dispatch(view, button, interaction, 0.05)).await;
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.defer_calls).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((interaction.get_attr("response").defer_calls).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -3962,7 +4026,16 @@ impl AutoDeferDispatchTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = __xlate_py_from_json(&(interaction.get_attr("edited_original")));
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3976,7 +4049,7 @@ impl AutoDeferDispatchTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.sent).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -4004,7 +4077,7 @@ impl AutoDeferDispatchTest {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): interaction (tests/test_auto_defer.py:181:8)
         let (mut view, mut button) = make_view(slow, HashMap::new());
-        view.auto_defer = false;
+        // UNIMPLEMENTED: assignment to discord UI .auto_defer attribute is unsupported (tests/test_auto_defer.py:185:8)
         (self.dispatch(view, button, interaction, 0.05)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4022,7 +4095,7 @@ impl AutoDeferDispatchTest {
     }
     pub async fn test_install_is_idempotent(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(install_auto_defer()),
+            __XlatePyVal::Bool((install_auto_defer())),
             self.__base.long_message,
             None,
         );
@@ -4104,7 +4177,7 @@ impl AutoDeferModalTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.followup.sent).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("followup").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -4193,7 +4266,9 @@ impl HelperTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.defer_calls).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((interaction.get_attr("response").defer_calls).len() as i64) as i128,
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -4203,14 +4278,14 @@ impl HelperTest {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (send_or_followup(interaction, "first")).await;
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.sent).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
         (send_or_followup(interaction, "second")).await;
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.followup.sent).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("followup").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -4304,17 +4379,20 @@ impl GamePanelViewOnErrorTest {
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_auto_defer.py:247:4)
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         let mut view = self.make_view();
-        for done in (true, false).into_iter() {
+        for done in {
+            let __t = ((true, false));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_auto_defer.py:255:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
         let mut view = self.make_view();
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        interaction.response.done = true;
+        interaction.get_attr("response").done = true;
         (view.on_error(interaction, RuntimeError("boom"))).await;
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.followup.sent).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("followup").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,

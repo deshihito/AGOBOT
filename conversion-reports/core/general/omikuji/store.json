@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 105,
- "partial": 21,
+ "total": 155,
+ "full": 123,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/general/omikuji/store.py:53:11",
@@ -25,10 +25,22 @@
    "reason": "module function `threading.RLock` has no rule"
   },
   {
-   "src": "core/general/omikuji/store.py:66:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_load` return type annotation has no Rust equivalent"
+   "src": "core/general/omikuji/store.py:68:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/omikuji/store.py:68:37",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/omikuji/store.py:70:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/omikuji/store.py:102:8",
@@ -93,6 +105,24 @@
    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/general/omikuji/store.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `UNLIMITED_USER_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/store.py:43:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/omikuji/store.py:43:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/omikuji/store.py:53:19",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -111,6 +141,12 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "core/general/omikuji/store.py:69:19",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
    "src": "core/general/omikuji/store.py:83:12",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -121,18 +157,6 @@
    "node": "Call",
    "rule": "py-stdlib-random",
    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
-  },
-  {
-   "src": "core/general/omikuji/store.py:43:21",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/omikuji/store.py:43:31",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 534,
- "full": 443,
- "partial": 17,
+ "total": 568,
+ "full": 476,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_game_preview.py:11:0",
@@ -97,19 +97,13 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_game_preview.py:78:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_all_options` cannot be determined uniquely from its return statements"
+   "src": "tests/test_game_preview.py:80:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_preview.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:93:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -502,6 +496,18 @@
   },
   {
    "src": "tests/test_game_preview.py:66:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:78:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_all_options` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_game_preview.py:83:12",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

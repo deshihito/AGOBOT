@@ -19,6 +19,27 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -852,6 +873,163 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.general.workshop.workshop"))
 }
 
+pub fn __data_MACHINE_TIERS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("small").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("小型加工機")).unwrap(),
+                            ),
+                            (
+                                ("price").to_string(),
+                                serde_json::to_value(&(1400)).unwrap(),
+                            ),
+                            (
+                                ("cycle_hours").to_string(),
+                                serde_json::to_value(&(4)).unwrap(),
+                            ),
+                            (
+                                ("storage_hours").to_string(),
+                                serde_json::to_value(&(8)).unwrap(),
+                            ),
+                            (
+                                ("lifespan_cycles").to_string(),
+                                serde_json::to_value(&(36)).unwrap(),
+                            ),
+                            (
+                                ("production").to_string(),
+                                serde_json::to_value(&((("scrap", 70), ("metal_piece", 30))))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("rare_item").to_string(),
+                                serde_json::to_value(&("reinforced_alloy")).unwrap(),
+                            ),
+                            (
+                                ("rare_rate").to_string(),
+                                serde_json::to_value(&(0.0)).unwrap(),
+                            ),
+                            (
+                                ("commission_slots").to_string(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("auto").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("自動加工機")).unwrap(),
+                            ),
+                            (
+                                ("price").to_string(),
+                                serde_json::to_value(&(5200)).unwrap(),
+                            ),
+                            (
+                                ("cycle_hours").to_string(),
+                                serde_json::to_value(&(6)).unwrap(),
+                            ),
+                            (
+                                ("storage_hours").to_string(),
+                                serde_json::to_value(&(12)).unwrap(),
+                            ),
+                            (
+                                ("lifespan_cycles").to_string(),
+                                serde_json::to_value(&(40)).unwrap(),
+                            ),
+                            (
+                                ("production").to_string(),
+                                serde_json::to_value(
+                                    &((("scrap", 55), ("metal_piece", 30), ("circuit_piece", 10))),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("rare_item").to_string(),
+                                serde_json::to_value(&("reinforced_alloy")).unwrap(),
+                            ),
+                            (
+                                ("rare_rate").to_string(),
+                                serde_json::to_value(&(0.05)).unwrap(),
+                            ),
+                            (
+                                ("commission_slots").to_string(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("large").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("大型加工機")).unwrap(),
+                            ),
+                            (
+                                ("price").to_string(),
+                                serde_json::to_value(&(9400)).unwrap(),
+                            ),
+                            (
+                                ("cycle_hours").to_string(),
+                                serde_json::to_value(&(8)).unwrap(),
+                            ),
+                            (
+                                ("storage_hours").to_string(),
+                                serde_json::to_value(&(24)).unwrap(),
+                            ),
+                            (
+                                ("lifespan_cycles").to_string(),
+                                serde_json::to_value(&(42)).unwrap(),
+                            ),
+                            (
+                                ("production").to_string(),
+                                serde_json::to_value(
+                                    &((("scrap", 45), ("metal_piece", 30), ("circuit_piece", 13))),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("rare_item").to_string(),
+                                serde_json::to_value(&("reinforced_alloy")).unwrap(),
+                            ),
+                            (
+                                ("rare_rate").to_string(),
+                                serde_json::to_value(&(0.12)).unwrap(),
+                            ),
+                            (
+                                ("commission_slots").to_string(),
+                                serde_json::to_value(&(2)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub const COMMISSION_HOURS: f64 = 2.0;
 
 pub const COMMISSION_RARE_BOOST: f64 = 2.0;
@@ -872,30 +1050,92 @@ pub fn _material_value(item_id: String) -> f64 {
 }
 
 pub fn production_expected_value(tier_id: String) -> f64 {
-    let mut tier = MACHINE_TIERS[tier_id];
-    let mut total_weight = tier["production"]
-        .into_iter()
-        .map(|(_item, weight)| weight)
-        .sum::<i64>();
-    let mut normal_ev = tier["production"]
-        .into_iter()
-        .map(|(item_id, weight)| {
-            __truediv((weight as f64), (total_weight as f64)) * _material_value(item_id)
-        })
-        .sum::<i64>();
-    let mut rare_rate = (tier["rare_rate"] as f64);
-    (1.0 - rare_rate) * (normal_ev as f64) + rare_rate * _material_value(tier["rare_item"])
+    let mut tier = (__data_MACHINE_TIERS())
+        .get(tier_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str())))
+        .clone();
+    let mut total_weight = {
+        let __v = ((tier)
+            .get("production")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production")))
+            .clone());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|(_item, weight)| weight)
+    .sum::<i64>();
+    let mut normal_ev = {
+        let __v = ((tier)
+            .get("production")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production")))
+            .clone());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|(item_id, weight)| {
+        __truediv((weight as f64), (total_weight as f64)) * _material_value(item_id)
+    })
+    .sum::<i64>();
+    let mut rare_rate = ((tier)
+        .get("rare_rate")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+        .clone() as f64);
+    (1.0 - rare_rate) * normal_ev
+        + rare_rate
+            * _material_value(__str_of(
+                &(tier)
+                    .get("rare_item")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_item")))
+                    .clone(),
+            ))
 }
 
 pub fn lifetime_expected_value(tier_id: String) -> f64 {
-    let mut tier = MACHINE_TIERS[tier_id];
-    production_expected_value(tier_id) * ((tier["lifespan_cycles"] as i64) as f64)
+    let mut tier = (__data_MACHINE_TIERS())
+        .get(tier_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str())))
+        .clone();
+    production_expected_value(tier_id)
+        * (((tier)
+            .get("lifespan_cycles")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+            .clone() as i64) as f64)
 }
 
 pub fn lifetime_days(tier_id: String) -> f64 {
-    let mut tier = MACHINE_TIERS[tier_id];
+    let mut tier = (__data_MACHINE_TIERS())
+        .get(tier_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str())))
+        .clone();
     __truediv(
-        (((tier["lifespan_cycles"] as i64) as f64) * (tier["cycle_hours"] as f64) as f64),
+        (((tier)
+            .get("lifespan_cycles")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+            .clone() as i64) as f64)
+            * ((tier)
+                .get("cycle_hours")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours")))
+                .clone() as f64),
         24.0,
     )
 }
@@ -904,15 +1144,196 @@ pub fn streak_bonus_rate(streak_days: i64) -> f64 {
     if streak_days <= 1 {
         return 0.0;
     }
-    std::cmp::min(
-        (streak_days - 1 as f64) * STREAK_BONUS_PER_DAY,
-        STREAK_BONUS_CAP,
+    ((streak_days - 1 as f64) * STREAK_BONUS_PER_DAY).min(STREAK_BONUS_CAP)
+}
+
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![(
+            ("users").to_string(),
+            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+        )]
+        .into_iter()
+        .collect(),
     )
 }
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/workshop/workshop.py:144:0)
-
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/workshop/workshop.py:148:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if !(users.is_object()) {
+        return state;
+    }
+    for (uid, entry) in users.as_object().unwrap().iter() {
+        if !(entry.is_object()) {
+            continue;
+        }
+        let mut machines: Vec<Value> = Vec::new();
+        for machine in {
+            let __v = (__get(&entry, "machines")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        } {
+            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                continue;
+            }
+            let mut tier = machine.get("tier");
+            let mut anchor = machine.get("anchor");
+            if __data_MACHINE_TIERS().get(&tier).is_some()
+                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            {
+                let mut lifespan = (((__data_MACHINE_TIERS())
+                    .get((tier) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("lifespan_cycles")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+                .clone() as i64);
+                let mut raw_left = machine.get("cycles_left");
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+                {
+                    let mut cycles_left = std::cmp::min(std::cmp::max(raw_left, 0), lifespan);
+                } else {
+                    let mut cycles_left = lifespan;
+                }
+                if cycles_left > 0 {
+                    machines.push(serde_json::Value::Object(
+                        vec![
+                            (("tier").to_string(), serde_json::to_value(&(tier)).unwrap()),
+                            (
+                                ("anchor").to_string(),
+                                serde_json::to_value(&(anchor)).unwrap(),
+                            ),
+                            (
+                                ("cycles_left").to_string(),
+                                serde_json::to_value(&(cycles_left)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ));
+                }
+            }
+        }
+        let mut commissions: Vec<Value> = Vec::new();
+        for job in {
+            let __v = (__get(&entry, "commissions")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        } {
+            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                continue;
+            }
+            let (mut a, mut b, mut ready_at) = (job.get("a"), job.get("b"), job.get("ready_at"));
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && ITEM_DEFS.contains(&a)
+                && ITEM_DEFS.contains(&b)
+                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && crate::core::general::workshop::craft::find_recipe(a, b).is_some()
+            {
+                commissions.push(serde_json::Value::Object(
+                    vec![
+                        (("a").to_string(), serde_json::to_value(&(a)).unwrap()),
+                        (("b").to_string(), serde_json::to_value(&(b)).unwrap()),
+                        (
+                            ("ready_at").to_string(),
+                            serde_json::to_value(&(ready_at)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            }
+        }
+        let mut streak_raw = {
+            let __v = (__get(&entry, "streak")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut streak = serde_json::Value::Object(
+            vec![
+                (("days").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (("last").to_string(), serde_json::to_value(&(())).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            let mut days = streak_raw.get("days");
+            let mut last = streak_raw.get("last");
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && days > 0
+                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            {
+                streak = serde_json::Value::Object(
+                    vec![
+                        (("days").to_string(), serde_json::to_value(&(days)).unwrap()),
+                        (("last").to_string(), serde_json::to_value(&(last)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
+            }
+        }
+        if {
+            let __v = (machines).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                {
+                    let __v = (commissions).clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        (streak)
+                            .get("days")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                            .clone()
+                    }
+                }
+            }
+        } {
+            (state)
+                .get("users")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                .clone()[format!("{}", uid)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("machines").to_string(),
+                            serde_json::to_value(&(machines)).unwrap(),
+                        ),
+                        (
+                            ("commissions").to_string(),
+                            serde_json::to_value(&(commissions)).unwrap(),
+                        ),
+                        (("streak").to_string(), (streak).clone()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+    }
+    state
+}
 
 pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -946,19 +1367,4 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class WorkshopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/workshop/workshop.py:209:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `MACHINE_TIERS` has an unsupported type annotation (core/general/workshop/workshop.py:52:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

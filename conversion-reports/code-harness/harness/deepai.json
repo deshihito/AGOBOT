@@ -2,9 +2,9 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 281,
- "full": 234,
- "partial": 17,
+ "total": 417,
+ "full": 371,
+ "partial": 19,
  "unsupported": [
   {
    "src": "code-harness/harness/deepai.py:27:0",
@@ -58,55 +58,43 @@
    "src": "code-harness/harness/deepai.py:109:4",
    "node": "Function",
    "rule": "py-class-data",
-   "reason": "method `_call` has unannotated parameter `payload`"
+   "reason": "method `_call` return type annotation has no Rust equivalent"
   },
   {
    "src": "code-harness/harness/deepai.py:159:4",
    "node": "Function",
    "rule": "py-class-data",
-   "reason": "method `_request` has unannotated parameter `payload`"
+   "reason": "method `_request` return type annotation has no Rust equivalent"
   },
   {
-   "src": "code-harness/harness/deepai.py:181:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `catalog` return type annotation has no Rust equivalent"
+   "src": "code-harness/harness/deepai.py:184:36",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "code-harness/harness/deepai.py:190:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `free_models` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:202:15",
+   "src": "code-harness/harness/deepai.py:186:35",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:203:19",
+   "src": "code-harness/harness/deepai.py:186:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:205:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "code-harness/harness/deepai.py:187:71",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "code-harness/harness/deepai.py:208:67",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:214:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "code-harness/harness/deepai.py:187:47",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "code-harness/harness/deepai.py:215:16",
@@ -115,16 +103,16 @@
    "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
   },
   {
-   "src": "code-harness/harness/deepai.py:230:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `resolve_max_tokens` has unannotated parameter `messages`"
+   "src": "code-harness/harness/deepai.py:246:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (est_in) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/deepai.py:255:4",
    "node": "Function",
    "rule": "py-class-data",
-   "reason": "method `chat` has unannotated parameter `messages`"
+   "reason": "method `chat` return type annotation has no Rust equivalent"
   },
   {
    "src": "code-harness/harness/deepai.py:298:4",
@@ -145,16 +133,22 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:319:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `free_models` return type annotation has no Rust equivalent"
+   "src": "code-harness/harness/deepai.py:321:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "code-harness/harness/deepai.py:331:15",
+   "src": "code-harness/harness/deepai.py:321:18",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `get` has no rule"
+   "reason": "method `Request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:324:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "code-harness/harness/deepai.py:332:16",
@@ -166,25 +160,13 @@
    "src": "code-harness/harness/deepai.py:345:4",
    "node": "Function",
    "rule": "py-class-data",
-   "reason": "method `chat` has unannotated parameter `messages`"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:364:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function catalog: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:367:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function free_models: return type annotation has no Rust equivalent in v1"
+   "reason": "method `chat` return type annotation has no Rust equivalent"
   },
   {
    "src": "code-harness/harness/deepai.py:374:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `chat` has unannotated parameter(s): messages, tools"
+   "reason": "function chat: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [
@@ -256,6 +238,18 @@
   },
   {
    "src": "code-harness/harness/deepai.py:147:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:187:28",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:192:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

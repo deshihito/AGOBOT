@@ -14,6 +14,22 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -268,7 +284,14 @@ pub const GAMES: (&str, &str, &str, &str, &str) =
     ("othello", "shogi", "chess", "gomoku", "connect4");
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"ELO_RATINGS_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"ELO_RATINGS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 pub fn expected_score(rating_a: f64, rating_b: f64) -> f64 {
@@ -282,9 +305,151 @@ pub fn expected_score(rating_a: f64, rating_b: f64) -> f64 {
 
 // UNIMPLEMENTED: function draw_changes: return type annotation has no Rust equivalent in v1 (core/game/hub/elo.py:54:0)
 
-// UNIMPLEMENTED: function `_clean_entry` has unannotated parameter(s): raw (core/game/hub/elo.py:61:0)
+pub fn _clean_entry(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        return serde_json::Value::Object(
+            vec![
+                (
+                    ("rating").to_string(),
+                    serde_json::to_value(&(STARTING_RATING)).unwrap(),
+                ),
+                (("wins").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (("losses").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (("draws").to_string(), serde_json::to_value(&(0)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("rating").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get(&raw, "rating")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            STARTING_RATING
+                        }
+                    } as f64),
+                )
+                .unwrap(),
+            ),
+            (
+                ("wins").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get(&raw, "wins")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            0
+                        }
+                    } as i64),
+                )
+                .unwrap(),
+            ),
+            (
+                ("losses").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get(&raw, "losses")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            0
+                        }
+                    } as i64),
+                )
+                .unwrap(),
+            ),
+            (
+                ("draws").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get(&raw, "draws")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            0
+                        }
+                    } as i64),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: class EloStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/hub/elo.py:72:0)
+pub struct EloStore {
+    pub _path: PathBuf,
+    pub _lock: std::sync::Arc<__XlateLock>,
+    pub _data: Value,
+}
+impl EloStore {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/hub/elo.py:75:4)
+    pub fn _load(&self) -> Value {
+        let mut raw = self._read_raw();
+        if !(raw.is_object()) {
+            return serde_json::Value::Object(vec![].into_iter().collect());
+        }
+        serde_json::Value::Object(
+            raw.as_object()
+                .unwrap()
+                .iter()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    Some((format!("{}", k), (_clean_entry(v)).clone()))
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
+    }
+    pub fn _read_raw(&self) -> Value {
+        if self._path == _DEFAULT_PATH {
+            return crate::core::support::data_paths::load_migrated(&self._path, _STRAY_PATH, true)
+                .unwrap();
+        }
+        crate::core::support::data_paths::read_json(&self._path).unwrap()
+    }
+    pub fn _flush(&self) {
+        {
+            match std::fs::create_dir_all(
+                &self
+                    ._path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            ) {
+                Ok(()) => (),
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        let mut tmp = self._path.with_extension(
+            format!(
+                "{}{}",
+                self._path
+                    .extension()
+                    .map(|__s| format!(".{}", __s.to_string_lossy()))
+                    .unwrap_or_default(),
+                ".tmp"
+            )
+            .trim_start_matches('.'),
+        );
+        std::fs::write(&tmp, &serde_json::to_string(&self._data).unwrap()).unwrap();
+        std::fs::rename(&tmp, &self._path).unwrap();
+    }
+    // UNIMPLEMENTED: function `_key` has unannotated parameter(s): guild_id, user_id (core/game/hub/elo.py:101:4)
+    // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, user_id (core/game/hub/elo.py:104:4)
+    // UNIMPLEMENTED: function `record_match` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:109:4)
+    // UNIMPLEMENTED: function `record_draw` has unannotated parameter(s): guild_id, user_a, user_b (core/game/hub/elo.py:126:4)
+    // UNIMPLEMENTED: function `top` has unannotated parameter(s): guild_id (core/game/hub/elo.py:141:4)
+}
 
 pub fn __global__shared() -> &'static std::sync::Mutex<Option<EloStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<EloStore>>> =
@@ -303,9 +468,9 @@ pub fn shared() -> EloStore {
 
 // UNIMPLEMENTED: function `record_draw_safely` has unannotated parameter(s): guild_id, user_a, user_b (core/game/hub/elo.py:171:0)
 
-// UNIMPLEMENTED: function `format_draw_line` has unannotated parameter(s): player_a, player_b, result (core/game/hub/elo.py:179:0)
+// UNIMPLEMENTED: function `format_draw_line` has unannotated parameter(s): player_a, player_b (core/game/hub/elo.py:179:0)
 
-// UNIMPLEMENTED: function `format_match_line` has unannotated parameter(s): winner, loser, result (core/game/hub/elo.py:187:0)
+// UNIMPLEMENTED: function `format_match_line` has unannotated parameter(s): winner, loser (core/game/hub/elo.py:187:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 51,
- "partial": 12,
+ "total": 660,
+ "full": 585,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/starboard.py:8:0",
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.channel_safety` has unresolved symbol(s): channel_display_name"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:11:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:12:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:13:0",
@@ -55,10 +43,16 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _entries_cache: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/starboard.py:58:26",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:59:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:65:0",
@@ -67,40 +61,64 @@
    "reason": "function _lock_for: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_put_entry` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/starboard.py:77:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _pop_entry: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/starboard.py:83:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/starboard.py:85:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:108:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_reaction_count` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/starboard.py:91:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (threshold) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:126:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_author_icon` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/starboard.py:97:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:132:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_board_embed` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/starboard.py:111:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (total) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:118:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (users) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:122:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:146:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:146:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `channel_display_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:160:0",
@@ -127,46 +145,88 @@
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:257:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete_board` has unannotated parameter(s): guild, entry"
+   "src": "core/support/server_assist/features/starboard.py:258:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:269:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_handle` has unannotated parameter(s): cog, payload"
+   "src": "core/support/server_assist/features/starboard.py:262:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:290:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_handle_locked` has unannotated parameter(s): guild, payload, current, source_channel"
+   "src": "core/support/server_assist/features/starboard.py:270:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:337:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_raw_reaction_add` has unannotated parameter(s): cog, payload"
+   "src": "core/support/server_assist/features/starboard.py:280:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:341:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_raw_reaction_remove` has unannotated parameter(s): cog, payload"
+   "src": "core/support/server_assist/features/starboard.py:282:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:345:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_raw_message_delete` has unannotated parameter(s): cog, payload"
+   "src": "core/support/server_assist/features/starboard.py:286:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:359:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/starboard.py:291:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:296:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:298:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:309:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:314:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:325:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:331:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:353:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:35:0",
@@ -211,6 +271,24 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:102:17",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:109:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:150:12",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

@@ -14,6 +14,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __pypow_i64(__a: i64, __b: u32) -> i64 {
     match __a.checked_pow(__b) {
         Some(__v) => __v,
@@ -114,6 +124,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2139,6 +2157,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3419,7 +3496,59 @@ pub fn __data_T0() -> &'static __XlateDatetime {
 
 pub fn __data_NEW_EFFECT_ITEMS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "mining_drink": (crate::core::general::items::items::MINING_BOOST_EFFECT, 1), "craft_catalyst": (crate::core::general::items::items::CRAFT_CATALYST_EFFECT, 2), "steal_charm": (crate::core::general::items::items::STEAL_GUARD_EFFECT, 24), "confiscation_guard": (crate::core::general::items::items::CONFISCATION_GUARD_EFFECT, 24), "workshop_oil": (crate::core::general::items::items::WORKSHOP_HASTE_EFFECT, 4), "trade_vip": (crate::core::general::items::items::TRADE_VIP_EFFECT, 24) }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("mining_drink").to_string(),
+                    serde_json::to_value(
+                        &((crate::core::general::items::items::MINING_BOOST_EFFECT, 1)),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("craft_catalyst").to_string(),
+                    serde_json::to_value(
+                        &((crate::core::general::items::items::CRAFT_CATALYST_EFFECT, 2)),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("steal_charm").to_string(),
+                    serde_json::to_value(
+                        &((crate::core::general::items::items::STEAL_GUARD_EFFECT, 24)),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("confiscation_guard").to_string(),
+                    serde_json::to_value(
+                        &((
+                            crate::core::general::items::items::CONFISCATION_GUARD_EFFECT,
+                            24,
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("workshop_oil").to_string(),
+                    serde_json::to_value(
+                        &((crate::core::general::items::items::WORKSHOP_HASTE_EFFECT, 4)),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("trade_vip").to_string(),
+                    serde_json::to_value(
+                        &((crate::core::general::items::items::TRADE_VIP_EFFECT, 24)),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_items_expansion.py:48:0)
@@ -3439,16 +3568,48 @@ impl _MiningRng {
             _floats: None,
             _uniform_value: None,
         };
-        __this._ints = Some(serde_json::json!(ints
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this._floats = Some(serde_json::json!(floats
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this._ints = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (ints);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this._floats = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (floats);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this._uniform_value = Some(uniform_value);
         __this
     }
@@ -3667,10 +3828,45 @@ impl NewItemDefinitionTest {
     }
     pub fn test_effect_items_are_purchasable_with_duration(&mut self) {
         for (item_id, (effect_id, hours)) in __data_NEW_EFFECT_ITEMS().as_object().unwrap().iter() {
-            let mut definition = items.ITEM_DEFS[item_id];
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
+            let mut definition = (items.ITEM_DEFS)
+                .get(item_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", item_id)))
+                .clone();
+            __xlate_assert_eq(
+                __xlate_py_from_json(
+                    &((definition)
+                        .get("kind")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                        .clone()),
+                ),
+                __XlatePyVal::Str(("consumable").to_string()),
+                self.__base.long_message,
+                Some(format!("{}", item_id)),
+            );
+            __xlate_assert_true(
+                __xlate_py_from_json(
+                    &((definition)
+                        .get("purchasable")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "purchasable"))
+                        })
+                        .clone()),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", item_id)),
+            );
+            __xlate_assert_cmp(
+                __xlate_py_from_json(
+                    &((definition)
+                        .get("price")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                        .clone()),
+                ),
+                __XlatePyVal::Int((0) as i128),
+                "greater",
+                self.__base.long_message,
+                Some(format!("{}", item_id)),
+            );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!(
@@ -3679,26 +3875,71 @@ impl NewItemDefinitionTest {
         }
     }
     pub fn test_collection_price_ladder(&mut self) {
-        let mut ladder = (
-            "silver_scrap",
-            "gold_scrap",
-            "platinum_scrap",
-            "ago_core",
-            "enhanced_ago_core",
-        )
+        let mut ladder = {
+            let __t = ((
+                "silver_scrap",
+                "gold_scrap",
+                "platinum_scrap",
+                "ago_core",
+                "enhanced_ago_core",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-            .map(|key| items.ITEM_DEFS[key]["sell_price"])
-            .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(ladder.into_iter().all(|value| *value > 0)),
+        }
+        .map(|key| {
+            ((items.ITEM_DEFS)
+                .get(key.as_str())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                .clone())
+            .get("sell_price")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
+            .clone()
+        })
+        .collect::<Vec<_>>();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (ladder)
+                    .iter()
+                    .map(|__pyv_4| __xlate_py_from_json((__pyv_4)))
+                    .collect(),
+            ),
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (ladder)
+                    .iter()
+                    .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                    .collect(),
+            )),
             self.__base.long_message,
             None,
         );
-        for key in ("silver_scrap", "platinum_scrap", "enhanced_ago_core").into_iter() {
-            todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((ladder.iter().all(|value| *value > 0))),
+            self.__base.long_message,
+            None,
+        );
+        for key in {
+            let __t = (("silver_scrap", "platinum_scrap", "enhanced_ago_core"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            __xlate_assert_false(
+                __xlate_py_from_json(
+                    &(((items.ITEM_DEFS)
+                        .get(key.as_str())
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                        .clone())
+                    .get("purchasable")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
+                    .clone()),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", key)),
+            );
         }
     }
     pub fn test_every_item_has_an_acquisition_route(&mut self) {
@@ -3706,39 +3947,123 @@ impl NewItemDefinitionTest {
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         let mut produced =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-        for (item_id, definition) in items.ITEM_DEFS.iter() {
-            let mut route = definition["purchasable"]
-                || definition["box_drop"]
-                || craft_outcomes.contains(&item_id)
-                || produced.contains(&item_id);
+        for (item_id, definition) in items.ITEM_DEFS.as_object().unwrap().iter() {
+            let mut route = {
+                let __v = ((definition)
+                    .get("purchasable")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
+                    .clone())
+                .clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    {
+                        let __v = ((definition)
+                            .get("box_drop")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "box_drop"))
+                            })
+                            .clone())
+                        .clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            {
+                                let __v = (craft_outcomes.contains(&item_id)).clone();
+                                if __v {
+                                    __v
+                                } else {
+                                    produced.contains(&item_id)
+                                }
+                            }
+                        }
+                    }
+                }
+            };
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_box_drops_and_ev(&mut self) {
         let mut drop_ids = items
             .BOX_DROPS
-            .into_iter()
-            .filter(|row| row["kind"] == "item")
-            .map(|row| row["item"])
+            .iter()
+            .filter(|row| {
+                (**row)
+                    .get("kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                    .clone()
+                    .as_str()
+                    == Some("item")
+            })
+            .map(|row| {
+                (*row)
+                    .get("item")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                    .clone()
+            })
             .collect::<std::collections::HashSet<_>>();
-        for item_id in (
-            "silver_scrap",
-            "platinum_scrap",
-            "mining_drink",
-            "craft_catalyst",
-            "workshop_oil",
-        )
+        for item_id in {
+            let __t = ((
+                "silver_scrap",
+                "platinum_scrap",
+                "mining_drink",
+                "craft_catalyst",
+                "workshop_oil",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-        {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((item_id).to_string()),
+                __XlatePyVal::Set(
+                    (drop_ids)
+                        .iter()
+                        .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", item_id)),
             );
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __xlate_py_from_json(
+                    &(((items.ITEM_DEFS)
+                        .get(item_id.as_str())
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", item_id.as_str()))
+                        })
+                        .clone())
+                    .get("box_drop")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "box_drop")))
+                    .clone()),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", item_id)),
+            );
         }
         let mut ev = crate::core::general::items::items::box_expected_value();
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(
-            __XlatePyVal::Float(ev),
+            __XlatePyVal::Float((ev)),
+            __xlate_py_from_json(
+                &(((items.ITEM_DEFS)
+                    .get("treasure_box")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "treasure_box")))
+                    .clone())
+                .get("price")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                .clone()),
+            ),
+            "less",
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((ev)),
             __XlatePyVal::Int((400) as i128),
             "greater",
             self.__base.long_message,
@@ -3746,29 +4071,143 @@ impl NewItemDefinitionTest {
         );
     }
     pub fn test_chain_extension_recipes(&mut self) {
-        let mut recipe = craft.find_recipe("circuit_board", "precision_parts");
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut top = craft.find_recipe("computing_unit", "ago_core");
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        let mut recipe = crate::core::general::workshop::craft::find_recipe(
+            "circuit_board".to_string(),
+            "precision_parts".to_string(),
+        );
+        {
+            let __v = match &(recipe) {
+                Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("computing_unit").to_string()),
+            __XlatePyVal::List(
+                ({
+                    let __v = (recipe["outcomes"]);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|row| {
+                    (row)
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut top = crate::core::general::workshop::craft::find_recipe(
+            "computing_unit".to_string(),
+            "ago_core".to_string(),
+        );
+        {
+            let __v = match &(top) {
+                Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_true(
+            __xlate_py_from_json(&(top["hidden"])),
+            self.__base.long_message,
+            None,
+        );
+        let mut enhanced = {
+            let __v = (top["outcomes"]);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|row| {
+            (row)
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                .as_str()
+                == Some("enhanced_ago_core")
+        })
+        .map(|row| row)
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut enhanced = top["outcomes"]
-            .into_iter()
-            .filter(|row| row[0 as usize] == "enhanced_ago_core")
-            .map(|row| row)
-            .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut gold_pair = craft.find_recipe("gold_scrap", "gold_scrap");
-        let mut platinum = gold_pair["outcomes"]
-            .into_iter()
-            .filter(|row| row[0 as usize] == "platinum_scrap")
-            .map(|row| row)
-            .collect::<Vec<_>>();
+        let mut gold_pair = crate::core::general::workshop::craft::find_recipe(
+            "gold_scrap".to_string(),
+            "gold_scrap".to_string(),
+        );
+        let mut platinum = {
+            let __v = (gold_pair["outcomes"]);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|row| {
+            (row)
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                .as_str()
+                == Some("platinum_scrap")
+        })
+        .map(|row| row)
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_consume_effect_and_expiry(&mut self) {
-        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_3.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut store = _item_store(tmp);
         _activate(
             store,
@@ -3793,11 +4232,11 @@ impl NewItemDefinitionTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_3.exit();
+        __td_15.exit();
     }
     pub fn test_effect_persistence_roundtrip(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_16.name();
         let mut store = _item_store(tmp);
         _activate(
             store,
@@ -3808,7 +4247,7 @@ impl NewItemDefinitionTest {
         store.flush();
         let mut loaded = _item_store(tmp);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_4.exit();
+        __td_16.exit();
     }
 }
 
@@ -3869,8 +4308,8 @@ impl MiningDrinkTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
     }
     pub fn test_bonus_roll_paid_from_pool_without_consuming_session(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
+        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_17.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut item_store = _item_store(tmp);
         _activate(
@@ -3880,8 +4319,27 @@ impl MiningDrinkTest {
             None,
         );
         let mut rng = _MiningRng::new(
-            serde_json::json!(vec![2, 100, 200]),
-            serde_json::json!(vec![0.99] * 4),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(100)).unwrap(),
+                    serde_json::to_value(&(200)).unwrap(),
+                ]),
+            )
+            .unwrap(),
+            serde_json::to_value(
+                &({
+                    let __seq = (vec![0.99]);
+                    let __n = (4).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                }),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
@@ -3906,16 +4364,34 @@ impl MiningDrinkTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_5.exit();
+        __td_17.exit();
     }
     pub fn test_without_drink_single_roll(&mut self) {
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut item_store = _item_store(tmp);
         let mut rng = _MiningRng::new(
-            serde_json::json!(vec![2, 100]),
-            serde_json::json!(vec![0.99] * 2),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ]),
+            )
+            .unwrap(),
+            serde_json::to_value(
+                &({
+                    let __seq = (vec![0.99]);
+                    let __n = (2).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                }),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
@@ -3936,7 +4412,7 @@ impl MiningDrinkTest {
             self.__base.long_message,
             None,
         );
-        __td_6.exit();
+        __td_18.exit();
     }
 }
 
@@ -3984,72 +4460,153 @@ impl CraftCatalystTest {
         __errs
     }
     pub fn test_boost_multiplies_rare_weight_and_caps(&mut self) {
-        let mut recipe = craft.find_recipe("scrap", "scrap");
-        let mut weights = craft.outcome_weights(recipe);
-        let mut gold_index = recipe["outcomes"]
-            .into_iter()
-            .map(|row| row[0 as usize])
+        let mut recipe = crate::core::general::workshop::craft::find_recipe(
+            "scrap".to_string(),
+            "scrap".to_string(),
+        );
+        let mut weights = crate::core::general::workshop::craft::outcome_weights(recipe, 1.5);
+        let mut gold_index = {
+            let __v = "gold_scrap";
+            match {
+                let __v = (recipe["outcomes"]);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .map(|row| {
+                (row)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+            })
             .collect::<Vec<_>>()
-            .index("gold_scrap");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+            .iter()
+            .position(|__x| __x == &__v)
+            {
+                Some(__p) => __p as i64,
+                None => __xlate_raise("ValueError", "value is not in list".to_string()),
+            }
+        };
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::craft::combine_rare_boost(
-                vec![2.0, 1.5],
-            )),
-            __XlatePyVal::Float(3.0),
+            __XlatePyVal::Float((__xlate_index(&weights, gold_index as i64))),
+            __XlatePyVal::Float((15.0 * 1.5)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::craft::combine_rare_boost(
-                vec![1.5],
-            )),
-            __XlatePyVal::Float(1.5),
+            __XlatePyVal::Float(
+                (crate::core::general::workshop::craft::combine_rare_boost(vec![2.0, 1.5])),
+            ),
+            __XlatePyVal::Float((3.0)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::workshop::craft::combine_rare_boost(
-                vec![],
-            )),
-            __XlatePyVal::Float(1.0),
+            __XlatePyVal::Float(
+                (crate::core::general::workshop::craft::combine_rare_boost(vec![1.5])),
+            ),
+            __XlatePyVal::Float((1.5)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Float(
+                (crate::core::general::workshop::craft::combine_rare_boost(vec![])),
+            ),
+            __XlatePyVal::Float((1.0)),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_boost_changes_roll_outcome(&mut self) {
-        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_7.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut store = _item_store(tmp);
         store.add("1", "scrap", 4);
-        let mut plain = craft.execute_craft(store, "1", "scrap", "scrap");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut plain = crate::core::general::workshop::craft::execute_craft(
+            store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            _ScriptedRandom::new(vec![0.2]),
+            None,
+            1.0,
         );
-        let mut boosted = craft.execute_craft(store, "1", "scrap", "scrap");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((plain)
+                    .get("item")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("metal_piece").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_7.exit();
+        let mut boosted = crate::core::general::workshop::craft::execute_craft(
+            store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            _ScriptedRandom::new(vec![0.2]),
+            None,
+            crate::core::general::items::items::CRAFT_CATALYST_MULTIPLIER,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((boosted)
+                    .get("item")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("gold_scrap").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((boosted)
+                    .get("rare")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __td_19.exit();
     }
     pub fn test_cog_passes_boost_only_when_catalyst_active(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let mut item_store = _item_store(tmp);
-        let mut bot =
-            _FakeBot::new(serde_json::json!({ "WalletCog": _FakeWallet::new(HashMap::new()) }));
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(_FakeWallet::new(HashMap::new()))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = WorkshopCog(bot);
-        let mut captured = serde_json::json!({});
+        let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_execute` has unannotated parameter(s): store, uid, a, b (tests/test_items_expansion.py:359:12)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_items_expansion.py:363:12)
-        __td_8.exit();
+        __td_20.exit();
     }
     pub fn test_commission_boost_stacks_with_cap(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let mut item_store = _item_store(tmp);
         item_store.add("1", "scrap", 2);
         let mut store = workshop.WorkshopStore(std::path::PathBuf::from(tmp).join("workshop.json"));
@@ -4067,7 +4624,7 @@ impl CraftCatalystTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_9.exit();
+        __td_21.exit();
     }
 }
 
@@ -4121,8 +4678,8 @@ impl StealGuardTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
     }
     pub fn test_guarded_target_always_fails_but_fine_and_cooldown_apply(&mut self) {
-        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_10.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), 10000),
             ("2".to_string(), 10000),
@@ -4159,11 +4716,11 @@ impl StealGuardTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_10.exit();
+        __td_22.exit();
     }
     pub fn test_unguarded_target_can_be_stolen(&mut self) {
-        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_11.name();
+        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_23.name();
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), 10000),
             ("2".to_string(), 10000),
@@ -4185,7 +4742,7 @@ impl StealGuardTest {
             self.__base.long_message,
             None,
         );
-        __td_11.exit();
+        __td_23.exit();
     }
 }
 
@@ -4260,8 +4817,8 @@ impl GamblingGuardAndRecycleTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
     }
     pub fn test_confiscation_guard_converts_to_penalty_and_is_consumed(&mut self) {
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_24.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut item_store = _item_store(tmp);
         _activate(
@@ -4293,11 +4850,11 @@ impl GamblingGuardAndRecycleTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_12.exit();
+        __td_24.exit();
     }
     pub fn test_confiscation_without_guard_takes_all_and_recycles(&mut self) {
-        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_13.name();
+        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_25.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _GamblingRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, _item_store(tmp));
@@ -4319,11 +4876,11 @@ impl GamblingGuardAndRecycleTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_13.exit();
+        __td_25.exit();
     }
     pub fn test_double_loss_recycles_bet(&mut self) {
-        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_14.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _GamblingRandom::new(vec![0.99], (), (), ());
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
@@ -4335,11 +4892,11 @@ impl GamblingGuardAndRecycleTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_14.exit();
+        __td_26.exit();
     }
     pub fn test_dice_loss_recycles_bet(&mut self) {
-        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_15.name();
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _GamblingRandom::new((), (), (), vec![3]);
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
@@ -4348,11 +4905,11 @@ impl GamblingGuardAndRecycleTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_15.exit();
+        __td_27.exit();
     }
     pub fn test_blackjack_bust_recycles_bet(&mut self) {
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _GamblingRandom::new((), (), vec![10, 6, 5, 9, 10], ());
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
@@ -4363,11 +4920,11 @@ impl GamblingGuardAndRecycleTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_16.exit();
+        __td_28.exit();
     }
     pub fn test_slot_session_net_loss_recycles_at_finish(&mut self) {
-        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_17.name();
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut miss = vec![1, 2, 3, 4, 5, 8, 9];
         let mut pair = vec![1, 1, 2, 3, 4, 5, 9];
@@ -4393,7 +4950,7 @@ impl GamblingGuardAndRecycleTest {
             self.__base.long_message,
             None,
         );
-        __td_17.exit();
+        __td_29.exit();
     }
 }
 
@@ -4435,8 +4992,8 @@ impl WorkshopHasteTest {
         __errs
     }
     pub fn test_time_scale_doubles_elapsed_in_core(&mut self) {
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_30.name();
         let mut store = workshop.WorkshopStore(std::path::PathBuf::from(tmp).join("workshop.json"));
         store.add_machine("1", "small");
         let mut machine = store.machines("1")[0 as usize];
@@ -4453,16 +5010,22 @@ impl WorkshopHasteTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_18.exit();
+        __td_30.exit();
     }
     pub fn test_cog_claim_uses_oil_when_active(&mut self) {
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_31.name();
         let mut item_store = _item_store(tmp);
         let mut workshop_store =
             workshop.WorkshopStore(std::path::PathBuf::from(tmp).join("workshop.json"));
-        let mut bot =
-            _FakeBot::new(serde_json::json!({ "WalletCog": _FakeWallet::new(HashMap::new()) }));
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(_FakeWallet::new(HashMap::new()))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = WorkshopCog(bot);
         let mut anchor = ((__XlateDatetime::now(Some(items.JST)))
             - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
@@ -4480,7 +5043,7 @@ impl WorkshopHasteTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_19.exit();
+        __td_31.exit();
     }
 }
 
@@ -4522,8 +5085,8 @@ impl TradeVipTest {
         __errs
     }
     pub fn test_core_cap_ratio_override(&mut self) {
-        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_20.name();
+        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_32.name();
         let mut store = market.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4531,11 +5094,11 @@ impl TradeVipTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let __ut_res_21 = __xlate_catch(|| {
+        let __ut_res_33 = __xlate_catch(|| {
             store.validate_buy(15000);
         });
         let _ = __xlate_check_raises(
-            __ut_res_21,
+            __ut_res_33,
             "TradeError",
             "TradeError",
             None,
@@ -4543,11 +5106,11 @@ impl TradeVipTest {
             None,
         );
         store.validate_buy(15000);
-        __td_20.exit();
+        __td_32.exit();
     }
     pub fn test_vip_raises_cap_and_fee_burn_recycles(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_34 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_34.name();
         let mut item_store = _item_store(tmp);
         let mut market_store =
             market.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
@@ -4556,9 +5119,28 @@ impl TradeVipTest {
             ("1".to_string(), __pypow_i64(10 as i64, 9 as u32)),
             ("2".to_string(), __pypow_i64(10 as i64, 9 as u32)),
         ]));
-        let mut items_cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
-        let mut bot =
-            _FakeBot::new(serde_json::json!({ "WalletCog": wallet, "ItemsCog": items_cog }));
+        let mut items_cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )));
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![
+                (
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                ),
+                (
+                    ("ItemsCog").to_string(),
+                    serde_json::to_value(&(items_cog)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         let mut market_cog = MarketCog(bot);
         let mut message = __xlate_block_on(market_cog.execute_buy(1, 15000));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4581,7 +5163,7 @@ impl TradeVipTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_22.exit();
+        __td_34.exit();
     }
 }
 
@@ -4620,12 +5202,41 @@ impl LotteryBurnRecycleTest {
         __errs
     }
     pub fn test_settle_recycles_burned_share(&mut self) {
-        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_23.name();
+        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_35.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
-        let mut bot = _FakeBot::new(serde_json::json!({ "WalletCog": wallet }));
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = CirculationCog(bot);
-        let mut fake_result = serde_json::json!({ "round_id": "2099-01-01", "winners": vec![], "burned": 1000, "pool": 9000, "carryover": 0 });
+        let mut fake_result = serde_json::Value::Object(
+            vec![
+                (
+                    ("round_id").to_string(),
+                    serde_json::to_value(&("2099-01-01")).unwrap(),
+                ),
+                (
+                    ("winners").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("burned").to_string(),
+                    serde_json::to_value(&(1000)).unwrap(),
+                ),
+                (("pool").to_string(), serde_json::to_value(&(9000)).unwrap()),
+                (
+                    ("carryover").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_items_expansion.py:638:12)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4634,7 +5245,7 @@ impl LotteryBurnRecycleTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_23.exit();
+        __td_35.exit();
     }
 }
 

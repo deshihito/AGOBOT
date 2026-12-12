@@ -2,8 +2,8 @@
  "source": "tests/test_twochoice.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 52,
+ "total": 71,
+ "full": 59,
  "partial": 4,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally"
-  },
-  {
-   "src": "tests/test_twochoice.py:14:32",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_twochoice.py:15:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_twochoice.py:18:17",

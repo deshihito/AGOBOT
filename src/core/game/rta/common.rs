@@ -2456,30 +2456,63 @@ pub fn main() {
         let mut STALE_SECONDS = 6 * 3600;
         let mut PERMANENT_HTTP_STATUS = std::collections::HashSet::from([400, 401, 403, 404]);
         let mut ACTION_CHOICES = vec![
-            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
-            __XlateChoice::new("通知オン".to_string(), serde_json::json!("on")),
-            __XlateChoice::new("通知オフ".to_string(), serde_json::json!("off")),
+            __XlateChoice::new(
+                "状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "通知オン".to_string(),
+                serde_json::to_value(&("on")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "通知オフ".to_string(),
+                serde_json::to_value(&("off")).unwrap(),
+            ),
             __XlateChoice::new(
                 "メンションロール設定".to_string(),
-                serde_json::json!("role"),
+                serde_json::to_value(&("role")).unwrap(),
             ),
         ];
         let mut EVENT_TYPE_CHOICES = vec![
-            __XlateChoice::new("bump".to_string(), serde_json::json!("bump")),
-            __XlateChoice::new("up".to_string(), serde_json::json!("up")),
-            __XlateChoice::new("vote".to_string(), serde_json::json!("vote")),
-            __XlateChoice::new("takasumi".to_string(), serde_json::json!("takasumi")),
-            __XlateChoice::new("dicoall".to_string(), serde_json::json!("dicoall")),
-            __XlateChoice::new("dcafe".to_string(), serde_json::json!("dcafe")),
-            __XlateChoice::new("sharkbot".to_string(), serde_json::json!("sharkbot")),
-            __XlateChoice::new("dsio".to_string(), serde_json::json!("dsio")),
-            __XlateChoice::new("discom".to_string(), serde_json::json!("discom")),
+            __XlateChoice::new("bump".to_string(), serde_json::to_value(&("bump")).unwrap()),
+            __XlateChoice::new("up".to_string(), serde_json::to_value(&("up")).unwrap()),
+            __XlateChoice::new("vote".to_string(), serde_json::to_value(&("vote")).unwrap()),
+            __XlateChoice::new(
+                "takasumi".to_string(),
+                serde_json::to_value(&("takasumi")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "dicoall".to_string(),
+                serde_json::to_value(&("dicoall")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "dcafe".to_string(),
+                serde_json::to_value(&("dcafe")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "sharkbot".to_string(),
+                serde_json::to_value(&("sharkbot")).unwrap(),
+            ),
+            __XlateChoice::new("dsio".to_string(), serde_json::to_value(&("dsio")).unwrap()),
+            __XlateChoice::new(
+                "discom".to_string(),
+                serde_json::to_value(&("discom")).unwrap(),
+            ),
         ];
-        let mut RTA_SERVICE_TYPES = SERVICE_LABELS.into_iter().collect::<Vec<_>>();
+        let mut RTA_SERVICE_TYPES = (SERVICE_LABELS).iter().cloned().collect::<Vec<_>>();
         let mut LEADERBOARD_SCOPE_CHOICES = vec![
-            __XlateChoice::new("自分のベスト".to_string(), serde_json::json!("me")),
-            __XlateChoice::new("このサーバー".to_string(), serde_json::json!("local")),
-            __XlateChoice::new("全サーバー".to_string(), serde_json::json!("global")),
+            __XlateChoice::new(
+                "自分のベスト".to_string(),
+                serde_json::to_value(&("me")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "このサーバー".to_string(),
+                serde_json::to_value(&("local")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "全サーバー".to_string(),
+                serde_json::to_value(&("global")).unwrap(),
+            ),
         ];
         let mut ALLOWED_CHANNEL_TYPES =
             std::collections::HashSet::from([0i64, 5i64, 11i64, 12i64, 10i64]);

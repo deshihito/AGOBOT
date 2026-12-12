@@ -2,9 +2,9 @@
  "source": "core/vc/rec/deliver.py",
  "from": "python",
  "to": "rust",
- "total": 152,
- "full": 117,
- "partial": 12,
+ "total": 215,
+ "full": 174,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/rec/deliver.py:9:0",
@@ -97,10 +97,28 @@
    "reason": "function `_send_recording` has unannotated parameter(s): ctx, guild, audio, elapsed, headline"
   },
   {
-   "src": "core/vc/rec/deliver.py:102:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `build_files` cannot be determined uniquely from its return statements"
+   "src": "core/vc/rec/deliver.py:104:8",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `files` has an unsupported type annotation"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:122:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:122:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:122:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "core/vc/rec/deliver.py:132:15",
@@ -211,6 +229,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:102:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `build_files` inferred as `(Vec<String>, Vec<(String, i64)>)`"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:107:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/vc/rec/deliver.py:170:12",

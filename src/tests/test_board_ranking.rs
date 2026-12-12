@@ -4,6 +4,8 @@
 //! - CPU戦は対人戦と混ぜないため記録しない
 //! - 引き分け（オセロの同数・チェスのステイルメイト相当）はどちらにも付けない
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -727,6 +729,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2019,12 +2080,55 @@ impl RegistrationTest {
         __errs
     }
     pub fn test_board_games_registered(&mut self) {
-        for game in ("othello", "shogi", "chess").into_iter() {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        for game in {
+            let __t = (("othello", "shogi", "chess"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((game).to_string()),
+                {
+                    let __pyt_1 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.2).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.3).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.4).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.5).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.6).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.7).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.8).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.9).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.10).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.11).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.12).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.13).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.14).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.15).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.16).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.17).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.18).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.19).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.20).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.21).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.22).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.23).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.24).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.25).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.26).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.27).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.28).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.29).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.30).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.31).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.32).to_string()),
+                    ])
+                },
+                self.__base.long_message,
+                None,
             );
             __xlate_assert_true(
-                __XlatePyVal::Bool(crate::core::game::hub::party_ranking::is_ranked(game)),
+                __XlatePyVal::Bool((crate::core::game::hub::party_ranking::is_ranked(game))),
                 self.__base.long_message,
                 None,
             );
@@ -2132,9 +2236,13 @@ impl OthelloRecordTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.ranking = Some(serde_json::json!(fresh_ranking()));
+        self.ranking = Some(serde_json::to_value(&(fresh_ranking())).unwrap());
     }
-    // UNIMPLEMENTED: return type of `make_game` cannot be determined uniquely from its return statements (tests/test_board_ranking.py:42:4)
+    pub fn make_game(&mut self, mode: String) -> OthelloGame {
+        let mut g = crate::core::game::othello::cog::OthelloGame::new(100, 55, 1, mode, 5);
+        g.players = HashMap::from([(othello.BLACK, user(1)), (othello.WHITE, user(2))]);
+        g
+    }
     pub async fn test_human_win_recorded(&mut self) {
         let mut g = self.make_game("human".to_string());
         g.board = (0..8)
@@ -2162,7 +2270,20 @@ impl OthelloRecordTest {
     }
     pub async fn test_cpu_win_not_recorded(&mut self) {
         let mut g = self.make_game("cpu".to_string());
-        g.players = serde_json::json!({ othello.BLACK: user(1), othello.WHITE: () });
+        g.players = serde_json::Value::Object(
+            vec![
+                (
+                    (othello.BLACK).to_string(),
+                    serde_json::to_value(&(user(1))).unwrap(),
+                ),
+                (
+                    (othello.WHITE).to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         g.board = (0..8)
             .collect::<Vec<i64>>()
             .iter()
@@ -2269,12 +2390,15 @@ impl ShogiRecordTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.ranking = Some(serde_json::json!(fresh_ranking()));
+        self.ranking = Some(serde_json::to_value(&(fresh_ranking())).unwrap());
     }
     pub async fn test_human_win_recorded(&mut self) {
         let mut s = __XlateNamespace::new(vec![
-            ("mode".to_string(), serde_json::json!("human")),
-            ("guild_id".to_string(), serde_json::json!(66)),
+            (
+                "mode".to_string(),
+                serde_json::to_value(&("human")).unwrap(),
+            ),
+            ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
         (shogi.record_win(s, user(7))).await;
         todo!(
@@ -2283,8 +2407,8 @@ impl ShogiRecordTest {
     }
     pub async fn test_cpu_win_not_recorded(&mut self) {
         let mut s = __XlateNamespace::new(vec![
-            ("mode".to_string(), serde_json::json!("cpu")),
-            ("guild_id".to_string(), serde_json::json!(66)),
+            ("mode".to_string(), serde_json::to_value(&("cpu")).unwrap()),
+            ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
         (shogi.record_win(s, user(7))).await;
         todo!(
@@ -2293,8 +2417,11 @@ impl ShogiRecordTest {
     }
     pub async fn test_no_winner_not_recorded(&mut self) {
         let mut s = __XlateNamespace::new(vec![
-            ("mode".to_string(), serde_json::json!("human")),
-            ("guild_id".to_string(), serde_json::json!(66)),
+            (
+                "mode".to_string(),
+                serde_json::to_value(&("human")).unwrap(),
+            ),
+            ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
         (shogi.record_win(s, ())).await;
         todo!(
@@ -2392,15 +2519,28 @@ impl ChessRecordTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.ranking = Some(serde_json::json!(fresh_ranking()));
+        self.ranking = Some(serde_json::to_value(&(fresh_ranking())).unwrap());
     }
     pub fn make_game(&mut self, mode: String) -> __XlateNamespace {
         __XlateNamespace::new(vec![
-            ("mode".to_string(), serde_json::json!(mode)),
-            ("guild_id".to_string(), serde_json::json!(77)),
+            ("mode".to_string(), serde_json::to_value(&(mode)).unwrap()),
+            ("guild_id".to_string(), serde_json::to_value(&(77)).unwrap()),
             (
                 "players".to_string(),
-                serde_json::json!({ "white": user(3), "black": user(4) }),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("white").to_string(),
+                            serde_json::to_value(&(user(3))).unwrap(),
+                        ),
+                        (
+                            ("black").to_string(),
+                            serde_json::to_value(&(user(4))).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ),
         ])
     }
@@ -2413,7 +2553,7 @@ impl ChessRecordTest {
     }
     pub async fn test_cpu_win_not_recorded(&mut self) {
         let mut g = self.make_game("cpu".to_string());
-        g.players = serde_json::json!({ "white": user(3) });
+        g.set_attr("players", HashMap::from([("white".to_string(), user(3))]));
         (chess.record_win(g, "white")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

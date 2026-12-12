@@ -2,9 +2,9 @@
  "source": "tests/test_shortcut_params.py",
  "from": "python",
  "to": "rust",
- "total": 538,
- "full": 417,
- "partial": 47,
+ "total": 563,
+ "full": 461,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",
@@ -224,36 +224,6 @@
   },
   {
    "src": "tests/test_shortcut_params.py:93:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:100:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:112:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -519,18 +489,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_shortcut_params.py:99:38",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:105:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_shortcut_params.py:223:14",
    "node": "Call",
    "rule": "py-import-types",
@@ -538,18 +496,6 @@
   },
   {
    "src": "tests/test_shortcut_params.py:224:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:225:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:226:26",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -567,18 +513,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_shortcut_params.py:236:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:237:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_shortcut_params.py:244:14",
    "node": "Call",
    "rule": "py-import-types",
@@ -586,12 +520,6 @@
   },
   {
    "src": "tests/test_shortcut_params.py:245:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:246:41",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -609,12 +537,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_shortcut_params.py:255:75",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_shortcut_params.py:263:14",
    "node": "Call",
    "rule": "py-import-types",
@@ -627,18 +549,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_shortcut_params.py:265:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:266:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_shortcut_params.py:272:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -646,30 +556,6 @@
   },
   {
    "src": "tests/test_shortcut_params.py:273:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:275:49",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:276:34",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:282:49",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:283:34",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

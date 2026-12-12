@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_vc_forms.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 229,
+ "total": 272,
+ "full": 234,
  "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_vc_forms.py:16:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_vc_forms.py:31:12",
    "node": "Call",

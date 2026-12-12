@@ -1787,11 +1787,12 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/worldbox/cog.py:23:0)
 
+pub use crate::core::support::worldbox::state::_as_dict;
+pub use crate::core::support::worldbox::state::build_state_lines;
 pub use crate::core::support::worldbox::state::NATIONS_NS;
 pub use crate::core::support::worldbox::state::PRESENCE_NS;
 pub use crate::core::support::worldbox::state::PROFILES_NS;
 pub use crate::core::support::worldbox::state::SAVE_NS;
-// UNIMPLEMENTED: project import `core.support.worldbox.state` has unresolved symbol(s): build_state_lines, _as_dict (core/support/worldbox/cog.py:25:0)
 
 #[derive(Clone)]
 pub struct WorldBoxStateView {

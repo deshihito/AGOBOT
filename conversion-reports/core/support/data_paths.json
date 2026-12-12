@@ -2,9 +2,9 @@
  "source": "core/support/data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 40,
- "partial": 7,
+ "total": 132,
+ "full": 109,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/support/data_paths.py:51:0",
@@ -13,22 +13,46 @@
    "reason": "function `stray_path` has unannotated parameter(s): module_file"
   },
   {
-   "src": "core/support/data_paths.py:61:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function read_json: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/data_paths.py:100:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `merged` has an unsupported type annotation"
   },
   {
-   "src": "core/support/data_paths.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fill_merge` has unannotated parameter(s): canonical, stray"
+   "src": "core/support/data_paths.py:102:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/data_paths.py:112:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function load_migrated: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/data_paths.py:103:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/data_paths.py:104:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/data_paths.py:105:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/support/data_paths.py:106:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/data_paths.py:108:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   }
  ],
  "partial_notes": [
@@ -61,6 +85,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/data_paths.py:101:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/data_paths.py:70:27",

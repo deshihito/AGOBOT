@@ -1186,8 +1186,16 @@ pub fn summary_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
     if party {
         let mut lines = party
             .into_iter()
-            .filter(|char_id| gacha_core.CHARACTER_BY_ID.contains(&char_id))
-            .map(|char_id| gacha_core.character_line(gacha_core.CHARACTER_BY_ID[char_id]))
+            .filter(|char_id| gacha_core.CHARACTER_BY_ID.contains_key(&char_id))
+            .map(|char_id| {
+                crate::core::game::gacha::gacha::character_line(
+                    &gacha_core
+                        .CHARACTER_BY_ID
+                        .get(&char_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
+                        .clone(),
+                )
+            })
             .collect::<Vec<_>>();
         embed.add_field("編成".to_string(), lines.join("\n"), false);
     }
@@ -1218,18 +1226,48 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
     } {
         let mut chars = owned
             .into_iter()
-            .filter(|char_id| gacha_core.CHARACTER_BY_ID[char_id]["rarity"] == rarity)
-            .map(|char_id| gacha_core.CHARACTER_BY_ID[char_id])
+            .filter(|char_id| {
+                (gacha_core
+                    .CHARACTER_BY_ID
+                    .get(&char_id)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
+                    .clone())
+                .get("rarity")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+                .clone()
+                .as_str()
+                    == Some(rarity)
+            })
+            .map(|char_id| {
+                gacha_core
+                    .CHARACTER_BY_ID
+                    .get(&char_id)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
+                    .clone()
+            })
             .collect::<Vec<_>>();
-        if !(chars) {
+        if !(!(chars).is_empty()) {
             continue;
         }
-        chars.sort();
+        chars.sort_by_cached_key(|c| {
+            (*c).get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()
+        });
         let mut lines = chars
-            .into_iter()
-            .map(|c| format!("{} ×{}", gacha_core.character_line(c), owned[c["id"]]))
+            .iter()
+            .map(|c| {
+                format!(
+                    "{} ×{}",
+                    crate::core::game::gacha::gacha::character_line(&*c),
+                    owned[(*c)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()]
+                )
+            })
             .collect::<Vec<_>>();
-        embed.add_field(format!("{}", rarity), lines.join("\n"), false);
+        embed.add_field(rarity.to_string(), lines.join("\n"), false);
     }
     embed
 }

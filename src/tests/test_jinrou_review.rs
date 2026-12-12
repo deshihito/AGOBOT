@@ -233,6 +233,129 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -652,6 +775,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2036,7 +2218,7 @@ impl JinrouReviewTest {
             .iter()
             .map(|i| FakeMember::new(*i, self.guild, ()))
             .collect::<Vec<_>>();
-        self.cog = Some(serde_json::json!(jinrou.JinrouCog(FakeBot(self.channel))));
+        self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
         let mut sb = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
         sb.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -2061,26 +2243,26 @@ impl JinrouReviewTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("P2 が P1 を占い →【黒】".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("P2 が P1 を占い →【黒】").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("P3 が P4 を護衛".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("P3 が P4 を護衛").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("P1 が P4 を襲撃 → 護衛で失敗".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("P1 が P4 を襲撃 → 護衛で失敗").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("犠牲者なし".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("犠牲者なし").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2103,14 +2285,14 @@ impl JinrouReviewTest {
         (self.cog.process_night_results(g)).await;
         let mut text = g.review[-1 as usize][2 as usize].join("\n");
         __xlate_assert_in(
-            __XlatePyVal::Str("襲撃 → 成功".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("襲撃 → 成功").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("犠牲: P5".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("犠牲: P5").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2127,14 +2309,14 @@ impl JinrouReviewTest {
         (self.cog.process_night_results(g)).await;
         let mut text = g.review[-1 as usize][2 as usize].join("\n");
         __xlate_assert_in(
-            __XlatePyVal::Str("罠で返り討ち".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("罠で返り討ち").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("犠牲: P1".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("犠牲: P1").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2150,7 +2332,7 @@ impl JinrouReviewTest {
         review.record_night(
             g,
             1,
-            serde_json::json!({}),
+            serde_json::Value::Object(vec![].into_iter().collect()),
             std::collections::HashSet::new(),
             HashMap::from([(1, (4, "success"))]),
             vec![4],
@@ -2160,24 +2342,94 @@ impl JinrouReviewTest {
         let mut view = review.build_view(g);
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut text = view_text(view);
-        for heading in (
-            "振り返り表",
-            "**第1夜**",
-            "**第1日 投票**",
-            "**第2日 投票**",
-            "**役職**",
-        )
+        for heading in {
+            let __t = ((
+                "振り返り表",
+                "**第1夜**",
+                "**第1日 投票**",
+                "**第2日 投票**",
+                "**役職**",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-        {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((heading).to_string()),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                None,
             );
         }
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(
+                ({
+                    let __i = __xlate_str_find(&text, &"**第1夜**");
+                    if __i < 0 {
+                        __xlate_raise("ValueError", "substring not found".to_string());
+                    }
+                    __i
+                }) as i128,
+            ),
+            __XlatePyVal::Int(
+                ({
+                    let __i = __xlate_str_find(&text, &"**第1日 投票**");
+                    if __i < 0 {
+                        __xlate_raise("ValueError", "substring not found".to_string());
+                    }
+                    __i
+                }) as i128,
+            ),
+            "less",
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(
+                ({
+                    let __i = __xlate_str_find(&text, &"**第2日 投票**");
+                    if __i < 0 {
+                        __xlate_raise("ValueError", "substring not found".to_string());
+                    }
+                    __i
+                }) as i128,
+            ),
+            __XlatePyVal::Int(
+                ({
+                    let __i = __xlate_str_find(&text, &"**役職**");
+                    if __i < 0 {
+                        __xlate_raise("ValueError", "substring not found".to_string());
+                    }
+                    __i
+                }) as i128,
+            ),
+            "less",
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("追放: P1").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("追放なし").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("P1: 人狼").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
         g.reset_for_new_game();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2196,13 +2448,18 @@ impl JinrouReviewTest {
         }
         let mut text = view_text(review.build_view(g));
         __xlate_assert_cmp(
-            __XlatePyVal::Int(((text).len() as i64) as i128),
+            __XlatePyVal::Int(((text).chars().count() as i64) as i128),
             __XlatePyVal::Int((4000) as i128),
             "less_equal",
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("**役職**").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_names_from_players_not_guild(&mut self) {
         let mut g = self.game(vec![

@@ -2,129 +2,15 @@
  "source": "core/general/garden/garden.py",
  "from": "python",
  "to": "rust",
- "total": 256,
- "full": 208,
- "partial": 21,
+ "total": 1117,
+ "full": 1079,
+ "partial": 29,
  "unsupported": [
   {
-   "src": "core/general/garden/garden.py:121:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function new_plant: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/garden/garden.py:140:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `mature_seconds` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:144:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `effective_growth` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:150:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `stage_of` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:163:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `stage_label` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:170:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `settle_plant` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:201:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `seconds_to_next_stage` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:214:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `can_water` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:226:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `water_cooldown_left` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:233:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_water` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:247:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `form_points` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:269:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `can_prune` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:279:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prune_cooldown_left` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:286:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_prune` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:295:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_implied_matured_at` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:309:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fruit_ready_at` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:316:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fruit_ready` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:324:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fruit_in_seconds` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:334:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_pick_fruit` has unannotated parameter(s): plant"
-  },
-  {
-   "src": "core/general/garden/garden.py:365:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `plant_status` has unannotated parameter(s): plant"
+   "src": "core/general/garden/garden.py:134:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
   },
   {
    "src": "core/general/garden/garden.py:389:0",
@@ -139,28 +25,34 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/garden/garden.py:421:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_user: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/garden/garden.py:432:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (plant) escape into enclosing scope"
   },
   {
-   "src": "core/general/garden/garden.py:425:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_plant` has unannotated parameter(s): raw"
+   "src": "core/general/garden/garden.py:448:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/general/garden/garden.py:458:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_user` has unannotated parameter(s): raw"
+   "src": "core/general/garden/garden.py:452:33",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "core/general/garden/garden.py:477:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
+   "src": "core/general/garden/garden.py:452:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/garden/garden.py:454:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:485:0",
@@ -249,12 +141,6 @@
    "reason": "module-level data `PRUNE_COOLDOWN_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/general/garden/garden.py:57:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `SPECIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
    "src": "core/general/garden/garden.py:83:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -273,6 +159,24 @@
    "reason": "module-level data `BONSAI_FORM_BANDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/general/garden/garden.py:125:17",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+  },
+  {
+   "src": "core/general/garden/garden.py:157:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/garden.py:208:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/general/garden/garden.py:261:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -283,6 +187,42 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/garden/garden.py:449:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/garden.py:464:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/garden/garden.py:464:44",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/general/garden/garden.py:464:44",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/general/garden/garden.py:469:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/garden.py:480:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

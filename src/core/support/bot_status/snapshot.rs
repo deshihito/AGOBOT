@@ -10,6 +10,10 @@
 
 use std::collections::HashMap;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -741,25 +745,14 @@ pub const HISTORY_DAYS: i64 = 30;
 
 pub const CMD_HOURS_KEEP: i64 = 48;
 
-// UNIMPLEMENTED: function `_as_count` has unannotated parameter(s): value (core/support/bot_status/snapshot.py:34:0)
-
-// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): guild_count, member_count, latency_ms, started_at, now, process_rss_mb, cached_member_count, cached_user_count (core/support/bot_status/snapshot.py:41:0)
-
-pub fn _process_rss_mb() -> Option<i64> {
+pub fn _as_count(value: &Value) -> i64 {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Option<i64>> = None;
+        let mut __try_ret_1: Option<i64> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
-                // UNIMPLEMENTED: import `psutil` has no Rust mapping (core/support/bot_status/snapshot.py:78:8)
-                return Some(Some(__xlate_round_f64(
-                    __truediv(
-                        (psutil.Process().memory_info().rss as f64),
-                        (1024 * 1024 as f64),
-                    ),
-                    None,
-                ) as i64));
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                return Some(std::cmp::max(0, (value as i64)));
                 None
             }));
         match __try_res_0 {
@@ -772,9 +765,12 @@ pub fn _process_rss_mb() -> Option<i64> {
             Err(__payload) => {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "Exception") {
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<i64>> { None },
+                            || -> Option<i64> {
+                                return Some(0);
+                                None
+                            },
                         ));
                         match __h_res_3 {
                             Ok(__hr) => {
@@ -799,17 +795,23 @@ pub fn _process_rss_mb() -> Option<i64> {
             return __v;
         }
     }
+    unreachable!();
+}
+
+// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): started_at, now (core/support/bot_status/snapshot.py:41:0)
+
+pub fn _process_rss_mb() -> Option<i64> {
     {
         __xlate_install_exc_hook();
         let mut __try_ret_5: Option<Option<i64>> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
-                // UNIMPLEMENTED: import `resource` has no Rust mapping (core/support/bot_status/snapshot.py:84:8)
+                // UNIMPLEMENTED: import `psutil` has no Rust mapping (core/support/bot_status/snapshot.py:78:8)
                 return Some(Some(__xlate_round_f64(
                     __truediv(
-                        (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss as f64),
-                        1024.0,
+                        (psutil.Process().memory_info().rss as f64),
+                        (1024 * 1024 as f64),
                     ),
                     None,
                 ) as i64));
@@ -827,10 +829,7 @@ pub fn _process_rss_mb() -> Option<i64> {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<i64>> {
-                                return Some(None);
-                                None
-                            },
+                            || -> Option<Option<i64>> { None },
                         ));
                         match __h_res_7 {
                             Ok(__hr) => {
@@ -855,50 +854,22 @@ pub fn _process_rss_mb() -> Option<i64> {
             return __v;
         }
     }
-    unreachable!();
-}
-
-// UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): bot, started_at, now (core/support/bot_status/snapshot.py:92:0)
-
-// UNIMPLEMENTED: function `_clean_day_entry` has unannotated parameter(s): value (core/support/bot_status/snapshot.py:136:0)
-
-// UNIMPLEMENTED: function `build_history` has unannotated parameter(s): previous, snapshot, cmd_hours, now (core/support/bot_status/snapshot.py:146:0)
-
-pub fn collect_cmd_hours() -> HashMap<String, i64> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<HashMap<String, i64>> = None;
+        let mut __try_ret_9: Option<Option<i64>> = None;
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-            || -> Option<HashMap<String, i64>> {
-                // project import `core.support.usage_stats` resolved via crate::
-                let mut hourly = crate::core::support::usage_stats::usage_stats::get_store()
-                    .snapshot()
-                    .get("hourly")
-                    || __truthy(&serde_json::json!({}));
-                return Some(
-                    hourly
-                        .items()
-                        .into_iter()
-                        .filter_map(|__comp_item| {
-                            let (hour, bucket) = __comp_item.clone();
-                            if todo!(
-                                "UNIMPLEMENTED: isinstance target/class is not statically known"
-                            ) {
-                                Some((
-                                    format!("{}", hour),
-                                    _as_count(bucket.get("commands"))
-                                        + _as_count(bucket.get("actions")),
-                                ))
-                            } else {
-                                None
-                            }
-                        })
-                        .collect::<std::collections::HashMap<_, _>>(),
-                );
+        let __try_res_8 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                // UNIMPLEMENTED: import `resource` has no Rust mapping (core/support/bot_status/snapshot.py:84:8)
+                return Some(Some(__xlate_round_f64(
+                    __truediv(
+                        (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss as f64),
+                        1024.0,
+                    ),
+                    None,
+                ) as i64));
                 None
-            },
-        ));
+            }));
         match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -911,8 +882,8 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<HashMap<String, i64>> {
-                                return Some(HashMap::new());
+                            || -> Option<Option<i64>> {
+                                return Some(None);
                                 None
                             },
                         ));
@@ -942,7 +913,104 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): bot, started_at (core/support/bot_status/snapshot.py:198:0)
+// UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): started_at, now (core/support/bot_status/snapshot.py:92:0)
+
+pub fn _clean_day_entry(value: &Value) -> HashMap<String, i64> {
+    if !(value.is_object()) {
+        return HashMap::from([
+            ("samples".to_string(), 0),
+            ("guilds".to_string(), 0),
+            ("users".to_string(), 0),
+        ]);
+    }
+    HashMap::from([
+        ("samples".to_string(), _as_count(__get(&value, "samples"))),
+        ("guilds".to_string(), _as_count(__get(&value, "guilds"))),
+        ("users".to_string(), _as_count(__get(&value, "users"))),
+    ])
+}
+
+// UNIMPLEMENTED: function `build_history` has unannotated parameter(s): now (core/support/bot_status/snapshot.py:146:0)
+
+pub fn collect_cmd_hours() -> HashMap<String, i64> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<HashMap<String, i64>> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<HashMap<String, i64>> {
+                // project import `core.support.usage_stats` resolved via crate::
+                let mut hourly = crate::core::support::usage_stats::usage_stats::get_store()
+                    .snapshot()
+                    .get("hourly")
+                    || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+                return Some(
+                    hourly
+                        .items()
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (hour, bucket) = __comp_item.clone();
+                            if todo!(
+                                "UNIMPLEMENTED: isinstance target/class is not statically known"
+                            ) {
+                                Some((
+                                    format!("{}", hour),
+                                    _as_count(bucket.get("commands"))
+                                        + _as_count(bucket.get("actions")),
+                                ))
+                            } else {
+                                None
+                            }
+                        })
+                        .collect::<std::collections::HashMap<_, _>>(),
+                );
+                None
+            },
+        ));
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<HashMap<String, i64>> {
+                                return Some(HashMap::new());
+                                None
+                            },
+                        ));
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
+
+// UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): started_at (core/support/bot_status/snapshot.py:198:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

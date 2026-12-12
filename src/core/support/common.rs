@@ -4,6 +4,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2568,21 +2570,49 @@ pub const SUPPORT_GENRE_ALIASES: &[(&str, &str)] = &[
 ];
 
 pub fn support_genre_for_action(value: String) -> Option<String> {
-    for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
-        if items
-            .into_iter()
-            .any(|(_label, item_value)| item_value == value)
+    for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
+        if {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .any(|(_label, item_value)| item_value == value)
         {
-            return Some(genre);
+            return Some(genre.to_string());
         }
     }
     None
 }
 
+pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Value)> {
+    static DATA: std::sync::OnceLock<HashMap<Value, (String, Value)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        SUPPORT_ACTIONS
+            .iter()
+            .map(|choice| ((*choice).value, ((*choice).name, (*choice).value)))
+            .collect::<std::collections::HashMap<_, _>>()
+    })
+}
+
 pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
     values
         .iter()
-        .map(|value| _SUPPORT_ACTION_BY_VALUE[*value])
+        .map(|value| {
+            __data__SUPPORT_ACTION_BY_VALUE()
+                .get(&*value)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *value)))
+                .clone()
+        })
         .collect::<Vec<_>>()
 }
 
@@ -2664,277 +2694,351 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SUPPORT_ACTIONS = vec![
-            __XlateChoice::new("Muted".to_string(), serde_json::json!("muted")),
-            __XlateChoice::new("Muted設定".to_string(), serde_json::json!("muted_settings")),
+            __XlateChoice::new(
+                "Muted".to_string(),
+                serde_json::to_value(&("muted")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "Muted設定".to_string(),
+                serde_json::to_value(&("muted_settings")).unwrap(),
+            ),
             __XlateChoice::new(
                 "匿名つぶやきパネル".to_string(),
-                serde_json::json!("whisper"),
+                serde_json::to_value(&("whisper")).unwrap(),
             ),
-            __XlateChoice::new("Stickyパネル".to_string(), serde_json::json!("sticky")),
-            __XlateChoice::new("メッセージ削除".to_string(), serde_json::json!("clear")),
+            __XlateChoice::new(
+                "Stickyパネル".to_string(),
+                serde_json::to_value(&("sticky")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "メッセージ削除".to_string(),
+                serde_json::to_value(&("clear")).unwrap(),
+            ),
             __XlateChoice::new(
                 "一括ロール付与・剥奪".to_string(),
-                serde_json::json!("role_bulk"),
+                serde_json::to_value(&("role_bulk")).unwrap(),
             ),
-            __XlateChoice::new("DISBOARD".to_string(), serde_json::json!("bumprta_bump")),
-            __XlateChoice::new("ディス速".to_string(), serde_json::json!("bumprta_up")),
+            __XlateChoice::new(
+                "DISBOARD".to_string(),
+                serde_json::to_value(&("bumprta_bump")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "ディス速".to_string(),
+                serde_json::to_value(&("bumprta_up")).unwrap(),
+            ),
             __XlateChoice::new(
                 "鯖ちゃんねる".to_string(),
-                serde_json::json!("bumprta_vote"),
+                serde_json::to_value(&("bumprta_vote")).unwrap(),
             ),
             __XlateChoice::new(
                 "TakasumiBOT".to_string(),
-                serde_json::json!("bumprta_takasumi"),
+                serde_json::to_value(&("bumprta_takasumi")).unwrap(),
             ),
-            __XlateChoice::new("Dicoall".to_string(), serde_json::json!("bumprta_dicoall")),
+            __XlateChoice::new(
+                "Dicoall".to_string(),
+                serde_json::to_value(&("bumprta_dicoall")).unwrap(),
+            ),
             __XlateChoice::new(
                 "Discord Cafe".to_string(),
-                serde_json::json!("bumprta_dcafe"),
+                serde_json::to_value(&("bumprta_dcafe")).unwrap(),
             ),
             __XlateChoice::new(
                 "SharkBot".to_string(),
-                serde_json::json!("bumprta_sharkbot"),
+                serde_json::to_value(&("bumprta_sharkbot")).unwrap(),
             ),
             __XlateChoice::new(
                 "DiscordServers.io".to_string(),
-                serde_json::json!("bumprta_dsio"),
+                serde_json::to_value(&("bumprta_dsio")).unwrap(),
             ),
-            __XlateChoice::new("DISCOM".to_string(), serde_json::json!("bumprta_discom")),
+            __XlateChoice::new(
+                "DISCOM".to_string(),
+                serde_json::to_value(&("bumprta_discom")).unwrap(),
+            ),
             __XlateChoice::new(
                 "boardNotify設定（共通）".to_string(),
-                serde_json::json!("bumprta_settings"),
+                serde_json::to_value(&("bumprta_settings")).unwrap(),
             ),
             __XlateChoice::new(
                 "絵文字便乗設定（binjou）".to_string(),
-                serde_json::json!("binjou"),
+                serde_json::to_value(&("binjou")).unwrap(),
             ),
             __XlateChoice::new(
                 "カスタム便乗ルール".to_string(),
-                serde_json::json!("binjou_custom"),
+                serde_json::to_value(&("binjou_custom")).unwrap(),
             ),
             __XlateChoice::new(
                 "抽選（giveaway）".to_string(),
-                serde_json::json!("giveaway"),
+                serde_json::to_value(&("giveaway")).unwrap(),
             ),
-            __XlateChoice::new("VC入退室履歴".to_string(), serde_json::json!("vc_log")),
+            __XlateChoice::new(
+                "VC入退室履歴".to_string(),
+                serde_json::to_value(&("vc_log")).unwrap(),
+            ),
             __XlateChoice::new(
                 "メッセージ編集履歴".to_string(),
-                serde_json::json!("message_log"),
+                serde_json::to_value(&("message_log")).unwrap(),
             ),
             __XlateChoice::new(
                 "モデレート履歴（TO/KICK/BAN）".to_string(),
-                serde_json::json!("moderation_log"),
+                serde_json::to_value(&("moderation_log")).unwrap(),
             ),
-            __XlateChoice::new("ハニーポット".to_string(), serde_json::json!("honeypot")),
-            __XlateChoice::new("チケットツール".to_string(), serde_json::json!("ticket")),
+            __XlateChoice::new(
+                "ハニーポット".to_string(),
+                serde_json::to_value(&("honeypot")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "チケットツール".to_string(),
+                serde_json::to_value(&("ticket")).unwrap(),
+            ),
             __XlateChoice::new(
                 "チケット種別".to_string(),
-                serde_json::json!("ticket_types"),
+                serde_json::to_value(&("ticket_types")).unwrap(),
             ),
             __XlateChoice::new(
                 "チケット記録（トランスクリプト）".to_string(),
-                serde_json::json!("ticket_transcript"),
+                serde_json::to_value(&("ticket_transcript")).unwrap(),
             ),
             __XlateChoice::new(
                 "チケット担当アサイン".to_string(),
-                serde_json::json!("ticket_assign"),
+                serde_json::to_value(&("ticket_assign")).unwrap(),
             ),
             __XlateChoice::new(
                 "認証パネル作成".to_string(),
-                serde_json::json!("auth_panel"),
+                serde_json::to_value(&("auth_panel")).unwrap(),
             ),
             __XlateChoice::new(
                 "認証フォーム質問編集".to_string(),
-                serde_json::json!("auth_questions"),
+                serde_json::to_value(&("auth_questions")).unwrap(),
             ),
             __XlateChoice::new(
                 "ロールパネル作成".to_string(),
-                serde_json::json!("role_panel"),
+                serde_json::to_value(&("role_panel")).unwrap(),
             ),
-            __XlateChoice::new("言語設定".to_string(), serde_json::json!("language")),
+            __XlateChoice::new(
+                "言語設定".to_string(),
+                serde_json::to_value(&("language")).unwrap(),
+            ),
             __XlateChoice::new(
                 "グローバルチャット".to_string(),
-                serde_json::json!("globalchat"),
+                serde_json::to_value(&("globalchat")).unwrap(),
             ),
             __XlateChoice::new(
                 "グローバルチャット モデレーション".to_string(),
-                serde_json::json!("globalchat_mod"),
+                serde_json::to_value(&("globalchat_mod")).unwrap(),
             ),
             __XlateChoice::new(
                 "WORLD BOX連携".to_string(),
-                serde_json::json!("worldbox_link"),
+                serde_json::to_value(&("worldbox_link")).unwrap(),
             ),
             __XlateChoice::new(
                 "Auto react設定".to_string(),
-                serde_json::json!("auto_react"),
+                serde_json::to_value(&("auto_react")).unwrap(),
             ),
             __XlateChoice::new(
                 "コメントガチャ".to_string(),
-                serde_json::json!("commentgacha"),
+                serde_json::to_value(&("commentgacha")).unwrap(),
             ),
-            __XlateChoice::new("YouTube通知".to_string(), serde_json::json!("sns_youtube")),
-            __XlateChoice::new("X通知".to_string(), serde_json::json!("sns_x")),
-            __XlateChoice::new("GitHub通知".to_string(), serde_json::json!("sns_github")),
-            __XlateChoice::new("RSS通知".to_string(), serde_json::json!("sns_rss")),
+            __XlateChoice::new(
+                "YouTube通知".to_string(),
+                serde_json::to_value(&("sns_youtube")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "X通知".to_string(),
+                serde_json::to_value(&("sns_x")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "GitHub通知".to_string(),
+                serde_json::to_value(&("sns_github")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "RSS通知".to_string(),
+                serde_json::to_value(&("sns_rss")).unwrap(),
+            ),
             __XlateChoice::new(
                 "YouTubeライブ通知".to_string(),
-                serde_json::json!("sns_youtube_live"),
+                serde_json::to_value(&("sns_youtube_live")).unwrap(),
             ),
-            __XlateChoice::new("地震情報".to_string(), serde_json::json!("earthquake")),
-            __XlateChoice::new("ニュース通知".to_string(), serde_json::json!("news_notify")),
+            __XlateChoice::new(
+                "地震情報".to_string(),
+                serde_json::to_value(&("earthquake")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "ニュース通知".to_string(),
+                serde_json::to_value(&("news_notify")).unwrap(),
+            ),
             __XlateChoice::new(
                 "Quest通知（Discord Orbs）".to_string(),
-                serde_json::json!("quest_notify"),
+                serde_json::to_value(&("quest_notify")).unwrap(),
             ),
             __XlateChoice::new(
                 "Quest手動投稿".to_string(),
-                serde_json::json!("quest_manual"),
+                serde_json::to_value(&("quest_manual")).unwrap(),
             ),
             __XlateChoice::new(
                 "レベルアップ通知（EXP）".to_string(),
-                serde_json::json!("levelup_notify"),
+                serde_json::to_value(&("levelup_notify")).unwrap(),
             ),
             __XlateChoice::new(
                 "レベルアップカードテーマ".to_string(),
-                serde_json::json!("levelup_card_theme"),
+                serde_json::to_value(&("levelup_card_theme")).unwrap(),
             ),
             __XlateChoice::new(
                 "参加・退出メッセージ".to_string(),
-                serde_json::json!("assist_welcome"),
+                serde_json::to_value(&("assist_welcome")).unwrap(),
             ),
             __XlateChoice::new(
                 "退出メッセージ".to_string(),
-                serde_json::json!("assist_goodbye"),
+                serde_json::to_value(&("assist_goodbye")).unwrap(),
             ),
             __XlateChoice::new(
                 "自動ロール".to_string(),
-                serde_json::json!("assist_autorole"),
+                serde_json::to_value(&("assist_autorole")).unwrap(),
             ),
             __XlateChoice::new(
                 "Starboard".to_string(),
-                serde_json::json!("assist_starboard"),
+                serde_json::to_value(&("assist_starboard")).unwrap(),
             ),
             __XlateChoice::new(
                 "レベル報酬".to_string(),
-                serde_json::json!("assist_leveling"),
+                serde_json::to_value(&("assist_leveling")).unwrap(),
             ),
-            __XlateChoice::new("一時VC".to_string(), serde_json::json!("assist_tempvoice")),
+            __XlateChoice::new(
+                "一時VC".to_string(),
+                serde_json::to_value(&("assist_tempvoice")).unwrap(),
+            ),
             __XlateChoice::new(
                 "一時VC操作パネル".to_string(),
-                serde_json::json!("tempvoice_panel"),
+                serde_json::to_value(&("tempvoice_panel")).unwrap(),
             ),
             __XlateChoice::new(
                 "提案箱".to_string(),
-                serde_json::json!("assist_suggestions"),
+                serde_json::to_value(&("assist_suggestions")).unwrap(),
             ),
-            __XlateChoice::new("AutoMod".to_string(), serde_json::json!("assist_automod")),
-            __XlateChoice::new("投票".to_string(), serde_json::json!("assist_polls")),
+            __XlateChoice::new(
+                "AutoMod".to_string(),
+                serde_json::to_value(&("assist_automod")).unwrap(),
+            ),
+            __XlateChoice::new(
+                "投票".to_string(),
+                serde_json::to_value(&("assist_polls")).unwrap(),
+            ),
             __XlateChoice::new(
                 "サーバーログ".to_string(),
-                serde_json::json!("assist_serverlog"),
+                serde_json::to_value(&("assist_serverlog")).unwrap(),
             ),
             __XlateChoice::new(
                 "自動スレッド".to_string(),
-                serde_json::json!("assist_autothread"),
+                serde_json::to_value(&("assist_autothread")).unwrap(),
             ),
             __XlateChoice::new(
                 "サーバースタッツ".to_string(),
-                serde_json::json!("assist_stats"),
+                serde_json::to_value(&("assist_stats")).unwrap(),
             ),
             __XlateChoice::new(
                 "埋め込みビルダー".to_string(),
-                serde_json::json!("assist_embed"),
+                serde_json::to_value(&("assist_embed")).unwrap(),
             ),
             __XlateChoice::new(
                 "埋め込みテンプレート管理".to_string(),
-                serde_json::json!("assist_embed_templates"),
+                serde_json::to_value(&("assist_embed_templates")).unwrap(),
             ),
             __XlateChoice::new(
                 "Webhookビルダー".to_string(),
-                serde_json::json!("assist_webhook"),
+                serde_json::to_value(&("assist_webhook")).unwrap(),
             ),
             __XlateChoice::new(
                 "タイマー告知".to_string(),
-                serde_json::json!("assist_timed"),
+                serde_json::to_value(&("assist_timed")).unwrap(),
             ),
             __XlateChoice::new(
                 "一回限りリマインダー".to_string(),
-                serde_json::json!("assist_reminder"),
+                serde_json::to_value(&("assist_reminder")).unwrap(),
             ),
-            __XlateChoice::new("警告".to_string(), serde_json::json!("assist_warnings")),
+            __XlateChoice::new(
+                "警告".to_string(),
+                serde_json::to_value(&("assist_warnings")).unwrap(),
+            ),
             __XlateChoice::new(
                 "警告エスカレーション".to_string(),
-                serde_json::json!("assist_warning_escalation"),
+                serde_json::to_value(&("assist_warning_escalation")).unwrap(),
             ),
             __XlateChoice::new(
                 "招待トラッカー".to_string(),
-                serde_json::json!("assist_invites"),
+                serde_json::to_value(&("assist_invites")).unwrap(),
             ),
             __XlateChoice::new(
                 "自動リアクション".to_string(),
-                serde_json::json!("assist_autoreact"),
+                serde_json::to_value(&("assist_autoreact")).unwrap(),
             ),
-            __XlateChoice::new("イベント".to_string(), serde_json::json!("assist_events")),
+            __XlateChoice::new(
+                "イベント".to_string(),
+                serde_json::to_value(&("assist_events")).unwrap(),
+            ),
             __XlateChoice::new(
                 "公式イベント連携".to_string(),
-                serde_json::json!("assist_events_link"),
+                serde_json::to_value(&("assist_events_link")).unwrap(),
             ),
             __XlateChoice::new(
                 "リアクションロール".to_string(),
-                serde_json::json!("assist_reactionroles"),
+                serde_json::to_value(&("assist_reactionroles")).unwrap(),
             ),
             __XlateChoice::new(
                 "ロール復元".to_string(),
-                serde_json::json!("assist_stickyroles"),
+                serde_json::to_value(&("assist_stickyroles")).unwrap(),
             ),
             __XlateChoice::new(
                 "カスタム返信".to_string(),
-                serde_json::json!("assist_customreplies"),
+                serde_json::to_value(&("assist_customreplies")).unwrap(),
             ),
             __XlateChoice::new(
                 "常駐しりとり".to_string(),
-                serde_json::json!("assist_shiritori_resident"),
+                serde_json::to_value(&("assist_shiritori_resident")).unwrap(),
             ),
-            __XlateChoice::new("Luna AI".to_string(), serde_json::json!("assist_luna_ai")),
+            __XlateChoice::new(
+                "Luna AI".to_string(),
+                serde_json::to_value(&("assist_luna_ai")).unwrap(),
+            ),
             __XlateChoice::new(
                 "応募フォーム".to_string(),
-                serde_json::json!("assist_applications"),
+                serde_json::to_value(&("assist_applications")).unwrap(),
             ),
             __XlateChoice::new(
                 "応募審査".to_string(),
-                serde_json::json!("assist_application_review"),
+                serde_json::to_value(&("assist_application_review")).unwrap(),
             ),
             __XlateChoice::new(
                 "音声トリガーのサーバー設定".to_string(),
-                serde_json::json!("voice_trigger"),
+                serde_json::to_value(&("voice_trigger")).unwrap(),
             ),
             __XlateChoice::new(
                 "VC参加時の自動開始".to_string(),
-                serde_json::json!("vc_auto_start"),
+                serde_json::to_value(&("vc_auto_start")).unwrap(),
             ),
-            __XlateChoice::new("BOT fixer".to_string(), serde_json::json!("bot_fixer")),
+            __XlateChoice::new(
+                "BOT fixer".to_string(),
+                serde_json::to_value(&("bot_fixer")).unwrap(),
+            ),
             __XlateChoice::new(
                 "他ボット制限（BOT fixer）".to_string(),
-                serde_json::json!("bot_fixer_bots"),
+                serde_json::to_value(&("bot_fixer_bots")).unwrap(),
             ),
             __XlateChoice::new(
                 "コマンドレート制限（BOT fixer）".to_string(),
-                serde_json::json!("bot_fixer_rates"),
+                serde_json::to_value(&("bot_fixer_rates")).unwrap(),
             ),
             __XlateChoice::new(
                 "即抜けRTA設定".to_string(),
-                serde_json::json!("sokunuke_settings"),
+                serde_json::to_value(&("sokunuke_settings")).unwrap(),
             ),
-            __XlateChoice::new("人物分析".to_string(), serde_json::json!("person_analysis")),
+            __XlateChoice::new(
+                "人物分析".to_string(),
+                serde_json::to_value(&("person_analysis")).unwrap(),
+            ),
             __XlateChoice::new(
                 "サーバー分析".to_string(),
-                serde_json::json!("server_analytics"),
+                serde_json::to_value(&("server_analytics")).unwrap(),
             ),
         ];
-        let mut _SUPPORT_ACTION_BY_VALUE = SUPPORT_ACTIONS
-            .iter()
-            .map(|choice| ((*choice).value, ((*choice).name, (*choice).value)))
-            .collect::<std::collections::HashMap<_, _>>();
         let mut SUPPORT_ACTIONS_BY_GENRE = HashMap::from([
             (
                 "moderation".to_string(),

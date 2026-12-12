@@ -1712,6 +1712,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3015,14 +3074,14 @@ impl TrackKeyTest {
     pub fn test_b62_wins_over_url(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::vc::music::history::track_key(
+                (crate::core::vc::music::history::track_key(
                     "https://cdn.example.com/a.mp3",
                     "Ab12",
                     false,
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("att:Ab12".to_string()),
+            __XlatePyVal::Str(("att:Ab12").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3030,14 +3089,14 @@ impl TrackKeyTest {
     pub fn test_url_key(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::vc::music::history::track_key(
+                (crate::core::vc::music::history::track_key(
                     "https://www.youtube.com/watch?v=x",
                     None,
                     true,
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("src:https://www.youtube.com/watch?v=x".to_string()),
+            __XlatePyVal::Str(("src:https://www.youtube.com/watch?v=x").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3045,49 +3104,49 @@ impl TrackKeyTest {
     pub fn test_source_kind(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::vc::music::history::source_kind(
+                (crate::core::vc::music::history::source_kind(
                     "https://soundcloud.com/a/b",
                     None,
                     true,
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("soundcloud".to_string()),
+            __XlatePyVal::Str(("soundcloud").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::vc::music::history::source_kind(
+                (crate::core::vc::music::history::source_kind(
                     "https://www.nicovideo.jp/watch/sm1",
                     None,
                     true,
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("niconico".to_string()),
+            __XlatePyVal::Str(("niconico").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::vc::music::history::source_kind("ytsearch1:hello", None, true)
+                (crate::core::vc::music::history::source_kind("ytsearch1:hello", None, true))
                     .to_string(),
             ),
-            __XlatePyVal::Str("youtube".to_string()),
+            __XlatePyVal::Str(("youtube").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::vc::music::history::source_kind(
+                (crate::core::vc::music::history::source_kind(
                     "https://example.com/x.mp3",
                     "zz",
                     false,
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("file".to_string()),
+            __XlatePyVal::Str(("file").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3169,7 +3228,7 @@ impl HistoryStoreTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.path = std::path::PathBuf::from(self.tmp.name()).join("music_history.json");
-        self.store = Some(serde_json::json!(history.MusicHistoryStore(self.path)));
+        self.store = Some(serde_json::to_value(&(history.MusicHistoryStore(self.path))).unwrap());
     }
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
@@ -3318,7 +3377,7 @@ impl SelectCandidateTest {
         __errs
     }
     pub fn test_history_beats_related_and_global(&mut self) {
-        let (mut picked, mut kind) = history.select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3330,41 +3389,85 @@ impl SelectCandidateTest {
         );
     }
     pub fn test_rotation_moves_to_next_user(&mut self) {
-        let mut histories = serde_json::json!({ 10: vec![_track("a", 1, (), (), true, ())], 20: vec![_track("b", 1, (), (), true, ())] });
-        let (mut picked, mut kind) = history.select_autoplay_candidate();
+        let mut histories = HashMap::from([
+            (10, vec![_track("a", 1, (), (), true, ())]),
+            (20, vec![_track("b", 1, (), (), true, ())]),
+        ]);
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let (mut picked, mut kind) = history.select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_excluded_history_falls_through_to_related(&mut self) {
-        let (mut picked, mut kind) = history.select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+            HashMap::from([(10, vec![_track("h1", 1, (), (), true, ())])]),
+            vec![
+                _track("r1", 1, (), (), true, ()),
+                _track("r2", 1, (), (), true, ()),
+            ],
+            None,
+            std::collections::HashSet::from(["h1".to_string(), "r1".to_string()]),
+            __XlateRandom::new_seeded(0),
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_global_fallback(&mut self) {
-        let (mut picked, mut kind) = history.select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_all_excluded_returns_none(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::vc::music::history::select_autoplay_candidate(
+                HashMap::from([(10, vec![_track("h1", 1, (), (), true, ())])]),
+                vec![_track("r1", 1, (), (), true, ())],
+                vec![_track("g1", 1, (), (), true, ())],
+                std::collections::HashSet::from([
+                    "h1".to_string(),
+                    "r1".to_string(),
+                    "g1".to_string(),
+                ]),
+                __XlateRandom::new_seeded(0),
+                None,
+            )) {
+                Some(__pyv_2) => {
+                    let __pyt_3 = (__pyv_2);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_3.0)),
+                        __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_weighted_pick_prefers_heavier_with_seed(&mut self) {
         let mut items = vec![
             _track("light", 1, (), (), true, ()),
             _track("heavy", 1000, (), (), true, ()),
         ];
-        let mut picked = history._weighted_pick(items, __XlateRandom::new_seeded(42));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut picked =
+            crate::core::vc::music::history::_weighted_pick(items, __XlateRandom::new_seeded(42));
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(picked["key"])),
+            __XlatePyVal::Str(("heavy").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3376,7 +3479,7 @@ impl SelectCandidateTest {
 pub struct AutoplayRefillTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub _old_store: Option<Value>,
+    pub _old_store: Option<MusicHistoryStore>,
 }
 impl AutoplayRefillTest {
     pub fn new() -> Self {
@@ -3521,7 +3624,7 @@ impl AutoplayRefillTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self._old_store = Some(serde_json::json!(history._store));
+        self._old_store = history._store;
         history._store =
             history.MusicHistoryStore(std::path::PathBuf::from(self.tmp.name()).join("h.json"));
     }
@@ -3540,21 +3643,56 @@ impl AutoplayRefillTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((state)
+                    .get("autoplay_auto_count")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "autoplay_auto_count"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        let mut meta = state["queue_requesters"][0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut meta = ((state)
+            .get("queue_requesters")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue_requesters")))
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((meta)
+                    .get("user_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((meta)
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "auto")))
+                    .clone())
+                .get("kind")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("history").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_refill_requires_autoplay_on(&mut self) {
         self._seed_history(10, "song1".to_string());
         let mut cog = _RefillCog::new(vec![_member(10, false, ())]);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_autoplay.py:253:8)
+        cog.get_state(1)["autoplay_enabled"] = serde_json::to_value(&(false)).unwrap();
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3569,7 +3707,7 @@ impl AutoplayRefillTest {
     pub async fn test_refill_stops_when_stopped_flag(&mut self) {
         self._seed_history(10, "song1".to_string());
         let mut cog = _RefillCog::new(vec![_member(10, false, ())]);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_autoplay.py:264:8)
+        cog.get_state(1)["autoplay_stopped"] = serde_json::to_value(&(true)).unwrap();
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3578,12 +3716,23 @@ impl AutoplayRefillTest {
         self._seed_history(10, "song1".to_string());
         let mut cog = _RefillCog::new(vec![_member(10, false, ())]);
         let mut state = cog.get_state(1);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_autoplay.py:271:8)
+        state["autoplay_auto_count"] = serde_json::to_value(&(MAX_CONSECUTIVE_AUTO)).unwrap();
         cog._send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((state)
+                    .get("autoplay_notice_sent")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "autoplay_notice_sent"))
+                    })
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3595,7 +3744,9 @@ impl AutoplayRefillTest {
         self._seed_history(10, "song1".to_string());
         let mut cog = _RefillCog::new(vec![_member(10, false, ())]);
         let mut state = cog.get_state(1);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_autoplay.py:282:8)
+        state["session_recent_keys"] =
+            serde_json::to_value(&(vec!["src:https://youtube.com/watch?v=song1".to_string()]))
+                .unwrap();
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3648,7 +3799,11 @@ impl SnapshotAutoplayTest {
     pub fn _cog<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `state`")
     }
-    // UNIMPLEMENTED: return type of `_state` cannot be determined uniquely from its return statements (tests/test_music_autoplay.py:296:4)
+    pub fn _state(&mut self, overrides: HashMap<String, Value>) -> Value {
+        let mut state = serde_json::Value::Object(vec![(("queue").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Queue()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap()), (("current_track").to_string(), serde_json::to_value(&(())).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(false)).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("current_yt_page_url").to_string(), serde_json::to_value(&(())).unwrap()), (("panel_message").to_string(), serde_json::to_value(&(())).unwrap()), (("autoplay_enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
+        state.update(overrides);
+        state
+    }
     pub fn test_idle_without_autoplay_has_no_snapshot(&mut self) {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"

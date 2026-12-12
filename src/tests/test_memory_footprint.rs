@@ -1275,6 +1275,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2524,7 +2583,8 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_memory_footprint.py:25:0)
 
-// UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): bot_client_kwargs, build_intents, get_or_fetch_member, list_all_members (tests/test_memory_footprint.py:27:0)
+pub use crate::core::member_access::bot_client_kwargs;
+// UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): build_intents, get_or_fetch_member, list_all_members (tests/test_memory_footprint.py:27:0)
 
 // project import `core.support.bot_status` resolved via crate::
 
@@ -2605,12 +2665,47 @@ impl BotClientKwargsTest {
     }
     pub async fn test_kwargs_disable_startup_chunking_and_cap_messages(&mut self) {
         let mut kwargs = bot_client_kwargs();
-        todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __a = __xlate_py_from_json(
+                &((kwargs)
+                    .get("chunk_guilds_at_startup")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "chunk_guilds_at_startup"))
+                    })
+                    .clone()),
+            );
+            let __b = __XlatePyVal::Bool((false));
+            if !(matches!(__a, __XlatePyVal::Bool(false))) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((kwargs)
+                    .get("max_messages")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_messages")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((kwargs)
+                    .get("max_ratelimit_timeout")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "max_ratelimit_timeout"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Float((30.0)),
+            self.__base.long_message,
+            None,
         );
         let mut bot = commands.Bot();
         {
@@ -2688,24 +2783,50 @@ impl _FakeGuild {
             fetch_calls: 0i64,
             _by_id: None,
         };
-        __this.members = Some(serde_json::json!(members
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this.member_count = Some(serde_json::json!(if member_count.is_none() {
-            __len(&members)
-        } else {
-            member_count
-        }));
+        __this.members = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (members);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this.member_count = Some(
+            serde_json::to_value(
+                &(if member_count.is_none() {
+                    __len(&members)
+                } else {
+                    member_count
+                }),
+            )
+            .unwrap(),
+        );
         __this._fetch_result = Some(fetch_result);
         __this._fetch_error = Some(fetch_error);
         __this.fetch_calls = 0;
-        __this._by_id = Some(serde_json::json!(__this
-            .members
-            .into_iter()
-            .map(|m| (m.id, m))
-            .collect::<std::collections::HashMap<_, _>>()));
+        __this._by_id = Some(
+            serde_json::to_value(
+                &(__this
+                    .members
+                    .into_iter()
+                    .map(|m| (m.id, m))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub async fn fetch_members<__T0>(&mut self, __arg0: __T0) {
@@ -2819,9 +2940,15 @@ impl ListAllMembersTest {
     }
     pub async fn test_complete_cache_skips_fetch(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::json!(vec![_member(1), _member(2)]),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(_member(1))).unwrap(),
+                    serde_json::to_value(&(_member(2))).unwrap(),
+                ]),
+            )
+            .unwrap(),
             serde_json::Value::Null,
-            serde_json::json!(vec![_member(3)]),
+            serde_json::to_value(&(vec![serde_json::to_value(&(_member(3))).unwrap()])).unwrap(),
             serde_json::Value::Null,
         );
         let mut result = (list_all_members(guild)).await;
@@ -2837,9 +2964,16 @@ impl ListAllMembersTest {
     }
     pub async fn test_incomplete_cache_fetches_all(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::json!(vec![_member(1)]),
-            serde_json::json!(3),
-            serde_json::json!(vec![_member(1), _member(2), _member(3)]),
+            serde_json::to_value(&(vec![serde_json::to_value(&(_member(1))).unwrap()])).unwrap(),
+            serde_json::to_value(&(3)).unwrap(),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(_member(1))).unwrap(),
+                    serde_json::to_value(&(_member(2))).unwrap(),
+                    serde_json::to_value(&(_member(3))).unwrap(),
+                ]),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
         let mut result = (list_all_members(guild)).await;
@@ -2855,10 +2989,10 @@ impl ListAllMembersTest {
     }
     pub async fn test_fetch_failure_falls_back_to_cache(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::json!(vec![_member(1)]),
-            serde_json::json!(5),
+            serde_json::to_value(&(vec![serde_json::to_value(&(_member(1))).unwrap()])).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
             serde_json::Value::Null,
-            serde_json::json!(RuntimeError("boom")),
+            serde_json::to_value(&(RuntimeError("boom"))).unwrap(),
         );
         let mut result = (list_all_members(guild)).await;
         todo!(
@@ -2867,8 +3001,15 @@ impl ListAllMembersTest {
     }
     pub async fn test_guild_without_fetch_returns_cache(&mut self) {
         let mut guild = __XlateNamespace::new(vec![
-            ("members".to_string(), serde_json::json!(vec![_member(9)])),
-            ("member_count".to_string(), serde_json::json!(100)),
+            (
+                "members".to_string(),
+                serde_json::to_value(&(vec![serde_json::to_value(&(_member(9))).unwrap()]))
+                    .unwrap(),
+            ),
+            (
+                "member_count".to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            ),
         ]);
         let mut result = (list_all_members(guild)).await;
         todo!(
@@ -2964,7 +3105,7 @@ impl GetOrFetchMemberTest {
     }
     pub async fn test_cache_hit(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::json!(vec![_member(7)]),
+            serde_json::to_value(&(vec![serde_json::to_value(&(_member(7))).unwrap()])).unwrap(),
             serde_json::Value::Null,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -2975,12 +3116,12 @@ impl GetOrFetchMemberTest {
     }
     pub async fn test_fetch_fallback_and_miss(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::json!(vec![_member(7)]),
+            serde_json::to_value(&(vec![serde_json::to_value(&(_member(7))).unwrap()])).unwrap(),
             serde_json::Value::Null,
             serde_json::Value::Null,
             serde_json::Value::Null,
         );
-        guild._by_id = Some(serde_json::json!({}));
+        guild._by_id = Some(serde_json::Value::Object(vec![].into_iter().collect()));
         guild.fetch_member = |user_id| _async_value(_member(8));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3072,18 +3213,46 @@ impl SnapshotMemoryFieldsTest {
     }
     pub fn test_collect_counts_cached_members(&mut self) {
         let mut guild = __XlateNamespace::new(vec![
-            ("member_count".to_string(), serde_json::json!(100)),
+            (
+                "member_count".to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            ),
             (
                 "members".to_string(),
-                serde_json::json!(vec![_member(1), _member(2), _member(3)]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(_member(1))).unwrap(),
+                        serde_json::to_value(&(_member(2))).unwrap(),
+                        serde_json::to_value(&(_member(3))).unwrap(),
+                    ]),
+                )
+                .unwrap(),
             ),
         ]);
         let mut bot = __XlateNamespace::new(vec![
-            ("guilds".to_string(), serde_json::json!(vec![guild])),
-            ("latency".to_string(), serde_json::json!(0.01)),
+            (
+                "guilds".to_string(),
+                serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap(),
+            ),
+            (
+                "latency".to_string(),
+                serde_json::to_value(&(0.01)).unwrap(),
+            ),
             (
                 "users".to_string(),
-                serde_json::json!(vec![__XlateObject::new()] * 5),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![__XlateObject::new()]);
+                        let __n = (5).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
             ),
         ]);
         let mut snap = status_snapshot.collect_snapshot(bot);

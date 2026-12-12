@@ -889,10 +889,19 @@ pub const BACK: &str = "?";
 
 pub fn row_of(index: i64) -> i64 {
     let mut total = 0;
-    for (row, size) in ROW_SIZES
+    for (row, size) in {
+        let __t = (ROW_SIZES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
         .into_iter()
-        .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    }
+    .enumerate()
+    .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         total += size;
         if index < total {
@@ -932,11 +941,11 @@ impl ShinkeiGame {
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.cards = Some(serde_json::json!(__truthy(&cards) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")));
-        __this.matched = serde_json::json!({});
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.cards = Some(serde_json::to_value(&(__truthy(&cards) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).unwrap());
+        __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
         __this.face_up = vec![];
-        __this.scores = serde_json::json!({});
+        __this.scores = serde_json::Value::Object(vec![].into_iter().collect());
         __this.turn_index = 0;
         __this.phase = "recruit".to_string();
         __this.turn_done = false;
@@ -980,7 +989,11 @@ impl ShinkeiGame {
                         ""
                     },
                     m.mention,
-                    __str_of(&__get_or(&self.scores, uid, serde_json::json!(0)))
+                    __str_of(&__get_or(
+                        &self.scores,
+                        uid,
+                        serde_json::to_value(&(0)).unwrap()
+                    ))
                 ))
             })
             .join("\n")

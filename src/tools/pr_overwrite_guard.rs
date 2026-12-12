@@ -34,8 +34,15 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -3958,7 +3965,7 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
         path,
     ]);
     let mut result: HashMap<i64, (String, String, i64)> = HashMap::new();
-    // UNIMPLEMENTED: annotated assignment `info_by_sha` has an unsupported type annotation (tools/pr_overwrite_guard.py:105:4)
+    let mut info_by_sha: HashMap<String, Vec<Value>> = HashMap::new();
     let mut sha = "";
     let mut lineno = 0;
     for line in __xlate_splitlines(&out) {
@@ -3969,9 +3976,20 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
                 .collect::<Vec<String>>();
             sha = __xlate_index(&parts, 0 as i64);
             lineno = __xlate_parse_int(&__xlate_index(&parts, 2 as i64));
-            info_by_sha.setdefault(sha, vec!["".to_string(), 0]);
+            info_by_sha
+                .entry(sha)
+                .or_insert(vec!["".to_string(), 0])
+                .clone();
         } else if line.starts_with(&"author ") && !(line.starts_with(&"author-")) {
-            // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:115:12)
+            info_by_sha
+                .get(sha)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
+                .clone()[0 as usize] = __xlate_slice_str(
+                &line,
+                Some((("author ").chars().count() as i64) as i64),
+                None,
+                None,
+            );
         } else if line.starts_with(&"author-mail ") {
             let mut mail = __xlate_slice_str(
                 &line,
@@ -3979,11 +3997,37 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
                 None,
                 None,
             );
-            // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:118:12)
+            info_by_sha
+                .get(sha)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
+                .clone()[0 as usize] = format!(
+                "{} {}",
+                __str_of(&__xlate_index(
+                    &info_by_sha
+                        .get(sha)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
+                        .clone(),
+                    0 as i64
+                )),
+                mail
+            )
+            .trim()
+            .to_string();
         } else if line.starts_with(&"author-time ") {
-            // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:120:12)
+            info_by_sha
+                .get(sha)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
+                .clone()[1 as usize] = __xlate_parse_int(&__xlate_slice_str(
+                &line,
+                Some((("author-time ").chars().count() as i64) as i64),
+                None,
+                None,
+            ));
         } else if line.starts_with(&"\t") {
-            let (mut author, mut author_time) = info_by_sha.get(sha, vec!["".to_string(), 0]);
+            let (mut author, mut author_time) = info_by_sha
+                .get(sha)
+                .cloned()
+                .unwrap_or(vec!["".to_string(), 0]);
             result.insert(lineno, (sha, author.lower(), author_time));
         }
     }
@@ -4022,7 +4066,7 @@ pub fn __py_main() -> i64 {
             changed.push(path);
         }
     }
-    let mut numstat = serde_json::json!({});
+    let mut numstat = serde_json::Value::Object(vec![].into_iter().collect());
     for entry in __xlate_splitlines(&git(vec![
         "diff".to_string(),
         "--numstat".to_string(),
@@ -4034,17 +4078,20 @@ pub fn __py_main() -> i64 {
             .map(|__s| __s.to_string())
             .collect::<Vec<String>>();
         if ((parts).len() as i64) == 3 {
-            numstat[__xlate_index(&parts, 2 as i64)] = serde_json::json!((
-                __xlate_index(&parts, 0 as i64),
-                __xlate_index(&parts, 1 as i64)
-            ));
+            numstat[__xlate_index(&parts, 2 as i64)] = serde_json::to_value(
+                &((
+                    __xlate_index(&parts, 0 as i64),
+                    __xlate_index(&parts, 1 as i64),
+                )),
+            )
+            .unwrap();
         }
     }
     let mut flagged: Vec<String> = vec![];
     let mut report: Vec<String> = vec![];
     for path in changed {
-        if __get_or(&numstat, path, serde_json::json!(("0", "0")))
-            .get(0 as usize)
+        if (__get_or(&numstat, path, serde_json::to_value(&(("0", "0"))).unwrap()))
+            .get((0) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()
             .as_str()
@@ -4078,9 +4125,9 @@ pub fn __py_main() -> i64 {
         let mut recent = 0;
         let mut subjects: HashMap<String, String> = HashMap::new();
         for (lineno, content) in deleted {
-            let mut stripped = content.strip();
+            let mut stripped = content.trim().to_string();
             if {
-                let __v = (((stripped).len() as i64) < MIN_LINE_LEN).clone();
+                let __v = (((stripped).chars().count() as i64) < MIN_LINE_LEN).clone();
                 if __v {
                     __v
                 } else {
@@ -4090,7 +4137,11 @@ pub fn __py_main() -> i64 {
                 continue;
             }
             if head_lines.get(stripped, 0) > 0 {
-                head_lines[stripped] -= 1;
+                (head_lines)
+                    .iter()
+                    .find(|(__ck, _)| __ck.as_str() == (stripped).as_str())
+                    .map(|(_, __cv)| *__cv)
+                    .unwrap_or(0) -= 1;
                 continue;
             }
             let mut info = blame.get(lineno);
@@ -4202,9 +4253,16 @@ pub fn __py_main() -> i64 {
                     .push(content);
             }
             for (sha, lines) in by_sha.iter() {
-                report.push(format!("- introduced by `{}` {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), subjects.get(&sha).cloned().unwrap_or("")));
-                for sample in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
-                    report.push(format!("  - deleted: `{}`", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+                report.push(format!(
+                    "- introduced by `{}` {}",
+                    __xlate_slice_str(&sha, None, Some(7 as i64), None),
+                    subjects.get(&sha).cloned().unwrap_or("")
+                ));
+                for sample in __xlate_slice_vec(&lines, None, Some(5 as i64), None) {
+                    report.push(format!(
+                        "  - deleted: `{}`",
+                        __xlate_slice_str(&sample, None, Some(100 as i64), None)
+                    ));
                 }
                 if ((lines).len() as i64) > 5 {
                     report.push(format!("  - … and {} more", ((lines).len() as i64) - 5));

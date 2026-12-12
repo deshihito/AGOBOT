@@ -108,6 +108,96 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_repr_str(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_repr_vec_str(__xs: &[String]) -> String {
+    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
+    format!("[{}]", __parts.join(", "))
+}
+fn __xlate_py_repr_debug(__s: &str) -> String {
+    // Rust Debug of a container -> Python repr shape: single
+    // quotes, True/False/None. Partial for strings containing
+    // escaped quotes.
+    let mut __out = String::new();
+    let mut __chars = __s.chars().peekable();
+    let mut __in_str = false;
+    while let Some(__c) = __chars.next() {
+        if __in_str {
+            if __c == '\\' {
+                if let Some(__n) = __chars.next() {
+                    if __n == '"' {
+                        __out.push('"');
+                    } else {
+                        __out.push('\\');
+                        __out.push(__n);
+                    }
+                }
+            } else if __c == '"' {
+                __out.push('\'');
+                __in_str = false;
+            } else if __c == '\'' {
+                __out.push_str("\\'");
+            } else {
+                __out.push(__c);
+            }
+        } else if __c == '"' {
+            __out.push('\'');
+            __in_str = true;
+        } else if __c.is_alphabetic() {
+            let mut __word = String::new();
+            __word.push(__c);
+            while let Some(&__n) = __chars.peek() {
+                if __n.is_alphanumeric() || __n == '_' {
+                    __word.push(__chars.next().unwrap());
+                } else {
+                    break;
+                }
+            }
+            match __word.as_str() {
+                "true" => __out.push_str("True"),
+                "false" => __out.push_str("False"),
+                "None" => __out.push_str("None"),
+                "Some" => {}
+                _ => __out.push_str(&__word),
+            }
+        } else {
+            __out.push(__c);
+        }
+    }
+    __out
+}
+fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
+    let __parts: Vec<&str> = __xs
+        .iter()
+        .map(|__b| if *__b { "True" } else { "False" })
+        .collect();
+    format!("[{}]", __parts.join(", "))
+}
 
 // ===== argparse runtime (CPython 3.12 semantics) =====
 #[derive(Clone)]
@@ -3392,7 +3482,105 @@ pub const INSERT_MISSING: &str = "INSERT INTO public.bot_kv (namespace, key, val
 
 pub const UPSERT_PENDING: &str = "INSERT INTO public.bot_kv (namespace, key, value, updated_at) VALUES (%s, %s, %s, now()) ON CONFLICT (namespace, key) DO UPDATE SET value = EXCLUDED.value, updated_at = EXCLUDED.updated_at";
 
-// UNIMPLEMENTED: function read_snapshot: return type annotation has no Rust equivalent in v1 (tools/import_bot_kv_json.py:35:0)
+pub fn read_snapshot(
+    path: &PathBuf,
+) -> (
+    Vec<(String, String, Value)>,
+    Vec<(String, String, bool, Value)>,
+) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (tools/import_bot_kv_json.py:36:4)
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        {
+            eprintln!("{}", "Snapshot root must be a JSON object");
+            std::process::exit(1);
+        }
+    }
+    let mut normal: Vec<(String, String, Value)> = vec![];
+    for (namespace, records) in document.iter() {
+        if namespace == "__pending__" {
+            continue;
+        }
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            {
+                eprintln!(
+                    "{}",
+                    format!(
+                        "Namespace {} must contain a JSON object",
+                        format!("{:?}", namespace)
+                    )
+                );
+                std::process::exit(1);
+            }
+        }
+        normal.extend(records.items().into_iter().filter_map(|__comp_item| {
+            let (key, value) = __comp_item.clone();
+            Some((format!("{}", namespace), format!("{}", key), value))
+        }));
+    }
+    let mut pending_ops: Vec<(String, String, bool, Value)> = vec![];
+    let mut pending_root = document.get(
+        "__pending__",
+        serde_json::Value::Object(vec![].into_iter().collect()),
+    );
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        {
+            eprintln!("{}", "__pending__ must contain a JSON object");
+            std::process::exit(1);
+        }
+    }
+    for (namespace, records) in pending_root.iter() {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            {
+                eprintln!(
+                    "{}",
+                    format!(
+                        "Pending namespace {} must contain a JSON object",
+                        format!("{:?}", namespace)
+                    )
+                );
+                std::process::exit(1);
+            }
+        }
+        for (key, item) in records.iter() {
+            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                {
+                    eprintln!(
+                        "{}",
+                        format!(
+                            "Pending item {}/{} must contain a JSON object",
+                            format!("{:?}", namespace),
+                            format!("{:?}", key)
+                        )
+                    );
+                    std::process::exit(1);
+                }
+            }
+            if item.get("deleted") == true {
+                pending_ops.push((format!("{}", namespace), format!("{}", key), true, ()));
+            } else if item.contains(&"value") {
+                pending_ops.push((
+                    format!("{}", namespace),
+                    format!("{}", key),
+                    false,
+                    item["value"],
+                ));
+            } else {
+                {
+                    eprintln!(
+                        "{}",
+                        format!(
+                            "Pending item {}/{} has no value or delete marker",
+                            format!("{:?}", namespace),
+                            format!("{:?}", key)
+                        )
+                    );
+                    std::process::exit(1);
+                }
+            }
+        }
+    }
+    (normal, pending_ops)
+}
 
 pub fn local_dsn() -> String {
     let mut dsn = {

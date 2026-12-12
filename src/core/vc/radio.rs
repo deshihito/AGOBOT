@@ -13,6 +13,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -218,11 +220,54 @@ impl Station {
 
 pub const DEFAULT_STATION: &str = "groovesalad";
 
-// UNIMPLEMENTED: function `clean_radio_settings` has unannotated parameter(s): raw (core/vc/radio.py:70:0)
+pub fn clean_radio_settings(raw: &Value) -> Value {
+    raw = if (raw.is_object()) {
+        raw
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    let mut station = raw.get("station");
+    if !STATION_BY_ID.contains_key(&station) {
+        station = DEFAULT_STATION;
+    }
+    let mut channel_id = raw.get("channel_id");
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+        || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        || channel_id <= 0
+    {
+        channel_id = ();
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("station").to_string(),
+                serde_json::to_value(&(station)).unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(channel_id)).unwrap(),
+            ),
+            (
+                ("always_on").to_string(),
+                serde_json::to_value(&(raw.get("always_on", false))).unwrap(),
+            ),
+            (
+                ("playing").to_string(),
+                serde_json::to_value(&(raw.get("playing", false))).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function radio_settings: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:87:0)
+pub fn radio_settings(guild_id: i64) -> Value {
+    clean_radio_settings(get_store().get(guild_id, SECTION))
+}
 
-// UNIMPLEMENTED: function save_radio_settings: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:91:0)
+pub async fn save_radio_settings(guild_id: i64, values: HashMap<String, Value>) -> Value {
+    (get_store().update(guild_id, SECTION)).await
+}
 
 // UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:95:0)
 

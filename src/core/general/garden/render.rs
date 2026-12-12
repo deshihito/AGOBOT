@@ -6,6 +6,8 @@
 //! 個体ごとの見た目のばらつきは planted_at を種にした決定的な乱数で出す
 //! （同じ植物は開くたびに同じ姿になる）。
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -121,6 +123,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -707,6 +717,161 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import io (mapped)
@@ -789,31 +954,107 @@ pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) 
         let mut t = __truediv((i as f64), (steps as f64));
         let mut y = base_y - height * t;
         if r#trait.as_str() == "斜幹" {
-            let mut x = cx + (34.0 * t as f64);
+            let mut x = cx + 34.0 * t;
         } else if r#trait.as_str() == "曲幹" {
-            let mut x = cx + (26.0 * (t * std::f64::consts::PI * 1.6 as f64).sin() as f64);
+            let mut x = cx + 26.0 * (t * std::f64::consts::PI * 1.6 as f64).sin();
         } else if r#trait.as_str() == "懸崖" {
             if t < 0.3 {
-                let mut x = cx + (20.0 * __truediv(t, 0.3) as f64);
+                let mut x = cx + 20.0 * __truediv(t, 0.3);
                 y = base_y - height * 0.34 * __truediv(t, 0.3);
             } else {
                 let mut s = __truediv(t - 0.3, 0.7);
-                let mut x = cx + 20.0 + (44.0 * s as f64);
+                let mut x = cx + 20.0 + 44.0 * s;
                 y = base_y - height * 0.34 + height * 0.95 * s * s;
             }
         } else {
-            let mut x = cx + (3.0 * (t * 5.0 as f64).sin() as f64);
+            let mut x = cx + 3.0 * (t * 5.0 as f64).sin();
         }
         points.push((x, y));
     }
     points
 }
 
-// UNIMPLEMENTED: function `_draw_bonsai` has unannotated parameter(s): draw, plant (core/general/garden/render.py:167:0)
+// UNIMPLEMENTED: function `_draw_bonsai` has unannotated parameter(s): draw (core/general/garden/render.py:167:0)
 
-// UNIMPLEMENTED: function `_pot_label` has unannotated parameter(s): plant (core/general/garden/render.py:205:0)
+pub fn _pot_label(plant: Option<Value>, now: i64) -> String {
+    if plant.is_none() {
+        return "空き".to_string();
+    }
+    let mut status = crate::core::general::garden::garden::plant_status(plant, now);
+    if plant["species"].as_str() == Some("bonsai")
+        && status.stage == crate::core::general::garden::garden::STAGE_MATURE
+    {
+        return format!("盆栽（{}）・{}", status.r#trait, status.form_band);
+    }
+    let mut label = format!("{}・{}", status.species_name, status.stage_label);
+    if status.fruit_ready {
+        label.push_str("・実がなっている");
+    }
+    label
+}
 
-// UNIMPLEMENTED: function `render_garden_png` has unannotated parameter(s): pots (core/general/garden/render.py:217:0)
+pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/garden/render.py:219:4)
+    let mut image = Image.new("RGB", (WIDTH, HEIGHT), _BG);
+    let mut draw = ImageDraw.Draw(image);
+    draw.rectangle((0, GROUND_Y + 8, WIDTH, HEIGHT));
+    let mut title_font = _font(24);
+    let mut label_font = _font(25);
+    for index in 0..crate::core::general::garden::garden::POT_COUNT {
+        let mut cx = __data_CELL() * index + __floordiv(__data_CELL(), 2);
+        let mut plant = if index < ((pots).len() as i64) {
+            __xlate_index(&pots, index as i64)
+        } else {
+            ()
+        };
+        _centered(
+            draw,
+            (cx as f64),
+            18.0,
+            format!("鉢{}", index + 1),
+            title_font,
+            _TEXT_SUB,
+        );
+        _draw_pot(draw, (cx as f64), plant && plant["species"] == "bonsai");
+        if plant.is_some() {
+            let mut rng = __XlateRandom::new_seeded((plant["planted_at"] as i64) * 31 + index);
+            let mut status = crate::core::general::garden::garden::plant_status(plant, now);
+            if status.stage == crate::core::general::garden::garden::STAGE_SEED {
+                _draw_seed(draw, (cx as f64));
+            } else if status.stage == crate::core::general::garden::garden::STAGE_SPROUT {
+                _draw_sprout(draw, (cx as f64), rng);
+            } else if plant["species"] == "grass" {
+                _draw_grass(
+                    draw,
+                    (cx as f64),
+                    rng,
+                    status.stage == crate::core::general::garden::garden::STAGE_MATURE,
+                );
+            } else if plant["species"] == "tree" {
+                _draw_tree(
+                    draw,
+                    (cx as f64),
+                    rng,
+                    status.stage == crate::core::general::garden::garden::STAGE_MATURE,
+                    status.fruit_ready,
+                );
+            } else {
+                _draw_bonsai(draw, (cx as f64), rng, plant, now);
+            }
+        }
+        _centered(
+            draw,
+            (cx as f64),
+            (HEIGHT - 42 as f64),
+            _pot_label(plant, now),
+            label_font,
+            _TEXT,
+        );
+    }
+    let mut buffer = __XlateBytesIO::new(Vec::new());
+    image.save(buffer);
+    buffer.getvalue()
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

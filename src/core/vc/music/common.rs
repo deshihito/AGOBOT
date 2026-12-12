@@ -1,6 +1,6 @@
-use std::collections::HashMap;
-
 use std::collections::HashSet;
+
+use serde_json::Value;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
@@ -119,6 +119,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -1961,15 +2053,16 @@ pub fn build_atempo_filters(speed: f64) -> Vec<String> {
         filters.push("atempo=2.0".to_string());
         remaining /= 2.0;
     }
-    filters.push(format!("atempo={}", todo!("UNIMPLEMENTED: f-string format spec `.6f` on a value whose type is not statically known is unsupported")));
+    filters.push(format!("atempo={}", __xlate_pyformat_f64(remaining, ".6f")));
     filters
 }
 
 pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
-    if !(!(filter_text).is_empty())
-        || ("\n", "\r", ";", "|")
-            .into_iter()
-            .any(|char| filter_text.contains(&*char))
+    if !(!(filter_text).is_empty()) || {
+        let __t = (("\n", "\r", ";", "|"));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    }
+    .any(|char| filter_text.contains(&*char))
     {
         return false;
     }
@@ -2002,7 +2095,24 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
     true
 }
 
-// UNIMPLEMENTED: function `build_ffmpeg_headers` has unannotated parameter(s): headers (core/vc/music/common.py:207:0)
+pub fn build_ffmpeg_headers(headers: Option<Value>) -> String {
+    if !((headers).is_some()) {
+        return "".to_string();
+    }
+    let mut lines: Vec<String> = Vec::new();
+    for (name, value) in headers.iter() {
+        if !((__XlatePattern::new(&"[A-Za-z0-9-]+").fullmatch(&format!("{}", name))).is_some()) {
+            continue;
+        }
+        let mut safe_value = format!("{}", value).replace(&"\r", &"").replace(&"\n", &"");
+        lines.push(format!("{}: {}", name, safe_value));
+    }
+    format!(
+        "{}{}",
+        lines.join("\r\n"),
+        if !(lines).is_empty() { "\r\n" } else { "" }
+    )
+}
 
 // UNIMPLEMENTED: class FFmpegPCMAudioDiagnostics: inheritance from discord.FFmpegPCMAudio is not supported in v1 (core/vc/music/common.py:221:0)
 
@@ -2021,7 +2131,22 @@ pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String
     arr.join("")
 }
 
-// UNIMPLEMENTED: return type of `decode_full_id` cannot be determined uniquely from its return statements (core/vc/music/common.py:281:0)
+pub fn decode_full_id(b62_id: String) -> (i64, i64, i64) {
+    let mut base = ((BASE62).len() as i64);
+    let mut combined = 0;
+    for (idx, char) in __xlate_slice_str(&b62_id, None, None, Some(-1 as i64))
+        .chars()
+        .map(|__c| __c.to_string())
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        combined += BASE62.index(char) * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)");
+    }
+    let mut guild_id = combined >> 128;
+    let mut channel_id = combined >> 64 & (1 << 64) - 1;
+    let mut message_id = combined & (1 << 64) - 1;
+    (guild_id, channel_id, message_id)
+}
 
 pub use crate::core::support::embeds::we;
 
@@ -2038,47 +2163,68 @@ pub fn main() {
             "https?://open\\.spotify\\.com/(?:intl-[^/]+/)?playlist/([A-Za-z0-9]+)"
         ));
         let mut LOOP_CHOICES = vec![
-            __XlateChoice::new("OFF".to_string(), serde_json::json!("off")),
-            __XlateChoice::new("1曲を繰り返す".to_string(), serde_json::json!("track")),
+            __XlateChoice::new("OFF".to_string(), serde_json::to_value(&("off")).unwrap()),
+            __XlateChoice::new(
+                "1曲を繰り返す".to_string(),
+                serde_json::to_value(&("track")).unwrap(),
+            ),
             __XlateChoice::new(
                 "キュー全体を繰り返す".to_string(),
-                serde_json::json!("queue"),
+                serde_json::to_value(&("queue")).unwrap(),
             ),
         ];
         let mut PLAYLIST_ACTION_CHOICES = vec![
-            __XlateChoice::new("保存".to_string(), serde_json::json!("save")),
-            __XlateChoice::new("一覧".to_string(), serde_json::json!("list")),
-            __XlateChoice::new("再生".to_string(), serde_json::json!("play")),
-            __XlateChoice::new("削除".to_string(), serde_json::json!("delete")),
+            __XlateChoice::new("保存".to_string(), serde_json::to_value(&("save")).unwrap()),
+            __XlateChoice::new("一覧".to_string(), serde_json::to_value(&("list")).unwrap()),
+            __XlateChoice::new("再生".to_string(), serde_json::to_value(&("play")).unwrap()),
+            __XlateChoice::new(
+                "削除".to_string(),
+                serde_json::to_value(&("delete")).unwrap(),
+            ),
         ];
         let mut PLAYLIST_SCOPE_CHOICES = vec![
-            __XlateChoice::new("自分".to_string(), serde_json::json!("me")),
-            __XlateChoice::new("サーバー".to_string(), serde_json::json!("server")),
+            __XlateChoice::new("自分".to_string(), serde_json::to_value(&("me")).unwrap()),
+            __XlateChoice::new(
+                "サーバー".to_string(),
+                serde_json::to_value(&("server")).unwrap(),
+            ),
         ];
         let mut MUSIC_VC_REQUIRED_MESSAGE = MUSIC_VC_REQUIRED;
-        let mut EQ_SETTINGS = serde_json::json!({ "flat": (), "wfs": "wfs", "bass": "bass=g=10,dynaudnorm", "echo": "aecho=0.8:0.8:200:0.4", "hall": "extrastereo=m=2.5", "vocal": "firequalizer=gain_entry='entry(100, -5); entry(1000, 5); entry(4000, 5); entry(8000, 0)'", "superbass": "firequalizer=gain_entry='entry(31, 15); entry(62, 10); entry(125, 5)'", "live": "aecho=0.8:0.88:60:0.4,lowpass=f=15000,surround,extrastereo=m=1.5", "rotate": "apulsator=hz=0.125:amount=1", "reverb": "afir", "spatial": "asplit=2[main][hrir_dummy];[hrir_dummy]pan=4c|c0=c0|c1=c1|c2=c0|c3=c1[hrirs];[main][hrirs]headphone=map=FL|FR:hrir=multich:type=freq" });
-        let mut FFMPEG_REALTIME_PRESETS = (
-            "bass",
-            "echo",
-            "hall",
-            "vocal",
-            "superbass",
-            "live",
-            "rotate",
-        )
-            .into_iter()
+        let mut EQ_SETTINGS = serde_json::Value::Object(vec![(("flat").to_string(), serde_json::to_value(&(())).unwrap()), (("wfs").to_string(), serde_json::to_value(&("wfs")).unwrap()), (("bass").to_string(), serde_json::to_value(&("bass=g=10,dynaudnorm")).unwrap()), (("echo").to_string(), serde_json::to_value(&("aecho=0.8:0.8:200:0.4")).unwrap()), (("hall").to_string(), serde_json::to_value(&("extrastereo=m=2.5")).unwrap()), (("vocal").to_string(), serde_json::to_value(&("firequalizer=gain_entry='entry(100, -5); entry(1000, 5); entry(4000, 5); entry(8000, 0)'")).unwrap()), (("superbass").to_string(), serde_json::to_value(&("firequalizer=gain_entry='entry(31, 15); entry(62, 10); entry(125, 5)'")).unwrap()), (("live").to_string(), serde_json::to_value(&("aecho=0.8:0.88:60:0.4,lowpass=f=15000,surround,extrastereo=m=1.5")).unwrap()), (("rotate").to_string(), serde_json::to_value(&("apulsator=hz=0.125:amount=1")).unwrap()), (("reverb").to_string(), serde_json::to_value(&("afir")).unwrap()), (("spatial").to_string(), serde_json::to_value(&("asplit=2[main][hrir_dummy];[hrir_dummy]pan=4c|c0=c0|c1=c1|c2=c0|c3=c1[hrirs];[main][hrirs]headphone=map=FL|FR:hrir=multich:type=freq")).unwrap())].into_iter().collect());
+        let mut FFMPEG_REALTIME_PRESETS = serde_json::Value::Object(
+            {
+                let __t = ((
+                    "bass",
+                    "echo",
+                    "hall",
+                    "vocal",
+                    "superbass",
+                    "live",
+                    "rotate",
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                    __t.6.clone(),
+                ]
+                .into_iter()
+            }
             .map(|key| {
                 (
                     key,
-                    EQ_SETTINGS
-                        .get(key as usize)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("IndexError", "list index out of range".to_string())
-                        })
-                        .clone(),
+                    ((EQ_SETTINGS)
+                        .get(key.as_str())
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                        .clone())
+                    .clone(),
                 )
             })
-            .collect::<std::collections::HashMap<_, _>>();
+            .collect::<serde_json::Map<_, _>>(),
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

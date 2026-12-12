@@ -2,9 +2,9 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 69,
- "partial": 21,
+ "total": 113,
+ "full": 81,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/trpg/store.py:30:21",
@@ -13,16 +13,40 @@
    "reason": "module function `threading.RLock` has no rule"
   },
   {
-   "src": "core/game/trpg/store.py:33:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_load` return type annotation has no Rust equivalent"
+   "src": "core/game/trpg/store.py:34:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
   },
   {
-   "src": "core/game/trpg/store.py:58:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get` return type annotation has no Rust equivalent"
+   "src": "core/game/trpg/store.py:41:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/game/trpg/store.py:43:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/game/trpg/store.py:43:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/game/trpg/store.py:43:53",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/game/trpg/store.py:59:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "core/game/trpg/store.py:63:4",
@@ -97,6 +121,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/trpg/store.py:43:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/game/trpg/store.py:52:12",

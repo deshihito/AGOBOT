@@ -2,9 +2,9 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 307,
- "full": 276,
- "partial": 9,
+ "total": 365,
+ "full": 327,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/support/globalchat/globalchat_moderation.py:10:0",
@@ -25,10 +25,10 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `find_ng_word` has unannotated parameter(s): words"
+   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isspace` has no rule"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:53:16",
@@ -91,16 +91,40 @@
    "reason": "method `isdigit` has no rule"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:71:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_int_list` has unannotated parameter(s): value"
+   "src": "core/support/globalchat/globalchat_moderation.py:76:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:75:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/globalchat/globalchat_moderation.py:77:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:79:64",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:79:41",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:80:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:81:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:85:0",
@@ -159,10 +183,10 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
-   "node": "Call",
-   "rule": "py-str-method",
-   "reason": "unicode character classes may differ in rare codepoints"
+   "src": "core/support/globalchat/globalchat_moderation.py:43:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:52:19",
@@ -181,6 +205,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:72:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:78:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:79:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:96:0",

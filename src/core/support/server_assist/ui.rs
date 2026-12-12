@@ -1,5 +1,22 @@
 //! Shared UI helpers for server-assist feature views.
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1856,9 +1873,90 @@ impl BackToSupportButton {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/ui.py:18:4)
 }
 
-// UNIMPLEMENTED: class AssistFeatureView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/ui.py:25:0)
+#[derive(Clone)]
+pub struct AssistFeatureView {
+    pub __base: __XlateView,
+    pub cog: Value,
+    pub guild_id: i64,
+}
+impl AssistFeatureView {
+    pub fn new(cog: Value, guild_id: i64) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+            guild_id: 0i64,
+        };
+        __this.__base = {
+            let __ui_3 = Some(300 as f64);
+            __XlateView::new(__ui_3)
+        };
+        __this.cog = cog;
+        __this.guild_id = guild_id;
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/support/server_assist/ui.py:34:8)
+        __this
+            .clone()
+            .add_item(BackToSupportButton::new(4).into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    pub const feature_key: &'static str = "";
+    // UNIMPLEMENTED: function `can_manage` has unannotated parameter(s): interaction (core/support/server_assist/ui.py:37:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        __xlate_raise("NotImplementedError", String::new());
+    }
+    // UNIMPLEMENTED: function `refresh` has unannotated parameter(s): interaction (core/support/server_assist/ui.py:45:4)
+}
 
-// UNIMPLEMENTED: function `channel_label` has unannotated parameter(s): channel_id (core/support/server_assist/ui.py:57:0)
+pub fn channel_label(channel_id: &Value) -> String {
+    if {
+        let __v = (channel_id.is_i64() || channel_id.is_u64()).clone();
+        if __v {
+            channel_id
+        } else {
+            __v
+        }
+    } {
+        format!("<#{}>", __str_of(&channel_id))
+    } else {
+        "未設定"
+    }
+}
 
 pub fn notice_line(notice: Option<String>) -> String {
     if (notice).is_some() {

@@ -790,6 +790,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2068,26 +2127,29 @@ impl FakeMessage {
             deleted: false,
             edits: Vec::new(),
         };
-        __this.id = Some(serde_json::json!(__data__ids().next_val()));
+        __this.id = Some(serde_json::to_value(&(__data__ids().next_val())).unwrap());
         __this.channel = Some(channel);
         __this.content = Some(content);
-        __this.embeds = Some(serde_json::json!(
-            ({
-                let __v = (embeds).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    vec![]
+        __this.embeds = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (embeds).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        vec![]
+                    }
                 }
-            }
-            .into_iter()
-            .collect::<Vec<_>>()
-                + (if __truthy(&embed) {
-                    vec![embed]
-                } else {
-                    vec![]
-                }))
-        ));
+                .into_iter()
+                .collect::<Vec<_>>()
+                    + (if __truthy(&embed) {
+                        vec![embed]
+                    } else {
+                        vec![]
+                    })),
+            )
+            .unwrap(),
+        );
         __this.view = Some(view);
         __this.deleted = false;
         __this.edits = vec![];
@@ -2138,19 +2200,24 @@ impl FakeMessage {
             );
         }
         if kwargs.contains_key("embed") {
-            self.embeds = Some(serde_json::json!(if __truthy(
-                &kwargs
-                    .get("embed")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
-                    .clone()
-            ) {
-                vec![kwargs
-                    .get("embed")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
-                    .clone()]
-            } else {
-                vec![]
-            }));
+            self.embeds = Some(
+                serde_json::to_value(
+                    &(if __truthy(
+                        &kwargs
+                            .get("embed")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+                            .clone(),
+                    ) {
+                        vec![kwargs
+                            .get("embed")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+                            .clone()]
+                    } else {
+                        vec![]
+                    }),
+                )
+                .unwrap(),
+            );
         }
         self
     }
@@ -2189,10 +2256,12 @@ impl FakeGuild {
         };
         __this.id = guild_id;
         __this.name = format!("guild{}", guild_id);
-        __this._members = serde_json::json!({});
+        __this._members = serde_json::Value::Object(vec![].into_iter().collect());
         __this.roles = vec![];
-        __this.default_role =
-            FakeRole::new(serde_json::json!(guild_id), serde_json::json!("@everyone"));
+        __this.default_role = FakeRole::new(
+            serde_json::to_value(&(guild_id)).unwrap(),
+            serde_json::to_value(&("@everyone")).unwrap(),
+        );
         __this
     }
     // UNIMPLEMENTED: return type of `members` cannot be determined uniquely from its return statements (tests/game_fakes.py:108:4)
@@ -2233,9 +2302,10 @@ impl FakeMember {
         __this.mention = format!("<@{}>", __str_of(&user_id));
         __this.bot = false;
         __this.guild = Some(guild);
-        __this.roles = Some(serde_json::json!(vec![]));
+        __this.roles = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.dms = vec![];
-        __this.guild_permissions = Some(serde_json::json!(discord.Permissions.none()));
+        __this.guild_permissions =
+            Some(serde_json::to_value(&(discord.Permissions.none())).unwrap());
         // UNIMPLEMENTED: assignment target is unsupported (tests/game_fakes.py:133:8)
         __this
     }
@@ -2246,17 +2316,24 @@ impl FakeMember {
         // UNIMPLEMENTED: augmented assignment to dynamically typed field `roles` is unsupported (tests/game_fakes.py:141:8)
     }
     pub async fn remove_roles(&mut self, roles: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.roles = Some(serde_json::json!(self
-            .roles
-            .into_iter()
-            .filter(|r| !roles.contains(&r))
-            .map(|r| r)
-            .collect::<Vec<_>>()));
+        self.roles = Some(
+            serde_json::to_value(
+                &(self
+                    .roles
+                    .into_iter()
+                    .filter(|r| !roles.contains(&r))
+                    .map(|r| r)
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
     }
     pub fn __eq__<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `__eq__` has unannotated parameter `other`")
     }
-    // UNIMPLEMENTED: return type of `__hash__` cannot be determined uniquely from its return statements (tests/game_fakes.py:149:4)
+    pub fn __hash__(&mut self) -> i64 {
+        hash(self.id)
+    }
 }
 
 #[derive(Debug)]
@@ -2283,7 +2360,7 @@ impl FakeChannel {
         __this.name = name;
         __this.mention = format!("<#{}>", __str_of(&channel_id));
         __this.sent = vec![];
-        __this.overwrites = serde_json::json!({});
+        __this.overwrites = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
     pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -2396,12 +2473,12 @@ impl FakeInteraction {
         };
         __this.user = Some(user);
         __this.channel = Some(channel);
-        __this.channel_id = Some(serde_json::json!(channel.id));
-        __this.guild = Some(serde_json::json!(channel.guild));
-        __this.guild_id = Some(serde_json::json!(channel.guild.id));
+        __this.channel_id = Some(serde_json::to_value(&(channel.id)).unwrap());
+        __this.guild = Some(serde_json::to_value(&(channel.guild)).unwrap());
+        __this.guild_id = Some(serde_json::to_value(&(channel.guild.id)).unwrap());
         __this.message = Some(message);
         __this.client = Some(client);
-        __this.response = FakeResponse::new(serde_json::json!(__this));
+        __this.response = FakeResponse::new(serde_json::to_value(&(__this)).unwrap());
         __this.followup = FakeFollowup::new(channel);
         __this
     }
@@ -2431,13 +2508,29 @@ impl FakeChatMessage {
         };
         __this.author = Some(author);
         __this.channel = Some(channel);
-        __this.guild = Some(serde_json::json!(channel.guild));
+        __this.guild = Some(serde_json::to_value(&(channel.guild)).unwrap());
         __this.content = content;
-        __this.mentions = Some(serde_json::json!(mentions
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this.mentions = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (mentions);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.deleted = false;
         __this
     }

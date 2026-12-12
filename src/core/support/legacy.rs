@@ -138,9 +138,13 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const TRANSIENT_LOG_DELETE_AFTER_SECONDS: i64 = 15;
 
-// UNIMPLEMENTED: function `_delete_message_later` has unannotated parameter(s): message (core/support/legacy.py:27:0)
+pub async fn _delete_message_later(message: &Value, delay: f64) {
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/legacy.py:28:4)
+}
 
-// UNIMPLEMENTED: function `schedule_message_delete` has unannotated parameter(s): message (core/support/legacy.py:36:0)
+pub fn schedule_message_delete(message: &Value, delay: f64) {
+    todo!("UNIMPLEMENTED: `asyncio.ensure_future()` requires an async runtime (tokio/async-std) and is unsupported");
+}
 
 #[derive(Debug)]
 pub struct Responder {
@@ -181,7 +185,10 @@ impl Responder {
     pub fn voice_client(&mut self) {
         let mut guild = self.guild();
         if guild.is_some() {
-            getattr(guild, "voice_client", ())
+            {
+                let _ = &guild;
+                ()
+            }
         } else {
             ()
         }
@@ -208,7 +215,7 @@ impl Responder {
         __arg6: __T6,
         __arg7: __T7,
     ) {
-        todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
+        todo!("UNIMPLEMENTED: method `send` has unannotated parameter `embed`")
     }
 }
 

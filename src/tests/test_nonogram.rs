@@ -95,6 +95,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1233,6 +1241,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2580,7 +2647,10 @@ impl PatternTest {
             self.__base.long_message,
             None,
         );
-        for key in SIZES.into_iter() {
+        for key in {
+            let __t = (SIZES);
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             __xlate_assert_cmp(
                 __XlatePyVal::Int(
                     ((PATTERNS
@@ -2588,8 +2658,7 @@ impl PatternTest {
                         .find(|(__k, _)| *__k == key)
                         .map(|(_, __v)| *__v)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))))
-                    .chars()
-                    .count() as i64) as i128,
+                    .len() as i64) as i128,
                 ),
                 __XlatePyVal::Int((5) as i128),
                 "greater_equal",
@@ -2607,7 +2676,10 @@ impl PatternTest {
         }
     }
     pub fn test_pick_and_clues_consistency(&mut self) {
-        for key in SIZES.into_iter() {
+        for key in {
+            let __t = (SIZES);
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut puzzle = NonogramPuzzle.pick(key);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2664,48 +2736,69 @@ impl BoardTest {
             "5x5".to_string(),
             "テスト".to_string(),
             vec![
-                "10001".to_string(),
-                "01010".to_string(),
-                "00100".to_string(),
-                "01010".to_string(),
-                "10001".to_string(),
+                serde_json::to_value(&("10001")).unwrap(),
+                serde_json::to_value(&("01010")).unwrap(),
+                serde_json::to_value(&("00100")).unwrap(),
+                serde_json::to_value(&("01010")).unwrap(),
+                serde_json::to_value(&("10001")).unwrap(),
             ],
         );
         NonogramBoard::new(puzzle)
     }
     pub fn test_cycle(&mut self) {
         let mut board = self.make();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((board.cycle(0, 0)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((board.cycle(0, 0)) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((board.cycle(0, 0)) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_wrong_filled_and_cleared(&mut self) {
         let mut board = self.make();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((board.cleared())),
+            self.__base.long_message,
+            None,
         );
         board.set_cell(0, 1, 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((board.wrong_filled()) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         board.set_cell(0, 1, 0);
         for r in 0..5 {
             for c in 0..5 {
-                if board.puzzle.solution[r as usize][c as usize] == 1 {
+                if __xlate_index(&__xlate_index(&board.puzzle.solution, r as i64), c as i64) == 1 {
                     board.set_cell(r, c, 1);
                 }
             }
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((board.wrong_filled()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((board.cleared())),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_x_marks_do_not_block_clear(&mut self) {
         let mut board = self.make();
@@ -2714,7 +2807,9 @@ impl BoardTest {
                 board.set_cell(
                     r,
                     c,
-                    if board.puzzle.solution[r as usize][c as usize] == 1 {
+                    if __xlate_index(&__xlate_index(&board.puzzle.solution, r as i64), c as i64)
+                        == 1
+                    {
                         1
                     } else {
                         2
@@ -2722,7 +2817,11 @@ impl BoardTest {
                 );
             }
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((board.cleared())),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

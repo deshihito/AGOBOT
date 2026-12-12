@@ -2,9 +2,9 @@
  "source": "tests/test_action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 610,
- "full": 525,
- "partial": 42,
+ "total": 678,
+ "full": 607,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_action_registry.py:46:12",
@@ -43,28 +43,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_registry.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_action_registry.py:99:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): SHORTCUT_ROOTS"
-  },
-  {
-   "src": "tests/test_action_registry.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_action_registry.py:106:12",
@@ -97,18 +79,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_registry.py:130:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tests/test_action_registry.py:128:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
    "src": "tests/test_action_registry.py:132:19",
    "node": "SetComp",
    "rule": "py-list-comprehension",
@@ -127,18 +97,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_registry.py:149:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:152:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_shortcut_roots` has no rule"
-  },
-  {
    "src": "tests/test_action_registry.py:153:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -149,24 +107,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_action_candidates` has unannotated parameter(s): registry"
-  },
-  {
-   "src": "tests/test_action_registry.py:190:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:193:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:204:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_action_registry.py:218:12",
@@ -187,24 +127,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_registry.py:269:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:270:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:271:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_action_registry.py:277:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -212,12 +134,6 @@
   },
   {
    "src": "tests/test_action_registry.py:283:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:288:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -242,18 +158,6 @@
   },
   {
    "src": "tests/test_action_registry.py:321:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_registry.py:328:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_registry.py:336:16",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
@@ -337,6 +241,18 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_action_registry.py:81:12",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_action_registry.py:81:54",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_action_registry.py:85:20",

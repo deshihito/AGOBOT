@@ -1236,6 +1236,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2524,15 +2583,39 @@ impl BankTest {
             self.__base.long_message,
             None,
         );
-        for q in QUESTIONS.into_iter() {
+        for q in (QUESTIONS).iter().cloned() {
             __xlate_assert_eq(
-                __XlatePyVal::Int(((q["choices"]).len() as i64) as i128),
+                __XlatePyVal::Int(
+                    ((q.iter()
+                        .find(|(__k, _)| *__k == "choices")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "choices"))))
+                    .len() as i64) as i128,
+                ),
                 __XlatePyVal::Int((4) as i128),
                 self.__base.long_message,
                 None,
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                {
+                    let __pyt_1 = (q
+                        .iter()
+                        .find(|(__k, _)| *__k == "answer")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "answer"))));
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                    ])
+                },
+                __XlatePyVal::List(
+                    ((0..4).collect::<Vec<i64>>())
+                        .iter()
+                        .map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
@@ -2545,17 +2628,30 @@ impl BankTest {
             self.__base.long_message,
             None,
         );
-        let mut bank_texts = QUESTIONS
-            .into_iter()
-            .map(|q| q["q"])
+        let mut bank_texts = (QUESTIONS)
+            .iter()
+            .cloned()
+            .map(|q| {
+                q.iter()
+                    .find(|(__k, _)| *__k == "q")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "q")))
+            })
             .collect::<std::collections::HashSet<_>>();
         for q in picked {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
-            let mut original = QUESTIONS
-                .into_iter()
-                .filter(|o| o["q"] == q["q"])
+            let mut original = (QUESTIONS)
+                .iter()
+                .cloned()
+                .filter(|o| {
+                    o.iter()
+                        .find(|(__k, _)| *__k == "q")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "q")))
+                        == q["q"]
+                })
                 .map(|o| o)
                 .iter()
                 .cloned()
@@ -2674,8 +2770,56 @@ impl SessionTest {
     }
     pub fn make_session(&mut self) -> QuizSession {
         QuizSession::new(vec![
-            serde_json::json!({ "category": "t", "q": "q1", "choices": vec!["a".to_string(), "b".to_string(), "c".to_string(), "d".to_string()], "answer": 0 }),
-            serde_json::json!({ "category": "t", "q": "q2", "choices": vec!["a".to_string(), "b".to_string(), "c".to_string(), "d".to_string()], "answer": 1 }),
+            (serde_json::Value::Object(
+                vec![
+                    (
+                        ("category").to_string(),
+                        serde_json::to_value(&("t")).unwrap(),
+                    ),
+                    (("q").to_string(), serde_json::to_value(&("q1")).unwrap()),
+                    (
+                        ("choices").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&("a")).unwrap(),
+                                serde_json::to_value(&("b")).unwrap(),
+                                serde_json::to_value(&("c")).unwrap(),
+                                serde_json::to_value(&("d")).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (("answer").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone(),
+            (serde_json::Value::Object(
+                vec![
+                    (
+                        ("category").to_string(),
+                        serde_json::to_value(&("t")).unwrap(),
+                    ),
+                    (("q").to_string(), serde_json::to_value(&("q2")).unwrap()),
+                    (
+                        ("choices").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&("a")).unwrap(),
+                                serde_json::to_value(&("b")).unwrap(),
+                                serde_json::to_value(&("c")).unwrap(),
+                                serde_json::to_value(&("d")).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (("answer").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone(),
         ])
     }
     pub fn test_full_flow_and_winners(&mut self) {
@@ -2683,12 +2827,26 @@ impl SessionTest {
         s.add_player(1);
         s.add_player(2);
         s.next_question();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.submit(1, 0, 1.0))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(
+            __XlatePyVal::Bool((s.submit(1, 1, 1.0))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.submit(2, 2, 0.5))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.all_answered())),
+            self.__base.long_message,
+            None,
+        );
         let mut gained = s.close_question();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2721,7 +2879,11 @@ impl SessionTest {
         s.submit(1, 0, 1.0);
         s.close_question();
         s.next_question();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((s.submit(9, 1, 1.0))),
+            self.__base.long_message,
+            None,
+        );
         let mut gained = s.close_question();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2734,13 +2896,39 @@ impl SessionTest {
         s.next_question();
         s.submit(1, 0, 1.0);
         s.close_question();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((s.players)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("streak")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         s.next_question();
         s.close_question();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((s.players)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("streak")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

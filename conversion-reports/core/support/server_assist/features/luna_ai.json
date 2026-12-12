@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 885,
- "full": 717,
- "partial": 57,
+ "total": 3189,
+ "full": 2910,
+ "partial": 111,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:44:0",
@@ -31,28 +31,34 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:52:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:53:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistFeatureView, AssistToggleButton"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:215:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_sse_deltas` has unannotated parameter(s): lines"
+   "src": "core/support/server_assist/features/luna_ai.py:223:4",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:247:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_kiosapi_chat_stream` has unannotated parameter(s): messages"
+   "src": "core/support/server_assist/features/luna_ai.py:263:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:263:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientTimeout` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:264:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:297:14",
@@ -79,70 +85,70 @@
    "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:325:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   "src": "core/support/server_assist/features/luna_ai.py:363:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:325:29",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   "src": "core/support/server_assist/features/luna_ai.py:363:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientTimeout` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:328:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_sarashina_payload` has unannotated parameter(s): messages"
+   "src": "core/support/server_assist/features/luna_ai.py:364:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:352:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_sarashina_stream_with_key` has unannotated parameter(s): payload"
+   "src": "core/support/server_assist/features/luna_ai.py:391:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:374:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_sarashina_chat_stream` has unannotated parameter(s): messages"
+   "src": "core/support/server_assist/features/luna_ai.py:428:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (cap, window) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:412:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_deepai_budget_from_catalog` has unannotated parameter(s): entry, messages"
+   "src": "core/support/server_assist/features/luna_ai.py:453:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:444:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_deepai_output_budget` has unannotated parameter(s): messages"
+   "src": "core/support/server_assist/features/luna_ai.py:457:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `removeprefix` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:462:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_deepai_chat_stream` has unannotated parameter(s): messages"
+   "src": "core/support/server_assist/features/luna_ai.py:458:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:484:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_chat_text` has unannotated parameter(s): messages"
+   "src": "core/support/server_assist/features/luna_ai.py:481:8",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:518:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `validate_custom` has unannotated parameter(s): name, persona, icon_url"
+   "src": "core/support/server_assist/features/luna_ai.py:507:4",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:548:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize_custom` has unannotated parameter(s): raw"
+   "src": "core/support/server_assist/features/luna_ai.py:556:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:562:11",
@@ -151,202 +157,556 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:565:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `persona_key` has unannotated parameter(s): custom"
+   "src": "core/support/server_assist/features/luna_ai.py:574:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:577:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `with_persona_id` has unannotated parameter(s): cleaned, existing_custom"
+   "src": "core/support/server_assist/features/luna_ai.py:582:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:589:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize_probability` has unannotated parameter(s): raw"
+   "src": "core/support/server_assist/features/luna_ai.py:583:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:600:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `roll_reply` has unannotated parameter(s): probability, rng"
+   "src": "core/support/server_assist/features/luna_ai.py:584:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:615:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `normalize_settings` has unannotated parameter(s): raw"
+   "src": "core/support/server_assist/features/luna_ai.py:585:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:641:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:593:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:645:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `effective_persona` has unannotated parameter(s): custom"
+   "src": "core/support/server_assist/features/luna_ai.py:661:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:666:10",
+   "src": "core/support/server_assist/features/luna_ai.py:761:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (text) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:782:19",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:815:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:817:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:819:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:821:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:823:16",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:824:20",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:827:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:845:13",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:855:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:880:62",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:905:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:905:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:905:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:905:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:905:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:909:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:914:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:914:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:666:10",
+   "src": "core/support/server_assist/features/luna_ai.py:914:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `upsert` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:914:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:926:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:926:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:926:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:926:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:926:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:931:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:931:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:931:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `update_settings` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:671:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `classify_message` has unannotated parameter(s): target_channel_id, channel_id, content"
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `order` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:702:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prune_reply_times` has unannotated parameter(s): reply_times"
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:706:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `gate_state` has unannotated parameter(s): last_reply_at, reply_times"
+   "src": "core/support/server_assist/features/luna_ai.py:943:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:727:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `debounce_due` has unannotated parameter(s): last_message_at"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:735:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_reply_prefix` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:759:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `message_to_turn` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:786:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_dup_speaker_names` has unannotated parameter(s): turns"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:803:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_turn_lines` has unannotated parameter(s): turns"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `order` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:833:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_context_text` has unannotated parameter(s): memory_text, turns"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:852:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_integration_prompt` has unannotated parameter(s): memory_text, turns"
+   "src": "core/support/server_assist/features/luna_ai.py:951:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:878:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prune_keep_from_id` has unannotated parameter(s): recent_ids_desc"
+   "src": "core/support/server_assist/features/luna_ai.py:959:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:888:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _client: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:959:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:903:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_load_memory_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:959:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:913:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_save_memory_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:959:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:925:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete_memory_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:959:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:929:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_append_turn_sync` has unannotated parameter(s): client, turn"
+   "src": "core/support/server_assist/features/luna_ai.py:959:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:941:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_load_recent_turns_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:967:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:949:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_load_unintegrated_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:967:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:957:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_count_unintegrated_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:967:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:966:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_mark_integrated_and_prune_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:967:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:982:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_has_any_turns_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:967:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lte` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:987:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clear_turns_sync` has unannotated parameter(s): client"
+   "src": "core/support/server_assist/features/luna_ai.py:967:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:991:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_db_call` has unannotated parameter(s): fn"
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1036:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_rag_corpus: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `order` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:971:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:975:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:977:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:977:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:977:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:977:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:977:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lt` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:977:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:983:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:983:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:983:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:983:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:983:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:988:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:988:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:988:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:988:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:996:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1047:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1048:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1050:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1050:72",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1057:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1096:61",
@@ -355,28 +715,34 @@
    "reason": "method `isascii` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1117:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_chunk_score` has unannotated parameter(s): chunk"
+   "src": "core/support/server_assist/features/luna_ai.py:1207:35",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1133:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `search_rag` has unannotated parameter(s): query, corpus"
+   "src": "core/support/server_assist/features/luna_ai.py:1208:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1185:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `search_query_for` has unannotated parameter(s): text"
+   "src": "core/support/server_assist/features/luna_ai.py:1210:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1204:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_search_blocks` has unannotated parameter(s): results"
+   "src": "core/support/server_assist/features/luna_ai.py:1211:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1212:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1224:4",
@@ -391,34 +757,28 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1240:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `sanitize_output` has unannotated parameter(s): text"
+   "src": "core/support/server_assist/features/luna_ai.py:1249:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1258:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `sanitize_speaker_name` has unannotated parameter(s): name"
+   "src": "core/support/server_assist/features/luna_ai.py:1250:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1299:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `split_response` has unannotated parameter(s): text"
+   "src": "core/support/server_assist/features/luna_ai.py:1250:62",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1341:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1342:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
+   "src": "core/support/server_assist/features/luna_ai.py:1269:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `re.match` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1343:4",
@@ -457,22 +817,34 @@
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1373:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `shutdown` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/luna_ai.py:1406:73",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `done` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1378:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_message` has unannotated parameter(s): cog, message"
+   "src": "core/support/server_assist/features/luna_ai.py:1407:32",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1409:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `done` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1410:23",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1413:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_record_turn` has unannotated parameter(s): runtime, message"
+   "reason": "function `_record_turn` has unannotated parameter(s): runtime"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1426:0",
@@ -502,37 +874,13 @@
    "src": "core/support/server_assist/features/luna_ai.py:1504:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_integrate_memory` has unannotated parameter(s): runtime, client"
+   "reason": "function `_integrate_memory` has unannotated parameter(s): runtime"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1548:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_seed_if_needed` has unannotated parameter(s): runtime, client"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1591:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1600:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1602:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1602:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `update_settings` (no rule; not defined in this module)"
+   "reason": "function `_seed_if_needed` has unannotated parameter(s): runtime"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1615:8",
@@ -541,34 +889,28 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1624:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_build_user_content` has unannotated parameter(s): attachments"
+   "src": "core/support/server_assist/features/luna_ai.py:1630:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ai_input.AttachmentInputError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1636:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_link_blocks` has unannotated parameter(s): links"
+   "src": "core/support/server_assist/features/luna_ai.py:1656:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1650:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_send_loading` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1662:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete_loading` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/luna_ai.py:1665:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1671:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_generate_and_send` has unannotated parameter(s): runtime, batch"
+   "reason": "function `_generate_and_send` has unannotated parameter(s): runtime"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1785:8",
@@ -577,28 +919,22 @@
    "reason": "variable(s) assigned inside `try`/`except` (_icon_bytes_cache) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1801:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_ensure_webhook_avatar` has unannotated parameter(s): webhook"
+   "src": "core/support/server_assist/features/luna_ai.py:1805:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1814:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_webhook_parent` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1818:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_evict_webhook` has unannotated parameter(s): channel"
+   "src": "core/support/server_assist/features/luna_ai.py:1815:29",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1824:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_get_or_create_webhook` has unannotated parameter(s): channel"
+   "reason": "function _get_or_create_webhook: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1860:4",
@@ -607,16 +943,34 @@
    "reason": "except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1876:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_resolve_avatar_bytes` has unannotated parameter(s): persona"
+   "src": "core/support/server_assist/features/luna_ai.py:1897:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `none` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1886:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_send_reply` has unannotated parameter(s): channel"
+   "src": "core/support/server_assist/features/luna_ai.py:1904:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1906:33",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1908:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1909:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1920:0",
@@ -655,22 +1009,10 @@
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:2070:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:1353:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_runtimes` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1811:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_webhook_cache` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -759,10 +1101,46 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:94:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SARASHINA_THINKING_MODELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:94:28",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:94:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:294:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:389:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:458:12",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:540:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:543:0",
@@ -783,6 +1161,66 @@
    "reason": "UUID modelled as its canonical string form"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:703:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:792:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:793:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:799:41",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:800:11",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:800:34",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:812:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:880:10",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:880:97",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:898:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -793,6 +1231,24 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:919:26",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:967:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:975:35",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1009:4",
@@ -811,6 +1267,24 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1046:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1057:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1067:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1096:80",
@@ -832,6 +1306,30 @@
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1106:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1126:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1146:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1155:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1207:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
@@ -885,7 +1383,49 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:1302:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1318:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1323:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:1368:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1374:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1406:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1638:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
@@ -895,6 +1435,18 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1811:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_webhook_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1811:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1852:0",
@@ -915,22 +1467,22 @@
    "reason": "logging % args modelled with format!"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:1895:29",
+   "node": "Call",
+   "rule": "py-builtin-dict",
+   "reason": "dict(**kwargs) modelled as serde_json::Value object"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1906:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:2010:18",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:94:28",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:94:38",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -9,6 +9,14 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -379,7 +387,7 @@ pub fn _s(v: f64) -> i64 {
 }
 
 pub fn _safe_name(name: String) -> String {
-    let mut out = vec![];
+    let mut out: Vec<String> = Vec::new();
     for ch in format!("{}", {
         let __v = (name).clone();
         if !__v.is_empty() {
@@ -453,11 +461,128 @@ pub fn board_height(player_count: i64) -> i64 {
     484 + rows * 100 + (rows - 1) * 10 + 16
 }
 
-// UNIMPLEMENTED: function `render_board` has unannotated parameter(s): players (core/game/uno/board.py:235:0)
+pub fn render_board(
+    top_card: String,
+    active_color: Option<String>,
+    players: Vec<Value>,
+    current_idx: i64,
+    direction: i64,
+    deck_count: i64,
+    pending_draw: i64,
+) -> Vec<u8> {
+    let mut img = Image.new(
+        "RGBA",
+        (
+            _s(BOARD_W),
+            _s((board_height(((players).len() as i64)) as f64)),
+        ),
+        (
+            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+            255,
+        ),
+    );
+    let mut d = ImageDraw.Draw(img);
+    d.rounded_rectangle(vec![_s(20.0), _s(64.0), _s(BOARD_W - 20), _s(468.0)]);
+    d.text((_s(36.0), _s(14.0)), "UNO");
+    _draw_direction(d, _s(196.0), _s(33.0), _s(19.0), direction);
+    let (mut top_color, _) = parse_card(top_card);
+    let mut shown_color = {
+        let __v = (active_color).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            top_color
+        }
+    };
+    if CARD_COLORS.iter().any(|(__k, _)| *__k == shown_color) {
+        let mut chip_w = _s(196.0);
+        d.rounded_rectangle(vec![
+            _s(BOARD_W - 36) - chip_w,
+            _s(12.0),
+            _s(BOARD_W - 36),
+            _s(52.0),
+        ]);
+        _centered(
+            d,
+            (_s(BOARD_W - 36) as f64) - __truediv((chip_w as f64), 2.0),
+            (_s(32.0) as f64),
+            format!("現在の色: {}", shown_color),
+            _font(_s(21.0), false),
+            (255, 255, 255),
+        );
+    }
+    if pending_draw > 0 {
+        let mut label = format!("ドロー累積 +{}", pending_draw);
+        let mut font = _font(_s(22.0), false);
+        let mut tw = d.textlength(label);
+        let mut bx = __truediv((_s(BOARD_W) - tw as f64), 2.0) - _s(16.0);
+        d.rounded_rectangle(vec![bx, _s(76.0), bx + tw + _s(32.0), _s(116.0)]);
+        _centered(
+            d,
+            __truediv((_s(BOARD_W) as f64), 2.0),
+            (_s(96.0) as f64),
+            label,
+            font,
+            (255, 255, 255),
+        );
+    }
+    let (mut card_w, mut card_h) = (168, 235);
+    let (mut deck_x, mut pile_x) = (316, 516);
+    let mut card_y = if pending_draw <= 0 { 130 } else { 150 };
+    draw_card(
+        img,
+        deck_x,
+        card_y,
+        card_w,
+        card_h,
+        "Wild".to_string(),
+        true,
+        false,
+    );
+    d = ImageDraw.Draw(img);
+    _centered(
+        d,
+        (_s((deck_x as f64) + __truediv((card_w as f64), 2.0)) as f64),
+        (_s((card_y + card_h + 24 as f64)) as f64),
+        format!("山札 残り{}枚", deck_count),
+        _font(_s(20.0), false),
+        FG,
+    );
+    if CARD_COLORS.iter().any(|(__k, _)| *__k == shown_color) {
+        let mut ring = Image.new("RGBA", img.size, (0, 0, 0, 0));
+        ImageDraw.Draw(ring).rounded_rectangle(vec![
+            _s((pile_x - 9 as f64)),
+            _s((card_y - 9 as f64)),
+            _s((pile_x + card_w + 9 as f64)),
+            _s((card_y + card_h + 9 as f64)),
+        ]);
+        img.alpha_composite(ring);
+    }
+    draw_card(img, pile_x, card_y, card_w, card_h, top_card, false, false);
+    d = ImageDraw.Draw(img);
+    _centered(
+        d,
+        (_s((pile_x as f64) + __truediv((card_w as f64), 2.0)) as f64),
+        (_s((card_y + card_h + 24 as f64)) as f64),
+        "場のカード".to_string(),
+        _font(_s(20.0), false),
+        FG,
+    );
+    _draw_players(d, img, players, current_idx);
+    let mut out = img
+        .resize(
+            (BOARD_W, board_height(((players).len() as i64))),
+            Image.LANCZOS,
+        )
+        .convert("RGB");
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    out.save(buf);
+    buf.getvalue()
+}
 
 // UNIMPLEMENTED: function `_draw_direction` has unannotated parameter(s): d (core/game/uno/board.py:311:0)
 
-// UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img, players (core/game/uno/board.py:327:0)
+// UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img (core/game/uno/board.py:327:0)
 
 pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec<u8> {
     playable = {

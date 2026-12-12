@@ -1203,6 +1203,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2450,10 +2509,53 @@ fn __xlate_assert_count_eq(
 
 // project import `core` resolved via crate::
 
+pub fn __data_FUTURE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ((NOW) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))).isoformat())
+}
+
+pub fn __data_PAST() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ((NOW) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))).isoformat())
+}
+
 pub const REGISTRY: &[(&str, &[(&str, &str)])] =
     &[("111", &[("name", "対象鯖")]), ("222", &[("name", "別鯖")])];
 
-// UNIMPLEMENTED: return type of `record` cannot be determined uniquely from its return statements (tests/test_ads_partner_serving.py:35:0)
+pub fn record(overrides: HashMap<String, Value>) -> Value {
+    let mut base = serde_json::Value::Object(
+        vec![
+            (
+                ("guild_id").to_string(),
+                serde_json::to_value(&("111")).unwrap(),
+            ),
+            (
+                ("guild_name").to_string(),
+                serde_json::to_value(&("対象鯖")).unwrap(),
+            ),
+            (
+                ("text").to_string(),
+                serde_json::to_value(&("みんなでゲームする鯖です")).unwrap(),
+            ),
+            (
+                ("url").to_string(),
+                serde_json::to_value(&("https://discord.gg/example")).unwrap(),
+            ),
+            (
+                ("status").to_string(),
+                serde_json::to_value(&("approved")).unwrap(),
+            ),
+            (
+                ("expires_at").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    base.update(overrides);
+    base
+}
 
 #[derive(Debug)]
 pub struct FakeKv {
@@ -2474,7 +2576,7 @@ impl FakeKv {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }),
         );
@@ -2568,7 +2670,11 @@ impl RecordFilterTest {
         todo!("UNIMPLEMENTED: method `select` has unannotated parameter `records`")
     }
     pub fn test_approved_in_registry_is_selected(&mut self) {
-        let mut picked = self.select(serde_json::json!({ "a1": record(HashMap::new()) }));
+        let mut picked = self.select(serde_json::Value::Object(
+            vec![(("a1").to_string(), (record(HashMap::new())).clone())]
+                .into_iter()
+                .collect(),
+        ));
         __xlate_assert_eq(
             __XlatePyVal::Int(((picked).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2586,19 +2692,84 @@ impl RecordFilterTest {
         );
     }
     pub fn test_non_approved_statuses_are_excluded(&mut self) {
-        for status in ("pending", "rejected", "expired", "revoked").into_iter() {
+        for status in {
+            let __t = (("pending", "rejected", "expired", "revoked"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_expires_at_is_ignored(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::Int((((self.select(serde_json::json!({ "a1": record(HashMap::from([("expires_at".to_string(), serde_json::json!(PAST))])) }))).len() as i64)) as i128), __XlatePyVal::Int((1) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((self.select(serde_json::json!({ "a1": record(HashMap::from([("expires_at".to_string(), serde_json::json!(FUTURE))])) }))).len() as i64)) as i128), __XlatePyVal::Int((1) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((self.select(serde_json::json!({ "a1": record(HashMap::from([("expires_at".to_string(), serde_json::json!("not-a-date"))])) }))).len() as i64)) as i128), __XlatePyVal::Int((1) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((self.select(serde_json::Value::Object(
+                    vec![(
+                        ("a1").to_string(),
+                        (record(HashMap::from([(
+                            "expires_at".to_string(),
+                            serde_json::to_value(&(__data_PAST())).unwrap(),
+                        )])))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .len() as i64) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((self.select(serde_json::Value::Object(
+                    vec![(
+                        ("a1").to_string(),
+                        (record(HashMap::from([(
+                            "expires_at".to_string(),
+                            serde_json::to_value(&(__data_FUTURE())).unwrap(),
+                        )])))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .len() as i64) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((self.select(serde_json::Value::Object(
+                    vec![(
+                        ("a1").to_string(),
+                        (record(HashMap::from([(
+                            "expires_at".to_string(),
+                            serde_json::to_value(&("not-a-date")).unwrap(),
+                        )])))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .len() as i64) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
         let mut without_key = record(HashMap::new());
         // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_ads_partner_serving.py:103:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((self.select(serde_json::json!({ "a1": without_key }))).len() as i64) as i128,
+                ((self.select(serde_json::Value::Object(
+                    vec![(("a1").to_string(), (without_key).clone())]
+                        .into_iter()
+                        .collect(),
+                )))
+                .len() as i64) as i128,
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2614,7 +2785,41 @@ impl RecordFilterTest {
         );
     }
     pub fn test_broken_records_are_skipped_not_fatal(&mut self) {
-        let mut records = serde_json::json!({ "a1": "not-a-dict", "a2": record(HashMap::from([("text".to_string(), serde_json::json!(""))])), "a3": record(HashMap::from([("url".to_string(), serde_json::json!("http://insecure.example"))])), "a4": record(HashMap::from([("url".to_string(), serde_json::json!(()))])), "a5": record(HashMap::new()) });
+        let mut records = serde_json::Value::Object(
+            vec![
+                (
+                    ("a1").to_string(),
+                    serde_json::to_value(&("not-a-dict")).unwrap(),
+                ),
+                (
+                    ("a2").to_string(),
+                    (record(HashMap::from([(
+                        "text".to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (
+                    ("a3").to_string(),
+                    (record(HashMap::from([(
+                        "url".to_string(),
+                        serde_json::to_value(&("http://insecure.example")).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (
+                    ("a4").to_string(),
+                    (record(HashMap::from([(
+                        "url".to_string(),
+                        serde_json::to_value(&(())).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (("a5").to_string(), (record(HashMap::new())).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut picked = self.select(records);
         __xlate_assert_eq(
             __XlatePyVal::Int(((picked).len() as i64) as i128),
@@ -2627,7 +2832,38 @@ impl RecordFilterTest {
         );
     }
     pub fn test_order_is_stable_by_key(&mut self) {
-        let mut records = serde_json::json!({ "b2": record(HashMap::from([("guild_id".to_string(), serde_json::json!("222")), ("guild_name".to_string(), serde_json::json!("別鯖")), ("text".to_string(), serde_json::json!("二番目"))])), "a1": record(HashMap::from([("text".to_string(), serde_json::json!("一番目"))])) });
+        let mut records = serde_json::Value::Object(
+            vec![
+                (
+                    ("b2").to_string(),
+                    (record(HashMap::from([
+                        (
+                            "guild_id".to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            "guild_name".to_string(),
+                            serde_json::to_value(&("別鯖")).unwrap(),
+                        ),
+                        (
+                            "text".to_string(),
+                            serde_json::to_value(&("二番目")).unwrap(),
+                        ),
+                    ])))
+                    .clone(),
+                ),
+                (
+                    ("a1").to_string(),
+                    (record(HashMap::from([(
+                        "text".to_string(),
+                        serde_json::to_value(&("一番目")).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut picked = self.select(records);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2678,8 +2914,6 @@ pub fn main() {
             };
         }
         let mut NOW = __XlateDatetime::new(2026, 11, 10, 0, 0, 0, 0, Some(__XlateTimezone::utc()));
-        let mut FUTURE = ((NOW) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))).isoformat();
-        let mut PAST = ((NOW) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))).isoformat();
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

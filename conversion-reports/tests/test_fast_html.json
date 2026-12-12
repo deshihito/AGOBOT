@@ -2,8 +2,8 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 269,
- "full": 204,
+ "total": 272,
+ "full": 209,
  "partial": 24,
  "unsupported": [
   {
@@ -211,12 +211,6 @@
    "reason": "return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_fast_html.py:374:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_fast_html.py:376:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -242,12 +236,6 @@
   },
   {
    "src": "tests/test_fast_html.py:384:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:385:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

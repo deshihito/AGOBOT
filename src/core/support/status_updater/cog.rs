@@ -354,7 +354,26 @@ pub const TEXT_TEMPLATE: &str = "メンバー数: {count}人";
 
 pub fn __data__ACTIVITY_TYPES() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "watching": discord.ActivityType.watching, "listening": discord.ActivityType.listening, "competing": discord.ActivityType.competing }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("watching").to_string(),
+                    serde_json::to_value(&(discord.ActivityType.watching)).unwrap(),
+                ),
+                (
+                    ("listening").to_string(),
+                    serde_json::to_value(&(discord.ActivityType.listening)).unwrap(),
+                ),
+                (
+                    ("competing").to_string(),
+                    serde_json::to_value(&(discord.ActivityType.competing)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub fn truncate_text(text: String, limit: i64) -> String {

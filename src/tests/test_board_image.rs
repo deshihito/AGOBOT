@@ -1362,6 +1362,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2685,7 +2744,7 @@ impl RenderCacheTest {
     pub fn test_producer_called_once_per_key(&mut self) {
         let mut calls = HashMap::from([("n".to_string(), 0)]);
         fn producer() -> Vec<u8> {
-            calls
+            (calls)
                 .get("n")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n")))
                 .clone() += 1;
@@ -2701,10 +2760,10 @@ impl RenderCacheTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &calls
+                &((calls)
                     .get("n")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2765,7 +2824,22 @@ impl MinesweeperRenderTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `states` cannot be determined uniquely from its return statements (tests/test_board_image.py:48:4)
+    pub fn states(&mut self, rows: i64, cols: i64) -> Vec<Vec<(String, ())>> {
+        (0..rows)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                let __seq = (vec![("hidden", ())]);
+                let __n = (cols).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>()
+    }
     pub fn test_small_board(&mut self) {
         let mut data = render_minesweeper(self.states(4, 5));
         let (mut w, mut h) = png_size(data);
@@ -2778,8 +2852,8 @@ impl MinesweeperRenderTest {
     }
     pub fn test_deterministic(&mut self) {
         let mut states = self.states(4, 5);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:59:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:60:8)
+        states[0 as usize][1 as usize] = ("flag", ());
+        states[1 as usize][2 as usize] = ("open", 3);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2797,9 +2871,9 @@ impl MinesweeperRenderTest {
     }
     pub fn test_end_states_render(&mut self) {
         let mut states = self.states(4, 5);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:76:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:77:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:78:8)
+        states[0 as usize][0 as usize] = ("exploded", ());
+        states[0 as usize][1 as usize] = ("mine", ());
+        states[2 as usize][2 as usize] = ("open", 0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -2898,7 +2972,40 @@ impl SudokuRenderTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make` cannot be determined uniquely from its return statements (tests/test_board_image.py:94:4)
+    pub fn make(&mut self) -> (Vec<Vec<i64>>, Vec<Vec<bool>>) {
+        let mut board = (0..9)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                let __seq = (vec![0]);
+                let __n = (9).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        let mut givens = (0..9)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                let __seq = (vec![false]);
+                let __n = (9).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        board[0 as usize][0 as usize] = 5;
+        givens[0 as usize][0 as usize] = true;
+        board[0 as usize][1 as usize] = 3;
+        (board, givens)
+    }
     pub fn test_determinism_and_selection(&mut self) {
         let (mut board, mut givens) = self.make();
         todo!(
@@ -3084,8 +3191,36 @@ impl WirecutRenderTest {
             None,
         );
         vec![
-            serde_json::json!({ "label": "プレイヤー1（情報トークン 1）", "slots": slots1 }),
-            serde_json::json!({ "label": "プレイヤー2（情報トークン 2）", "slots": slots2 }),
+            (serde_json::Value::Object(
+                vec![
+                    (
+                        ("label").to_string(),
+                        serde_json::to_value(&("プレイヤー1（情報トークン 1）")).unwrap(),
+                    ),
+                    (
+                        ("slots").to_string(),
+                        serde_json::to_value(&(slots1)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone(),
+            (serde_json::Value::Object(
+                vec![
+                    (
+                        ("label").to_string(),
+                        serde_json::to_value(&("プレイヤー2（情報トークン 2）")).unwrap(),
+                    ),
+                    (
+                        ("slots").to_string(),
+                        serde_json::to_value(&(slots2)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone(),
         ]
     }
     pub fn test_size_and_determinism(&mut self) {
@@ -3098,7 +3233,38 @@ impl WirecutRenderTest {
         );
     }
     pub fn test_large_racks_use_smaller_tiles(&mut self) {
-        let mut players = (0..2).collect::<Vec<i64>>().iter().map(|i| serde_json::json!({ "label": format!("プレイヤー{}", *i + 1), "slots": vec![("hidden", (), ())] * 25 })).collect::<Vec<_>>();
+        let mut players = (0..2)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("label").to_string(),
+                            serde_json::to_value(&(format!("プレイヤー{}", *i + 1))).unwrap(),
+                        ),
+                        (
+                            ("slots").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __seq = (vec![("hidden", (), ())]);
+                                    let __n = (25).max(0) as usize;
+                                    __seq
+                                        .iter()
+                                        .cloned()
+                                        .cycle()
+                                        .take(__seq.len() * __n)
+                                        .collect::<Vec<_>>()
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )
+            })
+            .collect::<Vec<_>>();
         let mut data = render_wirecut_board(players);
         let (mut w, mut _h) = png_size(data);
         todo!(
@@ -3239,9 +3405,12 @@ impl PanelConstructionTest {
     pub fn test_minesweeper_panels(&mut self) {
         // project import `core.game.minesweeper.cog` resolved via crate::
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons (tests/test_board_image.py:211:8)
-        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_board_image.py:212:8)
-        for key in ("easy", "wide", "expert").into_iter() {
-            let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), MinesweeperBoard(key));
+        use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
+        for key in {
+            let __t = (("easy", "wide", "expert"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), MinesweeperBoard::new(key, __XlateRandom::new_seeded(0)));
             assert_within_limits(panel);
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         }
@@ -3254,8 +3423,8 @@ impl PanelConstructionTest {
     pub fn test_sudoku_panels(&mut self) {
         // project import `core.game.sudoku.cog` resolved via crate::
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:224:8)
-        // UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): generate (tests/test_board_image.py:225:8)
-        let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(1), "easy");
+        use crate::core::game::sudoku::sudoku::generate;
+        let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(1), "easy".to_string());
         let mut view = cog.SudokuView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), puzzle, solution, "easy");
         assert_within_limits(view);
         assert_within_limits(cog.ModeView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner()));

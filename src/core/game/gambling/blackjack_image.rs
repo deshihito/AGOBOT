@@ -730,10 +730,12 @@ pub const _SUITS: (&str, &str, &str, &str) = ("spade", "heart", "diamond", "club
 pub fn __data__RED_SUITS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        ("heart", "diamond")
-            .into_iter()
-            .copied()
-            .collect::<std::collections::HashSet<_>>()
+        {
+            let __t = (("heart", "diamond"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        }
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
     })
 }
 
@@ -746,7 +748,30 @@ pub const _OUTCOME_TEXT: &[(&str, &str)] = &[
 
 pub fn __data__OUTCOME_INK() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "win": WIN_INK, "lose": LOSE_INK, "push": PUSH_INK, "bust": LOSE_INK }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("win").to_string(),
+                    serde_json::to_value(&(WIN_INK)).unwrap(),
+                ),
+                (
+                    ("lose").to_string(),
+                    serde_json::to_value(&(LOSE_INK)).unwrap(),
+                ),
+                (
+                    ("push").to_string(),
+                    serde_json::to_value(&(PUSH_INK)).unwrap(),
+                ),
+                (
+                    ("bust").to_string(),
+                    serde_json::to_value(&(LOSE_INK)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub fn card_rank_label(value: i64) -> String {

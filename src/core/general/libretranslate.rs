@@ -134,24 +134,32 @@ impl LibreTranslateClient {
             api_key: None,
             timeout: None,
         };
-        __this.base_url = Some(serde_json::json!(
-            ({
-                let __v = (base_url).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    std::env::var(&"LIBRETRANSLATE_URL")
-                        .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
+        __this.base_url = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (base_url).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        std::env::var(&"LIBRETRANSLATE_URL")
+                            .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
+                    }
                 }
-            }
-            .rstrip("/"))
-        ));
-        __this.api_key = Some(serde_json::json!(if api_key.is_some() {
-            api_key
-        } else {
-            std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string())
-        }));
-        __this.timeout = Some(serde_json::json!(aiohttp.ClientTimeout()));
+                .rstrip("/")),
+            )
+            .unwrap(),
+        );
+        __this.api_key = Some(
+            serde_json::to_value(
+                &(if api_key.is_some() {
+                    api_key
+                } else {
+                    std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string())
+                }),
+            )
+            .unwrap(),
+        );
+        __this.timeout = Some(serde_json::to_value(&(aiohttp.ClientTimeout())).unwrap());
         __this
     }
     pub async fn translate(
@@ -161,9 +169,27 @@ impl LibreTranslateClient {
         target: String,
         fmt: String,
     ) -> String {
-        // UNIMPLEMENTED: annotated assignment `payload` has an unsupported type annotation (core/general/libretranslate.py:23:8)
+        let mut payload: Value = serde_json::Value::Object(
+            vec![
+                (("q").to_string(), serde_json::to_value(&(text)).unwrap()),
+                (
+                    ("source").to_string(),
+                    serde_json::to_value(&(source)).unwrap(),
+                ),
+                (
+                    ("target").to_string(),
+                    serde_json::to_value(&(target)).unwrap(),
+                ),
+                (
+                    ("format").to_string(),
+                    serde_json::to_value(&(fmt)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         if (self.api_key).is_some() {
-            // UNIMPLEMENTED: assignment target is unsupported (core/general/libretranslate.py:30:12)
+            payload["api_key"] = serde_json::to_value(&(self.api_key)).unwrap();
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/libretranslate.py:31:8)
         let mut translated =

@@ -2,9 +2,9 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 844,
- "full": 714,
- "partial": 31,
+ "total": 955,
+ "full": 843,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:16:0",
@@ -55,70 +55,10 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_safety_jinrou.py:54:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:61:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save_session` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:65:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:66:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `session_entries` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:69:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:70:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_jinrou.py:83:8",
@@ -131,18 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:85:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `session_entries` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_jinrou.py:88:8",
@@ -325,12 +253,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:173:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_game` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:185:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -343,55 +265,7 @@
    "reason": "method `act` has unannotated parameter `game`"
   },
   {
-   "src": "tests/test_safety_jinrou.py:199:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:200:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:207:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:213:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:214:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:221:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:228:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:235:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -431,12 +305,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:253:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_safety_jinrou.py:256:4",
@@ -593,12 +461,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:327:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -631,6 +493,12 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:54:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_safety_jinrou.py:78:28",
@@ -705,6 +573,18 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_safety_jinrou.py:173:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_game` inferred as `JinrouGame`"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:178:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_safety_jinrou.py:232:29",
    "node": "DictLit",
    "rule": "py-dict",
@@ -723,6 +603,12 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
+   "src": "tests/test_safety_jinrou.py:253:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
    "src": "tests/test_safety_jinrou.py:314:23",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -733,6 +619,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:327:42",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_safety_jinrou.py:329:17",

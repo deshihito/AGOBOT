@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autothread.py",
  "from": "python",
  "to": "rust",
- "total": 82,
- "full": 56,
- "partial": 8,
+ "total": 309,
+ "full": 271,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autothread.py:9:0",
@@ -13,34 +13,16 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:11:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/autothread.py:12:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
-  },
-  {
    "src": "core/support/server_assist/features/autothread.py:13:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:42:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/autothread.py:57:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_thread_name` has unannotated parameter(s): message"
+   "src": "core/support/server_assist/features/autothread.py:60:11",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/autothread.py:64:4",
@@ -79,22 +61,64 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:82:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `shutdown` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/autothread.py:86:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_create_thread` has unannotated parameter(s): message, guild_id, channel_id"
+   "src": "core/support/server_assist/features/autothread.py:88:29",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_message` has unannotated parameter(s): cog, message"
+   "src": "core/support/server_assist/features/autothread.py:88:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:94:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:119:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:119:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:119:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:130:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:139:11",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:146:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_done_callback` has no rule"
   },
   {
    "src": "core/support/server_assist/features/autothread.py:149:0",
@@ -107,12 +131,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/autothread.py:201:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -163,6 +181,18 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:85:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:133:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

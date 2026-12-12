@@ -329,12 +329,14 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _ASSETS = shared_asset_path(vec!["spatial".to_string()]);
-        let mut _BAND_ALPHA = _BAND_CENTER_HZ
-            .into_iter()
-            .map(|f| _iso9613_alpha_db_per_m(f))
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>();
+        let mut _BAND_ALPHA = {
+            let __t = (_BAND_CENTER_HZ);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|f| _iso9613_alpha_db_per_m(f))
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

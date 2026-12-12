@@ -16,6 +16,8 @@
 //! - 既存の d1 代打ち（core/game/hub/autoplay.py）とは別物で、混ぜない。
 //!   代打ち側は AI席をスキップする（autoplay.py 側の対応参照）。
 
+use serde_json::Value;
+
 fn __pypow_i64(__a: i64, __b: u32) -> i64 {
     match __a.checked_pow(__b) {
         Some(__v) => __v,
@@ -1095,7 +1097,68 @@ pub async fn _pick_model() -> Option<String> {
     })
 }
 
-// UNIMPLEMENTED: function `_chat` has unannotated parameter(s): messages (core/game/jinrou/ai_fill.py:284:0)
+pub async fn _chat(messages: Vec<Value>) -> Option<String> {
+    let mut model = (_pick_model()).await;
+    if !((model).is_some()) {
+        return None;
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<String>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<String>> {
+                // project import `core.general.ai` resolved via crate::
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/game/jinrou/ai_fill.py:291:8)
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<String>> {
+                                __data_logger().info(&format!(
+                                    "{}",
+                                    "人狼AI: 生成の呼び出しに失敗したため定型処理に落とします"
+                                ));
+                                return Some(None);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 // UNIMPLEMENTED: function `parse_response` has unannotated parameter(s): legal_names (core/game/jinrou/ai_fill.py:298:0)
 

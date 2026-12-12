@@ -2,57 +2,15 @@
  "source": "tests/test_minesweeper.py",
  "from": "python",
  "to": "rust",
- "total": 305,
- "full": 235,
- "partial": 11,
+ "total": 236,
+ "full": 216,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_minesweeper.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
-  },
-  {
-   "src": "tests/test_minesweeper.py:11:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_minesweeper.py:16:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_minesweeper.py:16:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MinesweeperBoard` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:17:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:18:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_minesweeper.py:20:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:24:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
   },
   {
    "src": "tests/test_minesweeper.py:25:8",
@@ -61,22 +19,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_minesweeper.py:29:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
    "src": "tests/test_minesweeper.py:30:20",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_minesweeper.py:31:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_minesweeper.py:32:8",
@@ -85,67 +31,13 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_minesweeper.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:34:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:38:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
    "src": "tests/test_minesweeper.py:39:20",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `iter` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_minesweeper.py:40:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
    "src": "tests/test_minesweeper.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:46:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:50:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:51:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:52:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -187,30 +79,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_minesweeper.py:70:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_minesweeper.py:70:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MinesweeperBoard` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:71:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:72:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_minesweeper.py:73:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -223,142 +91,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_minesweeper.py:77:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_minesweeper.py:77:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MinesweeperBoard` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_minesweeper.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:82:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:91:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GameRecordsStore` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:97:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_sweeper` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:98:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_sweeper` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:100:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:101:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_sweeper` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:107:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_sweeper` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:113:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_sweeper` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:114:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:117:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GameRecordsStore` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:118:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_sweeper` has no rule"
-  },
-  {
-   "src": "tests/test_minesweeper.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_minesweeper.py:86:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -367,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_minesweeper.py:11:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make` inferred as `MinesweeperBoard`"
   },
   {
    "src": "tests/test_minesweeper.py:30:15",
@@ -385,36 +127,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_minesweeper.py:88:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_minesweeper.py:89:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_minesweeper.py:90:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_minesweeper.py:115:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_minesweeper.py:116:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   }
  ],
  "llm_filled": 0,

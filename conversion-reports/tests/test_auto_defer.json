@@ -2,9 +2,9 @@
  "source": "tests/test_auto_defer.py",
  "from": "python",
  "to": "rust",
- "total": 354,
- "full": 292,
- "partial": 14,
+ "total": 349,
+ "full": 277,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_auto_defer.py:19:0",
@@ -97,13 +97,13 @@
    "reason": "function `slow` has unannotated parameter(s): interaction"
   },
   {
-   "src": "tests/test_auto_defer.py:142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_auto_defer.py:137:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .on_error attribute is unsupported"
   },
   {
-   "src": "tests/test_auto_defer.py:143:8",
+   "src": "tests/test_auto_defer.py:142:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -173,6 +173,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `slow` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "tests/test_auto_defer.py:185:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .auto_defer attribute is unsupported"
   },
   {
    "src": "tests/test_auto_defer.py:187:8",

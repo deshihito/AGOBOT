@@ -2,9 +2,9 @@
  "source": "tests/test_ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 712,
- "full": 576,
- "partial": 42,
+ "total": 749,
+ "full": 637,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_ai_deepai_code.py:9:0",
@@ -91,24 +91,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:124:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_system_message` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:126:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:130:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -121,148 +103,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:133:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:136:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_parse_models` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:139:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:141:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:144:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:145:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:146:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:155:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_parse_models` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:155:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_parse_models` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:156:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:157:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:160:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:162:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:166:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_raise_for_status` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:168:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_raise_for_status` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:170:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_raise_for_status` has no rule"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:171:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:173:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_raise_for_status` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:175:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_raise_for_status` has no rule"
   },
   {
    "src": "tests/test_ai_deepai_code.py:182:14",
@@ -723,13 +567,31 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_ai_deepai_code.py:166:56",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_ai_deepai_code.py:168:56",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_ai_deepai_code.py:170:56",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:173:50",
+   "src": "tests/test_ai_deepai_code.py:173:81",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_ai_deepai_code.py:175:52",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -754,12 +616,6 @@
   },
   {
    "src": "tests/test_ai_deepai_code.py:262:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:262:52",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

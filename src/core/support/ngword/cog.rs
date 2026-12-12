@@ -902,31 +902,45 @@ impl NGGame {
         } else {
             DEFAULT_MINUTES
         };
-        __this.seconds = Some(serde_json::json!(__this.minutes * 60));
-        __this.mode = Some(serde_json::json!(
-            if MODES.iter().any(|(__k, _)| *__k == mode.as_str()) {
-                mode
-            } else {
-                "word"
-            }
-        ));
+        __this.seconds = Some(serde_json::to_value(&(__this.minutes * 60)).unwrap());
+        __this.mode = Some(
+            serde_json::to_value(
+                &(if MODES.iter().any(|(__k, _)| *__k == mode.as_str()) {
+                    mode
+                } else {
+                    "word"
+                }),
+            )
+            .unwrap(),
+        );
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.words = Some(serde_json::json!({}));
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.words = Some(serde_json::Value::Object(vec![].into_iter().collect()));
         __this.out = vec![];
         __this.phase = "recruit".to_string();
         __this
     }
     pub fn alive(&mut self) -> Vec<Value> {
-        self.players
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .filter(|uid| !self.out.contains(&uid))
-            .map(|uid| uid)
-            .collect::<Vec<_>>()
+        {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|uid| !self.out.contains(&uid))
+        .map(|uid| uid)
+        .collect::<Vec<_>>()
     }
     pub fn hits<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
         todo!("UNIMPLEMENTED: method `hits` has unannotated parameter `uid`")

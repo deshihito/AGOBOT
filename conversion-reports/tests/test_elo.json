@@ -2,9 +2,9 @@
  "source": "tests/test_elo.py",
  "from": "python",
  "to": "rust",
- "total": 159,
- "full": 122,
- "partial": 5,
+ "total": 55,
+ "full": 40,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_elo.py:9:17",
@@ -79,124 +79,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_elo.py:32:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `EloStore` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:38:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_match` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:41:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `top` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:47:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_match` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:52:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_draw` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:53:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_elo.py:53:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `top` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:61:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_match` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:62:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `EloStore` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_elo.py:29:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -211,12 +97,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_elo.py:31:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   }
  ],
  "llm_filled": 0,

@@ -1,5 +1,15 @@
 use std::collections::HashMap;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1233,6 +1243,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2524,75 +2593,75 @@ impl RaiseRuleTest {
     }
     pub fn test_first_bid_rules(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise(None, (1, 2))),
+            __XlatePyVal::Bool((is_legal_raise(None, (1, 2)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_legal_raise(None, (3, 1))),
+            __XlatePyVal::Bool((is_legal_raise(None, (3, 1)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_same_face_needs_more(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise((3, 4), (4, 4))),
+            __XlatePyVal::Bool((is_legal_raise((3, 4), (4, 4)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_legal_raise((3, 4), (3, 4))),
+            __XlatePyVal::Bool((is_legal_raise((3, 4), (3, 4)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_legal_raise((3, 4), (2, 4))),
+            __XlatePyVal::Bool((is_legal_raise((3, 4), (2, 4)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_higher_face_same_count(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise((3, 4), (3, 5))),
+            __XlatePyVal::Bool((is_legal_raise((3, 4), (3, 5)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_legal_raise((3, 4), (3, 3))),
+            __XlatePyVal::Bool((is_legal_raise((3, 4), (3, 3)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_switch_to_ones_needs_half_round_up(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise((5, 4), (3, 1))),
+            __XlatePyVal::Bool((is_legal_raise((5, 4), (3, 1)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_legal_raise((5, 4), (2, 1))),
+            __XlatePyVal::Bool((is_legal_raise((5, 4), (2, 1)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise((4, 4), (2, 1))),
+            __XlatePyVal::Bool((is_legal_raise((4, 4), (2, 1)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_leave_ones_needs_double_plus_one(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise((3, 1), (7, 2))),
+            __XlatePyVal::Bool((is_legal_raise((3, 1), (7, 2)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_legal_raise((3, 1), (6, 2))),
+            __XlatePyVal::Bool((is_legal_raise((3, 1), (6, 2)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_legal_raise((3, 1), (4, 1))),
+            __XlatePyVal::Bool((is_legal_raise((3, 1), (4, 1)))),
             self.__base.long_message,
             None,
         );
@@ -2678,16 +2747,31 @@ impl LiarDiceGameTest {
         let mut game = self.make();
         for uid in game.players {
             __xlate_assert_eq(
-                __XlatePyVal::Int(((game.hands[uid]).len() as i64) as i128),
+                __XlatePyVal::Int(
+                    ((game
+                        .hands
+                        .get(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                        .clone())
+                    .len() as i64) as i128,
+                ),
                 __XlatePyVal::Int((5) as i128),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_true(
-                __XlatePyVal::Bool(game.hands[uid].into_iter().all(|d| {
-                    let __cmp_0 = *d;
-                    (1 <= __cmp_0) && (__cmp_0 <= 6)
-                })),
+                __XlatePyVal::Bool(
+                    (game
+                        .hands
+                        .get(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                        .clone()
+                        .iter()
+                        .all(|d| {
+                            let __cmp_0 = *d;
+                            (1 <= __cmp_0) && (__cmp_0 <= 6)
+                        })),
+                ),
                 self.__base.long_message,
                 None,
             );
@@ -2699,10 +2783,29 @@ impl LiarDiceGameTest {
     pub fn test_bid_turn_rotation(&mut self) {
         let mut game = self.make();
         let mut first = game.current;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.place_bid(first, 1, 2))),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.bid) {
+                Some(__pyv_3) => {
+                    let __pyt_4 = (__pyv_3);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_4.0)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_4.1)) as i128),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2711,11 +2814,15 @@ impl LiarDiceGameTest {
     pub fn test_illegal_bid_rejected(&mut self) {
         let mut game = self.make();
         game.place_bid(game.current, 3, 4);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.place_bid(game.current, 3, 4))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.place_bid(game.current, 2, 4))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_challenge_true_bid_challenger_loses(&mut self) {
@@ -2724,8 +2831,20 @@ impl LiarDiceGameTest {
         game.place_bid(bidder, 1, 6);
         let mut challenger = game.current;
         let mut result = game.challenge(challenger);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        let mut loser = if result["bid_true"] {
+        {
+            let __v = match &(result) {
+                Some(__pyv_8) => __xlate_py_from_json((__pyv_8)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        let mut loser = if __truthy(&result["bid_true"]) {
             challenger
         } else {
             bidder
@@ -2733,8 +2852,17 @@ impl LiarDiceGameTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (game
+                    .dice_count
+                    .get(&loser)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2748,14 +2876,25 @@ impl LiarDiceGameTest {
         game._set_turn_to(game._next_alive(bidder));
         let mut challenger = game.current;
         let mut result = game.challenge(challenger);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(&(result["bid_true"])),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (game
+                    .dice_count
+                    .get(&bidder)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", bidder)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_winner_when_one_remains(&mut self) {
@@ -2765,10 +2904,28 @@ impl LiarDiceGameTest {
         game.bidder = 1;
         game._set_turn_to(2);
         let mut result = game.challenge(2);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(result) {
+                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.winner) {
+                Some(__pyv_14) => __XlatePyVal::Int((*(__pyv_14)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

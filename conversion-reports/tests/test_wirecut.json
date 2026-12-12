@@ -2,8 +2,8 @@
  "source": "tests/test_wirecut.py",
  "from": "python",
  "to": "rust",
- "total": 526,
- "full": 428,
+ "total": 534,
+ "full": 438,
  "partial": 21,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Counter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_wirecut.py:14:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wirecut.py:15:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_wirecut.py:19:15",

@@ -2,8 +2,8 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 221,
- "full": 174,
+ "total": 226,
+ "full": 183,
  "partial": 20,
  "unsupported": [
   {
@@ -44,24 +44,6 @@
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:51:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:52:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:60:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -134,12 +116,6 @@
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:96:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

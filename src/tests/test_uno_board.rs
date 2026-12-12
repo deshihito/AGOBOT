@@ -677,6 +677,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1962,72 +2021,73 @@ impl ParseCardTest {
     pub fn test_colored_cards(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_2 = crate::core::game::uno::board::parse_card("赤の5".to_string());
+                let __pyt_2 = (crate::core::game::uno::board::parse_card("赤の5".to_string()));
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_2.0 {
-                        Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+                    match (&__pyt_2.0) {
+                        Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Str(&__pyt_2.1.to_string()),
+                    __XlatePyVal::Str((&__pyt_2.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("赤".to_string()),
-                __XlatePyVal::Str("5".to_string()),
+                __XlatePyVal::Str(("赤").to_string()),
+                __XlatePyVal::Str(("5").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_6 = crate::core::game::uno::board::parse_card("青のSkip".to_string());
+                let __pyt_6 = (crate::core::game::uno::board::parse_card("青のSkip".to_string()));
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_6.0 {
-                        Some(__pyv_7) => __XlatePyVal::Str(__pyv_7.to_string()),
+                    match (&__pyt_6.0) {
+                        Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Str(&__pyt_6.1.to_string()),
+                    __XlatePyVal::Str((&__pyt_6.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("青".to_string()),
-                __XlatePyVal::Str("Skip".to_string()),
+                __XlatePyVal::Str(("青").to_string()),
+                __XlatePyVal::Str(("Skip").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_10 = crate::core::game::uno::board::parse_card("黄のReverse".to_string());
+                let __pyt_10 =
+                    (crate::core::game::uno::board::parse_card("黄のReverse".to_string()));
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_10.0 {
-                        Some(__pyv_11) => __XlatePyVal::Str(__pyv_11.to_string()),
+                    match (&__pyt_10.0) {
+                        Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Str(&__pyt_10.1.to_string()),
+                    __XlatePyVal::Str((&__pyt_10.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("黄".to_string()),
-                __XlatePyVal::Str("Reverse".to_string()),
+                __XlatePyVal::Str(("黄").to_string()),
+                __XlatePyVal::Str(("Reverse").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_14 = crate::core::game::uno::board::parse_card("緑の+2".to_string());
+                let __pyt_14 = (crate::core::game::uno::board::parse_card("緑の+2".to_string()));
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_14.0 {
-                        Some(__pyv_15) => __XlatePyVal::Str(__pyv_15.to_string()),
+                    match (&__pyt_14.0) {
+                        Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Str(&__pyt_14.1.to_string()),
+                    __XlatePyVal::Str((&__pyt_14.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("緑".to_string()),
-                __XlatePyVal::Str("+2".to_string()),
+                __XlatePyVal::Str(("緑").to_string()),
+                __XlatePyVal::Str(("+2").to_string()),
             ]),
             self.__base.long_message,
             None,
@@ -2036,36 +2096,36 @@ impl ParseCardTest {
     pub fn test_wild_cards(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_18 = crate::core::game::uno::board::parse_card("Wild".to_string());
+                let __pyt_18 = (crate::core::game::uno::board::parse_card("Wild".to_string()));
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_18.0 {
-                        Some(__pyv_19) => __XlatePyVal::Str(__pyv_19.to_string()),
+                    match (&__pyt_18.0) {
+                        Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Str(&__pyt_18.1.to_string()),
+                    __XlatePyVal::Str((&__pyt_18.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Null,
-                __XlatePyVal::Str("Wild".to_string()),
+                __XlatePyVal::Str(("Wild").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_22 = crate::core::game::uno::board::parse_card("Wild+4".to_string());
+                let __pyt_22 = (crate::core::game::uno::board::parse_card("Wild+4".to_string()));
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_22.0 {
-                        Some(__pyv_23) => __XlatePyVal::Str(__pyv_23.to_string()),
+                    match (&__pyt_22.0) {
+                        Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Str(&__pyt_22.1.to_string()),
+                    __XlatePyVal::Str((&__pyt_22.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Null,
-                __XlatePyVal::Str("Wild+4".to_string()),
+                __XlatePyVal::Str(("Wild+4").to_string()),
             ]),
             self.__base.long_message,
             None,
@@ -2120,16 +2180,43 @@ impl RenderBoardTest {
         __errs
     }
     pub fn _players(&mut self, n: i64) -> Vec<Value> {
-        (0..n).collect::<Vec<i64>>().iter().map(|i| serde_json::json!({ "name": format!("player{}", *i), "count": __pymod(*i, 7) + 1 })).collect::<Vec<_>>()
+        (0..n)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&(format!("player{}", *i))).unwrap(),
+                        ),
+                        (
+                            ("count").to_string(),
+                            serde_json::to_value(&(__pymod(*i, 7) + 1)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )
+            })
+            .collect::<Vec<_>>()
     }
     pub fn test_two_players_default_size(&mut self) {
-        let mut data = board.render_board();
+        let mut data = crate::core::game::uno::board::render_board(
+            "赤の5".to_string(),
+            "赤",
+            self._players(2),
+            0,
+            1,
+            90,
+            0,
+        );
         __xlate_assert_eq(
             {
-                let __pyt_25 = _png_size(data);
+                let __pyt_25 = (_png_size(data));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_25.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_25.1) as i128),
+                    __XlatePyVal::Int((*(&__pyt_25.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_25.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -2141,7 +2228,15 @@ impl RenderBoardTest {
         );
     }
     pub fn test_many_players_grows_height(&mut self) {
-        let mut data = board.render_board();
+        let mut data = crate::core::game::uno::board::render_board(
+            "青のSkip".to_string(),
+            "青",
+            self._players(8),
+            3,
+            -1,
+            42,
+            4,
+        );
         let (mut width, mut height) = _png_size(data);
         __xlate_assert_eq(
             __XlatePyVal::Int((width) as i128),
@@ -2158,13 +2253,21 @@ impl RenderBoardTest {
         );
     }
     pub fn test_wild_top_with_chosen_color(&mut self) {
-        let mut data = board.render_board();
+        let mut data = crate::core::game::uno::board::render_board(
+            "Wild+4".to_string(),
+            "緑",
+            self._players(3),
+            1,
+            1,
+            10,
+            4,
+        );
         __xlate_assert_eq(
             {
-                let __pyt_27 = _png_size(data);
+                let __pyt_27 = (_png_size(data));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_27.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_27.1) as i128),
+                    __XlatePyVal::Int((*(&__pyt_27.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_27.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -2177,16 +2280,38 @@ impl RenderBoardTest {
     }
     pub fn test_uno_badge_player(&mut self) {
         let mut players = vec![
-            serde_json::json!({ "name": "a", "count": 1 }),
-            serde_json::json!({ "name": "b", "count": 4 }),
+            serde_json::Value::Object(
+                vec![
+                    (("name").to_string(), serde_json::to_value(&("a")).unwrap()),
+                    (("count").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (("name").to_string(), serde_json::to_value(&("b")).unwrap()),
+                    (("count").to_string(), serde_json::to_value(&(4)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
-        let mut data = board.render_board();
+        let mut data = crate::core::game::uno::board::render_board(
+            "黄の0".to_string(),
+            None,
+            players,
+            0,
+            1,
+            50,
+            0,
+        );
         __xlate_assert_eq(
             {
-                let __pyt_29 = _png_size(data);
+                let __pyt_29 = (_png_size(data));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_29.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_29.1) as i128),
+                    __XlatePyVal::Int((*(&__pyt_29.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_29.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -2271,9 +2396,29 @@ impl RenderHandTest {
         );
     }
     pub fn test_large_hand_wraps_rows(&mut self) {
-        let mut hand = vec!["赤の1".to_string()] * 20;
-        let mut single =
-            crate::core::game::uno::board::render_hand(vec!["赤の1".to_string()] * 8, None);
+        let mut hand = {
+            let __seq = (vec!["赤の1".to_string()]);
+            let __n = (20).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
+        let mut single = crate::core::game::uno::board::render_hand(
+            {
+                let __seq = (vec!["赤の1".to_string()]);
+                let __n = (8).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            None,
+        );
         let mut double =
             crate::core::game::uno::board::render_hand(hand, std::collections::HashSet::new());
         __xlate_assert_cmp(
@@ -2334,13 +2479,23 @@ impl DrawCardTest {
     pub fn test_every_deck_card_draws(&mut self) {
         let mut img = Image.new("RGBA", (1200, 400), (24, 26, 32, 255));
         let mut cards: Vec<String> = Vec::new();
-        for color in ("赤", "青", "黄", "緑").into_iter() {
-            for value in (0..10)
+        for color in {
+            let __t = (("赤", "青", "黄", "緑"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
+            for value in ((0..10)
                 .collect::<Vec<i64>>()
                 .iter()
                 .map(|i| format!("{}", *i))
-                .collect::<Vec<_>>()
-                + vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()]
+                .collect::<Vec<_>>())
+            .iter()
+            .cloned()
+            .chain(
+                (vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()])
+                    .iter()
+                    .cloned(),
+            )
+            .collect::<Vec<_>>()
             {
                 cards.push(format!("{}の{}", color, value));
             }

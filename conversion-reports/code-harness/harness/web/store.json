@@ -2,8 +2,8 @@
  "source": "code-harness/harness/web/store.py",
  "from": "python",
  "to": "rust",
- "total": 195,
- "full": 157,
+ "total": 267,
+ "full": 237,
  "partial": 9,
  "unsupported": [
   {
@@ -115,64 +115,16 @@
    "reason": "method `upsert_user` return type annotation has no Rust equivalent"
   },
   {
-   "src": "code-harness/harness/web/store.py:114:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `user_for_session` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:133:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `github` return type annotation has no Rust equivalent"
-  },
-  {
    "src": "code-harness/harness/web/store.py:140:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `create_project` return type annotation has no Rust equivalent"
   },
   {
-   "src": "code-harness/harness/web/store.py:151:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `projects_of` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:154:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `project` return type annotation has no Rust equivalent"
-  },
-  {
    "src": "code-harness/harness/web/store.py:158:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `create_job` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:167:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `job` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:170:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `jobs_of_project` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:174:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `queued_jobs` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:177:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `active_jobs` return type annotation has no Rust equivalent"
   },
   {
    "src": "code-harness/harness/web/store.py:190:20",

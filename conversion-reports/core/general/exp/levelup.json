@@ -2,8 +2,8 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 1158,
- "full": 1044,
+ "total": 1155,
+ "full": 1043,
  "partial": 13,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "core/general/exp/levelup.py:257:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `palette` has no rule"
   },
   {
    "src": "core/general/exp/levelup.py:258:10",
@@ -437,12 +431,6 @@
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:446:19",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `.0f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/exp/levelup.py:451:16",

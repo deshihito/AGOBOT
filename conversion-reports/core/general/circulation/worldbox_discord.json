@@ -2,69 +2,39 @@
  "source": "core/general/circulation/worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 123,
- "full": 91,
- "partial": 22,
+ "total": 502,
+ "full": 461,
+ "partial": 36,
  "unsupported": [
   {
-   "src": "core/general/circulation/worldbox_discord.py:61:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_as_obj` has unannotated parameter(s): raw"
+   "src": "core/general/circulation/worldbox_discord.py:101:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_discord.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_directory_entry` has unannotated parameter(s): channels"
+   "src": "core/general/circulation/worldbox_discord.py:142:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_discord.py:93:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_nation_guild_ids` has unannotated parameter(s): raw"
+   "src": "core/general/circulation/worldbox_discord.py:143:22",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/circulation/worldbox_discord.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_union_link` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:125:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_directory_entry` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:132:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `resolve_receive_channel_id` has unannotated parameter(s): directory"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:165:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_board` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:187:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_board_entry: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:205:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `append_board_entry` has unannotated parameter(s): board, entry"
+   "src": "core/general/circulation/worldbox_discord.py:194:16",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:216:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `_directory_kv` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `_guild_channels_provider` has no usable type annotation (from the __init__ parameter)"
   }
  ],
  "partial_notes": [
@@ -171,10 +141,64 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/general/circulation/worldbox_discord.py:77:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:79:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:85:42",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:97:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:100:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:101:11",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/circulation/worldbox_discord.py:157:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:171:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:209:13",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:211:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 138,
- "full": 108,
- "partial": 10,
+ "full": 102,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_vc_hub_panel_fallback.py:9:0",

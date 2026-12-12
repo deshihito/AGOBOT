@@ -1281,6 +1281,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2531,7 +2590,7 @@ fn __xlate_assert_count_eq(
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist.py:16:0)
 
 pub use crate::core::support::server_assist::discover_features;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): format_template (tests/test_server_assist.py:17:0)
+pub use crate::core::support::server_assist::format_template;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2560,7 +2619,7 @@ impl FakeChannel {
         __this.id = channel_id;
         __this.name = name;
         __this.mention = format!("<#{}>", channel_id);
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2590,9 +2649,12 @@ impl FakeGuild {
         __this.id = guild_id;
         __this.name = "テストサーバー".to_string();
         __this.member_count = 42;
-        __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(999))]);
+        __this.me = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(999)).unwrap(),
+        )]);
         __this.channel = FakeChannel::new(100, "welcome".to_string());
-        __this.text_channels = Some(serde_json::json!(vec![__this.channel]));
+        __this.text_channels = Some(serde_json::to_value(&(vec![__this.channel])).unwrap());
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
@@ -2759,8 +2821,24 @@ impl ServerAssistPanelTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("assist").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_0| {
+                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
+                            let __pyt_1 = (&__pyv_0.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut expected_genres = HashMap::from([
             ("assist_automod".to_string(), "moderation"),
@@ -2837,14 +2915,15 @@ impl ServerAssistPanelTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                ASSIST_PRESET_ACTIONS
-                    .into_iter()
-                    .copied()
+                ((ASSIST_PRESET_ACTIONS)
+                    .iter()
+                    .cloned()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>()
                     <= assist_values
                         .into_iter()
                         .copied()
-                        .collect::<std::collections::HashSet<_>>(),
+                        .collect::<std::collections::HashSet<_>>()),
             ),
             self.__base.long_message,
             None,
@@ -2855,27 +2934,34 @@ impl ServerAssistPanelTest {
         }
     }
     pub async fn test_support_dispatch_opens_assist_feature(&mut self) {
-        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "ServerAssistCog" {
-                assistant
-            } else {
-                ()
-            }),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "ServerAssistCog" {
+                        assistant
+                    } else {
+                        ()
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut cog = SupportCog(bot);
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("guild_id".to_string(), serde_json::json!(1)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (cog.dispatch(interaction, "assist_welcome")).await;
         assistant
             .get_attr("show_feature")
             .assert_awaited_once_with(interaction, "welcome");
     }
     pub async fn test_support_dispatch_legacy_server_assist_guides(&mut self) {
-        let mut bot =
-            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::json!(|name| ()))]);
+        let mut bot = __XlateNamespace::new(vec![(
+            "get_cog".to_string(),
+            serde_json::to_value(&(|name| ())).unwrap(),
+        )]);
         let mut cog = SupportCog(bot);
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("guild_id".to_string(), serde_json::json!(1)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (cog.dispatch(interaction, "server_assist")).await;
         interaction
             .get_attr("response")
@@ -2893,12 +2979,16 @@ impl ServerAssistPanelTest {
         let mut guild = FakeGuild::new(1);
         let mut cog = __XlateNamespace::new(vec![(
             "bot".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "get_guild".to_string(),
-                serde_json::json!(|_id| guild)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "get_guild".to_string(),
+                    serde_json::to_value(&(|_id| guild)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
-        let mut view = welcome.build_view(cog, guild.id);
+        let mut view =
+            crate::core::support::server_assist::features::welcome::build_view(cog, guild.id);
         let mut selects = view
             .children
             .into_iter()
@@ -2929,8 +3019,9 @@ impl ServerAssistPanelTest {
     pub async fn test_back_button_returns_to_support_panel(&mut self) {
         // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_server_assist.py:246:8)
         let mut guild = FakeGuild::new(1);
-        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::json!(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::json!(|_id| guild))]))), ("show_panel_edit".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        let mut view = welcome.build_view(cog, guild.id);
+        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::to_value(&(|_id| guild)).unwrap())]))).unwrap()), ("show_panel_edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut view =
+            crate::core::support::server_assist::features::welcome::build_view(cog, guild.id);
         let mut button = view
             .children
             .into_iter()
@@ -2954,24 +3045,29 @@ impl ServerAssistPanelTest {
         let mut support_cog = __XlateNamespace::new(vec![]);
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "SupportCog" {
-                support_cog
-            } else {
-                ()
-            }),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "SupportCog" {
+                        support_cog
+                    } else {
+                        ()
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut cog = ServerAssistCog(bot);
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(7)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("guild_id".to_string(), serde_json::json!(1)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
-        let mut captured = serde_json::json!({});
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `capture_panel` has unannotated parameter(s): view (tests/test_server_assist.py:281:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_server_assist.py:285:8)
         edit_mock.assert_awaited_once();
-        let mut panel = captured
+        let mut panel = (captured)
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone();
         __xlate_assert_is_instance(
-            __xlate_py_from_json(&panel),
+            __xlate_py_from_json(&(panel)),
             &["SupportPanelView"],
             false,
             self.__base.long_message,
@@ -2986,12 +3082,20 @@ impl ServerAssistPanelTest {
         let mut guild = FakeGuild::new(1);
         let mut cog = __XlateNamespace::new(vec![(
             "bot".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "get_guild".to_string(),
-                serde_json::json!(|_id| guild)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "get_guild".to_string(),
+                    serde_json::to_value(&(|_id| guild)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
-        for view in (welcome.build_view(cog, guild.id),) {
+        for view in {
+            let __t = ((
+                crate::core::support::server_assist::features::welcome::build_view(cog, guild.id),
+            ));
+            vec![__t.0.clone()].into_iter()
+        } {
             let mut wrapper = as_panel_v2(view);
             let mut container = wrapper.children[0 as usize];
             let mut rows = container
@@ -3022,19 +3126,23 @@ impl ServerAssistPanelTest {
         let mut guild = FakeGuild::new(1);
         let mut cog = __XlateNamespace::new(vec![(
             "bot".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "get_guild".to_string(),
-                serde_json::json!(|_id| guild)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "get_guild".to_string(),
+                    serde_json::to_value(&(|_id| guild)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
-        let mut panel = welcome.build_view(cog, guild.id);
+        let mut panel =
+            crate::core::support::server_assist::features::welcome::build_view(cog, guild.id);
         let mut wrapped = as_panel_v2(panel);
         let mut button =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
                 .into_iter()
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (button.callback(interaction)).await;
         interaction
             .get_attr("response")

@@ -2,9 +2,9 @@
  "source": "core/general/translation_settings.py",
  "from": "python",
  "to": "rust",
- "total": 72,
- "full": 60,
- "partial": 1,
+ "total": 135,
+ "full": 119,
+ "partial": 0,
  "unsupported": [
   {
    "src": "core/general/translation_settings.py:9:0",
@@ -19,28 +19,58 @@
    "reason": "method `load_all` has no rule"
   },
   {
-   "src": "core/general/translation_settings.py:24:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `normalize_source_locale` has unannotated parameter(s): value"
-  },
-  {
    "src": "core/general/translation_settings.py:29:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `translation_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/general/translation_settings.py:52:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function update_translation_settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/translation_settings.py:81:20",
+   "src": "core/general/translation_settings.py:58:14",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `normalize_locale` has no rule"
+   "reason": "method `load_local` has no rule"
+  },
+  {
+   "src": "core/general/translation_settings.py:58:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/translation_settings.py:59:30",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/translation_settings.py:59:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/translation_settings.py:61:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/translation_settings.py:63:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/translation_settings.py:65:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/translation_settings.py:66:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
    "src": "core/general/translation_settings.py:85:17",
@@ -73,15 +103,10 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [
-  {
-   "src": "core/general/translation_settings.py:12:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `SOURCE_LOCALES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
+ "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

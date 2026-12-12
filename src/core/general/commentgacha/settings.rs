@@ -12,6 +12,12 @@
 //! 読み取りはフェイルオープン: 設定の読み込みに失敗しても通常動作を
 //! 止めない（BOT fixer の guard と同じ方針）。
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -157,14 +163,102 @@ pub const DEFAULT_COOLDOWN_SECONDS: i64 = 1;
 
 pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 
-// UNIMPLEMENTED: function `_clean_channel_ids` has unannotated parameter(s): value (core/general/commentgacha/settings.py:46:0)
+pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
+    let mut result: Vec<i64> = vec![];
+    if (value.is_array()) {
+        for item in {
+            let __v = (value);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if (item.is_boolean()) || !(item.is_i64() || item.is_u64()) {
+                continue;
+            }
+            if !result.contains(&item) {
+                result.push(item);
+            }
+            if ((result).len() as i64) >= MAX_BLOCKED_CHANNELS {
+                break;
+            }
+        }
+    }
+    result
+}
 
-// UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/general/commentgacha/settings.py:59:0)
+pub fn normalize_settings(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut enabled = __get(&raw, "enabled");
+    if !(enabled.is_boolean()) {
+        enabled = true;
+    }
+    let mut cooldown = __get(&raw, "cooldown_seconds");
+    if (cooldown.is_boolean()) || !__data_COOLDOWN_PRESETS().contains(&cooldown) {
+        cooldown = DEFAULT_COOLDOWN_SECONDS;
+    }
+    serde_json::Value::Object(
+        vec![
+            (("enabled").to_string(), (enabled).clone()),
+            (("cooldown_seconds").to_string(), (cooldown).clone()),
+            (
+                ("blocked_source_channel_ids").to_string(),
+                serde_json::to_value(
+                    &(_clean_channel_ids(__get(&raw, "blocked_source_channel_ids"))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("blocked_trigger_channel_ids").to_string(),
+                serde_json::to_value(
+                    &(_clean_channel_ids(__get(&raw, "blocked_trigger_channel_ids"))),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 // UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/general/commentgacha/settings.py:79:0)
 
-// UNIMPLEMENTED: function fetch_settings: return type annotation has no Rust equivalent in v1 (core/general/commentgacha/settings.py:84:0)
+pub async fn fetch_settings(guild_id: i64) -> Value {
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/commentgacha/settings.py:86:4)
+    unreachable!();
+}
 
 pub fn main() {
-    // UNIMPLEMENTED: annotated assignment `DEFAULTS` has an unsupported type annotation (core/general/commentgacha/settings.py:38:0)
+    let mut DEFAULTS: Value = serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                ("cooldown_seconds").to_string(),
+                serde_json::to_value(&(DEFAULT_COOLDOWN_SECONDS)).unwrap(),
+            ),
+            (
+                ("blocked_source_channel_ids").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("blocked_trigger_channel_ids").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
 }

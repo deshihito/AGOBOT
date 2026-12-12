@@ -2,22 +2,10 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 608,
- "full": 549,
+ "total": 606,
+ "full": 552,
  "partial": 42,
  "unsupported": [
-  {
-   "src": "core/support/person_analysis/metrics.py:83:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:85:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "core/support/person_analysis/metrics.py:86:16",
    "node": "Call",
@@ -29,24 +17,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `popleft` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:93:20",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:129:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:157:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:162:4",

@@ -9,6 +9,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -393,8 +395,8 @@ impl JustOneSession {
     pub fn all_hints_in(&mut self) -> bool {
         ((self.hints).len() as i64) >= ((self.players).len() as i64) - 1
     }
-    pub fn kept_hints(&mut self) {
-        todo!("UNIMPLEMENTED: method `kept_hints` return type annotation has no Rust equivalent")
+    pub fn kept_hints(&mut self) -> (Value, Vec<Value>) {
+        eliminate_duplicates(self.hints)
     }
     pub fn answer(&mut self, text: String) -> bool {
         self.guess = Some(format!("{}", {

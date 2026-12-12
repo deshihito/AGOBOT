@@ -15,6 +15,10 @@
 //!     await store.set("123", {"a": 1})
 //!     await store.delete("123")
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -767,7 +771,68 @@ pub fn __data__MISSING() -> &'static __XlateObject {
 
 // UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (core/support/storage.py:46:0)
 
-// UNIMPLEMENTED: function `_value_matches` has unannotated parameter(s): value, match (core/support/storage.py:50:0)
+pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
+    if (value.is_string()) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<bool> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    value = serde_json::from_str::<serde_json::Value>(&value).unwrap();
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<bool> {
+                                    return Some(false);
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+    }
+    if !(value.is_object()) {
+        return false;
+    }
+    r#match
+        .as_object()
+        .unwrap()
+        .iter()
+        .into_iter()
+        .all(|(key, expected)| __get(&value, key) == expected)
+}
 
 pub fn is_missing_table(error: Exception) -> bool {
     let mut text = format!(
@@ -776,19 +841,29 @@ pub fn is_missing_table(error: Exception) -> bool {
         getattr(error, "message", ""),
         error
     );
-    (
-        "TABLE_NOT_FOUND",
-        "TABLE_NOT_ALLOWED",
-        "PGRST205",
-        "42P01",
-        "does not exist",
-        "Could not find the table",
-    )
+    {
+        let __t = ((
+            "TABLE_NOT_FOUND",
+            "TABLE_NOT_ALLOWED",
+            "PGRST205",
+            "42P01",
+            "does not exist",
+            "Could not find the table",
+        ));
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+        ]
         .into_iter()
-        .any(|s| text.contains(&*s))
+    }
+    .any(|s| text.contains(&*s))
 }
 
-// UNIMPLEMENTED: class KVStore: field `client` has no usable type annotation (from the __init__ parameter) (core/support/storage.py:71:0)
+// UNIMPLEMENTED: class KVStore: field `path` has no usable type annotation (from the __init__ parameter) (core/support/storage.py:71:0)
 
 pub async fn flush_all(timeout: f64) -> bool {
     let mut stores = _instances

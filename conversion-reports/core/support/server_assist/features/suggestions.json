@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 37,
- "partial": 9,
+ "total": 285,
+ "full": 257,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/suggestions.py:7:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:11:0",
@@ -43,64 +31,58 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/suggestions.py:44:0",
+   "src": "core/support/server_assist/features/suggestions.py:47:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:47:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:55:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:100:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function _entries_cache: return type annotation has no Rust equivalent in v1"
+   "reason": "function `create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/suggestions.py:51:0",
+   "src": "core/support/server_assist/features/suggestions.py:113:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_put_entry` has unannotated parameter(s): entry"
+   "reason": "function `upvote` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/suggestions.py:58:0",
+   "src": "core/support/server_assist/features/suggestions.py:118:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "reason": "function `downvote` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/suggestions.py:78:0",
+   "src": "core/support/server_assist/features/suggestions.py:148:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_embed` has unannotated parameter(s): entry"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:93:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:104:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:122:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `register_views` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:126:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:180:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_create` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:191:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_vote` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_vote` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:228:4",
@@ -113,12 +95,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:271:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [

@@ -150,7 +150,7 @@
    "src": "core/game/gomoku/cog.py:151:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `current_user` inferred as `&Value`"
+   "reason": "return type of `current_user` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

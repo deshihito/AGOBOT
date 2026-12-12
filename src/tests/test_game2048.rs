@@ -1234,6 +1234,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2603,22 +2662,36 @@ impl MoveTest {
             vec![0, 0, 0, 0],
             vec![0, 0, 0, 0],
         ]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.r#move("left".to_string()))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((game.board[0 as usize])
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.score) as i128),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut tiles =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
                 .into_iter()
                 .sum::<i64>();
-        __xlate_assert_eq(
-            __XlatePyVal::Int((tiles) as i128),
-            __XlatePyVal::Int((2) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_ineffective_move_returns_false_and_no_spawn(&mut self) {
@@ -2629,14 +2702,19 @@ impl MoveTest {
             vec![0, 0, 0, 0],
         ]);
         let mut before = game.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.r#move("left".to_string()))),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.score) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_move_up_down_right(&mut self) {
@@ -2646,9 +2724,23 @@ impl MoveTest {
             vec![0, 0, 0, 0],
             vec![0, 0, 0, 0],
         ]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.r#move("up".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((game.board[0 as usize])
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut game2 = self.make(vec![
             vec![2, 2, 0, 0],
@@ -2656,9 +2748,23 @@ impl MoveTest {
             vec![0, 0, 0, 0],
             vec![0, 0, 0, 0],
         ]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game2.r#move("right".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((game2.board[0 as usize])
+                    .get((3) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_reaching_2048_sets_won_but_playable(&mut self) {
@@ -2668,13 +2774,23 @@ impl MoveTest {
             vec![0, 0, 0, 0],
             vec![0, 0, 0, 0],
         ]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.r#move("left".to_string()))),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.won)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.game_over())),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_game_over_detection(&mut self) {
@@ -2685,9 +2801,20 @@ impl MoveTest {
             vec![4, 2, 4, 2],
         ];
         let mut game = self.make(board);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        for direction in ("up", "down", "left", "right").into_iter() {
-            todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.game_over())),
+            self.__base.long_message,
+            None,
+        );
+        for direction in {
+            let __t = (("up", "down", "left", "right"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
+            __xlate_assert_false(
+                __XlatePyVal::Bool((game.r#move(direction))),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_not_game_over_with_merge_available(&mut self) {
@@ -2698,15 +2825,20 @@ impl MoveTest {
             vec![4, 2, 4, 4],
         ];
         let mut game = self.make(board);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.game_over())),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_random_play_terminates(&mut self) {
         let mut game = Game2048::new(__XlateRandom::new_seeded(42), ());
         let mut moves = 0;
         while !(game.game_over()) && moves < 10000 {
-            for direction in ("left", "up", "right", "down").into_iter() {
+            for direction in {
+                let __t = (("left", "up", "right", "down"));
+                vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+            } {
                 if game.r#move(direction) {
                     break;
                 }
@@ -2714,7 +2846,7 @@ impl MoveTest {
             moves += 1;
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.game_over()),
+            __XlatePyVal::Bool((game.game_over())),
             self.__base.long_message,
             None,
         );

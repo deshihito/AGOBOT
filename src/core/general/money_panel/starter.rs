@@ -12,6 +12,107 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -166,9 +267,51 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/money_panel/starter.py:46:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![(
+            ("users").to_string(),
+            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+        )]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/money_panel/starter.py:50:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if (users.is_object()) {
+        for (uid, entry) in users.as_object().unwrap().iter() {
+            if (entry.is_object()) && (__get(&entry, "claimed_at").is_string()) {
+                (state)
+                    .get("users")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("claimed_at").to_string(),
+                            ((entry)
+                                .get("claimed_at")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "claimed_at"))
+                                })
+                                .clone())
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();

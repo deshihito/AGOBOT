@@ -34,6 +34,12 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -329,14 +335,88 @@ pub const _INT_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     "total_house_paid",
 );
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/circulation/economy_pool.py:85:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (("pool").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (
+                ("treasury").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("total_recycled").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("total_paid").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("total_released").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("total_boosted").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("lottery_boost_pending").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("total_house_paid").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("last_release_date").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/economy_pool.py:94:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    for key in {
+        let __t = (_INT_KEYS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+        ]
+        .into_iter()
+    } {
+        let mut value = __get(&raw, key);
+        if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) && value > 0 {
+            state[key] = serde_json::to_value(&(value)).unwrap();
+        }
+    }
+    let mut last = __get(&raw, "last_release_date");
+    if (last.is_string()) {
+        state["last_release_date"] = serde_json::to_value(&(last)).unwrap();
+    }
+    state
+}
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"ECONOMY_POOL_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"ECONOMY_POOL_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: class EconomyPoolStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/economy_pool.py:118:0)

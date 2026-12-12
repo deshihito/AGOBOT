@@ -2,9 +2,9 @@
  "source": "code-harness/harness/agent.py",
  "from": "python",
  "to": "rust",
- "total": 208,
- "full": 183,
- "partial": 9,
+ "total": 271,
+ "full": 240,
+ "partial": 14,
  "unsupported": [
   {
    "src": "code-harness/harness/agent.py:9:0",
@@ -22,7 +22,7 @@
    "src": "code-harness/harness/agent.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tools` has unresolved symbol(s): execute_tool, schemas_for"
+   "reason": "project import `tools` has unresolved symbol(s): execute_tool"
   },
   {
    "src": "code-harness/harness/agent.py:47:11",
@@ -64,19 +64,25 @@
    "src": "code-harness/harness/agent.py:89:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `root` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "code-harness/harness/agent.py:540:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_compacted` has unannotated parameter(s): messages"
+   "src": "code-harness/harness/agent.py:545:14",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/agent.py:556:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_est_tokens` has unannotated parameter(s): messages"
+   "src": "code-harness/harness/agent.py:545:14",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "code-harness/harness/agent.py:550:16",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "code-harness/harness/agent.py:565:0",
@@ -148,6 +154,30 @@
   },
   {
    "src": "code-harness/harness/agent.py:74:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/agent.py:544:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/agent.py:545:10",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/agent.py:545:87",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/agent.py:547:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

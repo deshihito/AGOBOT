@@ -1211,6 +1211,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2471,12 +2530,28 @@ pub struct FakeBot {
 impl FakeBot {
     pub fn new(admin_ids: Value) -> Self {
         let mut __this = Self { _admin_ids: None };
-        __this._admin_ids = Some(serde_json::json!(admin_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()));
+        __this._admin_ids = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (admin_ids);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub async fn is_owner<__T0>(&mut self, __arg0: __T0) {
@@ -2501,16 +2576,22 @@ impl FakeResponder {
         };
         __this.user = __XlateNamespace::new(vec![
             ("id".to_string(), user_id),
-            ("voice".to_string(), serde_json::json!(())),
+            ("voice".to_string(), serde_json::to_value(&(())).unwrap()),
             (
                 "guild_permissions".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "manage_guild".to_string(),
-                    serde_json::json!(manage_guild)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "manage_guild".to_string(),
+                        serde_json::to_value(&(manage_guild)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        )]);
         __this.channel = None;
         __this.sent = vec![];
         __this
@@ -2525,7 +2606,7 @@ pub struct StoreResetCase {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
     pub store: Option<Value>,
-    pub _rooms: Option<Value>,
+    pub _rooms: HashMap<String, RoomConfig>,
 }
 impl StoreResetCase {
     pub fn new() -> Self {
@@ -2533,7 +2614,7 @@ impl StoreResetCase {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
             store: None,
-            _rooms: None,
+            _rooms: std::collections::HashMap::new(),
         };
         __this
     }
@@ -2566,15 +2647,20 @@ impl StoreResetCase {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
-        self._rooms = Some(serde_json::json!(dict(rooms_mod.ROOMS)));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
+        self._rooms = rooms_mod.ROOMS.clone();
         rooms_mod.ROOMS.clear();
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
-        rooms_mod.ROOMS.update(self._rooms);
+        rooms_mod.ROOMS.extend(self._rooms);
         self.tmp.cleanup();
     }
 }
@@ -2617,34 +2703,30 @@ impl RoomVisibleTest {
     }
     pub fn test_rules(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::vc::globalvc::lang::room_visible(
-                "ja".to_string(),
-                None,
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::vc::globalvc::lang::room_visible("ja".to_string(), None)),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::vc::globalvc::lang::room_visible(
-                "".to_string(),
-                "en",
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::vc::globalvc::lang::room_visible("".to_string(), "en")),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::vc::globalvc::lang::room_visible(
-                "en".to_string(),
-                "en",
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::vc::globalvc::lang::room_visible("en".to_string(), "en")),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::vc::globalvc::lang::room_visible(
-                "ja".to_string(),
-                "en",
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::vc::globalvc::lang::room_visible("ja".to_string(), "en")),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2668,7 +2750,7 @@ impl FakeGuildStore {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }),
         );
@@ -2740,10 +2822,9 @@ impl EffectiveFilterTest {
     }
     pub fn setUp(&mut self) {
         self.store = FakeGuildStore::new(serde_json::Value::Null);
-        self._orig_store = Some(serde_json::json!(lang_mod._store));
-        self._orig_locale = Some(serde_json::json!(
-            crate::core::vc::globalvc::lang::server_locale
-        ));
+        self._orig_store = Some(serde_json::to_value(&(lang_mod._store)).unwrap());
+        self._orig_locale =
+            Some(serde_json::to_value(&(crate::core::vc::globalvc::lang::server_locale)).unwrap());
         lang_mod._store = || self.store;
         lang_mod.server_locale = |guild_id| "en";
     }
@@ -2753,11 +2834,11 @@ impl EffectiveFilterTest {
     }
     pub fn test_default_follows_server_locale(&mut self) {
         __xlate_assert_eq(
-            match &crate::core::vc::globalvc::lang::effective_filter_lang(10) {
-                Some(__pyv_1) => __XlatePyVal::Str(__pyv_1.to_string()),
+            match &(crate::core::vc::globalvc::lang::effective_filter_lang(10)) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("en".to_string()),
+            __XlatePyVal::Str(("en").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2765,11 +2846,11 @@ impl EffectiveFilterTest {
     pub fn test_override_code(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_language.py:127:8)
         __xlate_assert_eq(
-            match &crate::core::vc::globalvc::lang::effective_filter_lang(10) {
-                Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+            match &(crate::core::vc::globalvc::lang::effective_filter_lang(10)) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("ko".to_string()),
+            __XlatePyVal::Str(("ko").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2777,8 +2858,8 @@ impl EffectiveFilterTest {
     pub fn test_override_all_means_no_filter(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_language.py:131:8)
         {
-            let __v = match &crate::core::vc::globalvc::lang::effective_filter_lang(10) {
-                Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
+            let __v = match &(crate::core::vc::globalvc::lang::effective_filter_lang(10)) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2792,8 +2873,8 @@ impl EffectiveFilterTest {
     }
     pub fn test_no_guild_means_no_filter(&mut self) {
         {
-            let __v = match &crate::core::vc::globalvc::lang::effective_filter_lang(None) {
-                Some(__pyv_7) => __XlatePyVal::Str(__pyv_7.to_string()),
+            let __v = match &(crate::core::vc::globalvc::lang::effective_filter_lang(None)) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {

@@ -97,6 +97,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1131,6 +1139,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2805,24 +2872,37 @@ pub fn _message(index: i64, text: String) -> __XlateNamespace {
     __XlateNamespace::new(vec![
         (
             "created_at".to_string(),
-            serde_json::json!(
-                ((__XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(__XlateTimezone::utc())))
-                    + (__XlateTimedelta::from_parts(0, 0, 0, 0, index, 0, 0)))
-            ),
+            serde_json::to_value(
+                &((__XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(__XlateTimezone::utc())))
+                    + (__XlateTimedelta::from_parts(0, 0, 0, 0, index, 0, 0))),
+            )
+            .unwrap(),
         ),
         (
             "author".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![
-                (
-                    "display_name".to_string(),
-                    serde_json::json!(format!("user{}", index))
-                ),
-                ("bot".to_string(), serde_json::json!(false))
-            ])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    (
+                        "display_name".to_string(),
+                        serde_json::to_value(&(format!("user{}", index))).unwrap(),
+                    ),
+                    ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                ])),
+            )
+            .unwrap(),
         ),
-        ("clean_content".to_string(), serde_json::json!(text)),
-        ("embeds".to_string(), serde_json::json!(vec![])),
-        ("attachments".to_string(), serde_json::json!(vec![])),
+        (
+            "clean_content".to_string(),
+            serde_json::to_value(&(text)).unwrap(),
+        ),
+        (
+            "embeds".to_string(),
+            serde_json::to_value(&(vec![])).unwrap(),
+        ),
+        (
+            "attachments".to_string(),
+            serde_json::to_value(&(vec![])).unwrap(),
+        ),
     ])
 }
 
@@ -2930,22 +3010,29 @@ impl CollectHistoryTest {
             .iter()
             .map(|i| _message(*i, "こんにちは".to_string()))
             .collect::<Vec<_>>();
-        let mut lines = (ai_context.collect_history(self._ctx(messages), 50)).await;
+        let mut lines =
+            (crate::core::general::ai::ai_context::collect_history(self._ctx(messages), 50)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((lines).len() as i64) as i128),
             __XlatePyVal::Int((50) as i128),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("user10").to_string()),
+            __XlatePyVal::Str((__xlate_index(&lines, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_char_budget_still_applies(&mut self) {
         let mut messages = (0..50)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| _message(*i, "あ" * 600.to_string()))
+            .map(|i| _message(*i, ("あ").repeat((600).max(0) as usize)))
             .collect::<Vec<_>>();
-        let mut lines = (ai_context.collect_history(self._ctx(messages), 50)).await;
+        let mut lines =
+            (crate::core::general::ai::ai_context::collect_history(self._ctx(messages), 50)).await;
         __xlate_assert_cmp(
             __XlatePyVal::Int(((lines).len() as i64) as i128),
             __XlatePyVal::Int((50) as i128),
@@ -2956,8 +3043,8 @@ impl CollectHistoryTest {
         __xlate_assert_cmp(
             __XlatePyVal::Int(
                 (lines
-                    .into_iter()
-                    .map(|line| ((line).len() as i64))
+                    .iter()
+                    .map(|line| ((line).chars().count() as i64))
                     .sum::<i64>()) as i128,
             ),
             __XlatePyVal::Int((crate::core::general::ai::ai_context::MAX_HISTORY_CHARS) as i128),

@@ -2,51 +2,15 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 591,
- "full": 532,
- "partial": 34,
+ "total": 604,
+ "full": 554,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tools/pr_overwrite_guard.py:64:16",
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:105:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `info_by_sha` has an unsupported type annotation"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:113:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:115:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:118:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:120:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:122:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:123:35",
@@ -115,12 +79,6 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:197:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:200:15",
    "node": "MethodCall",
    "rule": null,
@@ -137,24 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:243:40",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:245:30",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:246:51",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [
@@ -250,6 +190,12 @@
   },
   {
    "src": "tools/pr_overwrite_guard.py:102:46",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:105:35",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

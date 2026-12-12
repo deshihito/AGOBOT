@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 17,
- "full": 7,
+ "full": 8,
  "partial": 2,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/support/server_assist/cog.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): has_manage_permission"
   },
   {
    "src": "core/support/server_assist/cog.py:20:0",

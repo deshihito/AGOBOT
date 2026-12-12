@@ -11,6 +11,18 @@
 //! 氏名はメンションではなくプレーンテキスト（core/general/user_names.py の
 //! 方針）。描画は純関数で、render_cached の LRU で再描画を抑える。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -218,7 +230,18 @@ impl PersonCard {
 
 // UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:77:0)
 
-// UNIMPLEMENTED: function `render_person_card_png` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:92:0)
+pub fn render_person_card_png(card: PersonCard, avatars: Option<Value>) -> Vec<u8> {
+    avatars = {
+        let __v = (avatars).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut key = ("person_analysis", _version_of(card, avatars));
+    render_cached(key, || _draw_card(card, avatars))
+}
 
 // UNIMPLEMENTED: function `_draw_card` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:100:0)
 

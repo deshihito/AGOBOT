@@ -2,9 +2,9 @@
  "source": "core/general/wallet/cog.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 32,
- "partial": 13,
+ "total": 84,
+ "full": 57,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/wallet/cog.py:1:0",
@@ -55,10 +55,16 @@
    "reason": "function `compute_asset_ranking` has unannotated parameter(s): balances, token_balances"
   },
   {
-   "src": "core/general/wallet/cog.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function coin_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/wallet/cog.py:86:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/wallet/cog.py:86:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
   },
   {
    "src": "core/general/wallet/cog.py:89:0",

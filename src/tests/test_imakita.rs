@@ -712,6 +712,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2103,12 +2162,17 @@ impl ImakitaSummaryTest {
         let mut newest = FakeMessage::new(2, "新しい話題", "alice".to_string(), false);
         let mut oldest = FakeMessage::new(1, "最初の話題", "bob".to_string(), false);
         let mut bot_message = FakeMessage::new(4, "bot output", "bot".to_string(), true);
-        let mut channel = FakeChannel::new(serde_json::json!(vec![
-            trigger,
-            newest,
-            oldest,
-            bot_message
-        ]));
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(trigger)).unwrap(),
+                    serde_json::to_value(&(newest)).unwrap(),
+                    serde_json::to_value(&(oldest)).unwrap(),
+                    serde_json::to_value(&(bot_message)).unwrap(),
+                ]),
+            )
+            .unwrap(),
+        );
         trigger.channel = channel;
         let (mut client, mut create) = self.make_client(
             self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。"),
@@ -2116,7 +2180,7 @@ impl ImakitaSummaryTest {
         );
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         (cog.on_message(trigger)).await;
         create.assert_awaited_once();
@@ -2143,14 +2207,22 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_api_error_details_are_not_sent_to_the_channel(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::json!(vec![
-            trigger,
-            FakeMessage::new(1, "最近の会話", "user".to_string(), false)
-        ]));
+        trigger.channel = FakeChannel::new(
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(trigger)).unwrap(),
+                    serde_json::to_value(
+                        &(FakeMessage::new(1, "最近の会話", "user".to_string(), false)),
+                    )
+                    .unwrap(),
+                ]),
+            )
+            .unwrap(),
+        );
         let (mut client, _) = self.make_client((), RuntimeError("HTTP 429 rate limit details"));
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         __xlate_log_capture_begin(Some("cogs.imakita".to_string()), 40i64);
         let __ut_res_0 = __xlate_catch_future(async {
@@ -2173,16 +2245,16 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_groq_404_and_429_use_generic_user_message(&mut self) {
         for (status, error_type) in ((404, NotFoundError), (429, RateLimitError)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, cog, _, client, trigger, response) escape into enclosing scope (tests/test_imakita.py:80:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (client, trigger, error, _, response, cog) escape into enclosing scope (tests/test_imakita.py:80:12)
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
         let mut message = FakeMessage::new(5, "普通のメッセージ", "user".to_string(), false);
-        message.channel = FakeChannel::new(serde_json::json!(vec![]));
+        message.channel = FakeChannel::new(serde_json::to_value(&(vec![])).unwrap());
         let (mut client, mut create) = self.make_client(self.completion("unused"), ());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         (cog.on_message(message)).await;
         create.assert_not_awaited();
@@ -2190,10 +2262,10 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_missing_api_key_uses_generic_message(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::json!(vec![]));
+        trigger.channel = FakeChannel::new(serde_json::to_value(&(vec![])).unwrap());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         cog.client = ();
         (cog.on_message(trigger)).await;
@@ -2201,15 +2273,26 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_english_server_does_not_run_japanese_summary(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::json!(vec![
-            trigger,
-            FakeMessage::new(1, "recent English chat", "user".to_string(), false)
-        ]));
-        trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(99))]);
+        trigger.channel = FakeChannel::new(
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(trigger)).unwrap(),
+                    serde_json::to_value(
+                        &(FakeMessage::new(1, "recent English chat", "user".to_string(), false)),
+                    )
+                    .unwrap(),
+                ]),
+            )
+            .unwrap(),
+        );
+        trigger.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(99)).unwrap(),
+        )]);
         let (mut client, mut create) = self.make_client(self.completion("should not be used"), ());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_imakita.py:125:8)
         create.assert_not_awaited();
@@ -2217,15 +2300,26 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_bot_fixer_blocked_guild_does_not_summarize(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::json!(vec![
-            trigger,
-            FakeMessage::new(1, "最近の会話", "user".to_string(), false)
-        ]));
-        trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(99))]);
+        trigger.channel = FakeChannel::new(
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(trigger)).unwrap(),
+                    serde_json::to_value(
+                        &(FakeMessage::new(1, "最近の会話", "user".to_string(), false)),
+                    )
+                    .unwrap(),
+                ]),
+            )
+            .unwrap(),
+        );
+        trigger.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(99)).unwrap(),
+        )]);
         let (mut client, mut create) = self.make_client(self.completion("要約"), ());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_imakita.py:138:8)
         guard.assert_awaited_once();

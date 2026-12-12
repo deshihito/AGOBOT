@@ -176,7 +176,10 @@ pub const DAMPING: f64 = 0.85;
 pub const BETWEENNESS_MAX_NODES: i64 = 2000;
 
 pub fn nodes_of(edges: HashMap<i64, HashMap<i64, i64>>) -> HashSet<i64> {
-    let mut nodes: HashSet<i64> = edges
+    let mut nodes: HashSet<i64> = (edges)
+        .keys()
+        .cloned()
+        .collect::<Vec<_>>()
         .into_iter()
         .copied()
         .collect::<std::collections::HashSet<_>>();
@@ -190,7 +193,7 @@ pub fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
     edges
         .get(&user_id)
         .cloned()
-        .unwrap_or(serde_json::json!({}))
+        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
         .values()
         .cloned()
         .collect::<Vec<_>>()
@@ -235,7 +238,7 @@ pub fn pagerank(
                 edges
                     .get(&*u)
                     .cloned()
-                    .unwrap_or(serde_json::json!({}))
+                    .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                     .values()
                     .cloned()
                     .collect::<Vec<_>>()
@@ -268,14 +271,9 @@ pub fn pagerank(
             .sum::<i64>();
         let mut new = nodes
             .iter()
-            .map(|v| {
-                (
-                    *v,
-                    base + __truediv(damping * (dangling as f64), (n as f64)),
-                )
-            })
+            .map(|v| (*v, base + __truediv(damping * dangling, (n as f64))))
             .collect::<std::collections::HashMap<_, _>>();
-        for u in nodes.iter().cloned() {
+        for u in nodes {
             let mut weight = out_weight
                 .get(&u)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
@@ -294,12 +292,12 @@ pub fn pagerank(
             for (v, w) in edges
                 .get(&u)
                 .cloned()
-                .unwrap_or(serde_json::json!({}))
+                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                 .iter()
             {
                 new.get(&v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                    .clone() += share * w;
+                    .clone() += share * (w as f64);
             }
         }
         let mut delta = nodes
@@ -316,7 +314,7 @@ pub fn pagerank(
             })
             .sum::<i64>();
         rank = new;
-        if (delta as f64) < tol {
+        if delta < tol {
             break;
         }
     }
@@ -338,7 +336,7 @@ pub fn betweenness(
                 let mut __v = edges
                     .get(&*u)
                     .cloned()
-                    .unwrap_or(serde_json::json!({}))
+                    .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                     .clone();
                 __v.sort();
                 if false {
@@ -359,10 +357,7 @@ pub fn betweenness(
             __v.reverse();
         }
         __v
-    }
-    .iter()
-    .cloned()
-    {
+    } {
         let mut stack: Vec<i64> = vec![];
         let mut predecessors: HashMap<i64, Vec<i64>> = nodes
             .iter()
@@ -374,24 +369,50 @@ pub fn betweenness(
             .cloned()
             .map(|__k| (__k.clone(), (0).clone()))
             .collect::<std::collections::HashMap<i64, i64>>();
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:83:8)
+        sigma.insert(s, 1);
         let mut dist = nodes
             .iter()
             .cloned()
             .map(|__k| (__k.clone(), (-1).clone()))
             .collect::<std::collections::HashMap<i64, i64>>();
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:85:8)
+        dist.insert(s, 0);
         let mut queue = deque(vec![s]);
         while queue {
             let mut v = queue.popleft();
             stack.push(v);
-            for w in adjacency.get(&v).cloned().unwrap_or(()).into_iter() {
-                if dist[w] < 0 {
+            for w in adjacency.get(&v).cloned().unwrap_or(()) {
+                if dist
+                    .get(&w)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                    .clone()
+                    < 0
+                {
                     queue.push(w);
-                    // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:93:20)
+                    dist.insert(
+                        w,
+                        dist.get(&v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                            .clone()
+                            + 1,
+                    );
                 }
-                if dist[w] == dist[v] + 1 {
-                    sigma[w] += sigma[v];
+                if dist
+                    .get(&w)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                    .clone()
+                    == dist
+                        .get(&v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                        .clone()
+                        + 1
+                {
+                    sigma
+                        .get(&w)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                        .clone() += sigma
+                        .get(&v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                        .clone();
                     predecessors
                         .get(&w)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
@@ -412,15 +433,32 @@ pub fn betweenness(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                 .clone()
             {
-                delta[v as usize] +=
-                    __truediv((sigma[v as usize] as f64), (sigma[w as usize] as f64))
-                        * (1.0 + delta[w as usize]);
+                delta
+                    .get(&v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                    .clone() += __truediv(
+                    (sigma
+                        .get(&v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                        .clone() as f64),
+                    (sigma
+                        .get(&w)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                        .clone() as f64),
+                ) * (1.0
+                    + delta
+                        .get(&w)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                        .clone());
             }
             if w != s {
                 centrality
                     .get(&w)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                    .clone() += delta[w as usize];
+                    .clone() += delta
+                    .get(&w)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                    .clone();
             }
         }
     }
@@ -448,7 +486,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
             .entry(src)
             .or_insert(std::collections::HashSet::new())
             .clone();
-        for dst in outs {
+        for dst in (outs).keys().cloned().collect::<Vec<_>>().into_iter() {
             undirected
                 .entry(dst)
                 .or_insert(std::collections::HashSet::new())
@@ -478,9 +516,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
             __v.reverse();
         }
         __v
-    }
-    .into_iter()
-    {
+    } {
         if seen.contains(&start) {
             continue;
         }
@@ -489,8 +525,8 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
         {
             seen.insert(start);
         };
-        while stack {
-            let mut current = stack.pop();
+        while !(stack).is_empty() {
+            let mut current = stack.pop().unwrap();
             {
                 group.insert(current);
             };
@@ -551,7 +587,7 @@ pub fn top_partners(
     for (other, sent) in edges
         .get(&user_id)
         .cloned()
-        .unwrap_or(serde_json::json!({}))
+        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
         .iter()
     {
         if other != user_id {
@@ -562,8 +598,8 @@ pub fn top_partners(
         if other == user_id {
             continue;
         }
-        let mut received = outs.get(user_id, 0);
-        if received {
+        let mut received = outs.get(&user_id).cloned().unwrap_or(0);
+        if (received != 0) {
             partners.entry(other).or_insert(vec![0, 0]).clone()[1 as usize] = received;
         }
     }

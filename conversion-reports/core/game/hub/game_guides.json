@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1372,
- "full": 1359,
- "partial": 7,
+ "full": 1358,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/hub/game_guides.py:1814:16",
@@ -51,6 +51,24 @@
    "reason": "module-level data `GAME_GUIDES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/hub/game_guides.py:1790:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PREVIEW_GAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/game_guides.py:1790:16",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/hub/game_guides.py:1790:26",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/game/hub/game_guides.py:1812:11",
    "node": "SetLit",
    "rule": "py-set",
@@ -73,18 +91,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_guides.py:1790:16",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/hub/game_guides.py:1790:26",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

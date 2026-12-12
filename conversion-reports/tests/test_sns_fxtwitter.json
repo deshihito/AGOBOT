@@ -2,9 +2,9 @@
  "source": "tests/test_sns_fxtwitter.py",
  "from": "python",
  "to": "rust",
- "total": 951,
- "full": 856,
- "partial": 34,
+ "total": 981,
+ "full": 891,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_sns_fxtwitter.py:13:0",
@@ -253,12 +253,6 @@
    "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sns_fxtwitter.py:276:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_sns_fxtwitter.py:282:15",
    "node": "Call",
    "rule": null,
@@ -271,22 +265,10 @@
    "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sns_fxtwitter.py:288:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_sns_fxtwitter.py:292:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:293:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:301:20",
@@ -350,12 +332,6 @@
   },
   {
    "src": "tests/test_sns_fxtwitter.py:356:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:367:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -447,6 +423,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_sns_fxtwitter.py:367:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_sns_fxtwitter.py:387:14",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -507,12 +489,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_sns_fxtwitter.py:100:63",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_sns_fxtwitter.py:99:24",
    "node": "DictLit",
    "rule": "py-dict",
@@ -550,12 +526,6 @@
   },
   {
    "src": "tests/test_sns_fxtwitter.py:127:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:131:14",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

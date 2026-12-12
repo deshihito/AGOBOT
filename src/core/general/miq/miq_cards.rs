@@ -197,9 +197,10 @@ pub use crate::core::general::common::*;
 
 pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
+pub use crate::core::general::miq::miq::_miq_fallback_fonts;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
 
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
 // UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
@@ -333,8 +334,8 @@ pub fn render_miq_card_png(
     let mut gdraw = ImageDraw.Draw(grad);
     for gx in 0..cw {
         let mut t = __truediv((gx as f64), (std::cmp::max(1, cw - 1) as f64));
-        let mut pos = t * (((gstops).chars().count() as i64) - 1);
-        let mut i0 = std::cmp::min(((gstops).chars().count() as i64) - 2, (pos as i64));
+        let mut pos = t * (((gstops).len() as i64) - 1 as f64);
+        let mut i0 = std::cmp::min(((gstops).len() as i64) - 2, (pos as i64));
         gdraw.line(vec![(gx, 0), (gx, ch)]);
     }
     let mut cmask = Image.new("L", (cw, ch), 0);
@@ -835,7 +836,7 @@ pub fn render_miq_pastel_png(
     let mut stops = vec![(253, 216, 233), (216, 206, 245), (188, 226, 250)];
     for gx in 0..W {
         let mut t = __truediv((gx as f64), (std::cmp::max(1, W - 1) as f64));
-        if (t as f64) < 0.5 {
+        if t < 0.5 {
             let mut c = _miq_mix(
                 __xlate_index(&stops, 0 as i64),
                 __xlate_index(&stops, 1 as i64),
@@ -845,7 +846,7 @@ pub fn render_miq_pastel_png(
             let mut c = _miq_mix(
                 __xlate_index(&stops, 1 as i64),
                 __xlate_index(&stops, 2 as i64),
-                ((t as f64) - 0.5) * 2,
+                (t - 0.5) * 2,
             );
         }
         bd.line(vec![(gx, 0), (gx, H)]);
@@ -1158,7 +1159,10 @@ pub fn render_miq_note_png(
         d.line(vec![(0, yy), (W, yy)]);
     }
     d.line(vec![(104, 0), (104, H)]);
-    for hy in (180, 480).into_iter() {
+    for hy in {
+        let __t = ((180, 480));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
         d.ellipse(vec![40 - 14, hy - 14, 40 + 14, hy + 14]);
     }
     let mut hand = {

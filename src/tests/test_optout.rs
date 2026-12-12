@@ -731,6 +731,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1989,7 +2048,7 @@ impl FakeStore {
             data: serde_json::Value::Null,
             deleted: Vec::new(),
         };
-        __this.data = serde_json::json!({});
+        __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         __this.deleted = vec![];
         __this
     }
@@ -2127,19 +2186,18 @@ impl StoreTest {
         (optout.set_optout(42, "imakita", false, store)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                store
-                    .deleted
+                (store.deleted)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str("42".to_string())]),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("42").to_string())]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("42".to_string()),
-            __xlate_py_from_json(&store.data),
+            __XlatePyVal::Str(("42").to_string()),
+            __xlate_py_from_json(&(store.data)),
             self.__base.long_message,
             None,
         );
@@ -2263,34 +2321,34 @@ impl PanelTest {
     }
     pub async fn test_toggle_commentgacha_writes_store(&mut self) {
         let mut view = self.make_view();
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(PanelTest::USER_ID))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(PanelTest::USER_ID)).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_optout.py:95:8)
         setter.assert_awaited_once_with(PanelTest::USER_ID, "commentgacha", true);
     }
     pub async fn test_toggle_miq_writes_existing_prefs(&mut self) {
         let mut view = self.make_view();
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(PanelTest::USER_ID))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
-        let mut saved = serde_json::json!({});
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(PanelTest::USER_ID)).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut saved = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_save` has unannotated parameter(s): user_id, prefs (tests/test_optout.py:108:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_optout.py:112:8)
         __xlate_assert_true(
             __xlate_py_from_json(
-                &saved
+                &((saved)
                     .get("refuse")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refuse")))
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &saved
+                &((saved)
                     .get("theme")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "theme")))
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("bw".to_string()),
+            __XlatePyVal::Str(("bw").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2386,19 +2444,31 @@ impl CommentGachaEnforcementTest {
         __errs
     }
     pub fn test_opted_out_author_is_not_eligible(&mut self) {
-        // UNIMPLEMENTED: project import `core.general.commentgacha.cog` has unresolved symbol(s): _eligible (tests/test_optout.py:137:8)
+        use crate::core::general::commentgacha::cog::_eligible;
         let mut message = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(5)),
-            ("content".to_string(), serde_json::json!("昔の発言")),
-            ("webhook_id".to_string(), serde_json::json!(())),
-            ("type".to_string(), serde_json::json!(())),
-            ("attachments".to_string(), serde_json::json!(vec![])),
+            ("id".to_string(), serde_json::to_value(&(5)).unwrap()),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("昔の発言")).unwrap(),
+            ),
+            (
+                "webhook_id".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            ("type".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "attachments".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::json!(42)),
-                    ("bot".to_string(), serde_json::json!(false))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(42)).unwrap()),
+                        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                    ])),
+                )
+                .unwrap(),
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_optout.py:143:8)
@@ -2488,17 +2558,23 @@ impl ImakitaEnforcementTest {
         let mut create = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut client = __XlateNamespace::new(vec![(
             "chat".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "completions".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "create".to_string(),
-                    serde_json::json!(create)
-                )]))
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "completions".to_string(),
+                    serde_json::to_value(
+                        &(__XlateNamespace::new(vec![(
+                            "create".to_string(),
+                            serde_json::to_value(&(create)).unwrap(),
+                        )])),
+                    )
+                    .unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
-            serde_json::json!("!"),
+            serde_json::to_value(&("!")).unwrap(),
         )]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_optout.py:183:8)
         let mut prompt = create.await_args.kwargs["messages"][1 as usize]["content"];

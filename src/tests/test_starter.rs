@@ -1190,6 +1190,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2606,20 +2665,34 @@ impl ClaimTest {
     pub fn test_claim_grants_once(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
-        let mut wallet = _Wallet::new(serde_json::json!({}));
+        let mut wallet = _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect()));
         let (mut cog, mut items_cog) = self._cog(tmp, wallet);
         let mut message = __xlate_block_on(cog.claim_starter(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int(
+                (crate::core::general::wallet::cog::NEW_USER_BALANCE
+                    + crate::core::general::money_panel::starter::STARTER_COINS)
+                    as i128,
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         message = __xlate_block_on(cog.claim_starter(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int(
+                (crate::core::general::wallet::cog::NEW_USER_BALANCE
+                    + crate::core::general::money_panel::starter::STARTER_COINS)
+                    as i128,
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((items_cog.store.added).len() as i64) as i128),
@@ -2632,7 +2705,11 @@ impl ClaimTest {
     pub fn test_collect_status_reports_claimed(&mut self) {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
-        let mut wallet = _Wallet::new(serde_json::json!({ "1": 10 }));
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(10)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let (mut cog, mut _items) = self._cog(tmp, wallet);
         let mut status = __xlate_block_on(cog.collect_status(1));
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -2689,12 +2766,12 @@ impl PanelTest {
             .map(|c| getattr(c, "label", ()))
             .collect::<Vec<_>>();
         __xlate_assert_not_in(
-            __XlatePyVal::Str("スターターを受け取る".to_string()),
+            __XlatePyVal::Str(("スターターを受け取る").to_string()),
             __XlatePyVal::List(
-                labels
+                (labels)
                     .iter()
                     .map(|__pyv_5| {
-                        let _ = __pyv_5;
+                        let _ = (__pyv_5);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -2710,12 +2787,12 @@ impl PanelTest {
             .map(|c| getattr(c, "label", ()))
             .collect::<Vec<_>>();
         __xlate_assert_in(
-            __XlatePyVal::Str("スターターを受け取る".to_string()),
+            __XlatePyVal::Str(("スターターを受け取る").to_string()),
             __XlatePyVal::List(
-                labels
+                (labels)
                     .iter()
                     .map(|__pyv_7| {
-                        let _ = __pyv_7;
+                        let _ = (__pyv_7);
                         __XlatePyVal::Null
                     })
                     .collect(),

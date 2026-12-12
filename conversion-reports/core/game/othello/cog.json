@@ -2,9 +2,9 @@
  "source": "core/game/othello/cog.py",
  "from": "python",
  "to": "rust",
- "total": 123,
- "full": 86,
- "partial": 10,
+ "total": 117,
+ "full": 82,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:7:0",
@@ -121,16 +121,10 @@
    "reason": "function `render` has unannotated parameter(s): board"
   },
   {
-   "src": "core/game/othello/cog.py:215:19",
-   "node": "GeneratorExp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/othello/cog.py:215:77",
-   "node": "GeneratorExp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "src": "core/game/othello/cog.py:214:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `score` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/othello/cog.py:220:11",
@@ -217,12 +211,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_user` inferred as `Value`"
-  },
-  {
-   "src": "core/game/othello/cog.py:214:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `score` inferred as `(i64, i64)`"
   },
   {
    "src": "core/game/othello/cog.py:28:14",

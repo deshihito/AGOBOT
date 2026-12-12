@@ -1,5 +1,7 @@
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -290,8 +292,36 @@ impl CustomSituationStore {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/zeta/store.py:78:8)
         unreachable!();
     }
-    // UNIMPLEMENTED: function list: return type annotation has no Rust equivalent in v1 (core/game/zeta/store.py:86:4)
-    // UNIMPLEMENTED: function get: return type annotation has no Rust equivalent in v1 (core/game/zeta/store.py:90:4)
+    pub fn list(&self, user_id: i64) -> Vec<Value> {
+        let mut entries = self._root().get(format!("{}", user_id), vec![]);
+        entries
+            .into_iter()
+            .filter(|e| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && e.get("id")
+            })
+            .map(|e| e)
+            .collect::<Vec<_>>()
+    }
+    pub fn get(&self, user_id: i64, entry_id: String) -> Option<Value> {
+        Some(
+            self.list(user_id)
+                .iter()
+                .cloned()
+                .filter(|e| {
+                    (e).get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()
+                        .as_str()
+                        == Some(entry_id.as_str())
+                })
+                .map(|e| e)
+                .iter()
+                .cloned()
+                .next()
+                .unwrap_or(()),
+        )
+    }
     // UNIMPLEMENTED: function `to_persona` has unannotated parameter(s): entry (core/game/zeta/store.py:93:4)
     // UNIMPLEMENTED: function `_mutate` has unannotated parameter(s): fn (core/game/zeta/store.py:102:4)
     // UNIMPLEMENTED: function `add` has unannotated parameter(s): fields (core/game/zeta/store.py:117:4)

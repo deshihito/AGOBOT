@@ -2,8 +2,8 @@
  "source": "tests/test_clan.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 240,
+ "total": 334,
+ "full": 262,
  "partial": 26,
  "unsupported": [
   {
@@ -217,12 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_clan.py:120:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_clan.py:123:34",
    "node": "MethodCall",
    "rule": null,
@@ -230,12 +224,6 @@
   },
   {
    "src": "tests/test_clan.py:124:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:125:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -272,12 +260,6 @@
   },
   {
    "src": "tests/test_clan.py:142:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:143:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

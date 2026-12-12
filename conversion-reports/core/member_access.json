@@ -2,8 +2,8 @@
  "source": "core/member_access.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 9,
+ "total": 27,
+ "full": 21,
  "partial": 2,
  "unsupported": [
   {
@@ -19,22 +19,16 @@
    "reason": "function build_intents: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/member_access.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function bot_client_kwargs: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/member_access.py:57:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `list_all_members` has unannotated parameter(s): guild"
+   "reason": "function list_all_members: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/member_access.py:79:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_or_fetch_member` has unannotated parameter(s): guild"
+   "reason": "return type of `get_or_fetch_member` cannot be determined uniquely from its return statements"
   }
  ],
  "partial_notes": [

@@ -1811,6 +1811,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3153,13 +3212,14 @@ impl ItemsPreparePngTest {
         let mut view = ItemsView(
             __XlateNamespace::new(vec![(
                 "store".to_string(),
-                serde_json::json!(__XlateObject::new()),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
             )]),
             42,
         );
-        let mut recorder = _ThreadRecorder::new(serde_json::json!(vec![
-            102u8, 97u8, 107u8, 101u8, 45u8, 112u8, 110u8, 103u8
-        ]));
+        let mut recorder = _ThreadRecorder::new(
+            serde_json::to_value(&(vec![102u8, 97u8, 107u8, 101u8, 45u8, 112u8, 110u8, 103u8]))
+                .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:44:8)
         recorder.assert_called_once_off_main(self);
         todo!(
@@ -3242,12 +3302,20 @@ impl GardenLoadAsyncTest {
         let tmp = __td_0.name();
         let mut store = garden_core.GardenStore(std::path::PathBuf::from(tmp).join("garden.json"));
         let mut view = GardenView(
-            __XlateNamespace::new(vec![("store".to_string(), serde_json::json!(store))]),
+            __XlateNamespace::new(vec![(
+                "store".to_string(),
+                serde_json::to_value(&(store)).unwrap(),
+            )]),
             42,
         );
-        let mut recorder = _ThreadRecorder::new(serde_json::json!(vec![
-            103u8, 97u8, 114u8, 100u8, 101u8, 110u8, 45u8, 112u8, 110u8, 103u8
-        ]));
+        let mut recorder = _ThreadRecorder::new(
+            serde_json::to_value(
+                &(vec![
+                    103u8, 97u8, 114u8, 100u8, 101u8, 110u8, 45u8, 112u8, 110u8, 103u8,
+                ]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:64:12)
         recorder.assert_called_once_off_main(self);
         todo!(
@@ -3323,10 +3391,10 @@ impl MinesweeperRefreshTest {
     }
     pub async fn test_refresh_renders_board_off_loop(&mut self) {
         // UNIMPLEMENTED: project import `core.game.minesweeper.cog` has unresolved symbol(s): BoardPanel (tests/test_tothread_renders.py:73:8)
-        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_tothread_renders.py:74:8)
-        let mut board = MinesweeperBoard("easy");
-        let mut panel = BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]), board);
-        let mut recorder = _ThreadRecorder::new(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
+        let mut board = MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(42));
+        let mut panel = BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]), board);
+        let mut recorder = _ThreadRecorder::new(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:79:8)
         recorder.assert_called_once_off_main(self);
         edit.assert_awaited_once();
@@ -3403,9 +3471,14 @@ impl Story54ThreadTest {
         use crate::core::general::story54::Story54Mixin;
         let mut interaction = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         interaction.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut recorder = _ThreadRecorder::new(serde_json::json!(vec![
-            115u8, 116u8, 111u8, 114u8, 121u8, 53u8, 52u8, 45u8, 112u8, 110u8, 103u8
-        ]));
+        let mut recorder = _ThreadRecorder::new(
+            serde_json::to_value(
+                &(vec![
+                    115u8, 116u8, 111u8, 114u8, 121u8, 53u8, 52u8, 45u8, 112u8, 110u8, 103u8,
+                ]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:96:8)
         recorder.assert_called_once_off_main(self);
         interaction.response.send_message.assert_awaited_once();
@@ -3484,23 +3557,56 @@ impl BlackjackPrepareTest {
     }
     pub async fn test_prepare_files_renders_board_off_loop_and_caches(&mut self) {
         // UNIMPLEMENTED: project import `core.game.gambling.cog` has unresolved symbol(s): BlackjackView (tests/test_tothread_renders.py:106:8)
-        let mut session = serde_json::json!({ "kind": "blackjack", "player": vec!["A♠".to_string(), "K♥".to_string()], "dealer": vec!["Q♦".to_string(), "5♣".to_string()], "bet": 100 });
+        let mut session = serde_json::Value::Object(
+            vec![
+                (
+                    ("kind").to_string(),
+                    serde_json::to_value(&("blackjack")).unwrap(),
+                ),
+                (
+                    ("player").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&("A♠")).unwrap(),
+                            serde_json::to_value(&("K♥")).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("dealer").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&("Q♦")).unwrap(),
+                            serde_json::to_value(&("5♣")).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (("bet").to_string(), serde_json::to_value(&(100)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut store = __XlateNamespace::new(vec![(
             "session".to_string(),
-            serde_json::json!(|_key| session),
+            serde_json::to_value(&(|_key| session)).unwrap(),
         )]);
         let mut cog = __XlateNamespace::new(vec![
-            ("store".to_string(), serde_json::json!(store)),
-            ("bot".to_string(), serde_json::json!(())),
+            ("store".to_string(), serde_json::to_value(&(store)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
             (
                 "blackjack_final_state".to_string(),
-                serde_json::json!(|_uid| ()),
+                serde_json::to_value(&(|_uid| ())).unwrap(),
             ),
         ]);
         let mut view = BlackjackView(cog, 1);
-        let mut recorder = _ThreadRecorder::new(serde_json::json!(vec![
-            98u8, 111u8, 97u8, 114u8, 100u8, 45u8, 112u8, 110u8, 103u8
-        ]));
+        let mut recorder = _ThreadRecorder::new(
+            serde_json::to_value(
+                &(vec![98u8, 111u8, 97u8, 114u8, 100u8, 45u8, 112u8, 110u8, 103u8]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:120:8)
         recorder.assert_called_once_off_main(self);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");

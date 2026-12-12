@@ -23,6 +23,31 @@
 //! - 返す手は必ず ``legal_actions`` のどれか（一覧が空のときだけ None）。
 //! - d1 の URL は環境変数 ``D1_ENDPOINT`` で変えられる（既定は http://127.0.0.1:8082/v1/systemone）。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -117,6 +142,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -869,12 +908,15 @@ pub fn d1_endpoint() -> String {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct AutoplayResult {
+    pub action: Value,
     pub source: String,
     pub notice: String,
 }
 impl std::fmt::Display for AutoplayResult {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "AutoplayResult(")?;
+        write!(__f, "action={:?}", self.action)?;
+        write!(__f, ", ")?;
         write!(
             __f,
             "source='{}'",
@@ -890,27 +932,244 @@ impl std::fmt::Display for AutoplayResult {
     }
 }
 impl AutoplayResult {
-    pub fn new(source: String, notice: String) -> Self {
-        Self { source, notice }
+    pub fn new(action: &Value, source: String, notice: String) -> Self {
+        Self {
+            action,
+            source,
+            notice,
+        }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/game/hub/autoplay.py:55:4)
 }
 
-// UNIMPLEMENTED: function `_label` has unannotated parameter(s): action (core/game/hub/autoplay.py:60:0)
+pub fn _label(action: &Value) -> String {
+    if (action.is_string()) {
+        action
+    } else {
+        serde_json::to_string(&action).unwrap()
+    }
+}
 
-// UNIMPLEMENTED: function `_build_payload` has unannotated parameter(s): state, legal_actions (core/game/hub/autoplay.py:64:0)
+// UNIMPLEMENTED: function `_build_payload` has unannotated parameter(s): state (core/game/hub/autoplay.py:64:0)
 
-// UNIMPLEMENTED: function `_extract_answer` has unannotated parameter(s): data (core/game/hub/autoplay.py:75:0)
+pub fn _extract_answer(data: &Value) -> Value {
+    if (data.is_object()) {
+        for key in {
+            let __t = ((
+                "answers", "results", "answer", "result", "output", "outputs",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
+            .into_iter()
+        } {
+            if data.get(&key).is_some() {
+                return _extract_answer(
+                    &(data)
+                        .get(key.as_str())
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                        .clone(),
+                );
+            }
+        }
+        if data.get(QUESTION_KEY).is_some() {
+            return _extract_answer(
+                &(data)
+                    .get(QUESTION_KEY)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", QUESTION_KEY)))
+                    .clone(),
+            );
+        }
+        for key in {
+            let __t = (("value", "choice", "text", "content"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
+            if data.get(&key).is_some() {
+                return _extract_answer(
+                    &(data)
+                        .get(key.as_str())
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                        .clone(),
+                );
+            }
+        }
+        if __len(&data) == 1 {
+            return _extract_answer(
+                iter(data.as_object().unwrap().values())
+                    .into_iter()
+                    .next()
+                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
+            );
+        }
+        return ();
+    }
+    if (data.is_array()) {
+        return if __truthy(&data) {
+            _extract_answer(
+                &(data)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+            )
+        } else {
+            ()
+        };
+    }
+    data.clone()
+}
 
-// UNIMPLEMENTED: function `_match` has unannotated parameter(s): answer, legal_actions (core/game/hub/autoplay.py:94:0)
+pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
+    if answer.is_none() || (answer.is_boolean()) {
+        return (false, ());
+    }
+    let mut labels = legal_actions
+        .iter()
+        .map(|a| _label(&*a))
+        .collect::<Vec<_>>();
+    if (answer.is_i64() || answer.is_u64()) {
+        return if {
+            let __cmp_0 = answer;
+            (0 <= __cmp_0) && (__cmp_0 < ((legal_actions).len() as i64))
+        } {
+            (true, __xlate_index(&legal_actions, answer as i64))
+        } else {
+            (false, ())
+        };
+    }
+    let mut text = {
+        let __chars = "\"「」'` ";
+        __str_of(&answer)
+            .trim()
+            .to_string()
+            .trim_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    }
+    .trim()
+    .to_string();
+    if labels.contains(&text) {
+        return (
+            true,
+            __xlate_index(&legal_actions, {
+                let __v = text;
+                match labels.iter().position(|__x| __x == &__v) {
+                    Some(__p) => __p as i64,
+                    None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                }
+            } as i64),
+        );
+    }
+    if (!text.is_empty() && text.chars().all(|__c| __c.is_numeric())) && {
+        let __cmp_1 = __xlate_parse_int(&text);
+        (0 <= __cmp_1) && (__cmp_1 < ((legal_actions).len() as i64))
+    } {
+        return (
+            true,
+            __xlate_index(&legal_actions, __xlate_parse_int(&text) as i64),
+        );
+    }
+    let mut head = __xlate_index(
+        &{
+            let __m = 1;
+            if __m < 0 {
+                text.split(&":")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            } else {
+                text.splitn((__m + 1) as usize, &":")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            }
+        },
+        0 as i64,
+    )
+    .trim()
+    .to_string();
+    if text.contains(":") && (!head.is_empty() && head.chars().all(|__c| __c.is_numeric())) && {
+        let __cmp_2 = __xlate_parse_int(&head);
+        (0 <= __cmp_2) && (__cmp_2 < ((legal_actions).len() as i64))
+    } {
+        return (
+            true,
+            __xlate_index(&legal_actions, __xlate_parse_int(&head) as i64),
+        );
+    }
+    (false, ())
+}
 
 // UNIMPLEMENTED: function `_ask_d1` has unannotated parameter(s): payload (core/game/hub/autoplay.py:113:0)
 
-// UNIMPLEMENTED: function `_fallback` has unannotated parameter(s): legal_actions, fallback (core/game/hub/autoplay.py:122:0)
+pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
+    if callable(fallback) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_4: Option<Value> = None;
+            let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_3 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    let mut choice = fallback(legal_actions.iter().cloned().collect::<Vec<_>>());
+                    if legal_actions.contains(&choice) {
+                        return Some(choice);
+                    }
+                    None
+                }));
+            match __try_res_3 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_4 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "autoplay の fallback でエラー（ランダムで選びます）"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_6 {
+                                Ok(__hr) => {
+                                    __try_ret_4 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_5 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_5 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_5 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_5 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_4 {
+                return __v;
+            }
+        }
+    } else if fallback.is_some() && legal_actions.contains(&fallback) {
+        return fallback.clone();
+    }
+    __xlate_with_global_random(|__r| __r.choice(&legal_actions.iter().cloned().collect::<Vec<_>>()))
+}
 
-// UNIMPLEMENTED: function `choose_action_detailed` has unannotated parameter(s): game, state, legal_actions, fallback (core/game/hub/autoplay.py:135:0)
+// UNIMPLEMENTED: function `choose_action_detailed` has unannotated parameter(s): state (core/game/hub/autoplay.py:135:0)
 
-// UNIMPLEMENTED: function `choose_action` has unannotated parameter(s): game, state, legal_actions, fallback (core/game/hub/autoplay.py:161:0)
+// UNIMPLEMENTED: function `choose_action` has unannotated parameter(s): state (core/game/hub/autoplay.py:161:0)
 
 pub fn idle_notice(player_name: String, action_text: String) -> String {
     format!(
@@ -919,6 +1178,6 @@ pub fn idle_notice(player_name: String, action_text: String) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `take_idle_turn` has unannotated parameter(s): channel, state, legal_actions, describe, fallback, game (core/game/hub/autoplay.py:175:0)
+// UNIMPLEMENTED: function `take_idle_turn` has unannotated parameter(s): state, describe (core/game/hub/autoplay.py:175:0)
 
 fn main() {}

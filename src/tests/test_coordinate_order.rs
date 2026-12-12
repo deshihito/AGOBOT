@@ -1310,6 +1310,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2596,34 +2655,34 @@ impl MinesweeperOrderTest {
     }
     pub fn test_x_select_above_y_select(&mut self) {
         // project import `core.game.minesweeper.cog` resolved via crate::
-        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_coordinate_order.py:45:8)
-        let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), MinesweeperBoard("easy"));
+        use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
+        let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(0)));
         let mut placeholders = select_placeholders(panel);
         __xlate_assert_true(
-            __XlatePyVal::Bool(__xlate_index(&placeholders, 0 as i64).starts_with(&"X")),
+            __XlatePyVal::Bool((__xlate_index(&placeholders, 0 as i64).starts_with(&"X"))),
             self.__base.long_message,
             Some(format!("{}", placeholders)),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(__xlate_index(&placeholders, 1 as i64).starts_with(&"Y")),
+            __XlatePyVal::Bool((__xlate_index(&placeholders, 1 as i64).starts_with(&"Y"))),
             self.__base.long_message,
             Some(format!("{}", placeholders)),
         );
         let mut options = select_options(panel);
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                __xlate_index(&options, 0 as i64)
+                (__xlate_index(&options, 0 as i64)
                     .iter()
-                    .all(|label| *label.starts_with(&"X=")),
+                    .all(|label| *label.starts_with(&"X="))),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                __xlate_index(&options, 1 as i64)
+                (__xlate_index(&options, 1 as i64)
                     .iter()
-                    .all(|label| *label.starts_with(&"Y=")),
+                    .all(|label| *label.starts_with(&"Y="))),
             ),
             self.__base.long_message,
             None,
@@ -2632,14 +2691,14 @@ impl MinesweeperOrderTest {
     pub fn test_coord_readout_is_xy(&mut self) {
         use crate::core::game::minesweeper::cog::coord;
         __xlate_assert_eq(
-            __XlatePyVal::Str(coord(2, 4).to_string()),
-            __XlatePyVal::Str("X=C, Y=5".to_string()),
+            __XlatePyVal::Str((coord(2, 4)).to_string()),
+            __XlatePyVal::Str(("X=C, Y=5").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(coord(0, 0).to_string()),
-            __XlatePyVal::Str("X=A, Y=1".to_string()),
+            __XlatePyVal::Str((coord(0, 0)).to_string()),
+            __XlatePyVal::Str(("X=A, Y=1").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2682,23 +2741,23 @@ impl SudokuOrderTest {
     }
     pub fn test_x_then_y_then_number(&mut self) {
         // project import `core.game.sudoku.cog` resolved via crate::
-        // UNIMPLEMENTED: project import `core.game.sudoku.sudoku` has unresolved symbol(s): generate (tests/test_coordinate_order.py:64:8)
-        let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(1), "easy");
+        use crate::core::game::sudoku::sudoku::generate;
+        let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(1), "easy".to_string());
         let mut view = cog.SudokuView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle, solution, "easy");
         let mut placeholders = select_placeholders(view);
         __xlate_assert_true(
-            __XlatePyVal::Bool(__xlate_index(&placeholders, 0 as i64).starts_with(&"X")),
+            __XlatePyVal::Bool((__xlate_index(&placeholders, 0 as i64).starts_with(&"X"))),
             self.__base.long_message,
             Some(format!("{}", placeholders)),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(__xlate_index(&placeholders, 1 as i64).starts_with(&"Y")),
+            __XlatePyVal::Bool((__xlate_index(&placeholders, 1 as i64).starts_with(&"Y"))),
             self.__base.long_message,
             Some(format!("{}", placeholders)),
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("数字".to_string()),
-            __XlatePyVal::Str(__xlate_index(&placeholders, 2 as i64).to_string()),
+            __XlatePyVal::Str(("数字").to_string()),
+            __XlatePyVal::Str((__xlate_index(&placeholders, 2 as i64)).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2746,12 +2805,12 @@ impl NonogramOrderTest {
         let mut view = cog.NonogramView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle);
         let mut placeholders = select_placeholders(view);
         __xlate_assert_true(
-            __XlatePyVal::Bool(__xlate_index(&placeholders, 0 as i64).starts_with(&"X")),
+            __XlatePyVal::Bool((__xlate_index(&placeholders, 0 as i64).starts_with(&"X"))),
             self.__base.long_message,
             Some(format!("{}", placeholders)),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(__xlate_index(&placeholders, 1 as i64).starts_with(&"Y")),
+            __XlatePyVal::Bool((__xlate_index(&placeholders, 1 as i64).starts_with(&"Y"))),
             self.__base.long_message,
             Some(format!("{}", placeholders)),
         );
@@ -2812,20 +2871,20 @@ impl GomokuOrderTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                selects[0 as usize]
+                (selects[0 as usize]
                     .options
                     .into_iter()
-                    .all(|o| (*o).label.startswith("X=")),
+                    .all(|o| (*o).label.startswith("X="))),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                selects[1 as usize]
+                (selects[1 as usize]
                     .options
                     .into_iter()
-                    .all(|o| (*o).label.startswith("Y=")),
+                    .all(|o| (*o).label.startswith("Y="))),
             ),
             self.__base.long_message,
             None,
@@ -2886,10 +2945,10 @@ impl Connect4NotationTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                selects[0 as usize]
+                (selects[0 as usize]
                     .options
                     .into_iter()
-                    .all(|o| (*o).label.startswith("X=")),
+                    .all(|o| (*o).label.startswith("X="))),
             ),
             self.__base.long_message,
             None,
@@ -2981,11 +3040,20 @@ impl ShogiModalOrderTest {
         let mut cog = Shogi(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
         cog._update_board_msg = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut session = __XlateNamespace::new(vec![
-            ("phase".to_string(), serde_json::json!("playing")),
-            ("acted".to_string(), serde_json::json!(false)),
-            ("state".to_string(), serde_json::json!("select_piece")),
-            ("selected".to_string(), serde_json::json!(())),
-            ("game".to_string(), serde_json::json!(StubGame())),
+            (
+                "phase".to_string(),
+                serde_json::to_value(&("playing")).unwrap(),
+            ),
+            ("acted".to_string(), serde_json::to_value(&(false)).unwrap()),
+            (
+                "state".to_string(),
+                serde_json::to_value(&("select_piece")).unwrap(),
+            ),
+            ("selected".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "game".to_string(),
+                serde_json::to_value(&(StubGame())).unwrap(),
+            ),
         ]);
         let mut interaction = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         interaction.response.defer = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -2993,7 +3061,7 @@ impl ShogiModalOrderTest {
         interaction.channel = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         (cog.handle_coordinate_input(interaction, session, "35")).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&session.get_attr("selected")),
+            __xlate_py_from_json(&(session.get_attr("selected"))),
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int((4) as i128),
                 __XlatePyVal::Int((2) as i128),
@@ -3002,8 +3070,8 @@ impl ShogiModalOrderTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_from_json(&session.get_attr("state")),
-            __XlatePyVal::Str("select_dest".to_string()),
+            __xlate_py_from_json(&(session.get_attr("state"))),
+            __XlatePyVal::Str(("select_dest").to_string()),
             self.__base.long_message,
             None,
         );

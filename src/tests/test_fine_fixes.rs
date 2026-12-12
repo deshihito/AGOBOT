@@ -17,6 +17,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -2180,6 +2188,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3562,9 +3629,9 @@ impl PanelComponentsTest {
         let mut view = StealView(cog, 1);
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                view.children.into_iter().any(|c| {
+                (view.children.into_iter().any(|c| {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                }),
+                })),
             ),
             self.__base.long_message,
             Some(format!(
@@ -3604,7 +3671,7 @@ impl PanelComponentsTest {
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((buttons).len() as i64) as i128),
-            __XlatePyVal::Int(((workshop_core.MACHINE_TIERS).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&workshop_core.MACHINE_TIERS)) as i128),
             self.__base.long_message,
             None,
         );
@@ -3614,7 +3681,9 @@ impl PanelComponentsTest {
         let tmp = __td_2.name();
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 3);
-        let mut cog = WorkshopCog(_FakeBot::new(serde_json::json!({})));
+        let mut cog = WorkshopCog(_FakeBot::new(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         let mut view = CraftView(cog, 1);
         let mut selects = view
             .children
@@ -3724,12 +3793,12 @@ impl PrisonStoreTest {
         let tmp = __td_6.name();
         let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
         {
-            let __v = match &crate::core::game::hub::prison::block_message(
+            let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
                 __data_T0(),
                 store,
-            ) {
-                Some(__pyv_8) => __XlatePyVal::Str(__pyv_8.to_string()),
+            )) {
+                Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3744,18 +3813,18 @@ impl PrisonStoreTest {
         let mut message =
             crate::core::game::hub::prison::block_message("1".to_string(), __data_T0(), store);
         __xlate_assert_in(
-            __XlatePyVal::Str("逮捕中".to_string()),
-            match &message {
-                Some(__pyv_10) => __XlatePyVal::Str(__pyv_10.to_string()),
+            __XlatePyVal::Str(("逮捕中").to_string()),
+            match &(message) {
+                Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("あと約5分".to_string()),
-            match &message {
-                Some(__pyv_12) => __XlatePyVal::Str(__pyv_12.to_string()),
+            __XlatePyVal::Str(("あと約5分").to_string()),
+            match &(message) {
+                Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -3840,26 +3909,25 @@ impl StealItemsTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_16, __pyv_17)| {
                         (
-                            __XlatePyVal::Str(__pyk_16.to_string()),
-                            __XlatePyVal::Int((*__pyv_17) as i128),
+                            __XlatePyVal::Str((__pyk_16).to_string()),
+                            __XlatePyVal::Int((*(__pyv_17)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int(
                         (1000 - crate::core::general::circulation::steal::FINE_AMOUNT) as i128,
                     ),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int(
                         (10000 + crate::core::general::circulation::steal::FINE_AMOUNT) as i128,
                     ),
@@ -3948,24 +4016,23 @@ impl StealItemsTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_24, __pyv_25)| {
                         (
-                            __XlatePyVal::Str(__pyk_24.to_string()),
-                            __XlatePyVal::Int((*__pyv_25) as i128),
+                            __XlatePyVal::Str((__pyk_24).to_string()),
+                            __XlatePyVal::Int((*(__pyv_25)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((7000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((4000) as i128),
                 ),
             ]),
@@ -4029,24 +4096,23 @@ impl StealItemsTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_31, __pyv_32)| {
                         (
-                            __XlatePyVal::Str(__pyk_31.to_string()),
-                            __XlatePyVal::Int((*__pyv_32) as i128),
+                            __XlatePyVal::Str((__pyk_31).to_string()),
+                            __XlatePyVal::Int((*(__pyv_32)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((2000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((9000) as i128),
                 ),
             ]),
@@ -4068,24 +4134,23 @@ impl StealItemsTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                wallet
-                    .balances
+                (wallet.balances)
                     .iter()
                     .map(|(__pyk_36, __pyv_37)| {
                         (
-                            __XlatePyVal::Str(__pyk_36.to_string()),
-                            __XlatePyVal::Int((*__pyv_37) as i128),
+                            __XlatePyVal::Str((__pyk_36).to_string()),
+                            __XlatePyVal::Int((*(__pyv_37)) as i128),
                         )
                     })
                     .collect(),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((10000) as i128),
                 ),
             ]),
@@ -4102,7 +4167,7 @@ impl StealItemsTest {
 pub struct PrisonBlockTest {
     pub __base: __XlateTestCase,
     pub _tmp: __XlateTempDir,
-    pub _old_shared: Option<Value>,
+    pub _old_shared: Option<PrisonStore>,
 }
 impl PrisonBlockTest {
     pub fn new() -> Self {
@@ -4163,7 +4228,7 @@ impl PrisonBlockTest {
     }
     pub fn setUp(&mut self) {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
-        self._old_shared = Some(serde_json::json!(prison_core._shared_store));
+        self._old_shared = prison_core._shared_store;
         prison_core._shared_store =
             prison_core.PrisonStore(std::path::PathBuf::from(self._tmp.name()).join("prison.json"));
         crate::core::game::hub::prison::shared_store().imprison("1");
@@ -4176,7 +4241,7 @@ impl PrisonBlockTest {
         let mut money_values =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         __xlate_assert_true(
-            __XlatePyVal::Bool(MONEY_PRISON_BLOCKED_VALUES <= money_values),
+            __XlatePyVal::Bool((MONEY_PRISON_BLOCKED_VALUES <= money_values)),
             self.__base.long_message,
             None,
         );
@@ -4192,26 +4257,45 @@ impl PrisonBlockTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        for value in (
-            "pay",
-            "token_buy",
-            "token_sell",
-            "item_buy",
-            "item_use",
-            "box_open",
-            "machine_buy",
-            "workshop_claim",
-            "craft",
-            "mining",
-            "lottery_buy",
-            "steal",
-            "slot",
-            "double",
-            "blackjack",
-            "dice",
-        )
+        for value in {
+            let __t = ((
+                "pay",
+                "token_buy",
+                "token_sell",
+                "item_buy",
+                "item_use",
+                "box_open",
+                "machine_buy",
+                "workshop_claim",
+                "craft",
+                "mining",
+                "lottery_buy",
+                "steal",
+                "slot",
+                "double",
+                "blackjack",
+                "dice",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+                __t.9.clone(),
+                __t.10.clone(),
+                __t.11.clone(),
+                __t.12.clone(),
+                __t.13.clone(),
+                __t.14.clone(),
+                __t.15.clone(),
+            ]
             .into_iter()
-        {
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
@@ -4222,7 +4306,14 @@ impl PrisonBlockTest {
         let tmp = __td_38.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut cog = MarketCog(_FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )));
         let mut message = __xlate_block_on(cog.execute_buy(1, 1000));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
@@ -4247,7 +4338,14 @@ impl PrisonBlockTest {
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 2);
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]));
-        let mut cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4273,7 +4371,14 @@ impl PrisonBlockTest {
         let __td_40 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_40.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
-        let mut cog = GamblingCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut cog = GamblingCog(_FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4299,7 +4404,9 @@ impl PrisonBlockTest {
         let __td_41 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_41.name();
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        let mut cog = WorkshopCog(_FakeBot::new(serde_json::json!({})));
+        let mut cog = WorkshopCog(_FakeBot::new(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4330,10 +4437,20 @@ impl PrisonBlockTest {
         __td_42.exit();
     }
     pub fn test_money_panel_status_shows_prison(&mut self) {
-        let mut embed = status_embed(HashMap::from([
-            ("balance".to_string(), 100),
-            ("prison_remaining".to_string(), 30.0 * 60.0),
-        ]));
+        let mut embed = status_embed(serde_json::Value::Object(
+            vec![
+                (
+                    ("balance").to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+                (
+                    ("prison_remaining").to_string(),
+                    serde_json::to_value(&(30.0 * 60.0)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         let mut fields = embed
             .fields
             .into_iter()
@@ -4398,25 +4515,65 @@ impl SellUnificationTest {
         __errs
     }
     pub fn test_every_item_sells_at_half_price(&mut self) {
-        for (item_id, definition) in items.ITEM_DEFS.iter() {
+        for (item_id, definition) in items.ITEM_DEFS.as_object().unwrap().iter() {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_new_steal_items_are_defined(&mut self) {
-        for (item_id, name) in (
-            ("mud_hat", "泥帽"),
-            ("dai_mud_hat", "大泥帽"),
-            ("baton", "警棒"),
-            ("dai_baton", "大警棒"),
-            ("master_thief", "大怪盗"),
-        )
+        for (item_id, name) in {
+            let __t = ((
+                ("mud_hat", "泥帽"),
+                ("dai_mud_hat", "大泥帽"),
+                ("baton", "警棒"),
+                ("dai_baton", "大警棒"),
+                ("master_thief", "大怪盗"),
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-        {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((item_id).to_string()),
+                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                self.__base.long_message,
+                None,
             );
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_from_json(
+                    &(((items.ITEM_DEFS)
+                        .get(item_id.as_str())
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", item_id.as_str()))
+                        })
+                        .clone())
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+                ),
+                __XlatePyVal::Str((name).to_string()),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_true(
+                __xlate_py_from_json(
+                    &(((items.ITEM_DEFS)
+                        .get(item_id.as_str())
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", item_id.as_str()))
+                        })
+                        .clone())
+                    .get("purchasable")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
+                    .clone()),
+                ),
+                self.__base.long_message,
+                Some(format!("{}", item_id)),
+            );
         }
     }
     pub fn test_sell_material_conservation(&mut self) {
@@ -4425,7 +4582,14 @@ impl SellUnificationTest {
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "circuit_piece", 3);
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
-        let mut cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )));
         let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece", 2));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4451,7 +4615,14 @@ impl SellUnificationTest {
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 1);
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 500)]));
-        let mut cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )));
         let mut message = __xlate_block_on(cog.execute_sell(1, "scrap", 5));
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -4475,7 +4646,7 @@ impl SellUnificationTest {
     }
     pub fn test_box_value_stays_below_price(&mut self) {
         __xlate_assert_cmp(
-            __XlatePyVal::Float(crate::core::general::items::items::box_expected_value()),
+            __XlatePyVal::Float((crate::core::general::items::items::box_expected_value())),
             __XlatePyVal::Int((crate::core::general::items::items::BOX_PRICE) as i128),
             "less",
             self.__base.long_message,
@@ -4530,8 +4701,38 @@ impl MarketChartTest {
         }
         __errs
     }
-    pub fn _history(&mut self) {
-        todo!("UNIMPLEMENTED: method `_history` return type annotation has no Rust equivalent")
+    pub fn _history(&mut self) -> Vec<Value> {
+        let mut base = ((__XlateDatetime::now(Some(items.JST)))
+            - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
+        (0..24)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("t").to_string(),
+                            serde_json::to_value(
+                                &(((base)
+                                    + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * *i, 0, 0)))
+                                .isoformat()),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("rate").to_string(),
+                            serde_json::to_value(&(100.0 + (*i as f64))).unwrap(),
+                        ),
+                        (
+                            ("volume").to_string(),
+                            serde_json::to_value(&(10.0)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )
+            })
+            .collect::<Vec<_>>()
     }
     pub fn test_chart_renders_png(&mut self) {
         let mut data = _render_chart(self._history());
@@ -4558,7 +4759,7 @@ impl MarketChartTest {
             .map(|field| field.name)
             .collect::<Vec<_>>();
         __xlate_assert_false(
-            __XlatePyVal::Bool(names.into_iter().any(|name| *name.contains(&"プール"))),
+            __XlatePyVal::Bool((names.into_iter().any(|name| *name.contains(&"プール")))),
             self.__base.long_message,
             None,
         );
@@ -4575,7 +4776,9 @@ impl MarketChartTest {
         let __td_46 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_46.name();
         let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(serde_json::json!({})));
+        let mut cog = MarketCog(_FakeBot::new(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         let mut view = MarketView(cog, 1);
         let mut labels = view
             .children
@@ -4654,7 +4857,9 @@ impl PanelV2Test {
         let tmp = __td_48.name();
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 2);
-        let mut cog = WorkshopCog(_FakeBot::new(serde_json::json!({})));
+        let mut cog = WorkshopCog(_FakeBot::new(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         self._assert_wrappable(BuyMachineView(cog, 1));
         self._assert_wrappable(CraftView(cog, 1));
         __td_48.exit();
@@ -4663,14 +4868,18 @@ impl PanelV2Test {
         let __td_49 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_49.name();
         let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(serde_json::json!({})));
+        let mut cog = MarketCog(_FakeBot::new(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         self._assert_wrappable(MarketView(cog, 1));
         __td_49.exit();
     }
     pub fn test_gambling_view_wraps(&mut self) {
         let __td_50 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_50.name();
-        let mut cog = GamblingCog(_FakeBot::new(serde_json::json!({})));
+        let mut cog = GamblingCog(_FakeBot::new(serde_json::Value::Object(
+            vec![].into_iter().collect(),
+        )));
         let mut view = SlotView(cog, 1);
         view._last_balance = 0;
         self._assert_wrappable(view);

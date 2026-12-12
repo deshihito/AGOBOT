@@ -162,13 +162,20 @@ pub const MAX_RECENT: i64 = 10;
 
 // UNIMPLEMENTED: function `history_panel_specs` has unannotated parameter(s): store, registry (core/general/action_usage.py:78:0)
 
-// UNIMPLEMENTED: function `record_safely` has unannotated parameter(s): store (core/general/action_usage.py:113:0)
+pub async fn record_safely(
+    guild_id: Option<i64>,
+    user_id: Option<i64>,
+    action_id: String,
+    store: &Value,
+) {
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/action_usage.py:125:4)
+}
 
 pub fn __data__background_tasks() -> &'static HashSet<Value> {
     static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::collections::HashSet::new())
 }
 
-// UNIMPLEMENTED: function `record_safely_in_background` has unannotated parameter(s): store (core/general/action_usage.py:141:0)
+// UNIMPLEMENTED: function record_safely_in_background: return type annotation has no Rust equivalent in v1 (core/general/action_usage.py:141:0)
 
 fn main() {}

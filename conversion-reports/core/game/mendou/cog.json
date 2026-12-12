@@ -2,8 +2,8 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 239,
- "full": 212,
+ "total": 236,
+ "full": 209,
  "partial": 12,
  "unsupported": [
   {

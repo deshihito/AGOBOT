@@ -1,5 +1,7 @@
 //! Tests for the poll server-assist feature.
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1277,6 +1279,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2550,8 +2611,14 @@ impl FakeUser {
             display_name: name,
             name,
             guild_permissions: __XlateNamespace::new(vec![
-                ("administrator".to_string(), serde_json::json!(false)),
-                ("manage_guild".to_string(), serde_json::json!(false)),
+                (
+                    "administrator".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "manage_guild".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
             ]),
         }
     }
@@ -2569,7 +2636,7 @@ impl FakeMessage {
             edit: None,
         };
         __this.id = message_id;
-        __this.edit = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.edit = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2595,7 +2662,7 @@ impl FakeChannel {
         __this.name = name;
         __this.mention = format!("<#{}>", channel_id);
         __this.message = FakeMessage::new(500);
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2622,9 +2689,12 @@ impl FakeGuild {
         };
         __this.id = 1;
         __this.name = "テストサーバー".to_string();
-        __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(999))]);
+        __this.me = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(999)).unwrap(),
+        )]);
         __this.channel = FakeChannel::new(100, "投票".to_string());
-        __this.text_channels = Some(serde_json::json!(vec![__this.channel]));
+        __this.text_channels = Some(serde_json::to_value(&(vec![__this.channel])).unwrap());
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
@@ -2632,7 +2702,64 @@ impl FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_server_assist_polls.py:63:0)
+pub fn entry(overrides: HashMap<String, Value>) -> Value {
+    let mut data = serde_json::Value::Object(
+        vec![
+            (
+                ("guild_id").to_string(),
+                serde_json::to_value(&(1)).unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            ),
+            (
+                ("author_id").to_string(),
+                serde_json::to_value(&(1)).unwrap(),
+            ),
+            (
+                ("author_name").to_string(),
+                serde_json::to_value(&("あおい")).unwrap(),
+            ),
+            (
+                ("question").to_string(),
+                serde_json::to_value(&("何がいい？")).unwrap(),
+            ),
+            (
+                ("options").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&("ラーメン")).unwrap(),
+                        serde_json::to_value(&("カレー")).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                ("votes").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(vec![])).unwrap(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                ("multiple").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("status").to_string(),
+                serde_json::to_value(&("open")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    data.update(overrides);
+    data
+}
 
 // UNIMPLEMENTED: class PollTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_polls.py:73:0)
 

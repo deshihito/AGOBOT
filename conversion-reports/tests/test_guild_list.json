@@ -2,8 +2,8 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 87,
+ "total": 103,
+ "full": 80,
  "partial": 10,
  "unsupported": [
   {
@@ -49,10 +49,10 @@
    "reason": "unknown function `guild_list_messages` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_guild_list.py:33:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `count` has no rule"
+   "src": "tests/test_guild_list.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_guild_list.py:37:4",

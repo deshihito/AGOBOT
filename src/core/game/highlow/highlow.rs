@@ -738,8 +738,8 @@ impl HighLowGame {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.deck = Some(serde_json::json!(new_deck(__this.rng)));
-        __this.current = Some(serde_json::json!(__this.deck.pop()));
+        __this.deck = Some(serde_json::to_value(&(new_deck(__this.rng))).unwrap());
+        __this.current = Some(serde_json::to_value(&(__this.deck.pop())).unwrap());
         __this.streak = 0;
         __this.finished = false;
         __this.cleared = false;
@@ -755,10 +755,10 @@ impl HighLowGame {
             return false;
         }
         let mut nxt = self.deck.pop();
-        self.last_drawn = Some(serde_json::json!(nxt));
+        self.last_drawn = Some(serde_json::to_value(&(nxt)).unwrap());
         if nxt[0 as usize] == self.current[0 as usize] {
             self.last_outcome = Some("tie".to_string());
-            self.current = Some(serde_json::json!(nxt));
+            self.current = Some(serde_json::to_value(&(nxt)).unwrap());
             if !((self.deck).is_some()) {
                 self.finished = true;
             }
@@ -769,7 +769,7 @@ impl HighLowGame {
         } else {
             let mut correct = nxt[0 as usize] < self.current[0 as usize];
         }
-        self.current = Some(serde_json::json!(nxt));
+        self.current = Some(serde_json::to_value(&(nxt)).unwrap());
         self.last_outcome = Some(if correct { "correct" } else { "wrong" }.to_string());
         if correct {
             self.streak += 1;

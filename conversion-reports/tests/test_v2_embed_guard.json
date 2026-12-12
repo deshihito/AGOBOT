@@ -2,8 +2,8 @@
  "source": "tests/test_v2_embed_guard.py",
  "from": "python",
  "to": "rust",
- "total": 75,
- "full": 55,
+ "total": 84,
+ "full": 67,
  "partial": 12,
  "unsupported": [
   {
@@ -35,24 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_violations` has unannotated parameter(s): path"
-  },
-  {
-   "src": "tests/test_v2_embed_guard.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_v2_embed_guard.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_v2_embed_guard.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

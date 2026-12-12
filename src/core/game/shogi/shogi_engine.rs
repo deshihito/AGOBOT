@@ -16,7 +16,38 @@
 
 pub fn __data_PROMOTED() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ PieceType::PAWN: "と", PieceType::LANCE: "成香", PieceType::KNIGHT: "成桂", PieceType::SILVER: "成銀", PieceType::BISHOP: "馬", PieceType::ROOK: "龍" }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (PieceType::PAWN).to_string(),
+                    serde_json::to_value(&("と")).unwrap(),
+                ),
+                (
+                    (PieceType::LANCE).to_string(),
+                    serde_json::to_value(&("成香")).unwrap(),
+                ),
+                (
+                    (PieceType::KNIGHT).to_string(),
+                    serde_json::to_value(&("成桂")).unwrap(),
+                ),
+                (
+                    (PieceType::SILVER).to_string(),
+                    serde_json::to_value(&("成銀")).unwrap(),
+                ),
+                (
+                    (PieceType::BISHOP).to_string(),
+                    serde_json::to_value(&("馬")).unwrap(),
+                ),
+                (
+                    (PieceType::ROOK).to_string(),
+                    serde_json::to_value(&("龍")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 #[derive(Clone, Debug, PartialEq)]

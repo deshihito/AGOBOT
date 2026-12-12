@@ -2,8 +2,8 @@
  "source": "core/help/help/command_meta.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 58,
+ "total": 268,
+ "full": 261,
  "partial": 5,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `resolve_guide` has unannotated parameter(s): meta"
-  },
-  {
-   "src": "core/help/help/command_meta.py:103:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `COMMAND_META` has an unsupported type annotation"
   }
  ],
  "partial_notes": [

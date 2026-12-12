@@ -905,6 +905,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2192,25 +2251,25 @@ impl RankAndSuitTest {
     pub fn test_rank_labels_follow_value_model(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::card_rank_label(1).to_string(),
+                (crate::core::game::gambling::blackjack_image::card_rank_label(1)).to_string(),
             ),
-            __XlatePyVal::Str("A".to_string()),
+            __XlatePyVal::Str(("A").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::card_rank_label(2).to_string(),
+                (crate::core::game::gambling::blackjack_image::card_rank_label(2)).to_string(),
             ),
-            __XlatePyVal::Str("2".to_string()),
+            __XlatePyVal::Str(("2").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::card_rank_label(10).to_string(),
+                (crate::core::game::gambling::blackjack_image::card_rank_label(10)).to_string(),
             ),
-            __XlatePyVal::Str("10".to_string()),
+            __XlatePyVal::Str(("10").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2222,7 +2281,7 @@ impl RankAndSuitTest {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (i, v) = __comp_item.clone();
                 Some(crate::core::game::gambling::blackjack_image::card_suit(
@@ -2230,31 +2289,34 @@ impl RankAndSuitTest {
                 ))
             })
             .collect::<Vec<_>>();
-        let mut after = hand
-            + vec![4, 1]
-                .iter()
-                .enumerate()
-                .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
-                .collect::<Vec<_>>()
-                .into_iter()
-                .filter_map(|__comp_item| {
-                    let (i, v) = __comp_item.clone();
-                    Some(crate::core::game::gambling::blackjack_image::card_suit(
-                        v, i,
-                    ))
-                })
-                .collect::<Vec<_>>();
+        let mut after = (hand)
+            .iter()
+            .cloned()
+            .chain((vec![4, 1]).iter().cloned())
+            .collect::<Vec<_>>()
+            .iter()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (i, v) = __comp_item.clone();
+                Some(crate::core::game::gambling::blackjack_image::card_suit(
+                    v, i,
+                ))
+            })
+            .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::List(
-                before
+                (before)
                     .iter()
-                    .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(
-                __xlate_slice_vec(&after, None, Some(((before).len() as i64) as i64), None)
+                (__xlate_slice_vec(&after, None, Some(((before).len() as i64) as i64), None))
                     .iter()
-                    .map(|__pyv_3| __XlatePyVal::Str(__pyv_3.to_string()))
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2262,12 +2324,12 @@ impl RankAndSuitTest {
         );
         for suit in after {
             __xlate_assert_in(
-                __XlatePyVal::Str(suit.to_string()),
+                __XlatePyVal::Str((suit).to_string()),
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("spade".to_string()),
-                    __XlatePyVal::Str("heart".to_string()),
-                    __XlatePyVal::Str("diamond".to_string()),
-                    __XlatePyVal::Str("club".to_string()),
+                    __XlatePyVal::Str(("spade").to_string()),
+                    __XlatePyVal::Str(("heart").to_string()),
+                    __XlatePyVal::Str(("diamond").to_string()),
+                    __XlatePyVal::Str(("club").to_string()),
                 ]),
                 self.__base.long_message,
                 None,
@@ -2325,16 +2387,28 @@ impl TotalConsistencyTest {
             vec![11, 10, 5],
             vec![1, 1, 1, 8],
         );
-        for hand in hands.into_iter() {
+        for hand in {
+            let __t = (hands);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
+            .into_iter()
+        } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    crate::core::game::gambling::blackjack_image::player_badge_text(
-                        hand.into_iter().collect::<Vec<_>>(),
-                    )
+                    (crate::core::game::gambling::blackjack_image::player_badge_text(
+                        hand.iter().cloned().collect::<Vec<_>>(),
+                    ))
                     .to_string(),
                 ),
                 __XlatePyVal::Str(
-                    format!("{}", calc_total(hand.into_iter().collect::<Vec<_>>())).to_string(),
+                    (format!("{}", calc_total(hand.iter().cloned().collect::<Vec<_>>())))
+                        .to_string(),
                 ),
                 self.__base.long_message,
                 Some(format!("{}", format!("hand={}", hand))),
@@ -2342,17 +2416,21 @@ impl TotalConsistencyTest {
         }
     }
     pub fn test_dealer_badge_open_matches_calc_total(&mut self) {
-        for hand in (vec![5, 9], vec![10, 7], vec![1, 10, 5]).into_iter() {
+        for hand in {
+            let __t = ((vec![5, 9], vec![10, 7], vec![1, 10, 5]));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    crate::core::game::gambling::blackjack_image::dealer_badge_text(
-                        hand.into_iter().collect::<Vec<_>>(),
+                    (crate::core::game::gambling::blackjack_image::dealer_badge_text(
+                        hand.iter().cloned().collect::<Vec<_>>(),
                         false,
-                    )
+                    ))
                     .to_string(),
                 ),
                 __XlatePyVal::Str(
-                    format!("{}", calc_total(hand.into_iter().collect::<Vec<_>>())).to_string(),
+                    (format!("{}", calc_total(hand.iter().cloned().collect::<Vec<_>>())))
+                        .to_string(),
                 ),
                 self.__base.long_message,
                 None,
@@ -2362,10 +2440,10 @@ impl TotalConsistencyTest {
     pub fn test_dealer_badge_hidden_shows_visible_only(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::dealer_badge_text(vec![5, 9], true)
+                (crate::core::game::gambling::blackjack_image::dealer_badge_text(vec![5, 9], true))
                     .to_string(),
             ),
-            __XlatePyVal::Str("5 + ?".to_string()),
+            __XlatePyVal::Str(("5 + ?").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2427,25 +2505,25 @@ impl DeltaFormatTest {
     pub fn test_format_delta(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::format_delta(1000).to_string(),
+                (crate::core::game::gambling::blackjack_image::format_delta(1000)).to_string(),
             ),
-            __XlatePyVal::Str("+1,000 AGO".to_string()),
+            __XlatePyVal::Str(("+1,000 AGO").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::format_delta(-700).to_string(),
+                (crate::core::game::gambling::blackjack_image::format_delta(-700)).to_string(),
             ),
-            __XlatePyVal::Str("-700 AGO".to_string()),
+            __XlatePyVal::Str(("-700 AGO").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::gambling::blackjack_image::format_delta(0).to_string(),
+                (crate::core::game::gambling::blackjack_image::format_delta(0)).to_string(),
             ),
-            __XlatePyVal::Str("±0 AGO".to_string()),
+            __XlatePyVal::Str(("±0 AGO").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2455,15 +2533,42 @@ impl DeltaFormatTest {
 pub fn _render(overrides: HashMap<String, Value>) -> Vec<u8> {
     let mut kwargs = serde_json::Value::Object(
         vec![
-            ("player_hand".to_string(), serde_json::json!(vec![7, 10])),
-            ("dealer_hand".to_string(), serde_json::json!(vec![5, 9])),
-            ("dealer_hidden".to_string(), serde_json::json!(true)),
-            ("bet".to_string(), serde_json::json!(700)),
-            ("player_name".to_string(), serde_json::json!("テスト")),
-            ("user_id".to_string(), serde_json::json!(123)),
-            ("avatar_bytes".to_string(), serde_json::json!(())),
-            ("outcome".to_string(), serde_json::json!(())),
-            ("delta".to_string(), serde_json::json!(())),
+            (
+                "player_hand".to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(7)).unwrap(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                "dealer_hand".to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(5)).unwrap(),
+                        serde_json::to_value(&(9)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                "dealer_hidden".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            ("bet".to_string(), serde_json::to_value(&(700)).unwrap()),
+            (
+                "player_name".to_string(),
+                serde_json::to_value(&("テスト")).unwrap(),
+            ),
+            ("user_id".to_string(), serde_json::to_value(&(123)).unwrap()),
+            (
+                "avatar_bytes".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            ("outcome".to_string(), serde_json::to_value(&(())).unwrap()),
+            ("delta".to_string(), serde_json::to_value(&(())).unwrap()),
         ]
         .into_iter()
         .collect(),
@@ -2522,7 +2627,7 @@ impl RenderTest {
         let mut png = _render(HashMap::new());
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                png.starts_with(&vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8]),
+                (png.starts_with(&vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8])),
             ),
             self.__base.long_message,
             None,
@@ -2535,57 +2640,108 @@ impl RenderTest {
     pub fn test_hidden_hole_card_never_leaks(&mut self) {
         let mut base = _render(HashMap::from([(
             "dealer_hand".to_string(),
-            serde_json::json!(vec![5, 9]),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(5)).unwrap(),
+                    serde_json::to_value(&(9)).unwrap(),
+                ]),
+            )
+            .unwrap(),
         )]));
         let mut other_hole = _render(HashMap::from([(
             "dealer_hand".to_string(),
-            serde_json::json!(vec![5, 3]),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(5)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ]),
+            )
+            .unwrap(),
         )]));
         let mut extra_cards = _render(HashMap::from([(
             "dealer_hand".to_string(),
-            serde_json::json!(vec![5, 3, 10, 10]),
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(5)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                    serde_json::to_value(&(10)).unwrap(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ]),
+            )
+            .unwrap(),
         )]));
         __xlate_assert_eq(
-            __XlatePyVal::Bytes(base.clone()),
-            __XlatePyVal::Bytes(other_hole.clone()),
+            __XlatePyVal::Bytes((base).clone()),
+            __XlatePyVal::Bytes((other_hole).clone()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Bytes(base.clone()),
-            __XlatePyVal::Bytes(extra_cards.clone()),
+            __XlatePyVal::Bytes((base).clone()),
+            __XlatePyVal::Bytes((extra_cards).clone()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_revealed_hole_card_changes_image(&mut self) {
         let mut hidden = _render(HashMap::from([
-            ("dealer_hand".to_string(), serde_json::json!(vec![5, 9])),
-            ("dealer_hidden".to_string(), serde_json::json!(true)),
+            (
+                "dealer_hand".to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(5)).unwrap(),
+                        serde_json::to_value(&(9)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                "dealer_hidden".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
         ]));
         let mut open_ = _render(HashMap::from([
-            ("dealer_hand".to_string(), serde_json::json!(vec![5, 9])),
-            ("dealer_hidden".to_string(), serde_json::json!(false)),
+            (
+                "dealer_hand".to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(5)).unwrap(),
+                        serde_json::to_value(&(9)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                "dealer_hidden".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
         ]));
         __xlate_assert_ne(
-            __XlatePyVal::Bytes(hidden.clone()),
-            __XlatePyVal::Bytes(open_.clone()),
+            __XlatePyVal::Bytes((hidden).clone()),
+            __XlatePyVal::Bytes((open_).clone()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_outcomes_render(&mut self) {
-        for (outcome, delta) in
-            (("win", 700), ("lose", -700), ("push", 0), ("bust", -700)).into_iter()
-        {
+        for (outcome, delta) in {
+            let __t = ((("win", 700), ("lose", -700), ("push", 0), ("bust", -700)));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             let mut png = _render(HashMap::from([
-                ("dealer_hidden".to_string(), serde_json::json!(false)),
-                ("outcome".to_string(), serde_json::json!(outcome)),
-                ("delta".to_string(), serde_json::json!(delta)),
+                (
+                    "dealer_hidden".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "outcome".to_string(),
+                    serde_json::to_value(&(outcome)).unwrap(),
+                ),
+                ("delta".to_string(), serde_json::to_value(&(delta)).unwrap()),
             ]));
             __xlate_assert_true(
                 __XlatePyVal::Bool(
-                    png.starts_with(&vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8]),
+                    (png.starts_with(&vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8])),
                 ),
                 self.__base.long_message,
                 Some(format!("{}", outcome)),
@@ -2596,14 +2752,38 @@ impl RenderTest {
         let mut png = _render(HashMap::from([
             (
                 "player_hand".to_string(),
-                serde_json::json!(vec![2, 2, 3, 2, 4, 2, 1, 3]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(4)).unwrap(),
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(1)).unwrap(),
+                        serde_json::to_value(&(3)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
             ),
-            ("dealer_hand".to_string(), serde_json::json!(vec![10, 7])),
-            ("dealer_hidden".to_string(), serde_json::json!(false)),
+            (
+                "dealer_hand".to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(10)).unwrap(),
+                        serde_json::to_value(&(7)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            (
+                "dealer_hidden".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
         ]));
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                png.starts_with(&vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8]),
+                (png.starts_with(&vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8])),
             ),
             self.__base.long_message,
             None,
@@ -2709,7 +2889,7 @@ impl BlackjackViewBoardTest {
     }
     pub fn test_board_supplied_during_session(&mut self) {
         let mut view = self._view(_FakeCog::new(
-            serde_json::json!(_session((7, 10), (5, 9), 700)),
+            _session((7, 10), (5, 9), 700),
             serde_json::Value::Null,
         ));
         let mut files = view.panel_files();
@@ -2724,7 +2904,7 @@ impl BlackjackViewBoardTest {
     }
     pub fn test_board_state_never_passes_hole_card(&mut self) {
         let mut view = self._view(_FakeCog::new(
-            serde_json::json!(_session((7, 10), (5, 9), 700)),
+            _session((7, 10), (5, 9), 700),
             serde_json::Value::Null,
         ));
         let mut state = view._board_state();
@@ -2734,7 +2914,42 @@ impl BlackjackViewBoardTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_final_board_after_stand(&mut self) {
-        let mut r#final = serde_json::json!({ "player": vec![7, 10], "dealer": vec![5, 9, 6], "bet": 700, "outcome": "lose", "delta": -700 });
+        let mut r#final = serde_json::Value::Object(
+            vec![
+                (
+                    ("player").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(7)).unwrap(),
+                            serde_json::to_value(&(10)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("dealer").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(5)).unwrap(),
+                            serde_json::to_value(&(9)).unwrap(),
+                            serde_json::to_value(&(6)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (("bet").to_string(), serde_json::to_value(&(700)).unwrap()),
+                (
+                    ("outcome").to_string(),
+                    serde_json::to_value(&("lose")).unwrap(),
+                ),
+                (
+                    ("delta").to_string(),
+                    serde_json::to_value(&(-700)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut view = self._view(_FakeCog::new(serde_json::Value::Null, r#final));
         let mut state = view._board_state();
         todo!(
@@ -2746,7 +2961,37 @@ impl BlackjackViewBoardTest {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub fn test_final_board_after_bust_keeps_dealer_hidden(&mut self) {
-        let mut r#final = serde_json::json!({ "player": vec![10, 9, 5], "dealer": (), "dealer_first": 8, "bet": 700, "outcome": "bust", "delta": -700 });
+        let mut r#final = serde_json::Value::Object(
+            vec![
+                (
+                    ("player").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(10)).unwrap(),
+                            serde_json::to_value(&(9)).unwrap(),
+                            serde_json::to_value(&(5)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (("dealer").to_string(), serde_json::to_value(&(())).unwrap()),
+                (
+                    ("dealer_first").to_string(),
+                    serde_json::to_value(&(8)).unwrap(),
+                ),
+                (("bet").to_string(), serde_json::to_value(&(700)).unwrap()),
+                (
+                    ("outcome").to_string(),
+                    serde_json::to_value(&("bust")).unwrap(),
+                ),
+                (
+                    ("delta").to_string(),
+                    serde_json::to_value(&(-700)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut view = self._view(_FakeCog::new(serde_json::Value::Null, r#final));
         let mut state = view._board_state();
         todo!(
@@ -2773,7 +3018,7 @@ impl BlackjackViewBoardTest {
     pub fn test_render_failure_falls_back_to_text(&mut self) {
         // project import `core.game.gambling` resolved via crate::
         let mut view = self._view(_FakeCog::new(
-            serde_json::json!(_session((7, 10), (5, 9), 700)),
+            _session((7, 10), (5, 9), 700),
             serde_json::Value::Null,
         ));
         let mut original = crate::core::game::gambling::blackjack_image::render_blackjack_png;

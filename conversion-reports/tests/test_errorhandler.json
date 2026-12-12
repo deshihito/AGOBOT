@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 686,
- "full": 570,
- "partial": 16,
+ "full": 559,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_errorhandler.py:9:0",

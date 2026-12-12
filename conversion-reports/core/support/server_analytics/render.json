@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 668,
- "full": 589,
- "partial": 26,
+ "total": 641,
+ "full": 568,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/server_analytics/render.py:19:0",
@@ -37,10 +37,10 @@
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
   },
   {
-   "src": "core/support/server_analytics/render.py:55:12",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_emoji_font_cache) escape into enclosing scope"
+   "src": "core/support/server_analytics/render.py:46:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_emoji_font` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_analytics/render.py:63:0",
@@ -187,19 +187,7 @@
    "reason": "method `Draw` has no rule"
   },
   {
-   "src": "core/support/server_analytics/render.py:358:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_analytics/render.py:358:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:358:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
@@ -355,12 +343,6 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:46:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_emoji_font` inferred as `()`"
   },
   {
    "src": "core/support/server_analytics/render.py:147:42",

@@ -371,12 +371,17 @@ pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
     if freq < 27.5 || freq > 4186.0 {
         return None;
     }
-    let mut midi_num = (69 + 12 * math.log2(__truediv(freq, 440.0)) as i64);
+    let mut midi_num =
+        (__xlate_round_f64(69 + 12 * math.log2(__truediv(freq, 440.0)), None) as i64 as i64);
     let mut idx = __pymod(midi_num, 12);
     let mut octave = __floordiv(midi_num, 12) - 1;
     Some((
-        NOTE_NAMES_SHARP[idx as usize] + format!("{}", octave),
-        NOTE_NAMES_FLAT[idx as usize] + format!("{}", octave),
+        format!(
+            "{}{}",
+            NOTE_NAMES_SHARP[idx as usize],
+            format!("{}", octave)
+        ),
+        format!("{}{}", NOTE_NAMES_FLAT[idx as usize], format!("{}", octave)),
         midi_num,
     ))
 }

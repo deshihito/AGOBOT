@@ -11,8 +11,16 @@
 //! 保存は data/person_analysis.json へ、usage_stats / garden と同じ
 //! バッチフラッシュ方式（core/store_flush.py の DirtyFlushMixin）。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -107,6 +115,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -682,20 +804,171 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 pub const PERSON_ANALYSIS_SECTION: &str = "person_analysis";
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"PERSON_ANALYSIS_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"PERSON_ANALYSIS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: function `person_analysis_enabled` has unannotated parameter(s): store, guild_id (core/support/person_analysis/store.py:46:0)
 
-// UNIMPLEMENTED: function _empty_guild: return type annotation has no Rust equivalent in v1 (core/support/person_analysis/store.py:60:0)
+pub fn _empty_guild(now: __XlateDatetime) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("started_at").to_string(),
+                serde_json::to_value(&(now.astimezone(__data_JST()).isoformat())).unwrap(),
+            ),
+            (
+                ("edges").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("hours").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_edges` has unannotated parameter(s): raw (core/support/person_analysis/store.py:68:0)
+pub fn _clean_edges(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut edges: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (src, outs) in raw.as_object().unwrap().iter() {
+        if !(outs.is_object()) {
+            continue;
+        }
+        let mut cleaned = outs
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (dst, count) = __comp_item.clone();
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && count > 0
+                {
+                    Some((format!("{}", dst), (count as i64)))
+                } else {
+                    None
+                }
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        if !(cleaned).is_empty() {
+            edges.insert(format!("{}", src), cleaned);
+        }
+    }
+    edges
+}
 
-// UNIMPLEMENTED: function `_clean_hours` has unannotated parameter(s): raw (core/support/person_analysis/store.py:85:0)
+pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut hours: HashMap<String, Vec<i64>> = HashMap::new();
+    for (user_id, buckets) in raw.as_object().unwrap().iter() {
+        if !(buckets.is_array()) {
+            continue;
+        }
+        let mut cleaned = {
+            let __v = (__xlate_slice_value(&buckets, None, Some(24 as i64), None));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|v| {
+            if (v.is_i64() || v.is_u64()) && v > 0 {
+                (v as i64)
+            } else {
+                0
+            }
+        })
+        .collect::<Vec<_>>();
+        cleaned += {
+            let __seq = (vec![0]);
+            let __n = (24 - ((cleaned).len() as i64)).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
+        if cleaned.iter().cloned().any(|__x| __x) {
+            hours.insert(format!("{}", user_id), cleaned);
+        }
+    }
+    hours
+}
 
-// UNIMPLEMENTED: function `_clean_data` has unannotated parameter(s): raw (core/support/person_analysis/store.py:100:0)
+pub fn _clean_data(raw: &Value) -> Value {
+    let mut guilds: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    if (raw.is_object()) && (__get(&raw, "guilds").is_object()) {
+        for (guild_id, entry) in (raw)
+            .get("guilds")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guilds")))
+            .clone()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut started_at = __get(&entry, "started_at");
+            guilds[format!("{}", guild_id)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("started_at").to_string(),
+                            serde_json::to_value(
+                                &(if (started_at.is_string()) {
+                                    started_at
+                                } else {
+                                    ""
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("edges").to_string(),
+                            serde_json::to_value(&(_clean_edges(__get(&entry, "edges")))).unwrap(),
+                        ),
+                        (
+                            ("hours").to_string(),
+                            serde_json::to_value(&(_clean_hours(__get(&entry, "hours")))).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+    }
+    serde_json::Value::Object(
+        vec![(("guilds").to_string(), (guilds).clone())]
+            .into_iter()
+            .collect(),
+    )
+}
 
 // UNIMPLEMENTED: class PersonGraphStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/person_analysis/store.py:115:0)
 

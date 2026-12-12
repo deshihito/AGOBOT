@@ -2,9 +2,9 @@
  "source": "core/help/help/command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 172,
- "full": 147,
- "partial": 4,
+ "total": 205,
+ "full": 180,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/help/help/command_catalog.py:27:0",
@@ -67,12 +67,6 @@
    "reason": "function `_slash_option` has unannotated parameter(s): parameter"
   },
   {
-   "src": "core/help/help/command_catalog.py:158:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_slash_usage` has unannotated parameter(s): options"
-  },
-  {
    "src": "core/help/help/command_catalog.py:166:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -112,7 +106,7 @@
    "src": "core/help/help/command_catalog.py:294:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_catalog` has unannotated parameter(s): bot, meta, categories"
+   "reason": "function `build_catalog` has unannotated parameter(s): bot"
   },
   {
    "src": "core/help/help/command_catalog.py:329:0",
@@ -154,6 +148,12 @@
   },
   {
    "src": "core/help/help/command_catalog.py:119:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/command_catalog.py:160:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

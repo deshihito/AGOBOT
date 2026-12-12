@@ -138,7 +138,7 @@
    "src": "core/game/connect4/cog.py:115:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `current_user` inferred as `&Value`"
+   "reason": "return type of `current_user` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

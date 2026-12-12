@@ -20,6 +20,25 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -212,6 +231,22 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -743,6 +778,271 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
+    let __neg = __int_part.starts_with('-');
+    let __digits = if __neg { &__int_part[1..] } else { __int_part };
+    let mut __out = String::new();
+    if __neg {
+        __out.push('-');
+    }
+    for (__i, __c) in __digits.chars().enumerate() {
+        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
+            __out.push(__sep);
+        }
+        __out.push(__c);
+    }
+    __out
+}
+struct __XlateSpec {
+    fill: char,
+    align: Option<char>,
+    sign: Option<char>,
+    zero: bool,
+    width: usize,
+    grouping: Option<char>,
+    precision: Option<usize>,
+    ty: Option<char>,
+}
+fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
+    let __chars: Vec<char> = __spec.chars().collect();
+    let mut __i = 0usize;
+    let mut __fill = ' ';
+    let mut __align = None;
+    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
+        __fill = __chars[0];
+        __align = Some(__chars[1]);
+        __i = 2;
+    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
+        __align = Some(__chars[0]);
+        __i = 1;
+    }
+    let mut __sign = None;
+    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
+        __sign = Some(__chars[__i]);
+        __i += 1;
+    }
+    if __i < __chars.len() && __chars[__i] == '#' {
+        __i += 1;
+    }
+    let mut __zero = false;
+    if __i < __chars.len() && __chars[__i] == '0' {
+        __zero = true;
+        __i += 1;
+    }
+    let mut __width = 0usize;
+    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
+        __i += 1;
+    }
+    let mut __grouping = None;
+    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
+        __grouping = Some(__chars[__i]);
+        __i += 1;
+    }
+    let mut __precision = None;
+    if __i < __chars.len() && __chars[__i] == '.' {
+        __i += 1;
+        let mut __p = 0usize;
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
+            __i += 1;
+        }
+        __precision = Some(__p);
+    }
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
+    __XlateSpec {
+        fill: __fill,
+        align: __align,
+        sign: __sign,
+        zero: __zero,
+        width: __width,
+        grouping: __grouping,
+        precision: __precision,
+        ty: __ty,
+    }
+}
+fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
+    let __len = __body.chars().count();
+    if __sp.width <= __len {
+        return __body;
+    }
+    let __pad = __sp.width - __len;
+    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
+    if __sp.zero && __sp.align.is_none() && __numeric {
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
+        return format!(
+            "{}{}{}",
+            &__body[..__sign_len],
+            "0".repeat(__pad),
+            &__body[__sign_len..]
+        );
+    }
+    match __align {
+        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
+        '^' => {
+            let __left = __pad / 2;
+            format!(
+                "{}{}{}",
+                __sp.fill.to_string().repeat(__left),
+                __body,
+                __sp.fill.to_string().repeat(__pad - __left)
+            )
+        }
+        '=' if __numeric => {
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
+            format!(
+                "{}{}{}",
+                &__body[..__sign_len],
+                __sp.fill.to_string().repeat(__pad),
+                &__body[__sign_len..]
+            )
+        }
+        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
+    }
+}
+fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
+    if __neg {
+        format!("-{}", __body)
+    } else {
+        match __sp.sign {
+            Some('+') => format!("+{}", __body),
+            Some(' ') => format!(" {}", __body),
+            _ => __body,
+        }
+    }
+}
+fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
+    if let Some(__sep) = __sp.grouping {
+        let (__int, __rest) = match __body.find('.') {
+            Some(__p) => (&__body[..__p], &__body[__p..]),
+            None => (__body, ""),
+        };
+        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
+    } else {
+        __body.to_string()
+    }
+}
+fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('g');
+    if __v.is_nan() {
+        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    if __v.is_infinite() {
+        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    let __neg = __v.is_sign_negative();
+    let __a = __v.abs();
+    let __body = match __ty {
+        'f' | 'F' => {
+            let __p = __sp.precision.unwrap_or(6);
+            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
+        }
+        '%' => {
+            let __p = __sp.precision.unwrap_or(6);
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
+        }
+        'e' | 'E' => {
+            let __p = __sp.precision.unwrap_or(6);
+            let __raw = format!("{:.*e}", __p, __a);
+            let (__mant, __exp) = __raw.split_once('e').unwrap();
+            let __exp: i32 = __exp.parse().unwrap_or(0);
+            format!(
+                "{}{}{}{:02}",
+                __mant,
+                if __ty == 'E' { 'E' } else { 'e' },
+                if __exp < 0 { '-' } else { '+' },
+                __exp.abs()
+            )
+        }
+        _ => {
+            // 'g' / 'G' / default
+            let __p = __sp.precision.unwrap_or(6).max(1);
+            if __a == 0.0 {
+                "0".to_string()
+            } else {
+                let __exp = __a.log10().floor() as i32;
+                if __exp < -4 || __exp >= __p as i32 {
+                    let __raw = format!("{:.*e}", __p - 1, __a);
+                    let (__mant, __e) = __raw.split_once('e').unwrap();
+                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
+                    let __e: i32 = __e.parse().unwrap_or(0);
+                    format!(
+                        "{}{}{}{:02}",
+                        __mant,
+                        if __ty == 'G' { 'E' } else { 'e' },
+                        if __e < 0 { '-' } else { '+' },
+                        __e.abs()
+                    )
+                } else {
+                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
+                    let __raw = format!("{:.*}", __dec, __a);
+                    let __trimmed = if __raw.contains('.') {
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
+                    } else {
+                        __raw
+                    };
+                    __xlate_group_body(&__trimmed, &__sp)
+                }
+            }
+        }
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('d');
+    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
+        return __xlate_pyformat_f64(__v as f64, __spec);
+    }
+    let __neg = __v < 0;
+    let __a = (__v as i128).unsigned_abs() as u64;
+    let __body = match __ty {
+        'x' => format!("{:x}", __a),
+        'X' => format!("{:X}", __a),
+        'o' => format!("{:o}", __a),
+        'b' => format!("{:b}", __a),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
+        _ => __xlate_group_body(&__a.to_string(), &__sp),
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __body: String = match __sp.precision {
+        Some(__p) => __v.chars().take(__p).collect(),
+        None => __v.to_string(),
+    };
+    __xlate_pad_spec(__body, &__sp, false)
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -787,22 +1087,424 @@ pub const FLUSH_EVERY_EVENTS: i64 = 100;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"USAGE_STATS_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"USAGE_STATS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 pub fn _today_key(now: __XlateDatetime) -> String {
     now.astimezone(__data_JST()).date().isoformat()
 }
 
-// UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/support/usage_stats/usage_stats.py:56:0)
+pub fn _empty_data(now: __XlateDatetime) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("started_at").to_string(),
+                serde_json::to_value(&(now.astimezone(__data_JST()).isoformat())).unwrap(),
+            ),
+            (
+                ("commands").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("actions").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("daily").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("hourly").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_counts` has unannotated parameter(s): raw (core/support/usage_stats/usage_stats.py:66:0)
+pub fn _clean_counts(raw: &Value) -> HashMap<String, i64> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    raw.as_object()
+        .unwrap()
+        .iter()
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                || (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && v.isdigit())
+            {
+                Some((format!("{}", k), (v as i64)))
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashMap<_, _>>()
+}
 
-// UNIMPLEMENTED: function `_clean_hourly` has unannotated parameter(s): raw (core/support/usage_stats/usage_stats.py:76:0)
+pub fn _clean_hourly(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut hourly: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (hour, bucket) in raw.as_object().unwrap().iter() {
+        if (bucket.is_object()) {
+            hourly.insert(
+                format!("{}", hour),
+                HashMap::from([
+                    (
+                        "commands".to_string(),
+                        ({
+                            let __v = (__get(&bucket, "commands")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "actions".to_string(),
+                        ({
+                            let __v = (__get(&bucket, "actions")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                ]),
+            );
+        }
+    }
+    hourly
+}
 
-// UNIMPLEMENTED: function `_clean_daily` has unannotated parameter(s): raw (core/support/usage_stats/usage_stats.py:89:0)
+pub fn _clean_daily(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut daily: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (day, bucket) in raw.as_object().unwrap().iter() {
+        if (bucket.is_object()) {
+            daily.insert(
+                format!("{}", day),
+                HashMap::from([
+                    (
+                        "commands".to_string(),
+                        ({
+                            let __v = (__get(&bucket, "commands")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "actions".to_string(),
+                        ({
+                            let __v = (__get(&bucket, "actions")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                ]),
+            );
+        }
+    }
+    daily
+}
 
-// UNIMPLEMENTED: class UsageStatsStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/support/usage_stats/usage_stats.py:102:0)
+pub struct UsageStatsStore {
+    pub _path: PathBuf,
+    pub _flush_every: i64,
+    pub _flush_interval: f64,
+    pub _lock: std::sync::Arc<__XlateLock>,
+    pub _dirty: i64,
+    pub _last_flush: f64,
+    pub _data: Value,
+}
+impl UsageStatsStore {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/support/usage_stats/usage_stats.py:105:4)
+    pub fn _read_raw(&self) -> Value {
+        if self._path != _DEFAULT_PATH {
+            return crate::core::support::data_paths::read_json(&self._path).unwrap();
+        }
+        crate::core::support::data_paths::load_migrated(&self._path, _STRAY_PATH, true).unwrap()
+    }
+    pub fn _load(&self) -> Value {
+        let mut raw = self._read_raw();
+        if !(raw.is_object()) {
+            return _empty_data(__XlateDatetime::now(Some(__data_JST())));
+        }
+        let mut data = _empty_data(__XlateDatetime::now(Some(__data_JST())));
+        if {
+            let __v = (__get(&raw, "started_at").is_string()).clone();
+            if __v {
+                (raw)
+                    .get("started_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at")))
+                    .clone()
+            } else {
+                __v
+            }
+        } {
+            data["started_at"] = serde_json::to_value(
+                &((raw)
+                    .get("started_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at")))
+                    .clone()),
+            )
+            .unwrap();
+        }
+        data["commands"] = serde_json::to_value(&(_clean_counts(__get(&raw, "commands")))).unwrap();
+        data["actions"] = serde_json::to_value(&(_clean_counts(__get(&raw, "actions")))).unwrap();
+        data["daily"] = serde_json::to_value(&(_clean_daily(__get(&raw, "daily")))).unwrap();
+        data["hourly"] = serde_json::to_value(&(_clean_hourly(__get(&raw, "hourly")))).unwrap();
+        data
+    }
+    pub fn flush(&self) {
+        let __lock_0 = {
+            let __l = self._lock;
+            __l.acquire();
+            __l
+        };
+        let mut payload = self._data.clone();
+        self._dirty = 0;
+        self._last_flush = __xlate_monotonic();
+        __lock_0.release();
+        {
+            match std::fs::create_dir_all(
+                &self
+                    ._path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            ) {
+                Ok(()) => (),
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        let mut tmp = self._path.with_extension(
+            format!(
+                "{}{}",
+                self._path
+                    .extension()
+                    .map(|__s| format!(".{}", __s.to_string_lossy()))
+                    .unwrap_or_default(),
+                ".tmp"
+            )
+            .trim_start_matches('.'),
+        );
+        std::fs::write(&tmp, &serde_json::to_string(&payload).unwrap()).unwrap();
+        std::fs::rename(&tmp, &self._path).unwrap();
+    }
+    pub fn _maybe_flush(&self) {
+        if self._dirty >= self._flush_every
+            || (self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval)
+        {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<()> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        self.flush();
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger()
+                                            .debug(&format!("{}", "usage stats flush failed"));
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return;
+                }
+            }
+        }
+    }
+    pub fn _record(&self, kind: String, key: String, now: Option<__XlateDatetime>) {
+        if !(!(key).is_empty()) {
+            return;
+        }
+        now = {
+            let __v = (now).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                __XlateDatetime::now(Some(__data_JST()))
+            }
+        };
+        let __lock_5 = {
+            let __l = self._lock;
+            __l.acquire();
+            __l
+        };
+        let mut bucket = if kind.as_str() == "commands" {
+            (self._data)
+                .get("commands")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+                .clone()
+        } else {
+            (self._data)
+                .get("actions")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
+                .clone()
+        };
+        bucket[key] = serde_json::to_value(
+            &(__get_or(&bucket, key, serde_json::to_value(&(0)).unwrap()) + 1),
+        )
+        .unwrap();
+        let mut day = _today_key(now);
+        let mut daily = (self._data)
+            .get("daily")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "daily")))
+            .clone();
+        let mut entry = daily.setdefault(
+            day,
+            HashMap::from([("commands".to_string(), 0), ("actions".to_string(), 0)]),
+        );
+        entry[kind] += 1;
+        let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").isoformat();
+        for old in {
+            let __v = (daily);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|d| d < cutoff)
+        .map(|d| d)
+        .collect::<Vec<_>>()
+        {
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/usage_stats/usage_stats.py:178:16)
+        }
+        let mut hour = now.astimezone(__data_JST()).strftime("%Y-%m-%dT%H");
+        let mut hourly = (self._data)
+            .get("hourly")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hourly")))
+            .clone();
+        let mut hentry = hourly.setdefault(
+            hour,
+            HashMap::from([("commands".to_string(), 0), ("actions".to_string(), 0)]),
+        );
+        hentry[kind] += 1;
+        let mut hour_cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").strftime("%Y-%m-%dT%H");
+        for old in {
+            let __v = (hourly);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|h| h < hour_cutoff)
+        .map(|h| h)
+        .collect::<Vec<_>>()
+        {
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/usage_stats/usage_stats.py:189:16)
+        }
+        self._dirty += 1;
+        __lock_5.release();
+        self._maybe_flush();
+    }
+    pub fn record_command(&self, name: String, now: Option<__XlateDatetime>) {
+        self._record("commands".to_string(), name, now);
+    }
+    pub fn record_action(&self, action_id: String, now: Option<__XlateDatetime>) {
+        self._record("actions".to_string(), action_id, now);
+    }
+    pub fn reset(&self, now: Option<__XlateDatetime>) {
+        let __lock_6 = {
+            let __l = self._lock;
+            __l.acquire();
+            __l
+        };
+        self._data = _empty_data({
+            let __v = (now).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                __XlateDatetime::now(Some(__data_JST()))
+            }
+        });
+        self._dirty = 0;
+        __lock_6.release();
+        self.flush();
+    }
+    pub fn snapshot(&self) -> Value {
+        let __lock_7 = {
+            let __l = self._lock;
+            __l.acquire();
+            __l
+        };
+        return self._data.clone();
+        __lock_7.release();
+    }
+}
 
 pub fn top_items(counts: HashMap<String, i64>, limit: i64) -> Vec<(String, i64)> {
     __xlate_slice_vec(
@@ -833,10 +1535,45 @@ pub fn share_percent(count: i64, total: i64) -> f64 {
     if total <= 0 {
         return 0.0;
     }
-    __truediv(((count as f64) * 100.0 as f64), (total as f64))
+    __truediv((count as f64) * 100.0, (total as f64))
 }
 
-// UNIMPLEMENTED: function `format_top_lines` has unannotated parameter(s): label_for (core/support/usage_stats/usage_stats.py:226:0)
+pub fn format_top_lines(counts: HashMap<String, i64>, limit: i64, label_for: &Value) -> String {
+    let mut total = counts
+        .values()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .sum::<i64>();
+    if total <= 0 {
+        return "（まだ記録がありません）".to_string();
+    }
+    let mut lines: Vec<String> = Vec::new();
+    for (rank, (key, count)) in top_items(counts, limit)
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let mut label = "";
+        if label_for.is_some() {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (found) escape into enclosing scope (core/support/usage_stats/usage_stats.py:240:12)
+            if found {
+                label = format!("（{}）", found);
+            }
+        }
+        lines.push(format!(
+            "{}. `{}`{} — {}回 ({}%)",
+            rank,
+            key,
+            label,
+            count,
+            __xlate_pyformat_f64(share_percent(count, total), ".1f")
+        ));
+    }
+    lines.join("\n")
+}
 
 pub fn __global__default_store() -> &'static std::sync::Mutex<Option<UsageStatsStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<UsageStatsStore>>> =
@@ -854,121 +1591,11 @@ pub fn get_store() -> UsageStatsStore {
 pub fn record_command_safely(name: String) {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<()> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().record_command(name, ());
-                None
-            }));
-        match __try_res_0 {
-            Ok(__r) => {
-                if __r.is_some() {
-                    __try_ret_1 = __r;
-                } else {
-                }
-            }
-            Err(__payload) => {
-                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                    let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<()> {
-                                __data_logger().debug(&format!(
-                                    "usage stats: command record failed: {}",
-                                    name
-                                ));
-                                None
-                            },
-                        ));
-                        match __h_res_3 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
-                        }
-                    } else {
-                        __try_pend_2 = Some(__payload);
-                    }
-                } else {
-                    __try_pend_2 = Some(__payload);
-                }
-            }
-        }
-        if let Some(__p) = __try_pend_2 {
-            std::panic::resume_unwind(__p);
-        }
-        if let Some(__v) = __try_ret_1 {
-            return;
-        }
-    }
-}
-
-pub fn record_action_safely(action_id: String) {
-    {
-        __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<()> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().record_action(action_id, ());
-                None
-            }));
-        match __try_res_4 {
-            Ok(__r) => {
-                if __r.is_some() {
-                    __try_ret_5 = __r;
-                } else {
-                }
-            }
-            Err(__payload) => {
-                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                    let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<()> {
-                                __data_logger().debug(&format!(
-                                    "usage stats: action record failed: {}",
-                                    action_id
-                                ));
-                                None
-                            },
-                        ));
-                        match __h_res_7 {
-                            Ok(__hr) => {
-                                __try_ret_5 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
-                            }
-                        }
-                    } else {
-                        __try_pend_6 = Some(__payload);
-                    }
-                } else {
-                    __try_pend_6 = Some(__payload);
-                }
-            }
-        }
-        if let Some(__p) = __try_pend_6 {
-            std::panic::resume_unwind(__p);
-        }
-        if let Some(__v) = __try_ret_5 {
-            return;
-        }
-    }
-}
-
-pub fn flush_safely() {
-    {
-        __xlate_install_exc_hook();
         let mut __try_ret_9: Option<()> = None;
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_8 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().flush();
+                get_store().record_command(name, ());
                 None
             }));
         match __try_res_8 {
@@ -984,7 +1611,10 @@ pub fn flush_safely() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                __data_logger().debug(&format!("{}", "usage stats: flush failed"));
+                                __data_logger().debug(&format!(
+                                    "usage stats: command record failed: {}",
+                                    name
+                                ));
                                 None
                             },
                         ));
@@ -1013,14 +1643,14 @@ pub fn flush_safely() {
     }
 }
 
-pub fn reset_safely() {
+pub fn record_action_safely(action_id: String) {
     {
         __xlate_install_exc_hook();
         let mut __try_ret_13: Option<()> = None;
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().reset(());
+                get_store().record_action(action_id, ());
                 None
             }));
         match __try_res_12 {
@@ -1036,7 +1666,10 @@ pub fn reset_safely() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                __data_logger().debug(&format!("{}", "usage stats: reset failed"));
+                                __data_logger().debug(&format!(
+                                    "usage stats: action record failed: {}",
+                                    action_id
+                                ));
                                 None
                             },
                         ));
@@ -1060,6 +1693,110 @@ pub fn reset_safely() {
             std::panic::resume_unwind(__p);
         }
         if let Some(__v) = __try_ret_13 {
+            return;
+        }
+    }
+}
+
+pub fn flush_safely() {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<()> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                get_store().flush();
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!("{}", "usage stats: flush failed"));
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return;
+        }
+    }
+}
+
+pub fn reset_safely() {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_21: Option<()> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                get_store().reset(());
+                None
+            }));
+        match __try_res_20 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_21 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!("{}", "usage stats: reset failed"));
+                                None
+                            },
+                        ));
+                        match __h_res_23 {
+                            Ok(__hr) => {
+                                __try_ret_21 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_22 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_22 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_22 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_22 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_21 {
             return;
         }
     }

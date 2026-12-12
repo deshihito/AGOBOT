@@ -719,6 +719,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2087,12 +2146,15 @@ impl GameHubOneStepTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut counts = serde_json::json!({});
+        let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
         for genre in GAME_GENRE_BY_GAME.values() {
-            counts[genre] = serde_json::json!(__get_or(&counts, genre, serde_json::json!(0)) + 1);
+            counts[genre] = serde_json::to_value(
+                &(__get_or(&counts, genre, serde_json::to_value(&(0)).unwrap()) + 1),
+            )
+            .unwrap();
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(counts.as_object().unwrap().values().all(|n| *n >= 2)),
+            __XlatePyVal::Bool((counts.as_object().unwrap().values().all(|n| *n >= 2))),
             self.__base.long_message,
             None,
         );
@@ -2166,7 +2228,7 @@ pub fn fake_interaction() -> __XlateNamespace {
     // import types (SimpleNamespace mapped)
     __XlateNamespace::new(vec![(
         "response".to_string(),
-        serde_json::json!(FakeResponse::new()),
+        serde_json::to_value(&(FakeResponse::new())).unwrap(),
     )])
 }
 
@@ -2385,7 +2447,7 @@ impl GameHubPagerTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = GAME_ORDER[-1 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        select._values = vec![target];
+        select._values = vec![target.to_string()];
         let mut interaction = fake_interaction();
         (select.callback(interaction)).await;
         __xlate_assert_eq(

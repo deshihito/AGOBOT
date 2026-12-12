@@ -651,6 +651,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1889,19 +1948,23 @@ fn __xlate_assert_count_eq(
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_api_client.py:3:0)
 
 pub use crate::core::support::api_client::create_client_from_env;
+pub use crate::core::support::api_client::APIClient;
 pub use crate::core::support::api_client::APIError;
-// UNIMPLEMENTED: project import `core.support.api_client` has unresolved symbol(s): APIClient (tests/test_api_client.py:5:0)
 
 pub struct APIClientTest {
     pub __base: __XlateTestCase,
-    pub client: Option<Value>,
+    pub client: APIClient,
     pub response: Option<Value>,
 }
 impl APIClientTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            client: None,
+            client: crate::core::support::api_client::APIClient::new(
+                String::new(),
+                String::new(),
+                0.0f64,
+            ),
             response: None,
         };
         __this
@@ -1966,11 +2029,12 @@ impl APIClientTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.client = Some(serde_json::json!(APIClient(
-            "http://127.0.0.1:8787/",
-            "test-secret"
-        )));
-        self.response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)")));
+        self.client = APIClient::new(
+            "http://127.0.0.1:8787/".to_string(),
+            "test-secret".to_string(),
+            3,
+        );
+        self.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.response.json.return_value = HashMap::from([(
             "data".to_string(),
             vec![HashMap::from([("balance".to_string(), 10)])],
@@ -2009,7 +2073,7 @@ impl APIClientTest {
     }
     pub fn test_range_validation(&mut self) {
         let __ut_res_1 = __xlate_catch(|| {
-            self.client.table("users").range(5, 4);
+            self.client.table("users".to_string()).range(5, 4);
         });
         let _ = __xlate_check_raises(
             __ut_res_1,

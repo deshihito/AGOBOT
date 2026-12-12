@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_phase_summary.py",
  "from": "python",
  "to": "rust",
- "total": 234,
- "full": 191,
- "partial": 9,
+ "total": 267,
+ "full": 223,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_jinrou_phase_summary.py:9:0",
@@ -43,10 +43,22 @@
    "reason": "return type of `embeds` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:35:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `panel_texts` cannot be determined uniquely from its return statements"
+   "src": "tests/test_jinrou_phase_summary.py:39:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_phase_summary.py:42:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_phase_summary.py:43:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_jinrou_phase_summary.py:47:0",
@@ -91,24 +103,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:89:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `panel_texts` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_phase_summary.py:92:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -145,24 +139,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_phase_summary.py:119:16",
    "node": "MethodCall",
    "rule": null,
@@ -197,18 +173,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:127:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:128:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -229,6 +193,18 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_phase_summary.py:35:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `panel_texts` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_jinrou_phase_summary.py:38:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_jinrou_phase_summary.py:86:45",

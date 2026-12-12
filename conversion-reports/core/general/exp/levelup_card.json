@@ -2,27 +2,15 @@
  "source": "core/general/exp/levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 83,
- "partial": 1,
+ "total": 311,
+ "full": 300,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/general/exp/levelup_card.py:10:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/general/exp/levelup_card.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function palette: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/exp/levelup_card.py:62:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
   },
   {
    "src": "core/general/exp/levelup_card.py:66:12",
@@ -71,15 +59,15 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/exp/levelup_card.py:15:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `THEMES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/exp/levelup_card.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `THEMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
   {
    "src": "core/general/exp/levelup_card.py:80:39",
    "node": "DictLit",

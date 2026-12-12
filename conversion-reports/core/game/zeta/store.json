@@ -2,9 +2,9 @@
  "source": "core/game/zeta/store.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 28,
- "partial": 12,
+ "total": 88,
+ "full": 55,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/zeta/store.py:1:0",
@@ -73,16 +73,22 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/game/zeta/store.py:86:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function list: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/zeta/store.py:87:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/zeta/store.py:90:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function get: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/zeta/store.py:88:38",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/game/zeta/store.py:88:62",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/zeta/store.py:93:4",
@@ -175,6 +181,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/zeta/store.py:88:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/zeta/store.py:91:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

@@ -34,7 +34,7 @@
    "src": "core/game/sudoku/cog.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): board_text, daily_puzzle, generate, is_complete_and_valid"
+   "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): board_text, is_complete_and_valid"
   },
   {
    "src": "core/game/sudoku/cog.py:28:0",

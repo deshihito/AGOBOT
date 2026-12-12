@@ -4,6 +4,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -98,6 +108,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -652,6 +670,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1894,8 +1971,12 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_ticket_upgrades.py:8:0)
 
+pub use crate::core::support::ticket::cog::build_transcript;
+pub use crate::core::support::ticket::cog::format_ticket_types;
+pub use crate::core::support::ticket::cog::parse_ticket_types;
+pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TicketCog, TicketPanelView, build_transcript, format_ticket_types, get_ticket_settings, parse_ticket_types (tests/test_ticket_upgrades.py:10:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TicketCog, get_ticket_settings (tests/test_ticket_upgrades.py:10:0)
 
 #[derive(Debug)]
 pub struct _FakeStore {
@@ -1961,47 +2042,198 @@ impl TicketTypesTests {
         __errs
     }
     pub fn test_parse_lines(&mut self) {
-        let mut parsed = parse_ticket_types("質問 | 555 | 10,20\n不具合報告\n質問 | 777");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut parsed =
+            parse_ticket_types("質問 | 555 | 10,20\n不具合報告\n質問 | 777".to_string());
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (parsed
+                    .iter()
+                    .map(|item| {
+                        (*item)
+                            .get("name")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("質問").to_string()),
+                __XlatePyVal::Str(("不具合報告").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&parsed, 0 as i64))
+                    .get("category_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((555) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&parsed, 0 as i64))
+                    .get("operator_role_ids")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "operator_role_ids"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((10) as i128),
+                __XlatePyVal::Int((20) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((__xlate_index(&parsed, 1 as i64))
+                    .get("category_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         __xlate_assert_true(
-            __XlatePyVal::Bool(parsed.into_iter().all(|item| *item["id"])),
+            __XlatePyVal::Bool(
+                (parsed.iter().all(|item| {
+                    __truthy(
+                        &(*item)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone(),
+                    )
+                })),
+            ),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_parse_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (parse_ticket_types("".to_string()))
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (parse_ticket_types("\n  \n".to_string()))
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_format_roundtrip_names(&mut self) {
-        let mut parsed = parse_ticket_types("質問 | 555 | 10,20");
+        let mut parsed = parse_ticket_types("質問 | 555 | 10,20".to_string());
         let mut text = format_ticket_types(parsed);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("質問").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("555").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("10,20").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_settings_normalizes_types_and_caps(&mut self) {
         let mut raw = HashMap::from([(
             "types".to_string(),
             vec![
-                serde_json::json!({ "id": "a", "name": "質問", "category_id": 5, "operator_role_ids": vec![1, "x".to_string(), 2] }),
-                serde_json::json!({ "id": "b", "name": "質問", "category_id": (), "operator_role_ids": vec![] }),
-                serde_json::json!({ "id": "c", "name": "", "category_id": (), "operator_role_ids": vec![] }),
+                serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&("質問")).unwrap(),
+                        ),
+                        (
+                            ("category_id").to_string(),
+                            serde_json::to_value(&(5)).unwrap(),
+                        ),
+                        (
+                            ("operator_role_ids").to_string(),
+                            serde_json::to_value(
+                                &(vec![
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&("x")).unwrap(),
+                                    serde_json::to_value(&(2)).unwrap(),
+                                ]),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&("質問")).unwrap(),
+                        ),
+                        (
+                            ("category_id").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                        (
+                            ("operator_role_ids").to_string(),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("c")).unwrap()),
+                        (("name").to_string(), serde_json::to_value(&("")).unwrap()),
+                        (
+                            ("category_id").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                        (
+                            ("operator_role_ids").to_string(),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ],
         )]);
         let mut types_list = _settings(raw)["types"];
@@ -2016,9 +2248,30 @@ impl TicketTypesTests {
         );
     }
     pub fn test_settings_transcript_and_assignments(&mut self) {
-        let mut s = _settings(
-            serde_json::json!({ "transcript_channel_id": 42, "assignments": serde_json::json!({ "100": 7, "bad": 8, "101": "x", "102": -1 }) }),
-        );
+        let mut s = _settings(serde_json::Value::Object(
+            vec![
+                (
+                    ("transcript_channel_id").to_string(),
+                    serde_json::to_value(&(42)).unwrap(),
+                ),
+                (
+                    ("assignments").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("100").to_string(), serde_json::to_value(&(7)).unwrap()),
+                            (("bad").to_string(), serde_json::to_value(&(8)).unwrap()),
+                            (("101").to_string(), serde_json::to_value(&("x")).unwrap()),
+                            (("102").to_string(), serde_json::to_value(&(-1)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2081,18 +2334,36 @@ impl TranscriptTests {
     pub fn test_build_transcript_lines(&mut self) {
         let mut text = build_transcript(
             vec![
-                self._message("あおい", "助けてください", ()),
-                self._message(
-                    "運営",
-                    "確認します",
-                    vec!["https://example.com/a.png".to_string()],
-                ),
+                serde_json::to_value(&(self._message("あおい", "助けてください", ()))).unwrap(),
+                serde_json::to_value(
+                    &(self._message(
+                        "運営",
+                        "確認します",
+                        vec!["https://example.com/a.png".to_string()],
+                    )),
+                )
+                .unwrap(),
             ],
             12345,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("チケット 12345").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("[2026-10-30 11:00 UTC] あおい: 助けてください").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("[添付: https://example.com/a.png]").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2134,7 +2405,7 @@ impl UpgradeViewShapeTests {
         __errs
     }
     pub fn test_panel_view_with_types(&mut self) {
-        let mut view = TicketPanelView(vec![
+        let mut view = TicketPanelView::new(vec![
             HashMap::from([("id".to_string(), "t1"), ("name".to_string(), "質問")]),
             HashMap::from([("id".to_string(), "t2"), ("name".to_string(), "不具合")]),
         ]);

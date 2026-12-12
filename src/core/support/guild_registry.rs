@@ -13,8 +13,113 @@
 //! 構造の定期更新は公開ランキング Cog の1時間ループが sync_all を兼ねる。
 //! 書き込みはすべて background（失敗しても Bot の動作は止めない。次回起動時に直る）。
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
 use serde_json::Value;
 
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -151,11 +256,318 @@ pub fn _now_iso() -> String {
     datetime.datetime.now(datetime.timezone.utc).isoformat()
 }
 
-// UNIMPLEMENTED: function `count_recent_joins` has unannotated parameter(s): events, now (core/support/guild_registry.py:34:0)
+// UNIMPLEMENTED: function `count_recent_joins` has unannotated parameter(s): now (core/support/guild_registry.py:34:0)
 
-// UNIMPLEMENTED: function `_structure` has unannotated parameter(s): guild (core/support/guild_registry.py:57:0)
+pub fn _structure(guild: &Value) -> Value {
+    let mut channels: Vec<Value> = vec![];
+    for channel in {
+        let __v = (guild
+            .get("channels")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        let mut channel_id = getattr(channel, "id", ());
+        if !({
+            let _ = &channel_id;
+            false
+        }) || {
+            let _ = &channel_id;
+            false
+        } {
+            continue;
+        }
+        let mut ctype = getattr(channel, "type", ());
+        channels.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(format!("{}", channel_id))).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = (getattr(channel, "name", "")).clone();
+                            if !__v.is_empty() {
+                                __v
+                            } else {
+                                ""
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = ({
+                                let _ = &ctype;
+                                0
+                            })
+                            .clone();
+                            if (__v != 0) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("position").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (getattr(channel, "position", 0)).clone();
+                            if (__v != 0) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    channels.sort_by_cached_key(|item| {
+        (
+            (*item)
+                .get("position")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "position")))
+                .clone(),
+            ((*item)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone() as i64),
+        )
+    });
+    let mut roles: Vec<Value> = vec![];
+    for role in {
+        let __v = (guild
+            .get("roles")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        let mut role_id = getattr(role, "id", ());
+        if !({
+            let _ = &role_id;
+            false
+        }) || {
+            let _ = &role_id;
+            false
+        } {
+            continue;
+        }
+        roles.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(format!("{}", role_id))).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = (getattr(role, "name", "")).clone();
+                            if !__v.is_empty() {
+                                __v
+                            } else {
+                                ""
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("position").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (getattr(role, "position", 0)).clone();
+                            if (__v != 0) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    roles.sort_by_cached_key(|item| {
+        (
+            -(*item)
+                .get("position")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "position")))
+                .clone(),
+            ((*item)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone() as i64),
+        )
+    });
+    let mut bots: Vec<HashMap<String, String>> = vec![];
+    for member in {
+        let __v = (guild
+            .get("members")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        let mut member_id = getattr(member, "id", ());
+        if !(getattr(member, "bot", false)) {
+            continue;
+        }
+        if !({
+            let _ = &member_id;
+            false
+        }) || {
+            let _ = &member_id;
+            false
+        } {
+            continue;
+        }
+        bots.push(HashMap::from([
+            ("id".to_string(), format!("{}", member_id)),
+            (
+                "name".to_string(),
+                format!("{}", {
+                    let __v = (getattr(member, "display_name", ())).clone();
+                    if __v {
+                        __v
+                    } else {
+                        {
+                            let __v = (getattr(member, "name", "")).clone();
+                            if !__v.is_empty() {
+                                __v
+                            } else {
+                                ""
+                            }
+                        }
+                    }
+                }),
+            ),
+        ]));
+    }
+    bots.sort_by_cached_key(|item| {
+        __xlate_parse_int(
+            &*item
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "id")))
+                .clone(),
+        )
+    });
+    let mut me = guild
+        .get("me")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut me_id = if me.is_some() {
+        {
+            let _ = &me;
+            ()
+        }
+    } else {
+        ()
+    };
+    let mut bot_info = ();
+    if {
+        let _ = &me_id;
+        false
+    } && !({
+        let _ = &me_id;
+        false
+    }) {
+        bot_info = HashMap::from([
+            ("id".to_string(), format!("{}", me_id)),
+            (
+                "name".to_string(),
+                format!("{}", {
+                    let __v = ({
+                        let _ = &me;
+                        ()
+                    })
+                    .clone();
+                    if __v {
+                        __v
+                    } else {
+                        {
+                            let __v = ({
+                                let _ = &me;
+                                ""
+                            })
+                            .clone();
+                            if !__v.is_empty() {
+                                __v
+                            } else {
+                                ""
+                            }
+                        }
+                    }
+                }),
+            ),
+        ]);
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("channels").to_string(),
+                serde_json::to_value(&(channels)).unwrap(),
+            ),
+            (
+                ("roles").to_string(),
+                serde_json::to_value(&(roles)).unwrap(),
+            ),
+            (("bots").to_string(), serde_json::to_value(&(bots)).unwrap()),
+            (
+                ("bot").to_string(),
+                serde_json::to_value(&(bot_info)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_guild_value` has unannotated parameter(s): guild (core/support/guild_registry.py:115:0)
+pub fn _guild_value(guild: &Value) -> Value {
+    let mut icon = guild
+        .get("icon")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut icon_key = if icon.is_some() {
+        {
+            let _ = &icon;
+            ()
+        }
+    } else {
+        ()
+    };
+    todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
+}
 
 #[derive(Debug)]
 pub struct GuildRegistry {
@@ -168,26 +580,73 @@ impl GuildRegistry {
             kv: None,
             history_kv: None,
         };
-        __this.kv = Some(serde_json::json!((kv).is_some() || KVStore(NAMESPACE)));
-        __this.history_kv = Some(serde_json::json!(
-            (history_kv).is_some() || KVStore(HISTORY_NAMESPACE)
-        ));
+        __this.kv = Some(serde_json::to_value(&((kv).is_some() || KVStore(NAMESPACE))).unwrap());
+        __this.history_kv = Some(
+            serde_json::to_value(&((history_kv).is_some() || KVStore(HISTORY_NAMESPACE))).unwrap(),
+        );
         __this
     }
-    pub async fn record<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `record` has unannotated parameter `guild`")
+    pub async fn record(&mut self, guild: &Value) {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:133:8)
     }
-    pub async fn record_event<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `record_event` has unannotated parameter `guild`")
+    pub async fn record_event(&mut self, guild: &Value, event: String) {
+        if !("joined", "removed").contains(&event) {
+            return;
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:146:8)
     }
-    pub async fn load_history(&mut self) {
-        todo!("UNIMPLEMENTED: method `load_history` return type annotation has no Rust equivalent")
+    pub async fn load_history(&mut self) -> Vec<Value> {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:162:8)
+        rows.values()
+            .into_iter()
+            .filter(|value| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|value| value)
+            .collect::<Vec<_>>()
     }
     pub async fn remove(&mut self, guild_id: i64) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:170:8)
     }
-    pub async fn sync_all<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `sync_all` has unannotated parameter `guilds`")
+    pub async fn sync_all(&mut self, guilds: &Value) {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:177:8)
+        let mut seen: HashSet<String> = std::collections::HashSet::new();
+        for guild in {
+            let __v = (guilds);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            let mut guild_id = guild
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            if !({
+                let _ = &guild_id;
+                false
+            }) || {
+                let _ = &guild_id;
+                false
+            } {
+                continue;
+            }
+            {
+                seen.insert(format!("{}", guild_id));
+            };
+            (self.record(&guild)).await;
+        }
+        for key in current.into_iter().collect::<Vec<_>>() {
+            if !seen.contains(&key) {
+                (self.remove((key as i64))).await;
+            }
+        }
     }
 }
 

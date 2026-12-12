@@ -2089,11 +2089,11 @@ pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
         }
         __v
     }
-    .into_iter()
+    .iter()
     .map(|r| {
         explicit
-            .get(&r)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", r)))
+            .get(&*r)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *r)))
             .clone()
     })
     .collect::<Vec<_>>();

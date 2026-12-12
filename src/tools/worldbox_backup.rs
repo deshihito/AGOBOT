@@ -3469,7 +3469,13 @@ pub fn main() {
             )
             .unwrap();
             let mut counts = __xlate_block_on(restore_all(data, args.clone().get_bool("yes")));
-            let mut total = counts.values().into_iter().sum::<i64>();
+            let mut total = counts
+                .values()
+                .cloned()
+                .collect::<Vec<_>>()
+                .iter()
+                .cloned()
+                .sum::<i64>();
             let mut mode = if args.clone().get_bool("yes") {
                 "restore"
             } else {

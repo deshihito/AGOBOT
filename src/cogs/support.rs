@@ -433,15 +433,20 @@ pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
 // UNIMPLEMENTED: project import `core.support.server_analytics.cog` has unresolved symbol(s): ServerAnalyticsCog, ServerAnalyticsView (cogs/support.py:217:0)
 
 pub use crate::core::support::server_assist::discover_features;
-// UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): has_manage_permission, ServerAssistCog (cogs/support.py:225:0)
+pub use crate::core::support::server_assist::has_manage_permission;
+// UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): ServerAssistCog (cogs/support.py:225:0)
 
 pub use crate::core::support::server_setup::cog::build_welcome_view;
+pub use crate::core::support::server_setup::cog::format_onboarding_report;
+pub use crate::core::support::server_setup::cog::format_permission_report;
+pub use crate::core::support::server_setup::cog::has_missing_permissions;
+pub use crate::core::support::server_setup::cog::welcome_stats;
 pub use crate::core::support::server_setup::cog::EMBED_COLOR;
 pub use crate::core::support::server_setup::cog::ONBOARDING_SECTION;
 pub use crate::core::support::server_setup::cog::SITE_URL;
 pub use crate::core::support::server_setup::cog::SUPPORT_SERVER_URL;
 pub use crate::core::support::server_setup::cog::WELCOME_VERSION;
-// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, welcome_stats, WelcomeView, _missing, check_permissions, format_permission_report, check_onboarding_permissions, has_missing_permissions, format_onboarding_report, ServerSetup (cogs/support.py:234:0)
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, WelcomeView, _missing, check_permissions, check_onboarding_permissions, ServerSetup (cogs/support.py:234:0)
 
 // UNIMPLEMENTED: project import `core.support.stat.cog` has unresolved symbol(s): SystemInfoCog (cogs/support.py:260:0)
 
@@ -453,13 +458,21 @@ pub use crate::core::support::status_updater::cog::TEXT_TEMPLATE;
 pub use crate::core::support::status_updater::cog::UPDATE_MINUTES;
 // UNIMPLEMENTED: project import `core.support.status_updater.cog` has unresolved symbol(s): TARGET_GUILD_ID, _ACTIVITY_TYPES, StatusUpdater (cogs/support.py:265:0)
 
+pub use crate::core::support::ticket::cog::_int_list;
+pub use crate::core::support::ticket::cog::_normalize_assignments;
+pub use crate::core::support::ticket::cog::_normalize_types;
+pub use crate::core::support::ticket::cog::_ticket_embed;
+pub use crate::core::support::ticket::cog::build_transcript;
+pub use crate::core::support::ticket::cog::format_ticket_types;
+pub use crate::core::support::ticket::cog::parse_ticket_types;
+pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
 pub use crate::core::support::ticket::cog::MAX_TICKET_TYPES;
 pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
 pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
 pub use crate::core::support::ticket::cog::TICKET_SECTION;
 pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
-// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog (cogs/support.py:280:0)
+// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, get_ticket_settings, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;
@@ -521,8 +534,22 @@ pub const _FEATURE_MODULES: (
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (cogs/support.py:356:0)
 
+pub fn __data__ALLSTATS_NAMES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "FIELD_VALUE_LIMIT".to_string(),
+            "_limit_field_value".to_string(),
+            "SystemStatsCog".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn __getattr__(name: String) -> Value {
-    if _ALLSTATS_NAMES.contains(&name) {
+    if __data__ALLSTATS_NAMES().contains(&name) {
         let mut _module = importlib.import_module("core.support.allstats.cog");
         return getattr(_module, name);
     }
@@ -539,26 +566,4 @@ pub fn __getattr__(name: String) -> Value {
     );
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _ALLSTATS_NAMES = std::collections::HashSet::from([
-            "FIELD_VALUE_LIMIT".to_string(),
-            "_limit_field_value".to_string(),
-            "SystemStatsCog".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

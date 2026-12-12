@@ -1448,6 +1448,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2839,16 +2898,16 @@ impl LogicTest {
         __xlate_assert_in(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int((1) as i128),
-                __XlatePyVal::Str("3".to_string()),
+                __XlatePyVal::Str(("3").to_string()),
             ]),
             __XlatePyVal::List(
-                ranks
+                (ranks)
                     .iter()
                     .map(|__pyv_2| {
-                        let __pyt_3 = __pyv_2;
+                        let __pyt_3 = (__pyv_2);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*&__pyt_3.0) as i128),
-                            __XlatePyVal::Str(&__pyt_3.1.to_string()),
+                            __XlatePyVal::Int((*(&__pyt_3.0)) as i128),
+                            __XlatePyVal::Str((&__pyt_3.1).to_string()),
                         ])
                     })
                     .collect(),
@@ -2859,16 +2918,16 @@ impl LogicTest {
         __xlate_assert_in(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int((3) as i128),
-                __XlatePyVal::Str("5".to_string()),
+                __XlatePyVal::Str(("5").to_string()),
             ]),
             __XlatePyVal::List(
-                ranks
+                (ranks)
                     .iter()
                     .map(|__pyv_6| {
-                        let __pyt_7 = __pyv_6;
+                        let __pyt_7 = (__pyv_6);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*&__pyt_7.0) as i128),
-                            __XlatePyVal::Str(&__pyt_7.1.to_string()),
+                            __XlatePyVal::Int((*(&__pyt_7.0)) as i128),
+                            __XlatePyVal::Str((&__pyt_7.1).to_string()),
                         ])
                     })
                     .collect(),
@@ -2885,7 +2944,7 @@ impl LogicTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(on_pair.into_iter().all(|p| ((*p).len() as i64) == 2)),
+            __XlatePyVal::Bool((on_pair.into_iter().all(|p| ((*p).len() as i64) == 2))),
             self.__base.long_message,
             None,
         );
@@ -2895,15 +2954,15 @@ impl LogicTest {
         );
         let mut on_k_rev = d.legal_plays(hand, ("SK",), true);
         __xlate_assert_in(
-            __XlatePyVal::Str("3".to_string()),
+            __XlatePyVal::Str(("3").to_string()),
             __XlatePyVal::List(
-                on_k_rev
+                (on_k_rev
                     .into_iter()
                     .map(|p| crate::core::game::daifugo::cog::rank(p[0 as usize]))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str(__pyv_9.to_string()))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -3054,50 +3113,50 @@ impl LogicTest {
     }
     pub fn test_registered(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::hub::party_ranking::is_ranked(
-                "daifugo".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::party_ranking::is_ranked("daifugo".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("daifugo".to_string()),
+            __XlatePyVal::Str(("daifugo").to_string()),
             {
-                let __pyt_11 = crate::core::game::hub::party_ranking::KNOWN_GAMES;
+                let __pyt_11 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_11.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.18.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.19.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.20.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.21.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.22.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.23.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.24.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.25.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.26.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.27.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.28.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.29.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.30.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.31.to_string()),
-                    __XlatePyVal::Str(&__pyt_11.32.to_string()),
+                    __XlatePyVal::Str((&__pyt_11.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.32).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -3114,7 +3173,7 @@ pub struct DaifugoFlowTest {
     pub __base: __XlateTestCase,
     pub guild: FakeGuild,
     pub channel: FakeChannel,
-    pub members: Option<Value>,
+    pub members: HashMap<i64, FakeMember>,
     pub cog: Option<Value>,
 }
 impl DaifugoFlowTest {
@@ -3127,7 +3186,7 @@ impl DaifugoFlowTest {
                 serde_json::Value::Null,
                 String::new(),
             ),
-            members: None,
+            members: std::collections::HashMap::new(),
             cog: None,
         };
         __this
@@ -3260,11 +3319,13 @@ impl DaifugoFlowTest {
     pub async fn asyncSetUp(&mut self) {
         self.guild = FakeGuild::new(66);
         self.channel = FakeChannel::new(660, self.guild, "game".to_string());
-        self.members = Some(serde_json::json!((1, 2, 3)
-            .into_iter()
-            .map(|i| (i, FakeMember::new(i, self.guild, ())))
-            .collect::<std::collections::HashMap<_, _>>()));
-        self.cog = Some(serde_json::json!(d.Daifugo(__XlateNamespace::new(vec![]))));
+        self.members = {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|i| (i, FakeMember::new(i, self.guild, ())))
+        .collect::<std::collections::HashMap<_, _>>();
+        self.cog = Some(serde_json::to_value(&(d.Daifugo(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn start<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
@@ -3277,30 +3338,26 @@ impl DaifugoFlowTest {
     pub async fn test_three_humans_play_by_menu(&mut self) {
         let mut before = crate::core::game::hub::party_ranking::shared()
             .memory
-            .get((66, "daifugo"), serde_json::json!({}))
+            .get(
+                (66, "daifugo"),
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            )
             .values()
             .into_iter()
             .sum::<i64>();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_daifugo_flow.py:130:8)
         let mut texts = self.channel.texts();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        for t in ("大富豪:", "平民:", "大貧民:").into_iter() {
+        for t in {
+            let __t = (("大富豪:", "平民:", "大貧民:"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (crate::core::game::hub::party_ranking::shared()
-                    .memory
-                    .get((66, "daifugo"), serde_json::json!({}))
-                    .values()
-                    .into_iter()
-                    .sum::<i64>()) as i128,
-            ),
-            __XlatePyVal::Int((before + 1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         self.assert_no_emoji();
         todo!(
@@ -3308,16 +3365,15 @@ impl DaifugoFlowTest {
         );
     }
     pub async fn test_solo_with_bots_and_timeout_pass(&mut self) {
-        let mut before = dict(
-            crate::core::game::hub::party_ranking::shared()
-                .memory
-                .get((66, "daifugo"), serde_json::json!({})),
-        );
+        let mut before = dict(crate::core::game::hub::party_ranking::shared().memory.get(
+            (66, "daifugo"),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_daifugo_flow.py:168:8)
         take_idle_turn.assert_not_called();
         let mut texts = self.channel.texts();
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"時間切れのため"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"時間切れのため")))),
             self.__base.long_message,
             None,
         );
@@ -3332,7 +3388,7 @@ impl DaifugoFlowTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_daifugo_flow.py:180:8)
         let mut texts = self.channel.texts();
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"時間切れのため"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"時間切れのため")))),
             self.__base.long_message,
             None,
         );
@@ -3352,7 +3408,11 @@ impl DaifugoFlowTest {
         g.auto_ended = true;
         g.finished = vec![-1, 1, -2];
         g.phase = "done";
-        let mut log_msg = (self.channel.send("行動ログ", serde_json::json!({}))).await;
+        let mut log_msg = (self.channel.send(
+            "行動ログ",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_daifugo_flow.py:196:8)
         (self.cog.finish(self.channel, g)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

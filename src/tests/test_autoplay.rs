@@ -1127,6 +1127,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2699,7 +2758,7 @@ impl TakeIdleTurnTest {
     }
     pub async fn test_disabled_server_returns_none(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::support::guild_settings::autoplay_enabled(5)),
+            __XlatePyVal::Bool((crate::core::support::guild_settings::autoplay_enabled(5))),
             self.__base.long_message,
             None,
         );
@@ -2707,7 +2766,7 @@ impl TakeIdleTurnTest {
             .update(5, crate::core::support::guild_settings::AUTOPLAY_SECTION))
         .await;
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::support::guild_settings::autoplay_enabled(5)),
+            __XlatePyVal::Bool((crate::core::support::guild_settings::autoplay_enabled(5))),
             self.__base.long_message,
             None,
         );
@@ -2718,10 +2777,9 @@ impl TakeIdleTurnTest {
         ask.assert_not_called();
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.channel
-                    .sent
+                (self.channel.sent)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2845,11 +2903,13 @@ impl UnoAutoplayTest {
         use_temp_settings(self);
         self.guild = FakeGuild::new(1);
         self.channel = FakeChannel::new(200, self.guild, "game".to_string());
-        self.players = (1, 2, 3)
-            .into_iter()
-            .map(|i| FakeMember::new(i, self.guild, ()))
-            .collect::<Vec<_>>();
-        self.cog = Some(serde_json::json!(uno.Uno(FakeBot(self.channel))));
+        self.players = {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|i| FakeMember::new(i, self.guild, ()))
+        .collect::<Vec<_>>();
+        self.cog = Some(serde_json::to_value(&(uno.Uno(FakeBot(self.channel)))).unwrap());
         let mut game = crate::core::game::uno::cog::UnoGame::new(self.channel.id, 1);
         game.players = vec![1, 2, 3];
         game.hands = HashMap::from([
@@ -2857,12 +2917,21 @@ impl UnoAutoplayTest {
             (2, vec!["赤の3".to_string()]),
             (3, vec!["青の1".to_string()]),
         ]);
-        game.deck = vec!["黄の9".to_string()] * 30;
+        game.deck = {
+            let __seq = (vec!["黄の9".to_string()]);
+            let __n = (30).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
         game.discard_pile = vec!["赤の5".to_string()];
         game.current_color = "赤";
         game.is_started = true;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_autoplay.py:122:8)
-        self.game = Some(serde_json::json!(game));
+        self.game = Some(serde_json::to_value(&(game)).unwrap());
     }
     pub async fn test_d1_plays_a_card_on_timeout(&mut self) {
         (self.cog.send_game_panel(self.channel, self.game)).await;
@@ -2877,10 +2946,12 @@ impl UnoAutoplayTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(self.channel.sent.iter().any(|m| {
-                *m.text()
-                    .contains(&"放置したため、代わりに[赤の1] を出しました")
-            })),
+            __XlatePyVal::Bool(
+                (self.channel.sent.iter().any(|m| {
+                    *m.text()
+                        .contains(&"放置したため、代わりに[赤の1] を出しました")
+                })),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2896,10 +2967,11 @@ impl UnoAutoplayTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                self.channel
+                (self
+                    .channel
                     .sent
                     .iter()
-                    .any(|m| *m.text().contains(&"代わりに山札から1枚引いてパスしました")),
+                    .any(|m| *m.text().contains(&"代わりに山札から1枚引いてパスしました"))),
             ),
             self.__base.long_message,
             None,
@@ -2922,10 +2994,11 @@ impl UnoAutoplayTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                self.channel
+                (self
+                    .channel
                     .sent
                     .iter()
-                    .any(|m| *m.text().contains(&"時間切れのため、山札から1枚引いてパス")),
+                    .any(|m| *m.text().contains(&"時間切れのため、山札から1枚引いてパス"))),
             ),
             self.__base.long_message,
             None,
@@ -3052,7 +3125,7 @@ impl JinrouAutoplayTest {
             .iter()
             .map(|i| FakeMember::new(*i, self.guild, ()))
             .collect::<Vec<_>>();
-        self.cog = Some(serde_json::json!(jinrou.JinrouCog(FakeBot(self.channel))));
+        self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
         let mut p = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
         p.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -3069,7 +3142,7 @@ impl JinrouAutoplayTest {
             (4, "あごむに破道砲"),
         ]);
         game.day_count = 3;
-        self.game = Some(serde_json::json!(game));
+        self.game = Some(serde_json::to_value(&(game)).unwrap());
     }
     pub async fn test_night_fills_idle_wolf_and_knight(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:172:8)
@@ -3080,10 +3153,11 @@ impl JinrouAutoplayTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                self.channel
+                (self
+                    .channel
                     .sent
                     .iter()
-                    .any(|m| *m.text().contains(&"放置したため、代わりに")),
+                    .any(|m| *m.text().contains(&"放置したため、代わりに"))),
             ),
             self.__base.long_message,
             None,
@@ -3109,7 +3183,7 @@ impl JinrouAutoplayTest {
             crate::core::support::guild_settings::AUTOPLAY_SECTION,
         ))
         .await;
-        self.game.voted_count = serde_json::json!({});
+        self.game.voted_count = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:190:8)
         ask.assert_not_called();
         todo!(

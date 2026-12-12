@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 142,
- "full": 137,
+ "full": 138,
  "partial": 1,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/render.py:50:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group_points` has no rule"
   },
   {
    "src": "core/support/earthquake/render.py:66:0",

@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 638,
- "full": 555,
- "partial": 12,
+ "total": 1148,
+ "full": 1056,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/welcome.py:11:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): format_template, get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:15:0",
@@ -71,12 +59,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:173:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:180:10",
@@ -337,28 +319,10 @@
    "reason": "method `save` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:245:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:260:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_member_name` has unannotated parameter(s): member"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:264:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_avatar_url` has unannotated parameter(s): member"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:269:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_embed` has unannotated parameter(s): member, guild"
+   "src": "core/support/server_assist/features/welcome.py:286:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `utcnow` has no rule"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:299:4",
@@ -394,37 +358,37 @@
    "src": "core/support/server_assist/features/welcome.py:428:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_welcome_image_file` has unannotated parameter(s): member, guild, settings_value"
+   "reason": "function _welcome_image_file: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:452:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_send` has unannotated parameter(s): guild, member, settings_value"
+   "src": "core/support/server_assist/features/welcome.py:461:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:503:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_member_join` has unannotated parameter(s): cog, member"
+   "src": "core/support/server_assist/features/welcome.py:473:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:512:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_member_remove` has unannotated parameter(s): cog, member"
+   "src": "core/support/server_assist/features/welcome.py:489:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:521:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/features/welcome.py:489:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.AllowedMentions` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:36:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `CARD_THEMES` has an unsupported type annotation"
+   "src": "core/support/server_assist/features/welcome.py:493:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:95:0",
@@ -465,6 +429,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/server_assist/features/welcome.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CARD_THEMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/welcome.py:54:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -493,6 +463,18 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:465:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:474:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

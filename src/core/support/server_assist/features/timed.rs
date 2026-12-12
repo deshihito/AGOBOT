@@ -2,6 +2,30 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -96,6 +120,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
@@ -953,6 +1091,129 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -1099,6 +1360,482 @@ impl __XlatePattern {
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
     }
+}
+fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
+    ];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) =
+            (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_sha512(__data: &[u8]) -> Vec<u8> {
+    const K: [u64; 80] = [
+        0x428a2f98d728ae22,
+        0x7137449123ef65cd,
+        0xb5c0fbcfec4d3b2f,
+        0xe9b5dba58189dbbc,
+        0x3956c25bf348b538,
+        0x59f111f1b605d019,
+        0x923f82a4af194f9b,
+        0xab1c5ed5da6d8118,
+        0xd807aa98a3030242,
+        0x12835b0145706fbe,
+        0x243185be4ee4b28c,
+        0x550c7dc3d5ffb4e2,
+        0x72be5d74f27b896f,
+        0x80deb1fe3b1696b1,
+        0x9bdc06a725c71235,
+        0xc19bf174cf692694,
+        0xe49b69c19ef14ad2,
+        0xefbe4786384f25e3,
+        0x0fc19dc68b8cd5b5,
+        0x240ca1cc77ac9c65,
+        0x2de92c6f592b0275,
+        0x4a7484aa6ea6e483,
+        0x5cb0a9dcbd41fbd4,
+        0x76f988da831153b5,
+        0x983e5152ee66dfab,
+        0xa831c66d2db43210,
+        0xb00327c898fb213f,
+        0xbf597fc7beef0ee4,
+        0xc6e00bf33da88fc2,
+        0xd5a79147930aa725,
+        0x06ca6351e003826f,
+        0x142929670a0e6e70,
+        0x27b70a8546d22ffc,
+        0x2e1b21385c26c926,
+        0x4d2c6dfc5ac42aed,
+        0x53380d139d95b3df,
+        0x650a73548baf63de,
+        0x766a0abb3c77b2a8,
+        0x81c2c92e47edaee6,
+        0x92722c851482353b,
+        0xa2bfe8a14cf10364,
+        0xa81a664bbc423001,
+        0xc24b8b70d0f89791,
+        0xc76c51a30654be30,
+        0xd192e819d6ef5218,
+        0xd69906245565a910,
+        0xf40e35855771202a,
+        0x106aa07032bbd1b8,
+        0x19a4c116b8d2d0c8,
+        0x1e376c085141ab53,
+        0x2748774cdf8eeb99,
+        0x34b0bcb5e19b48a8,
+        0x391c0cb3c5c95a63,
+        0x4ed8aa4ae3418acb,
+        0x5b9cca4f7763e373,
+        0x682e6ff3d6b2b8a3,
+        0x748f82ee5defb2fc,
+        0x78a5636f43172f60,
+        0x84c87814a1f0ab72,
+        0x8cc702081a6439ec,
+        0x90befffa23631e28,
+        0xa4506cebde82bde9,
+        0xbef9a3f7b2c67915,
+        0xc67178f2e372532b,
+        0xca273eceea26619c,
+        0xd186b8c721c0c207,
+        0xeada7dd6cde0eb1e,
+        0xf57d4f7fee6ed178,
+        0x06f067aa72176fba,
+        0x0a637dc5a2c898a6,
+        0x113f9804bef90dae,
+        0x1b710b35131c471b,
+        0x28db77f523047d84,
+        0x32caab7b40c72493,
+        0x3c9ebe0a15c9bebc,
+        0x431d67c49c100d4c,
+        0x4cc5d4becb3e42b6,
+        0x597f299cfc657e2a,
+        0x5fcb6fab3ad6faec,
+        0x6c44198c4a475817,
+    ];
+    let mut h: [u64; 8] = [
+        0x6a09e667f3bcc908,
+        0xbb67ae8584caa73b,
+        0x3c6ef372fe94f82b,
+        0xa54ff53a5f1d36f1,
+        0x510e527fade682d1,
+        0x9b05688c2b3e6c1f,
+        0x1f83d9abfb41bd6b,
+        0x5be0cd19137e2179,
+    ];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u128) * 8;
+    msg.push(0x80);
+    while msg.len() % 128 != 112 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(128) {
+        let mut w = [0u64; 80];
+        for i in 0..16 {
+            let mut b = [0u8; 8];
+            b.copy_from_slice(&chunk[i * 8..i * 8 + 8]);
+            w[i] = u64::from_be_bytes(b);
+        }
+        for i in 16..80 {
+            let s0 = w[i - 15].rotate_right(1) ^ w[i - 15].rotate_right(8) ^ (w[i - 15] >> 7);
+            let s1 = w[i - 2].rotate_right(19) ^ w[i - 2].rotate_right(61) ^ (w[i - 2] >> 6);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) =
+            (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+        for i in 0..80 {
+            let s1 = e.rotate_right(14) ^ e.rotate_right(18) ^ e.rotate_right(41);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(28) ^ a.rotate_right(34) ^ a.rotate_right(39);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
+    let mut h: [u32; 5] = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 80];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..80 {
+            w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+        for i in 0..80 {
+            let (f, k) = match i {
+                0..=19 => ((b & c) | (!b & d), 0x5a827999u32),
+                20..=39 => (b ^ c ^ d, 0x6ed9eba1),
+                40..=59 => ((b & c) | (b & d) | (c & d), 0x8f1bbcdc),
+                _ => (b ^ c ^ d, 0xca62c1d6),
+            };
+            let tmp = a
+                .rotate_left(5)
+                .wrapping_add(f)
+                .wrapping_add(e)
+                .wrapping_add(k)
+                .wrapping_add(w[i]);
+            e = d;
+            d = c;
+            c = b.rotate_left(30);
+            b = a;
+            a = tmp;
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
+    const S: [u32; 64] = [
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
+        9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,
+        15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+    ];
+    const K: [u32; 64] = [
+        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613,
+        0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193,
+        0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d,
+        0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed,
+        0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122,
+        0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+        0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244,
+        0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb,
+        0xeb86d391,
+    ];
+    let (mut a0, mut b0, mut c0, mut d0) =
+        (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_le_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut m = [0u32; 16];
+        for i in 0..16 {
+            m[i] = u32::from_le_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        let (mut a, mut b, mut c, mut d) = (a0, b0, c0, d0);
+        for i in 0..64 {
+            let (f, g) = match i / 16 {
+                0 => ((b & c) | (!b & d), i),
+                1 => ((d & b) | (!d & c), (5 * i + 1) % 16),
+                2 => (b ^ c ^ d, (3 * i + 5) % 16),
+                _ => (c ^ (b | !d), (7 * i) % 16),
+            };
+            let tmp = d;
+            d = c;
+            c = b;
+            b = b.wrapping_add(
+                a.wrapping_add(f)
+                    .wrapping_add(K[i])
+                    .wrapping_add(m[g])
+                    .rotate_left(S[i]),
+            );
+            a = tmp;
+        }
+        a0 = a0.wrapping_add(a);
+        b0 = b0.wrapping_add(b);
+        c0 = c0.wrapping_add(c);
+        d0 = d0.wrapping_add(d);
+    }
+    [a0, b0, c0, d0]
+        .iter()
+        .flat_map(|x| x.to_le_bytes())
+        .collect()
+}
+fn __xlate_hash_digest(__algo: &str, __data: &[u8]) -> Vec<u8> {
+    match __algo {
+        "sha256" => __xlate_sha256(__data),
+        "sha512" => __xlate_sha512(__data),
+        "sha1" => __xlate_sha1(__data),
+        "md5" => __xlate_md5(__data),
+        _ => panic!("unsupported hash algorithm: {}", __algo),
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateHash {
+    algo: String,
+    data: Vec<u8>,
+    precomputed: Option<Vec<u8>>,
+}
+impl __XlateHash {
+    fn new(__algo: &str, __data: &[u8]) -> Self {
+        Self {
+            algo: __algo.to_string(),
+            data: __data.to_vec(),
+            precomputed: None,
+        }
+    }
+    fn update(&mut self, __data: &[u8]) {
+        self.data.extend_from_slice(__data);
+    }
+    fn digest(&self) -> Vec<u8> {
+        if let Some(__d) = &self.precomputed {
+            return __d.clone();
+        }
+        __xlate_hash_digest(&self.algo, &self.data)
+    }
+    fn hexdigest(&self) -> String {
+        self.digest().iter().map(|b| format!("{:02x}", b)).collect()
+    }
+}
+fn __xlate_hmac_digest(__algo: &str, __key: &[u8], __msg: &[u8]) -> Vec<u8> {
+    let __block = if __algo == "sha512" { 128 } else { 64 };
+    let mut __k = if __key.len() > __block {
+        __xlate_hash_digest(__algo, __key)
+    } else {
+        __key.to_vec()
+    };
+    __k.resize(__block, 0);
+    let __ipad: Vec<u8> = __k.iter().map(|b| b ^ 0x36).collect();
+    let __opad: Vec<u8> = __k.iter().map(|b| b ^ 0x5c).collect();
+    let mut __inner = __ipad;
+    __inner.extend_from_slice(__msg);
+    let __inner_hash = __xlate_hash_digest(__algo, &__inner);
+    let mut __outer = __opad;
+    __outer.extend_from_slice(&__inner_hash);
+    __xlate_hash_digest(__algo, &__outer)
+}
+fn __xlate_b64encode(__data: &[u8], __urlsafe: bool) -> Vec<u8> {
+    const STD: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const URL: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let __table = if __urlsafe { URL } else { STD };
+    let mut __out = Vec::new();
+    for __chunk in __data.chunks(3) {
+        let __b = [
+            __chunk[0] as u32,
+            *__chunk.get(1).unwrap_or(&0) as u32,
+            *__chunk.get(2).unwrap_or(&0) as u32,
+        ];
+        let __n = (__b[0] << 16) | (__b[1] << 8) | __b[2];
+        __out.push(__table[(__n >> 18) as usize & 63]);
+        __out.push(__table[(__n >> 12) as usize & 63]);
+        __out.push(if __chunk.len() > 1 {
+            __table[(__n >> 6) as usize & 63]
+        } else {
+            b'='
+        });
+        __out.push(if __chunk.len() > 2 {
+            __table[__n as usize & 63]
+        } else {
+            b'='
+        });
+    }
+    __out
+}
+fn __xlate_b64decode(__data: &[u8], __urlsafe: bool) -> Vec<u8> {
+    let __val = |__c: u8| -> Option<u32> {
+        match __c {
+            b'A'..=b'Z' => Some((__c - b'A') as u32),
+            b'a'..=b'z' => Some((__c - b'a' + 26) as u32),
+            b'0'..=b'9' => Some((__c - b'0' + 52) as u32),
+            b'+' | b'-' => Some(62),
+            b'/' | b'_' => Some(63),
+            _ => None,
+        }
+    };
+    let _ = __urlsafe;
+    let __clean: Vec<u8> = __data
+        .iter()
+        .copied()
+        .filter(|c| !c.is_ascii_whitespace())
+        .collect();
+    let mut __out = Vec::new();
+    for __chunk in __clean.chunks(4) {
+        let mut __vals = [0u32; 4];
+        let mut __pad = 0usize;
+        for (i, c) in __chunk.iter().enumerate() {
+            if *c == b'=' {
+                __pad += 1;
+            } else {
+                __vals[i] = __val(*c).unwrap_or(0);
+            }
+        }
+        let __n = (__vals[0] << 18) | (__vals[1] << 12) | (__vals[2] << 6) | __vals[3];
+        __out.push((__n >> 16) as u8);
+        if __pad < 2 {
+            __out.push((__n >> 8) as u8);
+        }
+        if __pad < 1 {
+            __out.push(__n as u8);
+        }
+    }
+    __out
+}
+fn __xlate_random_bytes(__n: usize) -> Vec<u8> {
+    use std::io::Read;
+    let mut __buf = vec![0u8; __n];
+    std::fs::File::open("/dev/urandom")
+        .and_then(|mut f| f.read_exact(&mut __buf))
+        .expect("failed to read /dev/urandom");
+    __buf
+}
+fn __xlate_uuid4() -> String {
+    let mut __b = __xlate_random_bytes(16);
+    __b[6] = (__b[6] & 0x0f) | 0x40;
+    __b[8] = (__b[8] & 0x3f) | 0x80;
+    format!(
+        "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
+        __b[0], __b[1], __b[2], __b[3], __b[4], __b[5], __b[6], __b[7], __b[8], __b[9], __b[10],
+        __b[11], __b[12], __b[13], __b[14], __b[15]
+    )
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -2471,11 +3208,13 @@ impl std::fmt::Display for __XlateModal {
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/server_assist/features/timed.py:15:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/timed.py:16:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/timed.py:17:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/timed.py:18:0)
 
@@ -2534,7 +3273,38 @@ pub fn parse_time(value: String) -> Option<(i64, i64)> {
     ))
 }
 
-// UNIMPLEMENTED: function `_normalize` has unannotated parameter(s): raw (core/support/server_assist/features/timed.py:53:0)
+pub fn _normalize(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut time_value = format!("{}", {
+        let __v = (__get(&raw, "time")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string();
+    if parse_time(time_value).is_none() {
+        return None;
+    }
+    let mut message = format!("{}", {
+        let __v = (__get(&raw, "message")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string();
+    if !(!(message).is_empty()) {
+        return None;
+    }
+    Some(HashMap::from([("id".to_string(), format!("{}", __truthy(&__get(&raw, "id")) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))), ("time".to_string(), __xlate_str_pad(&time_value, 5, "0", "zfill")), ("message".to_string(), __xlate_slice_str(&message, None, Some(1500 as i64), None)), ("last_sent".to_string(), format!("{}", { let __v = (__get(&raw, "last_sent")).clone(); if __truthy(&__v) { __v } else { "" } }))]))
+}
 
 pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
     let mut r#match = __data_RELATIVE_RE().fullmatch(
@@ -2561,7 +3331,7 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
         }
     };
     let mut seconds = amount
-        * HashMap::from([
+        * (HashMap::from([
             ("秒".to_string(), 1),
             ("s".to_string(), 1),
             ("分".to_string(), 60),
@@ -2570,8 +3340,8 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
             ("h".to_string(), 3600),
             ("日".to_string(), 86400),
             ("d".to_string(), 86400),
-        ])
-        .get(unit as usize)
+        ]))
+        .get((unit) as usize)
         .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
         .clone();
     if !({
@@ -2580,30 +3350,469 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
     }) {
         return None;
     }
-    Some(__XlateTimedelta::from_parts(0, seconds, 0, 0, 0, 0, 0))
+    Some(timedelta())
 }
 
-// UNIMPLEMENTED: function `_parse_due_at` has unannotated parameter(s): value (core/support/server_assist/features/timed.py:83:0)
+pub fn _parse_due_at(value: &Value) -> Option<__XlateDatetime> {
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/server_assist/features/timed.py:84:4)
+    if parsed.tzinfo.is_none() {
+        let mut parsed = parsed.replace();
+    }
+    Some(parsed)
+}
 
-// UNIMPLEMENTED: function `_normalize_reminder` has unannotated parameter(s): raw (core/support/server_assist/features/timed.py:93:0)
+pub fn _normalize_reminder(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut message = format!("{}", {
+        let __v = (__get(&raw, "message")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string();
+    let mut due = _parse_due_at(__get(&raw, "due_at"));
+    let mut user_id = __get(&raw, "user_id");
+    if !(!(message).is_empty()) || due.is_none() || !(user_id.is_i64() || user_id.is_u64()) {
+        return None;
+    }
+    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&__get(&raw, "id")) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("user_id").to_string(), (user_id).clone()), (("channel_id").to_string(), serde_json::to_value(&(if ((__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())) { __get(&raw, "channel_id") } else { () })).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(500 as i64), None))).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due.astimezone(__XlateTimezone::utc()).isoformat())).unwrap())].into_iter().collect()))
+}
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/timed.py:110:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut schedules = vec![];
+    for item in {
+        let __v = (__get(&raw, "schedules")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        let mut normalized = _normalize(item);
+        if normalized.is_some() {
+            schedules.push(normalized);
+        }
+    }
+    let mut seen = std::collections::HashSet::new();
+    let mut unique = vec![];
+    for schedule in schedules {
+        if seen.contains(&schedule["id"]) {
+            continue;
+        }
+        {
+            seen.insert(schedule["id"]);
+        };
+        unique.push(schedule);
+    }
+    let mut reminders = vec![];
+    let mut seen_reminders = std::collections::HashSet::new();
+    for item in {
+        let __v = (__get(&raw, "reminders")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        let mut normalized = _normalize_reminder(item);
+        if normalized.is_some() && !seen_reminders.contains(&normalized["id"]) {
+            {
+                seen_reminders.insert(normalized["id"]);
+            };
+            reminders.push(normalized);
+        }
+    }
+    reminders.sort_by_cached_key(|item| *item["due_at"]);
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
+                    {
+                        __get(&raw, "channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("schedules").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(&unique, None, Some(MAX_SCHEDULES as i64), None)),
+                )
+                .unwrap(),
+            ),
+            (
+                ("reminders").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(&reminders, None, Some(MAX_REMINDERS as i64), None)),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_save` has unannotated parameter(s): schedules (core/support/server_assist/features/timed.py:140:0)
+pub async fn _save(guild_id: i64, schedules: Vec<Value>) {
+    (update_settings(
+        guild_id,
+        KEY.to_string(),
+        HashMap::from([(
+            "schedules".to_string(),
+            serde_json::to_value(
+                &(__xlate_slice_vec(&schedules, None, Some(MAX_SCHEDULES as i64), None)),
+            )
+            .unwrap(),
+        )]),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function `_save_reminders` has unannotated parameter(s): reminders (core/support/server_assist/features/timed.py:144:0)
+pub async fn _save_reminders(guild_id: i64, reminders: Vec<Value>) {
+    (update_settings(
+        guild_id,
+        KEY.to_string(),
+        HashMap::from([(
+            "reminders".to_string(),
+            serde_json::to_value(
+                &(__xlate_slice_vec(&reminders, None, Some(MAX_REMINDERS as i64), None)),
+            )
+            .unwrap(),
+        )]),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function `due_schedules` has unannotated parameter(s): current (core/support/server_assist/features/timed.py:148:0)
+pub fn due_schedules(current: &Value, now: __XlateDatetime) -> Vec<Value> {
+    let mut today = now.date().isoformat();
+    let mut now_minutes = now.hour * 60 + now.minute;
+    let mut due: Vec<Value> = Vec::new();
+    for schedule in {
+        let __v = (__get_or(
+            &current,
+            "schedules",
+            serde_json::to_value(&(vec![])).unwrap(),
+        ));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        let mut parsed = parse_time(format!("{}", {
+            let __v = (__get(&schedule, "time")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        }));
+        if parsed.is_none() || __get(&schedule, "last_sent").as_str() == Some(today.as_str()) {
+            continue;
+        }
+        let mut scheduled_minutes = parsed[0 as usize] * 60 + parsed[1 as usize];
+        if {
+            let __cmp_1 = now_minutes - scheduled_minutes;
+            (0 <= __cmp_1) && (__cmp_1 <= CATCHUP_MINUTES)
+        } {
+            due.push(schedule);
+        }
+    }
+    due
+}
 
-// UNIMPLEMENTED: function `send_due` has unannotated parameter(s): guild, current (core/support/server_assist/features/timed.py:162:0)
+pub async fn send_due(guild: &Value, current: &Value, now: Option<__XlateDatetime>) {
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) || (current)
+        .get("channel_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+        .clone()
+        .is_none()
+    {
+        return;
+    }
+    now = {
+        let __v = (now).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            if TIMEZONE.is_some() {
+                __XlateDatetime::now(Some(TIMEZONE))
+            } else {
+                __XlateDatetime::now(None)
+            }
+        }
+    };
+    let mut due = due_schedules(current, now);
+    if !(!(due).is_empty()) {
+        return;
+    }
+    let mut channel = guild.get_channel(
+        (current)
+            .get("channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+            .clone(),
+    );
+    if channel.is_none() {
+        return;
+    }
+    let mut sent_ids: Vec<String> = vec![];
+    for schedule in due {
+        let mut embed = __XlateEmbed::new(
+            Some("定期告知".to_string()),
+            Some(__str_of(&__xlate_slice_value(
+                &(schedule)
+                    .get("message")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message")))
+                    .clone(),
+                None,
+                Some(4000 as i64),
+                None,
+            ))),
+            None,
+            Some(16777215),
+            None,
+        );
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:179:8)
+        sent_ids.push(__str_of(&__get(&schedule, "id")));
+    }
+    if !(!(sent_ids).is_empty()) {
+        return;
+    }
+    let mut latest = {
+        let __v = ((settings(guild.id))
+            .get("schedules")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "schedules")))
+            .clone());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .collect::<Vec<_>>();
+    let mut changed = false;
+    for item in latest {
+        if sent_ids.contains(&__str_of(&__get(&item, "id")))
+            && __get(&item, "last_sent") != now.date().isoformat()
+        {
+            item["last_sent"] = serde_json::to_value(&(now.date().isoformat())).unwrap();
+            changed = true;
+        }
+    }
+    if changed {
+        (_save(guild.id, latest)).await;
+    }
+}
 
-// UNIMPLEMENTED: function `due_reminders` has unannotated parameter(s): current (core/support/server_assist/features/timed.py:197:0)
+pub fn due_reminders(current: &Value, now: __XlateDatetime) -> Vec<Value> {
+    let mut due: Vec<Value> = Vec::new();
+    for reminder in {
+        let __v = (__get_or(
+            &current,
+            "reminders",
+            serde_json::to_value(&(vec![])).unwrap(),
+        ));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        let mut parsed = _parse_due_at(__get(&reminder, "due_at"));
+        if parsed.is_some() && parsed <= now {
+            due.push(reminder);
+        }
+    }
+    due
+}
 
-// UNIMPLEMENTED: function `send_due_reminders` has unannotated parameter(s): guild, current (core/support/server_assist/features/timed.py:206:0)
+pub async fn send_due_reminders(guild: &Value, current: &Value, now: Option<__XlateDatetime>) {
+    now = {
+        let __v = (now).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __XlateDatetime::now(Some(__XlateTimezone::utc()))
+        }
+    };
+    let mut due = due_reminders(current, now);
+    if !(!(due).is_empty()) {
+        return;
+    }
+    let mut stale_before = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported");
+    let mut done_ids: Vec<String> = vec![];
+    for reminder in due {
+        let mut due_at = _parse_due_at(__get(&reminder, "due_at"));
+        if due_at.is_some() && due_at < stale_before {
+            done_ids.push(__str_of(&__get(&reminder, "id")));
+            continue;
+        }
+        let mut channel_id = {
+            let __v = (__get(&reminder, "channel_id")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                __get(&current, "channel_id")
+            }
+        };
+        let mut channel = if __truthy(&channel_id) {
+            guild.get_channel(channel_id)
+        } else {
+            ()
+        };
+        if channel.is_none() {
+            continue;
+        }
+        let mut embed = __XlateEmbed::new(
+            Some("リマインダー".to_string()),
+            Some(__xlate_slice_str(
+                &format!("{}", {
+                    let __v = (__get(&reminder, "message")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        ""
+                    }
+                }),
+                None,
+                Some(4000 as i64),
+                None,
+            )),
+            None,
+            Some(16777215),
+            None,
+        );
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:231:8)
+        done_ids.push(__str_of(&__get(&reminder, "id")));
+    }
+    if !(!(done_ids).is_empty()) {
+        return;
+    }
+    let mut latest = {
+        let __v = ((settings(guild.id))
+            .get("reminders")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "reminders")))
+            .clone());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .collect::<Vec<_>>();
+    let mut remaining = latest
+        .iter()
+        .filter(|item| !done_ids.contains(&__str_of(&__get(&**item, "id"))))
+        .map(|item| *item)
+        .collect::<Vec<_>>();
+    if ((remaining).len() as i64) != ((latest).len() as i64) {
+        (_save_reminders(guild.id, remaining)).await;
+    }
+}
 
-// UNIMPLEMENTED: function `_runner` has unannotated parameter(s): cog (core/support/server_assist/features/timed.py:250:0)
+pub async fn _runner(cog: &Value) {
+    (cog.bot.wait_until_ready()).await;
+    while true {
+        let mut now = if TIMEZONE.is_some() {
+            __XlateDatetime::now(Some(TIMEZONE))
+        } else {
+            __XlateDatetime::now(None)
+        };
+        for guild in {
+            let __v = (getattr(cog.bot, "guilds", vec![])).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                vec![]
+            }
+        }
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+        {
+            let mut current = settings(guild.id);
+            if __truthy(
+                &(current)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone(),
+            ) {
+                (send_due(guild, &current, now)).await;
+            }
+            if __truthy(
+                &(current)
+                    .get("reminders")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "reminders")))
+                    .clone(),
+            ) {
+                (send_due_reminders(guild, &current, None)).await;
+            }
+        }
+        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+}
 
-// UNIMPLEMENTED: function `start_tasks` has unannotated parameter(s): cog (core/support/server_assist/features/timed.py:263:0)
+pub fn start_tasks(cog: &Value) {
+    let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
+    cog.get("_feature_tasks")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+        .push(task);
+}
 
 // UNIMPLEMENTED: class TimedScheduleSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/timed.py:268:0)
 
@@ -2617,10 +3826,10 @@ impl TimedAddButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_1 = Some("告知を追加".to_string());
-            let __ui_2 = 3i64;
-            let __ui_3 = Some(2);
-            __XlateButton::new(__ui_2, __ui_1, false, None, None, None, __ui_3, None, None)
+            let __ui_2 = Some("告知を追加".to_string());
+            let __ui_3 = 3i64;
+            let __ui_4 = Some(2);
+            __XlateButton::new(__ui_3, __ui_2, false, None, None, None, __ui_4, None, None)
         };
         __this
     }
@@ -2700,10 +3909,10 @@ impl TimedEditButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_4 = Some("編集".to_string());
-            let __ui_5 = 1i64;
-            let __ui_6 = Some(2);
-            __XlateButton::new(__ui_5, __ui_4, false, None, None, None, __ui_6, None, None)
+            let __ui_5 = Some("編集".to_string());
+            let __ui_6 = 1i64;
+            let __ui_7 = Some(2);
+            __XlateButton::new(__ui_6, __ui_5, false, None, None, None, __ui_7, None, None)
         };
         __this
     }
@@ -2783,10 +3992,10 @@ impl TimedDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_7 = Some("削除".to_string());
-            let __ui_8 = 4i64;
-            let __ui_9 = Some(2);
-            __XlateButton::new(__ui_8, __ui_7, false, None, None, None, __ui_9, None, None)
+            let __ui_8 = Some("削除".to_string());
+            let __ui_9 = 4i64;
+            let __ui_10 = Some(2);
+            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, __ui_10, None, None)
         };
         __this
     }
@@ -2870,11 +4079,11 @@ impl ReminderAddButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_10 = Some("リマインダーを追加".to_string());
-            let __ui_11 = 3i64;
-            let __ui_12 = Some(3);
+            let __ui_11 = Some("リマインダーを追加".to_string());
+            let __ui_12 = 3i64;
+            let __ui_13 = Some(3);
             __XlateButton::new(
-                __ui_11, __ui_10, false, None, None, None, __ui_12, None, None,
+                __ui_12, __ui_11, false, None, None, None, __ui_13, None, None,
             )
         };
         __this
@@ -2945,9 +4154,239 @@ impl ReminderAddButton {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/timed.py:464:4)
 }
 
-// UNIMPLEMENTED: class ReminderDeleteSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/timed.py:475:0)
+#[derive(Clone)]
+pub struct ReminderDeleteSelect {
+    pub __base: __XlateSelect,
+    pub cog: Value,
+    pub guild_id: i64,
+}
+impl ReminderDeleteSelect {
+    pub fn new(cog: Value, guild_id: i64, reminders: Vec<Value>) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+            guild_id: 0i64,
+        };
+        __this.cog = cog;
+        __this.guild_id = guild_id;
+        let mut options = vec![];
+        for reminder in reminders {
+            let mut due = _parse_due_at(__get(&reminder, "due_at"));
+            let mut display = if due.is_some() && TIMEZONE.is_some() {
+                due.astimezone(TIMEZONE)
+            } else {
+                due
+            };
+            let mut when = if display.is_some() {
+                display.strftime("%m/%d %H:%M")
+            } else {
+                "?"
+            };
+            options.push(__XlateSelectOption::new(
+                __xlate_slice_str(
+                    &format!(
+                        "{} — {}",
+                        when,
+                        __str_of(&__xlate_slice_value(
+                            &(reminder)
+                                .get("message")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "message")
+                                ))
+                                .clone(),
+                            None,
+                            Some(40 as i64),
+                            None
+                        ))
+                    ),
+                    None,
+                    Some(100 as i64),
+                    None,
+                ),
+                __str_of(
+                    &(reminder)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                ),
+                Some(__xlate_slice_str(
+                    &format!(
+                        "登録者: {}",
+                        __str_of(
+                            &(reminder)
+                                .get("user_id")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "user_id")
+                                ))
+                                .clone()
+                        )
+                    ),
+                    None,
+                    Some(100 as i64),
+                    None,
+                )),
+                None,
+                false,
+            ));
+        }
+        __this.__base =
+            todo!("UNIMPLEMENTED: discord.ui.Select keyword 'options' type is not provable");
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/timed.py:491:4)
+}
 
-// UNIMPLEMENTED: class ReminderDeleteView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/timed.py:507:0)
+#[derive(Clone)]
+pub struct ReminderDeleteView {
+    pub __base: __XlateView,
+}
+impl ReminderDeleteView {
+    pub fn new(cog: Value, guild_id: i64, reminders: Vec<Value>) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self { __base };
+        __this.__base = {
+            let __ui_15 = Some(300 as f64);
+            __XlateView::new(__ui_15)
+        };
+        __this
+            .clone()
+            .add_item(ReminderDeleteSelect::new(&cog, guild_id, reminders).into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+}
 
 #[derive(Clone)]
 pub struct ReminderDeleteButton {
@@ -2959,11 +4398,11 @@ impl ReminderDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_13 = Some("リマインダーを削除".to_string());
-            let __ui_14 = 4i64;
-            let __ui_15 = Some(3);
+            let __ui_16 = Some("リマインダーを削除".to_string());
+            let __ui_17 = 4i64;
+            let __ui_18 = Some(3);
             __XlateButton::new(
-                __ui_14, __ui_13, false, None, None, None, __ui_15, None, None,
+                __ui_17, __ui_16, false, None, None, None, __ui_18, None, None,
             )
         };
         __this
@@ -3036,7 +4475,9 @@ impl ReminderDeleteButton {
 
 // UNIMPLEMENTED: class TimedSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/timed.py:529:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/timed.py:588:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> TimedSettingsView {
+    TimedSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

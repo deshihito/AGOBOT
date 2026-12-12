@@ -2,8 +2,8 @@
  "source": "tests/test_vc_effects_stability.py",
  "from": "python",
  "to": "rust",
- "total": 413,
- "full": 335,
+ "total": 415,
+ "full": 338,
  "partial": 21,
  "unsupported": [
   {
@@ -131,12 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_ensure_playing` has no rule"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:119:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_vc_effects_stability.py:120:12",

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/ui.py",
  "from": "python",
  "to": "rust",
- "total": 25,
- "full": 16,
+ "total": 54,
+ "full": 44,
  "partial": 0,
  "unsupported": [
   {
@@ -25,16 +25,22 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/ui.py:25:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/ui.py:34:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
   },
   {
-   "src": "core/support/server_assist/ui.py:57:0",
+   "src": "core/support/server_assist/ui.py:37:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `channel_label` has unannotated parameter(s): channel_id"
+   "reason": "function `can_manage` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/ui.py:45:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refresh` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/ui.py:65:0",

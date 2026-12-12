@@ -2,27 +2,15 @@
  "source": "core/game/hub/prison.py",
  "from": "python",
  "to": "rust",
- "total": 144,
- "full": 118,
- "partial": 19,
+ "total": 230,
+ "full": 204,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/hub/prison.py:44:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "core/game/hub/prison.py:85:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/hub/prison.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
    "src": "core/game/hub/prison.py:122:0",
@@ -109,6 +97,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/prison.py:95:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/prison.py:102:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/hub/prison.py:119:16",

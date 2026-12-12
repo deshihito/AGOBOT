@@ -2379,6 +2379,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3675,34 +3734,40 @@ impl LocalizationTransportTest {
         view.clone().add_item(button.clone().into_item());
         let mut sender = __XlateNamespace::new(vec![(
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(77)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(77)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+            serde_json::to_value(
+                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+            )
+            .unwrap(),
         )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:17:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            match &embed.title {
-                Some(__pyv_2) => __XlatePyVal::Str(__pyv_2.to_string()),
+            match &(embed.title) {
+                Some(__pyv_2) => __XlatePyVal::Str((__pyv_2).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("English title".to_string()),
+            __XlatePyVal::Str(("English title").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &embed.description {
-                Some(__pyv_4) => __XlatePyVal::Str(__pyv_4.to_string()),
+            match &(embed.description) {
+                Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("English body".to_string()),
+            __XlatePyVal::Str(("English body").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3710,11 +3775,11 @@ impl LocalizationTransportTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            match &button.clone().get_label() {
-                Some(__pyv_6) => __XlatePyVal::Str(__pyv_6.to_string()),
+            match &(button.clone().get_label()) {
+                Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("Run".to_string()),
+            __XlatePyVal::Str(("Run").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3722,14 +3787,20 @@ impl LocalizationTransportTest {
     pub fn test_japanese_locale_keeps_original_text(&mut self) {
         let mut sender = __XlateNamespace::new(vec![(
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(77)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(77)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(|guild_id, section| HashMap::from([("locale".to_string(), "ja")])),
+            serde_json::to_value(
+                &(|guild_id, section| HashMap::from([("locale".to_string(), "ja")])),
+            )
+            .unwrap(),
         )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:36:8)
         todo!(
@@ -3739,16 +3810,35 @@ impl LocalizationTransportTest {
     pub fn test_localization_can_be_skipped_for_transcribed_user_content(&mut self) {
         let mut sender = __XlateNamespace::new(vec![(
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(77)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(77)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+            serde_json::to_value(
+                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+            )
+            .unwrap(),
         )]);
-        let mut payload = serde_json::json!({ "content": "今日は日本語で話します", "_agobot_skip_localization": true });
+        let mut payload = serde_json::Value::Object(
+            vec![
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("今日は日本語で話します")).unwrap(),
+                ),
+                (
+                    ("_agobot_skip_localization").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:45:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3766,16 +3856,25 @@ impl LocalizationTransportTest {
     pub fn test_missing_or_legacy_language_setting_falls_back_without_blocking_send(&mut self) {
         let mut sender = __XlateNamespace::new(vec![(
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(77)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(77)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut payload = HashMap::from([("content".to_string(), "日本語本文")]);
-        for stored_value in (serde_json::json!({}), (), "legacy-value").into_iter() {
+        for stored_value in (
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            (),
+            "legacy-value",
+        )
+            .into_iter()
+        {
             let mut store = __XlateNamespace::new(vec![(
                 "get".to_string(),
-                serde_json::json!(|guild_id, section, value| value),
+                serde_json::to_value(&(|guild_id, section, value| value)).unwrap(),
             )]);
             // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:65:12)
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -3784,18 +3883,20 @@ impl LocalizationTransportTest {
     pub fn test_settings_store_failure_does_not_block_send(&mut self) {
         let mut sender = __XlateNamespace::new(vec![(
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(77)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(77)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(|| {
-                ().into_iter()
-                    .map(|_| _)
-                    .throw(RuntimeError("store unavailable"))
-            }),
+            serde_json::to_value(
+                &(|| ().into_iter().map(|_| _).throw(RuntimeError("store unavailable"))),
+            )
+            .unwrap(),
         )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:74:8)
         todo!(
@@ -3809,29 +3910,42 @@ impl LocalizationTransportTest {
         };
         let mut nested_panel = __XlateNamespace::new(vec![(
             "children".to_string(),
-            serde_json::json!(vec![__XlateNamespace::new(vec![(
-                "children".to_string(),
-                serde_json::json!(vec![button])
-            )])]),
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "children".to_string(),
+                        serde_json::to_value(&(vec![serde_json::to_value(&(button)).unwrap()]))
+                            .unwrap(),
+                    )])),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
         )]);
         let mut sender = __XlateNamespace::new(vec![(
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(77)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(77)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::json!(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+            serde_json::to_value(
+                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+            )
+            .unwrap(),
         )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:85:8)
         __xlate_assert_eq(
-            match &button.clone().get_label() {
-                Some(__pyv_9) => __XlatePyVal::Str(__pyv_9.to_string()),
+            match &(button.clone().get_label()) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("Save settings".to_string()),
+            __XlatePyVal::Str(("Save settings").to_string()),
             self.__base.long_message,
             None,
         );

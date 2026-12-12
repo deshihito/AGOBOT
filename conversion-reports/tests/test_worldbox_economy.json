@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 1186,
- "full": 965,
- "partial": 39,
+ "total": 1355,
+ "full": 1150,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_worldbox_economy.py:22:8",
@@ -103,10 +103,16 @@
    "reason": "method `WorldBoxEconomyWorker` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:150:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `add_op` cannot be determined uniquely from its return statements"
+   "src": "tests/test_worldbox_economy.py:162:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:163:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_worldbox_economy.py:166:4",
@@ -115,34 +121,10 @@
    "reason": "return type of `record` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_worldbox_economy.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:180:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:193:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:194:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:195:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_worldbox_economy.py:193:42",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "tests/test_worldbox_economy.py:197:19",
@@ -151,40 +133,22 @@
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
-   "src": "tests/test_worldbox_economy.py:198:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_worldbox_economy.py:200:38",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
-   "src": "tests/test_worldbox_economy.py:200:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:201:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_worldbox_economy.py:201:38",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "tests/test_worldbox_economy.py:202:28",
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:202:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_op` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:203:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_worldbox_economy.py:206:0",
@@ -253,10 +217,16 @@
    "reason": "method `WorldBoxEconomyWorker` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:729:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `add_op` cannot be determined uniquely from its return statements"
+   "src": "tests/test_worldbox_economy.py:741:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:742:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_worldbox_economy.py:750:8",
@@ -889,72 +859,6 @@
    "reason": "method `cancel` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:992:4",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.circulation.worldbox_economy` has unresolved symbol(s): apply_metric"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:994:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:996:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:997:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:998:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:999:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1009:4",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.worldbox.state` has unresolved symbol(s): build_state_lines"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1011:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1011:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_state_lines` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1030:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1030:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_state_lines` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:1037:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -991,10 +895,16 @@
    "reason": "method `WorldBoxEconomyWorker` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1097:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `add_op` cannot be determined uniquely from its return statements"
+   "src": "tests/test_worldbox_economy.py:1109:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:1110:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_worldbox_economy.py:1116:12",
@@ -1131,6 +1041,12 @@
    "reason": "return type of `add_loss` inferred as `Value`"
   },
   {
+   "src": "tests/test_worldbox_economy.py:150:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `add_op` inferred as `Value`"
+  },
+  {
    "src": "tests/test_worldbox_economy.py:178:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -1195,6 +1111,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:729:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `add_op` inferred as `Value`"
   },
   {
    "src": ":0:0",
@@ -1305,34 +1227,10 @@
    "reason": "return type of `poll_once` inferred as `i64`"
   },
   {
-   "src": "tests/test_worldbox_economy.py:994:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:995:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:996:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:997:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:999:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_worldbox_economy.py:1097:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `add_op` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

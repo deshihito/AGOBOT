@@ -15,12 +15,6 @@
 
 use std::path::PathBuf;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -151,34 +145,50 @@ pub fn repo_root() -> PathBuf {
     )
 }
 
+pub fn __data_DATA_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| REPO_ROOT.join("data"))
+}
+
+pub fn __data_ASSETS_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| REPO_ROOT.join("Assets"))
+}
+
+pub fn __data_SHARED_ASSETS_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| REPO_ROOT.join("assets"))
+}
+
+pub fn __data_FONTS_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __data_SHARED_ASSETS_DIR().join("fonts"))
+}
+
 pub fn data_path(filename: String) -> PathBuf {
-    __truediv((DATA_DIR as f64), (filename as f64))
+    __data_DATA_DIR().join(&filename)
 }
 
 pub fn asset_path(parts: Vec<String>) -> PathBuf {
-    ASSETS_DIR.joinpath(todo!(
+    __data_ASSETS_DIR().join(&todo!(
         "UNIMPLEMENTED: starred unpacking expression is unsupported"
     ))
 }
 
 pub fn shared_asset_path(parts: Vec<String>) -> PathBuf {
-    SHARED_ASSETS_DIR.joinpath(todo!(
+    __data_SHARED_ASSETS_DIR().join(&todo!(
         "UNIMPLEMENTED: starred unpacking expression is unsupported"
     ))
 }
 
 pub fn font_path(filename: String) -> PathBuf {
-    __truediv((FONTS_DIR as f64), (filename as f64))
+    __data_FONTS_DIR().join(&filename)
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut REPO_ROOT = repo_root();
-        let mut DATA_DIR = REPO_ROOT.join("data");
-        let mut ASSETS_DIR = REPO_ROOT.join("Assets");
-        let mut SHARED_ASSETS_DIR = REPO_ROOT.join("assets");
-        let mut FONTS_DIR = SHARED_ASSETS_DIR.join("fonts");
         let mut DEFAULT_FONT_PATH = REPO_ROOT.join("font.ttf");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

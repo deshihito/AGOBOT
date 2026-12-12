@@ -14,6 +14,24 @@
 //! - 活動人数: その日に発言または VC 参加した distinct ユーザー 1人 = 5pt
 //!   （上限 300人/日。「人数が集まる活動」に重みを置くための係数）
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -124,6 +142,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -206,9 +316,95 @@ pub const ACTIVE_CAP_PER_DAY: i64 = 300;
 
 pub const PAGE_SIZE: i64 = 10;
 
-// UNIMPLEMENTED: function `_as_int` has unannotated parameter(s): value (core/general/server_ranking/scoring.py:41:0)
+pub fn _as_int(value: &Value) -> i64 {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                return Some((value as i64));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                return Some(0);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_day_activity` has unannotated parameter(s): day (core/general/server_ranking/scoring.py:48:0)
+pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
+    let mut messages = std::cmp::max(0, _as_int(__get(&day, "messages")));
+    let mut users = {
+        let __v = (__get(&day, "users")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut vc = {
+        let __v = (__get(&day, "vc_seconds")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut vc_seconds = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+    {
+        vc.values()
+            .into_iter()
+            .map(|v| std::cmp::max(0, _as_int(v)))
+            .sum::<i64>()
+    } else {
+        0
+    };
+    let mut active_ids = std::collections::HashSet::new();
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        active_ids.extend(users.keys().iter().cloned());
+    }
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        active_ids.extend(vc.keys().iter().cloned());
+    }
+    (messages, vc_seconds, active_ids)
+}
 
 pub fn _day_points(messages: i64, vc_seconds: i64, active_count: i64) -> i64 {
     let mut vc_minutes = __floordiv(vc_seconds, 60);
@@ -217,15 +413,156 @@ pub fn _day_points(messages: i64, vc_seconds: i64, active_count: i64) -> i64 {
         + std::cmp::min(active_count, ACTIVE_CAP_PER_DAY) * ACTIVE_WEIGHT
 }
 
-// UNIMPLEMENTED: function `aggregate_guild` has unannotated parameter(s): snapshot (core/general/server_ranking/scoring.py:73:0)
+pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> Value {
+    let mut days = PERIOD_DAYS
+        .iter()
+        .find(|(__k, _)| *__k == period.as_str())
+        .map(|(_, __v)| *__v)
+        .unwrap_or(
+            PERIOD_DAYS
+                .iter()
+                .find(|(__k, _)| *__k == "today")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "today"))),
+        );
+    let mut start = ((today) - (timedelta()));
+    let mut raw_days = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        __get(&snapshot, "days")
+    } else {
+        ()
+    };
+    let mut points = 0;
+    let mut messages_total = 0;
+    let mut vc_total = 0;
+    // UNIMPLEMENTED: annotated assignment `active_union` has an unsupported type annotation (core/general/server_ranking/scoring.py:88:4)
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        for (key, day) in raw_days.iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:91:12)
+            if day_date < start || day_date > today {
+                continue;
+            }
+            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                continue;
+            }
+            let (mut messages, mut vc_seconds, mut active_ids) = _day_activity(day);
+            points += _day_points(messages, vc_seconds, ((active_ids).len() as i64));
+            messages_total += messages;
+            vc_total += vc_seconds;
+            active_union.update(active_ids);
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("points").to_string(),
+                serde_json::to_value(&(points)).unwrap(),
+            ),
+            (
+                ("messages").to_string(),
+                serde_json::to_value(&(messages_total)).unwrap(),
+            ),
+            (
+                ("vc_seconds").to_string(),
+                serde_json::to_value(&(vc_total)).unwrap(),
+            ),
+            (
+                ("actives").to_string(),
+                serde_json::to_value(&((active_union).len() as i64)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): snapshots, opted_out (core/general/server_ranking/scoring.py:112:0)
+pub fn build_rows(
+    snapshots: &Value,
+    period: String,
+    today: __XlateDate,
+    opted_out: Vec<Value>,
+) -> Vec<Value> {
+    let mut excluded = std::collections::HashSet::new();
+    for guild_id in opted_out {
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:123:8)
+    }
+    let mut rows: Vec<Value> = vec![];
+    for (raw_id, snapshot) in {
+        let __v = (snapshots).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    .iter()
+    {
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:129:8)
+        if excluded.contains(&guild_id)
+            || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+        {
+            continue;
+        }
+        let mut agg = aggregate_guild(snapshot, period, today);
+        if (agg)
+            .get("points")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+            .clone()
+            <= 0
+        {
+            continue;
+        }
+        rows.push(todo!(
+            "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
+        ));
+    }
+    rows.sort_by_cached_key(|r| {
+        (
+            -(*r)
+                .get("points")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                .clone(),
+            -(*r)
+                .get("messages")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+                .clone(),
+            (*r).get("guild_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id")))
+                .clone(),
+        )
+    });
+    for (i, row) in rows
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        row["rank"] = serde_json::to_value(&(i)).unwrap();
+    }
+    rows
+}
 
-// UNIMPLEMENTED: function `paginate` has unannotated parameter(s): rows (core/general/server_ranking/scoring.py:145:0)
+pub fn paginate(rows: Vec<Value>, page: i64, per_page: i64) -> (Vec<Value>, i64, i64) {
+    let mut total_pages = std::cmp::max(
+        1,
+        __floordiv(((rows).len() as i64) + per_page - 1, per_page),
+    );
+    page = std::cmp::min(std::cmp::max((page as i64), 0), total_pages - 1);
+    let mut start = page * per_page;
+    (
+        __xlate_slice_vec(
+            &rows,
+            Some(start as i64),
+            Some(start + per_page as i64),
+            None,
+        ),
+        total_pages,
+        page,
+    )
+}
 
-// UNIMPLEMENTED: function `find_row` has unannotated parameter(s): rows, guild_id (core/general/server_ranking/scoring.py:153:0)
+// UNIMPLEMENTED: function `find_row` has unannotated parameter(s): guild_id (core/general/server_ranking/scoring.py:153:0)
 
-// UNIMPLEMENTED: function `rival_info` has unannotated parameter(s): rows, guild_id (core/general/server_ranking/scoring.py:165:0)
+// UNIMPLEMENTED: function `rival_info` has unannotated parameter(s): guild_id (core/general/server_ranking/scoring.py:165:0)
 
 pub fn format_vc(seconds: i64) -> String {
     let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);

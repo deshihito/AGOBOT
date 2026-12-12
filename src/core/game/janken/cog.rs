@@ -920,13 +920,13 @@ impl EscrowLedger {
         } else {
             escrow_path()
         };
-        __this.data = serde_json::json!({});
+        __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<()> {
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut raw = serde_json::from_str::<serde_json::Value>(
                         &std::fs::read_to_string(&__this.path).unwrap(),
                     )
@@ -937,14 +937,31 @@ impl EscrowLedger {
                                 continue;
                             }
                             let mut wager =
-                                (__get_or(&entry, "wager", serde_json::json!(0)) as i64);
-                            let mut users = __get_or(&entry, "users", serde_json::json!(vec![]))
-                                .as_array()
-                                .into_iter()
-                                .flat_map(|__a| __a.iter().cloned())
-                                .filter(|u| (u as i64) > 0)
-                                .map(|u| (u as i64))
-                                .collect::<Vec<_>>();
+                                (__get_or(&entry, "wager", serde_json::to_value(&(0)).unwrap())
+                                    as i64);
+                            let mut users = {
+                                let __v = (__get_or(
+                                    &entry,
+                                    "users",
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ));
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .filter(|u| (u as i64) > 0)
+                            .map(|u| (u as i64))
+                            .collect::<Vec<_>>();
                             if {
                                 let __v = (wager > 0).clone();
                                 if __v {
@@ -953,15 +970,40 @@ impl EscrowLedger {
                                     __v
                                 }
                             } {
-                                __this.data[format!("{}", ch)] = serde_json::json!(
-                                    serde_json::json!({ "guild_id": (__get_or(&entry, "guild_id", serde_json::json!(0)) as i64), "wager": wager, "users": users })
-                                );
+                                __this.data[format!("{}", ch)] = serde_json::to_value(
+                                    &(serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("guild_id").to_string(),
+                                                serde_json::to_value(
+                                                    &(__get_or(
+                                                        &entry,
+                                                        "guild_id",
+                                                        serde_json::to_value(&(0)).unwrap(),
+                                                    )
+                                                        as i64),
+                                                )
+                                                .unwrap(),
+                                            ),
+                                            (
+                                                ("wager").to_string(),
+                                                serde_json::to_value(&(wager)).unwrap(),
+                                            ),
+                                            (
+                                                ("users").to_string(),
+                                                serde_json::to_value(&(users)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    )),
+                                )
+                                .unwrap();
                             }
                         }
                     }
                     None
-                },
-            ));
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1104,7 +1146,43 @@ impl EscrowLedger {
         todo!("UNIMPLEMENTED: method `clear_channel` has unannotated parameter `channel_id`")
     }
     pub fn entries(&mut self) -> HashMap<i64, Value> {
-        self.data.as_object().unwrap().iter().into_iter().filter_map(|__comp_item| { let (ch, e) = __comp_item.clone(); if e["users"] { Some(((ch as i64), serde_json::json!({ "guild_id": e["guild_id"], "wager": e["wager"], "users": e["users"].into_iter().collect::<Vec<_>>() }))) } else { None } }).collect::<std::collections::HashMap<_, _>>()
+        self.data
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (ch, e) = __comp_item.clone();
+                if e["users"] {
+                    Some((
+                        (ch as i64),
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("guild_id").to_string(),
+                                    serde_json::to_value(&(e["guild_id"])).unwrap(),
+                                ),
+                                (
+                                    ("wager").to_string(),
+                                    serde_json::to_value(&(e["wager"])).unwrap(),
+                                ),
+                                (
+                                    ("users").to_string(),
+                                    serde_json::to_value(
+                                        &(e["users"].into_iter().collect::<Vec<_>>()),
+                                    )
+                                    .unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                    ))
+                } else {
+                    None
+                }
+            })
+            .collect::<std::collections::HashMap<_, _>>()
     }
 }
 
@@ -1136,9 +1214,9 @@ impl JankenGame {
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.alive = vec![];
-        __this.choices = serde_json::json!({});
+        __this.choices = serde_json::Value::Object(vec![].into_iter().collect());
         __this.phase = "recruit".to_string();
         __this.round = 0;
         __this.log = vec![];

@@ -2,8 +2,8 @@
  "source": "core/general/panel.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 70,
+ "total": 83,
+ "full": 69,
  "partial": 3,
  "unsupported": [
   {

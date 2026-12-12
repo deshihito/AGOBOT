@@ -2,8 +2,8 @@
  "source": "core/general/garden/render.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 197,
+ "total": 428,
+ "full": 405,
  "partial": 8,
  "unsupported": [
   {
@@ -52,19 +52,49 @@
    "src": "core/general/garden/render.py:167:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_bonsai` has unannotated parameter(s): draw, plant"
+   "reason": "function `_draw_bonsai` has unannotated parameter(s): draw"
   },
   {
-   "src": "core/general/garden/render.py:205:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_pot_label` has unannotated parameter(s): plant"
+   "src": "core/general/garden/render.py:219:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "core/general/garden/render.py:217:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_garden_png` has unannotated parameter(s): pots"
+   "src": "core/general/garden/render.py:221:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/garden/render.py:222:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/garden/render.py:223:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/garden/render.py:223:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/garden/render.py:249:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/garden/render.py:249:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   }
  ],
  "partial_notes": [

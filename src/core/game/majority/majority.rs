@@ -72,33 +72,66 @@ impl MajoritySession {
             answers: serde_json::Value::Null,
             finished: false,
         };
-        __this.topics = Some(serde_json::json!(topics
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this.players = serde_json::json!({});
+        __this.topics = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (topics);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.index = -1;
-        __this.answers = serde_json::json!({});
+        __this.answers = serde_json::Value::Object(vec![].into_iter().collect());
         __this.finished = false;
         __this
     }
     pub fn add_player<__T0>(&mut self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `add_player` has unannotated parameter `user_id`")
     }
-    // UNIMPLEMENTED: return type of `current_topic` cannot be determined uniquely from its return statements (core/game/majority/majority.py:60:4)
+    pub fn current_topic(&mut self) -> Option<Value> {
+        if {
+            let __cmp_0 = self.index;
+            (0 <= __cmp_0) && (__cmp_0 < ((self.topics).len() as i64))
+        } {
+            return Some(self.topics[self.index as usize]);
+        }
+        None
+    }
     // UNIMPLEMENTED: return type of `next_round` cannot be determined uniquely from its return statements (core/game/majority/majority.py:65:4)
     pub fn submit<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {
-        __truthy(&self.players)
-            && self
-                .players
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .all(|uid| self.answers.get(&*uid).is_some())
+        __truthy(&self.players) && {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .all(|uid| self.answers.get(&*uid).is_some())
     }
     pub fn tally(&mut self) {
         todo!("UNIMPLEMENTED: method `tally` return type annotation has no Rust equivalent")

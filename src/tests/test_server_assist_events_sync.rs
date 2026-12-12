@@ -1,5 +1,7 @@
 //! Tests for Discord Scheduled Events sync in the events feature.
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1632,6 +1634,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2889,9 +2950,14 @@ fn __xlate_assert_count_eq(
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| events.JST)
+}
+
 pub fn __data_NOW() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __XlateDatetime::new(2026, 10, 26, 12, 0, 0, 0, Some(JST)))
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 10, 26, 12, 0, 0, 0, Some(__data_JST())))
 }
 
 #[derive(Debug)]
@@ -2908,8 +2974,8 @@ impl FakeScheduledEvent {
             edit: None,
         };
         __this.id = event_id;
-        __this.delete = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.edit = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.delete = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.edit = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2931,13 +2997,68 @@ impl FakeGuild {
         };
         __this.id = 1;
         __this.scheduled = FakeScheduledEvent::new(777);
-        __this.create_scheduled_event = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.fetch_scheduled_event = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.create_scheduled_event = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.fetch_scheduled_event = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
 
-// UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_server_assist_events_sync.py:42:0)
+pub fn entry(overrides: HashMap<String, Value>) -> Value {
+    let mut data = serde_json::Value::Object(
+        vec![
+            (("id").to_string(), serde_json::to_value(&("ev-1")).unwrap()),
+            (
+                ("guild_id").to_string(),
+                serde_json::to_value(&(1)).unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            ),
+            (
+                ("author_id").to_string(),
+                serde_json::to_value(&(1)).unwrap(),
+            ),
+            (
+                ("author_name").to_string(),
+                serde_json::to_value(&("あおい")).unwrap(),
+            ),
+            (
+                ("title").to_string(),
+                serde_json::to_value(&("雑談会")).unwrap(),
+            ),
+            (
+                ("description").to_string(),
+                serde_json::to_value(&("集まりましょう")).unwrap(),
+            ),
+            (
+                ("when_text").to_string(),
+                serde_json::to_value(&("10月30日 20:00")).unwrap(),
+            ),
+            (
+                ("location").to_string(),
+                serde_json::to_value(&("VC雑談")).unwrap(),
+            ),
+            (
+                ("yes").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (("no").to_string(), serde_json::to_value(&(vec![])).unwrap()),
+            (
+                ("maybe").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("status").to_string(),
+                serde_json::to_value(&("open")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    data.update(overrides);
+    data
+}
 
 pub struct ParseStartTimeTest {
     pub __base: __XlateTestCase,
@@ -2986,35 +3107,150 @@ impl ParseStartTimeTest {
         __errs
     }
     pub fn test_full_date(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::events::parse_start_time(
+                "2027/01/15 20:00",
+                __data_NOW(),
+            )) {
+                Some(__pyv_1) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "datetime".to_string())
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    (__XlateDatetime::new(2027, 1, 15, 20, 0, 0, 0, Some(__data_JST())))
+                ),
+                "datetime".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_short_date_this_year(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::events::parse_start_time(
+                "10/30 20:00",
+                __data_NOW(),
+            )) {
+                Some(__pyv_3) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "datetime".to_string())
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    (__XlateDatetime::new(2026, 10, 30, 20, 0, 0, 0, Some(__data_JST())))
+                ),
+                "datetime".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_japanese_date_rolls_to_next_year(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::events::parse_start_time(
+                "1月15日 20:00",
+                __data_NOW(),
+            )) {
+                Some(__pyv_5) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "datetime".to_string())
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    (__XlateDatetime::new(2027, 1, 15, 20, 0, 0, 0, Some(__data_JST())))
+                ),
+                "datetime".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_past_full_date_is_none(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::events::parse_start_time(
+                    "2020/01/01 10:00",
+                    __data_NOW(),
+                )) {
+                    Some(__pyv_7) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_7)), "datetime".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_unparseable_is_none(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::events::parse_start_time(
+                    "来週の金曜あたり",
+                    __data_NOW(),
+                )) {
+                    Some(__pyv_9) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_9)), "datetime".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::events::parse_start_time(
+                    "",
+                    __data_NOW(),
+                )) {
+                    Some(__pyv_11) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_11)), "datetime".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::events::parse_start_time(
+                    (),
+                    __data_NOW(),
+                )) {
+                    Some(__pyv_13) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "datetime".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -3038,7 +3274,6 @@ pub fn main() {
                 let _ = ROOT;
             };
         }
-        let mut JST = events.JST;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

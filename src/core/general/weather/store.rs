@@ -254,20 +254,29 @@ impl WeatherUserStore {
             _entries: std::collections::HashMap::new(),
         };
         if path.is_none() {
-            path = (std::env::var(&"WEATHER_DATA_PATH").ok()).is_some() || _DEFAULT_PATH;
+            path = {
+                let __v = (std::env::var(&"WEATHER_DATA_PATH").ok()).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    _DEFAULT_PATH
+                }
+            };
         }
         __this._path = std::path::PathBuf::from(path);
-        __this._lock = Some(serde_json::json!(threading.RLock()));
+        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
         __this._entries = __this._load();
         __this
     }
     pub fn _load(&mut self) -> HashMap<String, String> {
-        let mut raw = data_paths.read_json(self._path);
+        let mut raw = crate::core::support::data_paths::read_json(&self._path);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
         {
             return raw["last_area"]
-                .items()
+                .as_object()
+                .unwrap()
+                .iter()
                 .into_iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
@@ -278,7 +287,17 @@ impl WeatherUserStore {
         HashMap::new()
     }
     pub fn _save(&mut self) {
-        let mut payload = serde_json::json!({ "version": 1, "last_area": self._entries });
+        let mut payload = serde_json::Value::Object(
+            vec![
+                (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
+                (
+                    ("last_area").to_string(),
+                    serde_json::to_value(&(self._entries)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

@@ -707,8 +707,18 @@ pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(Stri
         now
     } as i64);
     let mut expires_at = issued + __data_FAST_HTML_TTL_SECONDS();
-    let mut payload =
-        serde_json::to_string(&serde_json::json!({ "u": cdn_url, "exp": expires_at })).unwrap();
+    let mut payload = serde_json::to_string(&serde_json::Value::Object(
+        vec![
+            (("u").to_string(), serde_json::to_value(&(cdn_url)).unwrap()),
+            (
+                ("exp").to_string(),
+                serde_json::to_value(&(expires_at)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+    .unwrap();
     let mut signing_input = format!(
         "{}.{}",
         FAST_HTML_TOKEN_VERSION,

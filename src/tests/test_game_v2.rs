@@ -2581,6 +2581,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3868,14 +3927,16 @@ impl GamePanelV2Test {
         let mut panel = GamePanelView("タイトル", "本文");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(panel.children.into_iter().any(|item| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            })),
+            __XlatePyVal::Bool(
+                (panel.children.into_iter().any(|item| {
+                    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                })),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(panel, "embed")),
+            __XlatePyVal::Bool((hasattr(panel, "embed"))),
             self.__base.long_message,
             None,
         );
@@ -3905,7 +3966,7 @@ impl GamePanelV2Test {
             .map(|pos| format!("{}", __xlate_pyformat_i64(*pos, "02d")))
             .collect::<Vec<_>>();
         __xlate_assert_true(
-            __XlatePyVal::Bool(labels.iter().all(|x| ((*x).chars().count() as i64) == 2)),
+            __XlatePyVal::Bool((labels.iter().all(|x| ((*x).chars().count() as i64) == 2))),
             self.__base.long_message,
             None,
         );
@@ -3955,7 +4016,7 @@ impl BoardImageTest {
             ("2".to_string(), (0, 200, 0)),
         ]]);
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3970,16 +4031,16 @@ impl BoardImageTest {
     pub fn test_gauge_png_with_and_without_center(&mut self) {
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                render_gauge(5, 4, 10, "冷たい".to_string(), "熱い".to_string())
-                    .starts_with(&vec![137u8, 80u8, 78u8, 71u8]),
+                (render_gauge(5, 4, 10, "冷たい".to_string(), "熱い".to_string())
+                    .starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                render_gauge(None, None, 10, "".to_string(), "".to_string())
-                    .starts_with(&vec![137u8, 80u8, 78u8, 71u8]),
+                (render_gauge(None, None, 10, "".to_string(), "".to_string())
+                    .starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
             ),
             self.__base.long_message,
             None,
@@ -4063,8 +4124,15 @@ impl Round4RegistrationTest {
             self.__base.long_message,
             None,
         );
-        for game in
-            Round4RegistrationTest::__classvar_NEW() + Round4RegistrationTest::__classvar_NEW_R5()
+        for game in (Round4RegistrationTest::__classvar_NEW())
+            .iter()
+            .cloned()
+            .chain(
+                (Round4RegistrationTest::__classvar_NEW_R5())
+                    .iter()
+                    .cloned(),
+            )
+            .collect::<Vec<_>>()
         {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
@@ -4076,13 +4144,15 @@ impl Round4RegistrationTest {
     }
     pub fn test_party_genre_paginates(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GAME_GENRE_BY_GAME, game_select_pages (tests/test_game_v2.py:60:8)
-        let mut party = GAME_ORDER
-            .into_iter()
+        let mut party = (GAME_ORDER)
+            .iter()
+            .cloned()
             .filter(|g| GAME_GENRE_BY_GAME[g] == "party")
             .map(|g| g)
             .collect::<Vec<_>>();
-        let mut word = GAME_ORDER
-            .into_iter()
+        let mut word = (GAME_ORDER)
+            .iter()
+            .cloned()
             .filter(|g| GAME_GENRE_BY_GAME[g] == "word")
             .map(|g| g)
             .collect::<Vec<_>>();
@@ -4106,20 +4176,20 @@ impl Round4RegistrationTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(pages.into_iter().all(|p| ((*p).len() as i64) <= 25)),
+            __XlatePyVal::Bool((pages.into_iter().all(|p| ((*p).len() as i64) <= 25))),
             self.__base.long_message,
             None,
         );
         let mut party_pages = game_select_pages("party");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                party_pages
+                (party_pages
                     .into_iter()
                     .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_2| __XlatePyVal::Int((*__pyv_2) as i128))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((15) as i128)]),
             self.__base.long_message,
@@ -4128,13 +4198,13 @@ impl Round4RegistrationTest {
         let mut word_pages = game_select_pages("word");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                word_pages
+                (word_pages
                     .into_iter()
                     .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_4| __XlatePyVal::Int((*__pyv_4) as i128))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((16) as i128)]),
             self.__base.long_message,
@@ -4143,9 +4213,59 @@ impl Round4RegistrationTest {
     }
     pub fn test_ranked_games_known(&mut self) {
         // project import `core.game.hub` resolved via crate::
-        for game in ("insider", "hoshi", "liequiz", "gauge", "ruins").into_iter() {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        for game in {
+            let __t = (("insider", "hoshi", "liequiz", "gauge", "ruins"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((game).to_string()),
+                {
+                    let __pyt_6 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_6.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.1).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.2).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.3).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.4).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.5).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.6).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.7).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.8).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.9).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.10).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.11).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.12).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.13).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.14).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.15).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.16).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.17).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.18).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.19).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.20).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.21).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.22).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.23).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.24).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.25).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.26).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.27).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.28).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.29).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.30).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.31).to_string()),
+                        __XlatePyVal::Str((&__pyt_6.32).to_string()),
+                    ])
+                },
+                self.__base.long_message,
+                None,
             );
         }
     }

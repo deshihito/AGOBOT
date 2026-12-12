@@ -2,9 +2,9 @@
  "source": "core/game/trpg/gm.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 34,
- "partial": 6,
+ "total": 95,
+ "full": 76,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/trpg/gm.py:17:0",
@@ -31,16 +31,22 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_chat` has unannotated parameter(s): messages"
+   "src": "core/game/trpg/gm.py:45:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/game/trpg/gm.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function parse_gm_json: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/trpg/gm.py:63:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
+  },
+  {
+   "src": "core/game/trpg/gm.py:67:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/game/trpg/gm.py:74:0",
@@ -58,19 +64,19 @@
    "src": "core/game/trpg/gm.py:113:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_resolve_messages` has unannotated parameter(s): session, declarations, check_results"
+   "reason": "function `build_resolve_messages` has unannotated parameter(s): session"
   },
   {
    "src": "core/game/trpg/gm.py:165:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fallback_resolution` has unannotated parameter(s): session, declarations"
+   "reason": "function `fallback_resolution` has unannotated parameter(s): session"
   },
   {
    "src": "core/game/trpg/gm.py:182:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `resolve_turn` has unannotated parameter(s): session, declarations, check_results"
+   "reason": "function `resolve_turn` has unannotated parameter(s): session"
   }
  ],
  "partial_notes": [

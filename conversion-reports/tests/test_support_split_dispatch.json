@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 650,
- "full": 496,
- "partial": 57,
+ "total": 662,
+ "full": 512,
+ "partial": 56,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:7:0",
@@ -44,6 +44,12 @@
   },
   {
    "src": "tests/test_support_split_dispatch.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:61:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -517,30 +523,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:214:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `normalize_settings` has no rule"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:220:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:221:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:223:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:227:8",
    "node": "Import",
    "rule": "project-import",
@@ -796,12 +778,6 @@
   },
   {
    "src": "tests/test_support_split_dispatch.py:190:23",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:218:49",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

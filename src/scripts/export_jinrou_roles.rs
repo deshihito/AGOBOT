@@ -8,8 +8,22 @@
 //! 役職一覧は ast で読み、勝ち方の文は core/game/jinrou/jinrou_guide.py の win_condition() を使う
 //! （Bot の「？」ボタンと同じ文になる）。discord.py が要るので venv で実行する。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -256,9 +270,46 @@ pub fn load_use_slug(path: &PathBuf) -> bool {
 
 // UNIMPLEMENTED: function `normalize` has unannotated parameter(s): entry (scripts/export_jinrou_roles.py:55:0)
 
-// UNIMPLEMENTED: function build_roles: return type annotation has no Rust equivalent in v1 (scripts/export_jinrou_roles.py:76:0)
+pub fn build_roles(path: &PathBuf) -> Vec<Value> {
+    let mut help_roles = load_help_roles(path);
+    jinrou_guide.register_roles(help_roles);
+    let mut roles = vec![];
+    for e in help_roles {
+        let mut r = normalize(e, USE_SLUG);
+        let mut src = if r["asset"] {
+            __data_ASSETS().join(r.pop("asset"))
+        } else {
+            ()
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (scripts/export_jinrou_roles.py:83:8)
+        // UNIMPLEMENTED: assignment target is unsupported (scripts/export_jinrou_roles.py:84:8)
+        roles.push(r);
+    }
+    roles
+}
 
-// UNIMPLEMENTED: function `render_ts` has unannotated parameter(s): roles (scripts/export_jinrou_roles.py:89:0)
+pub fn render_ts(roles: Vec<Value>) -> String {
+    let mut data = roles
+        .iter()
+        .map(|r| {
+            *r.as_object()
+                .unwrap()
+                .iter()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    if !(k.startswith("_")) {
+                        Some((k, v))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<std::collections::HashMap<_, _>>()
+        })
+        .collect::<Vec<_>>();
+    let mut body = serde_json::to_string(&data).unwrap();
+    format!("// このファイルは scripts/export_jinrou_roles.py が core/game/jinrou/common.py から自動生成しています。手で編集しないでください。\nexport type JinrouTeam = \"village\" | \"wolf\" | \"third\";\n\nexport type JinrouRole = {{\n  id: string;\n  name: string;\n  team: JinrouTeam;\n  teamLabel: string;\n  ability: string;\n  win: string;\n  image: string | null;\n}};\n\nexport const JINROU_ROLES: JinrouRole[] = {};\n", body)
+}
 
 pub fn __py_main(argv: Vec<String>) -> i64 {
     let mut roles = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
@@ -283,23 +334,39 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         }
     };
     for r in roles {
-        if r["image"] {
+        if __truthy(
+            &(r).get("image")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image")))
+                .clone(),
+        ) {
             {
                 std::fs::copy(
-                    &r["_src"],
+                    &(r).get("_src")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "_src")))
+                        .clone(),
                     &__data_IMG_DIR().join(
-                        &std::path::PathBuf::from(r["image"])
-                            .file_name()
-                            .map(|__s| __s.to_string_lossy().into_owned())
-                            .unwrap_or_default(),
+                        &std::path::PathBuf::from(
+                            (r).get("image")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "image"))
+                                })
+                                .clone(),
+                        )
+                        .file_name()
+                        .map(|__s| __s.to_string_lossy().into_owned())
+                        .unwrap_or_default(),
                     ),
                 )
                 .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
                 (__data_IMG_DIR().join(
-                    &std::path::PathBuf::from(r["image"])
-                        .file_name()
-                        .map(|__s| __s.to_string_lossy().into_owned())
-                        .unwrap_or_default(),
+                    &std::path::PathBuf::from(
+                        (r).get("image")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image")))
+                            .clone(),
+                    )
+                    .file_name()
+                    .map(|__s| __s.to_string_lossy().into_owned())
+                    .unwrap_or_default(),
                 ))
                 .to_string()
             };
@@ -307,14 +374,32 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
     }
     std::fs::write(&__data_OUT_TS(), &ts).unwrap();
     let mut missing = roles
-        .into_iter()
-        .filter(|r| !(r["image"]))
-        .map(|r| r["name"])
+        .iter()
+        .filter(|r| {
+            !(__truthy(
+                &(**r)
+                    .get("image")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image")))
+                    .clone(),
+            ))
+        })
+        .map(|r| {
+            (*r).get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()
+        })
         .collect::<Vec<_>>();
     println!(
         "{} 役職を書き出しました。絵がない役職: {}",
         ((roles).len() as i64),
-        missing || !("なし").is_empty()
+        {
+            let __v = (missing).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "なし"
+            }
+        }
     );
     0
 }

@@ -1796,6 +1796,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3085,7 +3144,7 @@ impl _FakeWallet {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -3122,7 +3181,7 @@ impl _FakeBot {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -3135,7 +3194,7 @@ impl _FakeBot {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -3234,20 +3293,20 @@ impl _FakeInteraction {
             _original: _FakeMessage::new(),
         };
         __this.user = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(user_id)),
-            ("bot".to_string(), serde_json::json!(false)),
+            ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
             (
                 "mention".to_string(),
-                serde_json::json!(format!("<@{}>", user_id)),
+                serde_json::to_value(&(format!("<@{}>", user_id))).unwrap(),
             ),
             (
                 "display_name".to_string(),
-                serde_json::json!(format!("user{}", user_id)),
+                serde_json::to_value(&(format!("user{}", user_id))).unwrap(),
             ),
         ]);
         __this.response = _FakeResponse::new();
         __this.followup = _FakeFollowup::new();
-        __this.data = serde_json::json!({});
+        __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         __this._original = _FakeMessage::new();
         __this
     }
@@ -3310,15 +3369,22 @@ impl ClaimStarterSafetyTest {
     pub fn test_blocked_while_imprisoned_and_claim_not_consumed(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({ "1": 10 }));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(10)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut prison_store =
             prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
         prison_store.imprison("1");
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, prison_store);
         let mut message = __xlate_block_on(cog.claim_starter(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3331,7 +3397,7 @@ impl ClaimStarterSafetyTest {
     pub fn test_flush_makes_claim_survive_reload(&mut self) {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({}));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()));
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, ());
         let mut message = __xlate_block_on(cog.claim_starter(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3343,15 +3409,18 @@ impl ClaimStarterSafetyTest {
         cog2.starter_store = reloaded;
         message = __xlate_block_on(cog2.claim_starter(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __xlate_py_from_json(&(balance_after)),
+            self.__base.long_message,
+            None,
         );
         __td_1.exit();
     }
     pub fn test_cog_unload_flushes_starter_store(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({}));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()));
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut before =
@@ -3408,9 +3477,28 @@ impl MoneyPanelPrisonDisplayTest {
         __errs
     }
     pub fn test_status_embed_omits_prison_keeps_balance(&mut self) {
-        let mut embed = status_embed(
-            serde_json::json!({ "balance": 12345, "prison_remaining": 600.0, "starter_claimed": true, "daily_claimed": true }),
-        );
+        let mut embed = status_embed(serde_json::Value::Object(
+            vec![
+                (
+                    ("balance").to_string(),
+                    serde_json::to_value(&(12345)).unwrap(),
+                ),
+                (
+                    ("prison_remaining").to_string(),
+                    serde_json::to_value(&(600.0)).unwrap(),
+                ),
+                (
+                    ("starter_claimed").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("daily_claimed").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         let mut field_names = embed.fields.into_iter().map(|f| f.name).collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -3438,7 +3526,11 @@ impl MoneyPanelPrisonDisplayTest {
     pub fn test_show_panel_notifies_prison_only_ephemerally(&mut self) {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({ "1": 100 }));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut prison_store =
             prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
         prison_store.imprison("1");
@@ -3453,14 +3545,14 @@ impl MoneyPanelPrisonDisplayTest {
         );
         let (mut _args, mut kwargs) = __xlate_index(&interaction.response.sent, 0 as i64);
         __xlate_assert_not_in(
-            __XlatePyVal::Str("ephemeral".to_string()),
+            __XlatePyVal::Str(("ephemeral").to_string()),
             __XlatePyVal::Dict(
-                kwargs
+                (kwargs)
                     .iter()
                     .map(|(__pyk_6, __pyv_7)| {
                         (
-                            __XlatePyVal::Str(__pyk_6.to_string()),
-                            __xlate_py_from_json(__pyv_7),
+                            __XlatePyVal::Str((__pyk_6).to_string()),
+                            __xlate_py_from_json((__pyv_7)),
                         )
                     })
                     .collect(),
@@ -3476,16 +3568,16 @@ impl MoneyPanelPrisonDisplayTest {
         );
         let (mut f_args, mut f_kwargs) = __xlate_index(&interaction.followup.sent, 0 as i64);
         __xlate_assert_true(
-            match &f_kwargs.get("ephemeral").cloned() {
-                Some(__pyv_9) => __xlate_py_from_json(__pyv_9),
+            match &(f_kwargs.get("ephemeral").cloned()) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("逮捕中".to_string()),
-            __xlate_py_from_json(&__xlate_index(&f_args, 0 as i64)),
+            __XlatePyVal::Str(("逮捕中").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&f_args, 0 as i64))),
             self.__base.long_message,
             None,
         );
@@ -3494,7 +3586,11 @@ impl MoneyPanelPrisonDisplayTest {
     pub fn test_show_panel_no_ephemeral_when_not_imprisoned(&mut self) {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({ "1": 100 }));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut prison_store =
             prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, prison_store);
@@ -3502,28 +3598,24 @@ impl MoneyPanelPrisonDisplayTest {
         __xlate_block_on(cog.show_panel(interaction));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                interaction
-                    .followup
-                    .sent
+                (interaction.followup.sent)
                     .iter()
                     .map(|__pyv_16| {
-                        let __pyt_17 = __pyv_16;
+                        let __pyt_17 = (__pyv_16);
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                &__pyt_17
-                                    .0
+                                (&__pyt_17.0)
                                     .iter()
-                                    .map(|__pyv_18| __xlate_py_from_json(__pyv_18))
+                                    .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
                                     .collect(),
                             ),
                             __XlatePyVal::Dict(
-                                &__pyt_17
-                                    .1
+                                (&__pyt_17.1)
                                     .iter()
                                     .map(|(__pyk_19, __pyv_20)| {
                                         (
-                                            __XlatePyVal::Str(__pyk_19.to_string()),
-                                            __xlate_py_from_json(__pyv_20),
+                                            __XlatePyVal::Str((__pyk_19).to_string()),
+                                            __xlate_py_from_json((__pyv_20)),
                                         )
                                     })
                                     .collect(),
@@ -3596,21 +3688,21 @@ impl PayPrisonRecheckTest {
         );
         let (mut args, mut kwargs) = __xlate_index(&interaction.response.sent, 0 as i64);
         __xlate_assert_in(
-            __XlatePyVal::Str("逮捕中".to_string()),
-            __xlate_py_from_json(&__xlate_index(&args, 0 as i64)),
+            __XlatePyVal::Str(("逮捕中").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&args, 0 as i64))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            match &kwargs.get("ephemeral").cloned() {
-                Some(__pyv_22) => __xlate_py_from_json(__pyv_22),
+            match &(kwargs.get("ephemeral").cloned()) {
+                Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(interaction.response.deferred),
+            __XlatePyVal::Bool((interaction.response.deferred)),
             self.__base.long_message,
             None,
         );
@@ -3622,7 +3714,7 @@ impl PayPrisonRecheckTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_money.py:288:8)
         transfer.assert_called_once_with("1", "2", 100);
         __xlate_assert_true(
-            __XlatePyVal::Bool(interaction.response.deferred),
+            __XlatePyVal::Bool((interaction.response.deferred)),
             self.__base.long_message,
             None,
         );
@@ -3698,7 +3790,33 @@ impl PayConfirmFlowTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_setup` cannot be determined uniquely from its return statements (tests/test_safety_money.py:312:4)
+    pub fn _setup(&mut self) -> (_RecordingWalletCog, __XlateNamespace, __XlateNamespace) {
+        let mut wallet = _RecordingWalletCog::new();
+        let mut receiver = _user(2, false, "受取太郎");
+        let mut bot = _FakeBot::new(
+            serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![((2).to_string(), serde_json::to_value(&(receiver)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                )),
+            )
+            .unwrap(),
+        );
+        let mut general = __XlateNamespace::new(vec![(
+            "bot".to_string(),
+            serde_json::to_value(&(bot)).unwrap(),
+        )]);
+        (wallet, receiver, general)
+    }
     pub fn test_modal_submit_shows_confirm_without_paying(&mut self) {
         let (mut wallet, mut receiver, mut general) = self._setup();
         let mut modal = PayModal(general);
@@ -3706,8 +3824,16 @@ impl PayConfirmFlowTest {
         modal.amount._value = "500";
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (wallet.pay_calls)
+                    .iter()
+                    .map(|__pyv_24| __xlate_py_from_json((__pyv_24)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.response.sent).len() as i64) as i128),
@@ -3717,29 +3843,29 @@ impl PayConfirmFlowTest {
         );
         let (mut args, mut kwargs) = __xlate_index(&interaction.response.sent, 0 as i64);
         __xlate_assert_true(
-            match &kwargs.get("ephemeral").cloned() {
-                Some(__pyv_24) => __xlate_py_from_json(__pyv_24),
+            match &(kwargs.get("ephemeral").cloned()) {
+                Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("受取太郎".to_string()),
-            __xlate_py_from_json(&__xlate_index(&args, 0 as i64)),
+            __XlatePyVal::Str(("受取太郎").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&args, 0 as i64))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("500 AGO".to_string()),
-            __xlate_py_from_json(&__xlate_index(&args, 0 as i64)),
+            __XlatePyVal::Str(("500 AGO").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&args, 0 as i64))),
             self.__base.long_message,
             None,
         );
         let mut view = kwargs.get("view").cloned();
         __xlate_assert_is_instance(
-            match &view {
-                Some(__pyv_26) => __xlate_py_from_json(__pyv_26),
+            match &(view) {
+                Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
                 None => __XlatePyVal::Null,
             },
             &["PayConfirmView"],
@@ -3764,10 +3890,14 @@ impl PayConfirmFlowTest {
             self.__base.long_message,
             None,
         );
-        let (mut _inter, mut got_receiver, mut got_amount) = wallet.pay_calls[0 as usize];
+        let (mut _inter, mut got_receiver, mut got_amount) =
+            __xlate_index(&wallet.pay_calls, 0 as i64);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(got_amount)),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_cancel_does_not_pay(&mut self) {
@@ -3775,8 +3905,16 @@ impl PayConfirmFlowTest {
         let mut view = PayConfirmView(general, 1, receiver, 500);
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "キャンセル").callback(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (wallet.pay_calls)
+                    .iter()
+                    .map(|__pyv_30| __xlate_py_from_json((__pyv_30)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.response.edited).len() as i64) as i128),
@@ -3785,26 +3923,27 @@ impl PayConfirmFlowTest {
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("キャンセル".to_string()),
+            __XlatePyVal::Str(("キャンセル").to_string()),
             __xlate_py_from_json(
-                &(__xlate_index(&interaction.response.edited, 0 as i64))
+                &((__xlate_index(&interaction.response.edited, 0 as i64))
                     .1
                     .get("content")
                     .cloned()
-                    .unwrap_or(serde_json::json!(if !((__xlate_index(
-                        &interaction.response.edited,
-                        0 as i64
-                    ))
-                    .0)
-                        .is_empty()
-                    {
-                        __xlate_index(
-                            &(__xlate_index(&interaction.response.edited, 0 as i64)).0,
-                            0 as i64,
+                    .unwrap_or(
+                        serde_json::to_value(
+                            &(if !((__xlate_index(&interaction.response.edited, 0 as i64)).0)
+                                .is_empty()
+                            {
+                                __xlate_index(
+                                    &(__xlate_index(&interaction.response.edited, 0 as i64)).0,
+                                    0 as i64,
+                                )
+                            } else {
+                                ""
+                            }),
                         )
-                    } else {
-                        ""
-                    })),
+                        .unwrap(),
+                    )),
             ),
             self.__base.long_message,
             None,
@@ -3816,8 +3955,16 @@ impl PayConfirmFlowTest {
         let mut message = _FakeMessage::new();
         view.message = message;
         __xlate_block_on(view.on_timeout());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (wallet.pay_calls)
+                    .iter()
+                    .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((message.edits).len() as i64) as i128),
@@ -3826,7 +3973,7 @@ impl PayConfirmFlowTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(view.children.into_iter().all(|child| (*child).disabled)),
+            __XlatePyVal::Bool((view.children.into_iter().all(|child| (*child).disabled))),
             self.__base.long_message,
             None,
         );
@@ -3871,8 +4018,8 @@ impl FlushBeforeWalletTest {
         __errs
     }
     pub fn test_item_sell_flushes_before_credit(&mut self) {
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_27.name();
+        let __td_33 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_33.name();
         let mut events = vec![];
         let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 3);
@@ -3882,12 +4029,23 @@ impl FlushBeforeWalletTest {
             orig_flush();
         }
         store.flush = tracked_flush;
-        let mut wallet = _FakeWallet::new(serde_json::json!({ "1": 0 }));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut orig_change = wallet._change_balance;
         // UNIMPLEMENTED: return type of `tracked_change` cannot be determined uniquely from its return statements (tests/test_safety_money.py:391:12)
         wallet._change_balance = tracked_change;
         let mut bot = _FakeBot::new(
-            serde_json::json!({ "WalletCog": wallet }),
+            serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             serde_json::Value::Null,
         );
         let mut cog = ItemsCog(bot);
@@ -3900,11 +4058,11 @@ impl FlushBeforeWalletTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_27.exit();
+        __td_33.exit();
     }
     pub fn test_market_sell_flushes_before_credit(&mut self) {
-        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_29.name();
+        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_35.name();
         let mut events = vec![];
         let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
         store.apply_buy("1", 1000);
@@ -3915,12 +4073,23 @@ impl FlushBeforeWalletTest {
             orig_flush();
         }
         store.flush = tracked_flush;
-        let mut wallet = _FakeWallet::new(serde_json::json!({ "1": 0 }));
+        let mut wallet = _FakeWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut orig_change = wallet._change_balance;
         // UNIMPLEMENTED: return type of `tracked_change` cannot be determined uniquely from its return statements (tests/test_safety_money.py:421:12)
         wallet._change_balance = tracked_change;
         let mut bot = _FakeBot::new(
-            serde_json::json!({ "WalletCog": wallet }),
+            serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             serde_json::Value::Null,
         );
         let mut cog = MarketCog(bot);
@@ -3935,7 +4104,7 @@ impl FlushBeforeWalletTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_29.exit();
+        __td_35.exit();
     }
 }
 
@@ -3986,9 +4155,22 @@ impl TradeModalFiniteTest {
         todo!("UNIMPLEMENTED: method `_modal` has unannotated parameter `side`")
     }
     pub fn test_nan_and_inf_rejected_without_state_change(&mut self) {
-        for raw in ("nan", "inf", "-inf", "NaN", "Infinity").into_iter() {
-            for side in ("buy", "sell").into_iter() {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, args, cog, modal, kwargs) escape into enclosing scope (tests/test_safety_money.py:452:16)
+        for raw in {
+            let __t = (("nan", "inf", "-inf", "NaN", "Infinity"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            for side in {
+                let __t = (("buy", "sell"));
+                vec![__t.0.clone(), __t.1.clone()].into_iter()
+            } {
+                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (args, modal, kwargs, cog, interaction) escape into enclosing scope (tests/test_safety_money.py:452:16)
             }
         }
     }
@@ -4038,8 +4220,8 @@ impl ItemBuyRefundFailureTest {
         __errs
     }
     pub fn test_refund_none_reports_critical_and_contact(&mut self) {
-        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_31.name();
+        let __td_37 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_37.name();
         let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         let mut calls = HashMap::from([("n".to_string(), 0)]);
         #[derive(Debug)]
@@ -4048,7 +4230,14 @@ impl ItemBuyRefundFailureTest {
             // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_safety_money.py:482:16)
         }
         let mut bot = _FakeBot::new(
-            serde_json::json!({ "WalletCog": _Wallet() }),
+            serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(_Wallet())).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             serde_json::Value::Null,
         );
         let mut cog = ItemsCog(bot);
@@ -4057,18 +4246,19 @@ impl ItemBuyRefundFailureTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .into_iter()
-                    .any(|line| *line.contains(&"返金に失敗")),
+                    .any(|line| *line.contains(&"返金に失敗"))),
             ),
             self.__base.long_message,
             None,
         );
-        __td_31.exit();
+        __td_37.exit();
     }
     pub fn test_refund_success_keeps_original_error(&mut self) {
-        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_32.name();
+        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_38.name();
         let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         #[derive(Debug)]
         pub struct _Wallet {}
@@ -4076,7 +4266,14 @@ impl ItemBuyRefundFailureTest {
             // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_safety_money.py:506:16)
         }
         let mut bot = _FakeBot::new(
-            serde_json::json!({ "WalletCog": _Wallet() }),
+            serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(_Wallet())).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             serde_json::Value::Null,
         );
         let mut cog = ItemsCog(bot);
@@ -4085,7 +4282,7 @@ impl ItemBuyRefundFailureTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        __td_32.exit();
+        __td_38.exit();
     }
 }
 

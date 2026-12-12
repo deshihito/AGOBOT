@@ -16,6 +16,211 @@
 //!   オプトアウトできる（オプトアウトしたサーバーは載せない）。サーバー
 //!   ID はここでも含めない。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -154,26 +359,467 @@ pub const RTA_SERVICE_TYPES: (&str, &str, &str, &str, &str, &str, &str, &str, &s
     "bump", "up", "vote", "takasumi", "dicoall", "dcafe", "sharkbot", "dsio", "discom",
 );
 
-// UNIMPLEMENTED: function `_as_int` has unannotated parameter(s): value (core/support/public_ranking/snapshot.py:43:0)
+pub fn _as_int(value: &Value) -> i64 {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                return Some((value as i64));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                return Some(0);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_rta_entries` has unannotated parameter(s): rows, names (core/support/public_ranking/snapshot.py:50:0)
+pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value> {
+    let mut ordered = __xlate_slice_vec(
+        &{
+            let mut __v = rows.clone();
+            let __kf = |r| (_as_int(r.get("elapsed_ms")), _as_int(r.get("user_id")));
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        },
+        None,
+        Some(TOP_N as i64),
+        None,
+    );
+    ordered
+        .iter()
+        .map(|r| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(
+                            &(format!("{}", {
+                                let __v =
+                                    (names.get(&_as_int(__get(&*r, "user_id"))).cloned()).clone();
+                                if __v.is_some() {
+                                    __v
+                                } else {
+                                    ""
+                                }
+                            })),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(_as_int(__get(&*r, "elapsed_ms")))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function `best_rta_rows` has unannotated parameter(s): event_rows (core/support/public_ranking/snapshot.py:67:0)
+pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<Value> {
+    let mut picked: HashMap<i64, Value> = HashMap::new();
+    for row in event_rows {
+        let mut user_id = _as_int(__get(&row, "user_id"));
+        if user_id == 0 || picked.contains_key(&user_id) {
+            continue;
+        }
+        let mut completed_at = __get(&row, "completed_at");
+        picked.insert(
+            user_id,
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(user_id)).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap(),
+                    ),
+                    (
+                        ("completed_at").to_string(),
+                        serde_json::to_value(
+                            &(if (completed_at.is_string()) {
+                                completed_at
+                            } else {
+                                ()
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        if ((picked).len() as i64) >= limit {
+            break;
+        }
+    }
+    picked
+        .values()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function `pool_rta_boards` has unannotated parameter(s): boards (core/support/public_ranking/snapshot.py:94:0)
+pub fn pool_rta_boards(
+    boards: HashMap<String, Vec<Value>>,
+    slowest: bool,
+    limit: i64,
+) -> Vec<Value> {
+    let mut pooled: Vec<Value> = vec![];
+    for (service, rows) in boards.iter() {
+        for row in rows {
+            let mut user_id = _as_int(__get(&row, "user_id"));
+            if user_id == 0 {
+                continue;
+            }
+            let mut completed_at = __get(&row, "completed_at");
+            pooled.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(user_id)).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap(),
+                    ),
+                    (
+                        ("completed_at").to_string(),
+                        serde_json::to_value(
+                            &(if (completed_at.is_string()) {
+                                completed_at
+                            } else {
+                                ()
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("service").to_string(),
+                        serde_json::to_value(&(service)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+    }
+    fn sort_key(item: &Value) -> (i64, String, i64) {
+        let mut elapsed = _as_int(__get(&item, "elapsed_ms"));
+        (
+            if slowest { -elapsed } else { elapsed },
+            format!("{}", {
+                let __v = (__get(&item, "completed_at")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    ""
+                }
+            }),
+            _as_int(__get(&item, "user_id")),
+        )
+    }
+    __xlate_slice_vec(
+        &{
+            let mut __v = pooled.clone();
+            let __kf = sort_key;
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        },
+        None,
+        Some(limit as i64),
+        None,
+    )
+}
 
-// UNIMPLEMENTED: function `_rta_board_entries` has unannotated parameter(s): rows, names (core/support/public_ranking/snapshot.py:129:0)
+pub fn _rta_board_entries(
+    rows: Vec<Value>,
+    names: HashMap<i64, String>,
+    service: String,
+) -> Vec<Value> {
+    let mut entries: Vec<Value> = vec![];
+    for row in rows {
+        entries.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v =
+                                (names.get(&_as_int(__get(&row, "user_id"))).cloned()).clone();
+                            if __v.is_some() {
+                                __v
+                            } else {
+                                ""
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("value").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap(),
+                ),
+                (
+                    ("at").to_string(),
+                    serde_json::to_value(
+                        &(if (__get(&row, "completed_at").is_string()) {
+                            __get(&row, "completed_at")
+                        } else {
+                            ()
+                        }),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("service").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = (__get(&row, "service")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                service
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    entries
+}
 
 pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
-// UNIMPLEMENTED: function `_server_board_entries` has unannotated parameter(s): rows, guild_info (core/support/public_ranking/snapshot.py:150:0)
+pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) -> Vec<Value> {
+    let mut entries: Vec<Value> = vec![];
+    for row in __xlate_slice_vec(
+        &rows.iter().cloned().collect::<Vec<_>>(),
+        None,
+        Some(TOP_N as i64),
+        None,
+    ) {
+        let mut info = {
+            let __v = (guild_info.get(&_as_int(__get(&row, "guild_id"))).cloned()).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut name = format!("{}", info.get("name") || !("").is_empty());
+        if !(!(name).is_empty()) {
+            continue;
+        }
+        let mut icon = info.get("icon");
+        entries.push(serde_json::Value::Object(
+            vec![
+                (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+                (
+                    ("icon").to_string(),
+                    serde_json::to_value(
+                        &(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                            && icon
+                        {
+                            icon
+                        } else {
+                            ()
+                        }),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("points").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "points")))).unwrap(),
+                ),
+                (
+                    ("actives").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "actives")))).unwrap(),
+                ),
+                (
+                    ("messages").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "messages")))).unwrap(),
+                ),
+                (
+                    ("vc_seconds").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "vc_seconds")))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    entries
+}
 
-// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): exp_rows, coin_rows, names, now, bump_rows, up_rows, rta_boards, server_boards, server_guild_info (core/support/public_ranking/snapshot.py:177:0)
+// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): now (core/support/public_ranking/snapshot.py:177:0)
 
-// UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:270:0)
+pub async fn collect_snapshot(bot: &Value) -> Value {
+    // import asyncio (mapped)
+    // UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _exp_load (core/support/public_ranking/snapshot.py:274:4)
+    // UNIMPLEMENTED: project import `core.general.exp.exp_board` has unresolved symbol(s): build_rows (core/support/public_ranking/snapshot.py:275:4)
+    // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/support/public_ranking/snapshot.py:276:4)
+    let mut exp_data = (_exp_load()).await;
+    let mut exp_rows = build_rows(exp_data, "general", ());
+    // project import `config` resolved via crate::
+    fn _fetch_coins() -> Vec<Value> {
+        let mut response = config
+            .db_api
+            .table("users")
+            .select("user_id, balance")
+            .order("balance")
+            .limit(TOP_N)
+            .execute();
+        response.data || !(vec![]).is_empty().into_iter().collect::<Vec<_>>()
+    }
+    let mut coin_rows = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    fn _fetch_rta_board(event_type: String, slowest: bool) -> Vec<Value> {
+        let mut page_size = 1000;
+        let mut events: Vec<Value> = vec![];
+        let mut picked: Vec<Value> = vec![];
+        for page in 0..3 {
+            let mut response = config
+                .db_api
+                .table("bump_rta_events")
+                .select("user_id, elapsed_ms, completed_at")
+                .eq("event_type", event_type)
+                .order("elapsed_ms")
+                .order("completed_at")
+                .range(page * page_size, page * page_size + page_size - 1)
+                .execute();
+            let mut rows = response.data || !(vec![]).is_empty().into_iter().collect::<Vec<_>>();
+            events.extend(rows);
+            picked = best_rta_rows(events);
+            if ((picked).len() as i64) >= TOP_N || ((rows).len() as i64) < page_size {
+                break;
+            }
+        }
+        picked
+    }
+    let mut rta_boards: HashMap<String, HashMap<String, Vec<Value>>> = HashMap::new();
+    for event_type in {
+        let __t = (RTA_SERVICE_TYPES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+            __t.8.clone(),
+        ]
+        .into_iter()
+    } {
+        let mut boards: HashMap<String, Vec<Value>> = HashMap::new();
+        for (slowest, key) in {
+            let __t = (((false, "fast"), (true, "slow")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/public_ranking/snapshot.py:323:12)
+        }
+        rta_boards.insert(event_type, boards);
+    }
+    let (mut server_boards, mut server_guild_info) = (_collect_server_boards(bot)).await;
+    let mut user_ids: Vec<i64> = vec![];
+    for row in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
+        user_ids.push(_as_int(row.get("user_id")));
+    }
+    for row in coin_rows {
+        user_ids.push(_as_int(row.get("user_id")));
+    }
+    for boards in rta_boards.values().cloned().collect::<Vec<_>>() {
+        for rows in boards.values().cloned().collect::<Vec<_>>() {
+            for row in rows {
+                user_ids.push(_as_int(__get(&row, "user_id")));
+            }
+        }
+    }
+    let mut names = (resolve_display_names(bot, user_ids)).await;
+    build_snapshot(
+        exp_rows,
+        coin_rows,
+        names,
+        (),
+        (),
+        (),
+        rta_boards,
+        server_boards,
+        server_guild_info,
+    )
+}
 
-// UNIMPLEMENTED: function `_collect_server_boards` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:353:0)
+// UNIMPLEMENTED: return type of `_collect_server_boards` cannot be determined uniquely from its return statements (core/support/public_ranking/snapshot.py:353:0)
 
-// UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:412:0)
+pub async fn write_snapshot(bot: &Value, kv: Option<KVStore>) -> Value {
+    let mut snapshot = (collect_snapshot(bot)).await;
+    let mut store = (kv).is_some() || KVStore(NAMESPACE);
+    (store.set(SNAPSHOT_KEY, snapshot)).await;
+    snapshot
+}
 
 fn main() {}

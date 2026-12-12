@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 208,
- "full": 173,
+ "full": 174,
  "partial": 10,
  "unsupported": [
   {
@@ -107,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/general/items/cog.py:252:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/items/cog.py:253:21",

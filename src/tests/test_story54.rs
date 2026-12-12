@@ -1015,6 +1015,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2319,10 +2378,10 @@ impl NormalizeTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::story54::normalize_story54_text(SAMPLE.to_string())
+                (crate::core::general::story54::normalize_story54_text(SAMPLE.to_string()))
                     .to_string(),
             ),
-            __XlatePyVal::Str(SAMPLE.to_string()),
+            __XlatePyVal::Str((SAMPLE).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2349,9 +2408,9 @@ impl NormalizeTest {
         .join("\n");
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::story54::normalize_story54_text(with_breaks).to_string(),
+                (crate::core::general::story54::normalize_story54_text(with_breaks)).to_string(),
             ),
-            __XlatePyVal::Str(SAMPLE.to_string()),
+            __XlatePyVal::Str((SAMPLE).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2461,7 +2520,7 @@ impl RenderTest {
     pub fn test_render_returns_png_1080(&mut self) {
         let mut data = crate::core::general::story54::render_story54_png(SAMPLE.to_string());
         __xlate_assert_true(
-            __XlatePyVal::Bool(data.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((data.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -2521,7 +2580,7 @@ impl RenderTest {
         .join("\n");
         let mut data = crate::core::general::story54::render_story54_png(with_breaks);
         __xlate_assert_true(
-            __XlatePyVal::Bool(data.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((data.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -2590,17 +2649,23 @@ impl GenreReorgTest {
     }
     pub fn test_make_image_genre_and_actions(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                crate::core::general::common::GENERAL_GENRES
+            {
+                let __pyt_4 = (crate::core::general::common::GENERAL_GENRES
                     .iter()
                     .find(|(__k, _)| *__k == "make_image")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-                    .to_string(),
-            ),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))));
+                __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_4.0).to_string()), {
+                    let __pyt_5 = (&__pyt_4.1);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_5.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                    ])
+                }])
+            },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("画像作成".to_string()),
-                __XlatePyVal::Str("".to_string()),
+                __XlatePyVal::Str(("画像作成").to_string()),
+                __XlatePyVal::Str(("").to_string()),
             ]),
             self.__base.long_message,
             None,
@@ -2610,8 +2675,7 @@ impl GenreReorgTest {
             .find(|(__k, _)| *__k == "make_image")
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .chars()
-            .map(|__c| __c.to_string())
+            .into_iter()
             .filter_map(|__comp_item| {
                 let (_label, v) = __comp_item.clone();
                 Some(v)
@@ -2625,8 +2689,7 @@ impl GenreReorgTest {
             .find(|(__k, _)| *__k == "make_image")
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .chars()
-            .map(|__c| __c.to_string())
+            .into_iter()
             .filter_map(|__comp_item| {
                 let (label, v) = __comp_item.clone();
                 Some((v, label))
@@ -2651,8 +2714,7 @@ impl GenreReorgTest {
             .find(|(__k, _)| *__k == "custom")
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
-            .chars()
-            .map(|__c| __c.to_string())
+            .into_iter()
             .filter_map(|__comp_item| {
                 let (_label, v) = __comp_item.clone();
                 Some(v)
@@ -2672,41 +2734,50 @@ impl GenreReorgTest {
     }
     pub fn test_aliases_for_saved_shortcuts(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                crate::core::general::common::GENERAL_GENRE_ALIASES
+            {
+                let __pyt_7 = (crate::core::general::common::GENERAL_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "meme")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "meme")))
-                    .to_string(),
-            ),
-            __XlatePyVal::Str("make_image".to_string()),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "meme"))));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Str(("make_image").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                crate::core::general::common::GENERAL_GENRE_ALIASES
+            {
+                let __pyt_9 = (crate::core::general::common::GENERAL_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "miq")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "miq")))
-                    .to_string(),
-            ),
-            __XlatePyVal::Str("make_image".to_string()),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "miq"))));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Str(("make_image").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                crate::core::general::common::GENERAL_GENRE_ALIASES
+            {
+                let __pyt_11 = (crate::core::general::common::GENERAL_GENRE_ALIASES
                     .iter()
                     .find(|(__k, _)| *__k == "translation")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "translation")))
-                    .to_string(),
-            ),
-            __XlatePyVal::Str("custom".to_string()),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "translation"))));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_11.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_11.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Str(("custom").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2767,7 +2838,10 @@ impl RegistryTest {
     pub fn test_moved_actions_keep_ids_and_genre(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        for value in ("meme_create", "meme_help", "miq_settings").into_iter() {
+        for value in {
+            let __t = (("meme_create", "meme_help", "miq_settings"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut spec = registry.get(format!("general:{}", value));
             todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2775,7 +2849,17 @@ impl RegistryTest {
     }
     pub fn test_story54_blocked_for_ai(&mut self) {
         // project import `core.general` resolved via crate::
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:story54").to_string()),
+            __XlatePyVal::Set(
+                (action_registry.AI_BLOCKED_IDS)
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );

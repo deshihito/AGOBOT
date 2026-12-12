@@ -826,13 +826,16 @@ pub fn _extract_result(stdout: String) -> (String, String) {
         body_lines.push(line);
     }
     if !(run_dir).is_empty() {
-        for name in ("implementation_plan.md", "walkthrough.md").into_iter() {
-            let mut path = std::path::PathBuf::from(run_dir).join(name);
+        for name in {
+            let __t = (("implementation_plan.md", "walkthrough.md"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            let mut path = std::path::PathBuf::from(run_dir).join(&name);
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/coder_service.py:79:12)
             if !(text) {
                 continue;
             }
-            if name == "walkthrough.md" {
+            if name.as_str() == "walkthrough.md" {
                 let mut r#match = re.search("## Result\\s*\\n(.*?)(?:\\n## |\\Z)", text, re.DOTALL);
                 if (r#match).is_some() {
                     let mut text = r#match.as_ref().unwrap().group(1).trim().to_string();

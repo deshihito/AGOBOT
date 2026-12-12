@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 2416,
- "full": 1908,
- "partial": 97,
+ "total": 2974,
+ "full": 2664,
+ "partial": 107,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:11:0",
@@ -19,616 +19,154 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_luna_ai.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): update_settings"
-  },
-  {
    "src": "tests/test_luna_ai.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fake_message` has unannotated parameter(s): content, name, bot, webhook_id, channel_id, guild_id"
   },
   {
-   "src": "tests/test_luna_ai.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:53:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:67:25",
+   "src": "tests/test_luna_ai.py:102:8",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `validate_custom` has no rule"
+   "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_luna_ai.py:68:8",
+   "src": "tests/test_luna_ai.py:103:15",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:69:8",
+   "src": "tests/test_luna_ai.py:130:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:81:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `effective_persona` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:82:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:88:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `effective_persona` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:92:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `effective_persona` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:93:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:100:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `classify` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_luna_ai.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:113:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:118:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:122:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:130:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:133:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `gate_state` has no rule"
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:134:8",
+   "src": "tests/test_luna_ai.py:136:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:135:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:140:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `gate_state` has no rule"
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:141:8",
+   "src": "tests/test_luna_ai.py:145:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:145:8",
+   "src": "tests/test_luna_ai.py:148:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:148:8",
+   "src": "tests/test_luna_ai.py:149:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:149:8",
+   "src": "tests/test_luna_ai.py:150:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:150:8",
+   "src": "tests/test_luna_ai.py:155:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:155:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:159:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split_response` has no rule"
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:161:8",
+   "src": "tests/test_luna_ai.py:168:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:162:8",
+   "src": "tests/test_luna_ai.py:169:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:172:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split_response` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:196:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rag_corpus` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:196:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rag_corpus` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:197:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:200:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rag_corpus` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:200:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rag_corpus` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:201:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:202:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:205:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rag_corpus` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:212:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search_rag` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:213:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:214:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:217:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search_rag` has no rule"
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:218:8",
+   "src": "tests/test_luna_ai.py:221:32",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:221:8",
+   "src": "tests/test_luna_ai.py:225:29",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:225:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:229:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search_rag` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:232:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:233:8",
+   "src": "tests/test_luna_ai.py:232:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:238:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `message_to_turn` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:239:8",
+   "src": "tests/test_luna_ai.py:233:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:240:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `message_to_turn` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:241:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:242:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:249:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `message_to_turn` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:250:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:257:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `message_to_turn` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:258:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:263:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `message_to_turn` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:264:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:267:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:274:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_context_text` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:275:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:276:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:283:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_context_text` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:284:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:285:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:286:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:290:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_integration_prompt` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:291:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:292:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:295:25",
@@ -661,24 +199,6 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:302:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:303:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:304:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:307:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -695,12 +215,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `webhooks` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_luna_ai.py:431:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `create_webhook` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_luna_ai.py:441:8",
@@ -745,12 +259,6 @@
    "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
-   "src": "tests/test_luna_ai.py:468:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_luna_ai.py:472:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -773,12 +281,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:484:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "tests/test_luna_ai.py:489:8",
@@ -859,214 +361,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:524:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:525:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:526:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:527:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:528:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:529:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:530:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:538:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_context_text` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:539:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:540:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:541:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:546:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:547:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:548:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:552:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:553:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:557:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:558:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:562:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `normalize_settings` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:563:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:564:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `normalize_settings` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:565:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:569:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `validate_custom` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:570:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_persona_id` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:571:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:572:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:575:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `validate_custom` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:576:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_persona_id` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:577:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_persona_id` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:578:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:579:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:586:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:586:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_turn_lines` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:587:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:588:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:603:4",
@@ -1135,166 +433,28 @@
    "reason": "function `table` has unannotated parameter(s): name"
   },
   {
-   "src": "tests/test_luna_ai.py:648:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:649:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:650:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:651:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:652:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:656:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:657:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:660:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:661:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:663:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_delete_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:664:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:665:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:670:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:671:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_save_memory_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:672:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:682:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_turn_lines` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:683:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:684:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:691:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_turn_lines` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:692:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:693:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:700:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_turn_lines` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:701:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:702:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:709:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_turn_lines` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:710:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:711:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:717:12",
@@ -1315,124 +475,22 @@
    "reason": "unknown function `StubClient` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_luna_ai.py:729:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_append_turn_sync` has no rule"
-  },
-  {
    "src": "tests/test_luna_ai.py:732:31",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `StubClient` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_luna_ai.py:732:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_append_turn_sync` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:739:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:740:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:741:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:744:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:745:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:746:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:747:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:750:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:751:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:752:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:753:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:760:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_search_blocks` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:761:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_luna_ai.py:762:8",
+   "src": "tests/test_luna_ai.py:764:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:763:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:763:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_search_blocks` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:764:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:769:8",
@@ -1477,156 +535,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_luna_ai.py:793:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:794:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:795:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:796:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:799:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:800:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:801:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:802:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:806:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:807:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:810:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sanitize_output` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:811:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:812:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:817:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sanitize_speaker_name` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:818:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:819:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:820:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:823:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:826:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:827:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:828:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:831:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:832:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:833:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sanitize_speaker_name` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:836:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:867:8",
    "node": "With",
    "rule": "py-with",
@@ -1669,22 +577,10 @@
    "reason": "function `send` has unannotated parameter(s): content"
   },
   {
-   "src": "tests/test_luna_ai.py:920:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_send_loading` has no rule"
-  },
-  {
    "src": "tests/test_luna_ai.py:921:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:922:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_delete_loading` has no rule"
   },
   {
    "src": "tests/test_luna_ai.py:923:8",
@@ -1693,22 +589,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:924:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_delete_loading` has no rule"
-  },
-  {
    "src": "tests/test_luna_ai.py:930:12",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `send` has unannotated parameter(s): content"
   },
   {
-   "src": "tests/test_luna_ai.py:934:8",
+   "src": "tests/test_luna_ai.py:934:51",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `BrokenChannel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_luna_ai.py:936:4",
@@ -2041,72 +931,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_luna_ai.py:1226:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1226:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_sarashina_payload` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1229:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1230:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1231:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1232:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1235:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1235:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_sarashina_payload` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1238:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1239:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1240:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:1252:8",
    "node": "With",
    "rule": "py-with",
@@ -2132,12 +956,6 @@
   },
   {
    "src": "tests/test_luna_ai.py:1283:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1285:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -2197,12 +1015,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:1339:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_luna_ai.py:1342:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -2231,12 +1043,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1355:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_luna_ai.py:1358:8",
@@ -2371,54 +1177,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_luna_ai.py:1480:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1487:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1487:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_deepai_budget_from_catalog` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1489:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1490:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1494:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1499:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1502:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:1513:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -2435,12 +1193,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1528:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_luna_ai.py:1531:8",
@@ -2523,12 +1275,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_luna_ai.py:92:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_luna_ai.py:97:4",
    "node": "Assign",
    "rule": "py-class-var",
@@ -2541,10 +1287,58 @@
    "reason": "dict(**kwargs) modelled as serde_json::Value object"
   },
   {
+   "src": "tests/test_luna_ai.py:100:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `classify` inferred as `String`"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_luna_ai.py:117:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_luna_ai.py:196:18",
@@ -2647,6 +1441,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:431:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `create_webhook` inferred as `FakeWebhook`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:434:25",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_luna_ai.py:465:37",
@@ -2895,18 +1701,6 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
-   "src": "tests/test_luna_ai.py:1227:13",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1236:13",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_luna_ai.py:1284:16",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -2961,13 +1755,7 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_luna_ai.py:1486:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1493:20",
+   "src": "tests/test_luna_ai.py:1496:16",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

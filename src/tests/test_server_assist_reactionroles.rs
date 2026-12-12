@@ -1277,6 +1277,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2528,8 +2587,8 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_reactionroles.py:18:0)
 
+pub use crate::core::support::server_assist::can_assign_roles;
 pub use crate::core::support::server_assist::discover_features;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles (tests/test_server_assist_reactionroles.py:19:0)
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2556,7 +2615,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_reactionroles.py:32:4)
 }
 
-// UNIMPLEMENTED: class FakeMember: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_reactionroles.py:36:0)
+// UNIMPLEMENTED: class FakeMember: field `add_roles` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_reactionroles.py:36:0)
 
 #[derive(Debug)]
 pub struct FakeMessage {
@@ -2573,7 +2632,7 @@ impl FakeMessage {
         };
         __this.id = message_id;
         __this.reactions = vec![];
-        __this.add_reaction = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.add_reaction = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2596,7 +2655,7 @@ impl FakeChannel {
         __this.id = channel_id;
         __this.name = name;
         __this.message = FakeMessage::new(50);
-        __this.fetch_message = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.fetch_message = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2627,14 +2686,23 @@ impl FakeGuild {
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![(
             "top_role".to_string(),
-            serde_json::json!(FakeRole::new(999, "role".to_string(), 999, false)),
+            serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false))).unwrap(),
         )]);
         __this.role = FakeRole::new(10, "role".to_string(), 10, false);
         __this.high_role = FakeRole::new(20, "role".to_string(), 1000, false);
         __this.member = FakeMember::new(1, false);
         __this.channel = FakeChannel::new(10, "roles".to_string());
-        __this.channels =
-            serde_json::json!(serde_json::json!({ __this.channel.id: __this.channel }));
+        __this.channels = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![(
+                    (__this.channel.id).to_string(),
+                    serde_json::to_value(&(__this.channel)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {

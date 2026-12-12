@@ -2,9 +2,9 @@
  "source": "code-harness/harness/ui.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 95,
- "partial": 11,
+ "total": 127,
+ "full": 99,
+ "partial": 12,
  "unsupported": [
   {
    "src": "code-harness/harness/ui.py:12:0",
@@ -23,12 +23,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/ui.py:28:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "code-harness/harness/ui.py:36:21",
@@ -107,12 +101,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `serve_forever` has no rule"
-  },
-  {
-   "src": "code-harness/harness/ui.py:19:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_RUNS` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -139,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_RUNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "code-harness/harness/ui.py:20:0",

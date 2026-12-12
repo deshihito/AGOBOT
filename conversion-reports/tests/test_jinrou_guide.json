@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 618,
- "full": 514,
- "partial": 35,
+ "total": 629,
+ "full": 530,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_jinrou_guide.py:7:0",
@@ -97,18 +97,6 @@
    "reason": "method `register_roles` has no rule"
   },
   {
-   "src": "tests/test_jinrou_guide.py:87:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:88:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:98:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -145,18 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:121:14",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -173,24 +149,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:126:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:127:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:128:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_guide.py:136:50",
@@ -223,18 +181,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:143:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:144:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:146:44",
    "node": "Call",
    "rule": null,
@@ -251,12 +197,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:147:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_guide.py:152:55",

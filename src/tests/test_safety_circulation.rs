@@ -2135,6 +2135,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3418,16 +3477,48 @@ impl _StubRng {
             _floats: None,
             _uniform_value: None,
         };
-        __this._ints = Some(serde_json::json!(ints
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this._floats = Some(serde_json::json!(floats
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this._ints = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (ints);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this._floats = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (floats);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this._uniform_value = Some(uniform_value);
         __this
     }
@@ -3811,15 +3902,21 @@ impl PrisonMinerTimingTest {
     pub fn test_not_consumed_when_pool_empty(&mut self) {
         let __td_11 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_11.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({}), false, (), (), false);
+        let mut wallet = _FakeWallet::new(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            false,
+            (),
+            (),
+            false,
+        );
         let (mut cog, mut item_store) = self._imprisoned_cog(
             tmp,
             wallet,
             HashMap::from([(
                 "mining_rng".to_string(),
                 _StubRng::new(
-                    serde_json::json!(vec![3]),
-                    serde_json::json!(()),
+                    serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap()])).unwrap(),
+                    serde_json::to_value(&(())).unwrap(),
                     serde_json::Value::Null,
                 ),
             )]),
@@ -3834,15 +3931,33 @@ impl PrisonMinerTimingTest {
     pub fn test_not_consumed_during_mining_cooldown(&mut self) {
         let __td_12 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_12.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({}), false, (), (), false);
+        let mut wallet = _FakeWallet::new(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            false,
+            (),
+            (),
+            false,
+        );
         let (mut cog, mut item_store) = self._imprisoned_cog(
             tmp,
             wallet,
             HashMap::from([(
                 "mining_rng".to_string(),
                 _StubRng::new(
-                    serde_json::json!(vec![1, 100]),
-                    serde_json::json!(vec![0.99, 0.99]),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(1)).unwrap(),
+                            serde_json::to_value(&(100)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(0.99)).unwrap(),
+                            serde_json::to_value(&(0.99)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
                     serde_json::Value::Null,
                 ),
             )]),
@@ -3860,15 +3975,33 @@ impl PrisonMinerTimingTest {
     pub fn test_consumed_when_dig_actually_happens(&mut self) {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
-        let mut wallet = _FakeWallet::new(serde_json::json!({}), false, (), (), false);
+        let mut wallet = _FakeWallet::new(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            false,
+            (),
+            (),
+            false,
+        );
         let (mut cog, mut item_store) = self._imprisoned_cog(
             tmp,
             wallet,
             HashMap::from([(
                 "mining_rng".to_string(),
                 _StubRng::new(
-                    serde_json::json!(vec![3, 300]),
-                    serde_json::json!(vec![0.99, 0.99]),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(3)).unwrap(),
+                            serde_json::to_value(&(300)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(0.99)).unwrap(),
+                            serde_json::to_value(&(0.99)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
                     serde_json::Value::Null,
                 ),
             )]),
@@ -3994,23 +4127,26 @@ impl MiningIntervalDebtTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::game::mining::FAIL_RATE),
-            __XlatePyVal::Float(0.2),
+            __XlatePyVal::Float((crate::core::game::mining::FAIL_RATE)),
+            __XlatePyVal::Float((0.2)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::game::mining::JACKPOT_RATE),
-            __XlatePyVal::Float(0.1),
+            __XlatePyVal::Float((crate::core::game::mining::JACKPOT_RATE)),
+            __XlatePyVal::Float((0.1)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Float(crate::core::game::mining::JACKPOT_POOL_MIN_RATE),
-                __XlatePyVal::Float(crate::core::game::mining::JACKPOT_POOL_MAX_RATE),
+                __XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MIN_RATE)),
+                __XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MAX_RATE)),
             ]),
-            __XlatePyVal::Tuple(vec![__XlatePyVal::Float(0.01), __XlatePyVal::Float(0.1)]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Float((0.01)),
+                __XlatePyVal::Float((0.1)),
+            ]),
             self.__base.long_message,
             None,
         );
@@ -4083,15 +4219,33 @@ impl FlushBeforeWalletTest {
         let __td_18 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_18.name();
         let mut economy_path = std::path::PathBuf::from(tmp).join("economy.json");
-        let mut observed = serde_json::json!({});
+        let mut observed = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `on_credit` has unannotated parameter(s): uid, delta (tests/test_safety_circulation.py:363:12)
-        let mut wallet = _FakeWallet::new(serde_json::json!({}), false, (), on_credit, false);
+        let mut wallet = _FakeWallet::new(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            false,
+            (),
+            on_credit,
+            false,
+        );
         let (mut cog, mut _items) = _make_cog(
             tmp,
             wallet,
             _StubRng::new(
-                serde_json::json!(vec![3, 300]),
-                serde_json::json!(vec![0.99, 0.99]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
                 serde_json::Value::Null,
             ),
             (),
@@ -4102,7 +4256,7 @@ impl FlushBeforeWalletTest {
         let mut message = __xlate_block_on(cog.execute_mining(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __xlate_py_from_json(__get(&observed, "pool")),
+            __xlate_py_from_json((__get(&observed, "pool"))),
             __XlatePyVal::Int((7000 - 300) as i128),
             self.__base.long_message,
             None,
@@ -4130,7 +4284,7 @@ impl FlushBeforeWalletTest {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(observed.iter().all(|entry| *entry == (2, 1))),
+            __XlatePyVal::Bool((observed.iter().all(|entry| *entry == (2, 1)))),
             self.__base.long_message,
             None,
         );
@@ -4286,12 +4440,12 @@ impl BatonConsumptionOrderTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         {
-            let __v = match &crate::core::game::hub::prison::block_message(
+            let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
                 __data_T0(),
                 cog.prison_store,
-            ) {
-                Some(__pyv_25) => __XlatePyVal::Str(__pyv_25.to_string()),
+            )) {
+                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -4325,12 +4479,12 @@ impl BatonConsumptionOrderTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         {
-            let __v = match &crate::core::game::hub::prison::block_message(
+            let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
                 __data_T0(),
                 cog.prison_store,
-            ) {
-                Some(__pyv_28) => __XlatePyVal::Str(__pyv_28.to_string()),
+            )) {
+                Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {

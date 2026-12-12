@@ -26,6 +26,22 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -120,6 +136,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -1299,16 +1407,256 @@ pub fn next_draw_time(after: __XlateDatetime) -> __XlateDatetime {
     candidate
 }
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/lottery.py:86:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (("round").to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                ("history").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_round` has unannotated parameter(s): raw (core/game/lottery.py:90:0)
+pub fn _clean_round(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut round_id = __get(&raw, "id");
+    let mut pool = __get(&raw, "pool");
+    let mut closes_at = __get(&raw, "closes_at");
+    let mut tickets_raw = __get(&raw, "tickets");
+    if !((round_id.is_i64() || round_id.is_u64())
+        && (pool.is_i64() || pool.is_u64())
+        && (closes_at.is_string())
+        && (tickets_raw.is_object()))
+    {
+        return None;
+    }
+    let mut tickets = serde_json::Value::Object(vec![].into_iter().collect());
+    for (uid, count) in tickets_raw.as_object().unwrap().iter() {
+        if (count.is_i64() || count.is_u64()) && count > 0 {
+            tickets[format!("{}", uid)] = serde_json::to_value(&(count as i64)).unwrap();
+        }
+    }
+    let mut boost = __get(&raw, "boost");
+    Some(serde_json::Value::Object(
+        vec![
+            (("id").to_string(), (round_id).clone()),
+            (
+                ("pool").to_string(),
+                serde_json::to_value(&(std::cmp::max(0, pool))).unwrap(),
+            ),
+            (("tickets").to_string(), (tickets).clone()),
+            (("closes_at").to_string(), (closes_at).clone()),
+            (
+                ("boost").to_string(),
+                serde_json::to_value(
+                    &(if (boost.is_i64() || boost.is_u64()) && boost > 0 {
+                        (boost as i64)
+                    } else {
+                        0
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+}
 
-// UNIMPLEMENTED: function `_clean_history` has unannotated parameter(s): raw (core/game/lottery.py:110:0)
+pub fn _clean_history(raw: &Value) -> Vec<Value> {
+    let mut history: Vec<Value> = vec![];
+    if !(raw.is_array()) {
+        return history;
+    }
+    for entry in {
+        let __v = (raw);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(entry.is_object()) {
+            continue;
+        }
+        let mut winners: Vec<Value> = Vec::new();
+        for winner in {
+            let __v = (__get(&entry, "winners")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        } {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            {
+                winners.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&(winner["user_id"])).unwrap(),
+                        ),
+                        (
+                            ("tickets").to_string(),
+                            serde_json::to_value(&(winner.get("tickets") || (0 != 0) as i64))
+                                .unwrap(),
+                        ),
+                        (
+                            ("prize").to_string(),
+                            serde_json::to_value(&(winner["prize"] as i64)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            }
+        }
+        history.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("round_id").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&entry, "round_id")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("drawn_at").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = (__get(&entry, "drawn_at")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                ""
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("pool").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&entry, "pool")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("payout").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&entry, "payout")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("burned").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&entry, "burned")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("carryover").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&entry, "carryover")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("boost").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&entry, "boost")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("winners").to_string(),
+                    serde_json::to_value(&(winners)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    __xlate_slice_vec(&history, Some(-HISTORY_LIMIT as i64), None, None)
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/lottery.py:139:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    state["round"] = serde_json::to_value(&(_clean_round(__get(&raw, "round")))).unwrap();
+    state["history"] = serde_json::to_value(&(_clean_history(__get(&raw, "history")))).unwrap();
+    state
+}
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"LOTTERY_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"LOTTERY_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: class LotteryStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/lottery.py:159:0)

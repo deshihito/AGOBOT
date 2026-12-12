@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 89,
- "partial": 25,
+ "total": 178,
+ "full": 133,
+ "partial": 26,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -25,12 +25,6 @@
    "reason": "import `http.server` has no Rust mapping"
   },
   {
-   "src": "code-harness/harness/web/app.py:42:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `gateway` has unresolved symbol(s): ModelGateway"
-  },
-  {
    "src": "code-harness/harness/web/app.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -43,10 +37,34 @@
    "reason": "function `project_json` has unannotated parameter(s): project"
   },
   {
-   "src": "code-harness/harness/web/app.py:81:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_http_json` has unannotated parameter(s): data, form"
+   "src": "code-harness/harness/web/app.py:92:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `urlencode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:92:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:94:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:94:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:95:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `urllib.error.HTTPError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "code-harness/harness/web/app.py:107:50",
@@ -58,7 +76,7 @@
    "src": "code-harness/harness/web/app.py:112:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `base_path` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "code-harness/harness/web/app.py:486:0",

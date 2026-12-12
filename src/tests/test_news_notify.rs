@@ -19,6 +19,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1561,6 +1569,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2872,12 +2939,23 @@ impl ParseDocTest {
     }
     pub fn test_parse_items(&mut self) {
         let mut items = parse_doc(SAMPLE_DOC.to_string(), "top".to_string(), 20);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("https://example.com/a2").to_string()),
+                __XlatePyVal::Str(("https://example.com/a1").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(__xlate_index(&items, 0 as i64).title.to_string()),
-            __XlatePyVal::Str("新しい記事".to_string()),
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str(("新しい記事").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2904,8 +2982,8 @@ impl ParseDocTest {
             );
         }
         __xlate_assert_in(
-            __XlatePyVal::Str("api.gdeltproject.org".to_string()),
-            __XlatePyVal::Str(crate::core::general::news::feeds::API_URL.to_string()),
+            __XlatePyVal::Str(("api.gdeltproject.org").to_string()),
+            __XlatePyVal::Str((crate::core::general::news::feeds::API_URL).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2958,7 +3036,7 @@ impl SelectNewTest {
             make_item("a".to_string(), 6, "top".to_string()),
         ];
         let (mut fresh, mut seeded) = select_new(items, vec![], 5);
-        __xlate_assert_true(__XlatePyVal::Bool(seeded), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((seeded)), self.__base.long_message, None);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2970,19 +3048,50 @@ impl SelectNewTest {
             make_item("a".to_string(), 6, "top".to_string()),
         ];
         let (mut fresh, mut seeded) = select_new(items, vec!["a".to_string()], 5);
-        __xlate_assert_false(__XlatePyVal::Bool(seeded), self.__base.long_message, None);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(__XlatePyVal::Bool((seeded)), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (fresh.iter().map(|i| (*i).link).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("b").to_string()),
+                __XlatePyVal::Str(("c").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_cap_keeps_newest(&mut self) {
-        let mut items = (5, 4, 3, 2, 1)
+        let mut items = {
+            let __t = ((5, 4, 3, 2, 1));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-            .map(|n| make_item(format!("{}", n), n, "top".to_string()))
-            .collect::<Vec<_>>();
+        }
+        .map(|n| make_item(format!("{}", n), n, "top".to_string()))
+        .collect::<Vec<_>>();
         let (mut fresh, mut _seeded) = select_new(items, vec!["0".to_string()], 2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (fresh.iter().map(|i| (*i).link).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("4").to_string()),
+                __XlatePyVal::Str(("5").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3076,33 +3185,103 @@ impl NewsSettingsTest {
         (store.update(777, crate::core::support::guild_settings::NEWS_SECTION)).await;
     }
     pub fn test_defaults(&mut self) {
-        let mut settings = guild_settings.news_settings(999);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(999);
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((settings)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("feeds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "feeds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("top").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("seen")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "seen")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_normalization(&mut self) {
         // import asyncio (mapped)
         __xlate_block_on(self._setup_guild());
-        let mut settings = guild_settings.news_settings(777);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(777);
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((settings["seen"]).len() as i64) as i128),
+            __xlate_py_from_json(
+                &((settings)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4242) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("feeds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "feeds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("top").to_string()),
+                __XlatePyVal::Str(("world").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (__len(
+                    &(settings)
+                        .get("seen")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "seen")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((crate::core::support::guild_settings::NEWS_SEEN_LIMIT) as i128),
             self.__base.long_message,
             None,
@@ -3251,11 +3430,29 @@ impl PollTest {
     pub fn setUp(&mut self) {
         use_temp_settings(self);
         self.channel = FakeChannel::new();
-        self.feed_items = serde_json::json!({ "top": vec![make_item("b".to_string(), 7, "top".to_string()), make_item("a".to_string(), 6, "top".to_string())] });
+        self.feed_items = serde_json::Value::Object(
+            vec![(
+                ("top").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(make_item("b".to_string(), 7, "top".to_string())))
+                            .unwrap(),
+                        serde_json::to_value(&(make_item("a".to_string(), 6, "top".to_string())))
+                            .unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:146:8)
-        self.cog = Some(serde_json::json!(NewsCog(FakeBot::new(serde_json::json!(
-            self.channel
-        )))));
+        self.cog = Some(
+            serde_json::to_value(
+                &(NewsCog(FakeBot::new(serde_json::to_value(&(self.channel)).unwrap()))),
+            )
+            .unwrap(),
+        );
     }
     pub async fn _enable<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_enable` has unannotated parameter `seen`")
@@ -3269,18 +3466,32 @@ impl PollTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut settings = guild_settings.news_settings(777);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(777);
+        __xlate_assert_eq(
+            __xlate_py_set_of(__xlate_py_from_json(
+                &((settings)
+                    .get("seen")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "seen")))
+                    .clone()),
+            )),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str(("a").to_string()),
+                __XlatePyVal::Str(("b").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_new_article_posted_once(&mut self) {
         (self._enable(vec!["a".to_string(), "b".to_string()])).await;
-        self.feed_items["top"] = serde_json::json!(vec![
-            make_item("c".to_string(), 8, "top".to_string()),
-            make_item("b".to_string(), 7, "top".to_string()),
-            make_item("a".to_string(), 6, "top".to_string())
-        ]);
+        self.feed_items["top"] = serde_json::to_value(
+            &(vec![
+                make_item("c".to_string(), 8, "top".to_string()),
+                make_item("b".to_string(), 7, "top".to_string()),
+                make_item("a".to_string(), 6, "top".to_string()),
+            ]),
+        )
+        .unwrap();
         let mut posted = (self.cog.poll_once()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3356,26 +3567,26 @@ impl FormatPostTest {
             vec!["top".to_string()],
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("ニュース（日本のニュース）".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("ニュース（日本のニュース）").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("[記事a](a)".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("[記事a](a)").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("GDELT Project".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("GDELT Project").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("https://www.gdeltproject.org/".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("https://www.gdeltproject.org/").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3478,9 +3689,14 @@ impl OpenPanelTest {
     }
     pub fn setUp(&mut self) {
         use_temp_settings(self);
-        self.cog = Some(serde_json::json!(NewsCog(FakeBot::new(serde_json::json!(
-            FakeChannel::new()
-        )))));
+        self.cog = Some(
+            serde_json::to_value(
+                &(NewsCog(FakeBot::new(
+                    serde_json::to_value(&(FakeChannel::new())).unwrap(),
+                ))),
+            )
+            .unwrap(),
+        );
     }
     // UNIMPLEMENTED: return type of `_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:209:4)
     pub async fn test_admin_gets_settings_view(&mut self) {
@@ -3501,7 +3717,7 @@ impl OpenPanelTest {
     }
     pub fn test_no_standalone_app_command(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(self.cog, "news")),
+            __XlatePyVal::Bool((hasattr(self.cog, "news"))),
             self.__base.long_message,
             None,
         );
@@ -3528,7 +3744,7 @@ impl FakeResponse {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }),
         );
@@ -3627,17 +3843,29 @@ impl FetchRateLimitTest {
         __errs
     }
     pub async fn test_429_raises_rate_limited_with_retry_after(&mut self) {
-        let mut session = FakeSession::new(serde_json::json!(FakeResponse::new(
-            serde_json::json!(429),
-            serde_json::json!({ "Retry-After": "120" }),
-            "".to_string()
-        )));
-        let __ut_res_2 = __xlate_catch_future(async {
+        let mut session = FakeSession::new(
+            serde_json::to_value(
+                &(FakeResponse::new(
+                    serde_json::to_value(&(429)).unwrap(),
+                    serde_json::Value::Object(
+                        vec![(
+                            ("Retry-After").to_string(),
+                            serde_json::to_value(&("120")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    "".to_string(),
+                )),
+            )
+            .unwrap(),
+        );
+        let __ut_res_8 = __xlate_catch_future(async {
             (feeds_mod.fetch_feed(session, "top")).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_2,
+            __ut_res_8,
             "RateLimited",
             "RateLimited",
             None,
@@ -3730,9 +3958,12 @@ impl PollRateLimitTest {
         self.channel = FakeChannel::new();
         self.calls = 0;
         // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:283:8)
-        self.cog = Some(serde_json::json!(NewsCog(FakeBot::new(serde_json::json!(
-            self.channel
-        )))));
+        self.cog = Some(
+            serde_json::to_value(
+                &(NewsCog(FakeBot::new(serde_json::to_value(&(self.channel)).unwrap()))),
+            )
+            .unwrap(),
+        );
     }
     pub async fn test_rate_limited_topic_backs_off(&mut self) {
         let mut store = crate::core::support::guild_settings::get_store();
@@ -3806,24 +4037,46 @@ impl CustomFeedParseTest {
     }
     pub fn test_rss_items_newest_first(&mut self) {
         let mut items = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("https://example.com/a2").to_string()),
+                __XlatePyVal::Str(("https://example.com/a1").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(__xlate_index(&items, 0 as i64).feed_key.to_string()),
-            __XlatePyVal::Str("custom".to_string()),
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).feed_key).to_string()),
+            __XlatePyVal::Str(("custom").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_atom_items(&mut self) {
         let mut items = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("https://example.com/e1").to_string()),
+                __XlatePyVal::Str(("https://example.com/e2").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(__xlate_index(&items, 0 as i64).title.to_string()),
-            __XlatePyVal::Str("Atom記事1".to_string()),
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str(("Atom記事1").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3918,17 +4171,45 @@ impl CustomFeedSettingsTest {
     pub fn setUp(&mut self) {
         use_temp_settings(self);
     }
-    // UNIMPLEMENTED: return type of `_settings` cannot be determined uniquely from its return statements (tests/test_news_notify.py:348:4)
+    pub async fn _settings(&mut self, section: HashMap<String, Value>) -> Value {
+        let mut store = crate::core::support::guild_settings::get_store();
+        (store.update(888, crate::core::support::guild_settings::NEWS_SECTION)).await;
+        crate::core::support::guild_settings::news_settings(888)
+    }
     pub fn test_defaults_have_custom_fields(&mut self) {
-        let mut settings = guild_settings.news_settings(999999);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(999999);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("custom_feeds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("custom_seen")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_seen")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("custom_seeded")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_seeded")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4008,9 +4289,46 @@ impl CustomFeedSettingsAsyncTest {
     pub async fn test_capped_at_three_and_invalid_dropped(&mut self) {
         let mut store = crate::core::support::guild_settings::get_store();
         (store.update(888, crate::core::support::guild_settings::NEWS_SECTION)).await;
-        let mut settings = guild_settings.news_settings(888);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(888);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ({
+                    let __v = ((settings)
+                        .get("custom_feeds")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "custom_feeds"))
+                        })
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|f| {
+                    (f).get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("A").to_string()),
+                __XlatePyVal::Str(("D").to_string()),
+                __XlatePyVal::Str(("E").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4119,10 +4437,11 @@ impl PollCustomFeedTest {
     pub fn setUp(&mut self) {
         use_temp_settings(self);
         // project import `core.general.news.cog` resolved via crate::
-        self._cog_mod = Some(serde_json::json!(cog_mod));
-        self._old_spacing = Some(serde_json::json!(
-            crate::core::general::news::cog::CUSTOM_FETCH_SPACING_SECONDS
-        ));
+        self._cog_mod = Some(serde_json::to_value(&(cog_mod)).unwrap());
+        self._old_spacing = Some(
+            serde_json::to_value(&(crate::core::general::news::cog::CUSTOM_FETCH_SPACING_SECONDS))
+                .unwrap(),
+        );
         cog_mod.CUSTOM_FETCH_SPACING_SECONDS = 0;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.channel = FakeChannel::new();
@@ -4140,9 +4459,12 @@ impl PollCustomFeedTest {
         ];
         // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:392:8)
         // UNIMPLEMENTED: function `custom_fetcher` has unannotated parameter(s): session, url (tests/test_news_notify.py:395:8)
-        self.cog = Some(serde_json::json!(NewsCog(FakeBot::new(serde_json::json!(
-            self.channel
-        )))));
+        self.cog = Some(
+            serde_json::to_value(
+                &(NewsCog(FakeBot::new(serde_json::to_value(&(self.channel)).unwrap()))),
+            )
+            .unwrap(),
+        );
     }
     pub async fn _enable(&mut self) {
         let mut store = crate::core::support::guild_settings::get_store();
@@ -4157,12 +4479,31 @@ impl PollCustomFeedTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut settings = guild_settings.news_settings(777);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(777);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("custom_seeded")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_seeded")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                ("https://blog.example/feed").to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((settings["custom_seen"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(settings)
+                        .get("custom_seen")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "custom_seen"))
+                        })
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
@@ -4334,10 +4675,15 @@ impl CustomFeedPanelTest {
     pub fn setUp(&mut self) {
         use_temp_settings(self);
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): NewsSettingsView (tests/test_news_notify.py:437:8)
-        self.view_cls = Some(serde_json::json!(NewsSettingsView));
-        self.cog = Some(serde_json::json!(NewsCog(FakeBot::new(serde_json::json!(
-            FakeChannel::new()
-        )))));
+        self.view_cls = Some(serde_json::to_value(&(NewsSettingsView)).unwrap());
+        self.cog = Some(
+            serde_json::to_value(
+                &(NewsCog(FakeBot::new(
+                    serde_json::to_value(&(FakeChannel::new())).unwrap(),
+                ))),
+            )
+            .unwrap(),
+        );
     }
     pub fn _view<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `settings`")
@@ -4375,11 +4721,37 @@ impl CustomFeedPanelTest {
             ])],
         )]));
         (view._on_save(self._edit_interaction())).await;
-        let mut settings = guild_settings.news_settings(777);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings = crate::core::support::guild_settings::news_settings(777);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("custom_feeds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("A").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("url").to_string()),
+                    __XlatePyVal::Str(("https://a.example/f").to_string()),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_remove_select_drops_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedRemoveSelect (tests/test_news_notify.py:485:8)

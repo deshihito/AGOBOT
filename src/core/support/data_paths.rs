@@ -26,12 +26,8 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -262,15 +258,68 @@ pub fn repo_root() -> PathBuf {
 }
 
 pub fn data_path(filename: String) -> PathBuf {
-    __truediv(
-        (__truediv((_REPO_ROOT as f64), ("data" as f64)) as f64),
-        (filename as f64),
-    )
+    _REPO_ROOT.join("data").join(&filename)
 }
 
 // UNIMPLEMENTED: function `stray_path` has unannotated parameter(s): module_file (core/support/data_paths.py:51:0)
 
-// UNIMPLEMENTED: function read_json: return type annotation has no Rust equivalent in v1 (core/support/data_paths.py:61:0)
+pub fn read_json(path: &PathBuf) -> Option<Value> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<Value>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                return Some(Some(
+                    serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(&std::path::PathBuf::from(path)).unwrap(),
+                    )
+                    .unwrap(),
+                ));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some(None);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
     let mut key = std::path::PathBuf::from(stray)
@@ -285,9 +334,41 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
     __data_logger().warning(&format!("data_paths: 旧保存先 {} にデータが残っていますが、正規保存先 {} が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical));
 }
 
-// UNIMPLEMENTED: function `fill_merge` has unannotated parameter(s): canonical, stray (core/support/data_paths.py:91:0)
+pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
+    if !(canonical.is_object()) || !(stray.is_object()) {
+        return stray.clone();
+    }
+    // UNIMPLEMENTED: annotated assignment `merged` has an unsupported type annotation (core/support/data_paths.py:100:4)
+    for (key, stray_value) in stray.as_object().unwrap().iter() {
+        let mut canonical_value = merged.get(key);
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && (stray_value.is_object())
+        {
+            let mut inner = dict(canonical_value);
+            inner.update(stray_value);
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/data_paths.py:106:12)
+        } else {
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/data_paths.py:108:12)
+        }
+    }
+    merged
+}
 
-// UNIMPLEMENTED: function load_migrated: return type annotation has no Rust equivalent in v1 (core/support/data_paths.py:112:0)
+pub fn load_migrated(path: &PathBuf, stray: &PathBuf, fill: bool) -> Option<Value> {
+    let mut canonical_raw = read_json(path);
+    if canonical_raw.is_some() {
+        if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path)
+            && read_json(stray).is_some()
+        {
+            note_stray_ignored(stray, path);
+        }
+        return canonical_raw;
+    }
+    if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path) {
+        return read_json(stray);
+    }
+    None
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

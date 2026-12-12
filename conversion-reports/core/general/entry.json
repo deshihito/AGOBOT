@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 111,
- "full": 57,
- "partial": 33,
+ "full": 62,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/general/entry.py:25:0",
@@ -82,7 +82,7 @@
    "src": "core/general/entry.py:72:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fallback_fonts, _miq_fit, _miq_font_cmap, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap"
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fit, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap"
   },
   {
    "src": "core/general/entry.py:73:0",
@@ -125,12 +125,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/general/entry.py:62:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_shortcut_roots` has no rule"
   }
  ],
  "partial_notes": [
@@ -307,30 +301,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/general/entry.py:97:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/general/entry.py:98:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/general/entry.py:99:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/general/entry.py:100:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

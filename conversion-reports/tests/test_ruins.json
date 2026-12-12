@@ -2,8 +2,8 @@
  "source": "tests/test_ruins.py",
  "from": "python",
  "to": "rust",
- "total": 306,
- "full": 255,
+ "total": 326,
+ "full": 304,
  "partial": 11,
  "unsupported": [
   {
@@ -19,6 +19,12 @@
    "reason": "unknown function `build_deck` (no rule; not defined in this module)"
   },
   {
+   "src": "tests/test_ruins.py:15:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
    "src": "tests/test_ruins.py:19:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -29,12 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `forced_game` has unannotated parameter(s): deck_cards"
-  },
-  {
-   "src": "tests/test_ruins.py:33:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
   },
   {
    "src": "tests/test_ruins.py:34:8",
@@ -55,124 +55,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ruins.py:41:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:45:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_decisions` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:46:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:47:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:48:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:49:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:50:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_decisions` has no rule"
-  },
-  {
    "src": "tests/test_ruins.py:51:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:53:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:58:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:60:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:61:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_decisions` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:62:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:64:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_decisions` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:66:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
   },
   {
    "src": "tests/test_ruins.py:67:8",
@@ -181,70 +67,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ruins.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:70:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:74:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:76:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:77:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_decisions` has no rule"
-  },
-  {
    "src": "tests/test_ruins.py:78:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:85:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:87:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:88:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve_decisions` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:89:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reveal` has no rule"
-  },
-  {
-   "src": "tests/test_ruins.py:90:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
   }
  ],
  "partial_notes": [

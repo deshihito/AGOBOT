@@ -2,7 +2,127 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -51,7 +171,29 @@ pub fn __data__KEY_CATALOGS() -> &'static HashMap<String, HashMap<String, String
     DATA.get_or_init(|| HashMap::new())
 }
 
-// UNIMPLEMENTED: function `normalize_locale` has unannotated parameter(s): value (core/support/localization/localization.py:88:0)
+pub fn normalize_locale(value: &Value) -> String {
+    value = __xlate_index(
+        &format!("{}", {
+            let __v = (value).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        })
+        .to_lowercase()
+        .replace(&"-", &"_")
+        .split(&"_")
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>(),
+        0 as i64,
+    );
+    if SUPPORTED_LOCALES.contains(&value) {
+        value
+    } else {
+        DEFAULT_LOCALE
+    }
+}
 
 // UNIMPLEMENTED: function `locale_settings` has unannotated parameter(s): store (core/support/localization/localization.py:92:0)
 
@@ -62,7 +204,7 @@ pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> Stri
     let mut result = __data__KEY_CATALOGS()
         .get(&locale)
         .cloned()
-        .unwrap_or(serde_json::json!({}))
+        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
         .get(&key)
         .cloned();
     if result.is_none() {
@@ -70,7 +212,7 @@ pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> Stri
             .iter()
             .find(|(__k, _)| *__k == key.as_str())
             .map(|(_, __v)| *__v)
-            .unwrap_or(serde_json::json!({}));
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
         result = translations.get(locale, translations.get(DEFAULT_LOCALE, key));
     }
     result.format()
@@ -93,28 +235,28 @@ pub fn tr(
     let mut result = (__data__KEY_CATALOGS()
         .get(&locale)
         .cloned()
-        .unwrap_or(serde_json::json!({}))
+        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
         .get(&key)
         .cloned())
     .is_some()
         || (__data__KEY_CATALOGS()
             .get("en")
             .cloned()
-            .unwrap_or(serde_json::json!({}))
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
             .get(&key)
             .cloned())
         .is_some()
         || (__data__KEY_CATALOGS()
             .get(DEFAULT_LOCALE)
             .cloned()
-            .unwrap_or(serde_json::json!({}))
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
             .get(&key)
             .cloned())
         .is_some()
         || (__data__KEY_CATALOGS()
             .get("ja")
             .cloned()
-            .unwrap_or(serde_json::json!({}))
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
             .get(&key)
             .cloned())
         .is_some()
@@ -122,13 +264,13 @@ pub fn tr(
             .iter()
             .find(|(__k, _)| *__k == key.as_str())
             .map(|(_, __v)| *__v)
-            .unwrap_or(serde_json::json!({}))
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
             .get(locale)
         || _TRANSLATIONS
             .iter()
             .find(|(__k, _)| *__k == key.as_str())
             .map(|(_, __v)| *__v)
-            .unwrap_or(serde_json::json!({}))
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
             .get(DEFAULT_LOCALE)
         || !(key).is_empty();
     result.format()
@@ -152,70 +294,337 @@ pub fn translate_text(value: String, locale: String) -> String {
     result
 }
 
-// UNIMPLEMENTED: function `guild_id_for_sender` has unannotated parameter(s): sender (core/support/localization/localization.py:136:0)
-
-// UNIMPLEMENTED: function `_translate_embed` has unannotated parameter(s): embed (core/support/localization/localization.py:148:0)
-
-// UNIMPLEMENTED: function `_translate_view` has unannotated parameter(s): view (core/support/localization/localization.py:163:0)
-
-// UNIMPLEMENTED: function `localize_kwargs` has unannotated parameter(s): sender, kwargs (core/support/localization/localization.py:191:0)
-
-// UNIMPLEMENTED: function `localize_object` has unannotated parameter(s): value (core/support/localization/localization.py:220:0)
-
-pub fn main() {
-    let mut FLAG_TO_LOCALE = LOCALE_FLAGS
-        .to_vec()
-        .into_iter()
-        .filter_map(|__comp_item| {
-            let (locale, flag) = __comp_item.clone();
-            Some((flag, locale))
-        })
-        .collect::<std::collections::HashMap<_, _>>();
-    let mut _REPO_ROOT = crate::core::support::data_paths::repo_root();
-    let mut _KEY_CATALOG_DIR = _REPO_ROOT.join("locales");
-    for _locale in SUPPORTED_LOCALES.into_iter() {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope (core/support/localization/localization.py:71:4)
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            __data__KEY_CATALOGS().insert(
-                _locale,
-                _data
-                    .items()
-                    .into_iter()
-                    .filter_map(|__comp_item| {
-                        let (k, v) = __comp_item.clone();
-                        Some((format!("{}", k), format!("{}", v)))
-                    })
-                    .collect::<std::collections::HashMap<_, _>>(),
-            );
+pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
+    let mut guild = sender
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_some() && {
+        let _ = &{
+            let _ = &guild;
+            ()
+        };
+        false
+    } {
+        return Some(guild.id);
+    }
+    let mut parent = sender
+        .get("_parent")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if parent.is_some() {
+        let mut value = {
+            let _ = &parent;
+            ()
+        };
+        if {
+            let _ = &value;
+            false
+        } {
+            return Some(value);
         }
     }
-    let mut _CATALOG_PATH = _REPO_ROOT
-        .join("core")
-        .join("locales")
-        .join("ja_to_en.json");
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope (core/support/localization/localization.py:79:0)
-    let mut _ENGLISH_PAIRS = {
-        let mut __v = _ENGLISH_CATALOG
-            .items()
+    let mut value = sender
+        .get("guild_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    Some(
+        if {
+            let _ = &value;
+            false
+        } {
+            value
+        } else {
+            ()
+        },
+    )
+}
+
+pub fn _translate_embed(embed: &Value, locale: String) {
+    for attribute in {
+        let __t = (("title", "description"));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut value = getattr(embed, attribute, ());
+        if {
+            let _ = &value;
+            false
+        } {
+            setattr(embed, attribute, translate_text(value, locale));
+        }
+    }
+    let mut footer = embed
+        .get("footer")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if footer.is_some() && {
+        let _ = &{
+            let _ = &footer;
+            ()
+        };
+        false
+    } {
+        embed.set_footer();
+    }
+    let mut author = embed
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if author.is_some() && {
+        let _ = &{
+            let _ = &author;
+            ()
+        };
+        false
+    } {
+        embed.set_author();
+    }
+    for (index, field) in embed
+        .get("fields")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        embed.set_field_at(index);
+    }
+}
+
+pub fn _translate_view(view: &Value, locale: String) {
+    let mut visited: HashSet<i64> = std::collections::HashSet::new();
+    fn visit(item: &Value) {
+        if item.is_none()
+            || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            || visited.contains(&id(item))
+        {
+            return;
+        }
+        {
+            visited.insert(id(item));
+        };
+        for attribute in {
+            let __t = (("label", "placeholder", "title", "description", "content"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            let mut value = getattr(item, attribute, ());
+            if {
+                let _ = &value;
+                false
+            } {
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_1: Option<()> = None;
+                    let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_0 =
+                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            setattr(item, attribute, translate_text(value, locale));
+                            None
+                        }));
+                    match __try_res_0 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_1 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "AttributeError|TypeError") {
+                                    let __h_res_3 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                    );
+                                    match __h_res_3 {
+                                        Ok(__hr) => {
+                                            __try_ret_1 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_2 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_2 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_2 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_1 {
+                        return;
+                    }
+                }
+            }
+        }
+        for option in {
+            let __v = (item
+                .get("options")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()))
+            .clone();
+            if __v {
+                __v
+            } else {
+                ()
+            }
+        }
+        .into_iter()
+        {
+            visit(option);
+        }
+        let mut accessory = item
+            .get("accessory")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if accessory.is_some() {
+            visit(accessory);
+        }
+        for attribute in {
+            let __t = (("children", "items", "components"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let mut children = getattr(item, attribute, ());
+            if children {
+                for child in children.into_iter() {
+                    visit(child);
+                }
+            }
+        }
+    }
+    visit(view);
+}
+
+pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
+    if __truthy(&__get(&kwargs, "_agobot_skip_localization")) {
+        return kwargs.clone();
+    }
+    let mut guild_id = guild_id_for_sender(sender);
+    if guild_id.is_none() {
+        return kwargs.clone();
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (locale) escape into enclosing scope (core/support/localization/localization.py:198:4)
+    if normalize_locale(locale).as_str() != "en" {
+        return kwargs.clone();
+    }
+    let mut result = serde_json::to_value(&(kwargs)).unwrap_or(serde_json::Value::Null);
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        // UNIMPLEMENTED: assignment target is unsupported (core/support/localization/localization.py:207:8)
+    }
+    let mut embeds = result.get("embeds");
+    if embeds {
+        for embed in embeds {
+            _translate_embed(embed, locale);
+        }
+    }
+    let mut embed = result.get("embed");
+    if embed.is_some() {
+        _translate_embed(embed, locale);
+    }
+    let mut view = result.get("view");
+    if view.is_some() {
+        _translate_view(view, locale);
+    }
+    result
+}
+
+pub fn localize_object(value: &Value, locale: String) -> Value {
+    if normalize_locale(locale).as_str() == "en" && value.get("children").is_some() {
+        _translate_view(value, locale);
+    }
+    value.clone()
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut FLAG_TO_LOCALE = LOCALE_FLAGS
+            .to_vec()
             .into_iter()
             .filter_map(|__comp_item| {
-                let (source, target) = __comp_item.clone();
-                if source && target && source != target {
-                    Some((source, target))
-                } else {
-                    None
-                }
+                let (locale, flag) = __comp_item.clone();
+                Some((flag, locale))
             })
-            .clone();
-        let __kf = |pair| ((pair[0 as usize]).len() as i64);
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        if true {
-            __v.reverse();
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut _REPO_ROOT = crate::core::support::data_paths::repo_root();
+        let mut _KEY_CATALOG_DIR = _REPO_ROOT.join("locales");
+        for _locale in {
+            let __t = (SUPPORTED_LOCALES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+            ]
+            .into_iter()
+        } {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope (core/support/localization/localization.py:71:4)
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                __data__KEY_CATALOGS().insert(
+                    _locale,
+                    _data
+                        .items()
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (k, v) = __comp_item.clone();
+                            Some((format!("{}", k), format!("{}", v)))
+                        })
+                        .collect::<std::collections::HashMap<_, _>>(),
+                );
+            }
         }
-        __v
-    };
+        let mut _CATALOG_PATH = _REPO_ROOT
+            .join("core")
+            .join("locales")
+            .join("ja_to_en.json");
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope (core/support/localization/localization.py:79:0)
+        let mut _ENGLISH_PAIRS = {
+            let mut __v = _ENGLISH_CATALOG
+                .items()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (source, target) = __comp_item.clone();
+                    if source && target && source != target {
+                        Some((source, target))
+                    } else {
+                        None
+                    }
+                })
+                .clone();
+            let __kf = |pair| ((pair[0 as usize]).len() as i64);
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if true {
+                __v.reverse();
+            }
+            __v
+        };
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

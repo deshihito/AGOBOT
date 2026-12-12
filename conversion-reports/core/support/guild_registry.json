@@ -2,9 +2,9 @@
  "source": "core/support/guild_registry.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 37,
- "partial": 9,
+ "total": 371,
+ "full": 321,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/guild_registry.py:22:0",
@@ -28,19 +28,79 @@
    "src": "core/support/guild_registry.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `count_recent_joins` has unannotated parameter(s): events, now"
+   "reason": "function `count_recent_joins` has unannotated parameter(s): now"
   },
   {
-   "src": "core/support/guild_registry.py:57:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_structure` has unannotated parameter(s): guild"
+   "src": "core/support/guild_registry.py:66:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/guild_registry.py:115:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_guild_value` has unannotated parameter(s): guild"
+   "src": "core/support/guild_registry.py:69:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:72:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:74:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:80:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:85:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:86:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:92:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:93:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:99:65",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:99:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:118:11",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "core/support/guild_registry.py:129:24",
@@ -55,22 +115,40 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/guild_registry.py:132:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `record` has unannotated parameter `guild`"
+   "src": "core/support/guild_registry.py:133:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/guild_registry.py:138:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `record_event` has unannotated parameter `guild`"
+   "src": "core/support/guild_registry.py:146:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/guild_registry.py:161:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `load_history` return type annotation has no Rust equivalent"
+   "src": "core/support/guild_registry.py:162:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/guild_registry.py:167:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/support/guild_registry.py:167:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/support/guild_registry.py:167:52",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/guild_registry.py:170:8",
@@ -79,10 +157,10 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/guild_registry.py:175:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `sync_all` has unannotated parameter `guilds`"
+   "src": "core/support/guild_registry.py:177:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -105,10 +183,64 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/guild_registry.py:65:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/guild_registry.py:79:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/guild_registry.py:91:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/guild_registry.py:97:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/guild_registry.py:107:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/support/guild_registry.py:127:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/guild_registry.py:167:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/guild_registry.py:182:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/guild_registry.py:183:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/guild_registry.py:189:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/guild_registry.py:194:0",

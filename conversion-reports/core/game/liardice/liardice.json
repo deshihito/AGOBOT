@@ -2,21 +2,15 @@
  "source": "core/game/liardice/liardice.py",
  "from": "python",
  "to": "rust",
- "total": 322,
- "full": 310,
- "partial": 10,
+ "total": 439,
+ "full": 427,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/liardice/liardice.py:91:28",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `randint` has no rule"
-  },
-  {
-   "src": "core/game/liardice/liardice.py:116:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `challenge` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -76,6 +70,12 @@
   },
   {
    "src": "core/game/liardice/liardice.py:91:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:124:19",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"

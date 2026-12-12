@@ -2,16 +2,10 @@
  "source": "core/game/hub/game_restore.py",
  "from": "python",
  "to": "rust",
- "total": 114,
- "full": 84,
- "partial": 20,
+ "total": 181,
+ "full": 146,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "core/game/hub/game_restore.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_data: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/game/hub/game_restore.py:88:0",
    "node": "Class",
@@ -31,10 +25,10 @@
    "reason": "function `reset_store` has unannotated parameter(s): path"
   },
   {
-   "src": "core/game/hub/game_restore.py:221:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `save_session` has unannotated parameter(s): state"
+   "src": "core/game/hub/game_restore.py:234:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
   },
   {
    "src": "core/game/hub/game_restore.py:247:8",
@@ -43,10 +37,22 @@
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "core/game/hub/game_restore.py:255:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function session_entries: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/hub/game_restore.py:257:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (section) escape into enclosing scope"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:265:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:267:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/game/hub/game_restore.py:283:0",
@@ -129,6 +135,12 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "core/game/hub/game_restore.py:85:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
    "src": "core/game/hub/game_restore.py:197:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -147,10 +159,28 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "core/game/hub/game_restore.py:237:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/game/hub/game_restore.py:250:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:263:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:264:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/hub/game_restore.py:279:8",

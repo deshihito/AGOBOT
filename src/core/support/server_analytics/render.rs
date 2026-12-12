@@ -127,6 +127,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -892,32 +900,7 @@ pub fn __global__emoji_font_cache() -> &'static std::sync::Mutex<()> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn _emoji_font() {
-    if __global__emoji_font_cache()
-        .lock()
-        .unwrap()
-        .clone()
-        .is_none()
-    {
-        *__global__emoji_font_cache().lock().unwrap() = false;
-        // project import `core.support` resolved via crate::
-        let mut path = crate::core::support::data_paths::repo_root()
-            .join("assets")
-            .join("fonts")
-            .join("NotoColorEmoji.ttf");
-        if path.is_file() {
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_emoji_font_cache) escape into enclosing scope (core/support/server_analytics/render.py:55:12)
-        }
-    }
-    {
-        let __v = (__global__emoji_font_cache().lock().unwrap().clone()).clone();
-        if __v {
-            __v
-        } else {
-            ()
-        }
-    }
-}
+// UNIMPLEMENTED: return type of `_emoji_font` cannot be determined uniquely from its return statements (core/support/server_analytics/render.py:46:0)
 
 // UNIMPLEMENTED: function `_draw_emoji_key` has unannotated parameter(s): img, draw (core/support/server_analytics/render.py:63:0)
 
@@ -1227,13 +1210,45 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         data.server_name,
         subtexts,
     );
-    let mut matrix = !(data.matrix).is_empty()
-        || (0..7)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| vec![0] * 24)
-            .collect::<Vec<_>>();
-    let mut peak = max(matrix.into_iter().map(|row| if row { max(row) } else { 0 })) || (0 != 0);
+    let mut matrix = {
+        let __v = (data.matrix).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            (0..7)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    let __seq = (vec![0]);
+                    let __n = (24).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>()
+        }
+    };
+    let mut peak = max(matrix.iter().cloned().map(|row| {
+        if !(row).is_empty() {
+            row.iter()
+                .cloned()
+                .reduce(|__a: i64, __b: i64| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                })
+        } else {
+            0
+        }
+    })) || (0 != 0);
     let mut grid_x0 = MARGIN + label_w;
     let mut axis_font = _font(20);
     for hour in (0..24).step_by(3 as usize) {
@@ -1253,13 +1268,22 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         let mut label = WEEKDAY_LABELS[weekday as usize];
         draw.text((MARGIN + 6, cy + __floordiv(cell_h, 2) - 13), label);
         let mut row = if weekday < ((matrix).len() as i64) {
-            matrix[weekday as usize]
+            __xlate_index(&matrix, weekday as i64)
         } else {
-            vec![0] * 24
+            {
+                let __seq = (vec![0]);
+                let __n = (24).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            }
         };
         for hour in 0..24 {
             let mut value = if hour < ((row).len() as i64) {
-                row[hour as usize]
+                __xlate_index(&row, hour as i64)
             } else {
                 0
             };
@@ -1276,7 +1300,17 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     let mut legend_font = _font(22);
     draw.text((grid_x0, legend_y), "Less");
     let mut x = grid_x0 + _text_w(draw, "Less", legend_font) + 12;
-    for ratio in (0.0, 0.2, 0.45, 0.7, 1.0).into_iter() {
+    for ratio in {
+        let __t = ((0.0, 0.2, 0.45, 0.7, 1.0));
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
+        .into_iter()
+    } {
         draw.rounded_rectangle((x, legend_y + 1, x + 26, legend_y + 23));
         x += 32;
     }

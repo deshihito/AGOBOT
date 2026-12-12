@@ -848,7 +848,38 @@ pub const BACK_RANK: &str = "RNBQKBNR";
 
 pub fn __data_DIRECTIONS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "B": ((1, 1), (1, -1), (-1, 1), (-1, -1)), "R": ((1, 0), (-1, 0), (0, 1), (0, -1)), "Q": ((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1)) }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("B").to_string(),
+                    serde_json::to_value(&(((1, 1), (1, -1), (-1, 1), (-1, -1)))).unwrap(),
+                ),
+                (
+                    ("R").to_string(),
+                    serde_json::to_value(&(((1, 0), (-1, 0), (0, 1), (0, -1)))).unwrap(),
+                ),
+                (
+                    ("Q").to_string(),
+                    serde_json::to_value(
+                        &((
+                            (1, 1),
+                            (1, -1),
+                            (-1, 1),
+                            (-1, -1),
+                            (1, 0),
+                            (-1, 0),
+                            (0, 1),
+                            (0, -1),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 // UNIMPLEMENTED: function `page_options` has unannotated parameter(s): page_labels, page, total_pages (core/game/chess/cog.py:79:0)
@@ -917,7 +948,7 @@ pub struct ChessGame {
     pub selected: Option<Value>,
     pub current_msg: Option<Value>,
     pub mode: String,
-    pub difficulty: Option<Value>,
+    pub difficulty: i64,
     pub castling: Option<Value>,
     pub ep_square: Option<Value>,
 }
@@ -938,31 +969,33 @@ impl ChessGame {
             selected: None,
             current_msg: None,
             mode: String::new(),
-            difficulty: None,
+            difficulty: 0i64,
             castling: None,
             ep_square: None,
         };
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.board = Some(serde_json::json!(clone_board(START_BOARD)));
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.board = Some(serde_json::to_value(&(clone_board(START_BOARD))).unwrap());
         __this.turn = "white".to_string();
         __this.phase = "recruit".to_string();
         __this.acted = false;
         __this.selected = None;
         __this.current_msg = None;
         __this.mode = mode;
-        __this.difficulty = Some(serde_json::json!(std::cmp::max(
-            1,
-            std::cmp::min(10, (difficulty as i64))
-        )));
-        __this.castling = Some(serde_json::json!(std::collections::HashSet::from([
-            "K".to_string(),
-            "Q".to_string(),
-            "k".to_string(),
-            "q".to_string()
-        ])));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
+        __this.castling = Some(
+            serde_json::to_value(
+                &(std::collections::HashSet::from([
+                    "K".to_string(),
+                    "Q".to_string(),
+                    "k".to_string(),
+                    "q".to_string(),
+                ])),
+            )
+            .unwrap(),
+        );
         __this.ep_square = None;
         __this
     }
@@ -970,7 +1003,7 @@ impl ChessGame {
         todo!("UNIMPLEMENTED: method `push_move` has unannotated parameter `move`")
     }
     pub fn current_user(&mut self) -> Value {
-        self.players
+        (self.players)
             .get(self.turn.as_str())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", self.turn.as_str())))
             .clone()

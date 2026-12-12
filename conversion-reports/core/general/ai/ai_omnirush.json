@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 491,
- "full": 429,
+ "full": 430,
  "partial": 28,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.access` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:99:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:103:11",

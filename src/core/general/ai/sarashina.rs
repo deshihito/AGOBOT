@@ -11,6 +11,11 @@
 
 use std::collections::HashMap;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -382,9 +387,9 @@ pub fn _key_attempt_order() -> Vec<(i64, String)> {
         return vec![];
     }
     let mut now = __xlate_monotonic();
-    let mut indexed = enumerate(keys).into_iter().collect::<Vec<_>>();
+    let mut indexed = enumerate(keys).iter().cloned().collect::<Vec<_>>();
     let mut available = indexed
-        .into_iter()
+        .iter()
         .filter_map(|__comp_item| {
             let (i, k) = __comp_item.clone();
             if __data__key_cooldown_until().get(&k).cloned().unwrap_or(0.0) <= now {
@@ -449,7 +454,7 @@ pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
             ),
         );
     }
-    (_with_key_failover(_attempt)).await
+    __str_of(&(_with_key_failover(_attempt)).await)
 }
 
 pub async fn synthesize_speech(text: String, voice: String, speed: f64) -> Vec<u8> {
@@ -472,9 +477,47 @@ pub async fn synthesize_speech(text: String, voice: String, speed: f64) -> Vec<u
         );
     }
     let mut timeout = aiohttp.ClientTimeout();
-    let mut payload = serde_json::json!({ "model": TTS_MODEL, "input": text, "voice": voice, "response_format": "wav", "speed": speed });
+    let mut payload = serde_json::Value::Object(
+        vec![
+            (
+                ("model").to_string(),
+                serde_json::to_value(&(TTS_MODEL)).unwrap(),
+            ),
+            (
+                ("input").to_string(),
+                serde_json::to_value(&(text)).unwrap(),
+            ),
+            (
+                ("voice").to_string(),
+                serde_json::to_value(&(voice)).unwrap(),
+            ),
+            (
+                ("response_format").to_string(),
+                serde_json::to_value(&("wav")).unwrap(),
+            ),
+            (
+                ("speed").to_string(),
+                serde_json::to_value(&(speed)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     async fn _attempt(key: String) -> Vec<u8> {
-        let mut headers = serde_json::json!({ "Authorization": format!("Bearer {}", key), "Content-Type": "application/json" });
+        let mut headers = serde_json::Value::Object(
+            vec![
+                (
+                    ("Authorization").to_string(),
+                    serde_json::to_value(&(format!("Bearer {}", key))).unwrap(),
+                ),
+                (
+                    ("Content-Type").to_string(),
+                    serde_json::to_value(&("application/json")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/sarashina.py:209:8)
     }
     (_with_key_failover(_attempt)).await

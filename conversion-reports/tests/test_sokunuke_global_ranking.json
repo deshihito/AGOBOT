@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_global_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 292,
- "full": 224,
- "partial": 37,
+ "total": 304,
+ "full": 250,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_global_ranking.py:14:0",
@@ -65,18 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `StubKV` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:89:4",
@@ -225,64 +213,10 @@
    "reason": "module-level data `SECTION` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "tests/test_sokunuke_global_ranking.py:34:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:38:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:49:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:50:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:51:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_sokunuke_global_ranking.py:67:12",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_local` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:69:36",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:69:63",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:70:36",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:72:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:82:0",
@@ -295,18 +229,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:99:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:100:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:108:19",
@@ -331,12 +253,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:121:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:122:19",

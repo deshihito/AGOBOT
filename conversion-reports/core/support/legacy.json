@@ -2,8 +2,8 @@
  "source": "core/support/legacy.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 101,
+ "total": 129,
+ "full": 107,
  "partial": 8,
  "unsupported": [
   {
@@ -13,16 +13,16 @@
    "reason": "function `is_interaction` has unannotated parameter(s): source"
   },
   {
-   "src": "core/support/legacy.py:27:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete_message_later` has unannotated parameter(s): message"
+   "src": "core/support/legacy.py:28:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/legacy.py:36:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `schedule_message_delete` has unannotated parameter(s): message"
+   "src": "core/support/legacy.py:42:4",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.ensure_future()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/legacy.py:54:15",
@@ -50,12 +50,6 @@
   },
   {
    "src": "core/support/legacy.py:67:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/legacy.py:72:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
@@ -94,7 +88,7 @@
    "src": "core/support/legacy.py:86:4",
    "node": "Function",
    "rule": "py-class-data",
-   "reason": "method `send` has unannotated parameter `content`"
+   "reason": "method `send` has unannotated parameter `embed`"
   }
  ],
  "partial_notes": [

@@ -1132,6 +1132,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2409,7 +2468,7 @@ impl FakeQuery {
         };
         __this.db = db;
         __this.table = table;
-        __this.filters = serde_json::json!({});
+        __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.orders = vec![];
         __this.limit_n = None;
         __this.op = "select".to_string();
@@ -2455,7 +2514,32 @@ impl FakeRpcCall {
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_slowest.py:61:4)
 }
 
-// UNIMPLEMENTED: class FakeDb: field `rpc_calls` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_slowest.py:65:0)
+#[derive(Debug)]
+pub struct FakeDb {
+    pub tables: Value,
+    pub rpc_calls: Vec<String>,
+    pub fail_worst: bool,
+}
+impl FakeDb {
+    pub fn new(fail_worst: bool) -> Self {
+        Self {
+            tables: HashMap::from([
+                ("bump_rta_pending".to_string(), vec![]),
+                ("bump_rta_events".to_string(), vec![]),
+                ("bump_rta_records".to_string(), vec![]),
+                ("bump_rta_worst_records".to_string(), vec![]),
+                ("bump_rta_settings".to_string(), vec![]),
+            ]),
+            rpc_calls: vec![],
+            fail_worst,
+        }
+    }
+    // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_bump_rta_slowest.py:79:4)
+    // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_slowest.py:82:4)
+    // UNIMPLEMENTED: function `_match` has unannotated parameter(s): row, filters (tests/test_bump_rta_slowest.py:85:4)
+    // UNIMPLEMENTED: function `run_query` has unannotated parameter(s): query (tests/test_bump_rta_slowest.py:88:4)
+    // UNIMPLEMENTED: function `run_rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_slowest.py:112:4)
+}
 
 // UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): db (tests/test_bump_rta_slowest.py:157:0)
 
@@ -2463,20 +2547,26 @@ impl FakeRpcCall {
 
 pub fn make_message() -> __XlateNamespace {
     __XlateNamespace::new(vec![
-        ("id".to_string(), serde_json::json!(999)),
+        ("id".to_string(), serde_json::to_value(&(999)).unwrap()),
         (
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(456)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(456)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         ),
         (
             "channel".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(789)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(789)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         ),
     ])
 }
@@ -2596,20 +2686,20 @@ impl WorstRecordingTest {
         (self.record(cog, db, __data_T0(), 90, "111")).await;
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((90000) as i128),
             self.__base.long_message,
@@ -2617,20 +2707,20 @@ impl WorstRecordingTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_worst_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_worst_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((90000) as i128),
             self.__base.long_message,
@@ -2646,20 +2736,20 @@ impl WorstRecordingTest {
         .await;
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((30000) as i128),
             self.__base.long_message,
@@ -2667,20 +2757,20 @@ impl WorstRecordingTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_worst_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_worst_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((90000) as i128),
             self.__base.long_message,
@@ -2696,20 +2786,20 @@ impl WorstRecordingTest {
         .await;
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((30000) as i128),
             self.__base.long_message,
@@ -2717,20 +2807,20 @@ impl WorstRecordingTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_worst_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_worst_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((150000) as i128),
             self.__base.long_message,
@@ -2738,7 +2828,7 @@ impl WorstRecordingTest {
         );
         let mut names = db
             .rpc_calls
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (name, _) = __comp_item.clone();
                 Some(name)
@@ -2752,12 +2842,12 @@ impl WorstRecordingTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((db.tables)
                     .get("bump_rta_pending")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_pending"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -2770,20 +2860,20 @@ impl WorstRecordingTest {
         (self.record(cog, db, __data_T0(), 90, "111")).await;
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((90000) as i128),
             self.__base.long_message,
@@ -2791,12 +2881,12 @@ impl WorstRecordingTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((db.tables)
                     .get("bump_rta_pending")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_pending"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -2921,16 +3011,75 @@ impl SlowestLeaderboardTest {
     }
     pub async fn test_local_slowest_is_descending(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 150000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(90000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(150000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("local")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                (
+                    "scope".to_string(),
+                    serde_json::to_value(&("local")).unwrap(),
+                ),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -2946,8 +3095,14 @@ impl SlowestLeaderboardTest {
         let (mut embed, mut png) = (board_embed(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("local")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                (
+                    "scope".to_string(),
+                    serde_json::to_value(&("local")).unwrap(),
+                ),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -2958,14 +3113,70 @@ impl SlowestLeaderboardTest {
     }
     pub async fn test_local_fastest_board_unchanged(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(90000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(30000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("local"))]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::to_value(&("local")).unwrap(),
+            )]),
         ))
         .await;
         todo!(
@@ -2982,7 +3193,10 @@ impl SlowestLeaderboardTest {
         );
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("local"))]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::to_value(&("local")).unwrap(),
+            )]),
         ))
         .await;
         todo!(
@@ -2992,17 +3206,101 @@ impl SlowestLeaderboardTest {
     }
     pub async fn test_global_slowest_uses_max_per_user_and_type(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "1", "user_id": "222", "event_type": "bump", "elapsed_ms": 120000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("1")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(200000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("1")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(120000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("global")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                (
+                    "scope".to_string(),
+                    serde_json::to_value(&("global")).unwrap(),
+                ),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -3021,19 +3319,101 @@ impl SlowestLeaderboardTest {
     }
     pub async fn test_me_slowest(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 150000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "bump", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 5000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&("456")).unwrap(),
+                    ),
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&("321")).unwrap(),
+                    ),
+                    (
+                        ("event_type").to_string(),
+                        serde_json::to_value(&("bump")).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(150000)).unwrap(),
+                    ),
+                    (
+                        ("completed_at").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(200000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(5000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut embed, mut png) = (board_embed(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("me")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                ("scope".to_string(), serde_json::to_value(&("me")).unwrap()),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -3044,7 +3424,7 @@ impl SlowestLeaderboardTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("me"))]),
+            HashMap::from([("scope".to_string(), serde_json::to_value(&("me")).unwrap())]),
         ))
         .await;
         todo!(
@@ -3058,13 +3438,39 @@ impl SlowestLeaderboardTest {
     }
     pub async fn test_leaderboard_sends_image_board(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&("456")).unwrap(),
+                    ),
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&("111")).unwrap(),
+                    ),
+                    (
+                        ("event_type").to_string(),
+                        serde_json::to_value(&("bump")).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(30000)).unwrap(),
+                    ),
+                    (
+                        ("completed_at").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let mut interaction = make_interaction(321);
         (cog.leaderboard(interaction)).await;
-        let mut kwargs = interaction.followup.send.await_args.kwargs;
+        let mut kwargs = interaction.get_attr("followup").send.await_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3195,16 +3601,122 @@ impl EntryBoardTest {
     }
     pub async fn test_local_fastest_pools_service_entries(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "vote", "elapsed_ms": 42000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "bump", "elapsed_ms": 1000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(30000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("vote")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(42000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(1000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("local"))]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::to_value(&("local")).unwrap(),
+            )]),
         ))
         .await;
         todo!(
@@ -3221,7 +3733,10 @@ impl EntryBoardTest {
         );
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("local"))]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::to_value(&("local")).unwrap(),
+            )]),
         ))
         .await;
         todo!(
@@ -3231,17 +3746,101 @@ impl EntryBoardTest {
     }
     pub async fn test_local_slowest_pools_service_entries(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 150000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "dcafe", "elapsed_ms": 120000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(90000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(150000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("dcafe")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(120000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("local")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                (
+                    "scope".to_string(),
+                    serde_json::to_value(&("local")).unwrap(),
+                ),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -3260,16 +3859,122 @@ impl EntryBoardTest {
     }
     pub async fn test_global_entries_group_attempts_per_user_and_type(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 80000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "up", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "1", "user_id": "222", "event_type": "vote", "elapsed_ms": 120000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("1")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(80000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(200000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("1")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("vote")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(120000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("global"))]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::to_value(&("global")).unwrap(),
+            )]),
         ))
         .await;
         todo!(
@@ -3293,8 +3998,14 @@ impl EntryBoardTest {
         let (mut title, mut data) = (board_rows(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("global")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                (
+                    "scope".to_string(),
+                    serde_json::to_value(&("global")).unwrap(),
+                ),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -3314,14 +4025,120 @@ impl EntryBoardTest {
     pub async fn test_board_rows_carry_service_labels(&mut self) {
         // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_bump_rta_slowest.py:405:8)
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 80000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(30000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("1")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(80000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bump_rta_slowest.py:420:8)
         let mut rows = render.call_args.kwargs["sections"][0 as usize][1 as usize];
@@ -3342,22 +4159,181 @@ impl EntryBoardTest {
     }
     pub async fn test_me_lists_entries_per_service(&mut self) {
         let mut db = FakeDb::new(false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 40000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "up", "elapsed_ms": 25000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "vote", "elapsed_ms": 180000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "dicoall", "elapsed_ms": 8000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "bump", "elapsed_ms": 300000, "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(40000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(25000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(90000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("vote")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(180000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("dicoall")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(8000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("321")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(300000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("me"))]),
+            HashMap::from([("scope".to_string(), serde_json::to_value(&("me")).unwrap())]),
         ))
         .await;
         todo!(
@@ -3370,8 +4346,11 @@ impl EntryBoardTest {
         let (mut embed, mut png) = (board_embed(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("me")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                ("scope".to_string(), serde_json::to_value(&("me")).unwrap()),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;
@@ -3386,7 +4365,10 @@ impl EntryBoardTest {
         let mut cog = make_cog(FakeDb::new(false));
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::json!("local"))]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::to_value(&("local")).unwrap(),
+            )]),
         ))
         .await;
         todo!(
@@ -3396,8 +4378,14 @@ impl EntryBoardTest {
         let (mut embed, mut png) = (board_embed(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::json!("global")),
-                ("slowest".to_string(), serde_json::json!(true)),
+                (
+                    "scope".to_string(),
+                    serde_json::to_value(&("global")).unwrap(),
+                ),
+                (
+                    "slowest".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         ))
         .await;

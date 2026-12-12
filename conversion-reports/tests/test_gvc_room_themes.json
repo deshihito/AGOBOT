@@ -2,8 +2,8 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 705,
- "full": 567,
+ "total": 836,
+ "full": 741,
  "partial": 35,
  "unsupported": [
   {
@@ -43,52 +43,10 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:59:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:62:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:66:42",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:66:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:70:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gvc_room_themes.py:78:15",
@@ -127,22 +85,10 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:93:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:94:34",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:94:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_gvc_room_themes.py:97:35",
@@ -151,28 +97,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:97:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:100:35",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:100:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:105:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "tests/test_gvc_room_themes.py:109:18",
@@ -193,18 +121,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:113:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:117:8",
    "node": "MethodCall",
    "rule": null,
@@ -217,12 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:120:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:121:18",
    "node": "MethodCall",
    "rule": null,
@@ -230,12 +140,6 @@
   },
   {
    "src": "tests/test_gvc_room_themes.py:122:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:123:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -259,18 +163,6 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:157:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:162:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:168:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -289,31 +181,7 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:186:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:187:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:194:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:195:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -325,31 +193,7 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:198:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:204:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:209:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -361,34 +205,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:212:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:217:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:220:36",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:220:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:223:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gvc_room_themes.py:232:21",
@@ -397,19 +217,7 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:233:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:234:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:237:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
@@ -439,12 +247,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:255:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:258:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -455,12 +257,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:261:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_gvc_room_themes.py:263:8",
@@ -475,19 +271,7 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:266:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:269:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:270:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -497,12 +281,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:273:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_gvc_room_themes.py:275:8",
@@ -515,12 +293,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:278:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_gvc_room_themes.py:280:8",
@@ -547,18 +319,6 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:300:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:303:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:306:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -569,24 +329,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `run_command` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:328:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:329:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:334:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gvc_room_themes.py:338:8",

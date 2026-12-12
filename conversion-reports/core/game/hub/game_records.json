@@ -2,81 +2,195 @@
  "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total": 90,
- "full": 43,
- "partial": 15,
+ "total": 1004,
+ "full": 903,
+ "partial": 52,
  "unsupported": [
   {
-   "src": "core/game/hub/game_records.py:47:0",
+   "src": "core/game/hub/game_records.py:199:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_flash` has unannotated parameter(s): raw"
+   "reason": "function `__init__` has unannotated parameter(s): path"
   },
   {
-   "src": "core/game/hub/game_records.py:67:0",
+   "src": "core/game/hub/game_records.py:266:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_wordle_daily` has unannotated parameter(s): raw"
+   "reason": "function `record_flash` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:87:0",
+   "src": "core/game/hub/game_records.py:288:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_sweeper` has unannotated parameter(s): raw"
+   "reason": "function `get_flash` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:107:0",
+   "src": "core/game/hub/game_records.py:295:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_highlow` has unannotated parameter(s): raw"
+   "reason": "function `record_guess` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:121:0",
+   "src": "core/game/hub/game_records.py:311:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_g2048` has unannotated parameter(s): raw"
+   "reason": "function `record_highlow` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:136:0",
+   "src": "core/game/hub/game_records.py:327:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_sudoku` has unannotated parameter(s): raw"
+   "reason": "function `get_highlow` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:156:0",
+   "src": "core/game/hub/game_records.py:333:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_twochoice` has unannotated parameter(s): raw"
+   "reason": "function `record_2048` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:170:0",
+   "src": "core/game/hub/game_records.py:352:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_coop` has unannotated parameter(s): raw"
+   "reason": "function `get_2048` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:181:0",
+   "src": "core/game/hub/game_records.py:358:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_guess` has unannotated parameter(s): raw"
+   "reason": "function `_record_timed` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:196:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/game/hub/game_records.py:571:0",
+   "src": "core/game/hub/game_records.py:376:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `format_flash_line` has unannotated parameter(s): entry"
+   "reason": "function `record_sudoku` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:585:0",
+   "src": "core/game/hub/game_records.py:379:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `format_guess_stats` has unannotated parameter(s): entry"
+   "reason": "function `get_sudoku` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:384:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_nonogram` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:387:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_nonogram` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:393:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_twochoice` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:407:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_twochoice` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:413:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_sweeper` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:431:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_sweeper` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:438:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_daily_better` has unannotated parameter(s): new, old"
+  },
+  {
+   "src": "core/game/hub/game_records.py:444:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_wordle_daily` has unannotated parameter(s): user_id, guild_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:461:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `wordle_daily_for` has unannotated parameter(s): guild_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:469:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_guess` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:475:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_justone` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:490:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_justone` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:495:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_ito` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:506:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_ito` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:511:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_hanabi` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:526:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_hanabi` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:532:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_wirecut` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:544:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_wirecut` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:549:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_yotsuba` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:564:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_yotsuba` has unannotated parameter(s): user_id"
   },
   {
    "src": "core/game/hub/game_records.py:603:18",
@@ -97,10 +211,10 @@
    "reason": "function `record_sweeper_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:625:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_sweeper_line` has unannotated parameter(s): entry"
+   "src": "core/game/hub/game_records.py:630:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/hub/game_records.py:637:0",
@@ -115,22 +229,10 @@
    "reason": "function `record_highlow_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:656:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_highlow_line` has unannotated parameter(s): entry"
-  },
-  {
    "src": "core/game/hub/game_records.py:665:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `record_2048_safely` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "core/game/hub/game_records.py:673:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_2048_line` has unannotated parameter(s): entry"
   },
   {
    "src": "core/game/hub/game_records.py:682:0",
@@ -145,10 +247,10 @@
    "reason": "function `record_nonogram_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:698:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_timed_line` has unannotated parameter(s): entry"
+   "src": "core/game/hub/game_records.py:703:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/hub/game_records.py:710:0",
@@ -253,6 +355,204 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/hub/game_records.py:49:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:50:48",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:51:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:55:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:57:36",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:71:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:75:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:91:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:95:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:109:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:110:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:111:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:113:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:123:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:124:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:125:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:127:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:140:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:144:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:158:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:159:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:160:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:162:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:173:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:174:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:175:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:177:32",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/hub/game_records.py:183:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:184:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:185:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_records.py:187:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_records.py:247:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/game/hub/game_records.py:263:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/game/hub/game_records.py:597:0",

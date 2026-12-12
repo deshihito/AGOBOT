@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/render.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 61,
+ "total": 94,
+ "full": 79,
  "partial": 4,
  "unsupported": [
   {
@@ -37,10 +37,10 @@
    "reason": "function `_version_of` has unannotated parameter(s): avatars"
   },
   {
-   "src": "core/support/person_analysis/render.py:92:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_person_card_png` has unannotated parameter(s): avatars"
+   "src": "core/support/person_analysis/render.py:97:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/person_analysis/render.py:100:0",

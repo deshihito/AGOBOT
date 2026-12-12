@@ -28,6 +28,25 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -4055,30 +4074,192 @@ pub const _POOL_RESET_KEYS: (&str, &str, &str, &str, &str, &str, &str) = (
     "total_house_paid",
 );
 
-// UNIMPLEMENTED: function reset_pool_state: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:57:0)
+pub fn reset_pool_state(today: String) -> Value {
+    let mut state: Value = serde_json::Value::Object(
+        vec![(
+            ("pool").to_string(),
+            serde_json::to_value(&(RESET_POOL)).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    for key in {
+        let __t = (_POOL_RESET_KEYS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+        ]
+        .into_iter()
+    } {
+        state[key] = serde_json::to_value(&(0)).unwrap();
+    }
+    state["last_release_date"] = serde_json::to_value(&(today)).unwrap();
+    state
+}
 
-// UNIMPLEMENTED: function `clear_gambling_sessions` has unannotated parameter(s): raw (tools/economy_reset.py:66:0)
+pub fn clear_gambling_sessions(raw: &Value) -> Value {
+    let mut state = if (raw.is_object()) {
+        serde_json::to_value(&(raw)).unwrap_or(serde_json::Value::Null)
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    // UNIMPLEMENTED: assignment target is unsupported (tools/economy_reset.py:69:4)
+    // UNIMPLEMENTED: assignment target is unsupported (tools/economy_reset.py:70:4)
+    state
+}
 
-// UNIMPLEMENTED: function `summarize_users` has unannotated parameter(s): rows (tools/economy_reset.py:74:0)
+pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
+    HashMap::from([
+        ("users".to_string(), ((rows).len() as i64)),
+        (
+            "total_balance".to_string(),
+            rows.iter()
+                .map(|row| {
+                    ({
+                        let __v = (__get(&row, "balance")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            0
+                        }
+                    } as i64)
+                })
+                .sum::<i64>(),
+        ),
+        (
+            "total_debt".to_string(),
+            rows.iter()
+                .map(|row| {
+                    ({
+                        let __v = (__get(&row, "debt")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            0
+                        }
+                    } as i64)
+                })
+                .sum::<i64>(),
+        ),
+    ])
+}
 
-// UNIMPLEMENTED: function `is_reset_state` has unannotated parameter(s): rows, pool_raw (tools/economy_reset.py:83:0)
+pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
+    if !(pool_raw.is_object()) {
+        return false;
+    }
+    if ({
+        let __v = (__get(&pool_raw, "pool")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64)
+        != RESET_POOL
+    {
+        return false;
+    }
+    if {
+        let __t = (_POOL_RESET_KEYS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+        ]
+        .into_iter()
+    }
+    .any(|key| {
+        ({
+            let __v = (__get(&pool_raw, *key)).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64)
+            != 0
+    }) {
+        return false;
+    }
+    rows.iter().all(|row| {
+        ({
+            let __v = (__get(&*row, "balance")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64)
+            == RESET_BALANCE
+            && ({
+                let __v = (__get(&*row, "debt")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64)
+                == 0
+    })
+}
 
 // UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (tools/economy_reset.py:101:0)
 
-#[derive(Debug)]
 pub struct DbApiUsersIO {
-    pub _db: Option<Value>,
+    pub _db: Value,
 }
 impl DbApiUsersIO {
-    pub fn new(db: Value) -> Self {
-        let mut __this = Self { _db: None };
-        __this._db = Some(db);
-        __this
+    pub fn new(db: &Value) -> Self {
+        Self { _db: db }
     }
-    pub fn fetch_all(&mut self) {
-        todo!("UNIMPLEMENTED: method `fetch_all` return type annotation has no Rust equivalent")
+    pub fn fetch_all(&self) -> Vec<Value> {
+        let mut rows: Vec<Value> = vec![];
+        let mut offset = 0;
+        while true {
+            let mut response = self
+                ._db
+                .table("users")
+                .select("user_id, balance, debt")
+                .range(offset, offset + PAGE_SIZE - 1)
+                .execute();
+            let mut page = response.data || !(vec![]).is_empty();
+            for row in page {
+                rows.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&(format!("{}", row.get("user_id")))).unwrap(),
+                        ),
+                        (
+                            ("balance").to_string(),
+                            serde_json::to_value(&(row.get("balance") || (0 != 0) as i64)).unwrap(),
+                        ),
+                        (
+                            ("debt").to_string(),
+                            serde_json::to_value(&(row.get("debt") || (0 != 0) as i64)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            }
+            if ((page).len() as i64) < PAGE_SIZE {
+                return rows;
+            }
+            offset += PAGE_SIZE;
+        }
     }
-    pub fn set_balance(&mut self, user_id: String, balance: i64, debt: i64) {
+    pub fn set_balance(&self, user_id: String, balance: i64, debt: i64) {
         self._db
             .table("users")
             .update(HashMap::from([
@@ -4092,20 +4273,256 @@ impl DbApiUsersIO {
 
 pub fn build_users_io() -> UsersIO {
     // project import `config` resolved via crate::
-    DbApiUsersIO::new(serde_json::json!(config.db_api))
+    DbApiUsersIO::new(config.db_api)
 }
 
-// UNIMPLEMENTED: function _read_json: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:153:0)
+pub fn _read_json(path: &PathBuf) -> Value {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Value> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                return Some(serde_json::from_str::<serde_json::Value>(&path.read_text()).unwrap());
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "OSError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some(());
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_write_json` has unannotated parameter(s): payload (tools/economy_reset.py:160:0)
+pub fn _write_json(path: &PathBuf, payload: &Value) {
+    path.parent.mkdir();
+    let mut tmp = path.with_suffix(path.suffix + ".tmp");
+    tmp.write_text(serde_json::to_string(&payload).unwrap());
+    tmp.replace(path);
+}
 
-// UNIMPLEMENTED: function describe_current: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:171:0)
+pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
+    let mut rows = users_io.fetch_all();
+    let mut pool_raw = _read_json(__truediv((data_dir as f64), ("economy_pool.json" as f64)));
+    let mut summary: Value =
+        todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+    summary["pool"] = serde_json::to_value(
+        &(if (pool_raw.is_object()) {
+            ({
+                let __v = (__get(&pool_raw, "pool")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64)
+        } else {
+            ()
+        }),
+    )
+    .unwrap();
+    summary["treasury"] = serde_json::to_value(
+        &(if (pool_raw.is_object()) {
+            ({
+                let __v = (__get(&pool_raw, "treasury")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64)
+        } else {
+            ()
+        }),
+    )
+    .unwrap();
+    summary["already_reset"] = serde_json::to_value(&(is_reset_state(rows, &pool_raw))).unwrap();
+    summary
+}
 
-// UNIMPLEMENTED: function apply_reset: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:184:0)
+pub fn apply_reset(
+    users_io: UsersIO,
+    data_dir: &PathBuf,
+    backup_dir: &PathBuf,
+    today: String,
+) -> Value {
+    let mut rows = users_io.fetch_all();
+    let mut pool_path = __truediv((data_dir as f64), ("economy_pool.json" as f64));
+    let mut gambling_path = __truediv((data_dir as f64), ("gambling.json" as f64));
+    let mut pool_raw = _read_json(pool_path);
+    if is_reset_state(rows, &pool_raw) {
+        return todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+    }
+    backup_dir.mkdir();
+    _write_json(__truediv((backup_dir as f64), ("users.json" as f64)), rows);
+    for name in {
+        let __t = (("economy_pool.json", "gambling.json"));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut source = __truediv((data_dir as f64), (name as f64));
+        if source.exists() {
+            __truediv((backup_dir as f64), (name as f64)).write_bytes(source.read_bytes());
+        }
+    }
+    _write_json(
+        __truediv((backup_dir as f64), ("meta.json" as f64)),
+        &serde_json::Value::Object(
+            vec![
+                (
+                    ("created_at").to_string(),
+                    serde_json::to_value(&(__XlateDatetime::now(None).isoformat())).unwrap(),
+                ),
+                (
+                    ("users").to_string(),
+                    serde_json::to_value(&((rows).len() as i64)).unwrap(),
+                ),
+                (
+                    ("reset_balance").to_string(),
+                    serde_json::to_value(&(RESET_BALANCE)).unwrap(),
+                ),
+                (
+                    ("reset_pool").to_string(),
+                    serde_json::to_value(&(RESET_POOL)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+    );
+    for row in rows {
+        users_io.set_balance(
+            __str_of(
+                &(row)
+                    .get("user_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                    .clone(),
+            ),
+            RESET_BALANCE,
+            0,
+        );
+    }
+    _write_json(pool_path, &reset_pool_state(today));
+    let mut gambling_raw = _read_json(gambling_path);
+    if (gambling_raw.is_object()) {
+        _write_json(gambling_path, &clear_gambling_sessions(&gambling_raw));
+    }
+    let mut after = users_io.fetch_all();
+    todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
+}
 
-// UNIMPLEMENTED: function restore_backup: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:227:0)
+pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf) -> Value {
+    let mut rows = _read_json(__truediv((backup_dir as f64), ("users.json" as f64)));
+    if !(rows.is_array()) {
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!(
+                    "バックアップの users.json が読めません: {}",
+                    backup_dir.display()
+                )
+            ),
+        );
+    }
+    for row in {
+        let __v = (rows);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        users_io.set_balance(
+            __str_of(
+                &(row)
+                    .get("user_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                    .clone(),
+            ),
+            ({
+                let __v = (__get(&row, "balance")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64),
+            ({
+                let __v = (__get(&row, "debt")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64),
+        );
+    }
+    for name in {
+        let __t = (("economy_pool.json", "gambling.json"));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut source = __truediv((backup_dir as f64), (name as f64));
+        if source.exists() {
+            let mut target = __truediv((data_dir as f64), (name as f64));
+            target.parent.mkdir();
+            target.write_bytes(source.read_bytes());
+        }
+    }
+    let mut after = users_io.fetch_all();
+    let mut pool_raw = _read_json(__truediv((data_dir as f64), ("economy_pool.json" as f64)));
+    todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
+}
 
-// UNIMPLEMENTED: function `_print_summary` has unannotated parameter(s): summary (tools/economy_reset.py:250:0)
+pub fn _print_summary(title: String, summary: &Value) {
+    println!("=== {} ===", title);
+    println!("ユーザー数: {}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
+    println!("総残高: {} AGO / 総 debt: {}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
+    if __get(&summary, "pool").is_some() {
+        println!("採掘プール: {} AGO / 国庫: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), __str_of(&__get(&summary, "treasury")));
+    }
+}
 
 pub fn __py_main(
     argv: Option<Vec<String>>,
@@ -4175,17 +4592,22 @@ pub fn __py_main(
     };
     if args.clone().get_opt_path("restore").is_some() {
         let mut summary = restore_backup(io, data, args.clone().get_opt_path("restore"));
-        _print_summary("復元後の状態".to_string(), summary);
+        _print_summary("復元後の状態".to_string(), &summary);
         return 0;
     }
     let mut current = describe_current(io, data);
-    _print_summary("現在の状態".to_string(), current);
+    _print_summary("現在の状態".to_string(), &current);
     if !(args.clone().get_bool("apply")) {
         println!();
         println!("dry-run: 書き込みは行いません。--apply で全 {} 人を balance={} / debt=0 にし、プールを {}（国庫0）にします。", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), __xlate_pyformat_i64(RESET_BALANCE, ","), __xlate_pyformat_i64(RESET_POOL, ","));
         return 0;
     }
-    if current["already_reset"] {
+    if __truthy(
+        &(current)
+            .get("already_reset")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "already_reset")))
+            .clone(),
+    ) {
         println!(
             "{}",
             "既にリセット後の状態です（冪等ガード）。何も書きませんでした。"
@@ -4202,10 +4624,27 @@ pub fn __py_main(
         );
     let mut result = apply_reset(io, data, backup_dir, date.today().isoformat());
     println!();
-    println!("バックアップ: {}", result["backup_dir"]);
-    _print_summary("リセット後の状態".to_string(), result);
-    let mut expected = result["users"] * RESET_BALANCE;
-    if result["total_balance"] != expected {
+    println!(
+        "バックアップ: {}",
+        __str_of(
+            &(result)
+                .get("backup_dir")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "backup_dir")))
+                .clone()
+        )
+    );
+    _print_summary("リセット後の状態".to_string(), &result);
+    let mut expected = (result)
+        .get("users")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+        .clone()
+        * RESET_BALANCE;
+    if (result)
+        .get("total_balance")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_balance")))
+        .clone()
+        != expected
+    {
         println!("警告: 総残高 {} が期待値 {} と一致しません", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
         return 1;
     }

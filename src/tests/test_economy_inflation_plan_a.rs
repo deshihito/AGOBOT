@@ -19,12 +19,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -1750,6 +1744,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3359,8 +3412,8 @@ impl DoubleMultiplierTest {
     }
     pub fn test_step_is_1_6_and_cashout_amount(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::game::gambling::gambling::DOUBLE_MULTIPLIER_STEP),
-            __XlatePyVal::Float(1.6),
+            __XlatePyVal::Float((crate::core::game::gambling::gambling::DOUBLE_MULTIPLIER_STEP)),
+            __XlatePyVal::Float((1.6)),
             self.__base.long_message,
             None,
         );
@@ -3530,20 +3583,20 @@ impl BankrollPayoutTest {
         __xlate_block_on(cog.execute_double_go(1));
         let mut status = _double_status_text(cog, 1);
         __xlate_assert_in(
-            __XlatePyVal::Str("1,000 AGO".to_string()),
-            __XlatePyVal::Str(status.to_string()),
+            __XlatePyVal::Str(("1,000 AGO").to_string()),
+            __XlatePyVal::Str((status).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("1,600 AGO".to_string()),
-            __XlatePyVal::Str(status.to_string()),
+            __XlatePyVal::Str(("1,600 AGO").to_string()),
+            __XlatePyVal::Str((status).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("減額".to_string()),
-            __XlatePyVal::Str(status.to_string()),
+            __XlatePyVal::Str(("減額").to_string()),
+            __XlatePyVal::Str((status).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3740,7 +3793,21 @@ impl ConservationTest {
         let mut economy = _economy(tmp, 300000, 100000);
         let mut miss = vec![1, 2, 3, 4, 5, 8, 9];
         let mut pair = vec![1, 1, 2, 3, 4, 5, 9];
-        let mut rng = _ScriptedRandom::new((), vec![miss, pair] * 5, (), ());
+        let mut rng = _ScriptedRandom::new(
+            (),
+            {
+                let __seq = (vec![miss, pair]);
+                let __n = (5).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            (),
+            (),
+        );
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, rng, ());
         let mut total0 = _total(wallet, economy);
         __xlate_block_on(cog.execute_slot_start(1, 10));
@@ -3807,12 +3874,28 @@ pub struct _FakeUsersIO {
 impl _FakeUsersIO {
     pub fn new(rows: Value) -> Self {
         let mut __this = Self { rows: None };
-        __this.rows = Some(serde_json::json!(rows
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null))
-            .collect::<Vec<_>>()));
+        __this.rows = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rows);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null))
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     // UNIMPLEMENTED: return type of `fetch_all` cannot be determined uniquely from its return statements (tests/test_economy_inflation_plan_a.py:423:4)
@@ -3821,7 +3904,168 @@ impl _FakeUsersIO {
     }
 }
 
-// UNIMPLEMENTED: return type of `_reset_fixture` cannot be determined uniquely from its return statements (tests/test_economy_inflation_plan_a.py:435:0)
+pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
+    let mut data_dir = std::path::PathBuf::from(tmp).join("data");
+    std::fs::create_dir(&data_dir).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
+    std::fs::write(
+        &data_dir.join("economy_pool.json"),
+        &serde_json::to_string(&serde_json::Value::Object(
+            vec![
+                (("pool").to_string(), serde_json::to_value(&(999)).unwrap()),
+                (
+                    ("treasury").to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                ),
+                (
+                    ("total_recycled").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("total_paid").to_string(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+                (
+                    ("total_released").to_string(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ),
+                (
+                    ("total_boosted").to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+                (
+                    ("lottery_boost_pending").to_string(),
+                    serde_json::to_value(&(4)).unwrap(),
+                ),
+                (
+                    ("last_release_date").to_string(),
+                    serde_json::to_value(&("2026-11-01")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
+        .unwrap(),
+    )
+    .unwrap();
+    std::fs::write(
+        &data_dir.join("gambling.json"),
+        &serde_json::to_string(&serde_json::Value::Object(
+            vec![
+                (
+                    ("users").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("kakuhen").to_string(),
+                                    serde_json::to_value(&(2)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("sessions").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("kind").to_string(),
+                                    serde_json::to_value(&("slot")).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("duels").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("bet").to_string(), serde_json::to_value(&(500)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
+        .unwrap(),
+    )
+    .unwrap();
+    let mut io = _FakeUsersIO::new(
+        serde_json::to_value(
+            &(vec![
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("1")).unwrap(),
+                        ),
+                        (
+                            ("balance").to_string(),
+                            serde_json::to_value(&(123456)).unwrap(),
+                        ),
+                        (("debt").to_string(), serde_json::to_value(&(700)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("2")).unwrap(),
+                        ),
+                        (("balance").to_string(), serde_json::to_value(&(0)).unwrap()),
+                        (("debt").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("3")).unwrap(),
+                        ),
+                        (("balance").to_string(), serde_json::to_value(&(5)).unwrap()),
+                        (("debt").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            ]),
+        )
+        .unwrap(),
+    );
+    (io, data_dir)
+}
 
 pub struct EconomyResetTest {
     pub __base: __XlateTestCase,
@@ -3871,27 +4115,41 @@ impl EconomyResetTest {
         let tmp = __td_17.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
-        let mut before_pool =
-            __truediv((data_dir as f64), ("economy_pool.json" as f64)).read_bytes();
-        let mut before_gambling =
-            __truediv((data_dir as f64), ("gambling.json" as f64)).read_bytes();
+        let mut before_pool = std::fs::read(&data_dir.join("economy_pool.json")).unwrap();
+        let mut before_gambling = std::fs::read(&data_dir.join("gambling.json")).unwrap();
         let mut rc = economy_reset.main(vec![]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_false(
-            __XlatePyVal::Bool(backup_dir.exists()),
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes(
+                (std::fs::read(&data_dir.join("economy_pool.json")).unwrap()).clone(),
+            ),
+            __XlatePyVal::Bytes((before_pool).clone()),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((std::fs::read(&data_dir.join("gambling.json")).unwrap()).clone()),
+            __XlatePyVal::Bytes((before_gambling).clone()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((backup_dir.exists())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((io.rows[0 as usize])
+                    .get("balance")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balance")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((123456) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_17.exit();
     }
@@ -3900,30 +4158,52 @@ impl EconomyResetTest {
         let tmp = __td_18.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
-        let mut result = economy_reset.apply_reset(io, data_dir, backup_dir);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut result = crate::tools::economy_reset::apply_reset(
+            io,
+            &data_dir,
+            &backup_dir,
+            "2026-11-14".to_string(),
         );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(io.rows.into_iter().all(|r| {
-                *r["balance"] == crate::tools::economy_reset::RESET_BALANCE && *r["debt"] == 0
-            })),
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("already_reset")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "already_reset")))
+                    .clone()),
+            ),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (io.rows.into_iter().all(|r| {
+                    *r["balance"] == crate::tools::economy_reset::RESET_BALANCE && *r["debt"] == 0
+                })),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("total_balance")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_balance")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((3 * crate::tools::economy_reset::RESET_BALANCE) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut pool = serde_json::from_str::<serde_json::Value>(
-            &__truediv((data_dir as f64), ("economy_pool.json" as f64)).read_text(),
+            &std::fs::read_to_string(&data_dir.join("economy_pool.json")).unwrap(),
         )
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &pool
+                &((pool)
                     .get("pool")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((crate::tools::economy_reset::RESET_POOL) as i128),
             self.__base.long_message,
@@ -3931,10 +4211,10 @@ impl EconomyResetTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &pool
+                &((pool)
                     .get("treasury")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "treasury")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -3942,10 +4222,10 @@ impl EconomyResetTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &pool
+                &((pool)
                     .get("total_recycled")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_recycled")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -3953,27 +4233,27 @@ impl EconomyResetTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &pool
+                &((pool)
                     .get("last_release_date")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "last_release_date"))
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("2026-11-14".to_string()),
+            __XlatePyVal::Str(("2026-11-14").to_string()),
             self.__base.long_message,
             None,
         );
         let mut gambling = serde_json::from_str::<serde_json::Value>(
-            &__truediv((data_dir as f64), ("gambling.json" as f64)).read_text(),
+            &std::fs::read_to_string(&data_dir.join("gambling.json")).unwrap(),
         )
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &gambling
+                &((gambling)
                     .get("sessions")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sessions")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![]),
             self.__base.long_message,
@@ -3981,10 +4261,10 @@ impl EconomyResetTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &gambling
+                &((gambling)
                     .get("duels")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duels")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![]),
             self.__base.long_message,
@@ -3992,15 +4272,15 @@ impl EconomyResetTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &gambling
+                &((gambling)
                     .get("users")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![(
-                __XlatePyVal::Str("1".to_string()),
+                __XlatePyVal::Str(("1").to_string()),
                 __XlatePyVal::Dict(vec![(
-                    __XlatePyVal::Str("kakuhen".to_string()),
+                    __XlatePyVal::Str(("kakuhen").to_string()),
                     __XlatePyVal::Int((2) as i128),
                 )]),
             )]),
@@ -4013,15 +4293,15 @@ impl EconomyResetTest {
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &backed_users
-                    .get(0 as usize)
+                &(((backed_users)
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone()
-                    .get("balance")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balance")))
-                    .clone(),
+                    .clone())
+                .get("balance")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balance")))
+                .clone()),
             ),
             __XlatePyVal::Int((123456) as i128),
             self.__base.long_message,
@@ -4033,10 +4313,10 @@ impl EconomyResetTest {
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &backed_pool
+                &((backed_pool)
                     .get("pool")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((999) as i128),
             self.__base.long_message,
@@ -4048,20 +4328,38 @@ impl EconomyResetTest {
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_19.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
-        economy_reset.apply_reset(io, data_dir, std::path::PathBuf::from(tmp).join("b1"));
-        let mut second =
-            economy_reset.apply_reset(io, data_dir, std::path::PathBuf::from(tmp).join("b2"));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        crate::tools::economy_reset::apply_reset(
+            io,
+            &data_dir,
+            &std::path::PathBuf::from(tmp).join("b1"),
+            "2026-11-14".to_string(),
+        );
+        let mut second = crate::tools::economy_reset::apply_reset(
+            io,
+            &data_dir,
+            &std::path::PathBuf::from(tmp).join("b2"),
+            "2026-11-14".to_string(),
+        );
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((second)
+                    .get("already_reset")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "already_reset")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_false(
-            __XlatePyVal::Bool(std::path::PathBuf::from(tmp).join("b2").exists()),
+            __XlatePyVal::Bool((std::path::PathBuf::from(tmp).join("b2").exists())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                io.rows
+                (io.rows
                     .into_iter()
-                    .all(|r| *r["balance"] == crate::tools::economy_reset::RESET_BALANCE),
+                    .all(|r| *r["balance"] == crate::tools::economy_reset::RESET_BALANCE)),
             ),
             self.__base.long_message,
             None,
@@ -4073,33 +4371,62 @@ impl EconomyResetTest {
         let tmp = __td_20.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
-        economy_reset.apply_reset(io, data_dir, backup_dir);
-        let mut summary = economy_reset.restore_backup(io, data_dir, backup_dir);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::tools::economy_reset::apply_reset(
+            io,
+            &data_dir,
+            &backup_dir,
+            "2026-11-14".to_string(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut summary = crate::tools::economy_reset::restore_backup(io, &data_dir, &backup_dir);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((summary)
+                    .get("total_balance")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_balance")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((123456 + 0 + 5) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((summary)
+                    .get("pool")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((999) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((io.rows[0 as usize])
+                    .get("debt")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "debt")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut gambling = serde_json::from_str::<serde_json::Value>(
-            &__truediv((data_dir as f64), ("gambling.json" as f64)).read_text(),
+            &std::fs::read_to_string(&data_dir.join("gambling.json")).unwrap(),
         )
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &gambling
+                &((gambling)
                     .get("sessions")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sessions")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![(
-                __XlatePyVal::Str("1".to_string()),
+                __XlatePyVal::Str(("1").to_string()),
                 __XlatePyVal::Dict(vec![(
-                    __XlatePyVal::Str("kind".to_string()),
-                    __XlatePyVal::Str("slot".to_string()),
+                    __XlatePyVal::Str(("kind").to_string()),
+                    __XlatePyVal::Str(("slot").to_string()),
                 )]),
             )]),
             self.__base.long_message,

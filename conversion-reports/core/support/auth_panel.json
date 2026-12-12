@@ -130,7 +130,7 @@
    "src": "core/support/auth_panel.py:836:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `finish_auth_form` has unannotated parameter(s): interaction, answers"
+   "reason": "function `finish_auth_form` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

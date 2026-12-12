@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 107,
- "full": 83,
+ "full": 86,
  "partial": 2,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `bytearray` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/transcription/speech_vad.py:22:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "core/vc/transcription/speech_vad.py:25:18",
@@ -109,22 +103,10 @@
    "reason": "method `tobytes` has no rule"
   },
   {
-   "src": "core/vc/transcription/speech_vad.py:32:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extend` has no rule"
-  },
-  {
    "src": "core/vc/transcription/speech_vad.py:36:20",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/transcription/speech_vad.py:36:26",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/transcription/speech_vad.py:37:12",

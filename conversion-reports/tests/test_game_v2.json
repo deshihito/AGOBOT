@@ -2,8 +2,8 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 245,
- "full": 215,
+ "total": 247,
+ "full": 218,
  "partial": 10,
  "unsupported": [
   {
@@ -119,12 +119,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_v2.py:76:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

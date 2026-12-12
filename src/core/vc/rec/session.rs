@@ -618,7 +618,53 @@ impl SessionMixin {
     // UNIMPLEMENTED: return type of `stop_command` cannot be determined uniquely from its return statements (core/vc/rec/session.py:156:4)
     fn __classvar_STOP_REASONS() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| serde_json::json!({ "stop": "💾 録音を停止しました", "time_limit": format!("{} 録音が上限の {} 分に達したため自動で停止しました", CLOCK, __floordiv(RECORD_LIMIT_SECONDS, 60)), "takeover": "💾 別の機能に切り替わったため録音を停止しました", "leave": "💾 VC退出のため録音を停止しました", "idle": "💾 ボイスチャンネルに誰もいなくなったため録音を停止しました", "disconnected": "💾 ボイスチャンネルから切断されたため録音を停止しました" })).clone()
+        DATA.get_or_init(|| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("stop").to_string(),
+                        serde_json::to_value(&("💾 録音を停止しました")).unwrap(),
+                    ),
+                    (
+                        ("time_limit").to_string(),
+                        serde_json::to_value(
+                            &(format!(
+                                "{} 録音が上限の {} 分に達したため自動で停止しました",
+                                CLOCK,
+                                __floordiv(RECORD_LIMIT_SECONDS, 60)
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("takeover").to_string(),
+                        serde_json::to_value(&("💾 別の機能に切り替わったため録音を停止しました"))
+                            .unwrap(),
+                    ),
+                    (
+                        ("leave").to_string(),
+                        serde_json::to_value(&("💾 VC退出のため録音を停止しました")).unwrap(),
+                    ),
+                    (
+                        ("idle").to_string(),
+                        serde_json::to_value(
+                            &("💾 ボイスチャンネルに誰もいなくなったため録音を停止しました"),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("disconnected").to_string(),
+                        serde_json::to_value(
+                            &("💾 ボイスチャンネルから切断されたため録音を停止しました"),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .clone()
     }
     pub async fn status_command(&self, r: Responder) {
         let mut session = self.sessions.get(r.guild.id);

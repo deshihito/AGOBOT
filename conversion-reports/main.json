@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 118,
- "full": 95,
+ "full": 97,
  "partial": 7,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `traceback` has no Rust mapping"
-  },
-  {
-   "src": "main.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `keep_alive` has unresolved symbol(s): configure_coder"
   },
   {
    "src": "main.py:48:0",
@@ -83,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `addHandler` has no rule"
-  },
-  {
-   "src": "main.py:270:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `configure_coder` (no rule; not defined in this module)"
   },
   {
    "src": "main.py:274:8",

@@ -1230,6 +1230,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2492,7 +2551,7 @@ impl FakeKV {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }
             .clone()),
@@ -2500,7 +2559,7 @@ impl FakeKV {
         __this
     }
     pub fn load_local(&mut self) -> Value {
-        serde_json::json!({})
+        serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub async fn load_all(&mut self) -> Option<Value> {
         self.remote.clone()
@@ -2642,53 +2701,278 @@ impl LostUpdateTest {
         todo!("UNIMPLEMENTED: method `make_store` has unannotated parameter `remote`")
     }
     pub async fn test_dashboard_save_survives_stale_update_other_section(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::json!({ "123": serde_json::json!({ "assist_welcome": HashMap::from([("enabled".to_string(), false)]) }) }));
+        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
+            vec![(
+                ("123").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("assist_welcome").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("enabled").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:61:8)
-        (store.update(123, "assist_timed")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        (store.update(
+            123,
+            "assist_timed".to_string(),
+            false,
+            HashMap::from([("last_sent".to_string(), "2026-11-10T07:00:00")]),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(kv.remote["123"])),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("assist_welcome").to_string()),
+                    __XlatePyVal::Dict(vec![(
+                        __XlatePyVal::Str(("enabled").to_string()),
+                        __XlatePyVal::Bool((true)),
+                    )]),
+                ),
+                (
+                    __XlatePyVal::Str(("assist_timed").to_string()),
+                    __XlatePyVal::Dict(vec![(
+                        __XlatePyVal::Str(("last_sent").to_string()),
+                        __XlatePyVal::Str(("2026-11-10T07:00:00").to_string()),
+                    )]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((store.get(123, "assist_welcome".to_string()))
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_dashboard_save_survives_stale_update_same_section(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::json!({ "123": serde_json::json!({ "assist_timed": HashMap::from([("channel_id".to_string(), 111)]) }) }));
+        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
+            vec![(
+                ("123").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("assist_timed").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("channel_id").to_string(),
+                                serde_json::to_value(&(111)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:75:8)
-        (store.update(123, "assist_timed")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        (store.update(
+            123,
+            "assist_timed".to_string(),
+            false,
+            HashMap::from([("last_sent".to_string(), "2026-11-10T07:00:00")]),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(kv.remote["123"])),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("assist_timed").to_string()),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("channel_id").to_string()),
+                        __XlatePyVal::Int((222) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("last_sent").to_string()),
+                        __XlatePyVal::Str(("2026-11-10T07:00:00").to_string()),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_saved_value_intact_after_ttl_expiry(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::json!({ "123": serde_json::json!({ "assist_welcome": HashMap::from([("enabled".to_string(), false)]) }) }));
+        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
+            vec![(
+                ("123").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("assist_welcome").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("enabled").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:85:8)
-        (store.update(123, "assist_timed")).await;
+        (store.update(
+            123,
+            "assist_timed".to_string(),
+            false,
+            HashMap::from([("last_sent".to_string(), "2026-11-10T07:00:00")]),
+        ))
+        .await;
         store.reload_interval = 0;
         (store.ensure_loaded()).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((store.get(123, "assist_welcome".to_string()))
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(store.get(123, "assist_timed".to_string()))),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("last_sent").to_string()),
+                __XlatePyVal::Str(("2026-11-10T07:00:00").to_string()),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_update_delete_keeps_external_sections(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::json!({ "123": serde_json::json!({ "a": HashMap::from([("x".to_string(), 1)]) }) }));
+        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
+            vec![(
+                ("123").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("a").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                .into_iter()
+                                .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:97:8)
-        (store.update(123, "a")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        (store.update(
+            123,
+            "a".to_string(),
+            false,
+            HashMap::from([("x".to_string(), ())]),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(kv.remote["123"])),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("b").to_string()),
+                __XlatePyVal::Dict(vec![(
+                    __XlatePyVal::Str(("y").to_string()),
+                    __XlatePyVal::Int((2) as i128),
+                )]),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_plain_update_still_roundtrips(&mut self) {
         let (mut store, mut kv) = self.make_store(());
-        (store.update(456, "assist_invites")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        (store.update(
+            456,
+            "assist_invites".to_string(),
+            false,
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(999)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(kv.remote["456"])),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("assist_invites").to_string()),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("enabled").to_string()),
+                        __XlatePyVal::Bool((true)),
+                    ),
+                    (
+                        __XlatePyVal::Str(("channel_id").to_string()),
+                        __XlatePyVal::Int((999) as i128),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(store.get(456, "assist_invites".to_string()))),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Int((999) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2818,9 +3102,35 @@ impl LoadOneTest {
     }
     pub async fn test_returns_remote_value_and_none_for_missing(&mut self) {
         let mut db = FakeKVSupabase::new(
-            vec![
-                serde_json::json!({ "namespace": "guild_settings", "key": "1", "value": serde_json::json!({ "a": HashMap::from([("x".to_string(), 1)]) }) }),
-            ],
+            vec![(serde_json::Value::Object(
+                vec![
+                    (
+                        ("namespace").to_string(),
+                        serde_json::to_value(&("guild_settings")).unwrap(),
+                    ),
+                    (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
+                    (
+                        ("value").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("a").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                        .into_iter()
+                                        .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone()],
             (),
         );
         let mut store = self.store(db, "guild_settings".to_string());
@@ -2833,16 +3143,54 @@ impl LoadOneTest {
     }
     pub async fn test_unsent_local_value_wins_over_remote(&mut self) {
         let mut db = FakeKVSupabase::new(
-            vec![
-                serde_json::json!({ "namespace": "guild_settings", "key": "1", "value": serde_json::json!({ "a": HashMap::from([("x".to_string(), 1)]) }) }),
-            ],
+            vec![(serde_json::Value::Object(
+                vec![
+                    (
+                        ("namespace").to_string(),
+                        serde_json::to_value(&("guild_settings")).unwrap(),
+                    ),
+                    (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
+                    (
+                        ("value").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("a").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                        .into_iter()
+                                        .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone()],
             (),
         );
         let mut store = self.store(db, "guild_settings".to_string());
         db.block_next_write();
         (store.set(
             "1",
-            serde_json::json!({ "a": HashMap::from([("x".to_string(), 2)]) }),
+            serde_json::Value::Object(
+                vec![(
+                    ("a").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(("x").to_string(), serde_json::to_value(&(2)).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         todo!(
@@ -2856,9 +3204,35 @@ impl LoadOneTest {
     }
     pub async fn test_external_write_is_seen(&mut self) {
         let mut db = FakeKVSupabase::new(
-            vec![
-                serde_json::json!({ "namespace": "guild_settings", "key": "1", "value": serde_json::json!({ "a": HashMap::from([("x".to_string(), 1)]) }) }),
-            ],
+            vec![(serde_json::Value::Object(
+                vec![
+                    (
+                        ("namespace").to_string(),
+                        serde_json::to_value(&("guild_settings")).unwrap(),
+                    ),
+                    (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
+                    (
+                        ("value").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("a").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                        .into_iter()
+                                        .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone()],
             (),
         );
         let mut store = self.store(db, "guild_settings".to_string());
@@ -2866,7 +3240,34 @@ impl LoadOneTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:150:8)
-        db.rows.push(serde_json::json!({ "namespace": "guild_settings", "key": "1", "value": serde_json::json!({ "a": HashMap::from([("x".to_string(), 9)]) }) }));
+        db.rows.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("namespace").to_string(),
+                    serde_json::to_value(&("guild_settings")).unwrap(),
+                ),
+                (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
+                (
+                    ("value").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("a").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("x").to_string(), serde_json::to_value(&(9)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

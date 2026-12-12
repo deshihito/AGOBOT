@@ -749,6 +749,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2031,21 +2090,29 @@ impl NiconicoUrlKindTest {
         __errs
     }
     pub fn test_watch_urls(&mut self) {
-        for url in (
-            "https://www.nicovideo.jp/watch/sm9",
-            "https://www.nicovideo.jp/watch/sm12345678",
-            "https://www.nicovideo.jp/watch/so1234567",
-            "https://www.nicovideo.jp/watch/1234567",
-            "http://www.nicovideo.jp/watch/nm12345",
-        )
+        for url in {
+            let __t = ((
+                "https://www.nicovideo.jp/watch/sm9",
+                "https://www.nicovideo.jp/watch/sm12345678",
+                "https://www.nicovideo.jp/watch/so1234567",
+                "https://www.nicovideo.jp/watch/1234567",
+                "http://www.nicovideo.jp/watch/nm12345",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-        {
+        } {
             __xlate_assert_eq(
-                match &niconico_url_kind(url) {
-                    Some(__pyv_1) => __XlatePyVal::Str(__pyv_1.to_string()),
+                match &(niconico_url_kind(url)) {
+                    Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                     None => __XlatePyVal::Null,
                 },
-                __XlatePyVal::Str("track".to_string()),
+                __XlatePyVal::Str(("track").to_string()),
                 self.__base.long_message,
                 Some(format!("{}", url)),
             );
@@ -2053,39 +2120,49 @@ impl NiconicoUrlKindTest {
     }
     pub fn test_short_urls(&mut self) {
         __xlate_assert_eq(
-            match &niconico_url_kind("https://nico.ms/sm9".to_string()) {
-                Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+            match &(niconico_url_kind("https://nico.ms/sm9".to_string())) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("track".to_string()),
+            __XlatePyVal::Str(("track").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &niconico_url_kind("https://nico.ms/sm12345678?ref=top".to_string()) {
-                Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
+            match &(niconico_url_kind("https://nico.ms/sm12345678?ref=top".to_string())) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("track".to_string()),
+            __XlatePyVal::Str(("track").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_non_niconico(&mut self) {
-        for url in (
-            "https://www.youtube.com/watch?v=abc",
-            "https://soundcloud.com/user/track",
-            "https://www.nicovideo.jp/my",
-            "https://www.nicovideo.jp/watch/",
-            "sm9",
-            "",
-            "キーワード検索",
-        )
+        for url in {
+            let __t = ((
+                "https://www.youtube.com/watch?v=abc",
+                "https://soundcloud.com/user/track",
+                "https://www.nicovideo.jp/my",
+                "https://www.nicovideo.jp/watch/",
+                "sm9",
+                "",
+                "キーワード検索",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+            ]
             .into_iter()
-        {
+        } {
             {
-                let __v = match &niconico_url_kind(url) {
-                    Some(__pyv_7) => __XlatePyVal::Str(__pyv_7.to_string()),
+                let __v = match &(niconico_url_kind(url)) {
+                    Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                     None => __XlatePyVal::Null,
                 };
                 if !matches!(__v, __XlatePyVal::Null) {

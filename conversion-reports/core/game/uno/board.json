@@ -2,8 +2,8 @@
  "source": "core/game/uno/board.py",
  "from": "python",
  "to": "rust",
- "total": 337,
- "full": 310,
+ "total": 664,
+ "full": 614,
  "partial": 5,
  "unsupported": [
   {
@@ -67,10 +67,148 @@
    "reason": "function `draw_card` has unannotated parameter(s): img"
   },
   {
-   "src": "core/game/uno/board.py:235:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_board` has unannotated parameter(s): players"
+   "src": "core/game/uno/board.py:243:76",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/game/uno/board.py:243:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:244:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:247:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:247:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:253:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:253:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:261:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:261:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:274:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:274:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:276:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:276:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:287:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:292:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:293:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:293:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:293:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:297:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:299:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:305:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:305:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:307:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:307:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   },
   {
    "src": "core/game/uno/board.py:311:0",
@@ -82,7 +220,7 @@
    "src": "core/game/uno/board.py:327:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_players` has unannotated parameter(s): d, img, players"
+   "reason": "function `_draw_players` has unannotated parameter(s): d, img"
   },
   {
    "src": "core/game/uno/board.py:383:54",

@@ -4,6 +4,20 @@
 //! 越しなので、将来 AI 生成に差し替え可能）。進行と採点は
 //! core/game/quiz/quiz_game.py。優勝者は party_ranking に記録される。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -155,7 +169,37 @@ pub const RECRUIT_SECONDS: i64 = 60;
 
 pub const MAX_PLAYERS: i64 = 99;
 
-// UNIMPLEMENTED: function `standings_text` has unannotated parameter(s): names (core/game/quiz/cog.py:33:0)
+pub fn standings_text(session: QuizSession, names: Option<Value>, limit: i64) -> String {
+    let mut rows = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+    if !(rows) {
+        return "参加者がいませんでした。".to_string();
+    }
+    let mut medals = HashMap::from([(1, "🥇"), (2, "🥈"), (3, "🥉")]);
+    let mut lines: Vec<String> = Vec::new();
+    for (i, (uid, score, correct, answered)) in rows
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
+    {
+        lines.push(format!(
+            "{} {} — {}点（正解 {}/{}）",
+            medals.get(&i).cloned().unwrap_or(format!("{}.", i)),
+            {
+                let __v = (names).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            }
+            .get(uid, format!("プレイヤー{}", uid)),
+            score,
+            correct,
+            answered
+        ));
+    }
+    lines.join("\n")
+}
 
 // UNIMPLEMENTED: class AnswerPanel: inheritance from GamePanelView is not supported in v1 (core/game/quiz/cog.py:44:0)
 

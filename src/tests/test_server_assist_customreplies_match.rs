@@ -1,11 +1,17 @@
 //! Tests for custom reply contains-matching and reaction actions.
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1278,6 +1284,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2585,25 +2650,93 @@ impl MatchReplyTest {
     }
     pub fn test_contains_matches_substring(&mut self) {
         let mut replies = vec![reply("おはよう", "contains", (), ())];
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "みんなおはよう！".to_string(),
+                )) {
+                    Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                    None => __XlatePyVal::Null,
+                };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "こんばんは".to_string(),
+                )) {
+                    Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_exact_still_requires_full_match(&mut self) {
         let mut replies = vec![reply("おはよう", "exact", (), ())];
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "おはよう".to_string(),
+                )) {
+                    Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                    None => __XlatePyVal::Null,
+                };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "おはよう！".to_string(),
+                )) {
+                    Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_exact_wins_over_contains(&mut self) {
         let mut replies = vec![
             reply("おはよう", "contains", (), "c"),
             reply("おはよう", "exact", (), "e"),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "おはよう".to_string(),
+                )["id"]),
+            ),
+            __XlatePyVal::Str(("e").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_longest_contains_trigger_wins(&mut self) {
@@ -2611,19 +2744,57 @@ impl MatchReplyTest {
             reply("おは", "contains", (), "s"),
             reply("おはよう", "contains", (), "l"),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "おはようございます".to_string(),
+                )["id"]),
+            ),
+            __XlatePyVal::Str(("l").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_one_char_contains_trigger_never_matches(&mut self) {
         let mut replies = vec![reply("あ", "contains", (), ())];
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "あれ".to_string(),
+                )) {
+                    Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_contains_is_case_and_space_insensitive(&mut self) {
         let mut replies = vec![reply("Hello World", "contains", (), ())];
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::customreplies::match_reply(
+                    replies,
+                    "say hello   world please".to_string(),
+                )) {
+                    Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                    None => __XlatePyVal::Null,
+                };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -2668,43 +2839,119 @@ impl NormalizeMatchTest {
         __errs
     }
     pub fn test_defaults(&mut self) {
-        let mut normalized = customreplies._normalize(HashMap::from([
-            ("trigger".to_string(), "a"),
-            ("response".to_string(), "b"),
-        ]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut normalized =
+            crate::core::support::server_assist::features::customreplies::_normalize(
+                &serde_json::Value::Object(
+                    vec![
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("a")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("b")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(normalized["match"])),
+            __XlatePyVal::Str(("exact").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(&(normalized["reaction"]));
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_unknown_match_falls_back_to_exact(&mut self) {
-        let mut normalized = customreplies._normalize(HashMap::from([
-            ("trigger".to_string(), "a"),
-            ("response".to_string(), "b"),
-            ("match".to_string(), "regex"),
-        ]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut normalized =
+            crate::core::support::server_assist::features::customreplies::_normalize(
+                &serde_json::Value::Object(
+                    vec![
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("a")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("b")).unwrap(),
+                        ),
+                        (
+                            ("match").to_string(),
+                            serde_json::to_value(&("regex")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(normalized["match"])),
+            __XlatePyVal::Str(("exact").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_reaction_is_trimmed_and_capped(&mut self) {
-        let mut normalized = customreplies._normalize(HashMap::from([
-            ("trigger".to_string(), "a"),
-            ("response".to_string(), "b"),
-            ("reaction".to_string(), "  👋  "),
-        ]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        let mut long = customreplies._normalize(HashMap::from([
-            ("trigger".to_string(), "a"),
-            ("response".to_string(), "b"),
-            ("reaction".to_string(), "x" * 40),
-        ]));
+        let mut normalized =
+            crate::core::support::server_assist::features::customreplies::_normalize(
+                &serde_json::Value::Object(
+                    vec![
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("a")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("b")).unwrap(),
+                        ),
+                        (
+                            ("reaction").to_string(),
+                            serde_json::to_value(&("  👋  ")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((long["reaction"]).len() as i64) as i128),
+            __xlate_py_from_json(&(normalized["reaction"])),
+            __XlatePyVal::Str(("👋").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut long = crate::core::support::server_assist::features::customreplies::_normalize(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("trigger").to_string(),
+                        serde_json::to_value(&("a")).unwrap(),
+                    ),
+                    (
+                        ("response").to_string(),
+                        serde_json::to_value(&("b")).unwrap(),
+                    ),
+                    (
+                        ("reaction").to_string(),
+                        serde_json::to_value(&(("x").repeat((40).max(0) as usize))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((__len(&long["reaction"])) as i128),
             __XlatePyVal::Int((32) as i128),
             self.__base.long_message,
             None,
@@ -2740,8 +2987,14 @@ impl FakeAuthor {
         __this.name = "test".to_string();
         __this.roles = vec![];
         __this.guild_permissions = __XlateNamespace::new(vec![
-            ("administrator".to_string(), serde_json::json!(false)),
-            ("manage_guild".to_string(), serde_json::json!(false)),
+            (
+                "administrator".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                "manage_guild".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
         ]);
         __this
     }
@@ -2763,12 +3016,15 @@ impl FakeGuild {
             me: __XlateNamespace::new(vec![
                 (
                     "guild_permissions".to_string(),
-                    serde_json::json!(__XlateNamespace::new(vec![(
-                        "manage_roles".to_string(),
-                        serde_json::json!(true)
-                    )])),
+                    serde_json::to_value(
+                        &(__XlateNamespace::new(vec![(
+                            "manage_roles".to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        )])),
+                    )
+                    .unwrap(),
                 ),
-                ("top_role".to_string(), serde_json::json!(())),
+                ("top_role".to_string(), serde_json::to_value(&(())).unwrap()),
             ]),
         }
     }
@@ -2797,9 +3053,9 @@ impl FakeMessage {
         __this.content = Some(content);
         __this.author = Some(author);
         __this.guild = Some(guild);
-        __this.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        __this.reply = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.add_reaction = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        __this.reply = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.add_reaction = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }

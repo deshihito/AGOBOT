@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_miq.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 57,
+ "total": 75,
+ "full": 60,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_miq.py:11:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_miq.py:12:8",
    "node": "Call",

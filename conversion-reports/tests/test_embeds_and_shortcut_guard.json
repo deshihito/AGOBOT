@@ -2,9 +2,9 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 134,
- "partial": 13,
+ "total": 195,
+ "full": 153,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:4:0",
@@ -115,24 +115,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_embeds_and_shortcut_guard.py:45:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_embeds_and_shortcut_guard.py:52:19",
    "node": "MethodCall",
    "rule": null,
@@ -155,12 +137,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:58:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_shortcut_roots` has no rule"
   },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:61:12",
@@ -283,12 +259,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:77:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

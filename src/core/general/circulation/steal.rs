@@ -22,6 +22,12 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -877,7 +883,7 @@ pub fn steal_amount(target_balance: i64, rate_multiplier: f64, cap_multiplier: f
     }
     let mut amount =
         ((balance as f64) * STEAL_BALANCE_RATE * (0.0).max((rate_multiplier as f64)) as i64);
-    let mut cap = (STEAL_MAX_AMOUNT * (0.0).max((cap_multiplier as f64)) as i64);
+    let mut cap = ((STEAL_MAX_AMOUNT as f64) * (0.0).max((cap_multiplier as f64)) as i64);
     std::cmp::max(1, std::cmp::min(amount, cap))
 }
 
@@ -885,9 +891,101 @@ pub fn fine_amount(actor_balance: i64) -> i64 {
     std::cmp::min(FINE_AMOUNT, std::cmp::max(0, (actor_balance as i64)))
 }
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/circulation/steal.py:96:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("actors").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("targets").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/steal.py:100:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut actors = __get(&raw, "actors");
+    if (actors.is_object()) {
+        for (uid, entry) in actors.as_object().unwrap().iter() {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut last = __get(&entry, "last");
+            let mut day = __get(&entry, "day");
+            let mut count = __get(&entry, "count");
+            (state)
+                .get("actors")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actors")))
+                .clone()[format!("{}", uid)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("last").to_string(),
+                            serde_json::to_value(&(if (last.is_string()) { last } else { () }))
+                                .unwrap(),
+                        ),
+                        (
+                            ("day").to_string(),
+                            serde_json::to_value(&(if (day.is_string()) { day } else { () }))
+                                .unwrap(),
+                        ),
+                        (
+                            ("count").to_string(),
+                            serde_json::to_value(
+                                &(if (count.is_i64() || count.is_u64()) && count > 0 {
+                                    (count as i64)
+                                } else {
+                                    0
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+    }
+    let mut targets = __get(&raw, "targets");
+    if (targets.is_object()) {
+        for (uid, entry) in targets.as_object().unwrap().iter() {
+            if (entry.is_object()) && (__get(&entry, "last").is_string()) {
+                (state)
+                    .get("targets")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "targets")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("last").to_string(),
+                            ((entry)
+                                .get("last")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "last"))
+                                })
+                                .clone())
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();

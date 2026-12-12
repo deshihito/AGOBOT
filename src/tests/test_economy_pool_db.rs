@@ -1549,6 +1549,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2852,9 +2911,9 @@ impl _RpcCall {
         __this
     }
     pub fn execute(&mut self) -> _Response {
-        _Response::new(serde_json::json!(self
-            ._client
-            .apply_rpc(self._name, self._params)))
+        _Response::new(
+            serde_json::to_value(&(self._client.apply_rpc(self._name, self._params))).unwrap(),
+        )
     }
 }
 
@@ -2894,25 +2953,32 @@ impl _TableQuery {
         }
         let mut row = self._client.row;
         if self._values.is_none() {
-            return _Response::new(serde_json::json!(if row.is_some() {
-                vec![dict(row)]
-            } else {
-                vec![]
-            }));
+            return _Response::new(
+                serde_json::to_value(
+                    &(if row.is_some() {
+                        vec![dict(row)]
+                    } else {
+                        vec![]
+                    }),
+                )
+                .unwrap(),
+            );
         }
         if row.is_none() {
-            return _Response::new(serde_json::json!(vec![]));
+            return _Response::new(serde_json::to_value(&(vec![])).unwrap());
         }
         for (column, value) in self._filters {
             if column == "id" {
                 continue;
             }
             if row.get(column) != value {
-                return _Response::new(serde_json::json!(vec![]));
+                return _Response::new(serde_json::to_value(&(vec![])).unwrap());
             }
         }
         row.update(self._values);
-        _Response::new(serde_json::json!(vec![dict(row)]))
+        _Response::new(
+            serde_json::to_value(&(vec![serde_json::to_value(&(dict(row))).unwrap()])).unwrap(),
+        )
     }
 }
 
@@ -2930,10 +2996,31 @@ impl _FakeDbClient {
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_economy_pool_db.py:97:4)
     pub fn _ensure_row(&self) {
         if self.row.is_none() {
-            self.row = _STATE_KEYS
-                .into_iter()
-                .map(|key| (key, if key == "last_release_date" { () } else { 0 }))
-                .collect::<std::collections::HashMap<_, _>>();
+            self.row = serde_json::Value::Object(
+                {
+                    let __t = (_STATE_KEYS);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                        __t.6.clone(),
+                        __t.7.clone(),
+                        __t.8.clone(),
+                    ]
+                    .into_iter()
+                }
+                .map(|key| {
+                    (
+                        key.to_string(),
+                        serde_json::to_value(&(if key == "last_release_date" { () } else { 0 }))
+                            .unwrap(),
+                    )
+                })
+                .collect::<serde_json::Map<_, _>>(),
+            );
         }
     }
     // UNIMPLEMENTED: function `apply_rpc` has unannotated parameter(s): name, params (tests/test_economy_pool_db.py:105:4)
@@ -3009,9 +3096,47 @@ impl EconomyPoolDbTest {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.json_path = std::path::PathBuf::from(self._tmp.name()).join("economy_pool.json");
-        self.seed = serde_json::json!({ "pool": 1000, "treasury": 500, "total_recycled": 7, "total_paid": 0, "total_released": 0, "total_boosted": 0, "lottery_boost_pending": 0, "total_house_paid": 0, "last_release_date": () });
+        self.seed = serde_json::Value::Object(
+            vec![
+                (("pool").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                (
+                    ("treasury").to_string(),
+                    serde_json::to_value(&(500)).unwrap(),
+                ),
+                (
+                    ("total_recycled").to_string(),
+                    serde_json::to_value(&(7)).unwrap(),
+                ),
+                (
+                    ("total_paid").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("total_released").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("total_boosted").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("lottery_boost_pending").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("total_house_paid").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("last_release_date").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         std::fs::write(&self.json_path, &serde_json::to_string(&self.seed).unwrap()).unwrap();
-        self._env = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)")));
+        self._env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self._env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
@@ -3055,12 +3180,12 @@ impl EconomyPoolDbTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &serde_json::from_str::<serde_json::Value>(
+                &(serde_json::from_str::<serde_json::Value>(
                     &std::fs::read_to_string(&self.json_path).unwrap(),
                 )
-                .unwrap(),
+                .unwrap()),
             ),
-            __xlate_py_from_json(&self.seed),
+            __xlate_py_from_json(&(self.seed)),
             self.__base.long_message,
             None,
         );
@@ -3158,10 +3283,10 @@ impl EconomyPoolDbTest {
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &saved
+                &((saved)
                     .get("pool")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((700) as i128),
             self.__base.long_message,
@@ -3169,12 +3294,12 @@ impl EconomyPoolDbTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &saved
+                &((saved)
                     .get("total_house_paid")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((300) as i128),
             self.__base.long_message,

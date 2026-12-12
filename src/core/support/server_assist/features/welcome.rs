@@ -2,11 +2,24 @@
 
 use std::path::PathBuf;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
     }
-    a / b
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
@@ -117,6 +130,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2123,11 +2228,14 @@ pub use crate::core::paths::repo_root as _shared_repo_root;
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/welcome.py:11:0)
 
+pub use crate::core::support::server_assist::format_template;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): format_template, get_settings, update_settings (core/support/server_assist/features/welcome.py:13:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/welcome.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/welcome.py:15:0)
 
@@ -2148,6 +2256,208 @@ pub const DEFAULT_GOODBYE: &str = "**{name}** さんが退出しました。";
 
 pub const PLACEHOLDERS: &str = "{user} / {name} / {server} / {count} / {id}";
 
+pub fn __data_CARD_THEMES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("white").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("ホワイト")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((255, 255, 255))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((44, 52, 74))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((150, 156, 170))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((59, 91, 255))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((127, 178, 201))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((228, 232, 240))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("blue").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("ブルー")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((233, 240, 255))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((35, 48, 84))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((120, 134, 168))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((37, 99, 235))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((96, 165, 250))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((203, 219, 250))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("pink").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("ピンク")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((255, 241, 246))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((84, 40, 62))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((178, 130, 152))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((236, 72, 153))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((249, 168, 212))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((251, 207, 232))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("green").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("グリーン")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((238, 250, 242))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((36, 64, 48))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((128, 160, 140))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((22, 163, 74))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((134, 239, 172))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((204, 238, 216))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("dark").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("ダーク")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((32, 36, 48))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((238, 241, 248))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((150, 158, 176))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((129, 160, 255))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((96, 118, 178))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((62, 70, 90))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub const DEFAULT_CARD_THEME: &str = "white";
 
 pub const _CARD_SS: i64 = 2;
@@ -2162,27 +2472,19 @@ pub fn __data__FONT_CANDIDATES() -> &'static (String, String, String, String, St
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            format!(
-                "{}",
-                __truediv(
-                    (__truediv(
-                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
-                        ("fonts" as f64)
-                    ) as f64),
-                    ("MPLUSRounded1c-Regular.ttf" as f64)
-                )
-            ),
-            format!(
-                "{}",
-                __truediv(
-                    (__truediv(
-                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
-                        ("fonts" as f64)
-                    ) as f64),
-                    ("HachiMaruPop-Regular.ttf" as f64)
-                )
-            ),
-            format!("{}", __truediv((_REPO_ROOT as f64), ("font.ttf" as f64))),
+            _REPO_ROOT
+                .join("assets")
+                .join("fonts")
+                .join("MPLUSRounded1c-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
+            _REPO_ROOT
+                .join("assets")
+                .join("fonts")
+                .join("HachiMaruPop-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
+            _REPO_ROOT.join("font.ttf").to_string_lossy().into_owned(),
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc".to_string(),
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc".to_string(),
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf".to_string(),
@@ -2308,8 +2610,20 @@ pub fn _pick_card_font_path() -> Option<String> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/support/server_assist/features/welcome.py:107:4)
     let mut chosen: Option<String> = None;
     let mut fallback: Option<String> = None;
-    for path in __data__FONT_CANDIDATES().into_iter() {
-        if !(path) || !(std::path::PathBuf::from(path).is_file()) {
+    for path in {
+        let __t = (__data__FONT_CANDIDATES());
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+        ]
+        .into_iter()
+    } {
+        if !(!(path).is_empty()) || !(std::path::PathBuf::from(path).is_file()) {
             continue;
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/welcome.py:114:8)
@@ -2337,7 +2651,7 @@ pub fn _pick_card_font_path() -> Option<String> {
 // UNIMPLEMENTED: return type of `_card_font` cannot be determined uniquely from its return statements (core/support/server_assist/features/welcome.py:134:0)
 
 pub fn _card_safe_name(name: String) -> String {
-    let mut out = vec![];
+    let mut out: Vec<String> = Vec::new();
     for ch in format!("{}", {
         let __v = (name).clone();
         if !__v.is_empty() {
@@ -2380,7 +2694,17 @@ pub fn render_welcome_card(
     theme: String,
 ) -> Vec<u8> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/support/server_assist/features/welcome.py:171:4)
-    let mut palette = CARD_THEMES.get(theme) || CARD_THEMES[DEFAULT_CARD_THEME];
+    let mut palette = {
+        let __v = (__get(&__data_CARD_THEMES(), theme)).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            (__data_CARD_THEMES())
+                .get(DEFAULT_CARD_THEME)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", DEFAULT_CARD_THEME)))
+                .clone()
+        }
+    };
     let mut S = _CARD_SS;
     let (mut W, mut H) = (CARD_W * S, CARD_H * S);
     fn px(v: f64) -> i64 {
@@ -2528,13 +2852,197 @@ pub fn render_welcome_card(
     buf.getvalue()
 }
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/welcome.py:245:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut theme = __get(&raw, "welcome_image_theme");
+    serde_json::Value::Object(
+        vec![
+            (
+                ("welcome_enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "welcome_enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("goodbye_enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "goodbye_enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("welcome_channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "welcome_channel_id").is_i64()
+                        || __get(&raw, "welcome_channel_id").is_u64())
+                    {
+                        __get(&raw, "welcome_channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("goodbye_channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "goodbye_channel_id").is_i64()
+                        || __get(&raw, "goodbye_channel_id").is_u64())
+                    {
+                        __get(&raw, "goodbye_channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("welcome_message").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &format!("{}", {
+                            let __v = (__get(&raw, "welcome_message")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                DEFAULT_WELCOME
+                            }
+                        }),
+                        None,
+                        Some(MAX_MESSAGE as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("goodbye_message").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &format!("{}", {
+                            let __v = (__get(&raw, "goodbye_message")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                DEFAULT_GOODBYE
+                            }
+                        }),
+                        None,
+                        Some(MAX_MESSAGE as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("welcome_image_enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "welcome_image_enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("welcome_image_theme").to_string(),
+                serde_json::to_value(
+                    &(if __data_CARD_THEMES().get(&theme).is_some() {
+                        theme
+                    } else {
+                        DEFAULT_CARD_THEME
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_member_name` has unannotated parameter(s): member (core/support/server_assist/features/welcome.py:260:0)
+pub fn _member_name(member: &Value) -> String {
+    {
+        let __v = (member
+            .get("display_name")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            member
+                .get("name")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("メンバー")).unwrap())
+        }
+    }
+}
 
-// UNIMPLEMENTED: function `_avatar_url` has unannotated parameter(s): member (core/support/server_assist/features/welcome.py:264:0)
+pub fn _avatar_url(member: &Value) -> Option<String> {
+    let mut avatar = member
+        .get("display_avatar")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    Some({
+        let _ = &avatar;
+        ()
+    })
+}
 
-// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): member, guild (core/support/server_assist/features/welcome.py:269:0)
+pub fn build_embed(member: &Value, guild: &Value, template: String, kind: String) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        None,
+        Some(format_template(template, member, guild)),
+        None,
+        Some(16777215),
+        None,
+    );
+    let mut author = format!("{} さん", _member_name(member));
+    let mut icon = _avatar_url(member);
+    if (icon).is_some() {
+        embed.set_author(author, None, icon.clone());
+    } else {
+        embed.set_author(author, None, None);
+    }
+    let mut label = if kind.as_str() == "welcome" {
+        "参加"
+    } else {
+        "退出"
+    };
+    let mut count = guild
+        .get("member_count")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut footer = format!(
+        "{} • {}",
+        guild
+            .get("name")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("サーバー")).unwrap()),
+        label
+    );
+    if {
+        let _ = &count;
+        false
+    } && count >= 0
+    {
+        footer.push_str(&format!(" • {}人", count));
+    }
+    embed.set_footer(Some(footer), None);
+    embed.timestamp = discord.utils.utcnow();
+    embed
+}
 
 #[derive(Clone)]
 pub struct WelcomeMessageButton {
@@ -2807,15 +3315,196 @@ impl WelcomeImageThemeButton {
 
 // UNIMPLEMENTED: class WelcomeSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/welcome.py:382:0)
 
-// UNIMPLEMENTED: function `_welcome_image_file` has unannotated parameter(s): member, guild, settings_value (core/support/server_assist/features/welcome.py:428:0)
+// UNIMPLEMENTED: function _welcome_image_file: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/welcome.py:428:0)
 
-// UNIMPLEMENTED: function `_send` has unannotated parameter(s): guild, member, settings_value (core/support/server_assist/features/welcome.py:452:0)
+pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: &Value) -> bool {
+    if kind.as_str() == "welcome" {
+        let mut channel_id = __get(&settings_value, "welcome_channel_id");
+        let mut template = {
+            let __v = (__get(&settings_value, "welcome_message")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                DEFAULT_WELCOME
+            }
+        };
+    } else {
+        let mut channel_id = {
+            let __v = (__get(&settings_value, "goodbye_channel_id")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                __get(&settings_value, "welcome_channel_id")
+            }
+        };
+        let mut template = {
+            let __v = (__get(&settings_value, "goodbye_message")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                DEFAULT_GOODBYE
+            }
+        };
+    }
+    if !(channel_id) {
+        return false;
+    }
+    let mut channel = guild.get_channel(channel_id);
+    if channel.is_none() {
+        __data_logger().warning(&format!(
+            "参加・退出メッセージの送信先チャンネルが見つかりません: guild={} channel={} kind={}",
+            guild
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            channel_id,
+            kind
+        ));
+        return false;
+    }
+    let mut me = guild
+        .get("me")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if me.is_some() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_23: Option<bool> = None;
+            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<bool> {
+                    if !(channel.permissions_for(me).send_messages) {
+                        __data_logger().warning(&format!("参加・退出メッセージの送信権限がありません: guild={} channel={} kind={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), channel_id, kind));
+                        return Some(false);
+                    }
+                    None
+                },
+            ));
+            match __try_res_22 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_23 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_25 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
+                            );
+                            match __h_res_25 {
+                                Ok(__hr) => {
+                                    __try_ret_23 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_24 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_24 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_24 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_24 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_23 {
+                return __v;
+            }
+        }
+    }
+    let mut embed = build_embed(member, guild, template, kind);
+    let mut file = ();
+    if {
+        let __v = (kind.as_str() == "welcome").clone();
+        if __v {
+            __get(&settings_value, "welcome_image_enabled")
+        } else {
+            __v
+        }
+    } {
+        file = (_welcome_image_file(member, guild, settings_value)).await;
+        if file.is_some() {
+            embed.set_image("attachment://welcome.png".to_string());
+        }
+    }
+    let mut send_kwargs: Value = serde_json::Value::Object(
+        vec![
+            (
+                ("embed").to_string(),
+                serde_json::to_value(&(embed)).unwrap(),
+            ),
+            (
+                ("allowed_mentions").to_string(),
+                serde_json::to_value(&(discord.AllowedMentions())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if file.is_some() {
+        send_kwargs["file"] = serde_json::to_value(&(file)).unwrap();
+    }
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/welcome.py:493:4)
+    true
+}
 
-// UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): cog, member (core/support/server_assist/features/welcome.py:503:0)
+pub async fn on_member_join(cog: &Value, member: &Value) {
+    let mut guild = member
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none()
+        || member
+            .get("bot")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(false)).unwrap())
+    {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if __truthy(
+        &(current)
+            .get("welcome_enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "welcome_enabled")))
+            .clone(),
+    ) {
+        (_send(guild, member, "welcome".to_string(), &current)).await;
+    }
+}
 
-// UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): cog, member (core/support/server_assist/features/welcome.py:512:0)
+pub async fn on_member_remove(cog: &Value, member: &Value) {
+    let mut guild = member
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none()
+        || member
+            .get("bot")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(false)).unwrap())
+    {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if __truthy(
+        &(current)
+            .get("goodbye_enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "goodbye_enabled")))
+            .clone(),
+    ) {
+        (_send(guild, member, "goodbye".to_string(), &current)).await;
+    }
+}
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/welcome.py:521:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> WelcomeSettingsView {
+    WelcomeSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2827,7 +3516,6 @@ pub fn main() {
             10,
             "core.support.server_assist.features.welcome".to_string(),
         );
-        // UNIMPLEMENTED: annotated assignment `CARD_THEMES` has an unsupported type annotation (core/support/server_assist/features/welcome.py:36:0)
         let (mut CARD_W, mut CARD_H) = (1000, 360);
         let mut _REPO_ROOT = _repo_root();
         // UNIMPLEMENTED: annotated assignment `_CARD_FONT_PATH` has an unsupported type annotation (core/support/server_assist/features/welcome.py:95:0)

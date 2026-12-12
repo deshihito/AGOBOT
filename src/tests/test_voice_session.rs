@@ -256,6 +256,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -675,6 +738,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2080,11 +2202,27 @@ impl FakeVoiceChannel {
         __this.id = channel_id;
         __this.guild = guild;
         __this.name = format!("vc{}", __str_of(&channel_id));
-        __this.members = Some(serde_json::json!(members
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this.members = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (members);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.connect_calls = 0;
         __this
     }
@@ -2115,7 +2253,7 @@ impl FakeGuild {
         __this.id = guild_id;
         __this.name = format!("guild{}", guild_id);
         __this.voice_client = None;
-        __this.channels = serde_json::json!({});
+        __this.channels = serde_json::Value::Object(vec![].into_iter().collect());
         __this.filesize_limit = 8 * 1024 * 1024;
         __this
     }
@@ -2345,7 +2483,7 @@ impl ManagerTest {
     }
     pub async fn asyncSetUp(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:209:8)
-        self.w = Some(serde_json::json!(make_world(10)));
+        self.w = Some(serde_json::to_value(&(make_world(10))).unwrap());
     }
     pub async fn test_registers_single_listener(&mut self) {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -2370,26 +2508,26 @@ impl ManagerTest {
         );
         let mut message = format!("{}", caught.exception);
         __xlate_assert_in(
-            __XlatePyVal::Str("録音".to_string()),
-            __XlatePyVal::Str(message.to_string()),
+            __XlatePyVal::Str(("録音").to_string()),
+            __XlatePyVal::Str((message).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("alice".to_string()),
-            __XlatePyVal::Str(message.to_string()),
+            __XlatePyVal::Str(("alice").to_string()),
+            __XlatePyVal::Str((message).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("/vc のパネルから録音停止".to_string()),
-            __XlatePyVal::Str(message.to_string()),
+            __XlatePyVal::Str(("/vc のパネルから録音停止").to_string()),
+            __XlatePyVal::Str((message).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("/vc` のパネルから退出".to_string()),
-            __XlatePyVal::Str(message.to_string()),
+            __XlatePyVal::Str(("/vc` のパネルから退出").to_string()),
+            __XlatePyVal::Str((message).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2399,10 +2537,9 @@ impl ManagerTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_2| __xlate_py_from_json(__pyv_2))
+                    .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2435,13 +2572,12 @@ impl ManagerTest {
         let mut new = (self.manager.acquire(w.guild, w.voice, "music", w.alice)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_5| __xlate_py_from_json(__pyv_5))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str("takeover".to_string())]),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("takeover").to_string())]),
             self.__base.long_message,
             None,
         );
@@ -2460,13 +2596,12 @@ impl ManagerTest {
         (self.manager.acquire(w.guild, w.voice, "global", w.admin)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json(__pyv_7))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str("takeover".to_string())]),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("takeover").to_string())]),
             self.__base.long_message,
             None,
         );
@@ -2487,9 +2622,9 @@ impl ManagerTest {
         let mut w = self.w;
         let mut vc = (self.manager.acquire(w.guild, w.voice, "music", w.alice)).await;
         let mut other = FakeVoiceChannel::new(
-            serde_json::json!(w.guild),
-            serde_json::json!(999),
-            serde_json::json!(vec![w.bob]),
+            serde_json::to_value(&(w.guild)).unwrap(),
+            serde_json::to_value(&(999)).unwrap(),
+            serde_json::to_value(&(vec![serde_json::to_value(&(w.bob)).unwrap()])).unwrap(),
         );
         let mut again = (self.manager.acquire(w.guild, other, "music", w.bob)).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -2501,7 +2636,10 @@ impl ManagerTest {
     pub async fn test_music_gvc_tts_and_transcription_share_one_connection(&mut self) {
         let mut w = self.w;
         let mut vc = (self.manager.acquire(w.guild, w.voice, "music", w.alice)).await;
-        for feature in ("global", "tts", "transcribe").into_iter() {
+        for feature in {
+            let __t = (("global", "tts", "transcribe"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut shared = (self.manager.acquire(w.guild, w.voice, feature, w.bob)).await;
             todo!(
                 "UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison"
@@ -2549,9 +2687,9 @@ impl ManagerTest {
         let mut w = self.w;
         let mut vc = (self.manager.acquire(w.guild, w.voice, "global", w.alice)).await;
         let mut other = FakeVoiceChannel::new(
-            serde_json::json!(w.guild),
-            serde_json::json!(999),
-            serde_json::json!(vec![w.bob]),
+            serde_json::to_value(&(w.guild)).unwrap(),
+            serde_json::to_value(&(999)).unwrap(),
+            serde_json::to_value(&(vec![serde_json::to_value(&(w.bob)).unwrap()])).unwrap(),
         );
         let __ut_res_8 = __xlate_catch_future(async {
             (self.manager.acquire(w.guild, other, "music", w.bob)).await;
@@ -2621,13 +2759,12 @@ impl ManagerTest {
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_13| __xlate_py_from_json(__pyv_13))
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                     .collect(),
             ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str("idle".to_string())]),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("idle").to_string())]),
             self.__base.long_message,
             None,
         );
@@ -2662,10 +2799,9 @@ impl ManagerTest {
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_15| __xlate_py_from_json(__pyv_15))
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2678,17 +2814,42 @@ impl ManagerTest {
     }
     pub async fn test_auto_leave_applies_to_every_feature(&mut self) {
         self.manager.auto_leave_seconds = 0.02;
-        for (index, feature) in vs
-            .FEATURES
+        for (index, feature) in (vs.FEATURES)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
             .into_iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
             let mut w = make_world(50 + index);
-            w.voice.members = vec![];
-            (self.manager.acquire(w.guild, w.voice, feature, w.alice)).await;
+            w.get_attr("voice").members = vec![];
+            (self.manager.acquire(
+                w.get_attr("guild"),
+                w.get_attr("voice"),
+                feature,
+                w.get_attr("alice"),
+            ))
+            .await;
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_voice_session.py:372:12)
+            let __ut_label_17 = vec![format!(
+                "feature={}",
+                __xlate_py_repr(&__XlatePyVal::Str((feature).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_16 = __xlate_catch(|| {
+                todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_16 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_17, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_external_disconnect_cleans_up(&mut self) {
@@ -2705,13 +2866,12 @@ impl ManagerTest {
         (settle(5)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_18| __xlate_py_from_json(__pyv_18))
+                    .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
                     .collect(),
             ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str("disconnected".to_string())]),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("disconnected").to_string())]),
             self.__base.long_message,
             None,
         );
@@ -2732,10 +2892,9 @@ impl ManagerTest {
         (settle(5)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cleanup
-                    .reasons
+                (cleanup.reasons)
                     .iter()
-                    .map(|__pyv_20| __xlate_py_from_json(__pyv_20))
+                    .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3036,15 +3195,16 @@ impl CogTest {
     }
     pub async fn asyncSetUp(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:427:8)
-        self.w = Some(serde_json::json!(make_world(10)));
-        self.saved = Some(serde_json::json!((dict(gvc.ROOMS), dict(gvc.GLOBAL_ROOMS))));
+        self.w = Some(serde_json::to_value(&(make_world(10))).unwrap());
+        self.saved =
+            Some(serde_json::to_value(&((dict(gvc.ROOMS), dict(gvc.GLOBAL_ROOMS)))).unwrap());
         gvc.ROOMS.clear();
         gvc.GLOBAL_ROOMS.clear();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:432:8)
-        self.opus = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self.opus = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.opus.start();
-        self.rec = Some(serde_json::json!(rec.RecordingCog(self.bot)));
-        self.gvc = Some(serde_json::json!(gvc.GlobalVCCog(self.bot)));
+        self.rec = Some(serde_json::to_value(&(rec.RecordingCog(self.bot))).unwrap());
+        self.gvc = Some(serde_json::to_value(&(gvc.GlobalVCCog(self.bot))).unwrap());
     }
     pub async fn asyncTearDown(&mut self) {
         self.opus.stop();
@@ -3418,11 +3578,11 @@ impl MusicTest {
         // project import `core.vc.music` resolved via crate::
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:581:8)
         self.bot.db_api = ();
-        self.w = Some(serde_json::json!(make_world(10)));
-        self.music = Some(serde_json::json!(sio_music.VoiceCog(self.bot)));
-        self.opus = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self.w = Some(serde_json::to_value(&(make_world(10))).unwrap());
+        self.music = Some(serde_json::to_value(&(sio_music.VoiceCog(self.bot))).unwrap());
+        self.opus = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.opus.start();
-        self.rec = Some(serde_json::json!(rec.RecordingCog(self.bot)));
+        self.rec = Some(serde_json::to_value(&(rec.RecordingCog(self.bot))).unwrap());
     }
     pub async fn asyncTearDown(&mut self) {
         self.opus.stop();
@@ -3493,8 +3653,8 @@ impl MusicTest {
         )
         .unwrap();
         __xlate_assert_not_in(
-            __XlatePyVal::Str("!join".to_string()),
-            __XlatePyVal::Str(source.to_string()),
+            __XlatePyVal::Str(("!join").to_string()),
+            __XlatePyVal::Str((source).to_string()),
             self.__base.long_message,
             None,
         );

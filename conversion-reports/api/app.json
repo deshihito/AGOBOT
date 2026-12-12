@@ -2,9 +2,9 @@
  "source": "api/app.py",
  "from": "python",
  "to": "rust",
- "total": 292,
- "full": 198,
- "partial": 55,
+ "total": 308,
+ "full": 208,
+ "partial": 58,
  "unsupported": [
   {
    "src": "api/app.py:9:0",
@@ -109,10 +109,28 @@
    "reason": "function _identifier: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "api/app.py:161:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_adapt` has unannotated parameter(s): value"
+   "src": "api/app.py:162:7",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "`types.get()` has no Rust equivalent"
+  },
+  {
+   "src": "api/app.py:163:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Jsonb` (no rule; not defined in this module)"
+  },
+  {
+   "src": "api/app.py:164:7",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "`types.get()` has no Rust equivalent"
+  },
+  {
+   "src": "api/app.py:165:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Json` (no rule; not defined in this module)"
   },
   {
    "src": "api/app.py:169:0",
@@ -277,6 +295,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "api/app.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TABLES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "api/app.py:24:9",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:24:19",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:36:0",
@@ -465,6 +501,42 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:57:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RPC_SCALAR_RESULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "api/app.py:57:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:57:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:62:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FILTER_OPERATORS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "api/app.py:62:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:62:29",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:100:15",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -535,42 +607,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `rpc` inferred as `Value`"
-  },
-  {
-   "src": "api/app.py:24:9",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "api/app.py:24:19",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "api/app.py:57:21",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "api/app.py:57:31",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "api/app.py:62:19",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "api/app.py:62:29",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

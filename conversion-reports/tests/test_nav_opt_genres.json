@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_genres.py",
  "from": "python",
  "to": "rust",
- "total": 173,
- "full": 148,
+ "total": 179,
+ "full": 159,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_genres.py:10:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_genres.py:11:8",
    "node": "Call",
@@ -29,24 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:24:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nav_opt_genres.py:28:8",
@@ -68,12 +44,6 @@
   },
   {
    "src": "tests/test_nav_opt_genres.py:31:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:34:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

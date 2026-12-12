@@ -1785,6 +1785,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3091,7 +3150,10 @@ impl BettingRoundTest {
     pub fn test_all_check_completes(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
         let mut r = BettingRound(vec![1, 2, 3], stacks);
-        for uid in (1, 2, 3).into_iter() {
+        for uid in {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             r.act(uid, "call");
         }
@@ -3115,12 +3177,12 @@ impl BettingRoundTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                stacks
+                (stacks)
                     .iter()
                     .map(|(__pyk_2, __pyv_3)| {
                         (
-                            __XlatePyVal::Int((*__pyk_2) as i128),
-                            __XlatePyVal::Int((*__pyv_3) as i128),
+                            __XlatePyVal::Int((*(__pyk_2)) as i128),
+                            __XlatePyVal::Int((*(__pyv_3)) as i128),
                         )
                     })
                     .collect(),
@@ -3245,7 +3307,7 @@ impl DistributePotTest {
         let (mut payouts, mut rake) = distribute_pot(
             HashMap::from([(1, 30), (2, 30), (3, 30)]),
             std::collections::HashSet::from([2, 3]),
-            serde_json::json!({}),
+            serde_json::Value::Object(vec![].into_iter().collect()),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3261,11 +3323,8 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((payouts.values().into_iter().sum::<i64>() + rake) as i128),
-            __XlatePyVal::Int((75) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3287,11 +3346,8 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((payouts.values().into_iter().sum::<i64>() + rake) as i128),
-            __XlatePyVal::Int((100) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3310,11 +3366,8 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((payouts.values().into_iter().sum::<i64>() + rake) as i128),
-            __XlatePyVal::Int((25) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3343,7 +3396,10 @@ impl DistributePotTest {
             {
                 continue;
             }
-            let mut folded = contributions
+            let mut folded = (contributions)
+                .keys()
+                .cloned()
+                .collect::<Vec<_>>()
                 .into_iter()
                 .filter(|uid| rng.random() < 0.3)
                 .map(|uid| uid)
@@ -3357,28 +3413,18 @@ impl DistributePotTest {
                     __v
                 };
             }
-            let mut scores = contributions
+            let mut scores = (contributions)
+                .keys()
+                .cloned()
+                .collect::<Vec<_>>()
                 .into_iter()
                 .filter(|uid| !folded.contains(&uid))
                 .map(|uid| (uid, (rng.randint(0, 8), rng.randint(2, 14))))
                 .collect::<std::collections::HashMap<_, _>>();
             let (mut payouts, mut rake) = distribute_pot(contributions, folded, scores);
-            __xlate_assert_eq(
-                __XlatePyVal::Int((payouts.values().into_iter().sum::<i64>() + rake) as i128),
-                __XlatePyVal::Int(
-                    (contributions
-                        .values()
-                        .cloned()
-                        .collect::<Vec<_>>()
-                        .iter()
-                        .cloned()
-                        .sum::<i64>()) as i128,
-                ),
-                self.__base.long_message,
-                None,
-            );
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             __xlate_assert_true(
-                __XlatePyVal::Bool(payouts.values().into_iter().all(|amount| *amount >= 0)),
+                __XlatePyVal::Bool((payouts.values().into_iter().all(|amount| *amount >= 0))),
                 self.__base.long_message,
                 None,
             );
@@ -3411,20 +3457,8 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (stacks
-                    .values()
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .cloned()
-                    .sum::<i64>()
-                    + rake) as i128,
-            ),
-            __XlatePyVal::Int((before) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
@@ -3451,7 +3485,7 @@ impl FakeWallet {
                 .into_iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    Some((format!("{}", k), serde_json::json!(v)))
+                    Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
                 })
                 .collect::<serde_json::Map<_, _>>(),
         );
@@ -3628,12 +3662,25 @@ impl PokerMoneyTest {
     }
     pub fn setUp(&mut self) {
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        self.wallet = FakeWallet::new(serde_json::json!(serde_json::json!({ 1: 1000, 2: 100 })));
+        self.wallet = FakeWallet::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&(1000)).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&(100)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "WalletCog" { self.wallet } else { () }),
+            serde_json::to_value(&(|name| if name == "WalletCog" { self.wallet } else { () }))
+                .unwrap(),
         )]);
-        self.cog = Some(serde_json::json!(poker.Poker(bot)));
+        self.cog = Some(serde_json::to_value(&(poker.Poker(bot))).unwrap());
         self.tmp = std::path::PathBuf::from(format!(
             "{}{}",
             self.__base.test_id.clone().replace(&".", &"_"),
@@ -3643,8 +3690,8 @@ impl PokerMoneyTest {
         self.history = vec![];
         // UNIMPLEMENTED: function `record` has unannotated parameter(s): sender, receiver, amount, reason (tests/test_poker_table.py:173:8)
         self.cog._record_history = record;
-        self.table = Some(serde_json::json!(PokerTable(555, 66, 1)));
-        self.table.players = serde_json::json!({ 1: user(1), 2: user(2) });
+        self.table = Some(serde_json::to_value(&(PokerTable(555, 66, 1))).unwrap());
+        self.table.players = HashMap::from([(1, user(1)), (2, user(2))]);
         self.table.phase = "buyin";
     }
     pub fn tearDown(&mut self) {
@@ -3661,12 +3708,10 @@ impl PokerMoneyTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &self
-                    .wallet
-                    .balances
+                &((self.wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((500) as i128),
             self.__base.long_message,
@@ -3680,14 +3725,14 @@ impl PokerMoneyTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&self.history, 0 as i64)
-                    .get(3 as usize)
+                &((__xlate_index(&self.history, 0 as i64))
+                    .get((3) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("poker_buyin".to_string()),
+            __XlatePyVal::Str(("poker_buyin").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3699,12 +3744,10 @@ impl PokerMoneyTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &self
-                    .wallet
-                    .balances
+                &((self.wallet.balances)
                     .get("2")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "2")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
@@ -3722,12 +3765,10 @@ impl PokerMoneyTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &self
-                    .wallet
-                    .balances
+                &((self.wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1000) as i128),
             self.__base.long_message,
@@ -3754,12 +3795,10 @@ impl PokerMoneyTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &self
-                    .wallet
-                    .balances
+                &((self.wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1000) as i128),
             self.__base.long_message,
@@ -3770,14 +3809,14 @@ impl PokerMoneyTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&self.history, -1 as i64)
-                    .get(3 as usize)
+                &((__xlate_index(&self.history, -1 as i64))
+                    .get((3) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("poker_cashout".to_string()),
+            __XlatePyVal::Str(("poker_cashout").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3798,12 +3837,10 @@ impl PokerMoneyTest {
         (self.cog._refund_orphaned()).await;
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &self
-                    .wallet
-                    .balances
+                &((self.wallet.balances)
                     .get("7")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "7")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((NEW_USER_BALANCE + 250) as i128),
             self.__base.long_message,
@@ -3815,52 +3852,52 @@ impl PokerMoneyTest {
     }
     pub fn test_poker_registered_for_ranking(&mut self) {
         __xlate_assert_in(
-            __XlatePyVal::Str("poker".to_string()),
+            __XlatePyVal::Str(("poker").to_string()),
             {
-                let __pyt_6 = crate::core::game::hub::party_ranking::KNOWN_GAMES;
+                let __pyt_6 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_6.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.18.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.19.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.20.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.21.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.22.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.23.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.24.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.25.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.26.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.27.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.28.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.29.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.30.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.31.to_string()),
-                    __XlatePyVal::Str(&__pyt_6.32.to_string()),
+                    __XlatePyVal::Str((&__pyt_6.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_6.32).to_string()),
                 ])
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::hub::party_ranking::is_ranked(
-                "poker".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::party_ranking::is_ranked("poker".to_string())),
+            ),
             self.__base.long_message,
             None,
         );

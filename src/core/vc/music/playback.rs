@@ -1469,7 +1469,7 @@ impl PlaybackMixin {
             format!(
                 "{}{}",
                 "このサーバー内で再生可能な音声ID（`/vc` の音楽操作パネルから再生できます）\n",
-                "─" * 20
+                ("─").repeat((20).max(0) as usize)
             ),
             "\n"
         );

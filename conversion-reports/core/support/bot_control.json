@@ -2,9 +2,9 @@
  "source": "core/support/bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 18,
- "full": 8,
- "partial": 2,
+ "total": 160,
+ "full": 146,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/bot_control.py:31:0",
@@ -13,22 +13,22 @@
    "reason": "project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS"
   },
   {
-   "src": "core/support/bot_control.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_rate` has unannotated parameter(s): rule"
+   "src": "core/support/bot_control.py:43:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (count, window) escape into enclosing scope"
   },
   {
-   "src": "core/support/bot_control.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_channel_ids` has unannotated parameter(s): values"
+   "src": "core/support/bot_control.py:57:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/support/bot_control.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `normalize_settings` has unannotated parameter(s): raw"
+   "src": "core/support/bot_control.py:77:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/bot_control.py:93:0",
@@ -37,10 +37,16 @@
    "reason": "function `get_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/bot_control.py:98:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `plan` has unannotated parameter(s): settings"
+   "src": "core/support/bot_control.py:110:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/bot_control.py:110:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `check_and_record` has no rule"
   },
   {
    "src": "core/support/bot_control.py:117:0",
@@ -67,6 +73,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/bot_control.py:55:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/bot_control.py:56:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/bot_control.py:76:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

@@ -678,6 +678,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1923,12 +1982,16 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
+pub use crate::core::support::command_control::check;
+pub use crate::core::support::command_control::is_manager;
+pub use crate::core::support::command_control::mode_blocks;
+pub use crate::core::support::command_control::normalize_settings;
 pub use crate::core::support::command_control::RateCounter;
 pub use crate::core::support::command_control::COMMAND_CONTROL_SECTION;
 pub use crate::core::support::command_control::COMMENTGACHA_ACTION_ID;
 pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
-// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, check, get_settings, guard, guard_message, is_manager, mode_blocks, normalize_settings (tests/test_command_control.py:23:0)
+// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, get_settings, guard, guard_message (tests/test_command_control.py:23:0)
 
 #[derive(Debug)]
 pub struct FakeKV {
@@ -1937,11 +2000,11 @@ pub struct FakeKV {
 impl FakeKV {
     pub fn new() -> Self {
         Self {
-            data: serde_json::json!({}),
+            data: serde_json::Value::Object(vec![].into_iter().collect()),
         }
     }
     pub fn load_local(&self) -> Value {
-        serde_json::json!({})
+        serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub async fn load_all(&self) -> Value {
         self.data
@@ -2057,17 +2120,136 @@ impl SettingsTest {
         );
     }
     pub fn test_normalize_drops_self_and_broken_values(&mut self) {
-        let mut cleaned = normalize_settings(
-            serde_json::json!({ "mode": "weird", "actions": vec!["support:bot_fixer".to_string(), "general:pay".to_string(), "general:pay".to_string(), 12], "rates": serde_json::json!({ "support:bot_fixer": HashMap::from([("count".to_string(), 1), ("window_seconds".to_string(), 60)]), "general:pay": HashMap::from([("count".to_string(), 0), ("window_seconds".to_string(), 60)]), "vc:join": HashMap::from([("count".to_string(), 2), ("window_seconds".to_string(), 120)]) }) }),
+        let mut cleaned = normalize_settings(&serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("weird")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&("support:bot_fixer")).unwrap(),
+                            serde_json::to_value(&("general:pay")).unwrap(),
+                            serde_json::to_value(&("general:pay")).unwrap(),
+                            serde_json::to_value(&(12)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("support:bot_fixer").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("count").to_string(),
+                                            serde_json::to_value(&(1)).unwrap(),
+                                        ),
+                                        (
+                                            ("window_seconds").to_string(),
+                                            serde_json::to_value(&(60)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("general:pay").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("count").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                        (
+                                            ("window_seconds").to_string(),
+                                            serde_json::to_value(&(60)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("vc:join").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("count").to_string(),
+                                            serde_json::to_value(&(2)).unwrap(),
+                                        ),
+                                        (
+                                            ("window_seconds").to_string(),
+                                            serde_json::to_value(&(120)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cleaned)
+                    .get("mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("off").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cleaned)
+                    .get("actions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("general:pay").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cleaned)
+                    .get("rates")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("vc:join").to_string()),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("count").to_string()),
+                        __XlatePyVal::Int((2) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("window_seconds").to_string()),
+                        __XlatePyVal::Int((120) as i128),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2116,29 +2298,120 @@ impl ModeTest {
         __errs
     }
     pub fn test_deny_blocks_only_listed(&mut self) {
-        let mut s = serde_json::json!({ "mode": "deny", "actions": vec!["general:pay".to_string()], "rates": serde_json::json!({  }) });
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("deny")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![serde_json::to_value(&("general:pay")).unwrap()]))
+                        .unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((mode_blocks(&s, "general:pay".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((mode_blocks(&s, "general:status".to_string()))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_allow_blocks_unlisted(&mut self) {
-        let mut s = serde_json::json!({ "mode": "allow", "actions": vec!["general:status".to_string()], "rates": serde_json::json!({  }) });
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("allow")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::to_value(&("general:status")).unwrap()]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(
+            __XlatePyVal::Bool((mode_blocks(&s, "general:status".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((mode_blocks(&s, "general:pay".to_string()))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_off_blocks_nothing(&mut self) {
-        let mut s = serde_json::json!({ "mode": "off", "actions": vec!["general:pay".to_string()], "rates": serde_json::json!({  }) });
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![serde_json::to_value(&("general:pay")).unwrap()]))
+                        .unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((mode_blocks(&s, "general:pay".to_string()))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_self_action_never_blocked(&mut self) {
-        for mode in ("deny", "allow").into_iter() {
-            let mut s = serde_json::json!({ "mode": mode, "actions": vec![], "rates": serde_json::json!({  }) });
-            todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        for mode in {
+            let __t = (("deny", "allow"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            let mut s = serde_json::Value::Object(
+                vec![
+                    (("mode").to_string(), serde_json::to_value(&(mode)).unwrap()),
+                    (
+                        ("actions").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("rates").to_string(),
+                        (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            );
+            __xlate_assert_false(
+                __XlatePyVal::Bool((mode_blocks(&s, "support:bot_fixer".to_string()))),
+                self.__base.long_message,
+                None,
+            );
         }
     }
 }
@@ -2190,38 +2463,126 @@ impl CheckTest {
         __errs
     }
     pub fn test_manager_bypasses_everything(&mut self) {
-        let mut s = serde_json::json!({ "mode": "allow", "actions": vec![], "rates": serde_json::json!({ "general:pay": HashMap::from([("count".to_string(), 1), ("window_seconds".to_string(), 60)]) }) });
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("allow")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("general:pay").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (("count").to_string(), serde_json::to_value(&(1)).unwrap()),
+                                    (
+                                        ("window_seconds").to_string(),
+                                        serde_json::to_value(&(60)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut counter = RateCounter::new(|| 100.0);
-        let mut verdict = check(s, "general:pay");
+        let mut verdict = check(&s, "general:pay".to_string(), 1, 2, true, counter, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        verdict = check(s, "general:pay");
+        verdict = check(&s, "general:pay".to_string(), 1, 2, false, counter, None);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_is_manager(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_manager(fake_user(7, true, false)))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_manager(fake_user(7, false, true)))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_manager(fake_user(7, false, false)))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rate_window(&mut self) {
-        let mut s = serde_json::json!({ "mode": "off", "actions": vec![], "rates": serde_json::json!({ "general:status": HashMap::from([("count".to_string(), 2), ("window_seconds".to_string(), 60)]) }) });
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("general:status").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (("count").to_string(), serde_json::to_value(&(2)).unwrap()),
+                                    (
+                                        ("window_seconds").to_string(),
+                                        serde_json::to_value(&(60)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut counter = RateCounter::new(|| 0.0);
         let mut kw = serde_json::Value::Object(
             vec![
-                ("guild_id".to_string(), serde_json::json!(1)),
-                ("user_id".to_string(), serde_json::json!(2)),
-                ("manager".to_string(), serde_json::json!(false)),
-                ("counter".to_string(), serde_json::json!(counter)),
+                ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()),
+                (
+                    "manager".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "counter".to_string(),
+                    serde_json::to_value(&(counter)).unwrap(),
+                ),
             ]
             .into_iter()
             .collect(),
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut verdict = check(s, "general:status");
+        let mut verdict = check(&s, "general:status".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2232,20 +2593,113 @@ impl CheckTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_rate_is_per_user_and_action(&mut self) {
-        let mut s = serde_json::json!({ "mode": "off", "actions": vec![], "rates": serde_json::json!({ "general:status": HashMap::from([("count".to_string(), 1), ("window_seconds".to_string(), 60)]) }) });
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("general:status").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (("count").to_string(), serde_json::to_value(&(1)).unwrap()),
+                                    (
+                                        ("window_seconds").to_string(),
+                                        serde_json::to_value(&(60)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut counter = RateCounter::new(|| 0.0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_mode_block_does_not_consume_rate(&mut self) {
-        let mut s = serde_json::json!({ "mode": "deny", "actions": vec!["general:pay".to_string()], "rates": serde_json::json!({ "general:pay": HashMap::from([("count".to_string(), 1), ("window_seconds".to_string(), 60)]) }) });
+        let mut s = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("deny")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![serde_json::to_value(&("general:pay")).unwrap()]))
+                        .unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("general:pay").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (("count").to_string(), serde_json::to_value(&(1)).unwrap()),
+                                    (
+                                        ("window_seconds").to_string(),
+                                        serde_json::to_value(&(60)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut counter = RateCounter::new(|| 0.0);
-        let mut verdict = check(s, "general:pay");
+        let mut verdict = check(&s, "general:pay".to_string(), 1, 2, false, counter, 0.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut s2 = serde_json::json!({ "mode": "off", "actions": vec![], "rates": s.get("rates").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates"))).clone() });
+        let mut s2 = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    ((s).get("rates")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates")))
+                        .clone())
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -2282,9 +2736,19 @@ impl FakeInteraction {
             response: FakeResponse::new(),
         };
         __this.guild_id = guild_id;
-        __this.user = Some(serde_json::json!(
-            __truthy(&user) || fake_user(7, false, false)
-        ));
+        __this.user = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (user).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        fake_user(7, false, false)
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         __this.response = FakeResponse::new();
         __this
     }
@@ -2411,7 +2875,7 @@ impl GuardTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.store = Some(serde_json::json!(make_store()));
+        self.store = Some(serde_json::to_value(&(make_store())).unwrap());
         crate::core::support::guild_settings::set_store(self.store);
     }
     pub async fn asyncTearDown(&mut self) {
@@ -2422,11 +2886,9 @@ impl GuardTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                interaction
-                    .response
-                    .sent
+                (interaction.response.sent)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2447,26 +2909,26 @@ impl GuardTest {
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("制限しています".to_string()),
+            __XlatePyVal::Str(("制限しています").to_string()),
             __xlate_py_from_json(
-                &__xlate_index(&interaction.response.sent, 0 as i64)
-                    .get(0 as usize)
+                &((__xlate_index(&interaction.response.sent, 0 as i64))
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __xlate_py_from_json(
-                &__xlate_index(&interaction.response.sent, 0 as i64)
-                    .get(1 as usize)
+                &((__xlate_index(&interaction.response.sent, 0 as i64))
+                    .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
@@ -2474,16 +2936,16 @@ impl GuardTest {
     }
     pub async fn test_manager_not_blocked(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
-        let mut interaction =
-            FakeInteraction::new(42, serde_json::json!(fake_user(7, false, true)));
+        let mut interaction = FakeInteraction::new(
+            42,
+            serde_json::to_value(&(fake_user(7, false, true))).unwrap(),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                interaction
-                    .response
-                    .sent
+                (interaction.response.sent)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json(__pyv_3))
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2642,7 +3104,7 @@ impl GuardMessageTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.store = Some(serde_json::json!(make_store()));
+        self.store = Some(serde_json::to_value(&(make_store())).unwrap());
         crate::core::support::guild_settings::set_store(self.store);
     }
     pub async fn asyncTearDown(&mut self) {
@@ -2653,9 +3115,25 @@ impl GuardMessageTest {
     }
     pub async fn test_deny_blocks_each_message_trigger(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
-        for action_id in (IMAKITA_ACTION_ID, COMMENTGACHA_ACTION_ID, OMIKUJI_ACTION_ID).into_iter()
-        {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_control.py:249:12)
+        for action_id in {
+            let __t = ((IMAKITA_ACTION_ID, COMMENTGACHA_ACTION_ID, OMIKUJI_ACTION_ID));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let __ut_label_5 = vec![format!(
+                "action_id={}",
+                __xlate_py_repr(&__XlatePyVal::Str((action_id).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_4 = __xlate_catch_future(async {
+                todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+            }).await;
+            if let Err((__kind, __msg)) = __ut_res_4 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_5, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_allow_mode_blocks_unlisted_message_trigger(&mut self) {
@@ -2728,7 +3206,24 @@ impl PanelTest {
         // UNIMPLEMENTED: project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel, _actions_of_root (tests/test_command_control.py:279:8)
         let mut panel = BotFixerPanel(
             (),
-            serde_json::json!({ "mode": "off", "actions": vec![], "rates": serde_json::json!({  }) }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("off")).unwrap(),
+                    ),
+                    (
+                        ("actions").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("rates").to_string(),
+                        (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2762,29 +3257,29 @@ impl PanelTest {
         let mut labels = _action_labels();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                labels
+                (labels
                     .get(&IMAKITA_ACTION_ID)
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", IMAKITA_ACTION_ID))
                     })
-                    .clone()
-                    .to_string(),
+                    .clone())
+                .to_string(),
             ),
-            __XlatePyVal::Str("今北産業".to_string()),
+            __XlatePyVal::Str(("今北産業").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                labels
+                (labels
                     .get(&COMMENTGACHA_ACTION_ID)
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", COMMENTGACHA_ACTION_ID))
                     })
-                    .clone()
-                    .to_string(),
+                    .clone())
+                .to_string(),
             ),
-            __XlatePyVal::Str("コメントガチャ".to_string()),
+            __XlatePyVal::Str(("コメントガチャ").to_string()),
             self.__base.long_message,
             None,
         );

@@ -838,7 +838,36 @@ pub fn build_url(topic_key: String) -> String {
         .get(&topic_key)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", topic_key)))
         .clone();
-    let mut params = serde_json::json!({ "query": query, "mode": "ArtList", "format": "json", "maxrecords": format!("{}", MAX_RECORDS), "sort": "datedesc", "timespan": TIMESPAN });
+    let mut params = serde_json::Value::Object(
+        vec![
+            (
+                ("query").to_string(),
+                serde_json::to_value(&(query)).unwrap(),
+            ),
+            (
+                ("mode").to_string(),
+                serde_json::to_value(&("ArtList")).unwrap(),
+            ),
+            (
+                ("format").to_string(),
+                serde_json::to_value(&("json")).unwrap(),
+            ),
+            (
+                ("maxrecords").to_string(),
+                serde_json::to_value(&(format!("{}", MAX_RECORDS))).unwrap(),
+            ),
+            (
+                ("sort").to_string(),
+                serde_json::to_value(&("datedesc")).unwrap(),
+            ),
+            (
+                ("timespan").to_string(),
+                serde_json::to_value(&(TIMESPAN)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     format!("{}?{}", API_URL, urlencode(params))
 }
 
@@ -1094,7 +1123,11 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
         .map(|item| *item)
         .collect::<Vec<_>>();
     dated.sort_by_cached_key(|item| std::cmp::Reverse((*item).published));
-    dated + undated
+    (dated)
+        .iter()
+        .cloned()
+        .chain((undated).iter().cloned())
+        .collect::<Vec<_>>()
 }
 
 // UNIMPLEMENTED: function `fetch_custom_feed` has unannotated parameter(s): session (core/general/news/feeds.py:271:0)

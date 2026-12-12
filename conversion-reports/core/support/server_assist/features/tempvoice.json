@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 120,
- "full": 78,
- "partial": 13,
+ "total": 547,
+ "full": 478,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:8:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:11:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:12:0",
@@ -43,94 +31,178 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _entries_cache: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/tempvoice.py:70:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:74:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_put_entry` has unannotated parameter(s): entry"
+   "src": "core/support/server_assist/features/tempvoice.py:70:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:81:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _pop_entry: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/tempvoice.py:78:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:90:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _find_owned: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/tempvoice.py:84:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:97:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/tempvoice.py:86:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:114:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_build_name` has unannotated parameter(s): member"
+   "src": "core/support/server_assist/features/tempvoice.py:100:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:122:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_panel_embed` has unannotated parameter(s): channel"
+   "src": "core/support/server_assist/features/tempvoice.py:102:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (limit) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:137:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/features/tempvoice.py:116:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:168:0",
+   "src": "core/support/server_assist/features/tempvoice.py:117:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:118:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:119:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:119:11",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:144:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `register_views` has unannotated parameter(s): cog"
+   "reason": "function `rename` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:149:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `limit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:154:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `lock` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:159:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `unlock` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:164:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `delete` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:172:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_allowed` has unannotated parameter(s): interaction, entry"
+   "reason": "function `_allowed` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:183:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_update_panel` has unannotated parameter(s): guild, channel, entry, cog"
+   "src": "core/support/server_assist/features/tempvoice.py:187:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:197:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete_temp` has unannotated parameter(s): guild, channel"
+   "src": "core/support/server_assist/features/tempvoice.py:201:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:211:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_create_temp` has unannotated parameter(s): cog, guild, member, join_channel, current"
+   "src": "core/support/server_assist/features/tempvoice.py:214:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:252:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_voice_state_update` has unannotated parameter(s): cog, member, before, after"
+   "src": "core/support/server_assist/features/tempvoice.py:214:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:216:12",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:227:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:232:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:236:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:248:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:266:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:275:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_action` has unannotated parameter(s): cog, interaction"
+   "reason": "function `handle_action` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:330:0",
@@ -173,12 +245,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:506:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -229,6 +295,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:91:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:109:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
   }
  ],
  "llm_filled": 0,

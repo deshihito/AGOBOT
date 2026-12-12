@@ -1668,7 +1668,14 @@ impl AutoplayMixin {
             })
             .collect::<std::collections::HashMap<_, _>>();
         for _attempt in 0..3 {
-            let mut picked = history.select_autoplay_candidate();
+            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(
+                histories,
+                related,
+                global_pool,
+                exclude,
+                random,
+                state.get("autoplay_last_user_id"),
+            );
             if picked.is_none() {
                 return false;
             }

@@ -1546,6 +1546,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2853,84 +2912,286 @@ impl ScoringTest {
         __errs
     }
     pub fn test_today_counts_only_today(&mut self) {
-        let mut snap = _snapshot(
-            serde_json::json!({ _key(__data_TODAY()): _day(10, HashMap::from([(1, 10)]), ()), _key(((__data_TODAY() ) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))): _day(999, HashMap::from([(2, 999)]), ()) }),
+        let mut snap = _snapshot(serde_json::Value::Object(
+            vec![
+                (
+                    (_key(__data_TODAY())).to_string(),
+                    (_day(10, HashMap::from([(1, 10)]), ())).clone(),
+                ),
+                (
+                    (_key(
+                        ((__data_TODAY()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+                    ))
+                    .to_string(),
+                    (_day(999, HashMap::from([(2, 999)]), ())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &snap,
+            "today".to_string(),
+            __data_TODAY(),
         );
-        let mut agg = scoring.aggregate_guild(snap);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("messages")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((10 + 5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_week_window_is_seven_days(&mut self) {
-        let mut days = serde_json::json!({});
+        let mut days = serde_json::Value::Object(vec![].into_iter().collect());
         for i in 0..9 {
             days[_key(((__data_TODAY()) - (__XlateTimedelta::from_parts(i, 0, 0, 0, 0, 0, 0))))] =
-                serde_json::json!(_day(1, (), ()));
+                serde_json::to_value(&(_day(1, (), ()))).unwrap();
         }
-        let mut agg = scoring.aggregate_guild(_snapshot(days));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &_snapshot(days),
+            "week".to_string(),
+            __data_TODAY(),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("messages")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_month_window_is_thirty_days(&mut self) {
-        let mut days = serde_json::json!({});
+        let mut days = serde_json::Value::Object(vec![].into_iter().collect());
         for i in 0..35 {
             days[_key(((__data_TODAY()) - (__XlateTimedelta::from_parts(i, 0, 0, 0, 0, 0, 0))))] =
-                serde_json::json!(_day(1, (), ()));
+                serde_json::to_value(&(_day(1, (), ()))).unwrap();
         }
-        let mut agg = scoring.aggregate_guild(_snapshot(days));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &_snapshot(days),
+            "month".to_string(),
+            __data_TODAY(),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("messages")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((30) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_weights_and_vc_minutes(&mut self) {
-        let mut snap = _snapshot(
-            serde_json::json!({ _key(__data_TODAY()): _day(100, HashMap::from([(1, 60), (2, 40)]), HashMap::from([(2, 3600), (3, 3600)])) }),
+        let mut snap = _snapshot(serde_json::Value::Object(
+            vec![(
+                (_key(__data_TODAY())).to_string(),
+                (_day(
+                    100,
+                    HashMap::from([(1, 60), (2, 40)]),
+                    HashMap::from([(2, 3600), (3, 3600)]),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &snap,
+            "today".to_string(),
+            __data_TODAY(),
         );
-        let mut agg = scoring.aggregate_guild(snap);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("vc_seconds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_seconds")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((7200) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("actives")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actives")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((100 + 120 + 3 * 5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_caps_apply_per_day(&mut self) {
-        let mut snap = _snapshot(
-            serde_json::json!({ _key(__data_TODAY()): _day(999999, (0..5000).collect::<Vec<i64>>().iter().map(|i| (*i, 1)).collect::<std::collections::HashMap<_, _>>(), HashMap::from([(1, 10000000)])) }),
+        let mut snap = _snapshot(serde_json::Value::Object(
+            vec![(
+                (_key(__data_TODAY())).to_string(),
+                (_day(
+                    999999,
+                    (0..5000)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|i| (*i, 1))
+                        .collect::<std::collections::HashMap<_, _>>(),
+                    HashMap::from([(1, 10000000)]),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &snap,
+            "today".to_string(),
+            __data_TODAY(),
         );
-        let mut agg = scoring.aggregate_guild(snap);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("messages")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((999999) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("actives")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actives")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((5000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((10000 + 6000 + 300 * 5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_cap_is_per_day_not_per_period(&mut self) {
-        let mut days = serde_json::json!({ _key(__data_TODAY()): _day(20000, (), ()), _key(((__data_TODAY() ) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))): _day(20000, (), ()) });
-        let mut agg = scoring.aggregate_guild(_snapshot(days));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut days = serde_json::Value::Object(
+            vec![
+                (
+                    (_key(__data_TODAY())).to_string(),
+                    (_day(20000, (), ())).clone(),
+                ),
+                (
+                    (_key(
+                        ((__data_TODAY()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+                    ))
+                    .to_string(),
+                    (_day(20000, (), ())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &_snapshot(days),
+            "week".to_string(),
+            __data_TODAY(),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((10000 * 2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_actives_union_across_days_for_display(&mut self) {
-        let mut days = serde_json::json!({ _key(__data_TODAY()): _day(0, HashMap::from([(1, 3), (2, 2)]), ()), _key(((__data_TODAY() ) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))): _day(0, HashMap::from([(2, 1), (3, 5)]), ()) });
-        let mut agg = scoring.aggregate_guild(_snapshot(days));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut days = serde_json::Value::Object(
+            vec![
+                (
+                    (_key(__data_TODAY())).to_string(),
+                    (_day(0, HashMap::from([(1, 3), (2, 2)]), ())).clone(),
+                ),
+                (
+                    (_key(
+                        ((__data_TODAY()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+                    ))
+                    .to_string(),
+                    (_day(0, HashMap::from([(2, 1), (3, 5)]), ())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
+            &_snapshot(days),
+            "week".to_string(),
+            __data_TODAY(),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("actives")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actives")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((agg)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int(((2 + 2) * 5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2988,25 +3249,157 @@ impl BuildRowsTest {
         __errs
     }
     pub fn _snapshots(&mut self) -> Value {
-        serde_json::json!({ 100: _snapshot(serde_json::json!({ _key(__data_TODAY()): _day(50, HashMap::from([(1, 50)]), ()) })), 200: _snapshot(serde_json::json!({ _key(__data_TODAY()): _day(50, HashMap::from([(1, 50)]), ()) })), 300: _snapshot(serde_json::json!({ _key(__data_TODAY()): _day(500, HashMap::from([(1, 500)]), ()) })), 400: _snapshot(serde_json::json!({ _key(__data_TODAY()): _day(0, (), ()) })), 500: _snapshot(serde_json::json!({  })) })
+        serde_json::Value::Object(
+            vec![
+                (
+                    (100).to_string(),
+                    (_snapshot(serde_json::Value::Object(
+                        vec![(
+                            (_key(__data_TODAY())).to_string(),
+                            (_day(50, HashMap::from([(1, 50)]), ())).clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .clone(),
+                ),
+                (
+                    (200).to_string(),
+                    (_snapshot(serde_json::Value::Object(
+                        vec![(
+                            (_key(__data_TODAY())).to_string(),
+                            (_day(50, HashMap::from([(1, 50)]), ())).clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .clone(),
+                ),
+                (
+                    (300).to_string(),
+                    (_snapshot(serde_json::Value::Object(
+                        vec![(
+                            (_key(__data_TODAY())).to_string(),
+                            (_day(500, HashMap::from([(1, 500)]), ())).clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .clone(),
+                ),
+                (
+                    (400).to_string(),
+                    (_snapshot(serde_json::Value::Object(
+                        vec![(
+                            (_key(__data_TODAY())).to_string(),
+                            (_day(0, (), ())).clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .clone(),
+                ),
+                (
+                    (500).to_string(),
+                    (_snapshot(serde_json::Value::Object(vec![].into_iter().collect()))).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn test_order_tiebreak_and_zero_exclusion(&mut self) {
-        let mut rows = scoring.build_rows(self._snapshots());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut rows = crate::core::general::server_ranking::scoring::build_rows(
+            &self._snapshots(),
+            "today".to_string(),
+            __data_TODAY(),
+            (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (*r).get("guild_id")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "guild_id"))
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((300) as i128),
+                __XlatePyVal::Int((100) as i128),
+                __XlatePyVal::Int((200) as i128),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (*r).get("rank")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rank")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_opted_out_excluded(&mut self) {
-        let mut rows = scoring.build_rows(self._snapshots());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut rows = crate::core::general::server_ranking::scoring::build_rows(
+            &self._snapshots(),
+            "today".to_string(),
+            __data_TODAY(),
+            std::collections::HashSet::from([300]),
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (*r).get("guild_id")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "guild_id"))
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((100) as i128),
+                __XlatePyVal::Int((200) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rival_info(&mut self) {
-        let mut rows = scoring.build_rows(self._snapshots());
+        let mut rows = crate::core::general::server_ranking::scoring::build_rows(
+            &self._snapshots(),
+            "today".to_string(),
+            __data_TODAY(),
+            (),
+        );
         let mut top = scoring.rival_info(rows, 300);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3032,13 +3425,24 @@ impl BuildRowsTest {
         );
     }
     pub fn test_paginate(&mut self) {
-        let mut rows = scoring.build_rows(self._snapshots());
-        let (mut page_rows, mut total, mut page) = scoring.paginate(rows, 5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut rows = crate::core::general::server_ranking::scoring::build_rows(
+            &self._snapshots(),
+            "today".to_string(),
+            __data_TODAY(),
+            (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut page_rows, mut total, mut page) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::Int((total) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((page) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((page_rows).len() as i64) as i128),
@@ -3050,34 +3454,34 @@ impl BuildRowsTest {
     pub fn test_format_vc(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc(0).to_string(),
+                (crate::core::general::server_ranking::scoring::format_vc(0)).to_string(),
             ),
-            __XlatePyVal::Str("0分".to_string()),
+            __XlatePyVal::Str(("0分").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc(59).to_string(),
+                (crate::core::general::server_ranking::scoring::format_vc(59)).to_string(),
             ),
-            __XlatePyVal::Str("0分".to_string()),
+            __XlatePyVal::Str(("0分").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc(60).to_string(),
+                (crate::core::general::server_ranking::scoring::format_vc(60)).to_string(),
             ),
-            __XlatePyVal::Str("1分".to_string()),
+            __XlatePyVal::Str(("1分").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc(8 * 3600 + 47 * 60)
+                (crate::core::general::server_ranking::scoring::format_vc(8 * 3600 + 47 * 60))
                     .to_string(),
             ),
-            __XlatePyVal::Str("8時間47分".to_string()),
+            __XlatePyVal::Str(("8時間47分").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3085,38 +3489,38 @@ impl BuildRowsTest {
     pub fn test_format_vc_compact(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc_compact(0).to_string(),
+                (crate::core::general::server_ranking::scoring::format_vc_compact(0)).to_string(),
             ),
-            __XlatePyVal::Str("0m".to_string()),
+            __XlatePyVal::Str(("0m").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc_compact(45 * 60)
+                (crate::core::general::server_ranking::scoring::format_vc_compact(45 * 60))
                     .to_string(),
             ),
-            __XlatePyVal::Str("45m".to_string()),
+            __XlatePyVal::Str(("45m").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc_compact(89 * 3600)
+                (crate::core::general::server_ranking::scoring::format_vc_compact(89 * 3600))
                     .to_string(),
             ),
-            __XlatePyVal::Str("89h".to_string()),
+            __XlatePyVal::Str(("89h").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::general::server_ranking::scoring::format_vc_compact(
+                (crate::core::general::server_ranking::scoring::format_vc_compact(
                     89 * 3600 + 59 * 60,
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("89h".to_string()),
+            __XlatePyVal::Str(("89h").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3227,8 +3631,8 @@ impl StoreSnapshotsTest {
         // import tempfile (mapped)
         // import pathlib (mapped)
         // UNIMPLEMENTED: project import `core.support.server_analytics.store` has unresolved symbol(s): ServerAnalyticsStore (tests/test_server_ranking.py:204:8)
-        let __td_0 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_0.name();
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
         let mut store = ServerAnalyticsStore(std::path::PathBuf::from(tmp).join("sa.json"));
         store.record_message(111, 42, vec![], vec![]);
         store.record_vc_seconds(222, 43, 600);
@@ -3242,7 +3646,7 @@ impl StoreSnapshotsTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_server_ranking.py:217:12)
-        __td_0.exit();
+        __td_6.exit();
     }
 }
 
@@ -3318,12 +3722,29 @@ impl BoardRenderTest {
                 ("rank".to_string(), 4),
             ]),
         ];
-        let mut names = HashMap::from([
-            (1, "maison de vacancier#QS"),
-            (2, "暇人の雑談広場"),
-            (3, "うどんの広場(完全招待制)"),
-            (4, "とても長いサーバー名" * 6),
-        ]);
+        let mut names = serde_json::Value::Object(
+            vec![
+                (
+                    (1).to_string(),
+                    serde_json::to_value(&("maison de vacancier#QS")).unwrap(),
+                ),
+                (
+                    (2).to_string(),
+                    serde_json::to_value(&("暇人の雑談広場")).unwrap(),
+                ),
+                (
+                    (3).to_string(),
+                    serde_json::to_value(&("うどんの広場(完全招待制)")).unwrap(),
+                ),
+                (
+                    (4).to_string(),
+                    serde_json::to_value(&(("とても長いサーバー名").repeat((6).max(0) as usize)))
+                        .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut png = render_board_png(rows);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(
@@ -3401,8 +3822,50 @@ impl SnapshotServersTest {
                 ]),
             ],
         )]);
-        let mut info = serde_json::json!({ 10: HashMap::from([("name".to_string(), "サーバーA"), ("icon".to_string(), "https://cdn.example/a.png")]), 20: serde_json::json!({ "name": "サーバーB", "icon": () }) });
-        let mut snap = build_snapshot(vec![], vec![], serde_json::json!({}));
+        let mut info = serde_json::Value::Object(
+            vec![
+                (
+                    (10).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("サーバーA")).unwrap(),
+                            ),
+                            (
+                                ("icon").to_string(),
+                                serde_json::to_value(&("https://cdn.example/a.png")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    (20).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("サーバーB")).unwrap(),
+                            ),
+                            (("icon").to_string(), serde_json::to_value(&(())).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut snap = build_snapshot(
+            vec![],
+            vec![],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         let mut today = snap["servers"]["today"];
         __xlate_assert_eq(
             __XlatePyVal::Int(((today).len() as i64) as i128),
@@ -3434,7 +3897,11 @@ impl SnapshotServersTest {
     }
     pub fn test_build_snapshot_default_servers_empty(&mut self) {
         // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_server_ranking.py:274:8)
-        let mut snap = build_snapshot(vec![], vec![], serde_json::json!({}));
+        let mut snap = build_snapshot(
+            vec![],
+            vec![],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3451,7 +3918,11 @@ impl SnapshotServersTest {
                 ("vc_seconds".to_string(), 0),
             ])],
         )]);
-        let mut snap = build_snapshot(vec![], vec![], serde_json::json!({}));
+        let mut snap = build_snapshot(
+            vec![],
+            vec![],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

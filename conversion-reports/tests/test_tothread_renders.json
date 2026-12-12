@@ -2,8 +2,8 @@
  "source": "tests/test_tothread_renders.py",
  "from": "python",
  "to": "rust",
- "total": 199,
- "full": 143,
+ "total": 200,
+ "full": 147,
  "partial": 21,
  "unsupported": [
   {
@@ -107,24 +107,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.minesweeper.cog` has unresolved symbol(s): BoardPanel"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:74:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:76:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:76:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MinesweeperBoard` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_tothread_renders.py:77:16",

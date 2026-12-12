@@ -1,5 +1,26 @@
 //! ユーザーごとのメッセージショートカット設定。
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -266,9 +287,39 @@ pub fn __data__TRIGGER_RE() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `for_user` has unannotated parameter(s): store (core/general/shortcut_settings.py:21:0)
 
-// UNIMPLEMENTED: function `effective_params` has unannotated parameter(s): item (core/general/shortcut_settings.py:25:0)
+pub fn effective_params(item: &Value) -> Value {
+    let mut action = {
+        let __v = (__get(&item, "action")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut params: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    let mut options = action.get("options");
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        params.update(options);
+    }
+    let mut own = __get(&item, "params");
+    if (own.is_object()) {
+        params.update(own);
+    }
+    params
+}
 
-// UNIMPLEMENTED: function `_validate_params` has unannotated parameter(s): action, params (core/general/shortcut_settings.py:43:0)
+pub fn _validate_params(action: &Value, params: &Value) -> Value {
+    if !(__truthy(&params)) || __get(&action, "root").as_str() != Some("vc") {
+        return params.clone();
+    }
+    // project import `core.general` resolved via crate::
+    let mut spec = crate::core::general::action_registry::default_registry()
+        .get(format!("vc:{}", __str_of(&__get(&action, "value"))));
+    if spec.is_none() {
+        return params.clone();
+    }
+    crate::core::general::action_registry::validate_params(spec, params)
+}
 
 pub fn validate_trigger(trigger: String) -> String {
     trigger = format!("{}", {
@@ -297,9 +348,9 @@ pub fn validate_trigger(trigger: String) -> String {
     trigger
 }
 
-// UNIMPLEMENTED: function `add` has unannotated parameter(s): store, action, params (core/general/shortcut_settings.py:67:0)
+// UNIMPLEMENTED: function `add` has unannotated parameter(s): store (core/general/shortcut_settings.py:67:0)
 
-// UNIMPLEMENTED: function `update` has unannotated parameter(s): store, action, params (core/general/shortcut_settings.py:86:0)
+// UNIMPLEMENTED: function `update` has unannotated parameter(s): store (core/general/shortcut_settings.py:86:0)
 
 // UNIMPLEMENTED: function `remove` has unannotated parameter(s): store (core/general/shortcut_settings.py:113:0)
 

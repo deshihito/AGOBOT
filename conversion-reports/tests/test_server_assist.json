@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist.py",
  "from": "python",
  "to": "rust",
- "total": 505,
- "full": 381,
+ "total": 507,
+ "full": 389,
  "partial": 66,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): format_template"
   },
   {
    "src": "tests/test_server_assist.py:20:0",
@@ -62,12 +56,6 @@
   },
   {
    "src": "tests/test_server_assist.py:156:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist.py:157:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -175,12 +163,6 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_server_assist.py:233:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_view` has no rule"
-  },
-  {
    "src": "tests/test_server_assist.py:234:53",
    "node": "Call",
    "rule": "py-isinstance",
@@ -227,12 +209,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist.py:252:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_view` has no rule"
   },
   {
    "src": "tests/test_server_assist.py:255:15",
@@ -307,22 +283,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist.py:302:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_view` has no rule"
-  },
-  {
    "src": "tests/test_server_assist.py:305:57",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_server_assist.py:313:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_view` has no rule"
   },
   {
    "src": "tests/test_server_assist.py:316:12",

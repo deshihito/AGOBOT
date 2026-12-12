@@ -1,5 +1,10 @@
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -812,7 +817,7 @@ pub fn _persist_rooms() {
                             .iter()
                             .filter_map(|__comp_item| {
                                 let (name, room) = __comp_item.clone();
-                                Some((name, serde_json::json!(_room_to_dict(room))))
+                                Some((name, serde_json::to_value(&(_room_to_dict(room))).unwrap()))
                             })
                             .collect::<serde_json::Map<_, _>>(),
                     ),
@@ -947,16 +952,50 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
     let mut names = if (room_name).is_some() {
         vec![room_name]
     } else {
-        GLOBAL_ROOMS.into_iter().collect::<Vec<_>>()
+        {
+            let __v = (GLOBAL_ROOMS);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>()
     };
     for name in names {
-        for vc in GLOBAL_ROOMS.get(name, ()).into_iter().collect::<Vec<_>>() {
+        for vc in {
+            let __v = (__get_or(&GLOBAL_ROOMS, name, serde_json::to_value(&(())).unwrap()));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>()
+        {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope (core/vc/globalvc/rooms.py:258:12)
             if connected {
                 vc._gvc_down_since = ();
                 continue;
             }
-            let mut since = getattr(vc, "_gvc_down_since", ());
+            let mut since = vc
+                .get("_gvc_down_since")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
             if since.is_none() {
                 vc._gvc_down_since = now;
             } else if now - since >= STALE_VC_GRACE_SECONDS {
@@ -1024,7 +1063,13 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
 
 // UNIMPLEMENTED: function `_disconnect_and_cleanup` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:277:0)
 
-// UNIMPLEMENTED: function `_watchdog_interval_seconds` has unannotated parameter(s): rooms (core/vc/globalvc/rooms.py:290:0)
+pub fn _watchdog_interval_seconds(rooms: Option<Value>) -> f64 {
+    rooms = if rooms.is_none() { GLOBAL_ROOMS } else { rooms };
+    if rooms.values().into_iter().any(|__x| __x) {
+        return PLAYBACK_WATCHDOG_SECONDS;
+    }
+    PLAYBACK_WATCHDOG_IDLE_SECONDS
+}
 
 pub const _WEBHOOK_BANNED_WORDS: ((&str, &str, &str), &[&str]) =
     (("discord", "i", "і"), &["clyde", "y", "у"]);

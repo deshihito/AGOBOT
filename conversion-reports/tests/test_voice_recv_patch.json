@@ -2,8 +2,8 @@
  "source": "tests/test_voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 250,
+ "total": 298,
+ "full": 254,
  "partial": 14,
  "unsupported": [
   {
@@ -173,12 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `dave_decrypt` has no rule"
-  },
-  {
-   "src": "tests/test_voice_recv_patch.py:165:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_voice_recv_patch.py:170:8",

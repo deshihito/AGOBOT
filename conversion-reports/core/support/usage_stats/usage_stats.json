@@ -2,45 +2,99 @@
  "source": "core/support/usage_stats/usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 148,
- "full": 118,
- "partial": 22,
+ "total": 605,
+ "full": 533,
+ "partial": 55,
  "unsupported": [
   {
-   "src": "core/support/usage_stats/usage_stats.py:56:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_data: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/usage_stats/usage_stats.py:72:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:66:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_counts` has unannotated parameter(s): raw"
+   "src": "core/support/usage_stats/usage_stats.py:72:34",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_hourly` has unannotated parameter(s): raw"
+   "src": "core/support/usage_stats/usage_stats.py:72:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:89:0",
+   "src": "core/support/usage_stats/usage_stats.py:105:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_daily` has unannotated parameter(s): raw"
+   "reason": "function `__init__` has unannotated parameter(s): path"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:102:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/usage_stats/usage_stats.py:173:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:226:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_top_lines` has unannotated parameter(s): label_for"
+   "src": "core/support/usage_stats/usage_stats.py:176:22",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:176:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:178:16",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:182:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:182:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:184:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:186:27",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:186:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:189:16",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:240:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (found) escape into enclosing scope"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:257:25",
@@ -123,10 +177,172 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "core/support/usage_stats/usage_stats.py:68:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:69:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:78:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:79:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:80:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:82:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:91:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:92:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:93:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:95:30",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:133:31",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:134:27",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:145:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:161:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:167:21",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:168:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:173:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:177:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:177:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:184:45",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:188:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:188:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:203:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:204:44",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:209:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
    "src": "core/support/usage_stats/usage_stats.py:216:18",
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:233:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:237:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:251:0",

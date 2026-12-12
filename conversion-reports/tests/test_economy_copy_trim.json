@@ -2,8 +2,8 @@
  "source": "tests/test_economy_copy_trim.py",
  "from": "python",
  "to": "rust",
- "total": 140,
- "full": 102,
+ "total": 141,
+ "full": 104,
  "partial": 22,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `LotteryStore` has no rule"
-  },
-  {
-   "src": "tests/test_economy_copy_trim.py:31:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_economy_copy_trim.py:34:16",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 559,
- "full": 459,
+ "full": 460,
  "partial": 24,
  "unsupported": [
   {
@@ -425,12 +425,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:181:16",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_hanafuda_image.py:182:8",

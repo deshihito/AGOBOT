@@ -1208,6 +1208,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2508,7 +2567,7 @@ impl FakeChannel {
         __this.position = position;
         __this.perms = perms;
         __this.mention = format!("<#{}>", __str_of(&channel_id));
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this.hooks = vec![];
         __this.created = vec![];
         __this
@@ -2535,14 +2594,19 @@ impl FakeWebhook {
             user: None,
             send: None,
         };
-        __this.user = Some(serde_json::json!(if __truthy(&owner_id) {
-            __XlateNamespace::new(vec![("id".to_string(), owner_id)])
-        } else {
-            ()
-        }));
+        __this.user = Some(
+            serde_json::to_value(
+                &(if __truthy(&owner_id) {
+                    __XlateNamespace::new(vec![("id".to_string(), owner_id)])
+                } else {
+                    ()
+                }),
+            )
+            .unwrap(),
+        );
         __this.name = name;
         __this.token = token;
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2598,48 +2662,61 @@ impl FakeGuild {
         };
         __this.id = 77;
         __this.top = FakeRole::new(
-            serde_json::json!(900),
-            serde_json::json!("AGOBOT"),
-            serde_json::json!(bot_top),
+            serde_json::to_value(&(900)).unwrap(),
+            serde_json::to_value(&("AGOBOT")).unwrap(),
+            serde_json::to_value(&(bot_top)).unwrap(),
         );
         __this.me = __XlateNamespace::new(vec![
             ("guild_permissions".to_string(), guild_perms),
-            ("top_role".to_string(), serde_json::json!(__this.top)),
+            (
+                "top_role".to_string(),
+                serde_json::to_value(&(__this.top)).unwrap(),
+            ),
         ]);
         __this.verified = FakeRole::new(
-            serde_json::json!(501),
-            serde_json::json!("認証済み"),
-            serde_json::json!(5),
+            serde_json::to_value(&(501)).unwrap(),
+            serde_json::to_value(&("認証済み")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
         );
         __this.r#mod = FakeRole::new(
-            serde_json::json!(502),
-            serde_json::json!("モデレーター"),
-            serde_json::json!(6),
+            serde_json::to_value(&(502)).unwrap(),
+            serde_json::to_value(&("モデレーター")).unwrap(),
+            serde_json::to_value(&(6)).unwrap(),
         );
-        __this.roles = Some(serde_json::json!((
-            __this.top,
-            __this.verified,
-            __this.r#mod
-        )
-            .into_iter()
-            .map(|r| (r.id, r))
-            .collect::<std::collections::HashMap<_, _>>()));
+        __this.roles = Some(
+            serde_json::to_value(
+                &({
+                    let __t = ((__this.top, __this.verified, __this.r#mod));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+                }
+                .map(|r| (r.id, r))
+                .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.general = FakeChannel::new(
-            serde_json::json!(601),
-            serde_json::json!("general"),
+            serde_json::to_value(&(601)).unwrap(),
+            serde_json::to_value(&("general")).unwrap(),
             0,
-            serde_json::json!(ALL),
+            serde_json::to_value(&(ALL)).unwrap(),
         );
         __this.intro = FakeChannel::new(
-            serde_json::json!(602),
-            serde_json::json!("自己紹介"),
+            serde_json::to_value(&(602)).unwrap(),
+            serde_json::to_value(&("自己紹介")).unwrap(),
             1,
-            serde_json::json!(ALL),
+            serde_json::to_value(&(ALL)).unwrap(),
         );
-        __this.channels = Some(serde_json::json!((__this.general, __this.intro)
-            .into_iter()
-            .map(|c| (c.id, c))
-            .collect::<std::collections::HashMap<_, _>>()));
+        __this.channels = Some(
+            serde_json::to_value(
+                &({
+                    let __t = ((__this.general, __this.intro));
+                    vec![__t.0.clone(), __t.1.clone()].into_iter()
+                }
+                .map(|c| (c.id, c))
+                .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.system_channel = None;
         __this
     }
@@ -2667,10 +2744,10 @@ impl FakeResponse {
             send_modal: None,
             defer: None,
         };
-        __this.edit_message = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.send_message = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.send_modal = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.defer = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.edit_message = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.send_message = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.send_modal = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.defer = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2779,19 +2856,28 @@ impl Base {
         self.db = FakeKVSupabase::new((), ());
         crate::core::support::guild_settings::set_store(self.new_store());
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.guild = FakeGuild::new(serde_json::json!(ALL), 10);
-        self.cogs = serde_json::json!({});
+        self.guild = FakeGuild::new(serde_json::to_value(&(ALL)).unwrap(), 10);
+        self.cogs = serde_json::Value::Object(vec![].into_iter().collect());
         self.bot = __XlateNamespace::new(vec![
-            ("get_cog".to_string(), serde_json::json!(self.cogs.get)),
+            (
+                "get_cog".to_string(),
+                serde_json::to_value(&(self.cogs.get)).unwrap(),
+            ),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::json!(1)),
-                    ("name".to_string(), serde_json::json!("AGOBOT"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                        (
+                            "name".to_string(),
+                            serde_json::to_value(&("AGOBOT")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
         ]);
-        self.cog = Some(serde_json::json!(server_setup.ServerSetup(self.bot)));
+        self.cog = Some(serde_json::to_value(&(server_setup.ServerSetup(self.bot))).unwrap());
     }
     pub fn new_store(&mut self) -> GuildSettings {
         crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings"))

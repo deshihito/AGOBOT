@@ -726,6 +726,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1988,7 +2047,7 @@ impl FakeQuery {
         __this.table = table;
         __this.op = "select".to_string();
         __this.values = ();
-        __this.filters = serde_json::json!({});
+        __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.order_desc = None;
         __this.lim = None;
         __this
@@ -2022,13 +2081,19 @@ impl FakeQuery {
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
             rows.push(row);
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(vec![row]))]);
+            return __XlateNamespace::new(vec![(
+                "data".to_string(),
+                serde_json::to_value(&(vec![(row).clone()])).unwrap(),
+            )]);
         }
         if self.op.as_str() == "update" {
             for r in r#match {
                 r.update(self.values);
             }
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(r#match))]);
+            return __XlateNamespace::new(vec![(
+                "data".to_string(),
+                serde_json::to_value(&(r#match)).unwrap(),
+            )]);
         }
         if (self.order_desc).is_some() {
             let (mut col, mut desc) = self.order_desc;
@@ -2046,7 +2111,7 @@ impl FakeQuery {
                 __v
             };
         }
-        __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>()))])
+        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>())).unwrap())])
     }
 }
 
@@ -2057,12 +2122,28 @@ pub struct FakeDB {
 impl FakeDB {
     pub fn new(rows: Value) -> Self {
         let mut __this = Self { rows: None };
-        __this.rows = Some(serde_json::json!(rows
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null))
-            .collect::<Vec<_>>()));
+        __this.rows = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rows);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null))
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub fn table<__T0>(&mut self, __arg0: __T0) {
@@ -2205,7 +2286,7 @@ impl RatingTest {
         todo!("UNIMPLEMENTED: method `by_id` has unannotated parameter `db`")
     }
     pub async fn test_village_win_saves_everyone(&mut self) {
-        let mut db = FakeDB::new(serde_json::json!(()));
+        let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         let mut game = game_with(HashMap::from([
             (1, "人狼"),
@@ -2219,17 +2300,48 @@ impl RatingTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for pid in (2, 3, 4).into_iter() {
+        for pid in {
+            let __t = ((2, 3, 4));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
-        for pid in (1, 5).into_iter() {
+        for pid in {
+            let __t = ((1, 5));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub async fn test_result_does_not_depend_on_order(&mut self) {
-        let mut rows = ((1, 1600.0), (2, 1400.0), (3, 1500.0), (4, 1550.0)).into_iter().filter_map(|__comp_item| { let (i, r) = __comp_item.clone(); Some(serde_json::json!({ "id": i, "player_id": i, "rating": r, "wins": 0, "losses": 0, "games_played": 0 })) }).collect::<Vec<_>>();
+        let mut rows = {
+            let __t = (((1, 1600.0), (2, 1400.0), (3, 1500.0), (4, 1550.0)));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (i, r) = __comp_item.clone();
+            Some(serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&(i)).unwrap()),
+                    (
+                        ("player_id").to_string(),
+                        serde_json::to_value(&(i)).unwrap(),
+                    ),
+                    (("rating").to_string(), serde_json::to_value(&(r)).unwrap()),
+                    (("wins").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (("losses").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (
+                        ("games_played").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+        })
+        .collect::<Vec<_>>();
         let mut roles = HashMap::from([
             (1, "人狼"),
             (2, "占い師"),
@@ -2237,8 +2349,8 @@ impl RatingTest {
             (4, "一般通過あごむに"),
         ]);
         let (mut a, mut b) = (
-            FakeDB::new(serde_json::json!(rows)),
-            FakeDB::new(serde_json::json!(rows)),
+            FakeDB::new(serde_json::to_value(&(rows)).unwrap()),
+            FakeDB::new(serde_json::to_value(&(rows)).unwrap()),
         );
         self.r#use(a);
         (self.cog()._process_elo_ratings(game_with(roles))).await;
@@ -2246,12 +2358,12 @@ impl RatingTest {
         let mut g = game_with(roles);
         g.players.reverse();
         (self.cog()._process_elo_ratings(g)).await;
-        for pid in roles.into_iter() {
+        for pid in (roles).keys().cloned().collect::<Vec<_>>().into_iter() {
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub async fn test_second_game_updates_existing_rows(&mut self) {
-        let mut db = FakeDB::new(serde_json::json!(()));
+        let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         let mut roles = HashMap::from([(1, "人狼"), (2, "占い師"), (3, "騎士")]);
         (self.cog()._process_elo_ratings(game_with(roles))).await;
@@ -2282,7 +2394,7 @@ impl RatingTest {
         .await;
     }
     pub async fn test_ranking_shows_saved_ratings(&mut self) {
-        let mut db = FakeDB::new(serde_json::json!(()));
+        let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         (self.cog()._process_elo_ratings(game_with(HashMap::from([
             (1, "人狼"),
@@ -2295,10 +2407,13 @@ impl RatingTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut cog = self.cog();
-        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut embed = (cog.rating_embed(__XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
-            ("display_name".to_string(), serde_json::json!("me")),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("me")).unwrap(),
+            ),
         ])))
         .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2321,11 +2436,14 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        for p in (ROOT, ROOT.join("tests")).into_iter() {
-            if !Vec::<String>::new().contains(&format!("{}", p)) {
+        for p in {
+            let __t = ((ROOT, ROOT.join("tests")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
                 {
                     let _ = 0;
-                    let _ = format!("{}", p);
+                    let _ = p.to_string_lossy().into_owned();
                 };
             }
         }

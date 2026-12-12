@@ -27,6 +27,22 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -886,12 +902,107 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/mining.py:96:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![(
+            ("users").to_string(),
+            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+        )]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/mining.py:100:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if (users.is_object()) {
+        for (uid, entry) in users.as_object().unwrap().iter() {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut last = __get(&entry, "last");
+            let mut left = __get(&entry, "session_left");
+            let mut last_dig = __get(&entry, "last_dig");
+            let mut ready_at = __get(&entry, "ready_at");
+            let mut debt = __get(&entry, "session_debt");
+            (state)
+                .get("users")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                .clone()[format!("{}", uid)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("last").to_string(),
+                            serde_json::to_value(&(if (last.is_string()) { last } else { () }))
+                                .unwrap(),
+                        ),
+                        (
+                            ("session_left").to_string(),
+                            serde_json::to_value(
+                                &(if (left.is_i64() || left.is_u64()) && left > 0 {
+                                    (left as i64)
+                                } else {
+                                    0
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("direct").to_string(),
+                            serde_json::to_value(&(__truthy(&__get(&entry, "direct")))).unwrap(),
+                        ),
+                        (
+                            ("last_dig").to_string(),
+                            serde_json::to_value(
+                                &(if (last_dig.is_string()) { last_dig } else { () }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("session_debt").to_string(),
+                            serde_json::to_value(
+                                &(if ((debt.is_i64() || debt.is_u64()) || debt.is_f64())
+                                    && !(debt.is_boolean())
+                                    && debt > 0
+                                {
+                                    (debt as f64)
+                                } else {
+                                    0.0
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("ready_at").to_string(),
+                            serde_json::to_value(
+                                &(if (ready_at.is_string()) { ready_at } else { () }),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+    }
+    state
+}
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"MINING_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"MINING_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: class MiningStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/mining.py:141:0)

@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 509,
- "full": 422,
- "partial": 25,
+ "total": 518,
+ "full": 416,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:17:0",
@@ -265,12 +265,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_levelup_notify.py:241:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_levelup_notify.py:244:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -423,6 +417,18 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_levelup_notify.py:132:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:141:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_levelup_notify.py:142:38",
    "node": "DictLit",
    "rule": "py-dict",
@@ -435,7 +441,19 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_levelup_notify.py:158:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_levelup_notify.py:160:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:168:27",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

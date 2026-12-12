@@ -2531,6 +2531,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3955,7 +4014,7 @@ impl PanelV2StateTest {
         // UNIMPLEMENTED: assignment to discord UI .embed attribute is unsupported (tests/test_panel_v2.py:17:8)
         // UNIMPLEMENTED: assignment to discord UI .refresh attribute is unsupported (tests/test_panel_v2.py:18:8)
         let mut wrapped = as_panel_v2(panel);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (wrapped.refresh(interaction, "保存しました")).await;
         panel
             .refresh
@@ -3975,7 +4034,7 @@ impl PanelV2StateTest {
         );
     }
     pub async fn test_normal_message_v2_edit_clears_legacy_payloads(&mut self) {
-        let mut message = __XlateNamespace::new(vec![("edit".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut message = __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut wrapped = as_panel_v2(VoicePanelView(()));
         (edit_message_v2(message, wrapped)).await;
         let mut payload = message.get_attr("edit").call_args.kwargs;
@@ -4006,7 +4065,7 @@ impl PanelV2StateTest {
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[1 as usize].children[0 as usize];
         select._values = vec!["connection".to_string()];
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4033,7 +4092,7 @@ impl PanelV2StateTest {
         let mut select = wrapped.children[0 as usize].children[1 as usize].children[0 as usize];
         select._view = panel;
         select._values = vec!["connection".to_string()];
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
         let mut next_view = interaction
             .get_attr("response")
@@ -4050,7 +4109,7 @@ impl PanelV2StateTest {
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[2 as usize].children[0 as usize];
         select._values = vec![select.options[0 as usize].value];
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4062,7 +4121,7 @@ impl PanelV2StateTest {
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[2 as usize].children[0 as usize];
         select._values = vec![select.options[0 as usize].value];
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4262,7 +4321,7 @@ impl PanelV2MediaAndTruncationTest {
         // project import `core.support` resolved via crate::
         let mut embed = __XlateEmbed::new(
             Some("長文".to_string()),
-            Some("あ" * 5000.to_string()),
+            Some(("あ").repeat((5000).max(0) as usize)),
             None,
             None,
             None,
@@ -4287,8 +4346,8 @@ impl PanelV2MediaAndTruncationTest {
             None,
         ));
         __xlate_assert_not_in(
-            __XlatePyVal::Str(crate::core::support::panel_v2::TRUNCATION_MARKER.to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str((crate::core::support::panel_v2::TRUNCATION_MARKER).to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -4307,10 +4366,19 @@ impl PanelV2MediaAndTruncationTest {
         let mut edit_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![
-                ("is_done".to_string(), serde_json::json!(|| false)),
-                ("edit_message".to_string(), serde_json::json!(edit_message))
-            ])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    (
+                        "is_done".to_string(),
+                        serde_json::to_value(&(|| false)).unwrap(),
+                    ),
+                    (
+                        "edit_message".to_string(),
+                        serde_json::to_value(&(edit_message)).unwrap(),
+                    ),
+                ])),
+            )
+            .unwrap(),
         )]);
         let mut file = discord.File(__XlateBytesIO::new(vec![112u8, 110u8, 103u8]));
         (edit_panel_v2(interaction, wrapped)).await;
@@ -4323,7 +4391,7 @@ impl PanelV2MediaAndTruncationTest {
     pub async fn test_edit_message_v2_passes_files(&mut self) {
         // import io (mapped)
         // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (tests/test_panel_v2.py:201:8)
-        let mut message = __XlateNamespace::new(vec![("edit".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut message = __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut view = {
             let __ui_1 = None;
             __XlateView::new_layout(__ui_1)

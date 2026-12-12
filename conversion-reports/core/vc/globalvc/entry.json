@@ -94,7 +94,7 @@
    "src": "core/vc/globalvc/entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): logger, ROOMS, GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _watchdog_interval_seconds, _can_delete_room, rotate_room_themes, _room_members"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): logger, ROOMS, GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members"
   },
   {
    "src": "core/vc/globalvc/entry.py:34:0",

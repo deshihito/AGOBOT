@@ -2,9 +2,9 @@
  "source": "tests/test_music_autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 607,
- "full": 505,
- "partial": 12,
+ "total": 721,
+ "full": 629,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_music_autoplay.py:15:0",
@@ -223,12 +223,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_music_autoplay.py:132:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `select_autoplay_candidate` has no rule"
-  },
-  {
    "src": "tests/test_music_autoplay.py:138:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -253,12 +247,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_music_autoplay.py:144:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `select_autoplay_candidate` has no rule"
-  },
-  {
    "src": "tests/test_music_autoplay.py:146:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -271,28 +259,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_music_autoplay.py:147:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `select_autoplay_candidate` has no rule"
-  },
-  {
    "src": "tests/test_music_autoplay.py:149:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:152:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:152:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `select_autoplay_candidate` has no rule"
   },
   {
    "src": "tests/test_music_autoplay.py:158:8",
@@ -307,31 +277,7 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_music_autoplay.py:161:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `select_autoplay_candidate` has no rule"
-  },
-  {
    "src": "tests/test_music_autoplay.py:165:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:176:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_weighted_pick` has no rule"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:177:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -373,30 +319,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_autoplay.py:245:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:247:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:248:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:253:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_music_autoplay.py:254:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -409,22 +331,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_autoplay.py:264:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_music_autoplay.py:265:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:271:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_music_autoplay.py:272:28",
@@ -434,12 +344,6 @@
   },
   {
    "src": "tests/test_music_autoplay.py:273:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_autoplay.py:274:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -457,12 +361,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_autoplay.py:282:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_music_autoplay.py:283:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -475,10 +373,16 @@
    "reason": "method `_cog` has unannotated parameter `state`"
   },
   {
-   "src": "tests/test_music_autoplay.py:296:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_state` cannot be determined uniquely from its return statements"
+   "src": "tests/test_music_autoplay.py:298:21",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Queue()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:306:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_music_autoplay.py:310:8",
@@ -591,10 +495,46 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tests/test_music_autoplay.py:143:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:153:22",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:155:25",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:169:22",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:171:25",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_music_autoplay.py:224:19",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:296:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_state` inferred as `Value`"
   },
   {
    "src": ":0:0",

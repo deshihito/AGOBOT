@@ -2,9 +2,9 @@
  "source": "core/general/ai/cog.py",
  "from": "python",
  "to": "rust",
- "total": 136,
- "full": 101,
- "partial": 21,
+ "total": 265,
+ "full": 226,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/ai/cog.py:12:0",
@@ -31,16 +31,28 @@
    "reason": "function `_reply_without_localization` has unannotated parameter(s): ctx"
   },
   {
-   "src": "core/general/ai/cog.py:78:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _first_json_object: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/ai/cog.py:112:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/general/ai/cog.py:121:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_as_bool` has unannotated parameter(s): value"
+   "src": "core/general/ai/cog.py:117:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/cog.py:126:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/cog.py:126:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
   },
   {
    "src": "core/general/ai/cog.py:146:20",
@@ -193,6 +205,18 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/cog.py:127:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/cog.py:129:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

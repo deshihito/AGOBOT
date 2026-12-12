@@ -2,15 +2,27 @@
  "source": "core/ads.py",
  "from": "python",
  "to": "rust",
- "total": 172,
- "full": 144,
- "partial": 21,
+ "total": 272,
+ "full": 240,
+ "partial": 22,
  "unsupported": [
   {
-   "src": "core/ads.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _get_kv: return type annotation has no Rust equivalent in v1"
+   "src": "core/ads.py:91:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_kv_factory` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/ads.py:93:4",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
+  },
+  {
+   "src": "core/ads.py:95:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
    "src": "core/ads.py:98:0",
@@ -19,10 +31,16 @@
    "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
   },
   {
-   "src": "core/ads.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `partner_creatives_from_records` has unannotated parameter(s): records"
+   "src": "core/ads.py:128:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/ads.py:130:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
   },
   {
    "src": "core/ads.py:155:4",
@@ -145,6 +163,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/ads.py:116:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

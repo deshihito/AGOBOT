@@ -4,6 +4,22 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -98,6 +114,22 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -625,9 +657,112 @@ pub fn enabled() -> bool {
     !(routes()).is_empty()
 }
 
-// UNIMPLEMENTED: function fetch_kiosapi_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:99:0)
+pub async fn fetch_kiosapi_models() -> Vec<Value> {
+    let mut key = {
+        let __v = (std::env::var(&"AI_KIOSAPI_API_KEY")
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            std::env::var(&"KIOSAPI_API_KEY")
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+        }
+    };
+    if !(!(key).is_empty()) {
+        return vec![];
+    }
+    let mut base_url = {
+        let __chars = "/";
+        std::env::var(&"AI_KIOSAPI_BASE_URL")
+            .unwrap_or_else(|_| "https://kiosapi.com/v1".to_string())
+            .trim()
+            .to_string()
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    };
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:106:4)
+    {
+        let mut __v = payload
+            .get("data", vec![])
+            .into_iter()
+            .filter(|model| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && model["id"].strip()
+            })
+            .map(|model| model)
+            .clone();
+        let __kf = |model| model["id"].lower();
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
-// UNIMPLEMENTED: function fetch_apinex_free_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:120:0)
+pub async fn fetch_apinex_free_models() -> Vec<Value> {
+    let mut key = {
+        let __v = (std::env::var(&"AI_APINEX_API_KEY")
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            std::env::var(&"APINEX_API_KEY")
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+        }
+    };
+    if !(!(key).is_empty()) {
+        return vec![];
+    }
+    let mut base_url = {
+        let __chars = "/";
+        std::env::var(&"AI_APINEX_BASE_URL")
+            .unwrap_or_else(|_| "https://api.apinex.bond/v1".to_string())
+            .trim()
+            .to_string()
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    };
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:127:4)
+    {
+        let mut __v = payload
+            .get("data", vec![])
+            .into_iter()
+            .filter(|model| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && model["id"].startswith("free/")
+                    && model["id"].strip()
+            })
+            .map(|model| model)
+            .clone();
+        let __kf = |model| model["id"].lower();
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
 pub const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
     "prompt",
@@ -639,9 +774,88 @@ pub const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
     "input_cache_write",
 );
 
-// UNIMPLEMENTED: function `_numes_is_free` has unannotated parameter(s): model (core/general/ai/ai_provider_router.py:146:0)
+pub fn _numes_is_free(model: &Value) -> bool {
+    let mut pricing = __get(&model, "pricing");
+    if !(pricing.is_object()) {
+        return false;
+    }
+    if !pricing.get("prompt").is_some() || !pricing.get("completion").is_some() {
+        return false;
+    }
+    for field in {
+        let __t = (_NUMES_PRICE_FIELDS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+        ]
+        .into_iter()
+    } {
+        if !pricing.get(field).is_some() {
+            continue;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `InvalidOperation` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_provider_router.py:161:8)
+    }
+    true
+}
 
-// UNIMPLEMENTED: function fetch_numes_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:169:0)
+pub async fn fetch_numes_models() -> Vec<Value> {
+    let mut key = {
+        let __v = (std::env::var(&"AI_NUMES_API_KEY")
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            std::env::var(&"NUMES_API_KEY")
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+        }
+    };
+    if !(!(key).is_empty()) {
+        return vec![];
+    }
+    let mut base_url = {
+        let __chars = "/";
+        std::env::var(&"AI_NUMES_BASE_URL")
+            .unwrap_or_else(|_| "https://api.numes.ai/api/v1".to_string())
+            .trim()
+            .to_string()
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    };
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:180:4)
+    {
+        let mut __v = payload
+            .get("data", vec![])
+            .into_iter()
+            .filter(|model| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && model["id"].strip()
+                    && _numes_is_free(model)
+            })
+            .map(|model| model)
+            .clone();
+        let __kf = |model| model["id"].lower();
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
 pub async fn _ensure_numes_free_model(model: String) {
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_provider_router.py:201:4)
@@ -682,18 +896,250 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
     vec![]
 }
 
-// UNIMPLEMENTED: function `supports_images` has unannotated parameter(s): metadata (core/general/ai/ai_provider_router.py:228:0)
+pub fn supports_images(provider: String, model: String, metadata: Option<Value>) -> bool {
+    let mut name = provider.to_lowercase();
+    if name.as_str() == "apinex" {
+        let mut model_id = {
+            let __s = &model.to_lowercase();
+            __s.strip_prefix(&"free/").unwrap_or(__s).to_string()
+        };
+        let mut documented = (
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "claude-sonnet-5.5",
+            "claude-opus-5.5",
+            "gpt-5.6-luna",
+            "gpt-5.6-sol",
+            "gpt-6-luna",
+            "gpt-6-astra",
+        );
+        return {
+            let __t = (documented);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+            ]
+            .into_iter()
+        }
+        .any(|candidate| {
+            model_id == *candidate || model_id.starts_with(&format!("{}{}", *candidate, "-"))
+        });
+    }
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        return false;
+    }
+    let mut chat = metadata.get("chat_capabilities")
+        || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+    let mut upstream = metadata.get("upstream_metadata")
+        || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+    let mut modality_values = (
+        metadata.get("input_modalities"),
+        metadata.get("modalities"),
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            chat.get("input_modalities")
+        } else {
+            ()
+        },
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            upstream.get("input_modalities")
+        } else {
+            ()
+        },
+    );
+    modality_values.into_iter().any(|values| {
+        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && *values.into_iter().any(|value| {
+                std::collections::HashSet::from([
+                    "image".to_string(),
+                    "images".to_string(),
+                    "vision".to_string(),
+                ])
+                .contains(&format!("{}", *value).to_lowercase())
+            })
+    })
+}
 
-// UNIMPLEMENTED: function `chat_with_model` has unannotated parameter(s): messages (core/general/ai/ai_provider_router.py:256:0)
+pub async fn chat_with_model(
+    provider: String,
+    model: String,
+    messages: Vec<Value>,
+    max_tokens: i64,
+    reasoning_effort: Option<String>,
+) -> Answer {
+    let mut name = provider
+        .trim()
+        .to_string()
+        .to_lowercase()
+        .replace(&"-", &"_");
+    let mut prefix = format!("AI_{}", name.to_uppercase());
+    let mut key = {
+        let __v = (std::env::var(&format!("{}_API_KEY", prefix))
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            std::env::var(&format!("{}_API_KEY", name.to_uppercase()))
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+        }
+    };
+    let mut base_url = {
+        let __v = (std::env::var(&format!("{}_BASE_URL", prefix))
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            BASE_URLS
+                .iter()
+                .find(|(__k, _)| *__k == name.as_str())
+                .map(|(_, __v)| *__v)
+                .unwrap_or(if name.as_str() == "kiosapi" {
+                    "https://kiosapi.com/v1"
+                } else {
+                    ""
+                })
+        }
+    };
+    if !(!(key).is_empty()) || !(base_url) || !(!(model).is_empty()) {
+        __xlate_raise(
+            "RuntimeError",
+            format!("{}", "指定プロバイダーの設定がありません"),
+        );
+    }
+    if name.as_str() == "numes" {
+        (_ensure_numes_free_model(model)).await;
+    } else if name.as_str() == "apinex" && !(model.starts_with(&"free/")) {
+        __xlate_raise("ModelNotAllowedError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。APInex は Free カテゴリ（`free/` 始まり）のモデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
+    }
+    if !supported_reasoning_efforts(name, model).contains(&reasoning_effort) {
+        reasoning_effort = ();
+    }
+    let mut route = Route::new(name, model, base_url.rstrip("/"), key);
+    let mut text = (_call(route, messages, max_tokens, reasoning_effort)).await;
+    Answer::new(text, name, model)
+}
 
 pub fn _retry_after(value: Option<String>) -> f64 {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope (core/general/ai/ai_provider_router.py:284:4)
     std::cmp::max(1, std::cmp::min(seconds, 300))
 }
 
-// UNIMPLEMENTED: function `_call` has unannotated parameter(s): messages (core/general/ai/ai_provider_router.py:291:0)
+pub async fn _call(
+    route: Route,
+    messages: Vec<Value>,
+    max_tokens: i64,
+    reasoning_effort: Option<String>,
+) -> String {
+    let mut headers = serde_json::Value::Object(
+        vec![
+            (
+                ("Authorization").to_string(),
+                serde_json::to_value(&(format!("Bearer {}", route.api_key))).unwrap(),
+            ),
+            (
+                ("Content-Type").to_string(),
+                serde_json::to_value(&("application/json")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    let mut payload: Value = serde_json::Value::Object(
+        vec![
+            (
+                ("model").to_string(),
+                serde_json::to_value(&(route.model)).unwrap(),
+            ),
+            (
+                ("messages").to_string(),
+                serde_json::to_value(&(messages)).unwrap(),
+            ),
+            (
+                ("max_tokens").to_string(),
+                serde_json::to_value(&(max_tokens)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if {
+        let __v = (reasoning_effort).clone();
+        if __v.is_some() {
+            std::collections::HashSet::from([
+                "low".to_string(),
+                "medium".to_string(),
+                "high".to_string(),
+            ])
+            .contains(&reasoning_effort)
+        } else {
+            __v
+        }
+    } {
+        payload["reasoning_effort"] = serde_json::to_value(&(reasoning_effort)).unwrap();
+    }
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:299:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (content) escape into enclosing scope (core/general/ai/ai_provider_router.py:309:4)
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        let mut content = content
+            .into_iter()
+            .filter(|part| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            })
+            .map(|part| part.get("text", ""))
+            .join("\n");
+    }
+    let mut text = format!("{}", content || !("").is_empty())
+        .trim()
+        .to_string();
+    if !(!(text).is_empty()) {
+        __xlate_raise("RuntimeError", format!("{}", "回答本文が空です"));
+    }
+    text
+}
 
-// UNIMPLEMENTED: function `chat` has unannotated parameter(s): messages (core/general/ai/ai_provider_router.py:324:0)
+pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
+    let mut configured = routes();
+    if !(!(configured).is_empty()) {
+        __xlate_raise(
+            "RuntimeError",
+            format!("{}", "利用可能なAIプロバイダーが設定されていません"),
+        );
+    }
+    let mut deadline = __xlate_monotonic() + (REQUEST_BUDGET_SECONDS as f64);
+    for route in configured {
+        if __data__cooldown_until()
+            .get(&route.name)
+            .cloned()
+            .unwrap_or(0)
+            > __xlate_monotonic()
+        {
+            continue;
+        }
+        let mut remaining = deadline - __xlate_monotonic();
+        if remaining <= 0.0 {
+            break;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_provider_router.py:335:8)
+    }
+    __xlate_raise(
+        "RuntimeError",
+        format!("{}", "全AIプロバイダーが応答できませんでした"),
+    );
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

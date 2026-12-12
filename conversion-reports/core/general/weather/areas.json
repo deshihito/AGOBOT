@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 332,
- "full": 324,
+ "full": 325,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/weather/areas.py:96:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
   {
    "src": "core/general/weather/areas.py:35:31",
    "node": "DictComp",

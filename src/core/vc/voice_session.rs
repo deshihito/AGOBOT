@@ -24,6 +24,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -413,6 +415,7 @@ pub struct VoiceLease {
     pub user_name: String,
     pub started_at: f64,
     pub cleanup: Option<Cleanup>,
+    pub text_channel: Value,
 }
 impl std::fmt::Display for VoiceLease {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -434,6 +437,8 @@ impl std::fmt::Display for VoiceLease {
         write!(__f, "started_at={}", __xlate_fmt_f64(self.started_at))?;
         write!(__f, ", ")?;
         write!(__f, "cleanup={:?}", self.cleanup)?;
+        write!(__f, ", ")?;
+        write!(__f, "text_channel={:?}", self.text_channel)?;
         write!(__f, ")")
     }
 }
@@ -444,6 +449,7 @@ impl VoiceLease {
         user_name: String,
         started_at: f64,
         cleanup: Option<Cleanup>,
+        text_channel: &Value,
     ) -> Self {
         Self {
             feature,
@@ -451,25 +457,30 @@ impl VoiceLease {
             user_name,
             started_at,
             cleanup,
+            text_channel,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:109:4)
 }
 
 #[derive(Clone, Debug)]
 pub struct VoiceSession {
+    pub guild: Value,
     pub feature: String,
     pub user_id: i64,
     pub user_name: String,
     pub channel_id: Option<i64>,
     pub started_at: f64,
     pub cleanup: Option<Cleanup>,
+    pub text_channel: Value,
+    pub vc: Value,
     pub idle_exempt: bool,
     pub shared_leases: HashMap<String, VoiceLease>,
 }
 impl std::fmt::Display for VoiceSession {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "VoiceSession(")?;
+        write!(__f, "guild={:?}", self.guild)?;
+        write!(__f, ", ")?;
         write!(
             __f,
             "feature='{}'",
@@ -490,6 +501,10 @@ impl std::fmt::Display for VoiceSession {
         write!(__f, ", ")?;
         write!(__f, "cleanup={:?}", self.cleanup)?;
         write!(__f, ", ")?;
+        write!(__f, "text_channel={:?}", self.text_channel)?;
+        write!(__f, ", ")?;
+        write!(__f, "vc={:?}", self.vc)?;
+        write!(__f, ", ")?;
         write!(
             __f,
             "idle_exempt={}",
@@ -502,29 +517,32 @@ impl std::fmt::Display for VoiceSession {
 }
 impl VoiceSession {
     pub fn new(
+        guild: &Value,
         feature: String,
         user_id: i64,
         user_name: String,
         channel_id: Option<i64>,
         started_at: f64,
         cleanup: Option<Cleanup>,
+        text_channel: &Value,
+        vc: &Value,
         idle_exempt: bool,
         shared_leases: HashMap<String, VoiceLease>,
     ) -> Self {
         Self {
+            guild,
             feature,
             user_id,
             user_name,
             channel_id,
             started_at,
             cleanup,
+            text_channel,
+            vc,
             idle_exempt,
             shared_leases,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:114:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:121:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:122:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:123:4)
     pub fn guild_id(&self) -> i64 {
         self.guild.id

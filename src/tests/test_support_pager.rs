@@ -659,6 +659,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2037,15 +2096,96 @@ impl ShortcutManageDeleteTest {
         use crate::core::general::shortcuts::ShortcutManagerView;
         // project import `core.support` resolved via crate::
         let mut rows = vec![
-            serde_json::json!({ "id": "a1", "trigger": "aaa", "action": HashMap::from([("root".to_string(), "support"), ("value".to_string(), "x")]) }),
-            serde_json::json!({ "id": "b2", "trigger": "bbb", "action": HashMap::from([("root".to_string(), "support"), ("value".to_string(), "y")]) }),
+            serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&("a1")).unwrap()),
+                    (
+                        ("trigger").to_string(),
+                        serde_json::to_value(&("aaa")).unwrap(),
+                    ),
+                    (
+                        ("action").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("root").to_string(),
+                                    serde_json::to_value(&("support")).unwrap(),
+                                ),
+                                (("value").to_string(), serde_json::to_value(&("x")).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&("b2")).unwrap()),
+                    (
+                        ("trigger").to_string(),
+                        serde_json::to_value(&("bbb")).unwrap(),
+                    ),
+                    (
+                        ("action").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("root").to_string(),
+                                    serde_json::to_value(&("support")).unwrap(),
+                                ),
+                                (("value").to_string(), serde_json::to_value(&("y")).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
         let mut state =
             HashMap::from([("rows".to_string(), rows.iter().cloned().collect::<Vec<_>>())]);
         // UNIMPLEMENTED: function `fake_remove` has unannotated parameter(s): store, guild_id, user_id, item_id (tests/test_support_pager.py:178:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support_pager.py:181:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ({
+                    let __v = ((state)
+                        .get("rows")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rows")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|r| {
+                    (r).get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("b2").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.response.edits).len() as i64) as i128),
@@ -2055,9 +2195,12 @@ impl ShortcutManageDeleteTest {
         );
         let mut new_wrapper = interaction.response.edits[0 as usize]["view"];
         let mut new_selects = walk(new_wrapper)
-            .into_iter()
-            .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            .map(|item| item)
+            .iter()
+            .filter(|item| {
+                let _ = &**item;
+                false
+            })
+            .map(|item| *item)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((new_selects).len() as i64) as i128),

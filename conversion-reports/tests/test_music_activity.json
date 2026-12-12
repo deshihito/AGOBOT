@@ -2,9 +2,9 @@
  "source": "tests/test_music_activity.py",
  "from": "python",
  "to": "rust",
- "total": 133,
- "full": 95,
- "partial": 5,
+ "total": 159,
+ "full": 120,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_music_activity.py:3:0",
@@ -49,10 +49,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:30:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_state` cannot be determined uniquely from its return statements"
+   "src": "tests/test_music_activity.py:39:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_music_activity.py:43:19",
@@ -211,6 +211,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_activity.py:30:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_state` inferred as `Value`"
   },
   {
    "src": ":0:0",

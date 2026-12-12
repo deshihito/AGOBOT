@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 197,
- "full": 158,
+ "full": 162,
  "partial": 23,
  "unsupported": [
   {
@@ -23,30 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_language.py:61:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gvc_language.py:62:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_language.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_language.py:66:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_gvc_language.py:70:0",

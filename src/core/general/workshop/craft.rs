@@ -27,8 +27,22 @@
 //! - 委託加工（core/general/workshop/workshop.py）は同じテーブルを rare 重み倍率つきで
 //!   引く。rare=True の結果行が「レア結果」で、倍率の対象になる。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -720,6 +734,675 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 pub use crate::core::general::items::items::ItemError;
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore (core/general/workshop/craft.py:37:0)
 
+pub fn __data_RECIPES() -> &'static Vec<Value> {
+    static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("scrap", "scrap"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("gold_scrap", 1, 15, true),
+                                ("metal_piece", 1, 25, false),
+                                ("scrap", 1, 60, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("scrap", "metal_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("circuit_piece", 1, 35, false),
+                                ("metal_piece", 1, 35, false),
+                                ("scrap", 1, 25, false),
+                                ("gold_scrap", 1, 5, true),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("scrap", "circuit_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("circuit_piece", 1, 45, false),
+                                ("metal_piece", 1, 30, false),
+                                ("scrap", 1, 15, false),
+                                ("precision_parts", 1, 10, true),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("scrap", "gold_scrap"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("metal_piece", 1, 60, false),
+                                ("scrap", 1, 30, false),
+                                ("gold_scrap", 1, 10, true),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("metal_piece", "metal_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("circuit_piece", 1, 65, false),
+                                ("alloy_plate", 1, 5, true),
+                                ("scrap", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("circuit_piece", "circuit_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("circuit_board", 1, 65, false),
+                                ("precision_parts", 1, 5, true),
+                                ("scrap", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("alloy_plate", "alloy_plate"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("reinforced_frame", 1, 65, false),
+                                ("reinforced_alloy", 1, 5, true),
+                                ("scrap", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("circuit_board", "circuit_board"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("precision_parts", 1, 65, false),
+                                ("reinforced_alloy", 1, 5, true),
+                                ("scrap", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("reinforced_alloy", "reinforced_alloy"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("reinforced_frame", 1, 65, false),
+                                ("mystery_crystal", 1, 5, true),
+                                ("scrap", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("precision_parts", "precision_parts"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("mystery_crystal", 1, 10, true),
+                                ("precision_parts", 1, 40, false),
+                                ("scrap", 1, 50, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("reinforced_frame", "reinforced_frame"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("ago_core", 1, 25, true),
+                                ("reinforced_frame", 1, 45, false),
+                                ("scrap", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("metal_piece", "circuit_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("circuit_board", 1, 40, false),
+                                ("circuit_piece", 1, 30, false),
+                                ("alloy_plate", 1, 15, true),
+                                ("scrap", 1, 15, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("metal_piece", "gold_scrap"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("circuit_piece", 1, 40, false),
+                                ("metal_piece", 1, 40, false),
+                                ("gold_scrap", 1, 20, true),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("alloy_plate", "metal_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("reinforced_frame", 1, 40, false),
+                                ("alloy_plate", 1, 35, false),
+                                ("reinforced_alloy", 1, 25, true),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("alloy_plate", "circuit_board"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("reinforced_frame", 1, 35, false),
+                                ("precision_parts", 1, 30, false),
+                                ("reinforced_alloy", 1, 20, true),
+                                ("scrap", 1, 15, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("circuit_board", "circuit_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("precision_parts", 1, 40, false),
+                                ("circuit_board", 1, 30, false),
+                                ("reinforced_alloy", 1, 20, true),
+                                ("scrap", 1, 10, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("precision_parts", "circuit_board"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("computing_unit", 1, 45, false),
+                                ("precision_parts", 1, 30, false),
+                                ("circuit_board", 1, 15, false),
+                                ("mystery_crystal", 1, 10, true),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("reinforced_alloy", "metal_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("reinforced_frame", 1, 45, false),
+                                ("reinforced_alloy", 1, 25, false),
+                                ("alloy_plate", 1, 15, false),
+                                ("mystery_crystal", 1, 5, true),
+                                ("scrap", 1, 10, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("reinforced_alloy", "circuit_piece"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("precision_parts", 1, 30, false),
+                                ("reinforced_alloy", 1, 35, false),
+                                ("reinforced_frame", 1, 20, false),
+                                ("mystery_crystal", 1, 5, true),
+                                ("scrap", 1, 10, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("reinforced_frame", "precision_parts"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("ago_core", 1, 15, true),
+                                ("reinforced_frame", 1, 45, false),
+                                ("precision_parts", 1, 40, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("reinforced_frame", "reinforced_alloy"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("ago_core", 1, 25, true),
+                                ("reinforced_frame", 1, 40, false),
+                                ("reinforced_alloy", 1, 35, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("mystery_crystal", "reinforced_alloy"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("ago_core", 1, 30, true),
+                                ("reinforced_alloy", 1, 50, false),
+                                ("mystery_crystal", 1, 20, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("mystery_crystal", "precision_parts"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("ago_core", 1, 10, true),
+                                ("precision_parts", 1, 65, false),
+                                ("mystery_crystal", 1, 25, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("gold_scrap", "gold_scrap"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("platinum_scrap", 1, 3, true),
+                                ("gold_scrap", 1, 17, false),
+                                ("mystery_crystal", 1, 10, true),
+                                ("scrap", 1, 50, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("mystery_crystal", "mystery_crystal"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("ago_core", 1, 5, true),
+                                ("mystery_crystal", 1, 15, false),
+                                ("scrap", 1, 80, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("inputs").to_string(),
+                        serde_json::to_value(&(("computing_unit", "ago_core"))).unwrap(),
+                    ),
+                    (
+                        ("hidden").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("outcomes").to_string(),
+                        serde_json::to_value(
+                            &((
+                                ("enhanced_ago_core", 1, 20, true),
+                                ("ago_core", 1, 50, false),
+                                ("computing_unit", 1, 30, false),
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        )
+    })
+}
+
 pub fn recipe_key(item_a: String, item_b: String) -> (String, String) {
     if item_a <= item_b {
         (item_a, item_b)
@@ -728,16 +1411,57 @@ pub fn recipe_key(item_a: String, item_b: String) -> (String, String) {
     }
 }
 
-// UNIMPLEMENTED: function find_recipe: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:150:0)
+pub fn find_recipe(item_a: String, item_b: String) -> Option<Value> {
+    _RECIPES_BY_KEY.get(&recipe_key(item_a, item_b)).cloned()
+}
 
-// UNIMPLEMENTED: function public_recipes: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:155:0)
+pub fn public_recipes() -> Vec<Value> {
+    __data_RECIPES()
+        .iter()
+        .cloned()
+        .filter(|recipe| {
+            !(__truthy(
+                &(recipe)
+                    .get("hidden")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden")))
+                    .clone(),
+            ))
+        })
+        .map(|recipe| recipe)
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function hidden_recipes: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:164:0)
+pub fn hidden_recipes() -> Vec<Value> {
+    __data_RECIPES()
+        .iter()
+        .cloned()
+        .filter(|recipe| {
+            __truthy(
+                &(recipe)
+                    .get("hidden")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden")))
+                    .clone(),
+            )
+        })
+        .map(|recipe| recipe)
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+}
 
 pub fn craftable_item_ids() -> HashSet<String> {
     let mut ids: HashSet<String> = std::collections::HashSet::new();
-    for recipe in RECIPES {
-        ids.extend(recipe["inputs"].iter().cloned());
+    for recipe in __data_RECIPES() {
+        ids.extend(
+            (recipe)
+                .get("inputs")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inputs")))
+                .clone()
+                .iter()
+                .cloned(),
+        );
     }
     ids.iter()
         .cloned()
@@ -754,9 +1478,73 @@ pub fn combine_rare_boost(factors: Vec<f64>) -> f64 {
     (boost).min(RARE_BOOST_CAP)
 }
 
-// UNIMPLEMENTED: function `outcome_weights` has unannotated parameter(s): recipe (core/general/workshop/craft.py:189:0)
+pub fn outcome_weights(recipe: &Value, rare_boost: f64) -> Vec<f64> {
+    {
+        let __v = ((recipe)
+            .get("outcomes")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+            .clone());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter_map(|__comp_item| {
+        let (_item_id, _count, weight, rare) = __comp_item.clone();
+        Some((weight as f64) * (if rare { rare_boost } else { 1.0 }))
+    })
+    .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function `roll_outcome` has unannotated parameter(s): recipe (core/general/workshop/craft.py:197:0)
+pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (String, i64) {
+    let mut weights = outcome_weights(recipe, rare_boost);
+    let mut total = weights.iter().cloned().sum::<i64>();
+    let mut pick = rng.random() * total;
+    let mut cumulative = 0.0;
+    for ((item_id, count, _weight, _rare), effective) in {
+        let __v = ((recipe)
+            .get("outcomes")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+            .clone());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .zip(weights.iter())
+    .map(|(__a, __b)| (__a.clone(), __b.clone()))
+    .collect::<Vec<_>>()
+    {
+        cumulative += effective;
+        if pick < cumulative {
+            return (item_id, count);
+        }
+    }
+    let (mut item_id, mut count, mut _w, mut _r) = ((recipe)
+        .get("outcomes")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+        .clone())
+    .get((-1) as usize)
+    .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+    .clone();
+    (item_id, count)
+}
 
 pub fn consume_inputs(
     store: ItemStore,
@@ -778,7 +1566,10 @@ pub fn consume_inputs(
         store.remove(user_id, item_a, 2, now);
         return;
     }
-    for item_id in (item_a, item_b).into_iter() {
+    for item_id in {
+        let __t = ((item_a, item_b));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
         if store.count(user_id, item_id, now) < 1 {
             __xlate_raise(
                 "ItemError",
@@ -793,13 +1584,84 @@ pub fn consume_inputs(
     // UNIMPLEMENTED: except handler for unmodeled exception `ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/craft.py:224:4)
 }
 
-// UNIMPLEMENTED: function execute_craft: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:234:0)
+pub fn execute_craft(
+    store: ItemStore,
+    user_id: String,
+    item_a: String,
+    item_b: String,
+    rng: Option<__XlateRandom>,
+    now: Option<__XlateDatetime>,
+    rare_boost: f64,
+) -> Value {
+    if !ITEM_DEFS.contains(&item_a) || !ITEM_DEFS.contains(&item_b) {
+        __xlate_raise("ItemError", format!("{}", "そのアイテムは存在しません。"));
+    }
+    let mut recipe = find_recipe(item_a, item_b);
+    if recipe.is_none() {
+        __xlate_raise(
+            "ItemError",
+            format!("{}", "その組み合わせでは何も作れません。"),
+        );
+    }
+    consume_inputs(store, user_id, item_a, item_b, now);
+    let (mut item_id, mut count) = roll_outcome(
+        recipe,
+        {
+            let __v = (rng).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        },
+        rare_boost,
+    );
+    store.add(user_id, item_id, count);
+    let mut rare = {
+        let __v = (recipe["outcomes"]);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .any(|(row_item, _c, _w, row_rare)| row_item == item_id && row_rare);
+    serde_json::Value::Object(
+        vec![
+            (
+                ("inputs").to_string(),
+                serde_json::to_value(&(recipe_key(item_a, item_b))).unwrap(),
+            ),
+            (
+                ("item").to_string(),
+                serde_json::to_value(&(item_id)).unwrap(),
+            ),
+            (
+                ("count").to_string(),
+                serde_json::to_value(&(count)).unwrap(),
+            ),
+            (("rare").to_string(), serde_json::to_value(&(rare)).unwrap()),
+            (
+                ("recipe").to_string(),
+                serde_json::to_value(&(recipe)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `RECIPES` has an unsupported type annotation (core/general/workshop/craft.py:47:0)
-        // UNIMPLEMENTED: annotated assignment `_RECIPES_BY_KEY` has an unsupported type annotation (core/general/workshop/craft.py:145:0)
+        let mut _RECIPES_BY_KEY: HashMap<(String, String), Value> = __data_RECIPES().iter().map(|recipe| (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), (*recipe).clone())).collect::<std::collections::HashMap<_, _>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

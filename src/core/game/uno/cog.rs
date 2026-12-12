@@ -887,10 +887,10 @@ impl UnoGame {
         __this.channel_id = Some(channel_id);
         __this.host_id = Some(host_id);
         __this.players = vec![];
-        __this.hands = serde_json::json!({});
-        __this.deck = Some(serde_json::json!(vec![]));
-        __this.discard_pile = Some(serde_json::json!(vec![]));
-        __this.current_player_idx = Some(serde_json::json!(0));
+        __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.deck = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.discard_pile = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.current_player_idx = Some(serde_json::to_value(&(0)).unwrap());
         __this.direction = 1;
         __this.is_started = false;
         __this.current_color = None;
@@ -910,14 +910,21 @@ impl UnoGame {
             "黄".to_string(),
             "緑".to_string(),
         ];
-        let mut numbers = (0..10)
+        let mut numbers = ((0..10)
             .collect::<Vec<i64>>()
             .iter()
             .map(|i| format!("{}", *i))
-            .collect::<Vec<_>>()
-            + vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()];
+            .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            (vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()])
+                .iter()
+                .cloned(),
+        )
+        .collect::<Vec<_>>();
         let mut specials = vec!["Wild".to_string(), "Wild+4".to_string()];
-        self.deck = Some(serde_json::json!(vec![]));
+        self.deck = Some(serde_json::to_value(&(vec![])).unwrap());
         for color in colors {
             for num in numbers {
                 let mut count = if num.as_str() == "0" { 1 } else { 2 };
@@ -944,7 +951,7 @@ impl UnoGame {
         __pymod(self.current_player_idx + self.direction * steps, n)
     }
     pub fn advance_turn(&mut self, steps: i64) {
-        self.current_player_idx = Some(serde_json::json!(self.next_turn_idx(steps)));
+        self.current_player_idx = self.next_turn_idx(steps);
     }
 }
 

@@ -2,8 +2,8 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 800,
- "full": 652,
+ "total": 815,
+ "full": 673,
  "partial": 56,
  "unsupported": [
   {
@@ -307,10 +307,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_person_analysis.py:177:8",
+   "src": "tests/test_person_analysis.py:177:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:182:21",
@@ -320,18 +320,6 @@
   },
   {
    "src": "tests/test_person_analysis.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:184:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:185:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -361,34 +349,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_person_analysis.py:239:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_person_card_png` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:240:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_person_analysis.py:244:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:246:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_person_card_png` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:247:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_person_analysis.py:252:8",

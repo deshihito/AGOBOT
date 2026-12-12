@@ -34,7 +34,7 @@
    "src": "tests/test_server_assist_customreplies.py:29:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `reply` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:38:0",

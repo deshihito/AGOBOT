@@ -19,6 +19,17 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1071,12 +1082,19 @@ pub fn normalize(text: String) -> String {
             if {
                 let __v = (out).clone();
                 if !__v.is_empty() {
-                    VOWELS.contains(&__xlate_index(&out, -1 as i64))
+                    VOWELS.get(&__xlate_index(&out, -1 as i64)).is_some()
                 } else {
                     __v
                 }
             } {
-                out.push(VOWELS[__xlate_index(&out, -1 as i64)]);
+                out.push(
+                    (VOWELS)
+                        .get((__xlate_index(&out, -1 as i64)) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                );
             } else if !(out).is_empty() {
                 out.push(__xlate_index(&out, -1 as i64));
             }
@@ -1157,29 +1175,50 @@ impl ShiritoriGame {
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.out = vec![];
         __this.phase = "recruit".to_string();
         __this.topic = None;
         __this.last_word = None;
         __this.used = std::collections::HashSet::new();
         __this.history = vec![];
-        __this.turn_index = Some(serde_json::json!(0));
+        __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.current = None;
         __this.answer = None;
         __this.last_notice = None;
         __this
     }
     pub fn alive(&mut self) -> Vec<Value> {
-        self.players
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .filter(|uid| !self.out.contains(&uid))
-            .map(|uid| uid)
-            .collect::<Vec<_>>()
+        {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|uid| !self.out.contains(&uid))
+        .map(|uid| uid)
+        .collect::<Vec<_>>()
     }
-    // UNIMPLEMENTED: return type of `next_player` cannot be determined uniquely from its return statements (core/game/shiritori/cog.py:140:4)
+    pub fn next_player(&mut self) -> Option<Value> {
+        let mut alive = self.alive();
+        if !(!(alive).is_empty()) {
+            return None;
+        }
+        let mut uid = __xlate_index(
+            &alive,
+            __pymod(self.turn_index, ((alive).len() as i64)) as i64,
+        );
+        Some(uid)
+    }
     pub fn eliminate<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `eliminate` has unannotated parameter `uid`")
     }
@@ -1204,18 +1243,26 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SMALL = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ");
-        let mut VOWELS = serde_json::json!({});
-        for (_vowel, _row) in (
-            ("あ", "あかさたなはまやらわがざだばぱ"),
-            ("い", "いきしちにひみりぎじぢびぴ"),
-            ("う", "うくすつぬふむゆるぐずづぶぷゔ"),
-            ("え", "えけせてねへめれげぜでべぺ"),
-            ("お", "おこそとのほもよろをごぞどぼぽ"),
-        )
+        let mut VOWELS = serde_json::Value::Object(vec![].into_iter().collect());
+        for (_vowel, _row) in {
+            let __t = ((
+                ("あ", "あかさたなはまやらわがざだばぱ"),
+                ("い", "いきしちにひみりぎじぢびぴ"),
+                ("う", "うくすつぬふむゆるぐずづぶぷゔ"),
+                ("え", "えけせてねへめれげぜでべぺ"),
+                ("お", "おこそとのほもよろをごぞどぼぽ"),
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
             .into_iter()
-        {
-            for _c in _row {
-                VOWELS[_c] = serde_json::json!(_vowel);
+        } {
+            for _c in _row.chars().map(|__c| __c.to_string()) {
+                VOWELS[_c] = serde_json::to_value(&(_vowel)).unwrap();
             }
         }
     })) {

@@ -5,8 +5,6 @@
 
 use std::path::PathBuf;
 
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1193,6 +1191,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2446,58 +2503,7 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
-pub struct StoreTestCase {
-    pub __base: __XlateTestCase,
-    pub tmp: __XlateTempDir,
-    pub path: PathBuf,
-    pub store: Option<Value>,
-}
-impl StoreTestCase {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            tmp: __XlateTempDir::new(None, None, None, true, true),
-            path: std::path::PathBuf::new(),
-            store: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "tearDown" => __xlate_catch(|| {
-                            self.tearDown();
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.path = std::path::PathBuf::from(self.tmp.name()).join("game_records.json");
-        self.store = Some(serde_json::json!(game_records.GameRecordsStore(self.path)));
-    }
-    pub fn tearDown(&mut self) {
-        self.tmp.cleanup();
-    }
-}
+// UNIMPLEMENTED: class StoreTestCase: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_records.py:26:0)
 
 // UNIMPLEMENTED: class FlashRecordTest: inheritance from StoreTestCase is not supported in v1 (tests/test_game_records.py:36:0)
 
@@ -2506,7 +2512,7 @@ impl StoreTestCase {
 pub struct CogConnectionTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub saved: Option<Value>,
+    pub saved: Option<GameRecordsStore>,
     pub guild: FakeGuild,
     pub channel: FakeChannel,
     pub member: FakeMember,
@@ -2604,9 +2610,8 @@ impl CogConnectionTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.saved = Some(serde_json::json!(game_records._shared));
-        game_records._shared = game_records
-            .GameRecordsStore(std::path::PathBuf::from(self.tmp.name()).join("records.json"));
+        self.saved = game_records._shared;
+        game_records._shared = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         self.guild = FakeGuild::new(7);
         self.channel = FakeChannel::new(401, self.guild, "game".to_string());
         self.member = FakeMember::new(42, self.guild, ());
@@ -2693,13 +2698,10 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_game_records",
-                    &[
-                        ("StoreTestCase", &[]),
-                        (
-                            "CogConnectionTest",
-                            &["test_flash_record_line", "test_guess_play_records_stats"],
-                        ),
-                    ],
+                    &[(
+                        "CogConnectionTest",
+                        &["test_flash_record_line", "test_guess_play_records_stats"],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_game_records");
                 }

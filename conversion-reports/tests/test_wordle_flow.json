@@ -2,8 +2,8 @@
  "source": "tests/test_wordle_flow.py",
  "from": "python",
  "to": "rust",
- "total": 702,
- "full": 606,
+ "total": 704,
+ "full": 609,
  "partial": 13,
  "unsupported": [
   {
@@ -464,12 +464,6 @@
   },
   {
    "src": "tests/test_wordle_flow.py:249:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:250:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -2,6 +2,30 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1889,11 +1913,14 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/stats.py:9:0)
 
+pub use crate::core::support::server_assist::as_int;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, update_settings (core/support/server_assist/features/stats.py:11:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/stats.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/stats.py:13:0)
 
@@ -1914,18 +1941,112 @@ pub const EDIT_TIMEOUT_SECONDS: i64 = 20;
 
 pub const RATE_LIMIT_BLOCK_SECONDS: i64 = 3600;
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/stats.py:40:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    fn channel_id(name: String) -> Option<i64> {
+        as_int(__get(&raw, name))
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("member_channel_id").to_string(),
+                serde_json::to_value(&(channel_id("member_channel_id".to_string()))).unwrap(),
+            ),
+            (
+                ("online_channel_id").to_string(),
+                serde_json::to_value(&(channel_id("online_channel_id".to_string()))).unwrap(),
+            ),
+            (
+                ("boost_channel_id").to_string(),
+                serde_json::to_value(&(channel_id("boost_channel_id".to_string()))).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_counts` has unannotated parameter(s): guild (core/support/server_assist/features/stats.py:52:0)
+pub fn _counts(guild: &Value) -> HashMap<String, i64> {
+    let mut members = {
+        let __v = (guild
+            .get("members")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .iter()
+    .cloned()
+    .collect::<Vec<_>>();
+    let mut member_count = guild
+        .get("member_count")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if !({
+        let _ = &member_count;
+        false
+    }) {
+        member_count = ((members).len() as i64);
+    }
+    let mut online = members
+        .iter()
+        .filter(|member| {
+            !({
+                let _ = &member;
+                false
+            }) && {
+                let _ = &member;
+                ()
+            } != discord.Status.offline
+        })
+        .count() as i64;
+    let mut boosts = {
+        let __v = (guild
+            .get("premium_subscription_count")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(0)).unwrap()))
+        .clone();
+        if (__v != 0) {
+            __v
+        } else {
+            0
+        }
+    };
+    HashMap::from([
+        ("member".to_string(), member_count),
+        ("online".to_string(), online),
+        ("boost".to_string(), (boosts as i64)),
+    ])
+}
 
-// UNIMPLEMENTED: function `_as_epoch` has unannotated parameter(s): value (core/support/server_assist/features/stats.py:66:0)
+pub fn _as_epoch(value: &Value) -> f64 {
+    if (value.is_boolean()) || !((value.is_i64() || value.is_u64()) || value.is_f64()) {
+        return 0.0;
+    }
+    (value as f64)
+}
 
 pub fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut stored = raw.get("last_rename_channels");
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut stored = __get(&raw, "last_rename_channels");
     let mut result: HashMap<i64, f64> = HashMap::new();
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        for (raw_id, raw_ts) in stored.iter() {
+    if (stored.is_object()) {
+        for (raw_id, raw_ts) in stored.as_object().unwrap().iter() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/stats.py:83:12)
             let mut epoch = _as_epoch(raw_ts);
             if epoch > 0.0 {
@@ -1954,11 +2075,108 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/stats.py:100:4)
 }
 
-// UNIMPLEMENTED: function `update_stats` has unannotated parameter(s): guild, current (core/support/server_assist/features/stats.py:106:0)
+pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) {
+        return;
+    }
+    let mut guild_id = guild
+        .get("id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut counts = _counts(guild);
+    let mut labels = HashMap::from([
+        ("member".to_string(), "メンバー"),
+        ("online".to_string(), "オンライン"),
+        ("boost".to_string(), "ブースト"),
+    ]);
+    let mut renames = if {
+        let _ = &guild_id;
+        false
+    } {
+        _last_renames_by_channel(guild_id)
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    let mut now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64();
+    for (key, label) in labels.as_object().unwrap().iter() {
+        let mut channel_id = __get(&current, format!("{}_channel_id", key));
+        let mut channel = if __truthy(&channel_id) {
+            guild.get_channel(channel_id)
+        } else {
+            ()
+        };
+        if channel.is_none() {
+            continue;
+        }
+        let mut name = format!(
+            "{}: {}",
+            __str_of(&label),
+            counts
+                .get(key)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
+                .clone()
+        );
+        if getattr(channel, "name", ()) == name {
+            continue;
+        }
+        if !(force) && now - renames.get(channel_id, 0.0) < MIN_RENAME_INTERVAL_SECONDS {
+            continue;
+        }
+        if {
+            let _ = &guild_id;
+            false
+        } {
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/stats.py:128:12)
+            (_record_renames(guild_id, renames, now)).await;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.RateLimited` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/stats.py:130:8)
+    }
+}
 
-// UNIMPLEMENTED: function `_runner` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:153:0)
+pub async fn _runner(cog: &Value) {
+    (cog.bot.wait_until_ready()).await;
+    while true {
+        for guild in {
+            let __v = (getattr(cog.bot, "guilds", vec![])).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                vec![]
+            }
+        }
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+        {
+            let mut current = settings(guild.id);
+            if __truthy(
+                &(current)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone(),
+            ) {
+                (update_stats(guild, &current, false)).await;
+            }
+        }
+        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+}
 
-// UNIMPLEMENTED: function `start_tasks` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:163:0)
+pub fn start_tasks(cog: &Value) {
+    let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
+    cog.get("_feature_tasks")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(vec![])).unwrap())
+        .push(task);
+}
 
 #[derive(Clone)]
 pub struct StatsRefreshButton {
@@ -2045,7 +2263,9 @@ impl StatsRefreshButton {
 
 // UNIMPLEMENTED: class StatsSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/stats.py:188:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:218:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> StatsSettingsView {
+    StatsSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

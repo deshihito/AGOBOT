@@ -749,6 +749,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2154,8 +2213,8 @@ impl ParseFxStatusesTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            match &sns_epoch(first.published) {
-                Some(__pyv_1) => __XlatePyVal::Int((*__pyv_1) as i128),
+            match &(sns_epoch(first.published)) {
+                Some(__pyv_1) => __XlatePyVal::Int((*(__pyv_1)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1794030109) as i128),
@@ -2174,7 +2233,35 @@ impl ParseFxStatusesTest {
         );
     }
     pub fn test_screen_name_case_insensitive(&mut self) {
-        let mut payload = serde_json::json!({ "code": 200, "results": vec![_status(2001, HashMap::from([("screen_name".to_string(), "Jack"), ("name".to_string(), "j")]), "hello", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", (), ())] });
+        let mut payload = serde_json::Value::Object(
+            vec![
+                (("code").to_string(), serde_json::to_value(&(200)).unwrap()),
+                (
+                    ("results").to_string(),
+                    serde_json::to_value(
+                        &(vec![(_status(
+                            2001,
+                            HashMap::from([
+                                ("screen_name".to_string(), "Jack"),
+                                ("name".to_string(), "j"),
+                            ]),
+                            "hello",
+                            1794030109,
+                            (),
+                            (),
+                            (),
+                            "Sat Nov 07 08:41:49 +0000 2026",
+                            (),
+                            (),
+                        ))
+                        .clone()]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut items = parse_fx_statuses(payload, "jack");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2183,7 +2270,17 @@ impl ParseFxStatusesTest {
     pub fn test_non_200_code_raises(&mut self) {
         let __ut_res_2 = __xlate_catch(|| {
             parse_fx_statuses(
-                serde_json::json!({ "code": 404, "message": "User not found" }),
+                serde_json::Value::Object(
+                    vec![
+                        (("code").to_string(), serde_json::to_value(&(404)).unwrap()),
+                        (
+                            ("message").to_string(),
+                            serde_json::to_value(&("User not found")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
                 "jack",
             );
         });
@@ -2267,10 +2364,15 @@ impl ParseFxMetricsMediaTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.items = Some(serde_json::json!(parse_fx_statuses(MEDIA_PAYLOAD, "jack")
-            .into_iter()
-            .map(|i| (i.id, i))
-            .collect::<std::collections::HashMap<_, _>>()));
+        self.items = Some(
+            serde_json::to_value(
+                &(parse_fx_statuses(MEDIA_PAYLOAD, "jack")
+                    .into_iter()
+                    .map(|i| (i.id, i))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
     }
     pub fn test_metrics_parsed(&mut self) {
         let mut item = self.items["3001"];
@@ -2416,11 +2518,11 @@ impl SnsMetricsTextTest {
             32,
         );
         __xlate_assert_eq(
-            match &sns_metrics_text(item) {
-                Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
+            match &(sns_metrics_text(item)) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("-# 👁 131,668 · ❤️ 333 · 🔁 32".to_string()),
+            __XlatePyVal::Str(("-# 👁 131,668 · ❤️ 333 · 🔁 32").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2439,11 +2541,11 @@ impl SnsMetricsTextTest {
             0,
         );
         __xlate_assert_eq(
-            match &sns_metrics_text(item) {
-                Some(__pyv_7) => __XlatePyVal::Str(__pyv_7.to_string()),
+            match &(sns_metrics_text(item)) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("-# 👁 5 · ❤️ 0 · 🔁 0".to_string()),
+            __XlatePyVal::Str(("-# 👁 5 · ❤️ 0 · 🔁 0").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2462,18 +2564,18 @@ impl SnsMetricsTextTest {
             None,
         );
         __xlate_assert_eq(
-            match &sns_metrics_text(item) {
-                Some(__pyv_9) => __XlatePyVal::Str(__pyv_9.to_string()),
+            match &(sns_metrics_text(item)) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Str("-# 👁 12".to_string()),
+            __XlatePyVal::Str(("-# 👁 12").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_no_metrics_no_line(&mut self) {
         {
-            let __v = match &sns_metrics_text(SnsItem::new(
+            let __v = match &(sns_metrics_text(SnsItem::new(
                 "1".to_string(),
                 "t".to_string(),
                 "u".to_string(),
@@ -2484,8 +2586,8 @@ impl SnsMetricsTextTest {
                 None,
                 None,
                 None,
-            )) {
-                Some(__pyv_11) => __XlatePyVal::Str(__pyv_11.to_string()),
+            ))) {
+                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2511,8 +2613,8 @@ impl SnsMetricsTextTest {
             0,
         );
         {
-            let __v = match &sns_metrics_text(item) {
-                Some(__pyv_13) => __XlatePyVal::Str(__pyv_13.to_string()),
+            let __v = match &(sns_metrics_text(item)) {
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2576,8 +2678,23 @@ impl XNotifyMessageTest {
     }
     fn __classvar_SUB() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| serde_json::json!({ "platform": "x", "name": "jack" }))
-            .clone()
+        DATA.get_or_init(|| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("platform").to_string(),
+                        serde_json::to_value(&("x")).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("jack")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .clone()
     }
     pub fn _texts<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_texts` has unannotated parameter `view`")
@@ -2588,19 +2705,46 @@ impl XNotifyMessageTest {
     pub fn test_message_with_photos_and_metrics(&mut self) {
         let mut item = SnsItem::new();
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self._gallery_urls(view))
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(
+                    (FX_PHOTO1
+                        .iter()
+                        .find(|(__k, _)| *__k == "url")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                    .to_string(),
+                ),
+                __XlatePyVal::Str(
+                    (FX_PHOTO2
+                        .iter()
+                        .find(|(__k, _)| *__k == "url")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                    .to_string(),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut texts = self._texts(view);
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| {
-                *t.contains(&"👁 131,668") && *t.contains(&"❤️ 333") && *t.contains(&"🔁 32")
-            })),
+            __XlatePyVal::Bool(
+                (texts.into_iter().any(|t| {
+                    *t.contains(&"👁 131,668") && *t.contains(&"❤️ 333") && *t.contains(&"🔁 32")
+                })),
+            ),
             self.__base.long_message,
             Some(format!("{}", texts)),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"with photos"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"with photos")))),
             self.__base.long_message,
             Some(format!("{}", texts)),
         );
@@ -2608,8 +2752,23 @@ impl XNotifyMessageTest {
     pub fn test_message_with_video_uses_playable_url(&mut self) {
         let mut item = SnsItem::new();
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self._gallery_urls(view))
+                    .iter()
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                (FX_VIDEO
+                    .iter()
+                    .find(|(__k, _)| *__k == "url")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                .to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_plain_message_unchanged(&mut self) {
@@ -2626,17 +2785,25 @@ impl XNotifyMessageTest {
             None,
         );
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self._gallery_urls(view))
+                    .iter()
+                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut texts = self._texts(view);
         __xlate_assert_true(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"plain post"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"plain post")))),
             self.__base.long_message,
             Some(format!("{}", texts)),
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"👁"))),
+            __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"👁")))),
             self.__base.long_message,
             Some(format!("{}", texts)),
         );
@@ -2693,12 +2860,34 @@ impl ParseFxProfileTest {
         );
     }
     pub fn test_protected_raises(&mut self) {
-        let mut payload = serde_json::json!({ "code": 200, "user": serde_json::json!({ "id": "1", "name": "x", "protected": true }) });
-        let __ut_res_14 = __xlate_catch(|| {
+        let mut payload = serde_json::Value::Object(
+            vec![
+                (("code").to_string(), serde_json::to_value(&(200)).unwrap()),
+                (
+                    ("user").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("1")).unwrap()),
+                            (("name").to_string(), serde_json::to_value(&("x")).unwrap()),
+                            (
+                                ("protected").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let __ut_res_20 = __xlate_catch(|| {
             parse_fx_profile(payload, "jack");
         });
         let _ = __xlate_check_raises(
-            __ut_res_14,
+            __ut_res_20,
             "SnsError",
             "SnsError",
             None,
@@ -2707,25 +2896,45 @@ impl ParseFxProfileTest {
         );
     }
     pub fn test_not_found_raises(&mut self) {
-        let __ut_res_15 = __xlate_catch(|| {
+        let __ut_res_21 = __xlate_catch(|| {
             parse_fx_profile(
-                serde_json::json!({ "code": 404, "message": "User not found" }),
+                serde_json::Value::Object(
+                    vec![
+                        (("code").to_string(), serde_json::to_value(&(404)).unwrap()),
+                        (
+                            ("message").to_string(),
+                            serde_json::to_value(&("User not found")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
                 "jack",
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_15,
+            __ut_res_21,
             "SnsError",
             "SnsError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_16 = __xlate_catch(|| {
-            parse_fx_profile(serde_json::json!({ "code": 200, "user": () }), "jack");
+        let __ut_res_22 = __xlate_catch(|| {
+            parse_fx_profile(
+                serde_json::Value::Object(
+                    vec![
+                        (("code").to_string(), serde_json::to_value(&(200)).unwrap()),
+                        (("user").to_string(), serde_json::to_value(&(())).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                "jack",
+            );
         });
         let _ = __xlate_check_raises(
-            __ut_res_16,
+            __ut_res_22,
             "SnsError",
             "SnsError",
             None,
@@ -2884,10 +3093,15 @@ impl FxFetcherTest {
         __errs
     }
     pub async fn test_lookup_returns_key_uid_name_items(&mut self) {
-        let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::json!(vec![
-            ("/statuses", 200, STATUSES_PAYLOAD),
-            ("/2/profile/", 200, PROFILE_PAYLOAD)
-        ])));
+        let mut fetcher = SnsFetcher::new(_FakeSession::new(
+            serde_json::to_value(
+                &(vec![
+                    serde_json::to_value(&(("/statuses", 200, STATUSES_PAYLOAD))).unwrap(),
+                    serde_json::to_value(&(("/2/profile/", 200, PROFILE_PAYLOAD))).unwrap(),
+                ]),
+            )
+            .unwrap(),
+        ));
         let mut found = (fetcher.lookup("x".to_string(), "@Jack".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2903,13 +3117,14 @@ impl FxFetcherTest {
         );
     }
     pub async fn test_lookup_unknown_user_raises(&mut self) {
-        let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::json!(vec![])));
-        let __ut_res_17 = __xlate_catch_future(async {
+        let mut fetcher =
+            SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(vec![])).unwrap()));
+        let __ut_res_23 = __xlate_catch_future(async {
             (fetcher.lookup("x".to_string(), "@nope_nope".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_17,
+            __ut_res_23,
             "SnsError",
             "SnsError",
             None,
@@ -2918,19 +3133,20 @@ impl FxFetcherTest {
         );
     }
     pub async fn test_poll_uses_statuses(&mut self) {
-        let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::json!(vec![(
-            "/statuses",
-            200,
-            STATUSES_PAYLOAD
-        )])));
+        let mut fetcher = SnsFetcher::new(_FakeSession::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(&(("/statuses", 200, STATUSES_PAYLOAD))).unwrap()]),
+            )
+            .unwrap(),
+        ));
         let (mut items, mut uid) = (fetcher.poll(HashMap::from([
             ("platform".to_string(), "x"),
             ("key".to_string(), "jack"),
         ])))
         .await;
         {
-            let __v = match &uid {
-                Some(__pyv_19) => __XlatePyVal::Str(__pyv_19.to_string()),
+            let __v = match &(uid) {
+                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2941,22 +3157,53 @@ impl FxFetcherTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (items.iter().map(|i| (*i).id).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("1001").to_string()),
+                __XlatePyVal::Str(("1004").to_string()),
+                __XlatePyVal::Str(("1005").to_string()),
+                __XlatePyVal::Str(("1006").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_rate_limit_raises(&mut self) {
-        let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::json!(vec![(
-            "/statuses",
-            429,
-            serde_json::json!({ "code": 429, "message": "Rate limited" })
-        )])));
-        let __ut_res_20 = __xlate_catch_future(async {
+        let mut fetcher = SnsFetcher::new(_FakeSession::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &((
+                        "/statuses",
+                        429,
+                        serde_json::Value::Object(
+                            vec![
+                                (("code").to_string(), serde_json::to_value(&(429)).unwrap()),
+                                (
+                                    ("message").to_string(),
+                                    serde_json::to_value(&("Rate limited")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
+        ));
+        let __ut_res_28 = __xlate_catch_future(async {
             (fetcher.x_fx_posts("jack".to_string())).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_20,
+            __ut_res_28,
             "SnsError",
             "SnsError",
             None,
@@ -2964,24 +3211,42 @@ impl FxFetcherTest {
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("レート制限".to_string()),
-            __XlatePyVal::Str(format!("{}", ctx.exception).to_string()),
+            __XlatePyVal::Str(("レート制限").to_string()),
+            __XlatePyVal::Str((format!("{}", ctx.exception)).to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_code_field_checked_even_on_http_200(&mut self) {
-        let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::json!(vec![(
-            "/2/profile/",
-            200,
-            serde_json::json!({ "code": 404, "message": "User not found" })
-        )])));
-        let __ut_res_21 = __xlate_catch_future(async {
+        let mut fetcher = SnsFetcher::new(_FakeSession::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(
+                    &((
+                        "/2/profile/",
+                        200,
+                        serde_json::Value::Object(
+                            vec![
+                                (("code").to_string(), serde_json::to_value(&(404)).unwrap()),
+                                (
+                                    ("message").to_string(),
+                                    serde_json::to_value(&("User not found")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                    )),
+                )
+                .unwrap()]),
+            )
+            .unwrap(),
+        ));
+        let __ut_res_29 = __xlate_catch_future(async {
             (fetcher.x_fx_lookup_user("jack".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_21,
+            __ut_res_29,
             "SnsError",
             "SnsError",
             None,
@@ -3039,34 +3304,34 @@ impl FxBaseTest {
         };
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_23: Option<()> = None;
-            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_22 =
+            let mut __try_ret_31: Option<()> = None;
+            let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_30 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_assert_eq(
-                        __XlatePyVal::Str(_sns_fx_base().to_string()),
-                        __XlatePyVal::Str("https://api.fxtwitter.com".to_string()),
+                        __XlatePyVal::Str((_sns_fx_base()).to_string()),
+                        __XlatePyVal::Str(("https://api.fxtwitter.com").to_string()),
                         self.__base.long_message,
                         None,
                     );
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_sns_fxtwitter.py:390:12)
                     __xlate_assert_eq(
-                        __XlatePyVal::Str(_sns_fx_base().to_string()),
-                        __XlatePyVal::Str("http://localhost:8787".to_string()),
+                        __XlatePyVal::Str((_sns_fx_base()).to_string()),
+                        __XlatePyVal::Str(("http://localhost:8787").to_string()),
                         self.__base.long_message,
                         None,
                     );
                     None
                 }));
-            match __try_res_22 {
+            match __try_res_30 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_23 = __r;
+                        __try_ret_31 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_24 = Some(__payload);
+                    __try_pend_32 = Some(__payload);
                 }
             }
             if old.is_none() {
@@ -3084,10 +3349,10 @@ impl FxBaseTest {
             } else {
                 // UNIMPLEMENTED: assignment target is unsupported (tests/test_sns_fxtwitter.py:396:16)
             }
-            if let Some(__p) = __try_pend_24 {
+            if let Some(__p) = __try_pend_32 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_23 {
+            if let Some(__v) = __try_ret_31 {
                 return;
             }
         }
@@ -3112,8 +3377,310 @@ pub fn main() {
                 let _ = ROOT;
             };
         }
-        let mut MEDIA_PAYLOAD = serde_json::json!({ "code": 200, "results": vec![_status(3001, OWNER, "with photos", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", HashMap::from([("views".to_string(), 131668), ("likes".to_string(), 333), ("reposts".to_string(), 32)]), HashMap::from([("all".to_string(), vec![FX_PHOTO1, FX_PHOTO2]), ("photos".to_string(), vec![FX_PHOTO1, FX_PHOTO2])])), _status(3002, OWNER, "with video", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", HashMap::from([("views".to_string(), 5), ("likes".to_string(), 0), ("reposts".to_string(), 0)]), HashMap::from([("all".to_string(), vec![FX_VIDEO]), ("videos".to_string(), vec![FX_VIDEO])])), _status(3003, OWNER, "with gif", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", HashMap::from([("views".to_string(), 0), ("likes".to_string(), 0), ("reposts".to_string(), 0)]), HashMap::from([("all".to_string(), vec![FX_GIF])])), _status(3004, OWNER, "quoting", 1794030109, (), (), serde_json::json!({ "id": "999", "text": "quoted", "media": HashMap::from([("all".to_string(), vec![FX_PHOTO1])]) }), "Sat Nov 07 08:41:49 +0000 2026", HashMap::from([("views".to_string(), 42), ("likes".to_string(), 1), ("reposts".to_string(), 0)]), ()), _status(3005, OWNER, "plain", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", (), serde_json::json!({  })), _status(3006, OWNER, "weird", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", serde_json::json!({ "views": "123", "likes": true, "reposts": -5 }), HashMap::from([("all".to_string(), vec![HashMap::from([("type".to_string(), "photo"), ("url".to_string(), "not-a-url")]), HashMap::from([("type".to_string(), "poll"), ("url".to_string(), "https://example.com/x")]), "junk".to_string()])]))] });
-        let mut STATUSES_PAYLOAD = serde_json::json!({ "code": 200, "results": vec![_status(1001, OWNER, "first post", 1794030109, (), (), (), "Sat Nov 07 08:41:49 +0000 2026", (), ()), _status(1002, OTHER, "hello", 1794030109, OWNER, (), (), "Sat Nov 07 08:41:49 +0000 2026", (), ()), _status(1001, OWNER, "hello", 1794030109, OWNER, (), (), "Sat Nov 07 08:41:49 +0000 2026", (), ()), _status(1003, OWNER, "hello", 1794030109, (), HashMap::from([("screen_name".to_string(), "willemaw"), ("status".to_string(), "1000")]), (), "Sat Nov 07 08:41:49 +0000 2026", (), ()), _status(1004, OWNER, "hello", 1794030109, (), HashMap::from([("screen_name".to_string(), "jack"), ("status".to_string(), "1001")]), (), "Sat Nov 07 08:41:49 +0000 2026", (), ()), _status(1005, OWNER, "hello", 1794030109, (), (), HashMap::from([("id".to_string(), "999"), ("text".to_string(), "quoted")]), "Sat Nov 07 08:41:49 +0000 2026", (), ()), _status(1006, OWNER, "hello", (), (), (), (), "Sat Nov 07 08:41:49 +0000 2026", (), ())], "cursor": HashMap::from([("top".to_string(), "t"), ("bottom".to_string(), "b")]) });
+        let mut MEDIA_PAYLOAD = serde_json::Value::Object(
+            vec![
+                (("code").to_string(), serde_json::to_value(&(200)).unwrap()),
+                (
+                    ("results").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            (_status(
+                                3001,
+                                OWNER,
+                                "with photos",
+                                1794030109,
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                HashMap::from([
+                                    ("views".to_string(), 131668),
+                                    ("likes".to_string(), 333),
+                                    ("reposts".to_string(), 32),
+                                ]),
+                                HashMap::from([
+                                    ("all".to_string(), vec![FX_PHOTO1, FX_PHOTO2]),
+                                    ("photos".to_string(), vec![FX_PHOTO1, FX_PHOTO2]),
+                                ]),
+                            ))
+                            .clone(),
+                            (_status(
+                                3002,
+                                OWNER,
+                                "with video",
+                                1794030109,
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                HashMap::from([
+                                    ("views".to_string(), 5),
+                                    ("likes".to_string(), 0),
+                                    ("reposts".to_string(), 0),
+                                ]),
+                                HashMap::from([
+                                    ("all".to_string(), vec![FX_VIDEO]),
+                                    ("videos".to_string(), vec![FX_VIDEO]),
+                                ]),
+                            ))
+                            .clone(),
+                            (_status(
+                                3003,
+                                OWNER,
+                                "with gif",
+                                1794030109,
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                HashMap::from([
+                                    ("views".to_string(), 0),
+                                    ("likes".to_string(), 0),
+                                    ("reposts".to_string(), 0),
+                                ]),
+                                HashMap::from([("all".to_string(), vec![FX_GIF])]),
+                            ))
+                            .clone(),
+                            (_status(
+                                3004,
+                                OWNER,
+                                "quoting",
+                                1794030109,
+                                (),
+                                (),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("id").to_string(),
+                                            serde_json::to_value(&("999")).unwrap(),
+                                        ),
+                                        (
+                                            ("text").to_string(),
+                                            serde_json::to_value(&("quoted")).unwrap(),
+                                        ),
+                                        (
+                                            ("media").to_string(),
+                                            (serde_json::Value::Object(
+                                                vec![(
+                                                    ("all").to_string(),
+                                                    serde_json::to_value(
+                                                        &(vec![serde_json::to_value(&(FX_PHOTO1))
+                                                            .unwrap()]),
+                                                    )
+                                                    .unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ))
+                                            .clone(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                HashMap::from([
+                                    ("views".to_string(), 42),
+                                    ("likes".to_string(), 1),
+                                    ("reposts".to_string(), 0),
+                                ]),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                3005,
+                                OWNER,
+                                "plain",
+                                1794030109,
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                serde_json::Value::Object(vec![].into_iter().collect()),
+                            ))
+                            .clone(),
+                            (_status(
+                                3006,
+                                OWNER,
+                                "weird",
+                                1794030109,
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("views").to_string(),
+                                            serde_json::to_value(&("123")).unwrap(),
+                                        ),
+                                        (
+                                            ("likes").to_string(),
+                                            serde_json::to_value(&(true)).unwrap(),
+                                        ),
+                                        (
+                                            ("reposts").to_string(),
+                                            serde_json::to_value(&(-5)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                                HashMap::from([(
+                                    "all".to_string(),
+                                    vec![
+                                        HashMap::from([
+                                            ("type".to_string(), "photo"),
+                                            ("url".to_string(), "not-a-url"),
+                                        ]),
+                                        HashMap::from([
+                                            ("type".to_string(), "poll"),
+                                            ("url".to_string(), "https://example.com/x"),
+                                        ]),
+                                        "junk".to_string(),
+                                    ],
+                                )]),
+                            ))
+                            .clone(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut STATUSES_PAYLOAD = serde_json::Value::Object(
+            vec![
+                (("code").to_string(), serde_json::to_value(&(200)).unwrap()),
+                (
+                    ("results").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            (_status(
+                                1001,
+                                OWNER,
+                                "first post",
+                                1794030109,
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                1002,
+                                OTHER,
+                                "hello",
+                                1794030109,
+                                OWNER,
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                1001,
+                                OWNER,
+                                "hello",
+                                1794030109,
+                                OWNER,
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                1003,
+                                OWNER,
+                                "hello",
+                                1794030109,
+                                (),
+                                HashMap::from([
+                                    ("screen_name".to_string(), "willemaw"),
+                                    ("status".to_string(), "1000"),
+                                ]),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                1004,
+                                OWNER,
+                                "hello",
+                                1794030109,
+                                (),
+                                HashMap::from([
+                                    ("screen_name".to_string(), "jack"),
+                                    ("status".to_string(), "1001"),
+                                ]),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                1005,
+                                OWNER,
+                                "hello",
+                                1794030109,
+                                (),
+                                (),
+                                HashMap::from([
+                                    ("id".to_string(), "999"),
+                                    ("text".to_string(), "quoted"),
+                                ]),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                            (_status(
+                                1006,
+                                OWNER,
+                                "hello",
+                                (),
+                                (),
+                                (),
+                                (),
+                                "Sat Nov 07 08:41:49 +0000 2026",
+                                (),
+                                (),
+                            ))
+                            .clone(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("cursor").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("top").to_string(), serde_json::to_value(&("t")).unwrap()),
+                            (
+                                ("bottom").to_string(),
+                                serde_json::to_value(&("b")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

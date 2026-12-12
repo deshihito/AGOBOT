@@ -22,7 +22,7 @@
    "src": "cogs/general.py:72:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH, coin_embed, WalletCog"
+   "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH, WalletCog"
   },
   {
    "src": "cogs/general.py:120:0",

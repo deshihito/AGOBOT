@@ -266,13 +266,14 @@ pub const TILE_COLORS: &[(&str, (i64, i64, i64))] = &[
 ];
 
 pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
-    let mut rows = vec![COLORS
-        .into_iter()
+    let mut rows = vec![(COLORS)
+        .iter()
+        .cloned()
         .map(|c| {
             (
                 if (game
                     .piles
-                    .get(&c)
+                    .get(c)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                     .clone()
                     != 0)
@@ -280,7 +281,7 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
                     format!(
                         "{}",
                         game.piles
-                            .get(&c)
+                            .get(c)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                             .clone()
                     )
@@ -320,8 +321,9 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
 }
 
 pub fn board_text(game: HanabiGame) -> String {
-    let mut piles = COLORS
-        .into_iter()
+    let mut piles = (COLORS)
+        .iter()
+        .cloned()
         .map(|c| {
             format!(
                 "{}{}",
@@ -333,7 +335,7 @@ pub fn board_text(game: HanabiGame) -> String {
                 {
                     let __v = (game
                         .piles
-                        .get(&c)
+                        .get(c)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                         .clone())
                     .clone();

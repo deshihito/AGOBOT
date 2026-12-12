@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_polls.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 60,
- "partial": 15,
+ "total": 114,
+ "full": 89,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_server_assist_polls.py:10:0",
@@ -49,10 +49,10 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_assist_polls.py:63:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `entry` cannot be determined uniquely from its return statements"
+   "src": "tests/test_server_assist_polls.py:69:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_server_assist_polls.py:73:0",
@@ -121,6 +121,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_polls.py:63:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `entry` inferred as `Value`"
   },
   {
    "src": "tests/test_server_assist_polls.py:13:15",

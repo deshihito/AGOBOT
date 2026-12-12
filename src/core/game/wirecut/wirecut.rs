@@ -700,7 +700,7 @@ pub const MAX_MISS: i64 = 4;
 
 pub const INFO_TOKENS: i64 = 2;
 
-// UNIMPLEMENTED: class WireCutGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/wirecut/wirecut.py:23:0)
+// UNIMPLEMENTED: class WireCutGame: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/wirecut/wirecut.py:23:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

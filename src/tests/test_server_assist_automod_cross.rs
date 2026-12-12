@@ -6,6 +6,17 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1215,6 +1226,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2532,7 +2602,20 @@ impl DetectCrossSpamTest {
     pub fn setUp(&mut self) {
         automod._cross_events.clear();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.current = serde_json::json!({ "cross_count": 3, "raid_users": 0 });
+        self.current = serde_json::Value::Object(
+            vec![
+                (
+                    ("cross_count").to_string(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+                (
+                    ("raid_users").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
     }
     pub fn test_disabled_never_triggers(&mut self) {
         let mut off = HashMap::from([
@@ -2540,71 +2623,318 @@ impl DetectCrossSpamTest {
             ("raid_users".to_string(), 0),
         ]);
         for i in 0..6 {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &off, 1, 7, 100 + __pymod(i, 3), 100.0 + (i as f64))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
         }
     }
     pub fn test_same_channel_only_does_not_trigger_cross(&mut self) {
         for i in 0..3 {
-            let mut reason = automod.detect_cross_spam(TEXT, self.current, 1, 7, 100);
+            let mut reason =
+                crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    100,
+                    100.0 + (i as f64),
+                );
         }
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_cross_channel_triggers_at_limit(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    100,
+                    100.0,
+                )) {
+                    Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    200,
+                    101.0,
+                )) {
+                    Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        let mut reason = crate::core::support::server_assist::features::automod::detect_cross_spam(
+            TEXT.to_string(),
+            &self.current,
+            1,
+            7,
+            300,
+            102.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(reason) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("横断連投").to_string()),
+            match &(reason) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
-        let mut reason = automod.detect_cross_spam(TEXT, self.current, 1, 7, 300);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_short_text_ignored(&mut self) {
-        for (i, ch) in (100, 200, 300, 400)
-            .into_iter()
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        for (i, ch) in {
+            let __t = ((100, 200, 300, 400));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam("spam".to_string(), &self.current, 1, 7, ch, 100.0 + (i as f64))) { Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()), None => __XlatePyVal::Null };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
         }
     }
     pub fn test_window_expires(&mut self) {
-        automod.detect_cross_spam(TEXT, self.current, 1, 7, 100);
-        automod.detect_cross_spam(TEXT, self.current, 1, 7, 200);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::automod::detect_cross_spam(
+            TEXT.to_string(),
+            &self.current,
+            1,
+            7,
+            100,
+            100.0,
         );
+        crate::core::support::server_assist::features::automod::detect_cross_spam(
+            TEXT.to_string(),
+            &self.current,
+            1,
+            7,
+            200,
+            101.0,
+        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    300,
+                    162.0,
+                )) {
+                    Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_normalization_unifies_variants(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    "Raid   Copypasta TEXT".to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    100,
+                    100.0,
+                )) {
+                    Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    "raid copypasta text".to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    200,
+                    101.0,
+                )) {
+                    Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    "RAID COPYPASTA TEXT".to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    300,
+                    102.0,
+                )) {
+                    Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_trigger_clears_state(&mut self) {
-        for (i, ch) in (100, 200, 300)
-            .into_iter()
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x))
-        {
-            automod.detect_cross_spam(TEXT, self.current, 1, 7, ch);
+        for (i, ch) in {
+            let __t = ((100, 200, 300));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         }
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            crate::core::support::server_assist::features::automod::detect_cross_spam(
+                TEXT.to_string(),
+                &self.current,
+                1,
+                7,
+                ch,
+                100.0 + (i as f64),
+            );
+        }
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    100,
+                    103.0,
+                )) {
+                    Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_guilds_are_isolated(&mut self) {
-        for guild in (1, 2).into_iter() {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+        for guild in {
+            let __t = ((1, 2));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            {
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, guild, 7, 100, 100.0)) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
+            {
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, guild, 7, 200, 101.0)) { Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()), None => __XlatePyVal::Null };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
         }
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    7,
+                    300,
+                    102.0,
+                )) {
+                    Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -2656,30 +2986,147 @@ impl DetectRaidTest {
     pub fn setUp(&mut self) {
         automod._cross_events.clear();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.current = serde_json::json!({ "cross_count": 0, "raid_users": 3 });
+        self.current = serde_json::Value::Object(
+            vec![
+                (
+                    ("cross_count").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("raid_users").to_string(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
     }
     pub fn test_distinct_users_trigger(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    11,
+                    100,
+                    100.0,
+                )) {
+                    Some(__pyv_29) => __XlatePyVal::Str((__pyv_29).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    12,
+                    100,
+                    101.0,
+                )) {
+                    Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        let mut reason = crate::core::support::server_assist::features::automod::detect_cross_spam(
+            TEXT.to_string(),
+            &self.current,
+            1,
+            13,
+            200,
+            102.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(reason) {
+                Some(__pyv_33) => __XlatePyVal::Str((__pyv_33).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("コピペ荒らし").to_string()),
+            match &(reason) {
+                Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
-        let mut reason = automod.detect_cross_spam(TEXT, self.current, 1, 13, 200);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_same_user_repeats_do_not_count_as_raid(&mut self) {
         for i in 0..4 {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, 1, 11, 100, 100.0 + (i as f64))) { Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()), None => __XlatePyVal::Null };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
         }
     }
     pub fn test_different_texts_do_not_combine(&mut self) {
-        automod.detect_cross_spam(TEXT, self.current, 1, 11, 100);
-        automod.detect_cross_spam("another copypasta here", self.current, 1, 12, 100);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        crate::core::support::server_assist::features::automod::detect_cross_spam(
+            TEXT.to_string(),
+            &self.current,
+            1,
+            11,
+            100,
+            100.0,
         );
+        crate::core::support::server_assist::features::automod::detect_cross_spam(
+            "another copypasta here".to_string(),
+            &self.current,
+            1,
+            12,
+            100,
+            101.0,
+        );
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::automod::detect_cross_spam(
+                    TEXT.to_string(),
+                    &self.current,
+                    1,
+                    13,
+                    100,
+                    102.0,
+                )) {
+                    Some(__pyv_39) => __XlatePyVal::Str((__pyv_39).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

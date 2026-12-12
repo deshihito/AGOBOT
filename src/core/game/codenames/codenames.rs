@@ -1002,15 +1002,69 @@ impl CodenamesGame {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.words = Some(serde_json::json!(__this.rng.sample(WORD_BANK, BOARD_SIZE)));
+        __this.words =
+            Some(serde_json::to_value(&(__this.rng.sample(WORD_BANK, BOARD_SIZE))).unwrap());
         let mut second = other_team(first_team);
-        let mut key = vec![first_team] * 9
-            + vec![second] * 8
-            + vec!["neutral".to_string()] * 7
-            + vec!["assassin".to_string()];
+        let mut key = ((({
+            let __seq = (vec![first_team]);
+            let __n = (9).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        })
+        .iter()
+        .cloned()
+        .chain(
+            ({
+                let __seq = (vec![second]);
+                let __n = (8).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            ({
+                let __seq = (vec!["neutral".to_string()]);
+                let __n = (7).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain((vec!["assassin".to_string()]).iter().cloned())
+        .collect::<Vec<_>>();
         __this.rng.shuffle(&mut key);
-        __this.key = Some(serde_json::json!(key));
-        __this.revealed = vec![false] * BOARD_SIZE;
+        __this.key = Some(serde_json::to_value(&(key)).unwrap());
+        __this.revealed = {
+            let __seq = (vec![false]);
+            let __n = (BOARD_SIZE).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
         __this.turn = first_team;
         __this.phase = "hint".to_string();
         __this.guesses_left = 0;
@@ -1065,7 +1119,7 @@ impl CodenamesGame {
         if self.phase.as_str() != "guess" || team != self.turn {
             __xlate_raise("ValueError", format!("{}", "今はパスできません"));
         }
-        self._end_turn(serde_json::json!({}));
+        self._end_turn(serde_json::Value::Object(vec![].into_iter().collect()));
     }
     pub fn _end_turn<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_end_turn` has unannotated parameter `event`")

@@ -1268,8 +1268,18 @@ pub fn __data_JST() -> &'static __XlateTimezone {
     })
 }
 
+pub fn __data_UNLIMITED_USER_IDS() -> &'static HashSet<i64> {
+    static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([1320705325686587408])
+            .iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn is_unlimited_user(user_id: i64) -> bool {
-    UNLIMITED_USER_IDS.contains(&user_id)
+    __data_UNLIMITED_USER_IDS().contains(&user_id)
 }
 
 pub fn jst_day(now: Option<__XlateDatetime>) -> String {
@@ -1289,28 +1299,63 @@ pub fn jst_day(now: Option<__XlateDatetime>) -> String {
 pub struct OmikujiStore {
     pub _path: PathBuf,
     pub _lock: Option<Value>,
-    pub _entries: Option<Value>,
+    pub _entries: Value,
 }
 impl OmikujiStore {
     pub fn new(path: Value) -> Self {
         let mut __this = Self {
             _path: std::path::PathBuf::new(),
             _lock: None,
-            _entries: None,
+            _entries: serde_json::Value::Null,
         };
         if path.is_none() {
-            path = (std::env::var(&"OMIKUJI_DATA_PATH").ok()).is_some() || _DEFAULT_PATH;
+            path = {
+                let __v = (std::env::var(&"OMIKUJI_DATA_PATH").ok()).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    _DEFAULT_PATH
+                }
+            };
         }
         __this._path = std::path::PathBuf::from(path);
-        __this._lock = Some(serde_json::json!(threading.RLock()));
-        __this._entries = Some(serde_json::json!(__this._load()));
+        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
+        __this._entries = __this._load();
         __this
     }
-    pub fn _load(&mut self) {
-        todo!("UNIMPLEMENTED: method `_load` return type annotation has no Rust equivalent")
+    pub fn _load(&mut self) -> Value {
+        let mut raw = crate::core::support::data_paths::read_json(&self._path);
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        {
+            return serde_json::Value::Object(
+                raw["entries"]
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .into_iter()
+                    .filter_map(|__comp_item| {
+                        let (k, v) = __comp_item.clone();
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                            Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<serde_json::Map<_, _>>(),
+            );
+        }
+        serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub fn _save(&mut self) {
-        let mut payload = serde_json::json!({ "version": 1, "entries": self._entries });
+        let mut payload = serde_json::Value::Object(
+            vec![
+                (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
+                (("entries").to_string(), (self._entries).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -1422,10 +1467,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("omikuji.json".to_string());
-        let mut UNLIMITED_USER_IDS = std::collections::HashSet::from([1320705325686587408])
-            .iter()
-            .copied()
-            .collect::<std::collections::HashSet<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

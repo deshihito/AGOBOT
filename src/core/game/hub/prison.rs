@@ -27,6 +27,22 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1186,12 +1202,95 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/hub/prison.py:85:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![(
+            ("users").to_string(),
+            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+        )]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/hub/prison.py:89:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut users = __get(&raw, "users");
+    if (users.is_object()) {
+        for (uid, entry) in users.as_object().unwrap().iter() {
+            if (entry.is_object()) && (__get(&entry, "until").is_string()) {
+                let mut cleaned = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("until").to_string(),
+                            ((entry)
+                                .get("until")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "until"))
+                                })
+                                .clone())
+                            .clone(),
+                        ),
+                        (
+                            ("reason").to_string(),
+                            serde_json::to_value(
+                                &(format!("{}", {
+                                    let __v = (__get(&entry, "reason")).clone();
+                                    if __truthy(&__v) {
+                                        __v
+                                    } else {
+                                        ""
+                                    }
+                                })),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
+                for key in {
+                    let __t = (("since", "cap", "jb_next"));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+                } {
+                    if (__get(&entry, key).is_string()) {
+                        cleaned[key] = serde_json::to_value(
+                            &((entry)
+                                .get(key.as_str())
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", key.as_str()))
+                                })
+                                .clone()),
+                        )
+                        .unwrap();
+                    }
+                }
+                let mut attempts = __get(&entry, "jb_attempts");
+                if (attempts.is_i64() || attempts.is_u64()) && attempts > 0 {
+                    cleaned["jb_attempts"] = serde_json::to_value(&(attempts)).unwrap();
+                }
+                (state)
+                    .get("users")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"PRISON_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"PRISON_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 // UNIMPLEMENTED: class PrisonStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/prison.py:122:0)

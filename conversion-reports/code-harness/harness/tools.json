@@ -2,9 +2,9 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 896,
- "full": 774,
- "partial": 56,
+ "total": 1151,
+ "full": 1019,
+ "partial": 60,
  "unsupported": [
   {
    "src": "code-harness/harness/tools.py:14:0",
@@ -355,16 +355,64 @@
    "reason": "method `decode` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:397:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _parse_bing: return type annotation has no Rust equivalent in v1"
+   "src": "code-harness/harness/tools.py:400:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:409:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _parse_ddg: return type annotation has no Rust equivalent in v1"
+   "src": "code-harness/harness/tools.py:403:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `html.unescape` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:403:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:405:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `html.unescape` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:405:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:412:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:415:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `html.unescape` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:415:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:417:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `html.unescape` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:417:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:421:0",
@@ -385,22 +433,10 @@
    "reason": "function `_fn` has unannotated parameter(s): properties"
   },
   {
-   "src": "code-harness/harness/tools.py:503:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function schemas_for: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "code-harness/harness/tools.py:510:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `execute_tool` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/tools.py:461:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `TOOL_SCHEMAS` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -595,6 +631,30 @@
    "node": "Call",
    "rule": "py-stdlib-base64",
    "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "code-harness/harness/tools.py:403:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/tools.py:415:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/tools.py:504:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/tools.py:507:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

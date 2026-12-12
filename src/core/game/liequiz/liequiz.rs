@@ -762,16 +762,19 @@ impl LieQuizSession {
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.questions = questions.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(serde_json::json!(
-            ({
-                let __v = (rng).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    __XlateRandom::new_unseeded()
-                }
-            })
-        ));
+        __this.rng = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rng).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        __XlateRandom::new_unseeded()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         __this.round_index = -1;
         __this.scores = players
             .iter()
@@ -796,7 +799,7 @@ impl LieQuizSession {
         if self.finished() {
             return None;
         }
-        Some(self.current_q()[0 as usize])
+        Some((self.current_q()).0)
     }
     pub fn submit_lie(&mut self, user_id: i64, text: String) -> String {
         if self.finished() || !self.players.contains(&user_id) {
@@ -815,7 +818,7 @@ impl LieQuizSession {
         if !(!(text).is_empty()) || self.lies.contains_key(&user_id) {
             return "invalid".to_string();
         }
-        if normalize(text) == normalize(self.current_q()[1 as usize]) {
+        if normalize(text) == normalize((self.current_q()).1) {
             return "is_truth".to_string();
         }
         if self
@@ -831,8 +834,42 @@ impl LieQuizSession {
         self.lies.insert(user_id, text);
         "ok".to_string()
     }
-    pub fn build_choices(&mut self) {
-        todo!("UNIMPLEMENTED: method `build_choices` return type annotation has no Rust equivalent")
+    pub fn build_choices(&mut self) -> Vec<Value> {
+        self.choices = vec![(serde_json::Value::Object(
+            vec![
+                (
+                    ("text").to_string(),
+                    serde_json::to_value(&((self.current_q()).1)).unwrap(),
+                ),
+                (("author").to_string(), serde_json::to_value(&(())).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        ))
+        .clone()];
+        self.choices += self
+            .lies
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (uid, t) = __comp_item.clone();
+                Some(serde_json::Value::Object(
+                    vec![
+                        (("text").to_string(), serde_json::to_value(&(t)).unwrap()),
+                        (
+                            ("author").to_string(),
+                            serde_json::to_value(&(uid)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+            })
+            .collect::<Vec<_>>();
+        self.rng.shuffle(self.choices);
+        self.choices
     }
     pub fn vote(&mut self, user_id: i64, choice_index: i64) -> bool {
         if !self.players.contains(&user_id) || self.votes.contains_key(&user_id) {
@@ -844,7 +881,7 @@ impl LieQuizSession {
         }) {
             return false;
         }
-        if __xlate_index(&self.choices, choice_index as i64)
+        if (__xlate_index(&self.choices, choice_index as i64))
             .get("author")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
             .clone()

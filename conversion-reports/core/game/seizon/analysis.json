@@ -2,7 +2,7 @@
  "source": "core/game/seizon/analysis.py",
  "from": "python",
  "to": "rust",
- "total": 402,
+ "total": 401,
  "full": 361,
  "partial": 7,
  "unsupported": [
@@ -83,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `line` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:151:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:152:15",

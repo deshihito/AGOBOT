@@ -18,6 +18,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -169,15 +174,20 @@ pub const API_NOT_CONFIGURED_MESSAGE: &str =
     "BOT_API_BASE_URL または BOT_API_KEY が設定されていません";
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct APIResponse {}
+pub struct APIResponse {
+    pub data: Value,
+}
 impl std::fmt::Display for APIResponse {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "APIResponse(")?;
+        write!(__f, "data={:?}", self.data)?;
         write!(__f, ")")
     }
 }
 impl APIResponse {
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/api_client.py:26:4)
+    pub fn new(data: &Value) -> Self {
+        Self { data }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -202,7 +212,31 @@ pub fn is_connection_error(exc: BaseException) -> bool {
         && exc.code == API_CONNECTION_ERROR_CODE
 }
 
-// UNIMPLEMENTED: function `_json_default` has unannotated parameter(s): value (core/support/api_client.py:55:0)
+pub fn _json_default(value: &Value) -> Value {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        return value.isoformat();
+    }
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        return if value == value.to_integral_value() {
+            (value as i64)
+        } else {
+            (value as f64)
+        };
+    }
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        return __str_of(&value);
+    }
+    __xlate_raise(
+        "TypeError",
+        format!(
+            "{}",
+            format!(
+                "Object of type {} is not JSON serializable",
+                r#type(value).__name__
+            )
+        ),
+    );
+}
 
 pub struct _Query {
     pub client: APIClient,
@@ -213,22 +247,22 @@ impl _Query {
         Self { client }
     }
     // UNIMPLEMENTED: function select: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:70:4)
-    // UNIMPLEMENTED: function `insert` has unannotated parameter(s): values (core/support/api_client.py:74:4)
-    // UNIMPLEMENTED: function `upsert` has unannotated parameter(s): values (core/support/api_client.py:78:4)
-    // UNIMPLEMENTED: function `update` has unannotated parameter(s): values (core/support/api_client.py:82:4)
+    // UNIMPLEMENTED: function insert: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:74:4)
+    // UNIMPLEMENTED: function upsert: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:78:4)
+    // UNIMPLEMENTED: function update: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:82:4)
     // UNIMPLEMENTED: function delete: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:86:4)
-    // UNIMPLEMENTED: function `_filter` has unannotated parameter(s): value (core/support/api_client.py:90:4)
-    // UNIMPLEMENTED: function `eq` has unannotated parameter(s): value (core/support/api_client.py:94:4)
-    // UNIMPLEMENTED: function `neq` has unannotated parameter(s): value (core/support/api_client.py:97:4)
-    // UNIMPLEMENTED: function `gt` has unannotated parameter(s): value (core/support/api_client.py:100:4)
-    // UNIMPLEMENTED: function `gte` has unannotated parameter(s): value (core/support/api_client.py:103:4)
-    // UNIMPLEMENTED: function `lt` has unannotated parameter(s): value (core/support/api_client.py:106:4)
-    // UNIMPLEMENTED: function `lte` has unannotated parameter(s): value (core/support/api_client.py:109:4)
+    // UNIMPLEMENTED: function _filter: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:90:4)
+    // UNIMPLEMENTED: function eq: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:94:4)
+    // UNIMPLEMENTED: function neq: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:97:4)
+    // UNIMPLEMENTED: function gt: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:100:4)
+    // UNIMPLEMENTED: function gte: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:103:4)
+    // UNIMPLEMENTED: function lt: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:106:4)
+    // UNIMPLEMENTED: function lte: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:109:4)
     // UNIMPLEMENTED: function like: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:112:4)
     // UNIMPLEMENTED: function ilike: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:115:4)
-    // UNIMPLEMENTED: function `contains` has unannotated parameter(s): value (core/support/api_client.py:118:4)
-    // UNIMPLEMENTED: function `is_` has unannotated parameter(s): value (core/support/api_client.py:121:4)
-    // UNIMPLEMENTED: function `in_` has unannotated parameter(s): values (core/support/api_client.py:124:4)
+    // UNIMPLEMENTED: function contains: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:118:4)
+    // UNIMPLEMENTED: function is_: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:121:4)
+    // UNIMPLEMENTED: function in_: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:124:4)
     // UNIMPLEMENTED: function order: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:127:4)
     // UNIMPLEMENTED: function limit: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:131:4)
     // UNIMPLEMENTED: function range: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:135:4)
@@ -237,13 +271,14 @@ impl _Query {
     }
 }
 
+#[derive(Debug)]
 pub struct _RPC {
     pub client: APIClient,
     pub name: String,
     pub params: Option<Value>,
 }
 impl _RPC {
-    pub fn new(client: APIClient, name: String, params: Value) -> Self {
+    pub fn new(client: APIClient, name: String, params: Option<Value>) -> Self {
         let mut __this = Self {
             client: APIClient::new(
                 String::new(),
@@ -257,26 +292,92 @@ impl _RPC {
         __this.client = client;
         __this.name = name;
         __this.params = Some(
-            ({
-                let __v = (params).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }),
+            serde_json::to_value(
+                &({
+                    let __v = (params).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }),
+            )
+            .unwrap(),
         );
         __this
     }
     pub fn execute(&mut self) -> APIResponse {
         self.client._execute(
             "/v1/rpc".to_string(),
-            serde_json::json!({ "name": self.name, "params": self.params }),
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&(self.name)).unwrap(),
+                    ),
+                    (
+                        ("params").to_string(),
+                        serde_json::to_value(&(self.params)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         )
     }
 }
 
-// UNIMPLEMENTED: class APIClient: field `base_url` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:157:0)
+pub struct APIClient {
+    pub base_url: String,
+    pub api_key: String,
+    pub timeout: f64,
+}
+impl APIClient {
+    pub fn new(base_url: String, api_key: String, timeout: f64) -> Self {
+        Self {
+            base_url: {
+                let __chars = "/";
+                base_url
+                    .trim_end_matches(|__c: char| __chars.contains(__c))
+                    .to_string()
+            },
+            api_key,
+            timeout,
+        }
+    }
+    // UNIMPLEMENTED: function table: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:163:4)
+    // UNIMPLEMENTED: function rpc: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:166:4)
+    pub fn _execute(&self, path: String, payload: &Value) -> APIResponse {
+        // UNIMPLEMENTED: except handler for unmodeled exception `requests.RequestException` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/api_client.py:170:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (body) escape into enclosing scope (core/support/api_client.py:186:8)
+        if !(response.ok) {
+            let mut detail =
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    body.get(
+                        "detail",
+                        serde_json::Value::Object(vec![].into_iter().collect()),
+                    )
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                };
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                let (mut message, mut code) = (detail, "API_ERROR");
+            } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                let mut message = format!("{}", detail.get("message", "DB API request failed"));
+                let mut code = format!("{}", detail.get("code", "API_ERROR"));
+            } else {
+                let (mut message, mut code) = ("DB API request failed", "API_ERROR");
+            }
+            __xlate_raise("APIError|RuntimeError|Exception", format!("{}", message));
+        }
+        let mut data = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            body.get("data", vec![])
+        } else {
+            vec![]
+        };
+        APIResponse::new(data)
+    }
+}
 
 pub fn __data__lock() -> &'static std::sync::Arc<__XlateLock> {
     static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();

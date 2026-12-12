@@ -4379,6 +4379,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -5832,10 +5891,10 @@ impl MusicActivityApiTest {
     pub const user_id: i64 = 100000000000000003;
     pub const secret: &'static str = "activity-test-secret";
     pub fn setUpClass() {
-        *MusicActivityApiTest::__classvar_loop().lock().unwrap() = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")));
+        *MusicActivityApiTest::__classvar_loop().lock().unwrap() = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
         *MusicActivityApiTest::__classvar_loop_thread()
             .lock()
-            .unwrap() = Some(serde_json::json!(threading.Thread()));
+            .unwrap() = Some(serde_json::to_value(&(threading.Thread())).unwrap());
         MusicActivityApiTest::__classvar_loop_thread()
             .lock()
             .unwrap()
@@ -5868,42 +5927,62 @@ impl MusicActivityApiTest {
     pub fn setUp(&mut self) {
         let mut channel = __XlateNamespace::new(vec![(
             "id".to_string(),
-            serde_json::json!(MusicActivityApiTest::channel_id),
+            serde_json::to_value(&(MusicActivityApiTest::channel_id)).unwrap(),
         )]);
         let mut member = __XlateNamespace::new(vec![
             (
                 "id".to_string(),
-                serde_json::json!(MusicActivityApiTest::user_id),
+                serde_json::to_value(&(MusicActivityApiTest::user_id)).unwrap(),
             ),
             (
                 "voice".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "channel".to_string(),
-                    serde_json::json!(channel)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(&(channel)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         let mut voice_client = __XlateNamespace::new(vec![
-            ("channel".to_string(), serde_json::json!(channel)),
-            ("is_connected".to_string(), serde_json::json!(|| true)),
-            ("is_playing".to_string(), serde_json::json!(|| true)),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(channel)).unwrap(),
+            ),
+            (
+                "is_connected".to_string(),
+                serde_json::to_value(&(|| true)).unwrap(),
+            ),
+            (
+                "is_playing".to_string(),
+                serde_json::to_value(&(|| true)).unwrap(),
+            ),
         ]);
         let mut guild = __XlateNamespace::new(vec![
             (
                 "id".to_string(),
-                serde_json::json!(MusicActivityApiTest::guild_id),
+                serde_json::to_value(&(MusicActivityApiTest::guild_id)).unwrap(),
             ),
             (
                 "get_member".to_string(),
-                serde_json::json!(|user_id| if user_id == MusicActivityApiTest::user_id {
-                    member
-                } else {
-                    ()
-                }),
+                serde_json::to_value(
+                    &(|user_id| {
+                        if user_id == MusicActivityApiTest::user_id {
+                            member
+                        } else {
+                            ()
+                        }
+                    }),
+                )
+                .unwrap(),
             ),
-            ("voice_client".to_string(), serde_json::json!(voice_client)),
+            (
+                "voice_client".to_string(),
+                serde_json::to_value(&(voice_client)).unwrap(),
+            ),
         ]);
-        self.bot = FakeBot::new(serde_json::json!(guild));
+        self.bot = FakeBot::new(serde_json::to_value(&(guild)).unwrap());
         self.bot.coder_loop = MusicActivityApiTest::__classvar_loop()
             .lock()
             .unwrap()
@@ -5911,8 +5990,8 @@ impl MusicActivityApiTest {
         keep_alive._bot = self.bot;
         keep_alive._used_nonces.clear();
         keep_alive._activity_requests.clear();
-        self.client = Some(serde_json::json!(keep_alive.app.test_client()));
-        self.environment = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)")));
+        self.client = Some(serde_json::to_value(&(keep_alive.app.test_client())).unwrap());
+        self.environment = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.environment.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
@@ -5929,7 +6008,25 @@ impl MusicActivityApiTest {
         todo!("UNIMPLEMENTED: method `post_signed` has unannotated parameter `payload`")
     }
     pub fn valid_payload(&mut self) -> Value {
-        serde_json::json!({ "guild_id": format!("{}", MusicActivityApiTest::guild_id), "channel_id": format!("{}", MusicActivityApiTest::channel_id), "user_id": format!("{}", MusicActivityApiTest::user_id) })
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("guild_id").to_string(),
+                    serde_json::to_value(&(format!("{}", MusicActivityApiTest::guild_id))).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(format!("{}", MusicActivityApiTest::channel_id)))
+                        .unwrap(),
+                ),
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(format!("{}", MusicActivityApiTest::user_id))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn test_hmac_authorized_state_contains_only_video_metadata(&mut self) {
         let mut response = self.post_signed(
@@ -5999,7 +6096,7 @@ impl MusicActivityApiTest {
     }
     pub fn test_invalid_identifiers_are_rejected(&mut self) {
         let mut payload = self.valid_payload();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_activity_api.py:159:8)
+        payload["channel_id"] = serde_json::to_value(&("not-a-snowflake")).unwrap();
         let mut response = self.post_signed(payload, (), "/internal/activity/music-state", ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

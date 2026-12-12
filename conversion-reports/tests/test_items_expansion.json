@@ -2,9 +2,9 @@
  "source": "tests/test_items_expansion.py",
  "from": "python",
  "to": "rust",
- "total": 1340,
- "full": 1053,
- "partial": 89,
+ "total": 1414,
+ "full": 1153,
+ "partial": 90,
  "unsupported": [
   {
    "src": "tests/test_items_expansion.py:19:0",
@@ -223,24 +223,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:194:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:195:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:196:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_items_expansion.py:197:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -254,18 +236,6 @@
   },
   {
    "src": "tests/test_items_expansion.py:200:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:208:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:211:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -289,70 +259,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:229:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:230:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:232:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:237:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_recipe` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:238:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:239:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:241:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_recipe` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:242:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:243:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_items_expansion.py:246:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:247:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_recipe` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:250:8",
@@ -469,82 +379,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:329:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_recipe` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:330:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:330:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `outcome_weights` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:331:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:332:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_items_expansion.py:340:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:342:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:342:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_craft` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:344:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:346:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:346:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_craft` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:349:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:350:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:356:18",
@@ -1333,6 +1171,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_items_expansion.py:240:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_items_expansion.py:244:19",

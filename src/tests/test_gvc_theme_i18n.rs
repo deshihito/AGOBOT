@@ -1552,6 +1552,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2848,8 +2907,36 @@ impl ThemePoolsTest {
         __errs
     }
     pub fn test_all_locales_have_full_pool(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::Dict(
+                (themes.THEME_POOLS)
+                    .iter()
+                    .map(|(__pyk_3, __pyv_4)| {
+                        (
+                            __XlatePyVal::Str((__pyk_3).to_string()),
+                            __XlatePyVal::List(
+                                (__pyv_4)
+                                    .iter()
+                                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                                    .collect(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            )),
+            __xlate_py_set_of(__XlatePyVal::Dict(
+                LOCALE_LABELS
+                    .iter()
+                    .map(|__pyv_6| {
+                        (
+                            __XlatePyVal::Str((&__pyv_6.0).to_string()),
+                            __XlatePyVal::Str((&__pyv_6.1).to_string()),
+                        )
+                    })
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
         for (code, pool) in themes.THEME_POOLS.iter() {
             __xlate_assert_eq(
@@ -2861,8 +2948,8 @@ impl ThemePoolsTest {
             __xlate_assert_eq(
                 __XlatePyVal::Int(
                     ((pool
-                        .into_iter()
-                        .copied()
+                        .iter()
+                        .cloned()
                         .collect::<std::collections::HashSet<_>>())
                     .len() as i64) as i128,
                 ),
@@ -2871,9 +2958,20 @@ impl ThemePoolsTest {
                 Some(format!("{}", code)),
             );
             __xlate_assert_true(
-                __XlatePyVal::Bool(pool.into_iter().all(|t| {
-                    todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && *t
-                })),
+                __XlatePyVal::Bool(
+                    (pool.iter().all(|t| {
+                        let __v = ({
+                            let _ = &*t;
+                            true
+                        })
+                        .clone();
+                        if __v {
+                            *t
+                        } else {
+                            __v
+                        }
+                    })),
+                ),
                 self.__base.long_message,
                 Some(format!("{}", code)),
             );
@@ -2932,7 +3030,13 @@ impl ThemeForLangTest {
     }
     pub fn test_same_topic_index_across_languages(&mut self) {
         let mut ja = themes.theme_for("雑談部屋", __data_DAY(), "ja");
-        let mut index = themes.THEME_POOL.index(ja);
+        let mut index = {
+            let __v = ja;
+            match themes.THEME_POOL.iter().position(|__x| __x == &__v) {
+                Some(__p) => __p as i64,
+                None => __xlate_raise("ValueError", "value is not in list".to_string()),
+            }
+        };
         for (code, pool) in themes.THEME_POOLS.iter() {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -3031,9 +3135,71 @@ impl RotateByRoomLanguageTest {
         self._add_auto_room("ko-room", "ko");
         self._add_auto_room("legacy-room", "");
         rooms_mod.rotate_room_themes();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("en-room")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en-room")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::List(
+                (themes
+                    .THEME_POOLS
+                    .get("en")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
+                    .clone())
+                .iter()
+                .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("ko-room")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko-room")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::List(
+                (themes
+                    .THEME_POOLS
+                    .get("ko")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko")))
+                    .clone())
+                .iter()
+                .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("legacy-room")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "legacy-room")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::List(
+                (themes.THEME_POOL)
+                    .iter()
+                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

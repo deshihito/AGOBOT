@@ -2,9 +2,9 @@
  "source": "core/game/hoshi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 74,
- "full": 60,
- "partial": 6,
+ "total": 134,
+ "full": 118,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/hoshi/cog.py:13:0",
@@ -31,10 +31,10 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
-   "src": "core/game/hoshi/cog.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function board_rows: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/hoshi/cog.py:53:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hoshi/cog.py:58:0",
@@ -91,6 +91,18 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:43:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:52:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

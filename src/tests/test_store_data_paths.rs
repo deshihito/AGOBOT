@@ -1147,6 +1147,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2473,8 +2532,17 @@ impl DefaultPathRegressionTest {
     }
     pub fn test_zeta_paths(&mut self) {
         // project import `core.game.zeta` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((zeta_common.CUSTOM_FILE).display().to_string()),
+            __XlatePyVal::Path(
+                (__data_REPO_ROOT()
+                    .join("data")
+                    .join("zetamodoki_custom.json"))
+                .display()
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2537,8 +2605,9 @@ impl _MigrationBase {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::json!(root.join("data").join("store.json")));
-        self.stray = Some(serde_json::json!(root.join("core_data").join("store.json")));
+        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
+        self.stray =
+            Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)")];
         for patcher in patchers {
             patcher.start();
@@ -2612,54 +2681,122 @@ impl DataPathsHelperTest {
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&canon, &"{\"x\": 1}").unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, true)) {
+                Some(__pyv_2) => __xlate_py_from_json((__pyv_2)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("x").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+                Some(__pyv_4) => __xlate_py_from_json((__pyv_4)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("x").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
         __td_0.exit();
     }
     pub fn test_load_migrated_both_missing_returns_none(&mut self) {
-        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_1.name();
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        __td_1.exit();
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
+        {
+            let __v = match &(crate::core::support::data_paths::load_migrated(
+                &std::path::PathBuf::from(tmp).join("a.json"),
+                &std::path::PathBuf::from(tmp).join("b.json"),
+                true,
+            )) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __td_5.exit();
     }
     pub fn test_load_migrated_stray_only_reads_stray(&mut self) {
-        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_2.name();
+        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_8.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&stray, &"{\"x\": 2}").unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, true)) {
+                Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("x").to_string()),
+                __XlatePyVal::Int((2) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("x").to_string()),
+                __XlatePyVal::Int((2) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        __td_2.exit();
+        __td_8.exit();
     }
     pub fn test_load_migrated_both_present_returns_canonical(&mut self) {
-        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_3.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&canon, &"{\"x\": 1}").unwrap();
         std::fs::write(&stray, &"{\"x\": 2}").unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, true)) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("x").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("x").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        __td_3.exit();
+        __td_13.exit();
     }
     pub fn test_economy_reset_not_rolled_back_by_frozen_stray(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut canon = std::path::PathBuf::from(tmp).join("economy_pool.json");
         let mut stray = std::path::PathBuf::from(tmp)
             .join("core_data")
@@ -2673,73 +2810,208 @@ impl DataPathsHelperTest {
         .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
         std::fs::write(&stray, &"{\"pool\": 100000, \"treasury\": 50000}").unwrap();
         std::fs::write(&canon, &"{\"pool\": 5000, \"treasury\": 1200}").unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+                Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("pool").to_string()),
+                    __XlatePyVal::Int((5000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("treasury").to_string()),
+                    __XlatePyVal::Int((1200) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        __td_4.exit();
+        __td_18.exit();
     }
     pub fn test_load_migrated_warns_once_per_stray(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&canon, &"{\"x\": 1}").unwrap();
         std::fs::write(&stray, &"{\"x\": 2}").unwrap();
         let mut warned_before = data_paths
             ._warned_strays
-            .into_iter()
-            .copied()
+            .iter()
+            .cloned()
             .collect::<std::collections::HashSet<_>>();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_7: Option<()> = None;
-            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_6 =
+            let mut __try_ret_23: Option<()> = None;
+            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_22 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    // UNIMPLEMENTED: logger argument type cannot be proven (tests/test_store_data_paths.py:173:16)
+                    __xlate_log_capture_begin(Some(data_paths.logger.name.clone()), 30i64);
+                    let __ut_res_25 = __xlate_catch(|| {
+                        crate::core::support::data_paths::load_migrated(&canon, &stray, false);
+                        crate::core::support::data_paths::load_migrated(&canon, &stray, false);
+                    });
+                    let __ut_records_26 = __xlate_log_capture_end();
+                    let logs = __xlate_check_logs(
+                        __ut_res_25,
+                        __ut_records_26,
+                        data_paths.logger.name.clone(),
+                        30i64,
+                        false,
+                        self.__base.long_message,
+                    );
                     __xlate_assert_eq(
                         __XlatePyVal::Int(((logs.records).len() as i64) as i128),
                         __XlatePyVal::Int((1) as i128),
                         self.__base.long_message,
                         None,
                     );
-                    // UNIMPLEMENTED: logger argument type cannot be proven (tests/test_store_data_paths.py:177:16)
+                    __xlate_log_capture_begin(Some(data_paths.logger.name.clone()), 30i64);
+                    let __ut_res_27 = __xlate_catch(|| {
+                        crate::core::support::data_paths::load_migrated(&canon, &stray, false);
+                    });
+                    let __ut_records_28 = __xlate_log_capture_end();
+                    let _ = __xlate_check_logs(
+                        __ut_res_27,
+                        __ut_records_28,
+                        data_paths.logger.name.clone(),
+                        30i64,
+                        true,
+                        self.__base.long_message,
+                    );
                     None
                 }));
-            match __try_res_6 {
+            match __try_res_22 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_7 = __r;
+                        __try_ret_23 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_8 = Some(__payload);
+                    __try_pend_24 = Some(__payload);
                 }
             }
             data_paths._warned_strays.clear();
-            data_paths._warned_strays.update(warned_before);
-            if let Some(__p) = __try_pend_8 {
+            data_paths
+                ._warned_strays
+                .extend(warned_before.iter().cloned());
+            if let Some(__p) = __try_pend_24 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_7 {
+            if let Some(__v) = __try_ret_23 {
                 return;
             }
         }
-        __td_5.exit();
+        __td_21.exit();
     }
     pub fn test_fill_merge_two_levels(&mut self) {
-        let mut canon = serde_json::json!({ "s": serde_json::json!({ "u1": HashMap::from([("a".to_string(), 1)]), "u2": HashMap::from([("a".to_string(), 2)]) }), "t": 1 });
-        let mut stray = serde_json::json!({ "s": serde_json::json!({ "u1": HashMap::from([("a".to_string(), 9)]) }), "t": 2 });
-        let mut merged = data_paths.fill_merge(canon, stray);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut canon = serde_json::Value::Object(
+            vec![
+                (
+                    ("s").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("u1").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                        .into_iter()
+                                        .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("u2").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(("a").to_string(), serde_json::to_value(&(2)).unwrap())]
+                                        .into_iter()
+                                        .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (("t").to_string(), serde_json::to_value(&(1)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut stray = serde_json::Value::Object(
+            vec![
+                (
+                    ("s").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("u1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("a").to_string(), serde_json::to_value(&(9)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (("t").to_string(), serde_json::to_value(&(2)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut merged = crate::core::support::data_paths::fill_merge(&canon, &stray);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((merged)
+                    .get("s")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "s")))
+                    .clone())
+                .get("u1")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "u1")))
+                .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("a").to_string()),
+                __XlatePyVal::Int((9) as i128),
+            )]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((merged)
+                    .get("s")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "s")))
+                    .clone())
+                .get("u2")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "u2")))
+                .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("a").to_string()),
+                __XlatePyVal::Int((2) as i128),
+            )]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((merged)
+                    .get("t")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "t")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2824,12 +3096,12 @@ impl ZetaMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::json!(root
-            .join("data")
-            .join("zetamodoki_custom.json")));
-        self.stray = Some(serde_json::json!(root
-            .join("stray")
-            .join("zetamodoki_custom.json")));
+        self.canon = Some(
+            serde_json::to_value(&(root.join("data").join("zetamodoki_custom.json"))).unwrap(),
+        );
+        self.stray = Some(
+            serde_json::to_value(&(root.join("stray").join("zetamodoki_custom.json"))).unwrap(),
+        );
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)")];
         for patcher in patchers {
             patcher.start();
@@ -2843,8 +3115,35 @@ impl ZetaMigrationTest {
         todo!("UNIMPLEMENTED: method `_entry` has unannotated parameter `name`")
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
-        self.write(self.stray, serde_json::json!({ "111": vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa", "Stray") }] }));
-        self.write(self.canon, serde_json::json!({ "111": vec![{ let _ = &self; ZetaMigrationTest::_entry("bbb", "Canon") }], "222": vec![{ let _ = &self; ZetaMigrationTest::_entry("ccc", "Canon2") }] }));
+        self.write(
+            self.stray,
+            HashMap::from([(
+                "111".to_string(),
+                vec![{
+                    let _ = &self;
+                    ZetaMigrationTest::_entry("aaa", "Stray")
+                }],
+            )]),
+        );
+        self.write(
+            self.canon,
+            HashMap::from([
+                (
+                    "111".to_string(),
+                    vec![{
+                        let _ = &self;
+                        ZetaMigrationTest::_entry("bbb", "Canon")
+                    }],
+                ),
+                (
+                    "222".to_string(),
+                    vec![{
+                        let _ = &self;
+                        ZetaMigrationTest::_entry("ccc", "Canon2")
+                    }],
+                ),
+            ]),
+        );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2854,7 +3153,16 @@ impl ZetaMigrationTest {
         );
     }
     pub fn test_stray_only_is_loaded(&mut self) {
-        self.write(self.stray, serde_json::json!({ "111": vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa", "Stray") }] }));
+        self.write(
+            self.stray,
+            HashMap::from([(
+                "111".to_string(),
+                vec![{
+                    let _ = &self;
+                    ZetaMigrationTest::_entry("aaa", "Stray")
+                }],
+            )]),
+        );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

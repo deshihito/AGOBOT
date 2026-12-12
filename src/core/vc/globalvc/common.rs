@@ -330,7 +330,7 @@ pub fn main() {
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
         let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
         let mut FRAME_BYTE_SIZE =
-            ((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * FRAME_SIZE as i64);
+            ((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * (FRAME_SIZE as f64) as i64);
         let mut GLOBAL_MUSIC_SOURCE_NAMES = std::collections::HashSet::from(["music".to_string()])
             .iter()
             .cloned()

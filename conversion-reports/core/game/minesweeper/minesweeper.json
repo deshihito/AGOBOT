@@ -2,15 +2,63 @@
  "source": "core/game/minesweeper/minesweeper.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 36,
- "partial": 2,
+ "total": 80,
+ "full": 68,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "core/game/minesweeper/minesweeper.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `rng` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/minesweeper/minesweeper.py:33:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:35:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:36:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:37:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:43:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `neighbors` has unannotated parameter(s): cell"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:53:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `count_around` has unannotated parameter(s): cell"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:57:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_place_mines` has unannotated parameter(s): safe_cell"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:64:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open` has unannotated parameter(s): cell"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:89:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `toggle_flag` has unannotated parameter(s): cell"
   }
  ],
  "partial_notes": [
@@ -25,6 +73,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `DIFFICULTIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:34:26",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
   }
  ],
  "llm_filled": 0,

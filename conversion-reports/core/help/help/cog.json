@@ -88,7 +88,7 @@
    "src": "core/help/help/cog.py:163:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `command_embed` has unannotated parameter(s): entry, catalog"
+   "reason": "function `command_embed` has unannotated parameter(s): entry"
   },
   {
    "src": "core/help/help/cog.py:197:0",

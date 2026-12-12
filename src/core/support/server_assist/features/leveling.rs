@@ -2,6 +2,25 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2038,11 +2057,13 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
 pub use crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET;
 
+pub use crate::core::support::server_assist::can_assign_roles;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, get_settings, update_settings (core/support/server_assist/features/leveling.py:11:0)
 
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/leveling.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/leveling.py:13:0)
 
@@ -2055,7 +2076,65 @@ pub const KEY: &str = "leveling";
 
 pub const MAX_REWARDS: i64 = 10;
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/leveling.py:29:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut rewards: HashMap<String, i64> = HashMap::new();
+    let mut raw_rewards = __get(&raw, "role_rewards");
+    if (raw_rewards.is_object()) {
+        for (level, role_id) in raw_rewards.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/leveling.py:35:12)
+            if {
+                let __cmp_0 = level_int;
+                (2 <= __cmp_0) && (__cmp_0 <= 1000)
+            } && role_int > 0
+            {
+                rewards.insert(format!("{}", level_int), role_int);
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("role_rewards").to_string(),
+                serde_json::to_value(
+                    &({
+                        let mut __v = rewards
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<_>>()
+                            .clone();
+                        let __kf = |item| (item[0 as usize] as i64);
+                        __v.sort_by(|__a, __b| {
+                            __kf(__a)
+                                .partial_cmp(&__kf(__b))
+                                .unwrap_or(std::cmp::Ordering::Equal)
+                        });
+                        if false {
+                            __v.reverse();
+                        }
+                        __v
+                    }
+                    .into_iter()
+                    .collect::<std::collections::HashMap<_, _>>()),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i64> {
     let mut chosen = ();
@@ -2069,9 +2148,122 @@ pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i6
     Some(chosen)
 }
 
-// UNIMPLEMENTED: function `_grant_reward` has unannotated parameter(s): guild, member, current (core/support/server_assist/features/leveling.py:61:0)
+pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &Value) {
+    let mut role_id = _reward_for_level(
+        {
+            let __v = (__get(&current, "role_rewards")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        },
+        level,
+    );
+    if !((role_id).is_some()) {
+        return;
+    }
+    let mut role = guild.get_role(role_id);
+    if role.is_none() || getattr(role, "managed", false) {
+        return;
+    }
+    let mut top_role = {
+        let _ = &guild
+            .get("me")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        ()
+    };
+    if top_role.is_some() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<()> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    if role >= top_role {
+                        return Some(());
+                    }
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> { None },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return;
+            }
+        }
+    }
+    if {
+        let __v = (member
+            .get("roles")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .contains(&role)
+    {
+        return;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/leveling.py:77:4)
+}
 
-// UNIMPLEMENTED: function `handle_level_rewards` has unannotated parameter(s): cog, guild, member (core/support/server_assist/features/leveling.py:86:0)
+pub async fn handle_level_rewards(
+    cog: &Value,
+    guild: &Value,
+    member: &Value,
+    old_level: i64,
+    new_level: i64,
+) {
+    if new_level <= old_level {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) {
+        return;
+    }
+    (_grant_reward(guild, member, new_level, &current)).await;
+}
 
 pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
     let mut rewards: HashMap<String, i64> = HashMap::new();
@@ -2118,8 +2310,8 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
         };
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (level, role_id) escape into enclosing scope (core/support/server_assist/features/leveling.py:107:8)
         if !({
-            let __cmp_0 = level;
-            (2 <= __cmp_0) && (__cmp_0 <= 1000)
+            let __cmp_5 = level;
+            (2 <= __cmp_5) && (__cmp_5 <= 1000)
         }) || role_id <= 0
         {
             __xlate_raise(
@@ -2169,10 +2361,10 @@ impl LevelingRewardsButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_1 = Some("レベル報酬を設定".to_string());
-            let __ui_2 = 1i64;
-            let __ui_3 = Some(2);
-            __XlateButton::new(__ui_2, __ui_1, false, None, None, None, __ui_3, None, None)
+            let __ui_6 = Some("レベル報酬を設定".to_string());
+            let __ui_7 = 1i64;
+            let __ui_8 = Some(2);
+            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, __ui_8, None, None)
         };
         __this
     }
@@ -2248,7 +2440,9 @@ impl LevelingRewardsButton {
 
 // UNIMPLEMENTED: class LevelingSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/leveling.py:179:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/leveling.py:207:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> LevelingSettingsView {
+    LevelingSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

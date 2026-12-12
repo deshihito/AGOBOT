@@ -846,18 +846,41 @@ impl GaugeGame {
                 format!("{}", "4人以上・両チーム1人以上必要です"),
             );
         }
-        __this.teams = serde_json::json!({ "A": team_a.iter().cloned().collect::<Vec<_>>(), "B": team_b.iter().cloned().collect::<Vec<_>>() });
-        __this.rng = Some(serde_json::json!(
-            ({
-                let __v = (rng).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    __XlateRandom::new_unseeded()
-                }
-            })
-        ));
-        __this.scores = serde_json::json!({ "A": 0, "B": 0 });
+        __this.teams = serde_json::Value::Object(
+            vec![
+                (
+                    ("A").to_string(),
+                    serde_json::to_value(&(team_a.iter().cloned().collect::<Vec<_>>())).unwrap(),
+                ),
+                (
+                    ("B").to_string(),
+                    serde_json::to_value(&(team_b.iter().cloned().collect::<Vec<_>>())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        __this.rng = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rng).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        __XlateRandom::new_unseeded()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
+        __this.scores = serde_json::Value::Object(
+            vec![
+                (("A").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (("B").to_string(), serde_json::to_value(&(0)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __this.round_index = -1;
         __this.axis = None;
         __this.center = None;
@@ -876,16 +899,22 @@ impl GaugeGame {
         .to_string()
     }
     pub fn other_team(&mut self) -> String {
-        if self.turn_team() == "A" { "B" } else { "A" }.to_string()
+        if self.turn_team().as_str() == "A" {
+            "B"
+        } else {
+            "A"
+        }
+        .to_string()
     }
     pub fn psychic(&mut self) -> i64 {
-        let mut members = self
-            .teams
-            .get(self.turn_team() as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        let mut members = (self.teams)
+            .get(self.turn_team().as_str())
+            .unwrap_or_else(|| {
+                __xlate_raise("KeyError", format!("'{}'", self.turn_team().as_str()))
+            })
             .clone();
-        members
-            .get(__pymod(__floordiv(self.round_index, 2), __len(&members)) as usize)
+        (members)
+            .get((__pymod(__floordiv(self.round_index, 2), __len(&members))) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()
     }
@@ -951,11 +980,11 @@ impl GaugeGame {
     pub fn _finish_by_score(&mut self) {
         self.finished = true;
         let (mut a, mut b) = (
-            self.scores
+            (self.scores)
                 .get("A")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "A")))
                 .clone(),
-            self.scores
+            (self.scores)
                 .get("B")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "B")))
                 .clone(),

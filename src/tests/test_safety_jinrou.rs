@@ -16,6 +16,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -118,6 +122,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1788,6 +1884,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3120,27 +3275,33 @@ impl SnapshotRoundtripTest {
         };
     }
     pub fn _reset_singleton() {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_jinrou.py:54:8)
+        let __lock_0 = {
+            let __l = game_restore._store_lock;
+            __l.acquire();
+            __l
+        };
+        game_restore._store = ();
+        __lock_0.release();
     }
     pub fn test_jinrou_in_game_ids(&mut self) {
         __xlate_assert_in(
-            __XlatePyVal::Str("jinrou".to_string()),
+            __XlatePyVal::Str(("jinrou").to_string()),
             {
-                let __pyt_1 = crate::core::game::hub::game_restore::GAME_IDS;
+                let __pyt_2 = (crate::core::game::hub::game_restore::GAME_IDS);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_1.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.12.to_string()),
+                    __XlatePyVal::Str((&__pyt_2.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_2.12).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -3148,49 +3309,142 @@ impl SnapshotRoundtripTest {
         );
     }
     pub fn test_save_and_reload_roundtrip(&mut self) {
-        let mut ok = game_restore.save_session(
-            "jinrou",
+        let mut ok = crate::core::game::hub::game_restore::save_session(
+            "jinrou".to_string(),
             123,
             456,
-            serde_json::json!({ "boundary": "night_start", "day_count": 2 }),
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("boundary").to_string(),
+                        serde_json::to_value(&("night_start")).unwrap(),
+                    ),
+                    (
+                        ("day_count").to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::hub::game_restore::flush_store()),
+            __XlatePyVal::Bool((crate::core::game::hub::game_restore::flush_store())),
             self.__base.long_message,
             None,
         );
         game_restore.reset_store(self.path);
-        let mut entries = game_restore.session_entries("jinrou");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut entries =
+            crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
+        __xlate_assert_in(
+            __XlatePyVal::Int((123) as i128),
+            __XlatePyVal::Dict(
+                (entries)
+                    .iter()
+                    .map(|(__pyk_5, __pyv_6)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_5)) as i128),
+                            __xlate_py_from_json((__pyv_6)),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((entries
+                    .get(&123)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                    .clone())
+                .get("state")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "state")))
+                .clone())
+                .get("boundary")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "boundary")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("night_start").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((entries
+                    .get(&123)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                    .clone())
+                .get("state")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "state")))
+                .clone())
+                .get("day_count")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "day_count")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entries
+                    .get(&123)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                    .clone())
+                .get("guild_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((456) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_save_unknown_game_returns_false(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::game_restore::save_session(
+                    "no_such_game".to_string(),
+                    1,
+                    1,
+                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (crate::core::game::hub::game_restore::session_entries("jinrou".to_string()))
+                    .iter()
+                    .map(|(__pyk_9, __pyv_10)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_9)) as i128),
+                            __xlate_py_from_json((__pyv_10)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_save_boundary_safely_roundtrip_and_failure(&mut self) {
         let mut game = JinrouGame::new();
         game.game_channel = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(555)),
+            ("id".to_string(), serde_json::to_value(&(555)).unwrap()),
             (
                 "guild".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(777)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(777)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         game.players = (1..6)
@@ -3207,8 +3461,24 @@ impl SnapshotRoundtripTest {
         game.host_id = 1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         game_restore.reset_store(self.path);
-        let mut entries = game_restore.session_entries("jinrou");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut entries =
+            crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
+        __xlate_assert_in(
+            __XlatePyVal::Int((555) as i128),
+            __XlatePyVal::Dict(
+                (entries)
+                    .iter()
+                    .map(|(__pyk_13, __pyv_14)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_13)) as i128),
+                            __xlate_py_from_json((__pyv_14)),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3528,15 +3798,14 @@ impl SetupRolesTest {
     }
     pub async fn test_yandere_selectable_via_second_exclude_select(&mut self) {
         let mut view = SetupView(self.game);
-        let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::json!({ "values": vec!["ヤンデレ".to_string()] })), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&("ヤンデレ")).unwrap()])).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (view._exc_callback_b(inter)).await;
         __xlate_assert_in(
-            __XlatePyVal::Str("ヤンデレ".to_string()),
+            __XlatePyVal::Str(("ヤンデレ").to_string()),
             __XlatePyVal::List(
-                self.game
-                    .excluded_roles
+                (self.game.excluded_roles)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json(__pyv_3))
+                    .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3756,7 +4025,27 @@ impl NightActionGuardTest {
             .map(|i| FakeMember::new(*i, self.guild, ()))
             .collect::<Vec<_>>();
     }
-    // UNIMPLEMENTED: return type of `make_game` cannot be determined uniquely from its return statements (tests/test_safety_jinrou.py:173:4)
+    pub fn make_game(&mut self) -> JinrouGame {
+        let mut game = JinrouGame::new();
+        game.game_channel = self.channel;
+        game.players = self.players.iter().cloned().collect::<Vec<_>>();
+        game.alive_players = __xlate_slice_vec(&self.players, None, Some(4 as i64), None)
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+        game.roles = HashMap::from([
+            (1, "占い師"),
+            (2, "人狼"),
+            (3, "騎士"),
+            (4, "一般通過あごむに"),
+            (5, "占い師"),
+        ]);
+        game.started = true;
+        game.is_running = true;
+        game.in_night_phase = true;
+        game.day_count = 1;
+        game
+    }
     pub fn make_view<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `make_view` has unannotated parameter `game`")
     }
@@ -3779,8 +4068,11 @@ impl NightActionGuardTest {
             "2".to_string(),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json((__get(&game.night_actions, 1))),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -3794,12 +4086,15 @@ impl NightActionGuardTest {
             "2".to_string(),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((5) as i128),
+            __xlate_py_from_json(&(game.night_actions)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("占い結果".to_string()),
-            __XlatePyVal::Str(inter.texts().join(" ").to_string()),
+            __XlatePyVal::Str(("占い結果").to_string()),
+            __XlatePyVal::Str((inter.texts().join(" ")).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3814,12 +4109,15 @@ impl NightActionGuardTest {
             "3".to_string(),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((2) as i128),
+            __xlate_py_from_json(&(game.night_actions)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("占い結果".to_string()),
-            __XlatePyVal::Str(inter.texts().join(" ").to_string()),
+            __XlatePyVal::Str(("占い結果").to_string()),
+            __XlatePyVal::Str((inter.texts().join(" ")).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3834,8 +4132,11 @@ impl NightActionGuardTest {
             "3".to_string(),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(game.night_actions)),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_not_night_phase_is_rejected(&mut self) {
@@ -3849,8 +4150,11 @@ impl NightActionGuardTest {
             "2".to_string(),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((1) as i128),
+            __xlate_py_from_json(&(game.night_actions)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_already_acted_is_rejected(&mut self) {
@@ -3864,8 +4168,14 @@ impl NightActionGuardTest {
             "2".to_string(),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(game.night_actions)),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((3) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4021,12 +4331,18 @@ impl ForceEndSurrenderTest {
                     ForceEndSurrenderTest::_reset_singleton();
                 })));
         };
-        self.cog = Some(serde_json::json!(jinrou.JinrouCog(FakeBot(self.channel))));
+        self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
         self.cog._process_elo_ratings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         self.cog._record_team_win = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
     }
     pub fn _reset_singleton() {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_jinrou.py:253:8)
+        let __lock_17 = {
+            let __l = game_restore._store_lock;
+            __l.acquire();
+            __l
+        };
+        game_restore._store = ();
+        __lock_17.release();
     }
     // UNIMPLEMENTED: return type of `started_game` cannot be determined uniquely from its return statements (tests/test_safety_jinrou.py:256:4)
     pub async fn test_villager_surrender_records_wolf_win(&mut self) {
@@ -4066,7 +4382,7 @@ impl ForceEndSurrenderTest {
     pub async fn test_recruiting_force_end_records_nothing(&mut self) {
         let mut game = self.started_game();
         game.started = false;
-        game.roles = serde_json::json!({});
+        game.roles = serde_json::Value::Object(vec![].into_iter().collect());
         let mut inter =
             FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (self.cog.force_end(inter)).await;
@@ -4145,17 +4461,33 @@ impl AssignRolesSystemRandomTest {
         game.players = self.players.iter().cloned().collect::<Vec<_>>();
         game.game_mode = "プロ";
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_jinrou.py:322:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__xlate_py_from_json(&(game.roles))),
+            __XlatePyVal::Set(
+                (self
+                    .players
+                    .iter()
+                    .map(|p| (*p).id)
+                    .collect::<std::collections::HashSet<_>>())
+                .iter()
+                .map(|__pyv_20| match (__pyv_20) {
+                    Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                    None => __XlatePyVal::Null,
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                game.roles
+                (game
+                    .roles
                     .as_object()
                     .unwrap()
                     .values()
                     .into_iter()
-                    .all(|__x| __x),
+                    .all(|__x| __x)),
             ),
             self.__base.long_message,
             None,
@@ -4190,11 +4522,14 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        for p in (ROOT, ROOT.join("tests")).into_iter() {
-            if !Vec::<String>::new().contains(&format!("{}", p)) {
+        for p in {
+            let __t = ((ROOT, ROOT.join("tests")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
                 {
                     let _ = 0;
-                    let _ = format!("{}", p);
+                    let _ = p.to_string_lossy().into_owned();
                 };
             }
         }

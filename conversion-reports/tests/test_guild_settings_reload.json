@@ -2,9 +2,9 @@
  "source": "tests/test_guild_settings_reload.py",
  "from": "python",
  "to": "rust",
- "total": 162,
- "full": 125,
- "partial": 15,
+ "total": 218,
+ "full": 203,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_guild_settings_reload.py:26:4",
@@ -31,112 +31,10 @@
    "reason": "method `make_store` has unannotated parameter `remote`"
   },
   {
-   "src": "tests/test_guild_settings_reload.py:46:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:52:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:53:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:58:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:59:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_guild_settings_reload.py:61:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:63:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:69:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:72:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:78:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:78:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -163,36 +61,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_local` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:45:62",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:50:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:57:63",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:61:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_reload.py:68:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_guild_settings_reload.py:9:15",

@@ -2,9 +2,9 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 63,
- "partial": 14,
+ "total": 303,
+ "full": 277,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/lottery.py:41:0",
@@ -25,28 +25,28 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/game/lottery.py:86:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/lottery.py:119:16",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/game/lottery.py:90:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_round` has unannotated parameter(s): raw"
+   "src": "core/game/lottery.py:119:45",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/game/lottery.py:110:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_history` has unannotated parameter(s): raw"
+   "src": "core/game/lottery.py:120:24",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/game/lottery.py:139:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
+   "src": "core/game/lottery.py:123:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/lottery.py:159:0",
@@ -133,6 +133,24 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/lottery.py:101:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/lottery.py:114:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/lottery.py:118:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/lottery.py:156:16",

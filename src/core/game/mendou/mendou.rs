@@ -743,8 +743,8 @@ pub const DEAL_PER_PLAYER: i64 = 5;
 pub struct MendouGame {
     pub players: Vec<i64>,
     pub rng: Option<Value>,
-    pub dealt_total: Option<Value>,
-    pub excluded_total: i64,
+    pub dealt_total: i64,
+    pub excluded_total: Option<Value>,
     pub hands: HashMap<i64, Counter>,
     pub fronts: HashMap<i64, Counter>,
     pub card: Option<String>,
@@ -761,8 +761,8 @@ impl MendouGame {
         let mut __this = Self {
             players: Vec::new(),
             rng: None,
-            dealt_total: None,
-            excluded_total: 0i64,
+            dealt_total: 0i64,
+            excluded_total: None,
             hands: std::collections::HashMap::new(),
             fronts: std::collections::HashMap::new(),
             card: None,
@@ -778,15 +778,17 @@ impl MendouGame {
             __xlate_raise("ValueError", format!("{}", "2人以上必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(serde_json::json!(if rng.is_some() { rng } else { random }));
+        __this.rng =
+            Some(serde_json::to_value(&(if rng.is_some() { rng } else { random })).unwrap());
         let mut deck =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         __this.rng.shuffle(deck);
-        __this.dealt_total = Some(serde_json::json!(std::cmp::min(
+        __this.dealt_total = std::cmp::min(
             ((deck).len() as i64),
-            DEAL_PER_PLAYER * ((__this.players).len() as i64)
-        )));
-        __this.excluded_total = ((deck).len() as i64) - __this.dealt_total;
+            DEAL_PER_PLAYER * ((__this.players).len() as i64),
+        );
+        __this.excluded_total =
+            Some(serde_json::to_value(&(((deck).len() as i64) - __this.dealt_total)).unwrap());
         __this.hands = __this
             .players
             .iter()
@@ -883,15 +885,24 @@ impl MendouGame {
         if !KINDS.contains(&declaration) {
             return false;
         }
-        self.hands
-            .get(&user_id)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-            .clone()[kind] -= 1;
-        if self
+        (self
             .hands
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-            .clone()[kind]
+            .clone())
+        .iter()
+        .find(|(__ck, _)| __ck.as_str() == (kind).as_str())
+        .map(|(_, __cv)| *__cv)
+        .unwrap_or(0) -= 1;
+        if (self
+            .hands
+            .get(&user_id)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+            .clone())
+        .iter()
+        .find(|(__ck, _)| __ck.as_str() == (kind).as_str())
+        .map(|(_, __cv)| *__cv)
+        .unwrap_or(0)
             <= 0
         {
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/mendou/mendou.py:100:12)
@@ -927,8 +938,81 @@ impl MendouGame {
         self.declaration = Some(declaration);
         true
     }
-    pub fn accept<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `accept` return type annotation has no Rust equivalent")
+    pub fn accept(&mut self, user_id: i64, guess_true: bool) -> Option<Value> {
+        if !(self.chain_active()) || user_id != self.holder {
+            return None;
+        }
+        let mut truth = self.declaration == self.card;
+        let mut guessed_right = guess_true == truth;
+        let mut taker = if guessed_right {
+            self.passer
+        } else {
+            self.holder
+        };
+        let mut card = self.card;
+        {
+            let __k = card;
+            if let Some(__e) = self
+                .fronts
+                .get(&taker)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", taker)))
+                .clone()
+                .iter_mut()
+                .find(|(__ck, _)| *__ck == __k)
+            {
+                __e.1 += 1;
+            } else {
+                self.fronts
+                    .get(&taker)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", taker)))
+                    .clone()
+                    .push((__k, 1));
+            }
+        }
+        let mut result = serde_json::Value::Object(
+            vec![
+                (("card").to_string(), serde_json::to_value(&(card)).unwrap()),
+                (
+                    ("declaration").to_string(),
+                    serde_json::to_value(&(self.declaration)).unwrap(),
+                ),
+                (
+                    ("truth").to_string(),
+                    serde_json::to_value(&(truth)).unwrap(),
+                ),
+                (
+                    ("guessed_right").to_string(),
+                    serde_json::to_value(&(guessed_right)).unwrap(),
+                ),
+                (
+                    ("taker").to_string(),
+                    serde_json::to_value(&(taker)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        self.last_result = Some(result);
+        self.card = None;
+        self.passer = None;
+        self.holder = None;
+        self.declaration = None;
+        self.visited = std::collections::HashSet::new();
+        self.starter = taker;
+        if (self
+            .fronts
+            .get(&taker)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", taker)))
+            .clone())
+        .iter()
+        .find(|(__ck, _)| __ck.as_str() == (card).as_str())
+        .map(|(_, __cv)| *__cv)
+        .unwrap_or(0)
+            >= LOSE_COUNT
+        {
+            self.loser = taker;
+        }
+        Some(result)
     }
 }
 

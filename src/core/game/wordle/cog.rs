@@ -1364,7 +1364,7 @@ impl WordleGame {
         __this.message = None;
         __this.view = None;
         __this.last_notice = None;
-        __this.finished = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported")));
+        __this.finished = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
         __this.started_at = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
@@ -1405,7 +1405,16 @@ impl WordleGame {
                 ))
             })
             .collect::<Vec<_>>();
-        lines += vec!["⬜⬜⬜⬜⬜".to_string()] * (MAX_GUESSES - ((self.guesses).len() as i64));
+        lines += {
+            let __seq = (vec!["⬜⬜⬜⬜⬜".to_string()]);
+            let __n = (MAX_GUESSES - ((self.guesses).len() as i64)).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
         let mut st = self.letter_status();
         let mut used = {
             let __v = ({

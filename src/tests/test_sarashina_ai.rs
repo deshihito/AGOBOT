@@ -9,6 +9,20 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -103,6 +117,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -657,6 +679,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1940,11 +2021,27 @@ impl FakeHttp {
             responses: None,
             requests: Vec::new(),
         };
-        __this.responses = Some(serde_json::json!(responses
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this.responses = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (responses);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.requests = vec![];
         __this
     }
@@ -1954,9 +2051,23 @@ impl FakeHttp {
         args: Vec<Value>,
         kwargs: HashMap<String, Value>,
     ) -> FakeSession {
-        FakeSession::new(serde_json::json!(self))
+        FakeSession::new(serde_json::to_value(&(self)).unwrap())
     }
-    // UNIMPLEMENTED: return type of `auths` cannot be determined uniquely from its return statements (tests/test_sarashina_ai.py:78:4)
+    pub fn auths(&mut self) -> Vec<Value> {
+        self.requests
+            .iter()
+            .filter(|r| __truthy(&__get(&**r, "headers")))
+            .map(|r| {
+                ((*r)
+                    .get("headers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "headers")))
+                    .clone())
+                .get("Authorization")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "Authorization")))
+                .clone()
+            })
+            .collect::<Vec<_>>()
+    }
 }
 
 // UNIMPLEMENTED: function `form_fields` has unannotated parameter(s): form (tests/test_sarashina_ai.py:82:0)
@@ -2076,8 +2187,8 @@ impl VoiceCatalogTests {
             __XlatePyVal::Int(
                 ((sarashina
                     .VOICES
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -2085,11 +2196,17 @@ impl VoiceCatalogTests {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((sarashina.DEFAULT_VOICE).to_string()),
+            __XlatePyVal::Str(("aiku").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&sarashina.VOICES, 0 as i64)).to_string()),
+            __XlatePyVal::Str((sarashina.DEFAULT_VOICE).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2097,18 +2214,26 @@ impl VoiceCatalogTests {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ENV_NAMES = vec![
+        let mut ENV_NAMES = (vec![
             "SARASHINA_API_KEY".to_string(),
             "SARASHINA_API_KEYS".to_string(),
             "SARASHINA_BASE_URL".to_string(),
-        ] + (2..11)
-            .collect::<Vec<i64>>()
+        ])
+        .iter()
+        .cloned()
+        .chain(
+            ((2..11)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|i| format!("SARASHINA_API_KEY_{}", *i))
+                .collect::<Vec<_>>())
             .iter()
-            .map(|i| format!("SARASHINA_API_KEY_{}", *i))
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>();
+            .cloned(),
+        )
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

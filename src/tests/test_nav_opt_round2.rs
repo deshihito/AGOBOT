@@ -95,15 +95,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -657,6 +648,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1932,8 +1982,24 @@ impl GlobalVcGenreTest {
     pub fn test_global_actions_moved_to_gvc_rooms(&mut self) {
         use crate::core::vc::common::VOICE_GENRES;
         // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_nav_opt_round2.py:14:8)
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("community").to_string()),
+            __XlatePyVal::Dict(
+                VOICE_GENRES
+                    .iter()
+                    .map(|__pyv_0| {
+                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
+                            let __pyt_1 = (&__pyv_0.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -1951,17 +2017,15 @@ impl GlobalVcGenreTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &VOICE_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "gvc_rooms")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_rooms"))),
-                    0 as i64,
-                )
-                .to_string(),
+                ((VOICE_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "gvc_rooms")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_rooms"))))
+                .0)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("グローバルVC".to_string()),
+            __XlatePyVal::Str(("グローバルVC").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2016,8 +2080,24 @@ impl SupportScopeLabelTest {
     pub fn test_rta_genre_absorbed_into_boardnotify(&mut self) {
         use crate::core::support::common::SUPPORT_GENRES;
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_round2.py:38:8)
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("rta").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_2| {
+                        (__XlatePyVal::Str((&__pyv_2.0).to_string()), {
+                            let __pyt_3 = (&__pyv_2.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut boardnotify = SUPPORT_ACTIONS_BY_GENRE["boardnotify"]
             .into_iter()
@@ -2029,19 +2109,15 @@ impl SupportScopeLabelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                __xlate_str_index(
-                    &SUPPORT_GENRES
-                        .iter()
-                        .find(|(__k, _)| *__k == "boardnotify")
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("{:?}", "boardnotify"))
-                        }),
-                    0 as i64,
-                )
-                .to_string(),
+                ((SUPPORT_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "boardnotify")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "boardnotify"))))
+                .0)
+                    .to_string(),
             ),
-            __XlatePyVal::Str("boardNotify".to_string()),
+            __XlatePyVal::Str(("boardNotify").to_string()),
             self.__base.long_message,
             None,
         );

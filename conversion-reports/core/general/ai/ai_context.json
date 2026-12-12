@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 572,
- "full": 491,
- "partial": 31,
+ "total": 923,
+ "full": 834,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -271,40 +271,58 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_context.py:323:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_message_text` has unannotated parameter(s): message"
+   "src": "core/general/ai/ai_context.py:329:73",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/general/ai/ai_context.py:333:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_line` has unannotated parameter(s): message"
+   "src": "core/general/ai/ai_context.py:334:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
   },
   {
-   "src": "core/general/ai/ai_context.py:339:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_check_history_permission` has unannotated parameter(s): ctx"
+   "src": "core/general/ai/ai_context.py:334:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
   },
   {
-   "src": "core/general/ai/ai_context.py:349:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `collect_history` has unannotated parameter(s): ctx"
+   "src": "core/general/ai/ai_context.py:343:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
   },
   {
-   "src": "core/general/ai/ai_context.py:366:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_referenced_message` has unannotated parameter(s): ctx"
+   "src": "core/general/ai/ai_context.py:345:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
   },
   {
-   "src": "core/general/ai/ai_context.py:383:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_context` has unannotated parameter(s): ctx"
+   "src": "core/general/ai/ai_context.py:354:4",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:367:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:371:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:374:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -442,6 +460,36 @@
   },
   {
    "src": "core/general/ai/ai_context.py:226:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:325:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:396:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:402:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:403:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:405:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

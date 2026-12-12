@@ -5,6 +5,8 @@
 //! ここでは core/channel_safety.py の判定と、それを使う各機能が
 //! 隠しチャンネルで壊れないことを確認する。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1053,6 +1055,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2305,7 +2366,7 @@ pub use crate::core::channel_safety::HIDDEN_CHANNEL_NAME;
 
 // UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): Muted (tests/test_hidden_channel_safety.py:28:0)
 
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): usable_text_channels (tests/test_hidden_channel_safety.py:29:0)
+pub use crate::core::support::server_assist::usable_text_channels;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2349,21 +2410,23 @@ impl FakeChannel {
         __this.id = Some(channel_id);
         __this.name = Some(name);
         __this.position = position;
-        __this.perms = Some(serde_json::json!(if perms.is_some() {
-            perms
-        } else {
-            ALL_PERMS
-        }));
+        __this.perms =
+            Some(serde_json::to_value(&(if perms.is_some() { perms } else { ALL_PERMS })).unwrap());
         __this.mention = format!("<#{}>", __str_of(&channel_id));
         __this.r#type = "text".to_string();
         __this.guild = None;
-        __this._overwrite = Some(serde_json::json!(if overwrite.is_some() {
-            overwrite
-        } else {
-            discord.PermissionOverwrite()
-        }));
-        __this.set_permissions = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.send = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this._overwrite = Some(
+            serde_json::to_value(
+                &(if overwrite.is_some() {
+                    overwrite
+                } else {
+                    discord.PermissionOverwrite()
+                }),
+            )
+            .unwrap(),
+        );
+        __this.set_permissions = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2492,8 +2555,8 @@ impl WelcomePickerTest {
     }
     pub fn test_can_post_rejects_hidden_channel(&mut self) {
         let mut hidden = FakeChannel::new(
-            serde_json::json!(1),
-            serde_json::json!(HIDDEN_CHANNEL_NAME),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -2505,8 +2568,8 @@ impl WelcomePickerTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         let mut visible = FakeChannel::new(
-            serde_json::json!(2),
-            serde_json::json!("general"),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&("general")).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -2516,15 +2579,15 @@ impl WelcomePickerTest {
     }
     pub fn test_pick_welcome_channel_skips_hidden(&mut self) {
         let mut hidden_first = FakeChannel::new(
-            serde_json::json!(1),
-            serde_json::json!(HIDDEN_CHANNEL_NAME),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
         );
         let mut visible = FakeChannel::new(
-            serde_json::json!(2),
-            serde_json::json!("general"),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&("general")).unwrap(),
             1,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -2535,8 +2598,8 @@ impl WelcomePickerTest {
     }
     pub fn test_channel_missing_marks_hidden_as_not_viewable(&mut self) {
         let mut hidden = FakeChannel::new(
-            serde_json::json!(1),
-            serde_json::json!(HIDDEN_CHANNEL_NAME),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -2545,8 +2608,8 @@ impl WelcomePickerTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut visible = FakeChannel::new(
-            serde_json::json!(2),
-            serde_json::json!("general"),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&("general")).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -2595,29 +2658,41 @@ impl UsableTextChannelsTest {
         let mut guild = __XlateNamespace::new(vec![
             (
                 "me".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(999)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(999)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "text_channels".to_string(),
-                serde_json::json!(vec![
-                    FakeChannel::new(
-                        serde_json::json!(1),
-                        serde_json::json!(HIDDEN_CHANNEL_NAME),
-                        0,
-                        serde_json::Value::Null,
-                        serde_json::Value::Null
-                    ),
-                    FakeChannel::new(
-                        serde_json::json!(2),
-                        serde_json::json!("general"),
-                        0,
-                        serde_json::Value::Null,
-                        serde_json::Value::Null
-                    )
-                ]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(
+                            &(FakeChannel::new(
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
+                                0,
+                                serde_json::Value::Null,
+                                serde_json::Value::Null,
+                            )),
+                        )
+                        .unwrap(),
+                        serde_json::to_value(
+                            &(FakeChannel::new(
+                                serde_json::to_value(&(2)).unwrap(),
+                                serde_json::to_value(&("general")).unwrap(),
+                                0,
+                                serde_json::Value::Null,
+                                serde_json::Value::Null,
+                            )),
+                        )
+                        .unwrap(),
+                    ]),
+                )
+                .unwrap(),
             ),
         ]);
         let mut usable = usable_text_channels(guild);
@@ -2714,9 +2789,13 @@ impl ServerLogDisplayTest {
     }
     pub async fn asyncSetUp(&mut self) {
         self.db = FakeKVSupabase::new((), ());
-        self._orig_update = Some(serde_json::json!(serverlog.update_settings));
-        self._orig_get = Some(serde_json::json!(serverlog.get_settings));
-        self.saved = serde_json::json!({});
+        self._orig_update = Some(
+            serde_json::to_value(&(crate::core::support::server_assist::update_settings)).unwrap(),
+        );
+        self._orig_get = Some(
+            serde_json::to_value(&(crate::core::support::server_assist::get_settings)).unwrap(),
+        );
+        self.saved = serde_json::Value::Object(vec![].into_iter().collect());
         serverlog.update_settings = |gid, key| self.saved.update(kw);
         serverlog.get_settings =
             |gid, key| serde_json::to_value(&(self.saved)).unwrap_or(serde_json::Value::Null);
@@ -2724,29 +2803,53 @@ impl ServerLogDisplayTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub async fn test_hidden_channel_name_is_not_shown_raw(&mut self) {
-        serverlog.update_settings(
+        crate::core::support::server_assist::update_settings(
             1,
             crate::core::support::server_assist::features::serverlog::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(20)).unwrap(),
+                ),
+                (
+                    "log_channels".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]),
         );
-        let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]);
+        let mut guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(1)).unwrap(),
+        )]);
         let mut log_channel = FakeChannel::new(
-            serde_json::json!(20),
-            serde_json::json!("server-log"),
+            serde_json::to_value(&(20)).unwrap(),
+            serde_json::to_value(&("server-log")).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
         );
-        log_channel.guild = Some(serde_json::json!(guild));
-        guild.set_attr("get_channel", serde_json::json!(|cid| log_channel));
+        log_channel.guild = Some(serde_json::to_value(&(guild)).unwrap());
+        guild.set_attr(
+            "get_channel",
+            serde_json::to_value(&(|cid| log_channel)).unwrap(),
+        );
         let mut hidden = FakeChannel::new(
-            serde_json::json!(30),
-            serde_json::json!(HIDDEN_CHANNEL_NAME),
+            serde_json::to_value(&(30)).unwrap(),
+            serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
             0,
             serde_json::Value::Null,
             serde_json::Value::Null,
         );
-        hidden.guild = Some(serde_json::json!(guild));
-        (serverlog.on_guild_channel_create((), hidden)).await;
+        hidden.guild = Some(serde_json::to_value(&(guild)).unwrap());
+        (crate::core::support::server_assist::features::serverlog::on_guild_channel_create(
+            (),
+            hidden,
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2832,7 +2935,7 @@ impl SyncCategoryPermsTest {
         // UNIMPLEMENTED: class FakeSyncChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_hidden_channel_safety.py:161:8)
         let (mut ok1, mut bad, mut ok2) =
             (FakeSyncChannel(1), FakeSyncChannel(2), FakeSyncChannel(3));
-        let mut category = __XlateNamespace::new(vec![("guild".to_string(), serde_json::json!(__XlateNamespace::new(vec![("default_role".to_string(), serde_json::json!(FakeRole(0)))]))), ("channels".to_string(), serde_json::json!(vec![ok1, bad, ok2])), ("edit".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut category = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("default_role".to_string(), serde_json::to_value(&(FakeRole(0))).unwrap())]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(ok1)).unwrap(), serde_json::to_value(&(bad)).unwrap(), serde_json::to_value(&(ok2)).unwrap()])).unwrap()), ("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut count = (sync_category_perms(category, role)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2909,34 +3012,49 @@ impl MutedHideToggleTest {
         let mut cog = Muted.__new__(Muted);
         cog.bot = __XlateNamespace::new(vec![]);
         cog.embed_color = 16777215;
-        let mut role = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(77))]);
+        let mut role = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(77)).unwrap(),
+        )]);
         cog.get_or_create_muted_role = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut hidden = FakeChannel::new(
-            serde_json::json!(1),
-            serde_json::json!(HIDDEN_CHANNEL_NAME),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
             0,
             serde_json::Value::Null,
-            serde_json::json!(discord.PermissionOverwrite()),
+            serde_json::to_value(&(discord.PermissionOverwrite())).unwrap(),
         );
         let mut visible = FakeChannel::new(
-            serde_json::json!(2),
-            serde_json::json!("general"),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&("general")).unwrap(),
             0,
             serde_json::Value::Null,
-            serde_json::json!(discord.PermissionOverwrite()),
+            serde_json::to_value(&(discord.PermissionOverwrite())).unwrap(),
         );
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "text_channels".to_string(),
-                serde_json::json!(vec![hidden, visible]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(hidden)).unwrap(),
+                        serde_json::to_value(&(visible)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
             ),
             (
                 "channels".to_string(),
-                serde_json::json!(vec![hidden, visible]),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(hidden)).unwrap(),
+                        serde_json::to_value(&(visible)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
             ),
         ]);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::json!(guild)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut view = Muted.MuteSettingView(cog, __XlateEmbed::new(None, None, None, None, None));
         let mut select = view
             .children
@@ -2973,13 +3091,34 @@ pub fn main() {
             };
         }
         let mut ALL_PERMS = __XlateNamespace::new(vec![
-            ("view_channel".to_string(), serde_json::json!(true)),
-            ("send_messages".to_string(), serde_json::json!(true)),
-            ("embed_links".to_string(), serde_json::json!(true)),
-            ("manage_webhooks".to_string(), serde_json::json!(true)),
-            ("add_reactions".to_string(), serde_json::json!(true)),
-            ("read_messages".to_string(), serde_json::json!(true)),
-            ("read_message_history".to_string(), serde_json::json!(true)),
+            (
+                "view_channel".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "send_messages".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "embed_links".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "manage_webhooks".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "add_reactions".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "read_messages".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "read_message_history".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
         ]);
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);

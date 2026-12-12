@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 269,
- "full": 231,
- "partial": 16,
+ "total": 571,
+ "full": 515,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/ai/ai_deepai_code.py:26:0",
@@ -19,10 +19,10 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:129:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `ensure_system_message` has unannotated parameter(s): messages"
+   "src": "core/general/ai/ai_deepai_code.py:137:61",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:141:4",
@@ -37,12 +37,6 @@
    "reason": "function `_request` has unannotated parameter(s): session"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:167:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_raise_for_status` has unannotated parameter(s): payload"
-  },
-  {
    "src": "core/general/ai/ai_deepai_code.py:196:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -55,22 +49,58 @@
    "reason": "function `_models_with_lane` has unannotated parameter(s): session"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:226:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_is_free` has unannotated parameter(s): theos_per_request"
+   "src": "core/general/ai/ai_deepai_code.py:252:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:239:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_parse_models` has unannotated parameter(s): payload"
+   "src": "core/general/ai/ai_deepai_code.py:253:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:275:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function fetch_models: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/ai/ai_deepai_code.py:255:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:258:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:260:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:262:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:263:22",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:272:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:281:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:296:4",
@@ -91,34 +121,76 @@
    "reason": "method `removeprefix` has no rule"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:319:32",
-   "node": "MethodCall",
+   "src": "core/general/ai/ai_deepai_code.py:354:4",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "method `get` has no rule"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:342:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:350:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function fetch_theos: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/ai/ai_deepai_code.py:358:22",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:361:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `chat_completion` has unannotated parameter(s): messages, tools, tool_choice"
+   "reason": "function `chat_completion` has unannotated parameter(s): tool_choice"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:408:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `chat` has unannotated parameter(s): messages"
+   "src": "core/general/ai/ai_deepai_code.py:420:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `removeprefix` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:432:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:432:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientTimeout` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:433:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:445:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (content) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:449:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:452:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:452:42",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:451:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:45:10",
@@ -131,12 +203,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:56:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_models_cache` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -183,10 +249,34 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/ai/ai_deepai_code.py:56:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
    "src": "core/general/ai/ai_deepai_code.py:93:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:135:64",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:252:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:286:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:301:11",

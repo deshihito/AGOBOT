@@ -1,5 +1,26 @@
 //! Automatic role assignment for new members.
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +115,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -1886,11 +1999,13 @@ impl std::fmt::Display for __XlateModal {
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
 
+pub use crate::core::support::server_assist::can_assign_roles;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, get_settings, update_settings (core/support/server_assist/features/autorole.py:10:0)
 
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/autorole.py:11:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/autorole.py:12:0)
 
@@ -1903,15 +2018,156 @@ pub const KEY: &str = "autorole";
 
 pub const MAX_ROLES: i64 = 10;
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autorole.py:28:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut role_ids: Vec<i64> = vec![];
+    let mut values = __get(&raw, "role_ids");
+    if (values.is_array()) {
+        for value in {
+            let __v = (values);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if (value.is_i64() || value.is_u64())
+                && !(value.is_boolean())
+                && !role_ids.contains(&value)
+            {
+                role_ids.push(value);
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("role_ids").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(&role_ids, None, Some(MAX_ROLES as i64), None)),
+                )
+                .unwrap(),
+            ),
+            (
+                ("include_bots").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "include_bots",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_is_default` has unannotated parameter(s): role (core/support/server_assist/features/autorole.py:43:0)
+pub fn _is_default(role: &Value) -> bool {
+    let mut marker = role
+        .get("is_default")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(false)).unwrap());
+    if callable(marker) {
+        marker()
+    } else {
+        marker
+    }
+}
 
-// UNIMPLEMENTED: function `_assignable_roles` has unannotated parameter(s): guild (core/support/server_assist/features/autorole.py:48:0)
+pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
+    let mut me = guild
+        .get("me")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut top = {
+        let _ = &me;
+        ()
+    };
+    let mut roles: Vec<Value> = vec![];
+    for role in {
+        let __v = (guild
+            .get("roles")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        if _is_default(role) || {
+            let _ = &role;
+            false
+        } {
+            continue;
+        }
+        if top.is_some() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/autorole.py:56:12)
+        }
+        roles.push(role);
+    }
+    if limit.is_some() {
+        __xlate_slice_vec(&roles, None, Some(limit as i64), None)
+    } else {
+        roles
+    }
+}
 
-// UNIMPLEMENTED: function `_resolve_roles` has unannotated parameter(s): guild (core/support/server_assist/features/autorole.py:65:0)
+pub fn _resolve_roles(guild: &Value, role_ids: Vec<i64>) -> Vec<Value> {
+    let mut assignable = _assignable_roles(guild, None)
+        .iter()
+        .map(|role| {
+            (
+                *role
+                    .get("id")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()),
+                (*role).clone(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    role_ids
+        .iter()
+        .filter(|role_id| assignable.contains_key(&**role_id))
+        .map(|role_id| {
+            assignable
+                .get(&*role_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *role_id)))
+                .clone()
+        })
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function `apply_roles` has unannotated parameter(s): guild, member (core/support/server_assist/features/autorole.py:70:0)
+pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reason: String) -> i64 {
+    let mut roles = _resolve_roles(guild, role_ids);
+    if !(!(roles).is_empty()) {
+        return 0;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/autorole.py:74:4)
+    ((roles).len() as i64)
+}
 
 // UNIMPLEMENTED: class AutoRoleSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/autorole.py:91:0)
 
@@ -2085,9 +2341,51 @@ impl AutoRoleTestButton {
 
 // UNIMPLEMENTED: class AutoRoleSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/autorole.py:188:0)
 
-// UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): cog, member (core/support/server_assist/features/autorole.py:222:0)
+pub async fn on_member_join(cog: &Value, member: &Value) {
+    let mut guild = member
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none() {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) {
+        return;
+    }
+    if member
+        .get("bot")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(false)).unwrap())
+        && !(__truthy(
+            &(current)
+                .get("include_bots")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "include_bots")))
+                .clone(),
+        ))
+    {
+        return;
+    }
+    (apply_roles(
+        guild,
+        member,
+        (current)
+            .get("role_ids")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_ids")))
+            .clone(),
+        "AutoRole".to_string(),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autorole.py:234:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> AutoRoleSettingsView {
+    AutoRoleSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

@@ -657,6 +657,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1970,36 +2029,40 @@ impl MendouGameTest {
         let mut total = Vec::<(String, i64)>::new();
         for hand in game.hands.values().cloned().collect::<Vec<_>>() {
             total.update(hand);
-            __xlate_assert_eq(
-                __XlatePyVal::Int((hand.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
-                __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
-                self.__base.long_message,
-                None,
-            );
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
         __xlate_assert_eq(
-            __XlatePyVal::Int((total.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
+            __XlatePyVal::Int((game.dealt_total) as i128),
             __XlatePyVal::Int((DEAL_PER_PLAYER * 3) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &game.dealt_total {
-                Some(__pyv_1) => __xlate_py_from_json(__pyv_1),
+            match &(game.excluded_total) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Int((DEAL_PER_PLAYER * 3) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((game.excluded_total) as i128),
             __XlatePyVal::Int((__data_DECK_SIZE() - DEAL_PER_PLAYER * 3) as i128),
             self.__base.long_message,
             None,
         );
-        for kind in KINDS.into_iter() {
-            todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+        for kind in (KINDS).iter().cloned() {
+            __xlate_assert_cmp(
+                __XlatePyVal::Int(
+                    ((total)
+                        .iter()
+                        .find(|(__ck, _)| __ck.as_str() == kind)
+                        .map(|(_, __cv)| *__cv)
+                        .unwrap_or(0)) as i128,
+                ),
+                __XlatePyVal::Int((COPIES) as i128),
+                "less_equal",
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_deal_five_each_for_all_player_counts(&mut self) {
@@ -2013,18 +2076,10 @@ impl MendouGameTest {
                 (),
             );
             for hand in game.hands.values().cloned().collect::<Vec<_>>() {
-                __xlate_assert_eq(
-                    __XlatePyVal::Int((hand.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
-                    __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
-                    self.__base.long_message,
-                    None,
-                );
+                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             }
             __xlate_assert_eq(
-                match &game.dealt_total {
-                    Some(__pyv_3) => __xlate_py_from_json(__pyv_3),
-                    None => __XlatePyVal::Null,
-                },
+                __XlatePyVal::Int((game.dealt_total) as i128),
                 __XlatePyVal::Int((DEAL_PER_PLAYER * n) as i128),
                 self.__base.long_message,
                 None,
@@ -2034,8 +2089,8 @@ impl MendouGameTest {
     pub fn test_last_result_recorded_on_accept(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         {
-            let __v = match &game.last_result {
-                Some(__pyv_5) => __xlate_py_from_json(__pyv_5),
+            let __v = match &(game.last_result) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2077,8 +2132,17 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
         let mut result = game.accept(target, true);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.last_result) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            match &(result) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_chain_start_and_peek(&mut self) {
@@ -2113,14 +2177,14 @@ impl MendouGameTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.start_chain(starter, kind, target, "宿題".to_string())),
+            __XlatePyVal::Bool((game.start_chain(starter, kind, target, "宿題".to_string()))),
             self.__base.long_message,
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            match &game.holder {
-                Some(__pyv_9) => __XlatePyVal::Int((*__pyv_9) as i128),
+            match &(game.holder) {
+                Some(__pyv_9) => __XlatePyVal::Int((*(__pyv_9)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((target) as i128),
@@ -2131,8 +2195,8 @@ impl MendouGameTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         {
-            let __v = match &game.peek(starter) {
-                Some(__pyv_13) => __XlatePyVal::Str(__pyv_13.to_string()),
+            let __v = match &(game.peek(starter)) {
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2143,20 +2207,8 @@ impl MendouGameTest {
                 );
             }
         };
-        __xlate_assert_eq(
-            __XlatePyVal::Int((game.hand_size(starter)) as i128),
-            __XlatePyVal::Int(
-                (game
-                    .hands
-                    .get(&starter)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
-                    .clone()
-                    .iter()
-                    .map(|(_, __n)| *__n)
-                    .sum::<i64>()) as i128,
-            ),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_pass_on_excludes_visited(&mut self) {
@@ -2194,9 +2246,9 @@ impl MendouGameTest {
         __xlate_assert_not_in(
             __XlatePyVal::Int((starter) as i128),
             __XlatePyVal::List(
-                game.pass_targets(target)
+                (game.pass_targets(target))
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Int((*__pyv_15) as i128))
+                    .map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2204,13 +2256,13 @@ impl MendouGameTest {
         );
         let mut third = __xlate_index(&game.pass_targets(target), 0 as i64);
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.pass_on(target, third, "残業".to_string())),
+            __XlatePyVal::Bool((game.pass_on(target, third, "残業".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &game.holder {
-                Some(__pyv_17) => __XlatePyVal::Int((*__pyv_17) as i128),
+            match &(game.holder) {
+                Some(__pyv_17) => __XlatePyVal::Int((*(__pyv_17)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((third) as i128),
@@ -2218,7 +2270,7 @@ impl MendouGameTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.must_accept()),
+            __XlatePyVal::Bool((game.must_accept())),
             self.__base.long_message,
             None,
         );
@@ -2256,13 +2308,37 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
         let mut result = game.accept(target, true);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(&(result["truth"])),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(&(result["guessed_right"])),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["taker"])),
+            __XlatePyVal::Int((starter) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((game
+                    .fronts
+                    .get(&starter)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+                    .clone())
+                .iter()
+                .find(|(__ck, _)| __ck.as_str() == (kind).as_str())
+                .map(|(_, __cv)| *__cv)
+                .unwrap_or(0)) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((game.starter) as i128),
@@ -2292,8 +2368,9 @@ impl MendouGameTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut other = KINDS
-            .into_iter()
+        let mut other = (KINDS)
+            .iter()
+            .cloned()
             .filter(|k| k != kind)
             .map(|k| k)
             .iter()
@@ -2312,15 +2389,37 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, other);
         let mut result = game.accept(target, false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(&(result["truth"])),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(&(result["guessed_right"])),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["taker"])),
+            __XlatePyVal::Int((starter) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((game
+                    .fronts
+                    .get(&starter)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+                    .clone())
+                .iter()
+                .find(|(__ck, _)| __ck.as_str() == (kind).as_str())
+                .map(|(_, __cv)| *__cv)
+                .unwrap_or(0)) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((game.starter) as i128),
@@ -2362,12 +2461,21 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
         let mut result = game.accept(target, false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(&(result["truth"])),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(&(result["guessed_right"])),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["taker"])),
+            __XlatePyVal::Int((target) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((game.starter) as i128),
@@ -2402,20 +2510,36 @@ impl MendouGameTest {
             .insert(1, _Counter(HashMap::from([("宿題".to_string(), 1)])));
         game.starter = 1;
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.start_chain(1, "宿題".to_string(), 2, "宿題".to_string())),
+            __XlatePyVal::Bool((game.start_chain(1, "宿題".to_string(), 2, "宿題".to_string()))),
             self.__base.long_message,
             None,
         );
         let mut result = game.accept(2, true);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["taker"])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            match &game.loser {
-                Some(__pyv_19) => __XlatePyVal::Int((*__pyv_19) as i128),
+            __XlatePyVal::Int(
+                ((game
+                    .fronts
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone())
+                .iter()
+                .find(|(__ck, _)| __ck.as_str() == "宿題")
+                .map(|(_, __cv)| *__cv)
+                .unwrap_or(0)) as i128,
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(game.loser) {
+                Some(__pyv_19) => __XlatePyVal::Int((*(__pyv_19)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1) as i128),
@@ -2432,13 +2556,13 @@ impl MendouGameTest {
         game.starter = 1;
         game.hands.insert(1, Vec::<(String, i64)>::new());
         __xlate_assert_false(
-            __XlatePyVal::Bool(game.check_starter_can_play()),
+            __XlatePyVal::Bool((game.check_starter_can_play())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &game.loser {
-                Some(__pyv_21) => __XlatePyVal::Int((*__pyv_21) as i128),
+            match &(game.loser) {
+                Some(__pyv_21) => __XlatePyVal::Int((*(__pyv_21)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1) as i128),
@@ -2562,8 +2686,8 @@ impl MendouPanelTest {
         channel.send.assert_not_called();
         panel_msg.edit.assert_awaited();
         __xlate_assert_in(
-            __XlatePyVal::Str("直近の判定".to_string()),
-            __XlatePyVal::Str(status_text(game).to_string()),
+            __XlatePyVal::Str(("直近の判定").to_string()),
+            __XlatePyVal::Str((status_text(game)).to_string()),
             self.__base.long_message,
             None,
         );

@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 253,
- "full": 219,
- "partial": 19,
+ "total": 706,
+ "full": 626,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/general/ai/ai_provider_router.py:6:0",
@@ -25,28 +25,124 @@
    "reason": "method `rstrip` has no rule"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:99:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function fetch_kiosapi_models: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/ai/ai_provider_router.py:106:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:120:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function fetch_apinex_free_models: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/ai/ai_provider_router.py:114:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:146:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_numes_is_free` has unannotated parameter(s): model"
+   "src": "core/general/ai/ai_provider_router.py:115:12",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:169:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function fetch_numes_models: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/ai/ai_provider_router.py:115:40",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:115:77",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:116:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:127:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:135:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:136:12",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:136:40",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:137:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:137:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:138:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:161:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `InvalidOperation` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:180:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:188:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:189:12",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:189:40",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:189:77",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:191:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:201:4",
@@ -55,16 +151,70 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:228:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `supports_images` has unannotated parameter(s): metadata"
+   "src": "core/general/ai/ai_provider_router.py:240:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:256:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `chat_with_model` has unannotated parameter(s): messages"
+   "src": "core/general/ai/ai_provider_router.py:242:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:243:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:245:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:245:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:246:40",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:246:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:247:44",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:247:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:250:8",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:278:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rstrip` has no rule"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:284:4",
@@ -73,16 +223,46 @@
    "reason": "variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:291:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_call` has unannotated parameter(s): messages"
+   "src": "core/general/ai/ai_provider_router.py:299:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:324:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `chat` has unannotated parameter(s): messages"
+   "src": "core/general/ai/ai_provider_router.py:309:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (content) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:313:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:316:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:316:42",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:315:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:335:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:18:10",
@@ -171,10 +351,34 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/general/ai/ai_provider_router.py:158:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/general/ai/ai_provider_router.py:208:20",
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:251:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:297:48",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:329:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

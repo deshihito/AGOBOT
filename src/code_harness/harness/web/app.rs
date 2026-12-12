@@ -21,6 +21,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -453,7 +455,7 @@ pub use crate::code_harness::harness::config::HarnessConfig;
 
 pub use crate::code_harness::harness::deepai::DeepAIError;
 
-// UNIMPLEMENTED: project import `gateway` has unresolved symbol(s): ModelGateway (code-harness/harness/web/app.py:42:0)
+pub use crate::code_harness::harness::web::gateway::ModelGateway;
 
 pub use crate::code_harness::harness::web::pages::app_html;
 
@@ -539,7 +541,44 @@ pub fn _env_int(name: String, default: i64) -> i64 {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `_http_json` has unannotated parameter(s): data, form (code-harness/harness/web/app.py:81:0)
+pub fn _http_json(
+    url: String,
+    method: String,
+    token: Option<String>,
+    data: Option<Value>,
+    form: Option<Value>,
+    accept: String,
+) -> (i64, Value) {
+    let mut headers = serde_json::Value::Object(
+        vec![
+            (
+                ("Accept").to_string(),
+                serde_json::to_value(&(accept)).unwrap(),
+            ),
+            (
+                ("User-Agent").to_string(),
+                serde_json::to_value(&("AGO-CODE-HARNESS")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    let mut body = ();
+    if (token).is_some() {
+        headers["Authorization"] = serde_json::to_value(&(format!("Bearer {}", token))).unwrap();
+    }
+    if data.is_some() {
+        body = serde_json::to_string(&data).unwrap().as_bytes().to_vec();
+        headers["Content-Type"] = serde_json::to_value(&("application/json")).unwrap();
+    } else if form.is_some() {
+        body = urllib.parse.urlencode(form).encode();
+        headers["Content-Type"] =
+            serde_json::to_value(&("application/x-www-form-urlencoded")).unwrap();
+    }
+    let mut req = urllib.request.Request(url);
+    // UNIMPLEMENTED: except handler for unmodeled exception `urllib.error.HTTPError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/app.py:95:4)
+    unreachable!();
+}
 
 pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
     let mut proc = __xlate_subprocess_run(
@@ -576,7 +615,7 @@ pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
     )
 }
 
-// UNIMPLEMENTED: class WebApp: field `data` has no usable type annotation (from the __init__ parameter) (code-harness/harness/web/app.py:112:0)
+// UNIMPLEMENTED: class WebApp: field `base_path` has no usable type annotation (from the __init__ parameter) (code-harness/harness/web/app.py:112:0)
 
 // UNIMPLEMENTED: return type of `make_handler` cannot be determined uniquely from its return statements (code-harness/harness/web/app.py:486:0)
 
@@ -586,7 +625,9 @@ pub fn serve(port: i64) {
     let mut server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app));
     println!(
         "AGO CODE HARNESS Web: http://127.0.0.1:{}{}/  (data: {})",
-        port, app.base_path, app.data
+        port,
+        app.base_path,
+        app.data.display()
     );
     println!(
         "Discord login: {} / GitHub: {} / dev login: {} / fake model: {}",

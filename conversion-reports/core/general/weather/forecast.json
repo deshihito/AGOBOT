@@ -2,9 +2,9 @@
  "source": "core/general/weather/forecast.py",
  "from": "python",
  "to": "rust",
- "total": 109,
- "full": 90,
- "partial": 5,
+ "total": 583,
+ "full": 543,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/weather/forecast.py:20:0",
@@ -25,46 +25,124 @@
    "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/general/weather/forecast.py:87:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_to_int` has unannotated parameter(s): value"
-  },
-  {
-   "src": "core/general/weather/forecast.py:100:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_parse_dt` has unannotated parameter(s): iso"
-  },
-  {
    "src": "core/general/weather/forecast.py:107:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_series_with` has unannotated parameter(s): report"
   },
   {
-   "src": "core/general/weather/forecast.py:115:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_area_by_code` has unannotated parameter(s): series"
+   "src": "core/general/weather/forecast.py:118:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/weather/forecast.py:124:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_daily_temps` has unannotated parameter(s): series"
+   "src": "core/general/weather/forecast.py:119:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/weather/forecast.py:162:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_daily_pops` has unannotated parameter(s): series"
+   "src": "core/general/weather/forecast.py:119:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/weather/forecast.py:177:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_forecast` has unannotated parameter(s): payload"
+   "src": "core/general/weather/forecast.py:138:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:141:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:142:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:142:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:168:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:168:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:168:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:168:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:188:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:192:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:193:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:198:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:202:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:203:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:213:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/weather/forecast.py:242:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/weather/forecast.py:254:0",
@@ -121,6 +199,54 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/weather/forecast.py:118:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/forecast.py:135:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/weather/forecast.py:142:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/forecast.py:148:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/weather/forecast.py:164:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/weather/forecast.py:168:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/forecast.py:208:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/weather/forecast.py:213:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

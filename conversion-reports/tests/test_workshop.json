@@ -2,8 +2,8 @@
  "source": "tests/test_workshop.py",
  "from": "python",
  "to": "rust",
- "total": 1133,
- "full": 855,
+ "total": 1215,
+ "full": 953,
  "partial": 66,
  "unsupported": [
   {
@@ -31,19 +31,13 @@
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "tests/test_workshop.py:57:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:58:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_workshop.py:59:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_workshop.py:61:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -61,36 +55,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_workshop.py:66:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:67:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:68:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:69:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:71:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_workshop.py:73:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -98,54 +62,6 @@
   },
   {
    "src": "tests/test_workshop.py:74:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_workshop.py:97:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -241,10 +157,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_workshop.py:122:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "src": "tests/test_workshop.py:122:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_workshop.py:124:12",
@@ -793,12 +709,6 @@
    "reason": "method `machines` has no rule"
   },
   {
-   "src": "tests/test_workshop.py:299:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_workshop.py:300:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -901,12 +811,6 @@
    "reason": "method `claim_production` has no rule"
   },
   {
-   "src": "tests/test_workshop.py:335:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "tests/test_workshop.py:335:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -923,6 +827,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `machines` has no rule"
+  },
+  {
+   "src": "tests/test_workshop.py:339:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_workshop.py:346:12",
@@ -1213,16 +1123,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_workshop.py:475:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `inventory` has no rule"
-  },
-  {
-   "src": "tests/test_workshop.py:475:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "src": "tests/test_workshop.py:475:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_workshop.py:476:20",

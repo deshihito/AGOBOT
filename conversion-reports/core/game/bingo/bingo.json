@@ -2,33 +2,15 @@
  "source": "core/game/bingo/bingo.py",
  "from": "python",
  "to": "rust",
- "total": 164,
- "full": 154,
- "partial": 3,
+ "total": 212,
+ "full": 200,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "core/game/bingo/bingo.py:19:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "core/game/bingo/bingo.py:22:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `generate` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/game/bingo/bingo.py:36:20",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/game/bingo/bingo.py:40:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_lines` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/bingo/bingo.py:65:0",
@@ -64,6 +46,36 @@
   },
   {
    "src": "core/game/bingo/bingo.py:18:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:40:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_lines` inferred as `Vec<String>`"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:43:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:45:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:46:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:47:21",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

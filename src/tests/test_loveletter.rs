@@ -1236,6 +1236,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2521,18 +2580,67 @@ impl DeckTest {
     }
     pub fn test_deck_composition_16_cards(&mut self) {
         let mut counts = Counter(build_deck(__XlateRandom::new_seeded(1)));
-        __xlate_assert_eq(
-            __XlatePyVal::Int((counts.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
-            __XlatePyVal::Int((16) as i128),
-            self.__base.long_message,
-            None,
-        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (counts)
+                    .iter()
+                    .map(|(__k, __v)| {
+                        (
+                            __XlatePyVal::Str(__k.clone()),
+                            __XlatePyVal::Int(*__v as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Int((5) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((5) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((6) as i128),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((7) as i128),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((8) as i128),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_two_player_public_removed_3(&mut self) {
-        let mut game = LoveLetterGame::new(vec![1, 2], __XlateRandom::new_seeded(0));
+        let mut game = LoveLetterGame::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+            ],
+            __XlateRandom::new_seeded(0),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(((game.removed).len() as i64) as i128),
             __XlatePyVal::Int((3) as i128),
@@ -2542,7 +2650,7 @@ impl DeckTest {
     }
     pub fn test_player_count_validation(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
-            LoveLetterGame::new(vec![1], ());
+            LoveLetterGame::new(vec![serde_json::to_value(&(1)).unwrap()], ());
         });
         let _ = __xlate_check_raises(
             __ut_res_0,
@@ -2553,7 +2661,16 @@ impl DeckTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            LoveLetterGame::new(vec![1, 2, 3, 4, 5], ());
+            LoveLetterGame::new(
+                vec![
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(5)).unwrap(),
+                ],
+                (),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2644,10 +2761,16 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let mut ev = game.play(1);
+        let mut ev = game.play(1, 2, 5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((2) as i128),
+            match &(game.alive) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_guard_miss(&mut self) {
@@ -2658,11 +2781,19 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let mut ev = game.play(1);
+        let mut ev = game.play(1, 2, 3);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((2) as i128),
+            match &(game.alive) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_guard_requires_guess(&mut self) {
         let mut game = make_game(
@@ -2672,22 +2803,22 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let __ut_res_2 = __xlate_catch(|| {
-            game.play(1);
+        let __ut_res_6 = __xlate_catch(|| {
+            game.play(1, 2, ());
         });
         let _ = __xlate_check_raises(
-            __ut_res_2,
+            __ut_res_6,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_3 = __xlate_catch(|| {
-            game.play(1);
+        let __ut_res_7 = __xlate_catch(|| {
+            game.play(1, 2, 1);
         });
         let _ = __xlate_check_raises(
-            __ut_res_3,
+            __ut_res_7,
             "ValueError",
             "ValueError",
             None,
@@ -2703,7 +2834,7 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let mut ev = game.play(2);
+        let mut ev = game.play(2, 2, ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2716,7 +2847,7 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let mut ev = game.play(3);
+        let mut ev = game.play(3, 2, ());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2734,7 +2865,7 @@ impl CardEffectTest {
         );
         game.begin_turn();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_loveletter.py:81:8)
-        let mut ev = game.play(3);
+        let mut ev = game.play(3, 2, ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2747,8 +2878,18 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        game.play(4);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        game.play(4, (), ());
+        __xlate_assert_in(
+            __XlatePyVal::Int((1) as i128),
+            __XlatePyVal::Set(
+                (game.protected)
+                    .iter()
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2757,8 +2898,16 @@ impl CardEffectTest {
         );
         game.turn_index = 0;
         game.begin_turn();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((1) as i128),
+            __XlatePyVal::Set(
+                (game.protected)
+                    .iter()
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_jester_drops_princess_eliminates(&mut self) {
@@ -2769,7 +2918,7 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let mut ev = game.play(5);
+        let mut ev = game.play(5, 2, ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2783,14 +2932,25 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        let mut ev = game.play(5);
+        let mut ev = game.play(5, 2, ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(game.hands[2 as usize])),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((2) as i128),
+            match &(game.alive) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_prince_swaps(&mut self) {
         let mut game = make_game(
@@ -2800,12 +2960,18 @@ impl CardEffectTest {
             0,
         );
         game.begin_turn();
-        game.play(6);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.play(6, 2, ());
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(game.hands[1 as usize])),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(game.hands[2 as usize])),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_countess_constraint(&mut self) {
@@ -2819,11 +2985,11 @@ impl CardEffectTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let __ut_res_4 = __xlate_catch(|| {
-            game.play(5);
+        let __ut_res_14 = __xlate_catch(|| {
+            game.play(5, 1, ());
         });
         let _ = __xlate_check_raises(
-            __ut_res_4,
+            __ut_res_14,
             "ValueError",
             "ValueError",
             None,
@@ -2840,11 +3006,11 @@ impl CardEffectTest {
         );
         game.protected = std::collections::HashSet::from([2]);
         game.begin_turn();
-        let __ut_res_5 = __xlate_catch(|| {
-            game.play(1);
+        let __ut_res_15 = __xlate_catch(|| {
+            game.play(1, 2, 5);
         });
         let _ = __xlate_check_raises(
-            __ut_res_5,
+            __ut_res_15,
             "ValueError",
             "ValueError",
             None,
@@ -2861,7 +3027,7 @@ impl CardEffectTest {
         );
         game.protected = std::collections::HashSet::from([2, 3]);
         game.begin_turn();
-        let mut ev = game.play(1);
+        let mut ev = game.play(1, (), ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2911,31 +3077,64 @@ impl RoundEndTest {
     pub fn test_last_survivor_wins_round_and_gets_token(&mut self) {
         let mut game = make_game(HashMap::from([(1, 1), (2, 5)]), vec![2], (1, 2), 0);
         game.begin_turn();
-        game.play(1);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.play(1, 2, 5);
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.round_over)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.round_winners) {
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(game.tokens[1 as usize])),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_deck_out_highest_hand_wins(&mut self) {
         let mut game = make_game(HashMap::from([(1, 4), (2, 6)]), vec![], (1, 2), 0);
         game.begin_turn();
-        game.play(4);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.play(4, (), ());
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.round_over)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(game.round_winners) {
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_deck_out_tie_break_by_discards(&mut self) {
         let mut game = make_game(HashMap::from([(1, 4), (2, 4)]), vec![], (1, 2), 0);
         game.begin_turn();
-        game.play(4);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        game.play(4, (), ());
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.round_over)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(game.round_winners) {
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2976,7 +3175,10 @@ impl FullGameTest {
     }
     pub fn test_random_games_terminate(&mut self) {
         for seed in 0..10 {
-            for n in (2, 3, 4).into_iter() {
+            for n in {
+                let __t = ((2, 3, 4));
+                vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+            } {
                 let mut rng = __XlateRandom::new_seeded(seed * 10 + n);
                 let mut game = LoveLetterGame::new(
                     (1..n + 1)
@@ -3005,8 +3207,8 @@ impl FullGameTest {
                     }
                 }
                 {
-                    let __v = match &game.game_winner {
-                        Some(__pyv_7) => __xlate_py_from_json(__pyv_7),
+                    let __v = match &(game.game_winner) {
+                        Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                         None => __XlatePyVal::Null,
                     };
                     if matches!(__v, __XlatePyVal::Null) {
@@ -3024,7 +3226,7 @@ impl FullGameTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", n)));
                 __xlate_assert_true(
                     __XlatePyVal::Bool(
-                        game.tokens[game.game_winner] >= target || game.round_no >= 6,
+                        (game.tokens[game.game_winner] >= target || game.round_no >= 6),
                     ),
                     self.__base.long_message,
                     None,

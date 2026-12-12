@@ -2,16 +2,10 @@
  "source": "core/vc/voice_restore.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 39,
- "partial": 15,
+ "total": 65,
+ "full": 45,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "core/vc/voice_restore.py:60:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_data: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/vc/voice_restore.py:64:0",
    "node": "Class",
@@ -91,6 +85,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/vc/voice_restore.py:61:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/vc/voice_restore.py:183:0",

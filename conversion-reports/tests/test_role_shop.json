@@ -2,8 +2,8 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 576,
- "full": 459,
+ "total": 592,
+ "full": 488,
  "partial": 34,
  "unsupported": [
   {
@@ -61,70 +61,10 @@
    "reason": "function `_cog` has unannotated parameter(s): tmp, wallet, guild"
   },
   {
-   "src": "tests/test_role_shop.py:142:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:144:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:146:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_product` has no rule"
-  },
-  {
    "src": "tests/test_role_shop.py:149:8",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `section` has an unsupported type annotation"
-  },
-  {
-   "src": "tests/test_role_shop.py:151:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:153:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:155:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:156:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:157:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `without_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:159:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `products` has no rule"
   },
   {
    "src": "tests/test_role_shop.py:165:20",
@@ -277,12 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_role_shop.py:221:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_role_shop.py:222:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -320,12 +254,6 @@
   },
   {
    "src": "tests/test_role_shop.py:228:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:230:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -410,12 +338,6 @@
   },
   {
    "src": "tests/test_role_shop.py:254:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:255:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -2,9 +2,9 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 179,
- "full": 141,
- "partial": 25,
+ "total": 243,
+ "full": 194,
+ "partial": 31,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -61,16 +61,46 @@
    "reason": "function `normalize` has unannotated parameter(s): entry"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_roles: return type annotation has no Rust equivalent in v1"
+   "src": "scripts/export_jinrou_roles.py:78:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `register_roles` has no rule"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_ts` has unannotated parameter(s): roles"
+   "src": "scripts/export_jinrou_roles.py:82:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:83:70",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:83:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:83:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:84:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:90:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
   },
   {
    "src": "scripts/export_jinrou_roles.py:102:12",
@@ -133,6 +163,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:80:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:90:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:90:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "scripts/export_jinrou_roles.py:111:4",

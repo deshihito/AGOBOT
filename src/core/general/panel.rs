@@ -1801,14 +1801,14 @@ pub fn __data_MONEY_PANEL_ENTRIES() -> &'static Vec<(String, String)> {
 pub const _MERGED_ECONOMY_GENRES: (&str, &str) = ("trade_craft", "play");
 
 pub fn general_panel_genres(shortcut_mode: bool) -> Vec<String> {
-    let mut genres = GENERAL_GENRES.into_iter().collect::<Vec<_>>();
+    let mut genres = (GENERAL_GENRES).iter().cloned().collect::<Vec<_>>();
     if shortcut_mode {
         return genres;
     }
     genres
-        .into_iter()
-        .filter(|g| !_MERGED_ECONOMY_GENRES.contains(&g))
-        .map(|g| g)
+        .iter()
+        .filter(|g| !_MERGED_ECONOMY_GENRES.contains(&**g))
+        .map(|g| *g)
         .collect::<Vec<_>>()
 }
 

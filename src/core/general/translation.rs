@@ -1,5 +1,7 @@
 //! 翻訳設定の UI と翻訳リスナー。元 cogs/general.py から分割。
 
+use serde_json::Value;
+
 // from __future__ import annotations (compile-time only)
 
 pub use crate::core::general::common::*;
@@ -8,7 +10,20 @@ pub use crate::core::general::common::*;
 
 // UNIMPLEMENTED: class TranslationToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/general/translation.py:42:0)
 
-// UNIMPLEMENTED: return type of `translation_settings_update` cannot be determined uniquely from its return statements (core/general/translation.py:59:0)
+pub async fn translation_settings_update(
+    user_id: i64,
+    enabled: Option<bool>,
+    source_locale: Option<String>,
+    target_locale: Option<String>,
+) -> Value {
+    (crate::core::general::translation_settings::update_translation_settings(
+        user_id,
+        enabled,
+        source_locale,
+        target_locale,
+    ))
+    .await
+}
 
 // UNIMPLEMENTED: class TranslationView: inheritance from discord.ui.View is not supported in v1 (core/general/translation.py:68:0)
 

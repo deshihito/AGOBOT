@@ -14,6 +14,8 @@
 //! - メッセージキャッシュは 500 件に絞る（編集・削除検知は直近分で足りる）。
 //! - typing intent は on_typing を使う機能が無いため切る（受信量の削減）。
 
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -146,10 +148,33 @@ pub const MAX_RATELIMIT_TIMEOUT_SECONDS: f64 = 30.0;
 
 // UNIMPLEMENTED: function build_intents: return type annotation has no Rust equivalent in v1 (core/member_access.py:39:0)
 
-// UNIMPLEMENTED: function bot_client_kwargs: return type annotation has no Rust equivalent in v1 (core/member_access.py:47:0)
+pub fn bot_client_kwargs() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("intents").to_string(),
+                serde_json::to_value(&(build_intents())).unwrap(),
+            ),
+            (
+                ("chunk_guilds_at_startup").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("max_messages").to_string(),
+                serde_json::to_value(&(MAX_MESSAGES)).unwrap(),
+            ),
+            (
+                ("max_ratelimit_timeout").to_string(),
+                serde_json::to_value(&(MAX_RATELIMIT_TIMEOUT_SECONDS)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `list_all_members` has unannotated parameter(s): guild (core/member_access.py:57:0)
+// UNIMPLEMENTED: function list_all_members: return type annotation has no Rust equivalent in v1 (core/member_access.py:57:0)
 
-// UNIMPLEMENTED: function `get_or_fetch_member` has unannotated parameter(s): guild (core/member_access.py:79:0)
+// UNIMPLEMENTED: return type of `get_or_fetch_member` cannot be determined uniquely from its return statements (core/member_access.py:79:0)
 
 fn main() {}

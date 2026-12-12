@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -388,14 +386,9 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 // UNIMPLEMENTED: class GlobalAudioSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/globalvc/audio.py:39:0)
 
-pub fn __data__SILENCE() -> &'static Vec<u8> {
-    static DATA: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| vec![0u8] * FRAME_BYTE_SIZE)
-}
-
 pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     if !(!(frames).is_empty()) {
-        return __data__SILENCE();
+        return _SILENCE;
     }
     if ((frames).len() as i64) == 1 {
         return __xlate_index(&frames, 0 as i64);
@@ -449,20 +442,19 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     mixed.tobytes()
 }
 
-#[derive(Debug)]
 pub struct _Track {
-    pub buf: Option<Value>,
+    pub buf: Vec<u8>,
     pub started: bool,
     pub last_write: f64,
 }
 impl _Track {
     pub fn new() -> Self {
         let mut __this = Self {
-            buf: None,
+            buf: Vec::new(),
             started: false,
             last_write: 0.0f64,
         };
-        __this.buf = Some(serde_json::json!(bytearray()));
+        __this.buf = bytearray();
         __this.started = false;
         __this.last_write = __xlate_monotonic();
         __this
@@ -572,6 +564,7 @@ pub fn main() {
             }
         }
         patch_voice_recv_client();
+        let mut _SILENCE = vec![0u8] * FRAME_BYTE_SIZE;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -1063,49 +1063,101 @@ impl NonogramPuzzle {
         };
         __this.size_key = size_key;
         __this.name = name;
-        __this.solution = rows
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|row| {
-                row.as_array()
-                    .into_iter()
-                    .flat_map(|__a| __a.iter().cloned())
-                    .map(|ch| if ch.as_str() == Some("1") { 1 } else { 0 })
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
+        __this.solution = {
+            let __v = (rows);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|row| {
+            {
+                let __v = (row);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .map(|ch| if ch.as_str() == Some("1") { 1 } else { 0 })
+            .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
         __this.n = __len(&rows);
-        __this.row_clues = Some(serde_json::json!(rows
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|row| clues_for(row))
-            .collect::<Vec<_>>()));
-        __this.col_clues = Some(serde_json::json!((0..__this.n)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|c| clues_for(
-                (0..__this.n)
+        __this.row_clues = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rows);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|row| clues_for(row))
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this.col_clues = Some(
+            serde_json::to_value(
+                &((0..__this.n)
                     .collect::<Vec<i64>>()
                     .iter()
-                    .cloned()
-                    .map(|r| rows
-                        .get(r as usize)
-                        .unwrap_or_else(|| __xlate_raise(
-                            "IndexError",
-                            "list index out of range".to_string()
-                        ))
-                        .clone()
-                        .get(*c as usize)
-                        .unwrap_or_else(|| __xlate_raise(
-                            "IndexError",
-                            "list index out of range".to_string()
-                        ))
-                        .clone())
-                    .join("")
-            ))
-            .collect::<Vec<_>>()));
+                    .map(|c| {
+                        clues_for(
+                            (0..__this.n)
+                                .collect::<Vec<i64>>()
+                                .iter()
+                                .cloned()
+                                .map(|r| {
+                                    ((rows)
+                                        .get((r) as usize)
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise(
+                                                "IndexError",
+                                                "list index out of range".to_string(),
+                                            )
+                                        })
+                                        .clone())
+                                    .get((*c) as usize)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise(
+                                            "IndexError",
+                                            "list index out of range".to_string(),
+                                        )
+                                    })
+                                    .clone()
+                                })
+                                .join(""),
+                        )
+                    })
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     // UNIMPLEMENTED: return type of `pick` cannot be determined uniquely from its return statements (core/game/nonogram/nonogram.py:64:4)
@@ -1126,19 +1178,48 @@ impl NonogramBoard {
         };
         __this.puzzle = puzzle;
         __this.n = puzzle.n;
-        __this.grid = Some(serde_json::json!((0..__this.n)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| vec![0] * __this.n)
-            .collect::<Vec<_>>()));
+        __this.grid = Some(
+            serde_json::to_value(
+                &((0..__this.n)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|_| {
+                        let __seq = (vec![0]);
+                        let __n = (__this.n).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    })
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub fn cycle(&mut self, r: i64, c: i64) -> i64 {
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/nonogram/nonogram.py:78:8)
-        self.grid[r as usize][c as usize]
+        self.grid[r as usize][c] = serde_json::to_value(
+            &(__pymod(
+                (self.grid[r as usize])
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    + 1,
+                3,
+            )),
+        )
+        .unwrap();
+        (self.grid[r as usize])
+            .get((c) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
     }
     pub fn set_cell(&mut self, r: i64, c: i64, value: i64) {
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/nonogram/nonogram.py:82:8)
+        self.grid[r as usize][c] = serde_json::to_value(&(value)).unwrap();
     }
     pub fn wrong_filled(&mut self) -> i64 {
         todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
@@ -1190,31 +1271,30 @@ impl NonogramBoard {
                 __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
             });
         let mut marks = HashMap::from([(0, "·"), (1, "■"), (2, "×")]);
-        let mut lines: Vec<String> = Vec::new();
+        let mut lines = vec![];
         for level in 0..max_col {
-            let mut head = " " * (max_row * 2 + 1);
+            let mut head = (" ").repeat((max_row * 2 + 1).max(0) as usize);
             let mut cells = vec![];
             for c in 0..n {
                 let mut clues = self.puzzle.col_clues[c as usize];
-                let mut idx = level - (max_col - ((clues).len() as i64));
+                let mut idx = level - (max_col - __len(&clues));
                 cells.push(if idx >= 0 { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { "  " });
             }
             lines.push(format!("{}{}", head, cells.join(" ")));
         }
         for r in 0..n {
             let mut clues = self.puzzle.row_clues[r as usize];
-            let mut pad = vec![0] * (max_row - ((clues).len() as i64)) + clues;
-            let mut head = pad
-                .iter()
-                .cloned()
-                .map(|v| {
-                    if (v != 0) {
-                        format!("{}", __xlate_pyformat_i64(v, ">2"))
-                    } else {
-                        "  "
-                    }
-                })
-                .join(" ");
+            let mut pad = {
+                let __seq = (vec![0]);
+                let __n = (max_row - __len(&clues)).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            } + clues;
+            let mut head = pad.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { "  " }).join(" ");
             let mut body = (0..n)
                 .collect::<Vec<i64>>()
                 .iter()
@@ -1223,10 +1303,27 @@ impl NonogramBoard {
                     format!(
                         " {}",
                         marks
-                            .get(&self.grid[r as usize][c as usize])
+                            .get(
+                                &(self.grid[r as usize])
+                                    .get((c) as usize)
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string()
+                                    ))
+                                    .clone()
+                            )
                             .unwrap_or_else(|| __xlate_raise(
                                 "KeyError",
-                                format!("{:?}", self.grid[r as usize][c as usize])
+                                format!(
+                                    "{:?}",
+                                    (self.grid[r as usize])
+                                        .get((c) as usize)
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "IndexError",
+                                            "list index out of range".to_string()
+                                        ))
+                                        .clone()
+                                )
                             ))
                             .clone()
                     )

@@ -4,6 +4,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -660,6 +664,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2112,13 +2175,13 @@ impl AiProviderRouterTest {
         app.router.add_get("/numes/api/v1/models", numes_models);
         app.router
             .add_post("/numes/api/v1/chat/completions", second);
-        self.runner = Some(serde_json::json!(web.AppRunner(app)));
+        self.runner = Some(serde_json::to_value(&(web.AppRunner(app))).unwrap());
         (self.runner.setup()).await;
         let mut site = web.TCPSite(self.runner, "127.0.0.1", 0);
         (site.start()).await;
         let mut port = site._server.sockets[0 as usize].getsockname()[1 as usize];
         self.base_url = format!("http://127.0.0.1:{}", port);
-        self.env = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)")));
+        self.env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.env.start();
         router._cooldown_until.clear();
     }
@@ -2132,22 +2195,114 @@ impl AiProviderRouterTest {
             ("role".to_string(), "user"),
             ("content".to_string(), "質問"),
         ])];
-        let mut answer = (router.chat(messages)).await;
+        let mut answer = (crate::core::general::ai::ai_provider_router::chat(messages, 1200)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|call| {
+                        (*call)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("first").to_string()),
+                __XlatePyVal::Str(("second").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|call| {
+                        ((*call)
+                            .get((2) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .get("model")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "model")))
+                        .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("same-model").to_string()),
+                __XlatePyVal::Str(("same-model").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|call| {
+                        (*call)
+                            .get((1) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("Bearer key-1").to_string()),
+                __XlatePyVal::Str(("Bearer key-2").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        (router.chat(messages)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        (crate::core::general::ai::ai_provider_router::chat(messages, 1200)).await;
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|call| {
+                        (*call)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("first").to_string()),
+                __XlatePyVal::Str(("second").to_string()),
+                __XlatePyVal::Str(("second").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_removed_provider_in_order_is_ignored(&mut self) {
@@ -2155,8 +2310,27 @@ impl AiProviderRouterTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|call| {
+                        (*call)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("second").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_provider_http_error_logs_status_without_request_data(&mut self) {
@@ -2164,7 +2338,7 @@ impl AiProviderRouterTest {
             ("role".to_string(), "user"),
             ("content".to_string(), "private prompt"),
         ])];
-        let mut original_call = router._call;
+        let mut original_call = crate::core::general::ai::ai_provider_router::_call;
         // UNIMPLEMENTED: function `fail_first` has unannotated parameter(s): route, supplied_messages, max_tokens (tests/test_ai_provider_router.py:118:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:123:8)
         todo!(
@@ -2172,14 +2346,14 @@ impl AiProviderRouterTest {
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_not_in(
-            __XlatePyVal::Str("key-1".to_string()),
-            __XlatePyVal::Str(logs.output.join("\n").to_string()),
+            __XlatePyVal::Str(("key-1").to_string()),
+            __XlatePyVal::Str((logs.output.join("\n")).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("private prompt".to_string()),
-            __XlatePyVal::Str(logs.output.join("\n").to_string()),
+            __XlatePyVal::Str(("private prompt").to_string()),
+            __XlatePyVal::Str((logs.output.join("\n")).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2193,35 +2367,57 @@ impl AiProviderRouterTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
         __xlate_assert_eq(
-            __xlate_py_from_json(
-                &__xlate_index(&self.calls, 0 as i64)
-                    .get(1 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|item| {
+                        (*item)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
                     })
-                    .clone(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                .collect(),
             ),
-            __XlatePyVal::Str("Bearer kios-secret".to_string()),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("kios-models").to_string()),
+                __XlatePyVal::Str(("second").to_string()),
+            ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&self.calls, 1 as i64)
-                    .get(2 as usize)
+                &((__xlate_index(&self.calls, 0 as i64))
+                    .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone()
-                    .get("model")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "model")))
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("claude-example".to_string()),
+            __XlatePyVal::Str(("Bearer kios-secret").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((__xlate_index(&self.calls, 1 as i64))
+                    .get((2) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("model")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "model")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("claude-example").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2245,8 +2441,8 @@ impl AiProviderRouterTest {
             .calls
             .iter()
             .filter(|call| {
-                **call
-                    .get(0 as usize)
+                (**call)
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
@@ -2255,49 +2451,58 @@ impl AiProviderRouterTest {
                     == Some("second")
             })
             .map(|call| {
-                *call
-                    .get(2 as usize)
+                (*call)
+                    .get((2) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone()
             })
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json((__get(&__xlate_index(&payloads, 0 as i64), "reasoning_effort"))),
+            __XlatePyVal::Str(("medium").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("reasoning_effort").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&payloads, 1 as i64))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("reasoning_effort").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&payloads, 2 as i64))),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::general::ai::ai_provider_router::supported_reasoning_efforts(
+                (crate::core::general::ai::ai_provider_router::supported_reasoning_efforts(
                     "apinex".to_string(),
                     "free/glm-5.3".to_string(),
-                )
+                ))
                 .iter()
-                .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
+                .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
-                __XlatePyVal::Str("low".to_string()),
-                __XlatePyVal::Str("medium".to_string()),
-                __XlatePyVal::Str("high".to_string()),
+                __XlatePyVal::Str(("low").to_string()),
+                __XlatePyVal::Str(("medium").to_string()),
+                __XlatePyVal::Str(("high").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::general::ai::ai_provider_router::supported_reasoning_efforts(
+                (crate::core::general::ai::ai_provider_router::supported_reasoning_efforts(
                     "apinex".to_string(),
                     "free/muse-spark-1.3".to_string(),
-                )
+                ))
                 .iter()
-                .map(|__pyv_3| __XlatePyVal::Str(__pyv_3.to_string()))
+                .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2307,8 +2512,16 @@ impl AiProviderRouterTest {
     }
     pub async fn test_numes_catalog_and_selected_model(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/numes/api/v1");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((crate::core::general::ai::ai_provider_router::fetch_numes_models()).await)
+                    .iter()
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:186:8)
         todo!(
@@ -2317,19 +2530,42 @@ impl AiProviderRouterTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|item| {
+                        (*item)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("numes-models").to_string()),
+                __XlatePyVal::Str(("numes-models").to_string()),
+                __XlatePyVal::Str(("second").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&self.calls, 0 as i64)
-                    .get(1 as usize)
+                &((__xlate_index(&self.calls, 0 as i64))
+                    .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("Bearer numes-secret".to_string()),
+            __XlatePyVal::Str(("Bearer numes-secret").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2338,7 +2574,8 @@ impl AiProviderRouterTest {
             .iter()
             .cloned()
             .filter(|call| {
-                call.get(0 as usize)
+                (call)
+                    .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
@@ -2347,42 +2584,58 @@ impl AiProviderRouterTest {
                     == Some("second")
             })
             .map(|call| {
-                call.get(2 as usize)
+                (call)
+                    .get((2) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone()
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((payload)
+                    .get("model")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "model")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("alpha/example-chat").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("reasoning_effort").to_string()),
+            __xlate_py_from_json(&(payload)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                crate::core::general::ai::ai_provider_router::BASE_URLS
+            {
+                let __pyt_21 = (crate::core::general::ai::ai_provider_router::BASE_URLS
                     .iter()
                     .find(|(__k, _)| *__k == "numes")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "numes")))
-                    .to_string(),
-            ),
-            __XlatePyVal::Str("https://api.numes.ai/api/v1".to_string()),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "numes"))));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_21.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_21.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Str(("https://api.numes.ai/api/v1").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::general::ai::ai_provider_router::supported_reasoning_efforts(
+                (crate::core::general::ai::ai_provider_router::supported_reasoning_efforts(
                     "numes".to_string(),
                     "alpha/example-chat".to_string(),
-                )
+                ))
                 .iter()
-                .map(|__pyv_5| __XlatePyVal::Str(__pyv_5.to_string()))
+                .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2398,54 +2651,202 @@ impl AiProviderRouterTest {
             ("image".to_string(), "0"),
             ("audio".to_string(), "0"),
         ]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(("pricing").to_string(), (zero).clone())]
+                            .into_iter()
+                            .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("pricing").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("prompt").to_string(),
+                                        serde_json::to_value(&("0")).unwrap(),
+                                    ),
+                                    (
+                                        ("completion").to_string(),
+                                        serde_json::to_value(&("0")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("pricing").to_string(),
+                            (todo!(
+                                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("pricing").to_string(),
+                            (todo!(
+                                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("pricing").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("prompt").to_string(),
+                                    serde_json::to_value(&("0")).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("pricing").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_provider_router::_numes_is_free(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("pricing").to_string(),
+                            (todo!(
+                                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_numes_paid_model_is_blocked_at_execution(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/numes/api/v1");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:228:8)
         __xlate_assert_in(
-            __XlatePyVal::Str("free".to_string()),
-            __XlatePyVal::Str(format!("{}", raised.exception).to_string()),
+            __XlatePyVal::Str(("free").to_string()),
+            __XlatePyVal::Str((format!("{}", raised.exception)).to_string()),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .calls
+                    .iter()
+                    .map(|item| {
+                        (*item)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("numes-models").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_apinex_non_free_model_is_blocked_at_execution(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/apinex/v1");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:242:8)
         __xlate_assert_in(
-            __XlatePyVal::Str("Free".to_string()),
-            __XlatePyVal::Str(format!("{}", raised.exception).to_string()),
+            __XlatePyVal::Str(("Free").to_string()),
+            __XlatePyVal::Str((format!("{}", raised.exception)).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.calls
+                (self.calls)
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json(__pyv_7))
+                    .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

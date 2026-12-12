@@ -2,9 +2,9 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 2094,
- "full": 1573,
- "partial": 135,
+ "total": 2253,
+ "full": 1775,
+ "partial": 137,
  "unsupported": [
   {
    "src": "tests/test_next_impl.py:42:0",
@@ -89,114 +89,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_circulation_cog` has unannotated parameter(s): tmp, wallet, bot_cogs"
-  },
-  {
-   "src": "tests/test_next_impl.py:130:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `compute_distribution` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:132:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:133:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:134:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:135:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:137:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:141:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `compute_distribution` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:144:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:147:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `compute_distribution` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:148:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `suggest_constants` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:150:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:153:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:154:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:173:4",
@@ -1021,18 +913,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:391:51",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tests/test_next_impl.py:392:51",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
    "src": "tests/test_next_impl.py:396:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -1063,12 +943,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:424:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_next_impl.py:426:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1094,12 +968,6 @@
   },
   {
    "src": "tests/test_next_impl.py:436:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:437:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1171,12 +1039,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:481:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_next_impl.py:482:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1190,12 +1052,6 @@
   },
   {
    "src": "tests/test_next_impl.py:484:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:485:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1231,12 +1087,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:496:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_next_impl.py:509:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -1247,60 +1097,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `choice` has unannotated parameter(s): seq"
-  },
-  {
-   "src": "tests/test_next_impl.py:518:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_pulls` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:520:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:521:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:524:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_pulls` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:525:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:526:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_pulls` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:528:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:531:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_pulls` has no rule"
-  },
-  {
-   "src": "tests/test_next_impl.py:533:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:538:20",
@@ -1561,12 +1357,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:651:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_next_impl.py:652:34",
    "node": "MethodCall",
    "rule": null,
@@ -1574,12 +1364,6 @@
   },
   {
    "src": "tests/test_next_impl.py:653:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:654:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1598,18 +1382,6 @@
   },
   {
    "src": "tests/test_next_impl.py:657:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:659:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:660:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1645,18 +1417,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:671:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:672:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_next_impl.py:678:24",
    "node": "MethodCall",
    "rule": null,
@@ -1670,24 +1430,6 @@
   },
   {
    "src": "tests/test_next_impl.py:680:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:681:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:693:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:694:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -2059,16 +1801,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:795:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:803:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_status` cannot be determined uniquely from its return statements"
+   "src": "tests/test_next_impl.py:805:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_next_impl.py:809:17",
@@ -2300,12 +2036,6 @@
   },
   {
    "src": "tests/test_next_impl.py:892:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:893:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -2893,6 +2623,18 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:803:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_status` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_next_impl.py:804:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_next_impl.py:820:17",

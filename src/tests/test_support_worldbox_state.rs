@@ -490,12 +490,16 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
             .cloned(),
     );
     let mut missing = {
-        let mut __v = expected
-            - namespaces
-                .iter()
-                .cloned()
-                .collect::<std::collections::HashSet<_>>()
-                .clone();
+        let mut __v = (expected)
+            .difference(
+                &(namespaces
+                    .iter()
+                    .cloned()
+                    .collect::<std::collections::HashSet<_>>()),
+            )
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+            .clone();
         __v.sort();
         if false {
             __v.reverse();

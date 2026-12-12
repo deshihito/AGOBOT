@@ -1268,6 +1268,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2524,7 +2583,8 @@ fn __xlate_assert_count_eq(
 // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView (tests/test_boardnotify_ad_slot.py:31:0)
 
 pub use crate::tests::test_bump_rta_record_ranks::make_message;
-// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): FakeDb, make_cog, seed_pending, sent_embed (tests/test_boardnotify_ad_slot.py:32:0)
+pub use crate::tests::test_bump_rta_record_ranks::FakeDb;
+// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): make_cog, seed_pending, sent_embed (tests/test_boardnotify_ad_slot.py:32:0)
 
 pub use crate::tests::test_sokunuke_rta_improvements::FakeStore;
 // UNIMPLEMENTED: project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store (tests/test_boardnotify_ad_slot.py:35:0)
@@ -2555,7 +2615,7 @@ impl AdsFakeStore {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }
             .as_object()
@@ -2564,7 +2624,7 @@ impl AdsFakeStore {
             .into_iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                Some((format!("{}", k), serde_json::json!(dict(v))))
+                Some((format!("{}", k), serde_json::to_value(&(dict(v))).unwrap()))
             })
             .collect::<serde_json::Map<_, _>>(),
         );
@@ -2590,16 +2650,20 @@ impl AdsFakeStore {
 
 pub struct CreativeRotationTest {
     pub __base: __XlateTestCase,
-    pub _old_counters: Option<Value>,
-    pub _old_partners: Option<Value>,
-    pub _old_loaded_at: Option<Value>,
+    pub _old_counters: (__XlateCount, __XlateCount, __XlateCount),
+    pub _old_partners: Vec<Creative>,
+    pub _old_loaded_at: Option<f64>,
 }
 impl CreativeRotationTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            _old_counters: None,
-            _old_partners: None,
+            _old_counters: (
+                __XlateCount::new(0, 1),
+                __XlateCount::new(0, 1),
+                __XlateCount::new(0, 1),
+            ),
+            _old_partners: Vec::new(),
             _old_loaded_at: None,
         };
         __this
@@ -2644,13 +2708,9 @@ impl CreativeRotationTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._old_counters = Some(serde_json::json!((
-            ads._slot_counter,
-            ads._house_counter,
-            ads._partner_counter
-        )));
-        self._old_partners = Some(serde_json::json!(ads._partner_creatives));
-        self._old_loaded_at = Some(serde_json::json!(ads._partner_loaded_at));
+        self._old_counters = (ads._slot_counter, ads._house_counter, ads._partner_counter);
+        self._old_partners = ads._partner_creatives;
+        self._old_loaded_at = ads._partner_loaded_at;
         ads._slot_counter = __XlateCount::new(0, 1);
         ads._house_counter = __XlateCount::new(0, 1);
         ads._partner_counter = __XlateCount::new(0, 1);
@@ -2661,7 +2721,10 @@ impl CreativeRotationTest {
             .push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_boardnotify_ad_slot.py:92:8)
+        let __unpack_0 = self._old_counters;
+        ads._slot_counter = __unpack_0.0;
+        ads._house_counter = __unpack_0.1;
+        ads._partner_counter = __unpack_0.2;
         ads._partner_creatives = self._old_partners;
         ads._partner_loaded_at = self._old_loaded_at;
     }
@@ -2679,8 +2742,8 @@ impl CreativeRotationTest {
     pub fn test_house_creatives_have_url_and_text(&mut self) {
         let mut urls = ads
             .CREATIVES
-            .into_iter()
-            .map(|c| c.url)
+            .iter()
+            .map(|c| (*c).url)
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2700,12 +2763,12 @@ impl CreativeRotationTest {
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
         {
-            let __v = match &crate::core::ads::next_ad_field() {
-                Some(__pyv_5) => {
-                    let __pyt_6 = __pyv_5;
+            let __v = match &(crate::core::ads::next_ad_field()) {
+                Some(__pyv_6) => {
+                    let __pyt_7 = (__pyv_6);
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str(&__pyt_6.0.to_string()),
-                        __XlatePyVal::Str(&__pyt_6.1.to_string()),
+                        __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_7.1).to_string()),
                     ])
                 }
                 None => __XlatePyVal::Null,
@@ -2720,7 +2783,7 @@ impl CreativeRotationTest {
         };
     }
     pub fn test_ad_field_is_clickable_link(&mut self) {
-        let mut field = crate::core::ads::ad_field(ads.CREATIVES[0 as usize]);
+        let mut field = crate::core::ads::ad_field(__xlate_index(&ads.CREATIVES, 0 as i64));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2766,12 +2829,12 @@ impl ForcedDisplayApiTest {
     }
     pub fn test_no_per_guild_toggle_api_remains(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(ads, "ads_enabled")),
+            __XlatePyVal::Bool((hasattr(ads, "ads_enabled"))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(ads, "set_ads_enabled")),
+            __XlatePyVal::Bool((hasattr(ads, "set_ads_enabled"))),
             self.__base.long_message,
             None,
         );
@@ -2880,7 +2943,7 @@ impl BumpRecordAdTest {
     }
     pub async fn test_record_embed_has_ad_field_by_default(&mut self) {
         use_ads_store(self, AdsFakeStore::new(serde_json::Value::Null));
-        let mut db = FakeDb();
+        let mut db = FakeDb::new(false, true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db)).await;
         let mut fields = ad_fields(sent_embed(cog));
@@ -2896,11 +2959,32 @@ impl BumpRecordAdTest {
     pub async fn test_record_embed_has_ad_field_even_with_legacy_off_setting(&mut self) {
         use_ads_store(
             self,
-            AdsFakeStore::new(
-                serde_json::json!({ "456": serde_json::json!({ LEGACY_SECTION: HashMap::from([(LEGACY_KEY.to_string(), false)]) }) }),
-            ),
+            AdsFakeStore::new(serde_json::Value::Object(
+                vec![(
+                    ("456").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            (LEGACY_SECTION).to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    (LEGACY_KEY).to_string(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
         );
-        let mut db = FakeDb();
+        let mut db = FakeDb::new(false, true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db)).await;
         __xlate_assert_eq(
@@ -3007,26 +3091,91 @@ impl SokunukeRecordAdTest {
         let mut joined = ((__XlateDatetime::now(Some(__XlateTimezone::utc())))
             - (__XlateTimedelta::from_parts(0, 300, 0, 0, 0, 0, 0)))
         .isoformat();
-        self.store = Some(serde_json::json!(use_store(
-            self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ "sokunuke_rta": serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 })] }) }) })
+        self.store = Some(
+            serde_json::to_value(
+                &(use_store(
+                    self,
+                    FakeStore::new(serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("sokunuke_rta").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("joins").to_string(),
+                                                (serde_json::Value::Object(
+                                                    vec![(
+                                                        ("2").to_string(),
+                                                        serde_json::to_value(&(joined)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                ))
+                                                .clone(),
+                                            ),
+                                            (
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![(serde_json::Value::Object(
+                                                        vec![
+                                                            (
+                                                                ("user_id").to_string(),
+                                                                serde_json::to_value(&("3"))
+                                                                    .unwrap(),
+                                                            ),
+                                                            (
+                                                                ("elapsed").to_string(),
+                                                                serde_json::to_value(&(100.0))
+                                                                    .unwrap(),
+                                                            ),
+                                                        ]
+                                                        .into_iter()
+                                                        .collect(),
+                                                    ))
+                                                    .clone()]),
+                                                )
+                                                .unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )),
             )
-        )));
-        self.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+            .unwrap(),
+        );
+        self.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "system_channel".to_string(),
-                serde_json::json!(self.channel),
+                serde_json::to_value(&(self.channel)).unwrap(),
             ),
         ]);
         self.member = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
-            ("bot".to_string(), serde_json::json!(false)),
-            ("guild".to_string(), serde_json::json!(guild)),
-            ("display_name".to_string(), serde_json::json!("ぬけお")),
-            ("name".to_string(), serde_json::json!("nukeo")),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("ぬけお")).unwrap(),
+            ),
+            (
+                "name".to_string(),
+                serde_json::to_value(&("nukeo")).unwrap(),
+            ),
         ]);
     }
     pub async fn test_announce_has_ad_field_by_default(&mut self) {
@@ -3093,7 +3242,7 @@ impl SettingsPanelTest {
     }
     pub fn test_view_has_no_ads_toggle_button(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(BumpRtaSettingsView, "ads_button")),
+            __XlatePyVal::Bool((hasattr(BumpRtaSettingsView, "ads_button"))),
             self.__base.long_message,
             None,
         );
@@ -3104,12 +3253,12 @@ impl SettingsPanelTest {
             .map(|child| getattr(child, "custom_id", ()))
             .collect::<Vec<_>>();
         __xlate_assert_not_in(
-            __XlatePyVal::Str("support:bumprta_settings:ads".to_string()),
+            __XlatePyVal::Str(("support:bumprta_settings:ads").to_string()),
             __XlatePyVal::List(
-                custom_ids
+                (custom_ids)
                     .iter()
-                    .map(|__pyv_8| {
-                        let _ = __pyv_8;
+                    .map(|__pyv_9| {
+                        let _ = (__pyv_9);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -3121,7 +3270,7 @@ impl SettingsPanelTest {
     pub fn test_view_has_no_ads_state(&mut self) {
         let mut view = BumpRtaSettingsView(());
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(view, "ads_on")),
+            __XlatePyVal::Bool((hasattr(view, "ads_on"))),
             self.__base.long_message,
             None,
         );

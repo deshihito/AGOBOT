@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/warnings.py",
  "from": "python",
  "to": "rust",
- "total": 167,
- "full": 126,
- "partial": 15,
+ "total": 406,
+ "full": 367,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/warnings.py:11:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, register_persistent_views, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:15:0",
@@ -49,10 +37,16 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _cache_data: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/warnings.py:57:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:57:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:65:0",
@@ -61,28 +55,22 @@
    "reason": "function _lock: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:75:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/warnings.py:118:4",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.member_access` has unresolved symbol(s): get_or_fetch_member"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:94:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `escalation_action_for` has unannotated parameter(s): current"
+   "src": "core/support/server_assist/features/warnings.py:119:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_or_fetch_member` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `escalation_label` has unannotated parameter(s): current"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:111:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_escalation` has unannotated parameter(s): guild, current"
+   "src": "core/support/server_assist/features/warnings.py:124:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:143:0",
@@ -91,34 +79,22 @@
    "reason": "function `can_warn` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:182:0",
+   "src": "core/support/server_assist/features/warnings.py:184:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:211:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_record` has unannotated parameter(s): warning"
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/warnings.py:200:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.UserSelect is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:224:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:231:0",
+   "src": "core/support/server_assist/features/warnings.py:250:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `register_views` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:235:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:317:0",
@@ -149,12 +125,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:450:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:35:0",

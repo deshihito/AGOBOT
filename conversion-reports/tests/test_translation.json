@@ -2,9 +2,9 @@
  "source": "tests/test_translation.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 96,
- "partial": 15,
+ "total": 128,
+ "full": 101,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_translation.py:3:0",
@@ -83,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_translation.py:60:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -139,12 +133,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_translation.py:39:38",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_translation.py:47:17",

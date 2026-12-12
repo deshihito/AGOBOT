@@ -771,6 +771,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2078,19 +2137,23 @@ impl SpeechDetectorTest {
     pub fn test_silence_and_very_quiet_background_do_not_start_transcription(&mut self) {
         let mut detector = SpeechDetector::new(3);
         __xlate_assert_false(
-            __XlatePyVal::Bool(detector.has_speech({
-                let _ = &self;
-                SpeechDetectorTest::pcm_frame(0, 180)
-            })),
+            __XlatePyVal::Bool(
+                (detector.has_speech({
+                    let _ = &self;
+                    SpeechDetectorTest::pcm_frame(0, 180)
+                })),
+            ),
             self.__base.long_message,
             None,
         );
         detector.reset();
         __xlate_assert_false(
-            __XlatePyVal::Bool(detector.has_speech({
-                let _ = &self;
-                SpeechDetectorTest::pcm_frame(50, 180)
-            })),
+            __XlatePyVal::Bool(
+                (detector.has_speech({
+                    let _ = &self;
+                    SpeechDetectorTest::pcm_frame(50, 180)
+                })),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2098,10 +2161,12 @@ impl SpeechDetectorTest {
     pub fn test_voice_like_audio_is_detected_and_not_text_filtered(&mut self) {
         let mut detector = SpeechDetector::new(2);
         __xlate_assert_true(
-            __XlatePyVal::Bool(detector.has_speech({
-                let _ = &self;
-                SpeechDetectorTest::pcm_frame(700, 180)
-            })),
+            __XlatePyVal::Bool(
+                (detector.has_speech({
+                    let _ = &self;
+                    SpeechDetectorTest::pcm_frame(700, 180)
+                })),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2116,22 +2181,26 @@ impl SpeechDetectorTest {
         );
         let mut detector = SpeechDetector::new(2);
         __xlate_assert_false(
-            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
-                &frame,
-                None,
-                Some(__floordiv(((frame).len() as i64), 2) as i64),
-                None,
-            ))),
+            __XlatePyVal::Bool(
+                (detector.has_speech(__xlate_slice_vec(
+                    &frame,
+                    None,
+                    Some(__floordiv(((frame).len() as i64), 2) as i64),
+                    None,
+                ))),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
-                &frame,
-                Some(__floordiv(((frame).len() as i64), 2) as i64),
-                None,
-                None,
-            ))),
+            __XlatePyVal::Bool(
+                (detector.has_speech(__xlate_slice_vec(
+                    &frame,
+                    Some(__floordiv(((frame).len() as i64), 2) as i64),
+                    None,
+                    None,
+                ))),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2143,23 +2212,17 @@ impl SpeechDetectorTest {
         };
         let mut detector = SpeechDetector::new(2);
         __xlate_assert_false(
-            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
-                &frame,
-                None,
-                Some(100 as i64),
-                None,
-            ))),
+            __XlatePyVal::Bool(
+                (detector.has_speech(__xlate_slice_vec(&frame, None, Some(100 as i64), None))),
+            ),
             self.__base.long_message,
             None,
         );
         detector.reset();
         __xlate_assert_false(
-            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
-                &frame,
-                None,
-                Some(100 as i64),
-                None,
-            ))),
+            __XlatePyVal::Bool(
+                (detector.has_speech(__xlate_slice_vec(&frame, None, Some(100 as i64), None))),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2175,17 +2238,17 @@ impl SpeechDetectorTest {
             buffer.append(silence, None);
         }
         __xlate_assert_false(
-            __XlatePyVal::Bool(buffer.is_speaking),
+            __XlatePyVal::Bool((buffer.is_speaking)),
             self.__base.long_message,
             None,
         );
         {
-            let __v = match &buffer.pop_audio() {
+            let __v = match &(buffer.pop_audio()) {
                 Some(__pyv_2) => {
-                    let __pyt_3 = __pyv_2;
+                    let __pyt_3 = (__pyv_2);
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Bytes(&__pyt_3.0.clone()),
-                        __XlatePyVal::Int((*&__pyt_3.1) as i128),
+                        __XlatePyVal::Bytes((&__pyt_3.0).clone()),
+                        __XlatePyVal::Int((*(&__pyt_3.1)) as i128),
                     ])
                 }
                 None => __XlatePyVal::Null,
@@ -2212,18 +2275,18 @@ impl SpeechDetectorTest {
             );
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(buffer.is_speaking),
+            __XlatePyVal::Bool((buffer.is_speaking)),
             self.__base.long_message,
             None,
         );
         let mut audio = buffer.pop_audio();
         {
-            let __v = match &audio {
+            let __v = match &(audio) {
                 Some(__pyv_6) => {
-                    let __pyt_7 = __pyv_6;
+                    let __pyt_7 = (__pyv_6);
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Bytes(&__pyt_7.0.clone()),
-                        __XlatePyVal::Int((*&__pyt_7.1) as i128),
+                        __XlatePyVal::Bytes((&__pyt_7.0).clone()),
+                        __XlatePyVal::Int((*(&__pyt_7.1)) as i128),
                     ])
                 }
                 None => __XlatePyVal::Null,

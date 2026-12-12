@@ -2,9 +2,9 @@
  "source": "tests/test_exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 518,
- "full": 409,
- "partial": 18,
+ "total": 530,
+ "full": 437,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_exp_board.py:11:0",
@@ -134,63 +134,33 @@
   },
   {
    "src": "tests/test_exp_board.py:73:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
-  },
-  {
-   "src": "tests/test_exp_board.py:74:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_exp_board.py:75:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
-  },
-  {
-   "src": "tests/test_exp_board.py:76:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_exp_board.py:79:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
-  },
-  {
-   "src": "tests/test_exp_board.py:80:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_exp_board.py:81:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
-  },
-  {
-   "src": "tests/test_exp_board.py:82:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_exp_board.py:85:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
-  },
-  {
-   "src": "tests/test_exp_board.py:86:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_exp_board.py:91:20",
@@ -332,9 +302,9 @@
   },
   {
    "src": "tests/test_exp_board.py:138:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_exp_board.py:139:14",
@@ -427,24 +397,6 @@
    "reason": "method `save` has no rule"
   },
   {
-   "src": "tests/test_exp_board.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_board.py:180:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_board.py:181:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_board.py:183:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -511,12 +463,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_exp_board.py:211:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_board.py:214:8",
    "node": "Import",
    "rule": "project-import",
@@ -567,36 +513,6 @@
    "reason": "return type of `sample_data` inferred as `Value`"
   },
   {
-   "src": "tests/test_exp_board.py:19:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_board.py:20:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_board.py:21:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_board.py:24:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_board.py:25:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_exp_board.py:50:16",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -615,12 +531,6 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "tests/test_exp_board.py:68:30",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_exp_board.py:68:21",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -628,12 +538,6 @@
   },
   {
    "src": "tests/test_exp_board.py:122:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_board.py:136:27",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

@@ -849,15 +849,21 @@ pub const TEAM_NAMES: (&str, &str) = ("🔴 レッド", "🔵 ブルー");
 
 pub fn history_text(game: CipherGame) -> String {
     let mut lines: Vec<String> = Vec::new();
-    for team in (0, 1).into_iter() {
+    for team in {
+        let __t = ((0, 1));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
         let mut slots = game.hints_by_slot(team);
         lines.push(format!(
             "**{}チーム**（傍受 {}・失敗 {}）",
-            TEAM_NAMES[team],
+            TEAM_NAMES[team as usize],
             __xlate_index(&game.intercept_tokens, team as i64),
             __xlate_index(&game.miscom_tokens, team as i64)
         ));
-        for digit in (1, 2, 3, 4).into_iter() {
+        for digit in {
+            let __t = ((1, 2, 3, 4));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             let mut hints = slots
                 .get(&digit)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", digit)))

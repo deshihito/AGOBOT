@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +96,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -648,6 +658,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1892,7 +1961,11 @@ pub const KEYWORDS: &[(i64, &[&str])] = &[
     (1, &["か", "き", "く", "け"]),
 ];
 
-// UNIMPLEMENTED: return type of `make_game` cannot be determined uniquely from its return statements (tests/test_cipher.py:9:0)
+pub fn make_game() -> CipherGame {
+    let mut game = CipherGame::new(vec![vec![1, 3], vec![2, 4]], KEYWORDS, ());
+    game.start_round();
+    game
+}
 
 // UNIMPLEMENTED: function `wrong_code` has unannotated parameter(s): actual (tests/test_cipher.py:15:0)
 
@@ -1970,14 +2043,30 @@ impl CipherGameTest {
             None,
         );
         let mut game = make_game();
-        for team in (0, 1).into_iter() {
-            let mut code = game.codes[team];
+        for team in {
+            let __t = ((0, 1));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            let mut code = game.codes[team as usize];
             __xlate_assert_eq(
                 __XlatePyVal::Int(
-                    ((code
-                        .into_iter()
-                        .copied()
-                        .collect::<std::collections::HashSet<_>>())
+                    (({
+                        let __v = (code);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .cloned()
+                    .collect::<std::collections::HashSet<_>>())
                     .len() as i64) as i128,
                 ),
                 __XlatePyVal::Int((3) as i128),
@@ -1985,10 +2074,27 @@ impl CipherGameTest {
                 None,
             );
             __xlate_assert_true(
-                __XlatePyVal::Bool(code.into_iter().all(|d| {
-                    let __cmp_0 = *d;
-                    (1 <= __cmp_0) && (__cmp_0 <= 4)
-                })),
+                __XlatePyVal::Bool(
+                    ({
+                        let __v = (code);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .all(|d| {
+                        let __cmp_0 = *d;
+                        (1 <= __cmp_0) && (__cmp_0 <= 4)
+                    })),
+                ),
                 self.__base.long_message,
                 None,
             );
@@ -1998,8 +2104,9 @@ impl CipherGameTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(((WORDS).len() as i64) as i128),
             __XlatePyVal::Int(
-                ((WORDS
-                    .into_iter()
+                (((WORDS)
+                    .iter()
+                    .cloned()
                     .copied()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
@@ -2017,33 +2124,91 @@ impl CipherGameTest {
     }
     pub fn test_teams_and_encryptor(&mut self) {
         let mut game = make_game();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.team_of(3)) {
+                Some(__pyv_2) => __XlatePyVal::Int((*(__pyv_2)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.team_of(4)) {
+                Some(__pyv_4) => __XlatePyVal::Int((*(__pyv_4)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(game.team_of(99)) {
+                Some(__pyv_6) => __XlatePyVal::Int((*(__pyv_6)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.encryptor(0)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.encryptor(1)) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_only_encryptor_can_submit_hints(&mut self) {
         let mut game = make_game();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (game.submit_hints(
+                    0,
+                    3,
+                    vec!["a".to_string(), "b".to_string(), "c".to_string()],
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (game.submit_hints(
+                    0,
+                    1,
+                    vec!["a".to_string(), "b".to_string(), "c".to_string()],
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (game.submit_hints(
+                    0,
+                    1,
+                    vec!["x".to_string(), "y".to_string(), "z".to_string()],
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (game.submit_hints(1, 2, vec!["a".to_string(), "".to_string(), "c".to_string()])),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_correct_round_no_tokens(&mut self) {
@@ -2052,11 +2217,33 @@ impl CipherGameTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (game.miscom_tokens)
+                    .iter()
+                    .map(|__pyv_8| __XlatePyVal::Int((*(__pyv_8)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((0) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (game.intercept_tokens)
+                    .iter()
+                    .map(|__pyv_10| __XlatePyVal::Int((*(__pyv_10)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((0) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2074,21 +2261,32 @@ impl CipherGameTest {
             2,
             vec!["a".to_string(), "b".to_string(), "c".to_string()],
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.submit_intercept(0, 1, game.codes[1 as usize]))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_two_miscommunications_lose(&mut self) {
         let mut game = make_game();
         play_round(game, wrong_code(game.codes[0 as usize]), (), (), ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((__xlate_index(&game.miscom_tokens, 0 as i64)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         game.start_round();
         play_round(game, wrong_code(game.codes[0 as usize]), (), (), ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.winner) {
+                Some(__pyv_12) => __XlatePyVal::Int((*(__pyv_12)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_two_intercepts_lose(&mut self) {
@@ -2096,14 +2294,23 @@ impl CipherGameTest {
         play_round(game, (), (), (), ());
         game.start_round();
         play_round(game, (), (), (), game.codes[0 as usize]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((__xlate_index(&game.intercept_tokens, 1 as i64)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         game.start_round();
         play_round(game, (), (), (), game.codes[0 as usize]);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.winner) {
+                Some(__pyv_14) => __XlatePyVal::Int((*(__pyv_14)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_final_round_tiebreak_draw(&mut self) {
@@ -2111,20 +2318,34 @@ impl CipherGameTest {
         game.round_index = MAX_ROUNDS - 1;
         play_round(game, (), (), (), ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.winner) {
+                Some(__pyv_16) => __XlatePyVal::Int((*(__pyv_16)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((-1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_final_round_tiebreak_by_tokens(&mut self) {
         let mut game = make_game();
         play_round(game, (), wrong_code(game.codes[1 as usize]), (), ());
         game.round_index = MAX_ROUNDS - 1;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.start_round())),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.winner) {
+                Some(__pyv_18) => __XlatePyVal::Int((*(__pyv_18)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_hint_history_accumulates_by_slot(&mut self) {
@@ -2135,7 +2356,9 @@ impl CipherGameTest {
             __XlatePyVal::Int(
                 (hist
                     .values()
-                    .into_iter()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .iter()
                     .map(|v| ((v).len() as i64))
                     .sum::<i64>()) as i128,
             ),
@@ -2143,8 +2366,21 @@ impl CipherGameTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::List(
+                (hist.keys().cloned().collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_20| __XlatePyVal::Int((*(__pyv_20)) as i128))
+                    .collect(),
+            )),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((4) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

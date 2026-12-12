@@ -107,6 +107,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -723,6 +731,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1985,7 +2052,7 @@ impl FakeChannel {
         __this.sent = vec![];
         __this.guild = __XlateNamespace::new(vec![(
             "get_member".to_string(),
-            serde_json::json!(|uid| __get(&members, uid)),
+            serde_json::to_value(&(|uid| __get(&members, uid))).unwrap(),
         )]);
         __this
     }
@@ -1993,7 +2060,24 @@ impl FakeChannel {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     // UNIMPLEMENTED: return type of `embeds` cannot be determined uniquely from its return statements (tests/test_jinrou_phase_summary.py:32:4)
-    // UNIMPLEMENTED: return type of `panel_texts` cannot be determined uniquely from its return statements (tests/test_jinrou_phase_summary.py:35:4)
+    pub fn panel_texts(&mut self) -> Vec<String> {
+        let mut texts: Vec<String> = Vec::new();
+        for (_c, kwargs) in self.sent {
+            let mut view = kwargs.get("view");
+            if view.is_some() {
+                texts.push(
+                    view.walk_children()
+                        .into_iter()
+                        .filter(|item| {
+                            todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        })
+                        .map(|item| item.content || !("").is_empty())
+                        .join("\n"),
+                );
+            }
+        }
+        texts
+    }
 }
 
 // UNIMPLEMENTED: function `make_game` has unannotated parameter(s): channel, players, roles (tests/test_jinrou_phase_summary.py:47:0)
@@ -2043,14 +2127,14 @@ impl PhaseSummaryViewTest {
             .map(|item| item.content || !("").is_empty())
             .join("\n");
         __xlate_assert_in(
-            __XlatePyVal::Str("追放結果".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("追放結果").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("1行目\n2行目".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("1行目\n2行目").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2175,9 +2259,19 @@ impl ExileSummaryTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut text = channel.panel_texts()[0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut text = __xlate_index(&channel.panel_texts(), 0 as i64);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("追放結果").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("P2 さんが追放されました。").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -2188,17 +2282,28 @@ impl ExileSummaryTest {
             member(2, "奴隷さん"),
             member(3, "相方さん"),
         ];
-        let mut channel = FakeChannel::new(serde_json::json!(players
-            .into_iter()
-            .map(|p| (p.id, p))
-            .collect::<std::collections::HashMap<_, _>>()));
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(
+                &(players
+                    .iter()
+                    .map(|p| ((*p.get_attr("id")).clone(), *p))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         let mut game = make_game(
             channel,
             players,
             HashMap::from([(1, "貴族"), (2, "奴隷"), (3, "一般通過あごむに")]),
         );
-        game.kizoku_slave = HashMap::from([(1, 2)]);
-        game.riacchu_pairs = vec![(2, 3)];
+        game.set_attr(
+            "kizoku_slave",
+            serde_json::to_value(&(HashMap::from([(1, 2)]))).unwrap(),
+        );
+        game.set_attr(
+            "riacchu_pairs",
+            serde_json::to_value(&(vec![(2, 3)])).unwrap(),
+        );
         let mut mixin = ResultsMixin.__new__(ResultsMixin);
         mixin._notify_reibai = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         mixin._check_mokumoku_reveal = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -2210,10 +2315,25 @@ impl ExileSummaryTest {
             self.__base.long_message,
             None,
         );
-        let mut description = channel.panel_texts()[0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut description = __xlate_index(&channel.panel_texts(), 0 as i64);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("肩代わりされました").to_string()),
+            __XlatePyVal::Str((description).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("奴隷さん さんが追放されました。").to_string()),
+            __XlatePyVal::Str((description).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("相方さん も道連れになりました").to_string()),
+            __XlatePyVal::Str((description).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2282,16 +2402,21 @@ impl VictorySummaryTest {
     }
     pub async fn test_village_victory_is_panel(&mut self) {
         let mut players = vec![member(1, "P1"), member(2, "P2")];
-        let mut channel = FakeChannel::new(serde_json::json!(players
-            .into_iter()
-            .map(|p| (p.id, p))
-            .collect::<std::collections::HashMap<_, _>>()));
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(
+                &(players
+                    .iter()
+                    .map(|p| ((*p.get_attr("id")).clone(), *p))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         let mut game = make_game(
             channel,
             players,
             HashMap::from([(1, "一般通過あごむに"), (2, "占い師")]),
         );
-        game.day_count = 2;
+        game.set_attr("day_count", serde_json::to_value(&(2)).unwrap());
         let mut mixin = GameLoopMixin.__new__(GameLoopMixin);
         mixin._check_koumorimuni_win = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         mixin._record_team_win = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -2304,9 +2429,19 @@ impl VictorySummaryTest {
             self.__base.long_message,
             None,
         );
-        let mut text = channel.panel_texts()[0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut text = __xlate_index(&channel.panel_texts(), 0 as i64);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("勝敗確定").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("村人陣営の勝利").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

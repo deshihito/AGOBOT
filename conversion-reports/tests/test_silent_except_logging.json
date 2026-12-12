@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 663,
- "full": 534,
- "partial": 55,
+ "full": 537,
+ "partial": 52,
  "unsupported": [
   {
    "src": "tests/test_silent_except_logging.py:9:0",
@@ -154,7 +154,7 @@
    "src": "tests/test_silent_except_logging.py:132:8",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.assertLogs` (skipped, failed, affected) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.assertLogs` (skipped, affected, failed) escape into enclosing scope"
   },
   {
    "src": "tests/test_silent_except_logging.py:136:8",
@@ -639,22 +639,10 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_silent_except_logging.py:263:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:264:15",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:264:43",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_silent_except_logging.py:272:18",
@@ -745,12 +733,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:382:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_silent_except_logging.py:382:34",

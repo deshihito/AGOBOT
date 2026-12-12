@@ -1623,6 +1623,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2880,6 +2939,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (tests/test_earthquake.py:26:0)
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| feed.JST)
+}
+
 pub fn _fmt(dt: __XlateDatetime) -> String {
     dt.strftime(&"%Y/%m/%d %H:%M:%S")
 }
@@ -3018,7 +3082,7 @@ impl ParseTest {
         );
     }
     pub fn test_parse_rejects_other_codes_and_garbage(&mut self) {
-        let mut now = __XlateDatetime::now(Some(JST));
+        let mut now = __XlateDatetime::now(Some(__data_JST()));
         let mut foreign = make_report(
             now,
             now,
@@ -3048,7 +3112,7 @@ impl ParseTest {
         );
     }
     pub fn test_missing_hypocenter_becomes_none(&mut self) {
-        let mut now = __XlateDatetime::now(Some(JST));
+        let mut now = __XlateDatetime::now(Some(__data_JST()));
         let mut report = make_report(
             now,
             now,
@@ -3073,24 +3137,26 @@ impl ParseTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::format_magnitude(event.magnitude)
+                (crate::core::support::earthquake::feed::format_magnitude(event.magnitude))
                     .to_string(),
             ),
-            __XlatePyVal::Str("―".to_string()),
+            __XlatePyVal::Str(("―").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::format_depth(event.depth_km).to_string(),
+                (crate::core::support::earthquake::feed::format_depth(event.depth_km)).to_string(),
             ),
-            __XlatePyVal::Str("―".to_string()),
+            __XlatePyVal::Str(("―").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::earthquake::feed::format_depth(0).to_string()),
-            __XlatePyVal::Str("ごく浅い".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::format_depth(0)).to_string(),
+            ),
+            __XlatePyVal::Str(("ごく浅い").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3136,36 +3202,44 @@ impl ScaleAndTsunamiTest {
     }
     pub fn test_scale_labels_and_colors(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::earthquake::feed::scale_label(45).to_string()),
-            __XlatePyVal::Str("5弱".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::scale_label(45)).to_string(),
+            ),
+            __XlatePyVal::Str(("5弱").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::earthquake::feed::scale_label(60).to_string()),
-            __XlatePyVal::Str("6強".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::scale_label(60)).to_string(),
+            ),
+            __XlatePyVal::Str(("6強").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::earthquake::feed::scale_label(70).to_string()),
-            __XlatePyVal::Str("7".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::scale_label(70)).to_string(),
+            ),
+            __XlatePyVal::Str(("7").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::earthquake::feed::scale_label(-1).to_string()),
-            __XlatePyVal::Str("不明".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::scale_label(-1)).to_string(),
+            ),
+            __XlatePyVal::Str(("不明").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_1 = crate::core::support::earthquake::feed::scale_color(70);
+                let __pyt_1 = (crate::core::support::earthquake::feed::scale_color(70));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_1.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_1.1) as i128),
-                    __XlatePyVal::Int((*&__pyt_1.2) as i128),
+                    __XlatePyVal::Int((*(&__pyt_1.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_1.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_1.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -3178,11 +3252,11 @@ impl ScaleAndTsunamiTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_3 = crate::core::support::earthquake::feed::scale_color(20);
+                let __pyt_3 = (crate::core::support::earthquake::feed::scale_color(20));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_3.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_3.1) as i128),
-                    __XlatePyVal::Int((*&__pyt_3.2) as i128),
+                    __XlatePyVal::Int((*(&__pyt_3.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_3.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_3.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -3195,11 +3269,11 @@ impl ScaleAndTsunamiTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_5 = crate::core::support::earthquake::feed::scale_color(45);
+                let __pyt_5 = (crate::core::support::earthquake::feed::scale_color(45));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_5.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_5.1) as i128),
-                    __XlatePyVal::Int((*&__pyt_5.2) as i128),
+                    __XlatePyVal::Int((*(&__pyt_5.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_5.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_5.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -3213,48 +3287,50 @@ impl ScaleAndTsunamiTest {
     }
     pub fn test_tsunami_texts(&mut self) {
         __xlate_assert_in(
-            __XlatePyVal::Str("心配はありません".to_string()),
+            __XlatePyVal::Str(("心配はありません").to_string()),
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::tsunami_text("None").to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text("None")).to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("津波注意報".to_string()),
+            __XlatePyVal::Str(("津波注意報").to_string()),
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::tsunami_text("Watch").to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text("Watch")).to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("津波警報".to_string()),
+            __XlatePyVal::Str(("津波警報").to_string()),
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::tsunami_text("Warning").to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text("Warning")).to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::tsunami_text("Unknown").to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text("Unknown")).to_string(),
             ),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::earthquake::feed::tsunami_text(None).to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text(None)).to_string(),
             ),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::earthquake::feed::tsunami_text("").to_string()),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::tsunami_text("")).to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
@@ -3320,22 +3396,25 @@ impl PlanPostsTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.now = __XlateDatetime::now(Some(JST)).replace();
-        self.occurred = Some(serde_json::json!(
-            ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0)))
-        ));
+        self.now = __XlateDatetime::now(Some(__data_JST())).replace();
+        self.occurred = Some(
+            serde_json::to_value(
+                &((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
+            )
+            .unwrap(),
+        );
     }
     // UNIMPLEMENTED: return type of `_events` cannot be determined uniquely from its return statements (tests/test_earthquake.py:149:4)
     pub fn test_prompt_alone_does_not_post_then_destination_posts_once(&mut self) {
         let (mut posts, mut state) = feed.plan_posts(
-            self._events(vec![serde_json::json!("ScalePrompt")]),
-            serde_json::json!({}),
+            self._events(vec![serde_json::to_value(&("ScalePrompt")).unwrap()]),
+            serde_json::Value::Object(vec![].into_iter().collect()),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let (mut posts, mut state) = feed.plan_posts(
-            self._events(vec![serde_json::json!("ScaleAndDestination")]),
+            self._events(vec![serde_json::to_value(&("ScaleAndDestination")).unwrap()]),
             state,
         );
         __xlate_assert_eq(
@@ -3347,15 +3426,20 @@ impl PlanPostsTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let (mut posts, mut state) =
-            feed.plan_posts(self._events(vec![serde_json::json!("DetailScale")]), state);
+        let (mut posts, mut state) = feed.plan_posts(
+            self._events(vec![serde_json::to_value(&("DetailScale")).unwrap()]),
+            state,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_baseline_never_posts(&mut self) {
-        let mut events = self._events(vec![serde_json::json!("DetailScale")]);
-        let (mut posts, mut state) = feed.plan_posts(events, serde_json::json!({}));
+        let mut events = self._events(vec![serde_json::to_value(&("DetailScale")).unwrap()]);
+        let (mut posts, mut state) = feed.plan_posts(
+            events,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3380,7 +3464,10 @@ impl PlanPostsTest {
             (),
             551,
         )]);
-        let (mut posts, mut _state) = feed.plan_posts(events, serde_json::json!({}));
+        let (mut posts, mut _state) = feed.plan_posts(
+            events,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3398,7 +3485,10 @@ impl PlanPostsTest {
             (),
             551,
         )]);
-        let (mut posts, mut _state) = feed.plan_posts(events, serde_json::json!({}));
+        let (mut posts, mut _state) = feed.plan_posts(
+            events,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3407,7 +3497,50 @@ impl PlanPostsTest {
         let mut old =
             ((self.now) - (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0))).isoformat();
         let mut fresh = self.now.isoformat();
-        let mut state = serde_json::json!({ "a": serde_json::json!({ "level": 3, "posted": true, "issue_time": old }), "b": serde_json::json!({ "level": 3, "posted": true, "issue_time": fresh }) });
+        let mut state = serde_json::Value::Object(
+            vec![
+                (
+                    ("a").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("level").to_string(), serde_json::to_value(&(3)).unwrap()),
+                            (
+                                ("posted").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                            (
+                                ("issue_time").to_string(),
+                                serde_json::to_value(&(old)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("b").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("level").to_string(), serde_json::to_value(&(3)).unwrap()),
+                            (
+                                ("posted").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                            (
+                                ("issue_time").to_string(),
+                                serde_json::to_value(&(fresh)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut pruned = feed.prune_state(state);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3455,7 +3588,7 @@ impl GroupPointsTest {
         __errs
     }
     pub fn test_station_points_grouped_top_by_addr_lower_by_pref(&mut self) {
-        let mut now = __XlateDatetime::now(Some(JST));
+        let mut now = __XlateDatetime::now(Some(__data_JST()));
         let mut event = feed.parse_report(make_report(
             now,
             now,
@@ -3468,16 +3601,43 @@ impl GroupPointsTest {
             (),
             551,
         ));
-        let mut groups = feed.group_points(event.points);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut groups = crate::core::support::earthquake::feed::group_points(event.points, 10);
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((__xlate_index(&groups, 0 as i64)).0) as i128),
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("長崎市元町").to_string()),
+            __XlatePyVal::List(
+                ((__xlate_index(&groups, 0 as i64)).1)
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((__xlate_index(&groups, 1 as i64)).0) as i128),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::List(
+                ((__xlate_index(&groups, 1 as i64)).1)
+                    .iter()
+                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                    .collect(),
+            )),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str(("長崎県").to_string()),
+                __XlatePyVal::Str(("熊本県").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_area_points_use_area_names(&mut self) {
@@ -3495,12 +3655,28 @@ impl GroupPointsTest {
                 true,
             ),
         ];
-        let mut groups = feed.group_points(points);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut groups = crate::core::support::earthquake::feed::group_points(points, 10);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((__xlate_index(&groups, 0 as i64)).1)
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("長崎県北部").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((__xlate_index(&groups, 1 as i64)).1)
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("天草・芦北").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3570,20 +3746,42 @@ impl SettingsStoreTest {
         );
     }
     pub fn test_posted_events_roundtrip(&mut self) {
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
         let mut path = std::path::PathBuf::from(tmp).join("eq.json");
-        let mut store = eq_store.PostedEvents(path);
+        let mut store = crate::core::support::earthquake::store::PostedEvents::new(path);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut state = serde_json::json!({ "2026/11/10 06:16:00": serde_json::json!({ "level": 3, "posted": true, "issue_time": "2026-11-10T06:19:32+09:00" }) });
+        let mut state = serde_json::Value::Object(
+            vec![(
+                ("2026/11/10 06:16:00").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (("level").to_string(), serde_json::to_value(&(3)).unwrap()),
+                        (
+                            ("posted").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("issue_time").to_string(),
+                            serde_json::to_value(&("2026-11-10T06:19:32+09:00")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         store.save(state);
-        let mut reloaded = eq_store.PostedEvents(path);
+        let mut reloaded = crate::core::support::earthquake::store::PostedEvents::new(path);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_6.exit();
+        __td_14.exit();
     }
 }
 
@@ -3636,55 +3834,60 @@ impl RenderTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        let mut now = __XlateDatetime::now(Some(JST));
-        self.event = Some(serde_json::json!(feed.parse_report(make_report(
-            ((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
-            now,
-            "DetailScale".to_string(),
-            "橘湾",
-            3.3,
-            10,
-            20,
-            "Watch",
-            (),
-            551
-        ))));
+        let mut now = __XlateDatetime::now(Some(__data_JST()));
+        self.event = Some(
+            serde_json::to_value(
+                &(feed.parse_report(make_report(
+                    ((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
+                    now,
+                    "DetailScale".to_string(),
+                    "橘湾",
+                    3.3,
+                    10,
+                    20,
+                    "Watch",
+                    (),
+                    551,
+                ))),
+            )
+            .unwrap(),
+        );
     }
     pub fn test_post_lines(&mut self) {
         let mut text = crate::core::support::earthquake::render::post_lines(self.event).join("\n");
         __xlate_assert_in(
-            __XlatePyVal::Str("地震情報".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("地震情報").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("最大震度 **2**".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("最大震度 **2**").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("震源: 橘湾".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("震源: 橘湾").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("M3.3".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("M3.3").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("深さ: 10km".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("深さ: 10km").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("津波注意報".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("津波注意報").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3692,14 +3895,14 @@ impl RenderTest {
     pub fn test_areas_text(&mut self) {
         let mut text = crate::core::support::earthquake::render::areas_text(self.event);
         __xlate_assert_in(
-            __XlatePyVal::Str("震度2".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("震度2").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("長崎市元町".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("長崎市元町").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3707,7 +3910,7 @@ impl RenderTest {
     pub fn test_badge_png(&mut self) {
         let mut png = crate::core::support::earthquake::badge::render_badge_png(45);
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3876,39 +4079,71 @@ impl CogPollTest {
         channel.send = _send;
         channel.permissions_for = |me| {
             __XlateNamespace::new(vec![
-                ("view_channel".to_string(), serde_json::json!(true)),
-                ("send_messages".to_string(), serde_json::json!(true)),
-                ("attach_files".to_string(), serde_json::json!(true)),
+                (
+                    "view_channel".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "send_messages".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "attach_files".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ])
         };
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(42)),
+            ("id".to_string(), serde_json::to_value(&(42)).unwrap()),
             (
                 "me".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![])),
+                serde_json::to_value(&(__XlateNamespace::new(vec![]))).unwrap(),
             ),
             (
                 "get_channel".to_string(),
-                serde_json::json!(|cid| if cid == 999 { channel } else { () }),
+                serde_json::to_value(&(|cid| if cid == 999 { channel } else { () })).unwrap(),
             ),
         ]);
-        let mut bot =
-            __XlateNamespace::new(vec![("guilds".to_string(), serde_json::json!(vec![guild]))]);
-        self.cog = Some(serde_json::json!(EarthquakeCog(bot)));
+        let mut bot = __XlateNamespace::new(vec![(
+            "guilds".to_string(),
+            serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap(),
+        )]);
+        self.cog = Some(serde_json::to_value(&(EarthquakeCog(bot))).unwrap());
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.cog.posted =
-            eq_store.PostedEvents(std::path::PathBuf::from(self.tmp.name()).join("eq.json"));
+        self.cog.posted = crate::core::support::earthquake::store::PostedEvents::new(
+            std::path::PathBuf::from(self.tmp.name()).join("eq.json"),
+        );
         (self.fake_settings.update(
             42,
             crate::core::support::earthquake::store::EARTHQUAKE_SECTION,
-            serde_json::json!({ "enabled": true, "channel_id": 999, "min_scale": 30 }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(999)).unwrap(),
+                    ),
+                    (
+                        ("min_scale").to_string(),
+                        serde_json::to_value(&(30)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
-        self.now = __XlateDatetime::now(Some(JST)).replace();
-        self.occurred = Some(serde_json::json!(
-            ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0)))
-        ));
+        self.now = __XlateDatetime::now(Some(__data_JST())).replace();
+        self.occurred = Some(
+            serde_json::to_value(
+                &((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
+            )
+            .unwrap(),
+        );
     }
     pub async fn asyncTearDown(&mut self) {
         if self.cog._http.is_some() {
@@ -3926,9 +4161,9 @@ impl CogPollTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.sent
+                (self.sent)
                     .iter()
-                    .map(|__pyv_8| __xlate_py_from_json(__pyv_8))
+                    .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3967,7 +4202,7 @@ impl CogPollTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (__len(
-                    &__xlate_index(&self.sent, 0 as i64)
+                    &(__xlate_index(&self.sent, 0 as i64))
                         .get("files")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "files")))
                         .clone(),
@@ -4011,9 +4246,9 @@ impl CogPollTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.sent
+                (self.sent)
                     .iter()
-                    .map(|__pyv_10| __xlate_py_from_json(__pyv_10))
+                    .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -4041,7 +4276,6 @@ pub fn main() {
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        let mut JST = feed.JST;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

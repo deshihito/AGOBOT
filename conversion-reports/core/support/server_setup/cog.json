@@ -2,9 +2,9 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 46,
- "partial": 4,
+ "total": 186,
+ "full": 160,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/server_setup/cog.py:16:0",
@@ -61,22 +61,10 @@
    "reason": "function `pick_welcome_channel_v2` has unannotated parameter(s): guild"
   },
   {
-   "src": "core/support/server_setup/cog.py:125:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function welcome_stats: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/support/server_setup/cog.py:145:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _welcome_texts: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:186:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_app_emoji` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_setup/cog.py:193:0",
@@ -109,28 +97,10 @@
    "reason": "function `check_permissions` has unannotated parameter(s): guild, channel, auth, global_channel_ids"
   },
   {
-   "src": "core/support/server_setup/cog.py:366:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_permission_report` has unannotated parameter(s): results"
-  },
-  {
    "src": "core/support/server_setup/cog.py:383:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `check_onboarding_permissions` has unannotated parameter(s): guild, channel"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:412:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `has_missing_permissions` has unannotated parameter(s): results"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:416:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_onboarding_report` has unannotated parameter(s): results"
   },
   {
    "src": "core/support/server_setup/cog.py:421:0",
@@ -169,6 +139,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `WELCOME_RESEND_GUARD` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:135:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:141:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:186:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_app_emoji` inferred as `Option<__XlatePartialEmoji>`"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:368:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

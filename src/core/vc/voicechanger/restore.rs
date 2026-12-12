@@ -164,7 +164,8 @@ pub struct RestoreMixin {}
 impl RestoreMixin {
     // UNIMPLEMENTED: function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, sink (core/vc/voicechanger/restore.py:26:4)
     pub async fn restore_after_restart(&self) {
-        let mut entries = vc_feature_restore.feature_entries("changer");
+        let mut entries =
+            crate::core::vc::vc_feature_restore::feature_entries("changer".to_string());
         for (guild_id, snapshot) in entries.iter() {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/voicechanger/restore.py:48:12)
             if !(restored) {

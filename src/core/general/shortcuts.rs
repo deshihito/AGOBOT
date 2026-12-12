@@ -2336,8 +2336,16 @@ impl ShortcutManagerView {
                 format!(
                     "`{}` → {}/{}",
                     x["trigger"],
-                    x.get("action", serde_json::json!({})).get("root"),
-                    x.get("action", serde_json::json!({})).get("value")
+                    x.get(
+                        "action",
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    )
+                    .get("root"),
+                    x.get(
+                        "action",
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    )
+                    .get("value")
                 )
             })
             .collect::<Vec<_>>();

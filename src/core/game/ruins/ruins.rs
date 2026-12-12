@@ -755,26 +755,29 @@ impl RuinsGame {
             __xlate_raise("ValueError", format!("{}", "3人以上必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(serde_json::json!(
-            ({
-                let __v = (rng).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    __XlateRandom::new_unseeded()
-                }
-            })
-        ));
+        __this.rng = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rng).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        __XlateRandom::new_unseeded()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         __this.banked = players
             .iter()
             .map(|uid| (*uid, 0))
             .collect::<std::collections::HashMap<_, _>>();
         __this.removed_hazards = std::collections::HashSet::new();
         __this.round_index = -1;
-        __this.deck = Some(serde_json::json!(vec![]));
+        __this.deck = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.in_ruin = std::collections::HashSet::new();
         __this.carrying = HashMap::new();
-        __this.path_gems = Some(serde_json::json!(0));
+        __this.path_gems = Some(serde_json::to_value(&(0)).unwrap());
         __this.path_artifacts = vec![];
         __this.seen_hazards = HashMap::new();
         __this.path = vec![];
@@ -792,7 +795,7 @@ impl RuinsGame {
             self.phase = "done".to_string();
             return;
         }
-        self.deck = Some(serde_json::json!(build_deck(self.round_index, self.rng)));
+        self.deck = Some(serde_json::to_value(&(build_deck(self.round_index, self.rng))).unwrap());
         for hazard in self.removed_hazards.iter().cloned() {
             for (i, card) in self
                 .deck
@@ -816,7 +819,7 @@ impl RuinsGame {
             .iter()
             .map(|uid| (*uid, 0))
             .collect::<std::collections::HashMap<_, _>>();
-        self.path_gems = Some(serde_json::json!(0));
+        self.path_gems = Some(serde_json::to_value(&(0)).unwrap());
         self.path_artifacts = vec![];
         self.seen_hazards = HashMap::new();
         self.path = vec![];

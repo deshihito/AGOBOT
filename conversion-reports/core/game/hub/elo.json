@@ -2,9 +2,9 @@
  "source": "core/game/hub/elo.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 54,
- "partial": 14,
+ "total": 190,
+ "full": 156,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/hub/elo.py:48:0",
@@ -19,16 +19,40 @@
    "reason": "function draw_changes: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/hub/elo.py:61:0",
+   "src": "core/game/hub/elo.py:75:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_entry` has unannotated parameter(s): raw"
+   "reason": "function `__init__` has unannotated parameter(s): path"
   },
   {
-   "src": "core/game/hub/elo.py:72:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/hub/elo.py:101:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_key` has unannotated parameter(s): guild_id, user_id"
+  },
+  {
+   "src": "core/game/hub/elo.py:104:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get` has unannotated parameter(s): guild_id, user_id"
+  },
+  {
+   "src": "core/game/hub/elo.py:109:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_match` has unannotated parameter(s): guild_id, winner_id, loser_id"
+  },
+  {
+   "src": "core/game/hub/elo.py:126:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_draw` has unannotated parameter(s): guild_id, user_a, user_b"
+  },
+  {
+   "src": "core/game/hub/elo.py:141:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `top` has unannotated parameter(s): guild_id"
   },
   {
    "src": "core/game/hub/elo.py:163:0",
@@ -46,13 +70,13 @@
    "src": "core/game/hub/elo.py:179:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `format_draw_line` has unannotated parameter(s): player_a, player_b, result"
+   "reason": "function `format_draw_line` has unannotated parameter(s): player_a, player_b"
   },
   {
    "src": "core/game/hub/elo.py:187:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `format_match_line` has unannotated parameter(s): winner, loser, result"
+   "reason": "function `format_match_line` has unannotated parameter(s): winner, loser"
   },
   {
    "src": "core/game/hub/elo.py:37:14",
@@ -109,6 +133,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/hub/elo.py:84:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/game/hub/elo.py:153:0",

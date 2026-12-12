@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 216,
- "full": 149,
- "partial": 20,
+ "full": 161,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_extras.py:17:0",
@@ -55,64 +55,10 @@
    "reason": "method `reset_store` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_extras.py:77:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:78:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:79:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:80:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:81:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_extras.py:82:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:83:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:87:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:88:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_gvc_room_extras.py:89:8",
@@ -122,30 +68,6 @@
   },
   {
    "src": "tests/test_gvc_room_extras.py:90:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:91:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:92:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:93:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:94:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"

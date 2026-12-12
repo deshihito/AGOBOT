@@ -725,6 +725,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2012,8 +2071,8 @@ impl ResampleTests {
     }
     pub fn test_empty(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Bytes(resample_48k_to_16k(Vec::<u8>::new()).clone()),
-            __XlatePyVal::Bytes(Vec::<u8>::new().clone()),
+            __XlatePyVal::Bytes((resample_48k_to_16k(Vec::<u8>::new())).clone()),
+            __XlatePyVal::Bytes((Vec::<u8>::new()).clone()),
             self.__base.long_message,
             None,
         );
@@ -2088,38 +2147,38 @@ impl CleanTextTests {
     }
     pub fn test_removes_spaces_and_punctuation(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(clean_text(" あ い、う。え!お? ".to_string()).to_string()),
-            __XlatePyVal::Str("あいうえお".to_string()),
+            __XlatePyVal::Str((clean_text(" あ い、う。え!お? ".to_string())).to_string()),
+            __XlatePyVal::Str(("あいうえお").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_keeps_alnum_and_cjk(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(clean_text("abc 123 歌詞テスト".to_string()).to_string()),
-            __XlatePyVal::Str("abc123歌詞テスト".to_string()),
+            __XlatePyVal::Str((clean_text("abc 123 歌詞テスト".to_string())).to_string()),
+            __XlatePyVal::Str(("abc123歌詞テスト").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_removes_emoji_and_symbols(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(clean_text("🎤カラオケ♪最高".to_string()).to_string()),
-            __XlatePyVal::Str("カラオケ最高".to_string()),
+            __XlatePyVal::Str((clean_text("🎤カラオケ♪最高".to_string())).to_string()),
+            __XlatePyVal::Str(("カラオケ最高").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_empty(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(clean_text("".to_string()).to_string()),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str((clean_text("".to_string())).to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(clean_text("！？…".to_string()).to_string()),
-            __XlatePyVal::Str("".to_string()),
+            __XlatePyVal::Str((clean_text("！？…".to_string())).to_string()),
+            __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2143,12 +2202,18 @@ impl _FakeResponder {
             channel: __XlateNamespace::new(),
             sent: Vec::new(),
         };
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        )]);
         __this.user = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(9)),
-            ("voice".to_string(), serde_json::json!(())),
+            ("id".to_string(), serde_json::to_value(&(9)).unwrap()),
+            ("voice".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
-        __this.channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(3))]);
+        __this.channel = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(3)).unwrap(),
+        )]);
         __this.sent = vec![];
         __this
     }
@@ -2265,12 +2330,12 @@ impl KaraokeImplDispatchTests {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_from_json(
-                &__xlate_index(&r.sent, 0 as i64)
-                    .get(1 as usize)
+                &((__xlate_index(&r.sent, 0 as i64))
+                    .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
@@ -2429,28 +2494,188 @@ impl ScoreTests {
         todo!("UNIMPLEMENTED: method `_score` has unannotated parameter `target_lyrics`")
     }
     pub async fn test_perfect_score(&mut self) {
-        let mut text = (self._score("あいうえお", serde_json::json!({ 11: serde_json::json!({ "display_name": "歌手", "history": vec!["あい".to_string(), "うえお".to_string()] }) }))).await;
+        let mut text = (self._score(
+            "あいうえお",
+            serde_json::Value::Object(
+                vec![(
+                    (11).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("display_name").to_string(),
+                                serde_json::to_value(&("歌手")).unwrap(),
+                            ),
+                            (
+                                ("history").to_string(),
+                                serde_json::to_value(
+                                    &(vec![
+                                        serde_json::to_value(&("あい")).unwrap(),
+                                        serde_json::to_value(&("うえお")).unwrap(),
+                                    ]),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_partial_score_uses_cleaned_text(&mut self) {
-        let mut text = (self._score("あい うえお!", serde_json::json!({ 11: serde_json::json!({ "display_name": "歌手", "history": vec!["あいうえお".to_string()] }) }))).await;
+        let mut text = (self._score(
+            "あい うえお!",
+            serde_json::Value::Object(
+                vec![(
+                    (11).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("display_name").to_string(),
+                                serde_json::to_value(&("歌手")).unwrap(),
+                            ),
+                            (
+                                ("history").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::to_value(&("あいうえお")).unwrap()]),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_low_score_comment(&mut self) {
-        let mut text = (self._score("あいうえおかきくけこ", serde_json::json!({ 11: serde_json::json!({ "display_name": "歌手", "history": vec!["さしすせそ".to_string()] }) }))).await;
+        let mut text = (self._score(
+            "あいうえおかきくけこ",
+            serde_json::Value::Object(
+                vec![(
+                    (11).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("display_name").to_string(),
+                                serde_json::to_value(&("歌手")).unwrap(),
+                            ),
+                            (
+                                ("history").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::to_value(&("さしすせそ")).unwrap()]),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_no_singing_yet(&mut self) {
-        let mut text = (self._score("あいうえお", serde_json::json!({ 11: serde_json::json!({ "display_name": "歌手", "history": vec![] }) }))).await;
+        let mut text = (self._score(
+            "あいうえお",
+            serde_json::Value::Object(
+                vec![(
+                    (11).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("display_name").to_string(),
+                                serde_json::to_value(&("歌手")).unwrap(),
+                            ),
+                            (
+                                ("history").to_string(),
+                                serde_json::to_value(&(vec![])).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_users_without_history_are_skipped(&mut self) {
-        let mut text = (self._score("あいうえお", serde_json::json!({ 11: serde_json::json!({ "display_name": "無言", "history": vec![] }), 12: serde_json::json!({ "display_name": "歌手", "history": vec!["あいうえお".to_string()] }) }))).await;
+        let mut text = (self._score(
+            "あいうえお",
+            serde_json::Value::Object(
+                vec![
+                    (
+                        (11).to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("display_name").to_string(),
+                                    serde_json::to_value(&("無言")).unwrap(),
+                                ),
+                                (
+                                    ("history").to_string(),
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        (12).to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("display_name").to_string(),
+                                    serde_json::to_value(&("歌手")).unwrap(),
+                                ),
+                                (
+                                    ("history").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![serde_json::to_value(&("あいうえお")).unwrap()]),
+                                    )
+                                    .unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 300,
- "full": 262,
+ "full": 263,
  "partial": 13,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `msg` has unannotated parameter(s): author, channel, content"
-  },
-  {
-   "src": "tests/test_ngword_options.py:35:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ngword_options.py:42:8",

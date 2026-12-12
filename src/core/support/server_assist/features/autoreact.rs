@@ -4,6 +4,23 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -98,6 +115,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2040,11 +2149,15 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/autoreact.py:10:0)
 
+pub use crate::core::support::server_assist::as_int;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::has_manage_permission as _can_manage;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, update_settings, has_manage_permission (core/support/server_assist/features/autoreact.py:12:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/autoreact.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/autoreact.py:14:0)
 
@@ -2082,9 +2195,85 @@ pub fn reset_state() {
     __data__seen().clear();
 }
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autoreact.py:41:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut emojis = __get(&raw, "emojis");
+    let mut cleaned = vec![];
+    if (emojis.is_array()) {
+        for emoji in {
+            let __v = (emojis);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if (emoji.is_string()) && emoji.strip() && !cleaned.contains(&emoji) {
+                cleaned.push(emoji.strip());
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(as_int(__get(&raw, "channel_id")))).unwrap(),
+            ),
+            (
+                ("emojis").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(&cleaned, None, Some(MAX_EMOJIS as i64), None)),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `parse_emojis` has unannotated parameter(s): value (core/support/server_assist/features/autoreact.py:56:0)
+pub fn parse_emojis(value: &Value) -> Vec<String> {
+    let mut result: Vec<String> = vec![];
+    for token in __data__SPLIT().split(&format!("{}", {
+        let __v = (value).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })) {
+        token = token.trim().to_string();
+        if {
+            let __v = (token).clone();
+            if !__v.is_empty() {
+                !result.contains(&token)
+            } else {
+                __v
+            }
+        } {
+            result.push(__xlate_slice_str(&token, None, Some(100 as i64), None));
+        }
+    }
+    __xlate_slice_vec(&result, None, Some(MAX_EMOJIS as i64), None)
+}
 
 pub fn _remember(message_id: i64) -> bool {
     if __data__seen().contains(&message_id) {
@@ -2103,11 +2292,165 @@ pub async fn drain() {
     }
 }
 
-// UNIMPLEMENTED: function `shutdown` has unannotated parameter(s): cog (core/support/server_assist/features/autoreact.py:80:0)
+pub async fn shutdown(cog: &Value) {
+    let mut tasks = __data__tasks().iter().cloned().collect::<Vec<_>>();
+    for task in tasks {
+        task.cancel();
+    }
+    if !(tasks).is_empty() {
+        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+}
 
-// UNIMPLEMENTED: function `_add_reactions` has unannotated parameter(s): message (core/support/server_assist/features/autoreact.py:89:0)
+pub async fn _add_reactions(message: &Value, emojis: Vec<String>) {
+    for emoji in emojis {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/autoreact.py:91:8)
+    }
+}
 
-// UNIMPLEMENTED: function `on_message` has unannotated parameter(s): cog, message (core/support/server_assist/features/autoreact.py:100:0)
+pub async fn on_message(cog: &Value, message: &Value) {
+    let mut guild = message
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none() {
+        return;
+    }
+    let mut current = settings({
+        let _ = &guild;
+        0
+    });
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) || (current)
+        .get("channel_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+        .clone()
+        .is_none()
+        || !(__truthy(
+            &(current)
+                .get("emojis")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emojis")))
+                .clone(),
+        ))
+    {
+        return;
+    }
+    let mut author = message
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if author.is_none() || {
+        let _ = &author;
+        false
+    } {
+        return;
+    }
+    let mut channel = message
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if channel.is_none() || {
+        let _ = &channel;
+        ()
+    } != (current)
+        .get("channel_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+        .clone()
+    {
+        return;
+    }
+    let mut me = {
+        let _ = &guild;
+        ()
+    };
+    if me.is_some() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut permissions = channel.permissions_for(me);
+                    if !(getattr(permissions, "read_message_history", false)) {
+                        return Some(());
+                    }
+                    if !(getattr(permissions, "add_reactions", false)) {
+                        return Some(());
+                    }
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> { None },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
+    let mut add_reaction = message
+        .get("add_reaction")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if !(callable(add_reaction)) {
+        return;
+    }
+    let mut message_id = message
+        .get("id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message_id.is_some() && !(_remember(message_id)) {
+        return;
+    }
+    if ((__data__tasks()).len() as i64) >= MAX_TASKS {
+        __data_logger().debug(&format!(
+            "自動リアクションの待ちタスクが上限に達しました: guild={}",
+            {
+                let _ = &guild;
+                ()
+            }
+        ));
+        return;
+    }
+    let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
+    {
+        __data__tasks().insert(task);
+    };
+    task.add_done_callback(__data__tasks().discard);
+}
 
 #[derive(Clone)]
 pub struct AutoReactEmojiModal {
@@ -2118,8 +2461,8 @@ pub struct AutoReactEmojiModal {
 impl AutoReactEmojiModal {
     pub fn new(guild_id: i64) -> Self {
         let __base: __XlateModal = {
-            let __ui_0 = Some("自動リアクション".to_string());
-            __XlateModal::new(__ui_0, None, None)
+            let __ui_4 = Some("自動リアクション".to_string());
+            __XlateModal::new(__ui_4, None, None)
         };
         let mut __this = Self {
             __base,
@@ -2129,21 +2472,21 @@ impl AutoReactEmojiModal {
             ),
         };
         __this.__base = {
-            let __ui_1 = Some("自動リアクション".to_string());
-            __XlateModal::new(__ui_1, None, None)
+            let __ui_5 = Some("自動リアクション".to_string());
+            __XlateModal::new(__ui_5, None, None)
         };
         __this.guild_id = guild_id;
         __this.emoji_input = {
-            let __ui_2 = Some("絵文字（カンマか改行で区切る）".to_string());
-            let __ui_3 = 2i64;
-            let __ui_4 = Some(1000);
-            let __ui_5 = true;
-            let __ui_6 = Some("👍, 🎉, <:custom:123456789>".to_string());
+            let __ui_6 = Some("絵文字（カンマか改行で区切る）".to_string());
+            let __ui_7 = 2i64;
+            let __ui_8 = Some(1000);
+            let __ui_9 = true;
+            let __ui_10 = Some("👍, 🎉, <:custom:123456789>".to_string());
             __XlateTextInput::new(
-                __ui_2, __ui_3, None, __ui_6, None, __ui_5, None, __ui_4, None, None,
+                __ui_6, __ui_7, None, __ui_10, None, __ui_9, None, __ui_8, None, None,
             )
         };
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        __this.clone().add_item(__this.emoji_input.into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -2210,10 +2553,12 @@ impl AutoReactEmojiButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_7 = Some("リアクションを設定".to_string());
-            let __ui_8 = 2i64;
-            let __ui_9 = Some(2);
-            __XlateButton::new(__ui_8, __ui_7, false, None, None, None, __ui_9, None, None)
+            let __ui_11 = Some("リアクションを設定".to_string());
+            let __ui_12 = 2i64;
+            let __ui_13 = Some(2);
+            __XlateButton::new(
+                __ui_12, __ui_11, false, None, None, None, __ui_13, None, None,
+            )
         };
         __this
     }
@@ -2285,7 +2630,9 @@ impl AutoReactEmojiButton {
 
 // UNIMPLEMENTED: class AutoReactSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/autoreact.py:180:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autoreact.py:208:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> AutoReactSettingsView {
+    AutoReactSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

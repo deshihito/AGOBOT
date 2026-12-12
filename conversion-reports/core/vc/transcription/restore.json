@@ -2,7 +2,7 @@
  "source": "core/vc/transcription/restore.py",
  "from": "python",
  "to": "rust",
- "total": 57,
+ "total": 56,
  "full": 29,
  "partial": 10,
  "unsupported": [
@@ -89,12 +89,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, target_channel"
-  },
-  {
-   "src": "core/vc/transcription/restore.py:57:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `feature_entries` has no rule"
   },
   {
    "src": "core/vc/transcription/restore.py:59:12",

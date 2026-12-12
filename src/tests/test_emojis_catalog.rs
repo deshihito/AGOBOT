@@ -794,6 +794,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2132,16 +2191,16 @@ impl EmojisCatalogTest {
         let mut joined = values.join("\n");
         for (name, emoji_id) in PORTAL.iter() {
             __xlate_assert_in(
-                __XlatePyVal::Str(format!("<:{}:{}>", name, emoji_id).to_string()),
-                __XlatePyVal::Str(joined.to_string()),
+                __XlatePyVal::Str((format!("<:{}:{}>", name, emoji_id)).to_string()),
+                __XlatePyVal::Str((joined).to_string()),
                 self.__base.long_message,
                 Some(format!("{}", name)),
             );
         }
         for (name, emoji_id) in PORTAL_ANIMATED.iter() {
             __xlate_assert_in(
-                __XlatePyVal::Str(format!("<a:{}:{}>", name, emoji_id).to_string()),
-                __XlatePyVal::Str(joined.to_string()),
+                __XlatePyVal::Str((format!("<a:{}:{}>", name, emoji_id)).to_string()),
+                __XlatePyVal::Str((joined).to_string()),
                 self.__base.long_message,
                 Some(format!("{}", name)),
             );
@@ -2149,50 +2208,50 @@ impl EmojisCatalogTest {
     }
     pub fn test_existing_constants_unchanged(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::SUCCESS.to_string()),
-            __XlatePyVal::Str("<:success:1490985168100659322>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::SUCCESS).to_string()),
+            __XlatePyVal::Str(("<:success:1490985168100659322>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::FAILED.to_string()),
-            __XlatePyVal::Str("<:failed:1490986584676368535>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::FAILED).to_string()),
+            __XlatePyVal::Str(("<:failed:1490986584676368535>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::COIN.to_string()),
-            __XlatePyVal::Str("<:AGO_COIN:1510157386361475082>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::COIN).to_string()),
+            __XlatePyVal::Str(("<:AGO_COIN:1510157386361475082>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::TICKET.to_string()),
-            __XlatePyVal::Str("<:PREMIUM_AGO_TICKET:1559334882809872474>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::TICKET).to_string()),
+            __XlatePyVal::Str(("<:PREMIUM_AGO_TICKET:1559334882809872474>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::LOADING.to_string()),
-            __XlatePyVal::Str("<a:POYOPOYO:1490724627805110392>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::LOADING).to_string()),
+            __XlatePyVal::Str(("<a:POYOPOYO:1490724627805110392>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::CROCK.to_string()),
-            __XlatePyVal::Str("<:crock:1561710960387956757>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::CROCK).to_string()),
+            __XlatePyVal::Str(("<:crock:1561710960387956757>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::BACK.to_string()),
-            __XlatePyVal::Str("<:Back:1561700549236097034>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::BACK).to_string()),
+            __XlatePyVal::Str(("<:Back:1561700549236097034>").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::support::emojis::MUSIC.to_string()),
-            __XlatePyVal::Str("<:music:1561710964238450809>".to_string()),
+            __XlatePyVal::Str((crate::core::support::emojis::MUSIC).to_string()),
+            __XlatePyVal::Str(("<:music:1561710964238450809>").to_string()),
             self.__base.long_message,
             None,
         );

@@ -23,6 +23,11 @@
 //! （general:slot / general:double / general:blackjack / general:dice）
 //! だけ。いずれも AI tools の代理実行対象外（AI_BLOCKED_IDS）。
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1577,7 +1582,12 @@ pub const _SLOT_RISK_LINE: &str = "⚠️ 6が5つ以上揃うと所持コイン
 pub fn _rules_embed(game: String, title: String) -> __XlateEmbed {
     __XlateEmbed::new(
         Some(format!("{}のルール", title)),
-        Some(format!("{}", GAMBLING_RULES[game])),
+        Some(__str_of(
+            &(GAMBLING_RULES)
+                .get(game.as_str())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game.as_str())))
+                .clone(),
+        )),
         None,
         Some(GAMBLING_COLOR),
         None,
@@ -1982,7 +1992,7 @@ pub fn _duel_embed(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut GAMBLING_RULES = serde_json::json!({ "slot": format!("7リールスロット。1回 **{} AGO** 固定で、回数（{}〜{}）分のベットを先払いして回します。\n同じ数字が揃うほど配当が伸び、7が3つ以上揃うと確変に入ります。連敗が続くと天井もあります。", __xlate_pyformat_i64(crate::core::game::gambling::gambling::SLOT_BET, ","), crate::core::game::gambling::gambling::SLOT_MIN_SPINS, crate::core::game::gambling::gambling::SLOT_MAX_SPINS), "double": "ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。", "blackjack": format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", crate::core::game::gambling::gambling::BLACKJACK_MIN_BET), "dice": format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DICE_MIN_MAX, crate::core::game::gambling::gambling::DICE_MAX_MAX, crate::core::game::gambling::gambling::DICE_MIN_BET), "bj_duel": format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DUEL_MIN_BET) });
+        let mut GAMBLING_RULES = serde_json::Value::Object(vec![(("slot").to_string(), serde_json::to_value(&(format!("7リールスロット。1回 **{} AGO** 固定で、回数（{}〜{}）分のベットを先払いして回します。\n同じ数字が揃うほど配当が伸び、7が3つ以上揃うと確変に入ります。連敗が続くと天井もあります。", __xlate_pyformat_i64(crate::core::game::gambling::gambling::SLOT_BET, ","), crate::core::game::gambling::gambling::SLOT_MIN_SPINS, crate::core::game::gambling::gambling::SLOT_MAX_SPINS))).unwrap()), (("double").to_string(), serde_json::to_value(&("ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。")).unwrap()), (("blackjack").to_string(), serde_json::to_value(&(format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", crate::core::game::gambling::gambling::BLACKJACK_MIN_BET))).unwrap()), (("dice").to_string(), serde_json::to_value(&(format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DICE_MIN_MAX, crate::core::game::gambling::gambling::DICE_MAX_MAX, crate::core::game::gambling::gambling::DICE_MIN_BET))).unwrap()), (("bj_duel").to_string(), serde_json::to_value(&(format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DUEL_MIN_BET))).unwrap())].into_iter().collect());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 27,
- "full": 19,
- "partial": 3,
+ "full": 18,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/api_retry.py:5:0",
@@ -43,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_retry.py:9:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TRANSIENT_CODES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/api_retry.py:9:18",

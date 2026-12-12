@@ -1,5 +1,55 @@
 //! Configurable AutoMod filters for invite links, links, mentions, caps, and spam.
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +144,114 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2038,11 +2196,13 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/automod.py:11:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/automod.py:13:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/automod.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/automod.py:15:0)
 
@@ -2086,19 +2246,622 @@ pub fn __data_LINK_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&format!("(?i){}", "(?:https?://|www\\.)\\S+")))
 }
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/automod.py:52:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (max_mentions) escape into enclosing scope (core/support/server_assist/features/automod.py:54:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (caps_percent) escape into enclosing scope (core/support/server_assist/features/automod.py:58:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (timeout_minutes) escape into enclosing scope (core/support/server_assist/features/automod.py:62:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (spam_count) escape into enclosing scope (core/support/server_assist/features/automod.py:66:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cross_count) escape into enclosing scope (core/support/server_assist/features/automod.py:70:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raid_users) escape into enclosing scope (core/support/server_assist/features/automod.py:74:4)
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("log_channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "log_channel_id").is_i64()
+                        || __get(&raw, "log_channel_id").is_u64())
+                    {
+                        __get(&raw, "log_channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("block_invites").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "block_invites",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("block_links").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "block_links",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("max_mentions").to_string(),
+                serde_json::to_value(&(std::cmp::max(0, std::cmp::min(25, max_mentions)))).unwrap(),
+            ),
+            (
+                ("caps_percent").to_string(),
+                serde_json::to_value(&(std::cmp::max(0, std::cmp::min(100, caps_percent))))
+                    .unwrap(),
+            ),
+            (
+                ("timeout_minutes").to_string(),
+                serde_json::to_value(&(std::cmp::max(0, std::cmp::min(1440, timeout_minutes))))
+                    .unwrap(),
+            ),
+            (
+                ("spam_count").to_string(),
+                serde_json::to_value(
+                    &(if SPAM_COUNT_CHOICES.contains(&spam_count) {
+                        spam_count
+                    } else {
+                        0
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("cross_count").to_string(),
+                serde_json::to_value(
+                    &(if CROSS_COUNT_CHOICES.contains(&cross_count) {
+                        cross_count
+                    } else {
+                        0
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("raid_users").to_string(),
+                serde_json::to_value(
+                    &(if RAID_USER_CHOICES.contains(&raid_users) {
+                        raid_users
+                    } else {
+                        0
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `detect_spam` has unannotated parameter(s): current (core/support/server_assist/features/automod.py:92:0)
+pub fn detect_spam(
+    content: String,
+    current: &Value,
+    guild_id: i64,
+    user_id: i64,
+    now: Option<f64>,
+) -> Option<String> {
+    let mut limit = ({
+        let __v = (__get(&current, "spam_count")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    if !(limit != 0) {
+        return None;
+    }
+    now = if now.is_none() {
+        __xlate_monotonic()
+    } else {
+        now
+    };
+    if __len(&_spam_events) > 5000 {
+        for key in _spam_events
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (k, events) = __comp_item.clone();
+                if !(events) || now - events[-1 as usize][0 as usize] > SPAM_DUP_WINDOW_SECONDS {
+                    Some(k)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>()
+        {
+            _spam_events.pop(key, ());
+        }
+    }
+    let mut events = _spam_events.setdefault((guild_id, user_id), deque());
+    while events && now - events[0 as usize][0 as usize] > SPAM_DUP_WINDOW_SECONDS {
+        events.popleft();
+    }
+    let mut normalized = {
+        let __v = (content).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .split()
+    .join(" ")
+    .to_lowercase();
+    events.push((now, normalized));
+    let mut recent = events
+        .into_iter()
+        .filter(|(stamp, _)| now - stamp <= SPAM_WINDOW_SECONDS)
+        .count() as i64;
+    if recent >= limit {
+        return Some(format!(
+            "連投スパム（{}秒間に{}件）",
+            (SPAM_WINDOW_SECONDS as i64),
+            recent
+        ));
+    }
+    if !(normalized).is_empty() {
+        let mut duplicates = events
+            .into_iter()
+            .filter(|(stamp, text)| text == normalized && now - stamp <= SPAM_DUP_WINDOW_SECONDS)
+            .count() as i64;
+        if duplicates >= SPAM_DUP_COUNT {
+            return Some(format!("重複メッセージ（同一内容{}回）", duplicates));
+        }
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `detect_cross_spam` has unannotated parameter(s): current (core/support/server_assist/features/automod.py:121:0)
+pub fn detect_cross_spam(
+    content: String,
+    current: &Value,
+    guild_id: i64,
+    user_id: i64,
+    channel_id: i64,
+    now: Option<f64>,
+) -> Option<String> {
+    let mut cross_limit = ({
+        let __v = (__get(&current, "cross_count")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut raid_limit = ({
+        let __v = (__get(&current, "raid_users")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    if !(cross_limit != 0) && !(raid_limit != 0) {
+        return None;
+    }
+    let mut normalized = {
+        let __v = (content).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .split()
+    .join(" ")
+    .to_lowercase();
+    if ((normalized).chars().count() as i64) < CROSS_MIN_TEXT_LENGTH {
+        return None;
+    }
+    now = if now.is_none() {
+        __xlate_monotonic()
+    } else {
+        now
+    };
+    if __len(&_cross_events) > 5000 {
+        for key in _cross_events
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (k, events) = __comp_item.clone();
+                if !(events) || now - events[-1 as usize][0 as usize] > CROSS_WINDOW_SECONDS {
+                    Some(k)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>()
+        {
+            _cross_events.pop(key, ());
+        }
+    }
+    let mut events = _cross_events.setdefault((guild_id, normalized), deque());
+    while events && now - events[0 as usize][0 as usize] > CROSS_WINDOW_SECONDS {
+        events.popleft();
+    }
+    events.push((now, user_id, channel_id));
+    if (cross_limit != 0) {
+        let mut mine = events
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (stamp, uid, ch) = __comp_item.clone();
+                if uid == user_id {
+                    Some((stamp, ch))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        let mut channels = mine
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (_, ch) = __comp_item.clone();
+                Some(ch)
+            })
+            .collect::<std::collections::HashSet<_>>();
+        if ((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2 {
+            _cross_events.pop((guild_id, normalized), ());
+            return Some(format!(
+                "横断連投（{}チャンネルに同一内容{}件）",
+                ((channels).len() as i64),
+                ((mine).len() as i64)
+            ));
+        }
+    }
+    if (raid_limit != 0) {
+        let mut users = events
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (_, uid, _) = __comp_item.clone();
+                Some(uid)
+            })
+            .collect::<std::collections::HashSet<_>>();
+        if ((users).len() as i64) >= raid_limit {
+            _cross_events.pop((guild_id, normalized), ());
+            return Some(format!(
+                "コピペ荒らし（同一内容を{}人が投稿）",
+                ((users).len() as i64)
+            ));
+        }
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `detect_violation` has unannotated parameter(s): current (core/support/server_assist/features/automod.py:163:0)
+pub fn detect_violation(content: String, mention_count: i64, current: &Value) -> Option<String> {
+    let mut text = {
+        let __v = (content).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    };
+    if {
+        let __v = (__get(&current, "block_invites")).clone();
+        if __truthy(&__v) {
+            __data_INVITE_RE().search(&text)
+        } else {
+            __v
+        }
+    } {
+        return Some("招待リンク".to_string());
+    }
+    if {
+        let __v = (__get(&current, "block_links")).clone();
+        if __truthy(&__v) {
+            __data_LINK_RE().search(&text)
+        } else {
+            __v
+        }
+    } {
+        return Some("外部リンク".to_string());
+    }
+    let mut max_mentions = ({
+        let __v = (__get(&current, "max_mentions")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    if {
+        let __v = (max_mentions).clone();
+        if (__v != 0) {
+            mention_count >= max_mentions
+        } else {
+            __v
+        }
+    } {
+        return Some(format!("メンションスパム（{}件）", mention_count));
+    }
+    let mut caps_percent = ({
+        let __v = (__get(&current, "caps_percent")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut letters = text
+        .into_iter()
+        .filter(|char| char.isalpha())
+        .map(|char| char)
+        .collect::<Vec<_>>();
+    if {
+        let __v = (caps_percent).clone();
+        if (__v != 0) {
+            ((letters).len() as i64) >= 10
+        } else {
+            __v
+        }
+    } {
+        let mut uppercase = letters.into_iter().filter(|char| char.isupper()).count() as i64;
+        if __truediv((uppercase * 100 as f64), (((letters).len() as i64) as f64))
+            >= (caps_percent as f64)
+        {
+            return Some(format!(
+                "大文字スパム（{}%）",
+                __floordiv(uppercase * 100, ((letters).len() as i64))
+            ));
+        }
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `_exempt` has unannotated parameter(s): message (core/support/server_assist/features/automod.py:181:0)
+pub fn _exempt(message: &Value) -> bool {
+    let mut guild = message
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut author = message
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none() || author.is_none() || {
+        let _ = &author;
+        false
+    } {
+        return true;
+    }
+    let mut permissions = {
+        let _ = &author;
+        ()
+    };
+    {
+        let _ = &permissions;
+        false
+    }
+    || {
+        let _ = &permissions;
+        false
+    }
+}
 
-// UNIMPLEMENTED: function `_log_embed` has unannotated parameter(s): message (core/support/server_assist/features/automod.py:193:0)
+pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("AutoMod".to_string()),
+        Some(format!("理由: **{}**", reason)),
+        None,
+        Some(16777215),
+        None,
+    );
+    embed.add_field(
+        "ユーザー".to_string(),
+        format!(
+            "{} / ID {}",
+            getattr(message.author, "mention", ""),
+            getattr(message.author, "id", "")
+        ),
+        false,
+    );
+    embed.add_field(
+        "チャンネル".to_string(),
+        format!("<#{}>", getattr(message.channel, "id", 0)),
+        false,
+    );
+    let mut content = {
+        let __v = (message
+            .get("content")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .trim()
+    .to_string();
+    embed.add_field(
+        "内容".to_string(),
+        format!("{}", {
+            let __v = (__xlate_slice_str(&content, None, Some(1000 as i64), None)).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "*本文なし*"
+            }
+        }),
+        false,
+    );
+    if (timeout_minutes != 0) {
+        embed.set_footer(
+            Some(format!("{}分のタイムアウトも適用", timeout_minutes)),
+            None,
+        );
+    }
+    embed
+}
 
-// UNIMPLEMENTED: function `on_message` has unannotated parameter(s): cog, message (core/support/server_assist/features/automod.py:212:0)
+pub async fn on_message(cog: &Value, message: &Value) {
+    let mut current = settings({
+        let _ = &message
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        0
+    });
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) || _exempt(message)
+    {
+        return;
+    }
+    let mut reason = detect_violation(
+        {
+            let __v = (message
+                .get("content")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap()))
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }
+        .to_string(),
+        (({
+            let __v = (message
+                .get("mentions")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                vec![]
+            }
+        })
+        .len() as i64),
+        &current,
+    );
+    if reason.is_none() {
+        reason = detect_cross_spam(
+            {
+                let __v = (message
+                    .get("content")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                .clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    ""
+                }
+            }
+            .to_string(),
+            &current,
+            getattr(message.guild, "id", 0),
+            getattr(message.author, "id", 0),
+            {
+                let _ = &message
+                    .get("channel")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap());
+                0
+            },
+            None,
+        );
+    }
+    if reason.is_none() {
+        reason = detect_spam(
+            {
+                let __v = (message
+                    .get("content")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                .clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    ""
+                }
+            }
+            .to_string(),
+            &current,
+            getattr(message.guild, "id", 0),
+            getattr(message.author, "id", 0),
+            None,
+        );
+    }
+    if reason.is_none() {
+        return;
+    }
+    let mut guild = message.guild;
+    let mut me = getattr(guild, "me", ());
+    let mut channel = message
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/automod.py:241:4)
+    let mut timeout_minutes = ({
+        let __v = (__get(&current, "timeout_minutes")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    if {
+        let __v = (timeout_minutes).clone();
+        if (__v != 0) {
+            hasattr(message.author, "timeout")
+        } else {
+            __v
+        }
+    } {
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/automod.py:250:8)
+    }
+    let mut log_channel = if __truthy(
+        &(current)
+            .get("log_channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channel_id")))
+            .clone(),
+    ) {
+        guild.get_channel(
+            (current)
+                .get("log_channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channel_id")))
+                .clone(),
+        )
+    } else {
+        ()
+    };
+    if log_channel.is_some() {
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/automod.py:260:8)
+    }
+}
 
 // UNIMPLEMENTED: class AutoModMentionSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/automod.py:266:0)
 
@@ -2612,7 +3375,9 @@ impl AutoModSpamButton {
 
 // UNIMPLEMENTED: class AutoModSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/automod.py:429:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/automod.py:482:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> AutoModSettingsView {
+    AutoModSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

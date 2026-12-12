@@ -1617,6 +1617,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3013,9 +3072,14 @@ impl RoomPersistenceTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
         rooms_mod.ROOMS.clear();
     }
     pub fn tearDown(&mut self) {
@@ -3023,19 +3087,71 @@ impl RoomPersistenceTest {
         self.tmp.cleanup();
     }
     pub fn test_round_trip_with_new_fields(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:66:8)
+        rooms_mod.ROOMS.insert("常設部屋", RoomConfig::new());
         crate::core::vc::globalvc::rooms::_persist_rooms();
         rooms_mod.ROOMS.clear();
         crate::core::vc::globalvc::rooms::_load_rooms();
-        let mut room = rooms_mod.ROOMS["常設部屋"];
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut room = rooms_mod
+            .ROOMS
+            .get("常設部屋")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設部屋")))
+            .clone();
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(("好きな食べ物").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_old_format_loads_with_defaults(&mut self) {
-        let mut room = rooms_mod._room_from_dict(serde_json::json!({ "name": "旧ルーム", "owner_id": 110, "owner_guild_id": 10, "max_servers": 0, "private": false, "password": "", "description": "", "created_at": 1700000000.0 }));
+        let mut room = rooms_mod._room_from_dict(serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("旧ルーム")).unwrap(),
+                ),
+                (
+                    ("owner_id").to_string(),
+                    serde_json::to_value(&(110)).unwrap(),
+                ),
+                (
+                    ("owner_guild_id").to_string(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ),
+                (
+                    ("max_servers").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (
+                    ("private").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("password").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("description").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("created_at").to_string(),
+                    serde_json::to_value(&(1700000000.0)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3098,13 +3214,18 @@ impl RotateRoomThemesTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
         rooms_mod.ROOMS.clear();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:94:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:97:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:100:8)
+        rooms_mod.ROOMS.insert("auto", RoomConfig::new());
+        rooms_mod.ROOMS.insert("fixed", RoomConfig::new());
+        rooms_mod.ROOMS.insert("plain", RoomConfig::new());
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
@@ -3118,27 +3239,78 @@ impl RotateRoomThemesTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("fixed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fixed")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("固定テーマ").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("plain")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "plain")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("通常テーマ").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_same_day_is_stable_next_day_rotates(&mut self) {
         rooms_mod.rotate_room_themes(__data_DAY1());
-        let mut first = rooms_mod.ROOMS["auto"].theme;
+        let mut first = rooms_mod
+            .ROOMS
+            .get("auto")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+            .clone()
+            .theme;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((first).to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut changed = rooms_mod.rotate_room_themes(__data_DAY2());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((first).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3151,12 +3323,28 @@ pub struct FakeBot {
 impl FakeBot {
     pub fn new(admin_ids: Value) -> Self {
         let mut __this = Self { _admin_ids: None };
-        __this._admin_ids = Some(serde_json::json!(admin_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()));
+        __this._admin_ids = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (admin_ids);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     pub async fn is_owner<__T0>(&mut self, __arg0: __T0) {
@@ -3181,9 +3369,12 @@ impl FakeResponder {
         };
         __this.user = __XlateNamespace::new(vec![
             ("id".to_string(), user_id),
-            ("voice".to_string(), serde_json::json!(())),
+            ("voice".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(10))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(10)).unwrap(),
+        )]);
         __this.channel = None;
         __this.sent = vec![];
         __this
@@ -3356,21 +3547,26 @@ impl AdminGateTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
         rooms_mod.ROOMS.clear();
         self.mixin = ManageMixin::new();
-        self.mixin.bot = FakeBot::new(serde_json::json!(std::collections::HashSet::from([
-            ADMIN_ID
-        ])));
+        self.mixin.bot = FakeBot::new(
+            serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap(),
+        );
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
         self.tmp.cleanup();
     }
     pub async fn test_normal_user_cannot_create_permanent_room(&mut self) {
-        let mut r = FakeResponder::new(serde_json::json!(111));
+        let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
         (self.mixin._room_create_impl(
             r,
             "常設".to_string(),
@@ -3391,7 +3587,7 @@ impl AdminGateTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_gvc_room_themes.py:175:8)
     }
     pub async fn test_admin_can_create_permanent_room_with_auto_theme(&mut self) {
-        let mut r = FakeResponder::new(serde_json::json!(ADMIN_ID));
+        let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self.mixin._room_create_impl(
             r,
             "常設".to_string(),
@@ -3402,15 +3598,27 @@ impl AdminGateTest {
             true,
         ))
         .await;
-        let mut room = rooms_mod.ROOMS["常設"];
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        let mut room = rooms_mod
+            .ROOMS
+            .get("常設")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+            .clone();
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_normal_user_can_create_normal_room_with_theme(&mut self) {
-        let mut r = FakeResponder::new(serde_json::json!(111));
+        let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
         (self.mixin._room_create_impl(
             r,
             "通常".to_string(),
@@ -3421,30 +3629,56 @@ impl AdminGateTest {
             false,
         ))
         .await;
-        let mut room = rooms_mod.ROOMS["通常"];
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut room = rooms_mod
+            .ROOMS
+            .get("通常")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
+            .clone();
+        __xlate_assert_false(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(("推しの話").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_admin_theme_change_modes(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:198:8)
-        let mut r = FakeResponder::new(serde_json::json!(ADMIN_ID));
+        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
+        let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
             ._room_theme_impl(r, "常設".to_string(), "映画の話".to_string()))
         .await;
-        let mut room = rooms_mod.ROOMS["常設"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut room = rooms_mod
+            .ROOMS
+            .get("常設")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((room.theme).to_string()),
+                __XlatePyVal::Bool((room.theme_auto)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("映画の話").to_string()),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
         (self
             .mixin
             ._room_theme_impl(r, "常設".to_string(), "自動".to_string()))
         .await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3452,30 +3686,61 @@ impl AdminGateTest {
             .mixin
             ._room_theme_impl(r, "常設".to_string(), "なし".to_string()))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((room.theme).to_string()),
+                __XlatePyVal::Bool((room.theme_auto)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("").to_string()),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_normal_user_cannot_change_theme(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:212:8)
-        let mut r = FakeResponder::new(serde_json::json!(111));
+        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
+        let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
         (self
             .mixin
             ._room_theme_impl(r, "常設".to_string(), "変えたい".to_string()))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("常設")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("元のテーマ").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_theme_change_rejects_normal_room_and_missing_room(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:220:8)
-        let mut r = FakeResponder::new(serde_json::json!(ADMIN_ID));
+        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
+        let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
             ._room_theme_impl(r, "通常".to_string(), "テーマ".to_string()))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("通常")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
         (self
             .mixin
@@ -3637,9 +3902,14 @@ impl AdminDeleteTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
         rooms_mod.ROOMS.clear();
         rooms_mod.GLOBAL_ROOMS.clear();
     }
@@ -3653,32 +3923,37 @@ impl AdminDeleteTest {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `user_id`")
     }
     pub async fn test_admin_deletes_permanent_room_of_other(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:255:8)
+        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
         (self.delete(ADMIN_ID, "常設")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_admin_deletes_normal_room_of_other(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:261:8)
+        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
         (self.delete(ADMIN_ID, "通常")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_non_admin_cannot_delete_permanent_room(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:266:8)
+        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
         let mut r = (self.delete(111, "常設")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("Bot管理者だけです").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&r.sent, -1 as i64))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_non_admin_cannot_delete_normal_room_of_other(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:273:8)
+        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
         (self.delete(111, "通常")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_creator_still_deletes_own_normal_room(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_room_themes.py:278:8)
+        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
         (self.delete(111, "通常")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -3734,8 +4009,8 @@ impl ThemePoolExpansionTest {
             __XlatePyVal::Int(
                 ((themes
                     .THEME_POOL
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -3898,9 +4173,14 @@ impl GvcPermCommandTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
         rooms_mod.ROOMS.clear();
     }
     pub fn tearDown(&mut self) {
@@ -3920,15 +4200,40 @@ impl GvcPermCommandTest {
     }
     pub async fn test_admin_creates_permanent_room_via_command(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "".to_string())).await;
-        let mut room = rooms_mod.ROOMS["常設コマンド"];
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        let mut room = rooms_mod
+            .ROOMS
+            .get("常設コマンド")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
+            .clone();
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_admin_creates_with_fixed_theme(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "映画の話".to_string())).await;
-        let mut room = rooms_mod.ROOMS["常設コマンド"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut room = rooms_mod
+            .ROOMS
+            .get("常設コマンド")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((room.theme).to_string()),
+                __XlatePyVal::Bool((room.theme_auto)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("映画の話").to_string()),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_normal_user_rejected_via_command(&mut self) {

@@ -2,21 +2,15 @@
  "source": "core/game/quiz/quiz_game.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 69,
- "partial": 1,
+ "total": 93,
+ "full": 85,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/game/quiz/quiz_game.py:32:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `add_player` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "core/game/quiz/quiz_game.py:40:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `current` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/quiz/quiz_game.py:45:4",
@@ -55,6 +49,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:40:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current` inferred as `Option<Value>`"
   }
  ],
  "llm_filled": 0,

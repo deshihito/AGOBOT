@@ -14,6 +14,20 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -982,6 +996,69 @@ fn __xlate_glob(
     }
     __out
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -1401,6 +1478,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2848,15 +2984,15 @@ impl CommandCatalogTest {
         DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
-        *CommandCatalogTest::__classvar_environment().lock().unwrap() = Some(serde_json::json!(
-            crate::tools::export_commands::offline_environment()
-        ));
+        *CommandCatalogTest::__classvar_environment().lock().unwrap() = Some(
+            serde_json::to_value(&(crate::tools::export_commands::offline_environment())).unwrap(),
+        );
         CommandCatalogTest::__classvar_environment()
             .lock()
             .unwrap()
             .clone()
             .__enter__();
-        *CommandCatalogTest::__classvar_loop().lock().unwrap() = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")));
+        *CommandCatalogTest::__classvar_loop().lock().unwrap() = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -2864,10 +3000,12 @@ impl CommandCatalogTest {
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_command_catalog.py:84:12)
-                    *CommandCatalogTest::__classvar_catalog().lock().unwrap() =
-                        Some(serde_json::json!(build_catalog(CommandCatalogTest.bot)));
-                    *CommandCatalogTest::__classvar_cog().lock().unwrap() =
-                        Some(serde_json::json!(CommandCatalogTest.bot.get_cog("HelpCog")));
+                    *CommandCatalogTest::__classvar_catalog().lock().unwrap() = Some(
+                        serde_json::to_value(&(build_catalog(CommandCatalogTest.bot))).unwrap(),
+                    );
+                    *CommandCatalogTest::__classvar_cog().lock().unwrap() = Some(
+                        serde_json::to_value(&(CommandCatalogTest.bot.get_cog("HelpCog"))).unwrap(),
+                    );
                     None
                 }));
             match __try_res_0 {
@@ -2947,12 +3085,24 @@ impl CommandCatalogTest {
                 .into_iter()
                 .copied()
                 .collect::<std::collections::HashSet<_>>()
-                - command_meta
-                    .COMMAND_META
-                    .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>()
-                    .clone();
+                - {
+                    let __v = (command_meta.COMMAND_META);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()
+                .clone();
             __v.sort();
             if false {
                 __v.reverse();
@@ -2965,29 +3115,44 @@ impl CommandCatalogTest {
     }
     pub fn test_metadata_refers_to_existing_commands(&mut self) {
         let mut stale = {
-            let mut __v = command_meta
-                .COMMAND_META
-                .into_iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>()
+            let mut __v = ({
+                let __v = (command_meta.COMMAND_META);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
                 - registered_commands(self.bot)
                     .into_iter()
                     .copied()
-                    .collect::<std::collections::HashSet<_>>()
-                - crate::core::help::help::command_meta::OPTIONAL_COMMANDS
-                    .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>()
-                    .clone();
+                    .collect::<std::collections::HashSet<_>>())
+            .difference(
+                &((crate::core::help::help::command_meta::OPTIONAL_COMMANDS)
+                    .iter()
+                    .cloned()
+                    .cloned()
+                    .collect::<std::collections::HashSet<_>>()),
+            )
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+            .clone();
             __v.sort();
             if false {
                 __v.reverse();
             }
             __v
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_eq(__XlatePyVal::List((stale).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "COMMAND_META に、もう存在しないコマンドが残っています（消すか OPTIONAL_COMMANDS へ）")));
     }
     pub fn test_removed_legacy_voice_commands_are_gone(&mut self) {
         let mut removed = vec![
@@ -3054,19 +3219,24 @@ impl CommandCatalogTest {
             .copied()
             .collect::<std::collections::HashSet<_>>();
         for key in removed {
-            let __ut_label_5 = vec![format!(
+            let __ut_label_7 = vec![format!(
                 "command={}",
-                __xlate_py_repr(&__XlatePyVal::Str(key.to_string()))
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_4 = __xlate_catch(|| {
+            let __ut_res_6 = __xlate_catch(|| {
                 todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-                todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+                __xlate_assert_not_in(
+                    __XlatePyVal::Str((key).to_string()),
+                    __xlate_py_from_json(&(command_meta.COMMAND_META)),
+                    self.__base.long_message,
+                    None,
+                );
                 todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_4 {
+            if let Err((__kind, __msg)) = __ut_res_6 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_5, __kind, __msg));
+                    self.__base.sub_failures.push((__ut_label_7, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3075,8 +3245,25 @@ impl CommandCatalogTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        for key in ("/support", "/vc", "!ffversion").into_iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_catalog.py:136:12)
+        for key in {
+            let __t = (("/support", "/vc", "!ffversion"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let __ut_label_9 = vec![format!(
+                "kept={}",
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_8 = __xlate_catch(|| {
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_8 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_9, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_consolidated_support_commands_are_gone(&mut self) {
@@ -3088,14 +3275,53 @@ impl CommandCatalogTest {
             let _ = &self;
             CommandCatalogTest::site_command_keys()
         };
-        for key in ("/send_panel", "/sync_category_perms", "/chat").into_iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_catalog.py:144:12)
+        for key in {
+            let __t = (("/send_panel", "/sync_category_perms", "/chat"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let __ut_label_11 = vec![format!(
+                "command={}",
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_10 = __xlate_catch(|| {
+                todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+                __xlate_assert_not_in(
+                    __XlatePyVal::Str((key).to_string()),
+                    __xlate_py_from_json(&(command_meta.COMMAND_META)),
+                    self.__base.long_message,
+                    None,
+                );
+                __xlate_assert_not_in(
+                    __XlatePyVal::Str((key).to_string()),
+                    __XlatePyVal::Set(
+                        (site)
+                            .iter()
+                            .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                            .collect(),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_10 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_11, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("/setup").to_string()),
+            __xlate_py_from_json(&(command_meta.COMMAND_META)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn site_command_keys() -> HashSet<String> {
@@ -3109,27 +3335,39 @@ impl CommandCatalogTest {
             .unwrap(),
         )
         .unwrap();
-        data.get("commands")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
-            .clone()
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .map(|c| {
-                command_key(
-                    __str_of(
-                        &c.get("kind")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
-                            .clone(),
-                    ),
-                    __str_of(
-                        &c.get("name")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                            .clone(),
-                    ),
-                )
-            })
-            .collect::<std::collections::HashSet<_>>()
+        {
+            let __v = ((data)
+                .get("commands")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|c| {
+            command_key(
+                __str_of(
+                    &(c).get("kind")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                        .clone(),
+                ),
+                __str_of(
+                    &(c).get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone(),
+                ),
+            )
+        })
+        .collect::<std::collections::HashSet<_>>()
     }
     pub fn test_site_sample_catalog_matches_code(&mut self) {
         let mut stale = {
@@ -3147,8 +3385,19 @@ impl CommandCatalogTest {
             }
             __v
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (stale)
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                "web/data/commands.sample.json に、もう存在しないコマンドがあります"
+            )),
         );
     }
     pub fn test_game_hub_duplicates_are_gone(&mut self) {
@@ -3171,38 +3420,64 @@ impl CommandCatalogTest {
             .collect::<std::collections::HashSet<_>>();
         let mut guides = serde_json::to_string(&GAME_GUIDES).unwrap();
         for key in removed {
-            let __ut_label_9 = vec![format!(
+            let __ut_label_17 = vec![format!(
                 "command={}",
-                __xlate_py_repr(&__XlatePyVal::Str(key.to_string()))
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_8 = __xlate_catch(|| {
+            let __ut_res_16 = __xlate_catch(|| {
                 todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-                todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+                __xlate_assert_not_in(
+                    __XlatePyVal::Str((key).to_string()),
+                    __xlate_py_from_json(&(command_meta.COMMAND_META)),
+                    self.__base.long_message,
+                    None,
+                );
                 todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
                 __xlate_assert_not_in(
-                    __XlatePyVal::Str(format!("`{}`", key).to_string()),
-                    __XlatePyVal::Str(guides.to_string()),
+                    __XlatePyVal::Str((format!("`{}`", key)).to_string()),
+                    __XlatePyVal::Str((guides).to_string()),
                     self.__base.long_message,
                     None,
                 );
                 __xlate_assert_not_in(
-                    __XlatePyVal::Str(format!("\"{}\"", key).to_string()),
-                    __XlatePyVal::Str(guides.to_string()),
+                    __XlatePyVal::Str((format!("\"{}\"", key)).to_string()),
+                    __XlatePyVal::Str((guides).to_string()),
                     self.__base.long_message,
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_8 {
+            if let Err((__kind, __msg)) = __ut_res_16 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_9, __kind, __msg));
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_17, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
             }
         }
-        for key in ("/game",).into_iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_catalog.py:176:12)
+        for key in {
+            let __t = (("/game",));
+            vec![__t.0.clone()].into_iter()
+        } {
+            let __ut_label_19 = vec![format!(
+                "kept={}",
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_18 = __xlate_catch(|| {
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_18 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_19, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_web_sample_catalog_has_no_removed_commands(&mut self) {
@@ -3236,46 +3511,59 @@ impl CommandCatalogTest {
             }
             __v
         } {
-            let mut names =
-                serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&file).unwrap())
-                    .unwrap()
-                    .get("commands")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+            let mut names = {
+                let __v = ((serde_json::from_str::<serde_json::Value>(
+                    &std::fs::read_to_string(&file).unwrap(),
+                )
+                .unwrap())
+                .get("commands")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+                .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|c| {
+                (c).get("kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                     .clone()
-                    .as_array()
-                    .into_iter()
-                    .flat_map(|__a| __a.iter().cloned())
-                    .filter(|c| {
-                        c.get("kind")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
-                            .clone()
-                            .as_str()
-                            == Some("slash")
-                    })
-                    .map(|c| {
-                        c.get("name")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                            .clone()
-                    })
-                    .collect::<std::collections::HashSet<_>>();
-            let __ut_label_12 = vec![format!(
+                    .as_str()
+                    == Some("slash")
+            })
+            .map(|c| {
+                (c).get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            })
+            .collect::<std::collections::HashSet<_>>();
+            let __ut_label_21 = vec![format!(
                 "file={}",
                 __xlate_py_repr(&__XlatePyVal::Str(
-                    file.file_name()
+                    (file
+                        .file_name()
                         .map(|__s| __s.to_string_lossy().into_owned())
-                        .unwrap_or_default()
-                        .to_string()
+                        .unwrap_or_default())
+                    .to_string()
                 ))
             )]
             .join(", ");
-            let __ut_res_11 = __xlate_catch(|| {
+            let __ut_res_20 = __xlate_catch(|| {
                 todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_11 {
+            if let Err((__kind, __msg)) = __ut_res_20 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_12, __kind, __msg));
+                        .push((__ut_label_21, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3285,20 +3573,123 @@ impl CommandCatalogTest {
     pub fn test_categories_are_valid(&mut self) {
         let mut ids = command_meta
             .CATEGORIES
-            .into_iter()
-            .map(|c| c["id"])
+            .iter()
+            .map(|c| {
+                (*c).get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()
+            })
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (ids)
+                    .iter()
+                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("support").to_string()),
+                __XlatePyVal::Str(("economy").to_string()),
+                __XlatePyVal::Str(("game").to_string()),
+                __XlatePyVal::Str(("voice").to_string()),
+                __XlatePyVal::Str(("fun").to_string()),
+                __XlatePyVal::Str(("admin").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         for category in command_meta.CATEGORIES {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __xlate_py_from_json(
+                    &({
+                        let __v = ((category)
+                            .get("label")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
+                            .clone())
+                        .clone();
+                        if __truthy(&__v) {
+                            (category)
+                                .get("description")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "description"))
+                                })
+                                .clone()
+                        } else {
+                            __v
+                        }
+                    }),
+                ),
+                self.__base.long_message,
+                Some(__str_of(
+                    &(category)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                )),
+            );
         }
-        for (key, meta) in command_meta.COMMAND_META.iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_catalog.py:194:12)
+        for (key, meta) in command_meta.COMMAND_META.as_object().unwrap().iter() {
+            let __ut_label_25 = vec![format!(
+                "command={}",
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_24 = __xlate_catch(|| {
+                __xlate_assert_in(
+                    __xlate_py_from_json((__get(&meta, "category"))),
+                    __XlatePyVal::List(
+                        (ids)
+                            .iter()
+                            .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                            .collect(),
+                    ),
+                    self.__base.long_message,
+                    Some(format!("{}", "category は CATEGORIES の id にしてください")),
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_24 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_25, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("other").to_string()),
+            __XlatePyVal::List(
+                ({
+                    let __v = (CommandCatalogTest::__classvar_catalog()
+                        .lock()
+                        .unwrap()
+                        .clone()["categories"]);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|c| {
+                    (c).get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            Some(format!("{}", "「その他」に入ったコマンドがあります")),
         );
     }
     pub fn test_every_category_has_visible_commands(&mut self) {
@@ -3318,22 +3709,22 @@ impl CommandCatalogTest {
                 .unwrap()
                 .clone(),
         ) {
-            let __ut_label_15 = vec![format!(
+            let __ut_label_31 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str(
-                    command_key(entry["kind"], entry["name"]).to_string()
+                    (command_key(entry["kind"], entry["name"])).to_string()
                 ))
             )]
             .join(", ");
-            let __ut_res_14 = __xlate_catch(|| {
+            let __ut_res_30 = __xlate_catch(|| {
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_14 {
+            if let Err((__kind, __msg)) = __ut_res_30 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_15, __kind, __msg));
+                        .push((__ut_label_31, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3341,42 +3732,101 @@ impl CommandCatalogTest {
         }
     }
     pub fn test_debug_and_owner_commands_are_hidden(&mut self) {
-        for key in (
-            "!terminal",
-            "!guild",
-            "!all_stats",
-            "!d1ping",
-            "!check_api",
-            "!coin",
-        )
+        for key in {
+            let __t = ((
+                "!terminal",
+                "!guild",
+                "!all_stats",
+                "!d1ping",
+                "!check_api",
+                "!coin",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
             .into_iter()
-        {
+        } {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (entry) escape into enclosing scope (tests/test_command_catalog.py:219:12)
         }
     }
     pub fn test_all_prefix_commands_are_hidden_from_help(&mut self) {
-        for entry in CommandCatalogTest::__classvar_catalog()
-            .lock()
-            .unwrap()
-            .clone()["commands"]
-        {
-            if entry["kind"] == "prefix" {
-                let __ut_label_17 = vec![format!(
+        for entry in {
+            let __v = (CommandCatalogTest::__classvar_catalog()
+                .lock()
+                .unwrap()
+                .clone()["commands"]);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if (entry)
+                .get("kind")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                .clone()
+                .as_str()
+                == Some("prefix")
+            {
+                let __ut_label_33 = vec![format!(
                     "command={}",
                     __xlate_py_repr(&__XlatePyVal::Str(
-                        command_key(entry["kind"], entry["name"]).to_string()
+                        (command_key(
+                            __str_of(
+                                &(entry)
+                                    .get("kind")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "kind")
+                                    ))
+                                    .clone()
+                            ),
+                            __str_of(
+                                &(entry)
+                                    .get("name")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "name")
+                                    ))
+                                    .clone()
+                            )
+                        ))
+                        .to_string()
                     ))
                 )]
                 .join(", ");
-                let __ut_res_16 = __xlate_catch(|| {
-                    todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+                let __ut_res_32 = __xlate_catch(|| {
+                    __xlate_assert_true(
+                        __xlate_py_from_json(
+                            &((entry)
+                                .get("hidden")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "hidden"))
+                                })
+                                .clone()),
+                        ),
+                        self.__base.long_message,
+                        None,
+                    );
                     todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
                 });
-                if let Err((__kind, __msg)) = __ut_res_16 {
+                if let Err((__kind, __msg)) = __ut_res_32 {
                     if __kind == "AssertionError" {
                         self.__base
                             .sub_failures
-                            .push((__ut_label_17, __kind, __msg));
+                            .push((__ut_label_33, __kind, __msg));
                     } else {
                         __xlate_raise(&__kind, __msg);
                     }
@@ -3402,7 +3852,22 @@ impl CommandCatalogTest {
         );
     }
     pub fn test_guide_key_reads_game_guides_when_available(&mut self) {
-        let mut fake = serde_json::json!({ "doubt": HashMap::from([("guide".to_string(), "## 遊び方\nカードを出します。")]) });
+        let mut fake = serde_json::Value::Object(
+            vec![(
+                ("doubt").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("guide").to_string(),
+                        serde_json::to_value(&("## 遊び方\nカードを出します。")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_command_catalog.py:243:8)
         let mut doubt = command_catalog.find_command(catalog, "!doubt");
         todo!(
@@ -3421,9 +3886,25 @@ impl CommandCatalogTest {
                 "core/game/hub/game_guides.py がまだありません"
             ));
         }
-        for (key, meta) in command_meta.COMMAND_META.iter() {
-            if meta.get("guide_key") {
-                // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_catalog.py:257:16)
+        for (key, meta) in command_meta.COMMAND_META.as_object().unwrap().iter() {
+            if __truthy(&__get(&meta, "guide_key")) {
+                let __ut_label_35 = vec![format!(
+                    "command={}",
+                    __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+                )]
+                .join(", ");
+                let __ut_res_34 = __xlate_catch(|| {
+                    todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                });
+                if let Err((__kind, __msg)) = __ut_res_34 {
+                    if __kind == "AssertionError" {
+                        self.__base
+                            .sub_failures
+                            .push((__ut_label_35, __kind, __msg));
+                    } else {
+                        __xlate_raise(&__kind, __msg);
+                    }
+                }
             }
         }
     }
@@ -3433,12 +3914,12 @@ impl CommandCatalogTest {
         );
     }
     pub fn test_export_writes_valid_json(&mut self) {
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_36 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_36.name();
         let mut path = std::path::PathBuf::from(tmp).join("commands.json");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_command_catalog.py:267:12)
         let mut text = std::fs::read_to_string(&path).unwrap();
-        __td_19.exit();
+        __td_36.exit();
         let mut catalog = serde_json::from_str::<serde_json::Value>(&text).unwrap();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3446,25 +3927,26 @@ impl CommandCatalogTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (__len(
-                    &catalog
+                    &(catalog)
                         .get("commands")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
                         .clone(),
                 )) as i128,
             ),
             __XlatePyVal::Int(
-                ((CommandCatalogTest::__classvar_catalog()
-                    .lock()
-                    .unwrap()
-                    .clone()["commands"])
-                    .len() as i64) as i128,
+                (__len(
+                    &CommandCatalogTest::__classvar_catalog()
+                        .lock()
+                        .unwrap()
+                        .clone()["commands"],
+                )) as i128,
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("パーティーゲーム".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("パーティーゲーム").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             Some(format!(
                 "{}",
@@ -3486,36 +3968,116 @@ impl CommandCatalogTest {
             self.assertIn("今北産業", overview.embed().description);
             assert_embed_ok(self, overview.embed(), "overview");
             assert_view_ok(self, overview, "overview");
-            for category in CommandCatalogTest::__classvar_catalog()["categories"] {
-                let mut pages = help_module
-                    .category_pages(CommandCatalogTest::__classvar_catalog(), category["id"]);
+            for category in {
+                let __v = (CommandCatalogTest::__classvar_catalog()["categories"]);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
+                let mut pages = help_module.category_pages(
+                    CommandCatalogTest::__classvar_catalog(),
+                    (category)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                );
                 let mut text = pages.into_iter().map(|page| page.description).join("\n");
                 for (number, page) in pages
                     .into_iter()
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
-                    assert_embed_ok(self, page, format!("{} p{}", category["id"], number + 1));
+                    assert_embed_ok(
+                        self,
+                        page,
+                        format!(
+                            "{} p{}",
+                            __str_of(
+                                &(category)
+                                    .get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                            number + 1
+                        ),
+                    );
                     let mut view = help_module.HelpView(
                         CommandCatalogTest::__classvar_catalog(),
-                        category["id"],
+                        (category)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone(),
                         number,
                     );
-                    assert_view_ok(self, view, format!("{} p{}", category["id"], number + 1));
+                    assert_view_ok(
+                        self,
+                        view,
+                        format!(
+                            "{} p{}",
+                            __str_of(
+                                &(category)
+                                    .get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                            number + 1
+                        ),
+                    );
                 }
-                for entry in command_catalog
-                    .visible_commands(CommandCatalogTest::__classvar_catalog(), category["id"])
-                {
+                for entry in command_catalog.visible_commands(
+                    CommandCatalogTest::__classvar_catalog(),
+                    (category)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                ) {
                     self.assertIn(format!("`{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")), text, format!("{} が一覧に出ていません", entry["name"]));
                 }
-                if category["guide"] {
+                if __truthy(
+                    &(category)
+                        .get("guide")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
+                        .clone(),
+                ) {
                     assert_embed_ok(
                         self,
                         crate::core::help::help::cog::guide_embed(
-                            category["label"],
-                            category["guide"],
+                            __str_of(
+                                &(category)
+                                    .get("label")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "label"))
+                                    })
+                                    .clone(),
+                            ),
+                            __str_of(
+                                &(category)
+                                    .get("guide")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "guide"))
+                                    })
+                                    .clone(),
+                            ),
                         ),
-                        category["id"],
+                        (category)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone(),
                     );
                 }
             }
@@ -3525,8 +4087,35 @@ impl CommandCatalogTest {
     pub fn test_every_command_detail_and_guide_within_limits(&mut self) {
         // project import `cogs` resolved via crate::
         async fn check() {
-            for entry in CommandCatalogTest::__classvar_catalog()["commands"] {
-                let mut label = command_key(entry["kind"], entry["name"]);
+            for entry in {
+                let __v = (CommandCatalogTest::__classvar_catalog()["commands"]);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
+                let mut label = command_key(
+                    __str_of(
+                        &(entry)
+                            .get("kind")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                            .clone(),
+                    ),
+                    __str_of(
+                        &(entry)
+                            .get("name")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                            .clone(),
+                    ),
+                );
                 assert_embed_ok(
                     self,
                     help_module.command_embed(entry, CommandCatalogTest::__classvar_catalog()),
@@ -3537,10 +4126,25 @@ impl CommandCatalogTest {
                     help_module.CommandView(CommandCatalogTest::__classvar_catalog(), entry),
                     label,
                 );
-                if entry["guide"] {
+                if __truthy(
+                    &(entry)
+                        .get("guide")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
+                        .clone(),
+                ) {
                     assert_embed_ok(
                         self,
-                        crate::core::help::help::cog::guide_embed(label, entry["guide"]),
+                        crate::core::help::help::cog::guide_embed(
+                            label,
+                            __str_of(
+                                &(entry)
+                                    .get("guide")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "guide"))
+                                    })
+                                    .clone(),
+                            ),
+                        ),
                         format!("{}{}", label, " guide"),
                     );
                 }
@@ -3656,7 +4260,8 @@ impl CommandCatalogTest {
             CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
             interaction,
         ));
-        let (mut name, mut content, mut kwargs) = interaction.response.calls[-1 as usize];
+        let (mut name, mut content, mut kwargs) =
+            interaction.get_attr("response").calls[-1 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3674,7 +4279,8 @@ impl CommandCatalogTest {
             CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
             interaction,
         ));
-        let (mut name, mut content, mut kwargs) = interaction.response.calls[-1 as usize];
+        let (mut name, mut content, mut kwargs) =
+            interaction.get_attr("response").calls[-1 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3689,8 +4295,35 @@ impl CommandCatalogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for unknown in ("gvc create", "存在しない", "!terminal").into_iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_catalog.py:368:12)
+        for unknown in {
+            let __t = (("gvc create", "存在しない", "!terminal"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let __ut_label_38 = vec![format!(
+                "unknown={}",
+                __xlate_py_repr(&__XlatePyVal::Str((unknown).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_37 = __xlate_catch(|| {
+                self.run_async(callback(
+                    CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
+                    interaction,
+                ));
+                let (mut name, mut content, mut kwargs) =
+                    interaction.get_attr("response").calls[-1 as usize];
+                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_37 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_38, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_help_view_navigation(&mut self) {
@@ -3699,7 +4332,7 @@ impl CommandCatalogTest {
             let mut interaction = fake_interaction(self.bot);
             let mut view = help_module.HelpView(CommandCatalogTest::__classvar_catalog());
             (view.show(interaction, "voice", 0)).await;
-            let (mut name, _, mut kwargs) = interaction.response.calls[-1 as usize];
+            let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             let mut voice_view = kwargs["view"].panel;
@@ -3710,14 +4343,14 @@ impl CommandCatalogTest {
             let mut current_view = voice_view;
             if ((voice_view.pages).len() as i64) > 1 {
                 (voice_view.next_page.callback(interaction)).await;
-                let (mut name, _, mut kwargs) = interaction.response.calls[-1 as usize];
+                let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
                 self.assertEqual(name, "edit_message");
                 self.assertIsNone(kwargs["embed"]);
                 current_view = kwargs["view"].panel;
                 self.assertEqual(current_view.page, 1);
             }
             (current_view.back_to_top.callback(interaction)).await;
-            let (mut name, _, mut kwargs) = interaction.response.calls[-1 as usize];
+            let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             self.assertEqual(kwargs["view"].panel.embed().title, "コマンド一覧");
@@ -3734,7 +4367,7 @@ impl CommandCatalogTest {
             self.assertIsNotNone(guide_select, "パーティーゲームのカテゴリ説明が選べるはず");
             guide_select._values = vec![crate::core::help::help::cog::CATEGORY_GUIDE];
             (guide_select.callback(interaction)).await;
-            let (mut name, _, mut kwargs) = interaction.response.calls[-1 as usize];
+            let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             self.assertIn("パーティーゲーム", kwargs["view"].panel.embed().title);
@@ -3753,7 +4386,9 @@ impl CommandCatalogTest {
         ctx.send = send;
         ctx.clean_prefix = "!";
         help_command.context = ctx;
-        self.run_async(help_command.send_bot_help(serde_json::json!({})));
+        self.run_async(
+            help_command.send_bot_help(serde_json::Value::Object(vec![].into_iter().collect())),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         self.run_async(help_command.command_callback(ctx));
         todo!(

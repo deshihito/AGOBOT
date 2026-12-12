@@ -136,7 +136,7 @@ pub use crate::core::support::messages::feature_not_loaded;
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
 pub use crate::core::support::server_assist::discover_features;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): has_manage_permission (core/support/server_assist/cog.py:15:0)
+pub use crate::core::support::server_assist::has_manage_permission;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

@@ -1562,7 +1562,7 @@ pub fn _authorized() -> bool {
                     .as_secs_f64()
                     - ((timestamp as i64) as f64))
                     .abs()
-                    > SIGNATURE_TTL_SECONDS
+                    > (SIGNATURE_TTL_SECONDS as f64)
                 {
                     return Some(false);
                 }
@@ -1637,13 +1637,43 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
         __xlate_install_exc_hook();
         let mut __try_ret_5: Option<()> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-            || -> Option<()> {
-                let mut options = serde_json::json!({ "format": "bestvideo[height<=720]/best[height<=720]/best", "noplaylist": true, "quiet": true, "no_warnings": true, "socket_timeout": 10 });
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut options = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("format").to_string(),
+                            serde_json::to_value(
+                                &("bestvideo[height<=720]/best[height<=720]/best"),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("noplaylist").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("quiet").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("no_warnings").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("socket_timeout").to_string(),
+                            serde_json::to_value(&(10)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
                 // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:119:8)
                 let (mut stream_url, mut headers) = _pick_video_source(info);
                 let mut header_value = headers
-                    .items()
+                    .as_object()
+                    .unwrap()
+                    .iter()
                     .into_iter()
                     .filter_map(|__comp_item| {
                         let (key, value) = __comp_item.clone();
@@ -1736,8 +1766,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                 }
                 // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:167:8)
                 None
-            },
-        ));
+            }));
         match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1832,8 +1861,7 @@ pub fn _cleanup_worker() {
                     let __try_res_8 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             if directory.is_dir()
-                                && now - directory.stat().st_mtime
-                                    > (__data_CACHE_TTL_SECONDS() as f64)
+                                && now - directory.stat().st_mtime > __data_CACHE_TTL_SECONDS()
                             {
                                 {
                                     let _ = std::fs::remove_dir_all(&directory);

@@ -2,39 +2,45 @@
  "source": "core/general/circulation/worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 120,
- "full": 100,
- "partial": 14,
+ "total": 608,
+ "full": 573,
+ "partial": 28,
  "unsupported": [
   {
-   "src": "core/general/circulation/worldbox_economy.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_metric` has unannotated parameter(s): record, op"
+   "src": "core/general/circulation/worldbox_economy.py:82:80",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/circulation/worldbox_economy.py:146:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_is_discord_id` has unannotated parameter(s): value"
+   "src": "core/general/circulation/worldbox_economy.py:84:82",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/circulation/worldbox_economy.py:154:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_op` has unannotated parameter(s): raw"
+   "src": "core/general/circulation/worldbox_economy.py:149:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_economy.py:220:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `select_pending` has unannotated parameter(s): records"
+   "src": "core/general/circulation/worldbox_economy.py:184:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:194:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:261:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `_kv` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `_wallet_provider` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:876:0",
@@ -81,6 +87,24 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/general/circulation/worldbox_economy.py:82:26",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:84:27",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:100:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `EARN_REASONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/circulation/worldbox_economy.py:100:15",
    "node": "Call",
    "rule": "py-builtin-set",
@@ -91,6 +115,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:102:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `GAMBLE_REASONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:102:17",
@@ -105,6 +135,12 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/circulation/worldbox_economy.py:107:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `OP_KINDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/circulation/worldbox_economy.py:107:11",
    "node": "Call",
    "rule": "py-builtin-set",
@@ -117,6 +153,12 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/circulation/worldbox_economy.py:139:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RPC_FALLBACK_CODES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/circulation/worldbox_economy.py:139:21",
    "node": "Call",
    "rule": "py-builtin-set",
@@ -127,6 +169,18 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:227:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:250:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

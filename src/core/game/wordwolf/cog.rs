@@ -869,13 +869,13 @@ impl WordWolfSession {
         };
         __this.cog = Some(cog);
         __this.channel = Some(channel);
-        __this.channel_id = Some(serde_json::json!(channel.id));
+        __this.channel_id = Some(serde_json::to_value(&(channel.id)).unwrap());
         __this.wordlist = wordlist;
         __this.game_running = false;
-        __this.players = Some(serde_json::json!(vec![]));
-        __this.alive_players = Some(serde_json::json!(vec![]));
+        __this.players = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.alive_players = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.wolf = None;
-        __this.player_words = serde_json::json!({});
+        __this.player_words = serde_json::Value::Object(vec![].into_iter().collect());
         __this.remaining_challenges = 3;
         __this.last_notice = None;
         __this
@@ -894,7 +894,7 @@ impl WordWolfSession {
             self.last_notice = None;
             (safe_delete(old)).await;
         }
-        self.last_notice = Some(serde_json::json!((self.channel.send()).await));
+        self.last_notice = Some(serde_json::to_value(&((self.channel.send()).await)).unwrap());
     }
     pub async fn finish_recruitment<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `finish_recruitment` has unannotated parameter `lobby`")
@@ -906,14 +906,17 @@ impl WordWolfSession {
             .get(self.wordlist, self.cog.word_pools["standard"]);
         let mut selected_words = __data__RNG().sample(pool, 2);
         let (mut common_word, mut wolf_word) = selected_words;
-        self.wolf = Some(serde_json::json!(__data__RNG().choice(self.players)));
-        self.alive_players = Some(serde_json::json!(self.players.copy()));
+        self.wolf = Some(serde_json::to_value(&(__data__RNG().choice(self.players))).unwrap());
+        self.alive_players = Some(serde_json::to_value(&(self.players.copy())).unwrap());
         for p in self.players.into_iter() {
-            self.player_words[p.id] = serde_json::json!(if p == self.wolf {
-                wolf_word
-            } else {
-                common_word
-            });
+            self.player_words[p.id] = serde_json::to_value(
+                &(if p == self.wolf {
+                    wolf_word
+                } else {
+                    common_word
+                }),
+            )
+            .unwrap();
         }
         let mut check_view = CheckWordPanel::new(self);
         let mut body = format!("参加者: {}\nリスト: **{}** / 各自ボタンでワードを確認してください。\n**【ルール】メンションで判定（全体で残り {} 回まで）**", self.players.into_iter().map(|p| p.display_name).collect::<Vec<_>>().join(", "), self.list_name(), self.remaining_challenges);

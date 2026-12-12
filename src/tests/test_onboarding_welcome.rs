@@ -1611,6 +1611,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2926,20 +2985,34 @@ impl WelcomeStatsTest {
         use crate::core::game::hub::game_guides::GAME_ORDER;
         use crate::core::general::action_registry::default_registry;
         use crate::core::general::action_registry::ROOT_ORDER;
-        let mut stats = setup_cog.welcome_stats();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut stats = crate::core::support::server_setup::cog::welcome_stats();
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(stats["commands"])),
+            __XlatePyVal::Int((((ROOT_ORDER).len() as i64) + 1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(stats["actions"])),
+            __XlatePyVal::Int(((default_registry()).len() as i64) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(stats["games"])),
+            __XlatePyVal::Int(((GAME_ORDER).len() as i64) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_command_count_matches_current_top_level(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::support::server_setup::cog::welcome_stats()["commands"]),
+            ),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_stats_follow_registry_changes(&mut self) {
@@ -2969,14 +3042,17 @@ impl WelcomeStatsTest {
             "AGOBOT".to_string(),
             "ja".to_string(),
             HashMap::from([
-                ("guild_id".to_string(), serde_json::json!(1)),
-                ("stats".to_string(), serde_json::json!({})),
+                ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                (
+                    "stats".to_string(),
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ),
             ]),
         );
         let mut joined = view_texts(view).join("\n");
         __xlate_assert_not_in(
-            __XlatePyVal::Str("-# コマンド".to_string()),
-            __XlatePyVal::Str(joined.to_string()),
+            __XlatePyVal::Str(("-# コマンド").to_string()),
+            __XlatePyVal::Str((joined).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3024,7 +3100,7 @@ impl WelcomeViewTest {
         let mut view = crate::core::support::server_setup::cog::build_welcome_view(
             "AGOBOT".to_string(),
             "ja".to_string(),
-            HashMap::from([("guild_id".to_string(), serde_json::json!(1))]),
+            HashMap::from([("guild_id".to_string(), serde_json::to_value(&(1)).unwrap())]),
         );
         let mut select = find_select(view);
         todo!(
@@ -3040,36 +3116,50 @@ impl WelcomeViewTest {
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        for locale in ("zh", "ko", "id", "th", "ar", "hi").into_iter() {
+        for locale in {
+            let __t = (("zh", "ko", "id", "th", "ar", "hi"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
+            .into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
     }
     pub fn test_no_single_feature_spotlight(&mut self) {
-        for locale in ("ja", "en").into_iter() {
+        for locale in {
+            let __t = (("ja", "en"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut joined =
                 view_texts(crate::core::support::server_setup::cog::build_welcome_view(
                     "AGOBOT".to_string(),
                     locale,
-                    HashMap::from([("guild_id".to_string(), serde_json::json!(1))]),
+                    HashMap::from([("guild_id".to_string(), serde_json::to_value(&(1)).unwrap())]),
                 ))
                 .join("\n");
             __xlate_assert_not_in(
-                __XlatePyVal::Str("今北産業".to_string()),
-                __XlatePyVal::Str(joined.to_string()),
+                __XlatePyVal::Str(("今北産業").to_string()),
+                __XlatePyVal::Str((joined).to_string()),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_not_in(
-                __XlatePyVal::Str("引用画像".to_string()),
-                __XlatePyVal::Str(joined.to_string()),
+                __XlatePyVal::Str(("引用画像").to_string()),
+                __XlatePyVal::Str((joined).to_string()),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_not_in(
-                __XlatePyVal::Str("MIQ".to_string()),
-                __XlatePyVal::Str(joined.to_string()),
+                __XlatePyVal::Str(("MIQ").to_string()),
+                __XlatePyVal::Str((joined).to_string()),
                 self.__base.long_message,
                 None,
             );
@@ -3175,17 +3265,37 @@ impl OnboardingPermissionsTest {
     pub fn test_all_permissions_ok(&mut self) {
         let (mut guild, mut channel) = fake_guild(discord.Permissions.all(), ());
         let mut results = setup_cog.check_onboarding_permissions(guild, channel);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_setup::cog::has_missing_permissions(results)),
+            ),
+            self.__base.long_message,
+            None,
         );
-        let mut report = setup_cog.format_onboarding_report(results);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut report = crate::core::support::server_setup::cog::format_onboarding_report(results);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("OK").to_string()),
+            __XlatePyVal::Str((report).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("サーバー設定 → ロール").to_string()),
+            __XlatePyVal::Str((report).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_missing_permissions_use_japanese_labels(&mut self) {
         let (mut guild, mut channel) = fake_guild(discord.Permissions(), ());
         let mut results = setup_cog.check_onboarding_permissions(guild, channel);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_setup::cog::has_missing_permissions(results)),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut by_label = results
             .into_iter()
             .map(|r| (r["label"], r["missing"]))
@@ -3195,23 +3305,34 @@ impl OnboardingPermissionsTest {
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut report = setup_cog.format_onboarding_report(results);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut report = crate::core::support::server_setup::cog::format_onboarding_report(results);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("足りない権限: ロールの管理").to_string()),
+            __XlatePyVal::Str((report).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_status_line_and_button_follow_flags(&mut self) {
         let mut view = crate::core::support::server_setup::cog::build_welcome_view(
             "AGOBOT".to_string(),
             "ja".to_string(),
             HashMap::from([
-                ("guild_id".to_string(), serde_json::json!(1)),
-                ("permissions_button".to_string(), serde_json::json!(true)),
-                ("missing_permissions".to_string(), serde_json::json!(true)),
+                ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                (
+                    "permissions_button".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "missing_permissions".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
             ]),
         );
         let mut joined = view_texts(view).join("\n");
         __xlate_assert_in(
-            __XlatePyVal::Str("不足している権限があります".to_string()),
-            __XlatePyVal::Str(joined.to_string()),
+            __XlatePyVal::Str(("不足している権限があります").to_string()),
+            __XlatePyVal::Str((joined).to_string()),
             self.__base.long_message,
             None,
         );
@@ -3221,11 +3342,11 @@ impl OnboardingPermissionsTest {
             walk(top);
         }
         __xlate_assert_in(
-            __XlatePyVal::Str("welcome:permissions".to_string()),
+            __XlatePyVal::Str(("welcome:permissions").to_string()),
             __XlatePyVal::Set(
-                custom_ids
+                (custom_ids)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3438,18 +3559,27 @@ impl WelcomeListenerTest {
             crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings"));
         crate::core::support::guild_settings::set_store(store);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.cogs = serde_json::json!({});
+        self.cogs = serde_json::Value::Object(vec![].into_iter().collect());
         self.bot = __XlateNamespace::new(vec![
-            ("get_cog".to_string(), serde_json::json!(self.cogs.get)),
+            (
+                "get_cog".to_string(),
+                serde_json::to_value(&(self.cogs.get)).unwrap(),
+            ),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::json!(1)),
-                    ("name".to_string(), serde_json::json!("AGOBOT"))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                        (
+                            "name".to_string(),
+                            serde_json::to_value(&("AGOBOT")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
             ),
         ]);
-        self.cog = Some(serde_json::json!(setup_cog.ServerSetup(self.bot)));
+        self.cog = Some(serde_json::to_value(&(setup_cog.ServerSetup(self.bot))).unwrap());
     }
     pub async fn test_panel_button_opens_panel_ephemerally(&mut self) {
         let mut panel = FakePanel::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), (), (), HashMap::new());
@@ -3466,7 +3596,7 @@ impl WelcomeListenerTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_money_button_opens_general_panel_with_money_genre(&mut self) {
-        self.cogs["GeneralCog"] = serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+        self.cogs["GeneralCog"] = serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap();
         // project import `core.general.panel` resolved via crate::
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_onboarding_welcome.py:229:8)
         let mut view = interaction.response.send_message.await_args.kwargs["view"];
@@ -3480,7 +3610,11 @@ impl WelcomeListenerTest {
     pub async fn test_money_button_fallback_without_general_cog(&mut self) {
         let mut interaction = fake_interaction(77, "welcome:money", (), false, (), ());
         (self.cog.on_interaction(interaction)).await;
-        let mut message = interaction.response.send_message.await_args.args[0 as usize];
+        let mut message = interaction
+            .get_attr("response")
+            .send_message
+            .await_args
+            .args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_language_change_requires_manage_permission(&mut self) {
@@ -3493,7 +3627,11 @@ impl WelcomeListenerTest {
             (),
         );
         (self.cog.on_interaction(interaction)).await;
-        let mut message = interaction.response.send_message.await_args.args[0 as usize];
+        let mut message = interaction
+            .get_attr("response")
+            .send_message
+            .await_args
+            .args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3501,38 +3639,64 @@ impl WelcomeListenerTest {
     }
     pub async fn test_language_change_to_english_edits_message(&mut self) {
         let mut set_locale = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        self.cogs["LocalizationCog"] = serde_json::json!(__XlateNamespace::new(vec![(
-            "set_locale".to_string(),
-            serde_json::json!(set_locale)
-        )]));
+        self.cogs["LocalizationCog"] = serde_json::to_value(
+            &(__XlateNamespace::new(vec![(
+                "set_locale".to_string(),
+                serde_json::to_value(&(set_locale)).unwrap(),
+            )])),
+        )
+        .unwrap();
         let mut interaction =
             fake_interaction(77, "welcome:language", vec!["en".to_string()], true, (), ());
         (self.cog.on_interaction(interaction)).await;
         set_locale.assert_awaited_once_with(77, "en");
-        let mut view = interaction.response.edit_message.await_args.kwargs["view"];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut note = interaction.followup.send.await_args.args[0 as usize];
+        let mut view = interaction
+            .get_attr("response")
+            .edit_message
+            .await_args
+            .kwargs["view"];
+        __xlate_assert_in(
+            __XlatePyVal::Str(("Thanks for adding").to_string()),
+            __XlatePyVal::Str((__xlate_index(&view_texts(view), 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut note = interaction.get_attr("followup").send.await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_language_change_to_pending_locale_keeps_japanese_body(&mut self) {
         let mut set_locale = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        self.cogs["LocalizationCog"] = serde_json::json!(__XlateNamespace::new(vec![(
-            "set_locale".to_string(),
-            serde_json::json!(set_locale)
-        )]));
+        self.cogs["LocalizationCog"] = serde_json::to_value(
+            &(__XlateNamespace::new(vec![(
+                "set_locale".to_string(),
+                serde_json::to_value(&(set_locale)).unwrap(),
+            )])),
+        )
+        .unwrap();
         let mut interaction =
             fake_interaction(77, "welcome:language", vec!["zh".to_string()], true, (), ());
         (self.cog.on_interaction(interaction)).await;
         set_locale.assert_awaited_once_with(77, "zh");
-        interaction.response.edit_message.assert_not_awaited();
-        let mut note = interaction.response.send_message.await_args.args[0 as usize];
+        interaction
+            .get_attr("response")
+            .edit_message
+            .assert_not_awaited();
+        let mut note = interaction
+            .get_attr("response")
+            .send_message
+            .await_args
+            .args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_permissions_button_reports_for_admin(&mut self) {
         let (mut guild, mut channel) = fake_guild(discord.Permissions(), ());
         let mut interaction = fake_interaction(77, "welcome:permissions", (), true, guild, channel);
         (self.cog.on_interaction(interaction)).await;
-        let mut message = interaction.response.send_message.await_args.args[0 as usize];
+        let mut message = interaction
+            .get_attr("response")
+            .send_message
+            .await_args
+            .args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -3541,13 +3705,20 @@ impl WelcomeListenerTest {
         let mut interaction =
             fake_interaction(77, "welcome:permissions", (), false, guild, channel);
         (self.cog.on_interaction(interaction)).await;
-        let mut message = interaction.response.send_message.await_args.args[0 as usize];
+        let mut message = interaction
+            .get_attr("response")
+            .send_message
+            .await_args
+            .args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_unrelated_custom_id_is_ignored(&mut self) {
         let mut interaction = fake_interaction(77, "panel:game:select", (), false, (), ());
         (self.cog.on_interaction(interaction)).await;
-        interaction.response.send_message.assert_not_awaited();
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_not_awaited();
     }
 }
 

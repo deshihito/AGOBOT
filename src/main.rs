@@ -220,8 +220,8 @@ impl __XlateLogger {
 
 // project import `defining` resolved via crate::
 
+pub use crate::keep_alive::configure_coder;
 pub use crate::keep_alive::keep_alive;
-// UNIMPLEMENTED: project import `keep_alive` has unresolved symbol(s): configure_coder (main.py:9:0)
 
 pub use crate::core::support::emojis::AGOMUNIMUNI;
 pub use crate::core::support::emojis::FAILED;

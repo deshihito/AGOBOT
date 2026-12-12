@@ -64,7 +64,7 @@
    "src": "core/general/quick/cog.py:94:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `dispatch_action` has unannotated parameter(s): bot, interaction, spec, params"
+   "reason": "function `dispatch_action` has unannotated parameter(s): bot, interaction, spec"
   },
   {
    "src": "core/general/quick/cog.py:138:0",

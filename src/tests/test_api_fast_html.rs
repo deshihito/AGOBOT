@@ -661,6 +661,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1944,7 +2003,7 @@ impl _FakeConnection {
     }
     // UNIMPLEMENTED: function `execute` has unannotated parameter(s): _statement (tests/test_api_fast_html.py:44:4)
     pub fn cursor(&self, _kwargs: HashMap<String, Value>) -> _FakeCursor {
-        _FakeCursor::new(serde_json::json!(self))
+        _FakeCursor::new(serde_json::to_value(&(self)).unwrap())
     }
 }
 
@@ -2024,11 +2083,11 @@ impl FastHtmlEndpointsRemovedTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.env = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)")));
+        self.env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.env.start();
-        self.pool_patch = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)")));
+        self.pool_patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.pool_patch.start();
-        self.client = Some(serde_json::json!(TestClient(app)));
+        self.client = Some(serde_json::to_value(&(TestClient(app))).unwrap());
         self.client.__enter__();
     }
     pub fn tearDown(&mut self) {
@@ -2043,7 +2102,7 @@ impl FastHtmlEndpointsRemovedTest {
             .map(|route| getattr(route, "path", "").to_string())
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_false(
-            __XlatePyVal::Bool(paths.iter().any(|p| *p.starts_with(&"/v1/fast"))),
+            __XlatePyVal::Bool((paths.iter().any(|p| *p.starts_with(&"/v1/fast")))),
             self.__base.long_message,
             Some(format!("{}", paths)),
         );
@@ -2051,8 +2110,12 @@ impl FastHtmlEndpointsRemovedTest {
     pub fn test_fast_endpoints_return_404(&mut self) {
         let mut token = format!(
             "{}{}",
-            format!("{}{}", format!("{}{}", "v1.", "a" * 40), "."),
-            "b" * 43
+            format!(
+                "{}{}",
+                format!("{}{}", "v1.", ("a").repeat((40).max(0) as usize)),
+                "."
+            ),
+            ("b").repeat((43).max(0) as usize)
         );
         let mut created = self.client.post("/v1/fast");
         todo!(
@@ -2068,20 +2131,31 @@ impl FastHtmlEndpointsRemovedTest {
         );
     }
     pub fn test_storage_internals_removed(&mut self) {
-        for name in (
-            "FASTHTML_TTL_SECONDS",
-            "FASTHTML_MAX_BYTES",
-            "FASTHTML_MAX_PER_USER",
-            "_fasthtml_load_index",
-            "_fasthtml_save_index",
-            "_fasthtml_dir",
-            "FastHtmlCreateRequest",
-            "FastHtmlDeleteRequest",
-        )
+        for name in {
+            let __t = ((
+                "FASTHTML_TTL_SECONDS",
+                "FASTHTML_MAX_BYTES",
+                "FASTHTML_MAX_PER_USER",
+                "_fasthtml_load_index",
+                "_fasthtml_save_index",
+                "_fasthtml_dir",
+                "FastHtmlCreateRequest",
+                "FastHtmlDeleteRequest",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+            ]
             .into_iter()
-        {
+        } {
             __xlate_assert_false(
-                __XlatePyVal::Bool(hasattr(api_app, name)),
+                __XlatePyVal::Bool((hasattr(api_app, name))),
                 self.__base.long_message,
                 Some(format!("{}", name)),
             );

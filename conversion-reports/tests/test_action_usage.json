@@ -2,8 +2,8 @@
  "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 427,
- "full": 347,
+ "total": 426,
+ "full": 351,
  "partial": 8,
  "unsupported": [
   {
@@ -205,40 +205,10 @@
    "reason": "inheritance from MemoryStore is not supported in v1"
   },
   {
-   "src": "tests/test_action_usage.py:87:14",
+   "src": "tests/test_action_usage.py:87:78",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_usage.py:87:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_safely` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:88:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_usage.py:88:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_safely` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:89:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_usage.py:89:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_safely` has no rule"
+   "reason": "unknown function `BrokenStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_action_usage.py:97:8",

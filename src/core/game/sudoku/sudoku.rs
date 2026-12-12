@@ -101,6 +101,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1278,9 +1286,71 @@ pub const DIFFICULTIES: &[(&str, (&str, i64))] = &[
 
 // UNIMPLEMENTED: function `solve` has unannotated parameter(s): grid (core/game/sudoku/sudoku.py:68:0)
 
-// UNIMPLEMENTED: return type of `_full_solution` cannot be determined uniquely from its return statements (core/game/sudoku/sudoku.py:87:0)
+pub fn _full_solution(rng: __XlateRandom) -> Vec<Vec<i64>> {
+    let mut grid = (0..SIZE)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|_| {
+            let __seq = (vec![0]);
+            let __n = (SIZE).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    fn fill() -> bool {
+        let mut found = _find_empty_mrv(grid);
+        if found.is_none() || found[0 as usize].is_none() {
+            return true;
+        }
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/sudoku/sudoku.py:94:8)
+        let mut order = cands.into_iter().collect::<Vec<_>>();
+        rng.shuffle(order);
+        for n in order {
+            grid[r as usize][c as usize] = n;
+            if fill() {
+                return true;
+            }
+            grid[r as usize][c as usize] = 0;
+        }
+        false
+    }
+    fill();
+    grid
+}
 
-// UNIMPLEMENTED: return type of `generate` cannot be determined uniquely from its return statements (core/game/sudoku/sudoku.py:108:0)
+pub fn generate(rng: __XlateRandom, difficulty: String) -> (Vec<Vec<i64>>, Vec<Vec<i64>>) {
+    let (_, mut target) = DIFFICULTIES
+        .iter()
+        .find(|(__k, _)| *__k == difficulty)
+        .map(|(_, __v)| *__v)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", difficulty)));
+    let mut solution = _full_solution(rng);
+    let mut puzzle = solution
+        .iter()
+        .map(|row| __xlate_slice_vec(&*row, None, None, None))
+        .collect::<Vec<_>>();
+    let mut cells =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    rng.shuffle(cells);
+    let mut removed = 0;
+    for (r, c) in cells {
+        if removed >= target {
+            break;
+        }
+        let mut backup = __xlate_index(&__xlate_index(&puzzle, r as i64), c as i64);
+        puzzle[r as usize][c as usize] = 0;
+        if count_solutions(puzzle, 2) == 1 {
+            removed += 1;
+        } else {
+            puzzle[r as usize][c as usize] = backup;
+        }
+    }
+    (puzzle, solution)
+}
 
 pub fn daily_seed(date_key: String) -> i64 {
     int(
@@ -1298,7 +1368,12 @@ pub fn daily_seed(date_key: String) -> i64 {
     )
 }
 
-// UNIMPLEMENTED: return type of `daily_puzzle` cannot be determined uniquely from its return statements (core/game/sudoku/sudoku.py:132:0)
+pub fn daily_puzzle(date_key: String) -> (Vec<Vec<i64>>, Vec<Vec<i64>>) {
+    generate(
+        __XlateRandom::new_seeded(daily_seed(date_key)),
+        "daily".to_string(),
+    )
+}
 
 // UNIMPLEMENTED: function `is_complete_and_valid` has unannotated parameter(s): board (core/game/sudoku/sudoku.py:136:0)
 

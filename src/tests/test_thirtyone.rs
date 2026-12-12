@@ -649,6 +649,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1926,7 +1985,7 @@ impl BasicTest {
     }
     pub fn test_player_count_validation(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
-            ThirtyOneGame::new(vec![1]);
+            ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap()]);
         });
         let _ = __xlate_check_raises(
             __ut_res_0,
@@ -1953,7 +2012,10 @@ impl BasicTest {
             self.__base.long_message,
             None,
         );
-        ThirtyOneGame::new(vec![1, 2]);
+        ThirtyOneGame::new(vec![
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+        ]);
         ThirtyOneGame::new(
             (0..8)
                 .collect::<Vec<i64>>()
@@ -1963,7 +2025,10 @@ impl BasicTest {
         );
     }
     pub fn test_step_validation(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![1, 2]);
+        let mut game = ThirtyOneGame::new(vec![
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+        ]);
         let __ut_res_2 = __xlate_catch(|| {
             game.apply(0);
         });
@@ -1988,7 +2053,11 @@ impl BasicTest {
         );
     }
     pub fn test_counting_and_turn_rotation(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![1, 2, 3]);
+        let mut game = ThirtyOneGame::new(vec![
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&(3)).unwrap(),
+        ]);
         let mut ev = game.apply(3);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2053,7 +2122,11 @@ impl EliminationTest {
         __errs
     }
     pub fn test_hitting_31_eliminates_and_resets(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![1, 2, 3]);
+        let mut game = ThirtyOneGame::new(vec![
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&(3)).unwrap(),
+        ]);
         game.total = 29;
         game.turn_index = 0;
         let mut ev = game.apply(2);
@@ -2068,8 +2141,8 @@ impl EliminationTest {
             None,
         );
         __xlate_assert_eq(
-            match &game.alive {
-                Some(__pyv_5) => __xlate_py_from_json(__pyv_5),
+            match &(game.alive) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![
@@ -2083,23 +2156,26 @@ impl EliminationTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(game.finished),
+            __XlatePyVal::Bool((game.finished)),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_two_players_hitter_loses(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![1, 2]);
+        let mut game = ThirtyOneGame::new(vec![
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+        ]);
         game.total = 30;
         let mut ev = game.apply(1);
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.finished),
+            __XlatePyVal::Bool((game.finished)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &game.winner {
-                Some(__pyv_7) => __xlate_py_from_json(__pyv_7),
+            match &(game.winner) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((2) as i128),
@@ -2111,20 +2187,25 @@ impl EliminationTest {
         );
     }
     pub fn test_full_game_terminates(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![1, 2, 3, 4]);
+        let mut game = ThirtyOneGame::new(vec![
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&(3)).unwrap(),
+            serde_json::to_value(&(4)).unwrap(),
+        ]);
         let mut steps = 0;
         while !(game.finished) && steps < 500 {
             game.apply(3);
             steps += 1;
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.finished),
+            __XlatePyVal::Bool((game.finished)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            match &game.winner {
-                Some(__pyv_9) => __xlate_py_from_json(__pyv_9),
+            match &(game.winner) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![

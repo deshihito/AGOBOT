@@ -4,21 +4,8 @@
 //! WSOLA ピッチシフターの入出力形状、待機バッファの状態遷移、
 //! バッファ設定の検証ロジック、_changer_impl の振り分け。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
-fn __pymod(a: i64, b: i64) -> i64 {
-    if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
-    }
-    let r = a % b;
-    if r != 0 && ((r < 0) != (b < 0)) {
-        r + b
-    } else {
-        r
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -121,6 +108,46 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -768,6 +795,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2066,7 +2152,7 @@ impl PitchShifterTests {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.shifter = Some(serde_json::json!(AdaptiveWSOLAPitchShifter()));
+        self.shifter = Some(serde_json::to_value(&(AdaptiveWSOLAPitchShifter())).unwrap());
     }
     pub fn test_empty_input_returned_as_is(&mut self) {
         todo!(
@@ -2087,20 +2173,21 @@ impl PitchShifterTests {
     }
     pub fn test_pitch_shift_keeps_frame_count(&mut self) {
         let mut src = _pcm(960, 800);
-        for semitones in (12.0, -12.0, 5.0).into_iter() {
+        for semitones in {
+            let __t = ((12.0, -12.0, 5.0));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut out = self.shifter.process(src, semitones);
             __xlate_assert_eq(
                 __XlatePyVal::Int(((out).len() as i64) as i128),
                 __XlatePyVal::Int(((src).len() as i64) as i128),
                 self.__base.long_message,
-                Some(format!("{}", format!("semitones={}", semitones))),
+                Some(format!(
+                    "{}",
+                    format!("semitones={}", __xlate_fmt_f64(semitones))
+                )),
             );
-            __xlate_assert_eq(
-                __XlatePyVal::Int((__pymod(((out).len() as i64), FRAME_SIZE)) as i128),
-                __XlatePyVal::Int((0) as i128),
-                self.__base.long_message,
-                None,
-            );
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_silence_stays_silent_when_shifted(&mut self) {
@@ -2354,12 +2441,18 @@ impl _FakeResponder {
             channel: __XlateNamespace::new(),
             sent: Vec::new(),
         };
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        )]);
         __this.user = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(9)),
-            ("voice".to_string(), serde_json::json!(())),
+            ("id".to_string(), serde_json::to_value(&(9)).unwrap()),
+            ("voice".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
-        __this.channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(3))]);
+        __this.channel = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(3)).unwrap(),
+        )]);
         __this.sent = vec![];
         __this
     }
@@ -2496,21 +2589,40 @@ impl ChangerImplDispatchTests {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_from_json(
-                &__xlate_index(&r.sent, 0 as i64)
-                    .get(1 as usize)
+                &((__xlate_index(&r.sent, 0 as i64))
+                    .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_start_while_running_without_options_warns(&mut self) {
-        let mut cog = _cog(
-            serde_json::json!({ 1: HashMap::from([("sink".to_string(), __XlateObject::new()), ("vc".to_string(), __XlateObject::new())]) }),
-        );
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (1).to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("sink").to_string(),
+                            serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                        ),
+                        (
+                            ("vc").to_string(),
+                            serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "start")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2530,12 +2642,34 @@ impl ChangerImplDispatchTests {
     pub async fn test_apply_rejects_bad_buffer(&mut self) {
         let mut src = WaitAndConnectAudioSource();
         let mut sink = __XlateNamespace::new(vec![
-            ("audio_source".to_string(), serde_json::json!(src)),
-            ("set_semitones".to_string(), serde_json::json!(|v| ())),
+            (
+                "audio_source".to_string(),
+                serde_json::to_value(&(src)).unwrap(),
+            ),
+            (
+                "set_semitones".to_string(),
+                serde_json::to_value(&(|v| ())).unwrap(),
+            ),
         ]);
-        let mut cog = _cog(
-            serde_json::json!({ 1: serde_json::json!({ "sink": sink, "vc": __XlateObject::new() }) }),
-        );
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (1).to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (("sink").to_string(), serde_json::to_value(&(sink)).unwrap()),
+                        (
+                            ("vc").to_string(),
+                            serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "status")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2544,15 +2678,34 @@ impl ChangerImplDispatchTests {
         let mut src = WaitAndConnectAudioSource();
         let mut applied = vec![];
         let mut sink = __XlateNamespace::new(vec![
-            ("audio_source".to_string(), serde_json::json!(src)),
+            (
+                "audio_source".to_string(),
+                serde_json::to_value(&(src)).unwrap(),
+            ),
             (
                 "set_semitones".to_string(),
-                serde_json::json!(applied.append),
+                serde_json::to_value(&(applied.append)).unwrap(),
             ),
         ]);
-        let mut cog = _cog(
-            serde_json::json!({ 1: serde_json::json!({ "sink": sink, "vc": __XlateObject::new() }) }),
-        );
+        let mut cog = _cog(serde_json::Value::Object(
+            vec![(
+                (1).to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (("sink").to_string(), serde_json::to_value(&(sink)).unwrap()),
+                        (
+                            ("vc").to_string(),
+                            serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "status")).await;
         todo!(

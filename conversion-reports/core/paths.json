@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 77,
- "full": 67,
- "partial": 6,
+ "full": 65,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/paths.py:56:31",
@@ -13,22 +13,10 @@
    "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "core/paths.py:56:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `joinpath` has no rule"
-  },
-  {
    "src": "core/paths.py:61:38",
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/paths.py:61:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `joinpath` has no rule"
   }
  ],
  "partial_notes": [
@@ -43,6 +31,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/paths.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DATA_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/paths.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ASSETS_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/paths.py:40:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SHARED_ASSETS_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/paths.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FONTS_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

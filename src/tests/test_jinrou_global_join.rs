@@ -726,6 +726,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2029,12 +2088,12 @@ impl GlobalRelayLookupTest {
     }
     pub fn test_origin_channel_with_stale_local_game_finds_global(&mut self) {
         let mut cog = J.JinrouCog.__new__(J.JinrouCog);
-        let mut origin = Chan::new(serde_json::json!(1));
+        let mut origin = Chan::new(serde_json::to_value(&(1)).unwrap());
         let mut stale = crate::core::game::jinrou::game::JinrouGame::new();
         let mut g = crate::core::game::jinrou::game::JinrouGame::new();
         g.is_global = true;
         g.is_running = true;
-        g.channels = vec![origin, Chan::new(serde_json::json!(2))];
+        g.channels = vec![origin, Chan::new(serde_json::to_value(&(2)).unwrap())];
         cog.games = HashMap::from([(1, stale), ("global".to_string(), g)]);
         g.is_dead_player = |uid| true;
         let mut deleted = vec![];
@@ -2044,13 +2103,22 @@ impl GlobalRelayLookupTest {
         let mut msg = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![
-                    ("bot".to_string(), serde_json::json!(false)),
-                    ("id".to_string(), serde_json::json!(5))
-                ])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+                        ("id".to_string(), serde_json::to_value(&(5)).unwrap()),
+                    ])),
+                )
+                .unwrap(),
             ),
-            ("channel".to_string(), serde_json::json!(origin)),
-            ("delete".to_string(), serde_json::json!(delete)),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(origin)).unwrap(),
+            ),
+            (
+                "delete".to_string(),
+                serde_json::to_value(&(delete)).unwrap(),
+            ),
         ]);
         __xlate_block_on(J.JinrouCog.on_message(cog, msg));
         todo!(
@@ -2103,13 +2171,29 @@ impl GlobalNightSilenceTest {
         todo!("UNIMPLEMENTED: method `run_msg` has unannotated parameter `in_discussion`")
     }
     pub fn test_night_message_deleted(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.run_msg(false))
+                    .iter()
+                    .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_discussion_message_kept(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.run_msg(true))
+                    .iter()
+                    .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }

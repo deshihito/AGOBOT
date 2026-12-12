@@ -2,9 +2,9 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 265,
- "full": 221,
- "partial": 14,
+ "total": 355,
+ "full": 305,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/bg_cutout.py:25:0",
@@ -67,10 +67,40 @@
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "core/general/bg_cutout.py:134:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function verify_bgcut_token: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/bg_cutout.py:146:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:148:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (given, payload) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/bg_cutout.py:155:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/bg_cutout.py:157:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:158:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/bg_cutout.py:158:44",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/bg_cutout.py:180:0",
@@ -241,6 +271,12 @@
    "node": "Call",
    "rule": "py-stdlib-base64",
    "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/bg_cutout.py:153:42",
+   "node": "Call",
+   "rule": "py-stdlib-hmac",
+   "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
    "src": "core/general/bg_cutout.py:366:8",

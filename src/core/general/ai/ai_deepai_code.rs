@@ -16,6 +16,36 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -110,6 +140,23 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -761,6 +808,11 @@ pub fn __global__lane_version() -> &'static std::sync::Mutex<Option<String>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __global__models_cache() -> &'static std::sync::Mutex<Vec<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Vec<Value>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(vec![]))
+}
+
 #[derive(Clone, Debug)]
 pub struct DeepAICodeError {
     pub message: String,
@@ -860,7 +912,10 @@ pub fn _base_url() -> String {
 }
 
 pub fn _raw_machine_id() -> String {
-    for path in ("/sys/class/dmi/id/product_uuid", "/etc/machine-id").into_iter() {
+    for path in {
+        let __t = (("/sys/class/dmi/id/product_uuid", "/etc/machine-id"));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/ai_deepai_code.py:94:8)
         if value {
             return value;
@@ -883,18 +938,74 @@ pub fn machine_fingerprint() -> String {
 }
 
 pub fn build_headers(lane: Option<String>) -> HashMap<String, String> {
-    let mut headers = serde_json::json!({ "Api-Key": api_key(), "User-Agent": USER_AGENT, "X-DeepAI-Code-Instance": _INSTANCE_ID });
+    let mut headers = serde_json::Value::Object(
+        vec![
+            (
+                ("Api-Key").to_string(),
+                serde_json::to_value(&(api_key())).unwrap(),
+            ),
+            (
+                ("User-Agent").to_string(),
+                serde_json::to_value(&(USER_AGENT)).unwrap(),
+            ),
+            (
+                ("X-DeepAI-Code-Instance").to_string(),
+                serde_json::to_value(&(_INSTANCE_ID)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     let mut fingerprint = machine_fingerprint();
     if !(fingerprint).is_empty() {
-        headers["X-DeepAI-Code-Machine"] = serde_json::json!(fingerprint);
+        headers["X-DeepAI-Code-Machine"] = serde_json::to_value(&(fingerprint)).unwrap();
     }
     if (lane).is_some() {
-        headers["X-DeepAI-Code-Theos"] = serde_json::json!(lane);
+        headers["X-DeepAI-Code-Theos"] = serde_json::to_value(&(lane)).unwrap();
     }
     headers
 }
 
-// UNIMPLEMENTED: function `ensure_system_message` has unannotated parameter(s): messages (core/general/ai/ai_deepai_code.py:129:0)
+pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
+    if {
+        let __v = (messages).clone();
+        if !__v.is_empty() {
+            std::collections::HashSet::from(["system".to_string(), "developer".to_string()])
+                .contains(
+                    &format!(
+                        "{}",
+                        __get_str(&__xlate_index(&messages, 0 as i64), "role", "")
+                    )
+                    .to_lowercase(),
+                )
+        } else {
+            __v
+        }
+    } {
+        return messages;
+    }
+    vec![
+        (serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("system")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&(_SYSTEM_FALLBACK)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
+        .clone(),
+        serde_json::to_value(
+            &(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")),
+        )
+        .unwrap(),
+    ]
+}
 
 pub fn _retry_after(value: Option<String>) -> f64 {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope (core/general/ai/ai_deepai_code.py:141:4)
@@ -903,17 +1014,254 @@ pub fn _retry_after(value: Option<String>) -> f64 {
 
 // UNIMPLEMENTED: function `_request` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:148:0)
 
-// UNIMPLEMENTED: function `_raise_for_status` has unannotated parameter(s): payload (core/general/ai/ai_deepai_code.py:167:0)
+pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, String>) {
+    if (301, 302, 303, 307, 308).contains(&status) {
+        __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeの認証に失敗しました。Pi の `.env` の `DEEPAI_API_KEY` を確認してください。"));
+    }
+    if status < 400 {
+        return;
+    }
+    if (401, 404).contains(&status) {
+        __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeの認証に失敗しました。Pi の `.env` の `DEEPAI_API_KEY` を確認してください。"));
+    }
+    if status == 409 {
+        __xlate_raise(
+            "DeepAICodeBusy|DeepAICodeError|RuntimeError|Exception",
+            format!("{}", _retry_after(headers.get("Retry-After").cloned())),
+        );
+    }
+    if status == 403 {
+        let mut detail = "";
+        if (payload.is_object()) {
+            detail = format!("{}", {
+                let __v = (__get(&payload, "error")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    {
+                        let __v = (__get(&payload, "detail")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            ""
+                        }
+                    }
+                }
+            });
+        }
+        if detail.contains("email_unverified") {
+            __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAIアカウントのメール確認が完了していません。確認メールのリンクを開いてください。"));
+        }
+        __xlate_raise(
+            "DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeへのアクセスが拒否されました（403）。"),
+        );
+    }
+    __xlate_raise(
+        "DeepAICodeError|RuntimeError|Exception",
+        format!(
+            "{}",
+            format!("DeepAI Codeがエラーを返しました (HTTP {})", status)
+        ),
+    );
+}
 
 // UNIMPLEMENTED: function `_resolve_lane` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:196:0)
 
 // UNIMPLEMENTED: function `_models_with_lane` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:213:0)
 
-// UNIMPLEMENTED: function `_is_free` has unannotated parameter(s): theos_per_request (core/general/ai/ai_deepai_code.py:226:0)
+pub fn _is_free(theos_per_request: &Value) -> bool {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<bool> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                return Some(
+                    __xlate_parse_float(&__str_of(&theos_per_request).trim().to_string()) == 0.0,
+                );
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_parse_models` has unannotated parameter(s): payload (core/general/ai/ai_deepai_code.py:239:0)
+pub fn _parse_models(payload: &Value) -> Vec<Value> {
+    if (payload.is_object()) {
+        let mut raw = __get_or(
+            &payload,
+            "data",
+            serde_json::to_value(
+                &(__get_or(&payload, "models", serde_json::to_value(&(vec![])).unwrap())),
+            )
+            .unwrap(),
+        );
+    } else if (payload.is_array()) {
+        let mut raw = payload;
+    } else {
+        let mut raw = vec![];
+    }
+    let mut models: Vec<Value> = Vec::new();
+    for item in if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        raw
+    } else {
+        vec![]
+    } {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            continue;
+        }
+        let mut model_id = format!("{}", item.get("id") || !("").is_empty())
+            .trim()
+            .to_string();
+        if !(!(model_id).is_empty()) {
+            continue;
+        }
+        if format!("{}", item.get("api") || !("").is_empty())
+            .trim()
+            .to_string()
+            .to_lowercase()
+            .as_str()
+            == "openai-responses"
+        {
+            continue;
+        }
+        if !(_is_free(item.get("theosPerRequest"))) {
+            continue;
+        }
+        let mut inputs = item.get("input") || !(vec![]).is_empty();
+        models.push(todo!(
+            "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
+        ));
+    }
+    {
+        let mut __v = models.clone();
+        let __kf = |model| model["id"].lower();
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
-// UNIMPLEMENTED: function fetch_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_deepai_code.py:275:0)
+pub async fn fetch_models() -> Vec<Value> {
+    if !(!(api_key()).is_empty()) {
+        return vec![];
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Vec<Value>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:281:8)
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "DeepAICodeError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<Value>> {
+                                __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<Value>> {
+                                __data_logger().warning(&format!(
+                                    "{}",
+                                    "DeepAI Code: モデル一覧の取得に失敗しました"
+                                ));
+                                return Some(vec![]);
+                                None
+                            },
+                        ));
+                        match __h_res_8 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    *__global__models_cache().lock().unwrap() = models;
+    models
+}
 
 pub async fn model_choices() -> Vec<HashMap<String, String>> {
     if !(!(api_key()).is_empty()) {
@@ -944,9 +1292,19 @@ pub fn model_name(model_id: Option<String>) -> String {
         }
     }
     .removeprefix(PREFIX);
-    for model in _models_cache {
-        if model["id"] == bare {
-            return format!("{}", model["name"]);
+    for model in __global__models_cache().lock().unwrap().clone() {
+        if (model)
+            .get("id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+            .clone()
+            == bare
+        {
+            return __str_of(
+                &(model)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone(),
+            );
         }
     }
     bare || !("DeepAI Code").is_empty()
@@ -962,9 +1320,24 @@ pub fn supports_images(model_id: String) -> bool {
         }
     }
     .removeprefix(PREFIX);
-    _models_cache
-        .into_iter()
-        .any(|model| *model["id"] == bare && *model.get("supports_images"))
+    __global__models_cache()
+        .lock()
+        .unwrap()
+        .clone()
+        .iter()
+        .any(|model| {
+            let __v = ((*model)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()
+                == bare)
+                .clone();
+            if __v {
+                __get(&*model, "supports_images")
+            } else {
+                __v
+            }
+        })
 }
 
 pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
@@ -972,27 +1345,145 @@ pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
 }
 
 pub async fn _ensure_free_model(bare: String) {
-    let mut models = _models_cache || (fetch_models()).await;
-    if !(models) {
+    let mut models = {
+        let __v = (__global__models_cache().lock().unwrap().clone()).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            (fetch_models()).await
+        }
+    };
+    if !(!(models).is_empty()) {
         __xlate_raise("DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeのモデル一覧を確認できないため、実行できませんでした。しばらくしてから再試行してください。"));
     }
     let mut r#match = models
-        .into_iter()
-        .filter(|model| model["id"] == bare)
+        .iter()
+        .cloned()
+        .filter(|model| {
+            (model)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()
+                .as_str()
+                == Some(bare.as_str())
+        })
         .map(|model| model)
-        .into_iter()
+        .iter()
+        .cloned()
         .next()
         .unwrap_or(());
-    if r#match.is_none() || !(r#match.get("free")) {
+    if r#match.is_none() || !(__truthy(&__get(&r#match, "free"))) {
         __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }
 }
 
-// UNIMPLEMENTED: function fetch_theos: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_deepai_code.py:350:0)
+pub async fn fetch_theos() -> Option<Value> {
+    if !(!(api_key()).is_empty()) {
+        return None;
+    }
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:354:4)
+    Some(
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            payload
+        } else {
+            ()
+        },
+    )
+}
 
-// UNIMPLEMENTED: function `chat_completion` has unannotated parameter(s): messages, tools, tool_choice (core/general/ai/ai_deepai_code.py:361:0)
+// UNIMPLEMENTED: function `chat_completion` has unannotated parameter(s): tool_choice (core/general/ai/ai_deepai_code.py:361:0)
 
-// UNIMPLEMENTED: function `chat` has unannotated parameter(s): messages (core/general/ai/ai_deepai_code.py:408:0)
+pub async fn chat(
+    model_id: String,
+    messages: Vec<Value>,
+    max_tokens: i64,
+    timeout_seconds: Option<f64>,
+) -> String {
+    if !(!(api_key()).is_empty()) {
+        __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI CodeのAPIキーが未設定です。Pi の `.env` に `DEEPAI_API_KEY` を設定してください。"));
+    }
+    let mut bare = {
+        let __v = (model_id).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .removeprefix(PREFIX);
+    if !(bare) {
+        __xlate_raise(
+            "DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeのモデルが指定されていません。"),
+        );
+    }
+    (_ensure_free_model(bare)).await;
+    let mut shaped = ensure_system_message(messages.iter().cloned().collect::<Vec<_>>());
+    let mut total_chars = shaped
+        .iter()
+        .map(|message| {
+            ((format!("{}", __get_str(&message, "content", "")))
+                .chars()
+                .count() as i64)
+        })
+        .sum::<i64>();
+    if total_chars > MAX_PROMPT_CHARS {
+        __xlate_raise(
+            "DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeへ送る内容は32,000文字までです。"),
+        );
+    }
+    let mut payload = serde_json::Value::Object(
+        vec![
+            (
+                ("model").to_string(),
+                serde_json::to_value(&(bare)).unwrap(),
+            ),
+            (
+                ("messages").to_string(),
+                serde_json::to_value(&(shaped)).unwrap(),
+            ),
+            (
+                ("max_tokens").to_string(),
+                serde_json::to_value(&(max_tokens)).unwrap(),
+            ),
+            (
+                ("stream").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    let mut timeout = if (timeout_seconds).is_some() {
+        aiohttp.ClientTimeout()
+    } else {
+        TIMEOUT
+    };
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:433:4)
+    _raise_for_status(status, data, headers);
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (content) escape into enclosing scope (core/general/ai/ai_deepai_code.py:445:4)
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        let mut content = content
+            .into_iter()
+            .filter(|part| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            })
+            .map(|part| part.get("text", ""))
+            .join("\n");
+    }
+    let mut text = format!("{}", content || !("").is_empty())
+        .trim()
+        .to_string();
+    if !(!(text).is_empty()) {
+        __xlate_raise(
+            "DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeから空の回答が返りました。"),
+        );
+    }
+    text
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -1002,7 +1493,6 @@ pub fn main() {
             .iter()
             .map(|__b| format!("{:02x}", __b))
             .collect::<String>();
-        // UNIMPLEMENTED: annotated assignment `_models_cache` has an unsupported type annotation (core/general/ai/ai_deepai_code.py:56:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

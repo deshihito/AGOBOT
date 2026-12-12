@@ -2,9 +2,9 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 235,
- "full": 189,
- "partial": 23,
+ "total": 688,
+ "full": 602,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:33:0",
@@ -13,28 +13,16 @@
    "reason": "import `typing` has runtime use (Protocol) and is not erased"
   },
   {
-   "src": "tools/economy_reset.py:57:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function reset_pool_state: return type annotation has no Rust equivalent in v1"
+   "src": "tools/economy_reset.py:69:4",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tools/economy_reset.py:66:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `clear_gambling_sessions` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "tools/economy_reset.py:74:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `summarize_users` has unannotated parameter(s): rows"
-  },
-  {
-   "src": "tools/economy_reset.py:83:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `is_reset_state` has unannotated parameter(s): rows, pool_raw"
+   "src": "tools/economy_reset.py:70:4",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tools/economy_reset.py:101:0",
@@ -43,10 +31,46 @@
    "reason": "inheritance from Protocol is not supported in v1"
   },
   {
-   "src": "tools/economy_reset.py:119:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `fetch_all` return type annotation has no Rust equivalent"
+   "src": "tools/economy_reset.py:123:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:123:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:123:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `range` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:123:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:129:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:130:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:131:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tools/economy_reset.py:138:9",
@@ -73,40 +97,172 @@
    "reason": "method `execute` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:153:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _read_json: return type annotation has no Rust equivalent in v1"
+   "src": "tools/economy_reset.py:155:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tools/economy_reset.py:160:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_write_json` has unannotated parameter(s): payload"
+   "src": "tools/economy_reset.py:155:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:171:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function describe_current: return type annotation has no Rust equivalent in v1"
+   "src": "tools/economy_reset.py:161:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tools/economy_reset.py:184:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function apply_reset: return type annotation has no Rust equivalent in v1"
+   "src": "tools/economy_reset.py:161:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:227:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function restore_backup: return type annotation has no Rust equivalent in v1"
+   "src": "tools/economy_reset.py:162:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `with_suffix` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:250:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_print_summary` has unannotated parameter(s): summary"
+   "src": "tools/economy_reset.py:163:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:163:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write_text` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:164:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:175:30",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "tools/economy_reset.py:195:15",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "tools/economy_reset.py:199:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:199:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:203:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:204:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_bytes` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:204:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write_bytes` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:206:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:206:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:223:11",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "tools/economy_reset.py:239:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:241:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:241:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:242:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_bytes` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:242:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write_bytes` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:245:11",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "tools/economy_reset.py:252:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/economy_reset.py:253:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/economy_reset.py:253:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/economy_reset.py:256:8",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "tools/economy_reset.py:290:8",
@@ -183,16 +339,58 @@
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "tools/economy_reset.py:113:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   "src": "tools/economy_reset.py:60:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/economy_reset.py:76:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/economy_reset.py:127:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tools/economy_reset.py:139:17",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/economy_reset.py:201:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/economy_reset.py:206:22",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tools/economy_reset.py:213:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/economy_reset.py:233:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/economy_reset.py:237:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tools/economy_reset.py:273:11",

@@ -1193,6 +1193,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2489,57 +2548,110 @@ impl NormalizeTest {
     pub fn test_nfkc_kana_lower(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::globalchat::globalchat_moderation::normalize(
+                (crate::core::support::globalchat::globalchat_moderation::normalize(
                     "ＳＰＡＭ スパム ｽﾊﾟﾑ".to_string(),
-                )
+                ))
                 .to_string(),
             ),
-            __XlatePyVal::Str("spamすぱむすぱむ".to_string()),
+            __XlatePyVal::Str(("spamすぱむすぱむ").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_find_ng_word(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
+                "おまえ ｼ ﾈ".to_string(),
+                vec!["しね".to_string()],
+            )) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("しね").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
+                "FUCK".to_string(),
+                crate::core::support::globalchat::globalchat_moderation::DEFAULT_NG_WORDS,
+            )) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("fuck").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
+                "https://Discord.gg/abc".to_string(),
+                crate::core::support::globalchat::globalchat_moderation::DEFAULT_NG_WORDS,
+            )) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("discord.gg/").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
+                "シネマに行こう".to_string(),
+                crate::core::support::globalchat::globalchat_moderation::DEFAULT_NG_WORDS,
+            )) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
+                "hello".to_string(),
+                vec!["".to_string(), " ".to_string()],
+            )) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_parse(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::support::globalchat::globalchat_moderation::parse_words(
+                (crate::core::support::globalchat::globalchat_moderation::parse_words(
                     "スパム、すぱむ\nad, ".to_string(),
-                )
+                ))
                 .iter()
-                .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
+                .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
-                __XlatePyVal::Str("スパム".to_string()),
-                __XlatePyVal::Str("ad".to_string()),
+                __XlatePyVal::Str(("スパム").to_string()),
+                __XlatePyVal::Str(("ad").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::support::globalchat::globalchat_moderation::parse_ids(
+                (crate::core::support::globalchat::globalchat_moderation::parse_ids(
                     "<@1>, 2 2 x <#3>".to_string(),
-                )
+                ))
                 .iter()
-                .map(|__pyv_3| __XlatePyVal::Int((*__pyv_3) as i128))
+                .map(|__pyv_13| __XlatePyVal::Int((*(__pyv_13)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -2673,7 +2785,7 @@ impl FakeChannel {
         };
         __this.id = cid;
         __this.guild = guild;
-        __this.hook = __XlateNamespace::new(vec![("name".to_string(), serde_json::json!("GlobalChat-Webhook")), ("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        __this.hook = __XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("GlobalChat-Webhook")).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2856,20 +2968,30 @@ impl CogTest {
         self.g1 = guild(1);
         self.g2 = guild(2);
         self.g3 = guild(3);
-        self.c1 = FakeChannel::new(serde_json::json!(11), serde_json::json!(self.g1));
-        self.c2 = FakeChannel::new(serde_json::json!(22), serde_json::json!(self.g2));
-        self.c3 = FakeChannel::new(serde_json::json!(33), serde_json::json!(self.g3));
+        self.c1 = FakeChannel::new(
+            serde_json::to_value(&(11)).unwrap(),
+            serde_json::to_value(&(self.g1)).unwrap(),
+        );
+        self.c2 = FakeChannel::new(
+            serde_json::to_value(&(22)).unwrap(),
+            serde_json::to_value(&(self.g2)).unwrap(),
+        );
+        self.c3 = FakeChannel::new(
+            serde_json::to_value(&(33)).unwrap(),
+            serde_json::to_value(&(self.g3)).unwrap(),
+        );
         let mut chans = (self.c1, self.c2, self.c3)
             .into_iter()
             .map(|c| (c.id, c))
             .collect::<std::collections::HashMap<_, _>>();
         let mut bot = __XlateNamespace::new(vec![(
             "get_channel".to_string(),
-            serde_json::json!(chans.get),
+            serde_json::to_value(&(chans.get)).unwrap(),
         )]);
-        self.cog = Some(serde_json::json!(globalchat
-            .GlobalChatCog
-            .__new__(globalchat.GlobalChatCog)));
+        self.cog = Some(
+            serde_json::to_value(&(globalchat.GlobalChatCog.__new__(globalchat.GlobalChatCog)))
+                .unwrap(),
+        );
         self.cog.bot = bot;
         self.cog.save_file = std::path::PathBuf::from(&tmp.name())
             .join(&"gc.json")
@@ -2894,7 +3016,7 @@ impl CogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        m.author.send.assert_awaited_once();
+        m.get_attr("author").send.assert_awaited_once();
     }
     pub async fn test_source_guild_word_blocks_everywhere(&mut self) {
         (r#mod.save(1)).await;
@@ -2912,9 +3034,9 @@ impl CogTest {
     }
     pub async fn test_dm_fail_falls_back_to_reply(&mut self) {
         let mut m = self.msg("死ね", 7);
-        m.author.send.side_effect = RuntimeError("closed");
+        m.get_attr("author").send.side_effect = RuntimeError("closed");
         (self.cog.on_message(m)).await;
-        m.add_reaction
+        m.get_attr("add_reaction")
             .assert_awaited_with("<:failed:1490986584676368535>");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2945,14 +3067,11 @@ impl CogTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut notified = msgs
-            .into_iter()
-            .map(|m| m.author.send.await_count)
+            .iter()
+            .map(|m| m.get_attr("author").send.await_count)
             .sum::<i64>();
-        __xlate_assert_eq(
-            __XlatePyVal::Int((notified) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
 }

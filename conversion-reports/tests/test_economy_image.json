@@ -2,9 +2,9 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 652,
- "full": 505,
- "partial": 43,
+ "total": 660,
+ "full": 520,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_economy_image.py:18:0",
@@ -95,18 +95,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:81:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_image.py:81:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ohlc_buckets` has no rule"
   },
   {
    "src": "tests/test_economy_image.py:83:14",
@@ -355,24 +343,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_economy_image.py:172:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:173:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:174:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_image.py:175:18",
    "node": "MethodCall",
    "rule": null,
@@ -419,12 +389,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_machine` has no rule"
-  },
-  {
-   "src": "tests/test_economy_image.py:203:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `workshop_panel_content` has no rule"
   },
   {
    "src": "tests/test_economy_image.py:207:26",
@@ -829,12 +793,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_economy_image.py:256:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_economy_image.py:259:21",

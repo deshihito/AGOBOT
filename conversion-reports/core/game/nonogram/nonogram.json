@@ -2,8 +2,8 @@
  "source": "core/game/nonogram/nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 330,
- "full": 313,
+ "total": 342,
+ "full": 326,
  "partial": 9,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `pick` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/game/nonogram/nonogram.py:78:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/game/nonogram/nonogram.py:82:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/game/nonogram/nonogram.py:86:19",
@@ -50,6 +38,12 @@
   },
   {
    "src": "core/game/nonogram/nonogram.py:108:29",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `>2` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:113:28",
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `>2` on a value whose type is not statically known is unsupported"

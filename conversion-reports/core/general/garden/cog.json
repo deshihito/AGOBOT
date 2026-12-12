@@ -2,8 +2,8 @@
  "source": "core/general/garden/cog.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 14,
+ "total": 123,
+ "full": 108,
  "partial": 4,
  "unsupported": [
   {
@@ -19,12 +19,6 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/general/garden/cog.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.garden.render` has unresolved symbol(s): render_garden_png"
-  },
-  {
    "src": "core/general/garden/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
@@ -37,10 +31,28 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "core/general/garden/cog.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_pot_line` has unannotated parameter(s): plant"
+   "src": "core/general/garden/cog.py:42:21",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.0f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/garden/cog.py:44:26",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.0f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/garden/cog.py:49:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format_duration` has no rule"
+  },
+  {
+   "src": "core/general/garden/cog.py:51:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format_duration` has no rule"
   },
   {
    "src": "core/general/garden/cog.py:55:0",

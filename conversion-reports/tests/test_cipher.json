@@ -2,21 +2,15 @@
  "source": "tests/test_cipher.py",
  "from": "python",
  "to": "rust",
- "total": 281,
- "full": 240,
- "partial": 3,
+ "total": 396,
+ "full": 381,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_cipher.py:4:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES"
-  },
-  {
-   "src": "tests/test_cipher.py:9:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_game` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_cipher.py:15:0",
@@ -31,73 +25,7 @@
    "reason": "function `play_round` has unannotated parameter(s): game, decode0, decode1, intercept0, intercept1"
   },
   {
-   "src": "tests/test_cipher.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:56:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:57:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_cipher.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:65:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -109,73 +37,13 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_cipher.py:70:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `submit_hints` has no rule"
-  },
-  {
-   "src": "tests/test_cipher.py:71:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `submit_hints` has no rule"
-  },
-  {
-   "src": "tests/test_cipher.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
-  },
-  {
    "src": "tests/test_cipher.py:80:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_cipher.py:81:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:86:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
-  },
-  {
-   "src": "tests/test_cipher.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:89:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
-  },
-  {
    "src": "tests/test_cipher.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:92:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -187,55 +55,19 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_cipher.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_cipher.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cipher.py:112:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hints_by_slot` has no rule"
-  },
-  {
-   "src": "tests/test_cipher.py:113:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_cipher.py:113:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_cipher.py:114:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
+  {
+   "src": "tests/test_cipher.py:9:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_game` inferred as `CipherGame`"
+  },
   {
    "src": "tests/test_cipher.py:35:8",
    "node": "For",
@@ -253,6 +85,18 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_cipher.py:113:45",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_cipher.py:114:29",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict keys lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

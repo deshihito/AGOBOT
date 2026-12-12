@@ -114,7 +114,7 @@
    "src": "core/game/jinrou/game.py:79:15",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/game/jinrou/game.py:81:8",

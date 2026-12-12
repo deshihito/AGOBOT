@@ -2,8 +2,8 @@
  "source": "tests/test_koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 591,
- "full": 532,
+ "total": 604,
+ "full": 547,
  "partial": 12,
  "unsupported": [
   {
@@ -253,12 +253,6 @@
    "reason": "unknown function `cpu_decide` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:114:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_koikoi.py:130:40",
    "node": "MethodCall",
    "rule": null,
@@ -269,12 +263,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:141:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_koikoi.py:142:8",

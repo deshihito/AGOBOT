@@ -1000,6 +1000,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2311,7 +2370,7 @@ impl RenderMemeTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
     }
     pub fn test_returns_png_and_draws_text(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
@@ -2336,17 +2395,16 @@ impl RenderMemeTest {
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
                 .into_iter()
                 .sum::<i64>();
-        __xlate_assert_cmp(
-            __XlatePyVal::Int((whites) as i128),
-            __XlatePyVal::Int((50) as i128),
-            "greater",
-            self.__base.long_message,
-            Some(format!("{}", "上テキストの白文字が描かれていません")),
+        todo!(
+            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_top_only_and_bottom_only(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
-        for (top, bottom) in (("上だけ", ""), ("", "下だけ")).into_iter() {
+        for (top, bottom) in {
+            let __t = ((("上だけ", ""), ("", "下だけ")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut data =
                 crate::core::general::meme::render_meme_png(base, top, bottom, self.font_path);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2448,12 +2506,12 @@ impl RenderMemeTest {
     }
     pub fn test_long_text_still_renders(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
-        let mut long_top = "これはとても長いテキストです" * 20;
-        let mut long_bottom = "abcdefghijklmnopqrstuvwxyz" * 20;
+        let mut long_top = ("これはとても長いテキストです").repeat((20).max(0) as usize);
+        let mut long_bottom = ("abcdefghijklmnopqrstuvwxyz").repeat((20).max(0) as usize);
         let mut data = crate::core::general::meme::render_meme_png(
             base,
-            long_top.to_string(),
-            long_bottom.to_string(),
+            long_top,
+            long_bottom,
             self.font_path,
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
@@ -2466,7 +2524,7 @@ impl RenderMemeTest {
     }
     pub fn test_text_is_truncated_to_limit(&mut self) {
         let mut cleaned = __xlate_slice_str(
-            &crate::core::general::miq::miq::_miq_clean_text("あ" * 300),
+            &crate::core::general::miq::miq::_miq_clean_text(("あ").repeat((300).max(0) as usize)),
             None,
             Some(crate::core::general::meme::MEME_MAX_TEXT as i64),
             None,
@@ -2480,7 +2538,7 @@ impl RenderMemeTest {
         );
         let mut data = crate::core::general::meme::render_meme_png(
             _image_bytes((800, 600), (70, 130, 200)),
-            "あ" * 300.to_string(),
+            ("あ").repeat((300).max(0) as usize),
             "".to_string(),
             self.font_path,
         );
@@ -2550,8 +2608,8 @@ impl MemeFontTest {
     pub fn test_meme_font_path_found(&mut self) {
         let mut path = crate::core::general::meme::_meme_font_path();
         {
-            let __v = match &path {
-                Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
+            let __v = match &(path) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -2563,7 +2621,7 @@ impl MemeFontTest {
             }
         };
         __xlate_assert_true(
-            __XlatePyVal::Bool(std::path::Path::new(&path).exists()),
+            __XlatePyVal::Bool((std::path::Path::new(&path).exists())),
             self.__base.long_message,
             None,
         );
@@ -2686,8 +2744,7 @@ impl MemeRegistryTest {
             .find(|(__k, _)| *__k == "make_image")
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .chars()
-            .map(|__c| __c.to_string())
+            .into_iter()
             .filter_map(|__comp_item| {
                 let (_label, value) = __comp_item.clone();
                 Some(value)
@@ -2695,10 +2752,10 @@ impl MemeRegistryTest {
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                std::collections::HashSet::from([
+                (std::collections::HashSet::from([
                     "meme_create".to_string(),
                     "meme_help".to_string(),
-                ]) <= values,
+                ]) <= values),
             ),
             self.__base.long_message,
             None,
@@ -2720,7 +2777,17 @@ impl MemeRegistryTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:meme_create").to_string()),
+            __XlatePyVal::Set(
+                (action_registry.AI_BLOCKED_IDS)
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

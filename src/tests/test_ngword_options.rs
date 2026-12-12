@@ -1299,6 +1299,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2597,69 +2656,78 @@ impl CharLogicTest {
     pub fn test_normalize_kana(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::ngword::cog::normalize_kana("アッキャ".to_string())
+                (crate::core::support::ngword::cog::normalize_kana("アッキャ".to_string()))
                     .to_string(),
             ),
-            __XlatePyVal::Str("あつきや".to_string()),
+            __XlatePyVal::Str(("あつきや").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::support::ngword::cog::normalize_kana("がっこう".to_string())
+                (crate::core::support::ngword::cog::normalize_kana("がっこう".to_string()))
                     .to_string(),
             ),
-            __XlatePyVal::Str("がつこう".to_string()),
+            __XlatePyVal::Str(("がつこう").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_contains_ng_char(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::support::ngword::cog::contains_ng_char(
-                "アイス".to_string(),
-                "あ".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::support::ngword::cog::contains_ng_char(
+                    "アイス".to_string(),
+                    "あ".to_string(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::support::ngword::cog::contains_ng_char(
-                "ちょっと".to_string(),
-                "よ".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::support::ngword::cog::contains_ng_char(
+                    "ちょっと".to_string(),
+                    "よ".to_string(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::support::ngword::cog::contains_ng_char(
-                "ちょっと".to_string(),
-                "つ".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::support::ngword::cog::contains_ng_char(
+                    "ちょっと".to_string(),
+                    "つ".to_string(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::support::ngword::cog::contains_ng_char(
-                "がんばる".to_string(),
-                "か".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::support::ngword::cog::contains_ng_char(
+                    "がんばる".to_string(),
+                    "か".to_string(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::support::ngword::cog::contains_ng_char(
-                "雨".to_string(),
-                "あ".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::support::ngword::cog::contains_ng_char(
+                    "雨".to_string(),
+                    "あ".to_string(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::support::ngword::cog::contains_ng_char(
-                (),
-                "あ".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::support::ngword::cog::contains_ng_char((), "あ".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2670,8 +2738,8 @@ impl CharLogicTest {
             __XlatePyVal::Int(((pool).len() as i64) as i128),
             __XlatePyVal::Int(
                 ((pool
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -2689,20 +2757,32 @@ impl CharLogicTest {
             .chars()
             .map(|__c| __c.to_string())
         {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(
+                __XlatePyVal::Str((c).to_string()),
+                __XlatePyVal::List(
+                    (pool)
+                        .iter()
+                        .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
         for c in pool {
             __xlate_assert_eq(
-                __XlatePyVal::Int(((c).len() as i64) as i128),
+                __XlatePyVal::Int(((c).chars().count() as i64) as i128),
                 __XlatePyVal::Int((1) as i128),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_true(
-                __XlatePyVal::Bool({
-                    let __cmp_0 = c;
-                    ("あ" <= __cmp_0) && (__cmp_0 <= "ゖ")
-                }),
+                __XlatePyVal::Bool(
+                    ({
+                        let __cmp_2 = c;
+                        ("あ" <= __cmp_2.as_str()) && (__cmp_2.as_str() <= "ゖ")
+                    }),
+                ),
                 self.__base.long_message,
                 None,
             );
@@ -2717,35 +2797,38 @@ impl CharLogicTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for uid in (1, 2, 3).into_iter() {
+        for uid in {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_ngword_options.py:46:12)
         }
         g.deal(__XlateRandom::new_seeded(0));
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                g.words
+                (g.words
                     .values()
                     .into_iter()
-                    .all(|w| ngword.NG_CHARS.contains(&*w)),
+                    .all(|w| ngword.NG_CHARS.contains(&*w))),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let __pyt_2 = crate::core::game::hub::cog::NG_TIME_CHOICES;
+                let __pyt_4 = (crate::core::game::hub::cog::NG_TIME_CHOICES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_2.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_2.1) as i128),
-                    __XlatePyVal::Int((*&__pyt_2.2) as i128),
+                    __XlatePyVal::Int((*(&__pyt_4.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_4.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_4.2)) as i128),
                 ])
             },
             {
-                let __pyt_4 = crate::core::support::ngword::cog::TIME_CHOICES;
+                let __pyt_6 = (crate::core::support::ngword::cog::TIME_CHOICES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*&__pyt_4.0) as i128),
-                    __XlatePyVal::Int((*&__pyt_4.1) as i128),
-                    __XlatePyVal::Int((*&__pyt_4.2) as i128),
+                    __XlatePyVal::Int((*(&__pyt_6.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_6.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_6.2)) as i128),
                 ])
             },
             self.__base.long_message,
@@ -2823,10 +2906,12 @@ impl CharModeFlowTest {
     pub async fn test_char_mode_elimination_and_time(&mut self) {
         let mut guild = FakeGuild::new(1);
         let mut channel = FakeChannel::new(510, guild, "game".to_string());
-        let mut members = (1, 2, 3)
-            .into_iter()
-            .map(|i| FakeMember::new(i, guild, ()))
-            .collect::<Vec<_>>();
+        let mut members = {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|i| FakeMember::new(i, guild, ()))
+        .collect::<Vec<_>>();
         let mut cog = ngword.NGWord(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ngword_options.py:59:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2906,7 +2991,7 @@ impl HubOptionsTest {
         let mut guild = FakeGuild::new(1);
         let mut channel = FakeChannel::new(520, guild, "game".to_string());
         let mut host = FakeMember::new(1, guild, ());
-        let mut seen = serde_json::json!({});
+        let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
         #[derive(Debug)]
         pub struct FakeNG {}
         impl FakeNG {
@@ -2914,7 +2999,7 @@ impl HubOptionsTest {
         }
         let mut hub = game.GameHub(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "NGWord" { FakeNG() } else { () }),
+            serde_json::to_value(&(|name| if name == "NGWord" { FakeNG() } else { () })).unwrap(),
         )]));
         let mut view = game.GameDetailView(hub, "ngword");
         let mut message = FakeMessage::new(channel, (), (), (), view);
@@ -2936,15 +3021,15 @@ impl HubOptionsTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (press(view, "recruit", FakeInteraction::new(host, channel, (), ()))).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&seen),
+            __xlate_py_from_json(&(seen)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("minutes".to_string()),
+                    __XlatePyVal::Str(("minutes").to_string()),
                     __XlatePyVal::Int((3) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("mode".to_string()),
-                    __XlatePyVal::Str("word".to_string()),
+                    __XlatePyVal::Str(("mode").to_string()),
+                    __XlatePyVal::Str(("word").to_string()),
                 ),
             ]),
             self.__base.long_message,
@@ -2964,15 +3049,15 @@ impl HubOptionsTest {
         .await;
         (press(view, "recruit", FakeInteraction::new(host, channel, (), ()))).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&seen),
+            __xlate_py_from_json(&(seen)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("minutes".to_string()),
+                    __XlatePyVal::Str(("minutes").to_string()),
                     __XlatePyVal::Int((10) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("mode".to_string()),
-                    __XlatePyVal::Str("char".to_string()),
+                    __XlatePyVal::Str(("mode").to_string()),
+                    __XlatePyVal::Str(("char").to_string()),
                 ),
             ]),
             self.__base.long_message,
@@ -2983,9 +3068,9 @@ impl HubOptionsTest {
         let mut view = game.GameDetailView(__XlateNamespace::new(vec![]), "uno");
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                view.children.into_iter().any(|c| {
+                (view.children.into_iter().any(|c| {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                }),
+                })),
             ),
             self.__base.long_message,
             None,

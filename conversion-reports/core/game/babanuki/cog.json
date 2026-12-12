@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 145,
- "full": 115,
- "partial": 7,
+ "total": 171,
+ "full": 140,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:20:0",
@@ -79,10 +79,10 @@
    "reason": "method `active` return type annotation has no Rust equivalent"
   },
   {
-   "src": "core/game/babanuki/cog.py:120:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `current` cannot be determined uniquely from its return statements"
+   "src": "core/game/babanuki/cog.py:124:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/babanuki/cog.py:128:4",
@@ -181,6 +181,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:120:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current` inferred as `Option<Value>`"
   },
   {
    "src": "core/game/babanuki/cog.py:161:8",

@@ -27,6 +27,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -307,12 +309,39 @@ pub const FLUSH_EVERY_EVENTS: i64 = 5;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        (std::env::var(&"VOICE_RESTORE_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"VOICE_RESTORE_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
-// UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/vc/voice_restore.py:60:0)
+pub fn _empty_data() -> Value {
+    serde_json::Value::Object(
+        {
+            let __t = (SECTIONS);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
+            .into_iter()
+        }
+        .map(|name| {
+            (
+                name.to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )
+        })
+        .collect::<serde_json::Map<_, _>>(),
+    )
+}
 
 // UNIMPLEMENTED: class VoiceRestoreStore: inheritance from DirtyFlushMixin is not supported in v1 (core/vc/voice_restore.py:64:0)
 

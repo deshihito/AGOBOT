@@ -625,10 +625,11 @@ impl Store {
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };
-        __this._lock = Some(serde_json::json!(__import__("threading").Lock()));
-        __this.conn = Some(serde_json::json!(
-            sqlite3.connect(__this.db_path.to_string_lossy().into_owned())
-        ));
+        __this._lock = Some(serde_json::to_value(&(__import__("threading").Lock())).unwrap());
+        __this.conn = Some(
+            serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned())))
+                .unwrap(),
+        );
         __this.conn.row_factory = sqlite3.Row;
         __this.conn.executescript(SCHEMA);
         let mut proj_cols = __this
@@ -734,8 +735,27 @@ impl Store {
         );
         token
     }
-    pub fn user_for_session<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `user_for_session` return type annotation has no Rust equivalent")
+    pub fn user_for_session(&mut self, token: Option<String>) -> Option<Value> {
+        if !((token).is_some()) {
+            return None;
+        }
+        let mut row = self._one(
+            "SELECT user_id, expires_at FROM sessions WHERE token=?".to_string(),
+            (token,),
+        );
+        if !(row)
+            || row["expires_at"]
+                < (std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64() as i64)
+        {
+            return None;
+        }
+        Some(self._one(
+            "SELECT * FROM users WHERE id=?".to_string(),
+            (row["user_id"],),
+        ))
     }
     pub fn drop_session(&mut self, token: String) {
         self._exec("DELETE FROM sessions WHERE token=?".to_string(), (token,));
@@ -743,8 +763,11 @@ impl Store {
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
         self._exec("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at".to_string(), (user_id, token, login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
     }
-    pub fn github<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `github` return type annotation has no Rust equivalent")
+    pub fn github(&mut self, user_id: i64) -> Option<Value> {
+        Some(self._one(
+            "SELECT * FROM github_connections WHERE user_id=?".to_string(),
+            (user_id,),
+        ))
     }
     pub fn drop_github(&mut self, user_id: i64) {
         self._exec(
@@ -765,11 +788,14 @@ impl Store {
             "UNIMPLEMENTED: method `create_project` return type annotation has no Rust equivalent"
         )
     }
-    pub fn projects_of<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `projects_of` return type annotation has no Rust equivalent")
+    pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {
+        self._all(
+            "SELECT * FROM projects WHERE user_id=? ORDER BY created_at DESC".to_string(),
+            (user_id,),
+        )
     }
-    pub fn project<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `project` return type annotation has no Rust equivalent")
+    pub fn project(&mut self, pid: String) -> Option<Value> {
+        Some(self._one("SELECT * FROM projects WHERE id=?".to_string(), (pid,)))
     }
     pub fn create_job<__T0, __T1, __T2, __T3, __T4>(
         &mut self,
@@ -781,19 +807,23 @@ impl Store {
     ) {
         todo!("UNIMPLEMENTED: method `create_job` return type annotation has no Rust equivalent")
     }
-    pub fn job<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `job` return type annotation has no Rust equivalent")
+    pub fn job(&mut self, jid: String) -> Option<Value> {
+        Some(self._one("SELECT * FROM jobs WHERE id=?".to_string(), (jid,)))
     }
-    pub fn jobs_of_project<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!(
-            "UNIMPLEMENTED: method `jobs_of_project` return type annotation has no Rust equivalent"
+    pub fn jobs_of_project(&mut self, project_id: String, limit: i64) -> Vec<Value> {
+        self._all(
+            "SELECT * FROM jobs WHERE project_id=? ORDER BY created_at DESC LIMIT ?".to_string(),
+            (project_id, limit),
         )
     }
-    pub fn queued_jobs(&mut self) {
-        todo!("UNIMPLEMENTED: method `queued_jobs` return type annotation has no Rust equivalent")
+    pub fn queued_jobs(&mut self) -> Vec<Value> {
+        self._all(
+            "SELECT * FROM jobs WHERE status='queued' ORDER BY created_at ASC".to_string(),
+            (),
+        )
     }
-    pub fn active_jobs(&mut self) {
-        todo!("UNIMPLEMENTED: method `active_jobs` return type annotation has no Rust equivalent")
+    pub fn active_jobs(&mut self) -> Vec<Value> {
+        self._all("SELECT * FROM jobs WHERE status='running'".to_string(), ())
     }
     pub fn count_user_jobs_since(&mut self, user_id: i64, since_ts: i64) -> i64 {
         let mut row = self._one(
@@ -810,7 +840,13 @@ impl Store {
         if !(!(fields).is_empty()) {
             return;
         }
-        let mut cols = fields.into_iter().map(|k| format!("{}=?", k)).join(", ");
+        let mut cols = (fields)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|k| format!("{}=?", k))
+            .join(", ");
         self._exec(
             format!("UPDATE jobs SET {}, updated_at=? WHERE id=?", cols),
             (

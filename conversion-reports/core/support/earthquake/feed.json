@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 252,
- "partial": 13,
+ "total": 360,
+ "full": 330,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/earthquake/feed.py:104:0",
@@ -65,12 +65,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `prune_state` has unannotated parameter(s): state"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:301:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `group_points` has unannotated parameter(s): points"
   },
   {
    "src": "core/support/earthquake/feed.py:336:11",
@@ -160,6 +154,36 @@
   },
   {
    "src": "core/support/earthquake/feed.py:217:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:310:44",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:311:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:317:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:320:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:321:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

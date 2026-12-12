@@ -2604,10 +2604,10 @@ impl QuestFetcher {
             ),
         ]);
         if (self._etag).is_some() {
-            headers["If-None-Match"] = serde_json::json!(self._etag);
+            headers["If-None-Match"] = serde_json::to_value(&(self._etag)).unwrap();
         }
         if (self._last_modified).is_some() {
-            headers["If-Modified-Since"] = serde_json::json!(self._last_modified);
+            headers["If-Modified-Since"] = serde_json::to_value(&(self._last_modified)).unwrap();
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:295:8)
         if body.is_some() {
@@ -2639,7 +2639,7 @@ impl QuestFetcher {
                 __v
             }
         } {
-            headers["If-None-Match"] = serde_json::json!(self._regions_etag);
+            headers["If-None-Match"] = serde_json::to_value(&(self._regions_etag)).unwrap();
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:347:8)
     }

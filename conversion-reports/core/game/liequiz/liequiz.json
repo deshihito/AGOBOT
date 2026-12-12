@@ -2,9 +2,9 @@
  "source": "core/game/liequiz/liequiz.py",
  "from": "python",
  "to": "rust",
- "total": 362,
- "full": 343,
- "partial": 11,
+ "total": 390,
+ "full": 369,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/liequiz/liequiz.py:12:0",
@@ -43,10 +43,10 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/game/liequiz/liequiz.py:135:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `build_choices` return type annotation has no Rust equivalent"
+   "src": "core/game/liequiz/liequiz.py:138:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shuffle` has no rule"
   },
   {
    "src": "core/game/liequiz/liequiz.py:151:4",
@@ -109,6 +109,18 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:137:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:137:66",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/game/liequiz/liequiz.py:167:22",

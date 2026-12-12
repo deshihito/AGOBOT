@@ -705,9 +705,15 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut CATEGORIES = {
-            let mut __v = QUESTIONS
-                .into_iter()
-                .map(|q| q["category"])
+            let mut __v = (QUESTIONS)
+                .iter()
+                .cloned()
+                .map(|q| {
+                    q.iter()
+                        .find(|(__k, _)| *__k == "category")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "category")))
+                })
                 .collect::<std::collections::HashSet<_>>()
                 .clone();
             __v.sort();

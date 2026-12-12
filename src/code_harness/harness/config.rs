@@ -307,7 +307,7 @@ impl HarnessConfig {
                 "mimo-2.6-flash".to_string(),
                 true,
                 15,
-                READONLY_TOOLS.into_iter().collect::<Vec<_>>(),
+                (READONLY_TOOLS).iter().cloned().collect::<Vec<_>>(),
                 "Investigate only. Do not edit files. Report concrete findings with file paths."
                     .to_string(),
             ),
@@ -317,7 +317,7 @@ impl HarnessConfig {
                 "glm-5.3-flash".to_string(),
                 true,
                 40,
-                ALL_TOOLS.into_iter().collect::<Vec<_>>(),
+                (ALL_TOOLS).iter().cloned().collect::<Vec<_>>(),
                 "".to_string(),
             ),
             AgentProfile::new(

@@ -2,9 +2,9 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 167,
- "partial": 11,
+ "total": 223,
+ "full": 176,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_loop_silent_death.py:15:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_loop_silent_death.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.radio` has unresolved symbol(s): RadioCog, save_radio_settings"
+   "reason": "project import `core.vc.radio` has unresolved symbol(s): RadioCog"
   },
   {
    "src": "tests/test_loop_silent_death.py:31:0",
@@ -157,18 +157,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_loop_silent_death.py:112:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:112:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `save_radio_settings` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_loop_silent_death.py:115:26",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -253,6 +241,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_loop_silent_death.py:151:8",

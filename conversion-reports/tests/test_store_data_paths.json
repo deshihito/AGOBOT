@@ -2,9 +2,9 @@
  "source": "tests/test_store_data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 460,
- "full": 355,
- "partial": 54,
+ "total": 564,
+ "full": 473,
+ "partial": 57,
  "unsupported": [
   {
    "src": "tests/test_store_data_paths.py:28:0",
@@ -23,12 +23,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_store_data_paths.py:86:8",
@@ -77,102 +71,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `write` has unannotated parameter `payload`"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:123:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:124:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:128:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:137:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:138:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:146:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:147:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:161:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:173:16",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "logger argument type cannot be proven"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:177:16",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "logger argument type cannot be proven"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:180:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:181:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:186:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fill_merge` has no rule"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:187:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:189:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_store_data_paths.py:192:0",
@@ -447,22 +345,10 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "tests/test_store_data_paths.py:184:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:184:45",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:185:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_store_data_paths.py:181:16",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
   },
   {
    "src": "tests/test_store_data_paths.py:471:19",
@@ -475,6 +361,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:495:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:496:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:505:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_store_data_paths.py:30:0",

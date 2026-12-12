@@ -166,6 +166,22 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const CUSTOM_ID_PREFIX: &str = "panel:";
 
+pub fn __data_KNOWN_ROOTS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "general".to_string(),
+            "vc".to_string(),
+            "support".to_string(),
+            "game".to_string(),
+            "help".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub const FALLBACK_MESSAGE: &str =
     "パネルを再表示できませんでした。お手数ですが、コマンドをもう一度実行してください。";
 
@@ -187,15 +203,4 @@ pub const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/panel_recovery/cog.py:232:0)
 
-pub fn main() {
-    let mut KNOWN_ROOTS = std::collections::HashSet::from([
-        "general".to_string(),
-        "vc".to_string(),
-        "support".to_string(),
-        "game".to_string(),
-        "help".to_string(),
-    ])
-    .iter()
-    .cloned()
-    .collect::<std::collections::HashSet<_>>();
-}
+fn main() {}

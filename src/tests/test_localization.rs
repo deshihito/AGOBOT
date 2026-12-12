@@ -2377,6 +2377,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3679,23 +3738,52 @@ impl LocalizationTest {
         __errs
     }
     pub fn test_normalize_locale_uses_supported_base_language_and_japanese_default(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::localization::localization::normalize_locale("ja-JP"))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ja").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::localization::localization::normalize_locale("ar-SA"))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ar").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::localization::localization::normalize_locale("fr-FR"))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ja").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_all_supported_locales_have_flag_and_label(&mut self) {
-        for locale in
-            crate::core::support::localization::localization::SUPPORTED_LOCALES.into_iter()
-        {
+        for locale in {
+            let __t = (crate::core::support::localization::localization::SUPPORTED_LOCALES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+            ]
+            .into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
@@ -3714,7 +3802,7 @@ impl LocalizationTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_set_locale_saves_and_renders_selected_locale(&mut self) {
-        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("update".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("get".to_string(), serde_json::json!(|| serde_json::json!({  })))]);
+        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("update".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("get".to_string(), serde_json::to_value(&(|| serde_json::Value::Object(vec![].into_iter().collect()))).unwrap())]);
         let mut cog = LocalizationCog(());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization.py:35:8)
         store.get_attr("update").assert_awaited_once_with(
@@ -3776,7 +3864,7 @@ impl LocalizationV2ViewTest {
     // UNIMPLEMENTED: return type of `_layout` cannot be determined uniquely from its return statements (tests/test_localization.py:44:4)
     pub fn test_text_display_and_action_row_button_are_translated(&mut self) {
         let (mut view, mut text, mut button) = self._layout();
-        localization.localize_object(view, "en");
+        crate::core::support::localization::localization::localize_object(view, "en".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3794,7 +3882,7 @@ impl LocalizationV2ViewTest {
         let mut container = discord.ui.Container();
         container.add_item(section);
         todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
-        localization.localize_object(view, "en");
+        crate::core::support::localization::localization::localize_object(view, "en".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3811,15 +3899,18 @@ impl LocalizationV2ViewTest {
         };
         // UNIMPLEMENTED: assignment to discord UI .embed attribute is unsupported (tests/test_localization.py:85:8)
         let mut wrapped = as_panel_v2(panel);
-        localization.localize_object(wrapped, "en");
+        crate::core::support::localization::localization::localize_object(
+            wrapped,
+            "en".to_string(),
+        );
         let mut texts = vec![];
         // UNIMPLEMENTED: function `collect` has unannotated parameter(s): item (tests/test_localization.py:90:8)
         collect(wrapped);
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                texts
+                (texts
                     .iter()
-                    .any(|text| *text.contains(&"Language Settings")),
+                    .any(|text| *text.contains(&"Language Settings"))),
             ),
             self.__base.long_message,
             Some(format!("{}", texts)),
@@ -3827,7 +3918,7 @@ impl LocalizationV2ViewTest {
     }
     pub fn test_japanese_locale_leaves_v2_view_untouched(&mut self) {
         let (mut view, mut text, mut button) = self._layout();
-        localization.localize_object(view, "ja");
+        crate::core::support::localization::localization::localize_object(view, "ja".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

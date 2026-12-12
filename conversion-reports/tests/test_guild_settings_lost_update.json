@@ -2,9 +2,9 @@
  "source": "tests/test_guild_settings_lost_update.py",
  "from": "python",
  "to": "rust",
- "total": 340,
- "full": 266,
- "partial": 30,
+ "total": 429,
+ "full": 388,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_guild_settings_lost_update.py:20:0",
@@ -37,46 +37,10 @@
    "reason": "method `make_store` has unannotated parameter `remote`"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:59:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:61:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:63:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:63:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:69:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:73:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
   },
   {
    "src": "tests/test_guild_settings_lost_update.py:75:8",
@@ -85,118 +49,16 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:77:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:77:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:84:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:85:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:86:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:86:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:89:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:96:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ensure_loaded` has no rule"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:97:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:99:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:99:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:100:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:104:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:104:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_guild_settings_lost_update.py:116:8",
@@ -321,55 +183,25 @@
    "reason": "copy modelled as Clone; shared nested mutables are duplicated, not shared"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:58:63",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:61:46",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:72:61",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:75:44",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:83:63",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:85:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:95:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:97:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:97:48",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -381,40 +213,10 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:124:71",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:132:71",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:136:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:145:71",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:150:21",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:154:82",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_guild_settings_lost_update.py:16:15",

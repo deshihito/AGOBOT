@@ -1216,6 +1216,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2471,7 +2530,32 @@ fn __xlate_assert_count_eq(
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-// UNIMPLEMENTED: return type of `make_current` cannot be determined uniquely from its return statements (tests/test_server_assist_warnings_escalation.py:22:0)
+pub fn make_current(overrides: HashMap<String, Value>) -> Value {
+    let mut current = serde_json::Value::Object(
+        vec![
+            (
+                ("escalation_enabled").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                ("escalation_threshold").to_string(),
+                serde_json::to_value(&(3)).unwrap(),
+            ),
+            (
+                ("escalation_action").to_string(),
+                serde_json::to_value(&("timeout")).unwrap(),
+            ),
+            (
+                ("escalation_timeout_minutes").to_string(),
+                serde_json::to_value(&(60)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    current.update(overrides);
+    current
+}
 
 pub struct EscalationLogicTest {
     pub __base: __XlateTestCase,
@@ -2514,31 +2598,93 @@ impl EscalationLogicTest {
         __errs
     }
     pub fn test_disabled_by_default(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(3, &serde_json::Value::Object(vec![(("escalation_enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("escalation_threshold").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect()))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_triggers_on_multiples_of_threshold(&mut self) {
         let mut current = make_current(HashMap::new());
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(1, &current)) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(2, &current)) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::warnings::escalation_action_for(
+                3, &current,
+            )) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("timeout").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(4, &current)) { Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()), None => __XlatePyVal::Null };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::warnings::escalation_action_for(
+                6, &current,
+            )) {
+                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("timeout").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_kick_action(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::warnings::escalation_action_for(
+                2,
+                &make_current(HashMap::from([
+                    (
+                        "escalation_threshold".to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ),
+                    (
+                        "escalation_action".to_string(),
+                        serde_json::to_value(&("kick")).unwrap(),
+                    ),
+                ])),
+            )) {
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("kick").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2554,8 +2700,8 @@ impl FakeMember {
             timeout: None,
             kick: None,
         };
-        __this.timeout = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.kick = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.timeout = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.kick = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2660,15 +2806,21 @@ impl ApplyEscalationTest {
     }
     pub async fn test_timeout_applied(&mut self) {
         let mut member = FakeMember::new();
-        let mut label = (warnings.apply_escalation(
+        let mut label = (crate::core::support::server_assist::features::warnings::apply_escalation(
             FakeGuild::new(member, true, true),
             7,
             3,
-            make_current(HashMap::new()),
+            &make_current(HashMap::new()),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(label) {
+                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("タイムアウト60分").to_string()),
+            self.__base.long_message,
+            None,
         );
         member.timeout.assert_awaited_once();
         let (mut args, mut kwargs) = member.timeout.await_args;
@@ -2678,47 +2830,79 @@ impl ApplyEscalationTest {
     }
     pub async fn test_kick_applied(&mut self) {
         let mut member = FakeMember::new();
-        let mut label = (warnings.apply_escalation(
+        let mut label = (crate::core::support::server_assist::features::warnings::apply_escalation(
             FakeGuild::new(member, true, true),
             7,
             2,
-            make_current(HashMap::from([
-                ("escalation_threshold".to_string(), serde_json::json!(2)),
-                ("escalation_action".to_string(), serde_json::json!("kick")),
+            &make_current(HashMap::from([
+                (
+                    "escalation_threshold".to_string(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ),
+                (
+                    "escalation_action".to_string(),
+                    serde_json::to_value(&("kick")).unwrap(),
+                ),
             ])),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(label) {
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("キック").to_string()),
+            self.__base.long_message,
+            None,
         );
         member.kick.assert_awaited_once();
     }
     pub async fn test_no_permission_no_action(&mut self) {
         let mut member = FakeMember::new();
-        let mut label = (warnings.apply_escalation(
+        let mut label = (crate::core::support::server_assist::features::warnings::apply_escalation(
             FakeGuild::new(member, false, true),
             7,
             3,
-            make_current(HashMap::new()),
+            &make_current(HashMap::new()),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(label) {
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         member.timeout.assert_not_awaited();
     }
     pub async fn test_below_threshold_no_action(&mut self) {
         let mut member = FakeMember::new();
-        let mut label = (warnings.apply_escalation(
+        let mut label = (crate::core::support::server_assist::features::warnings::apply_escalation(
             FakeGuild::new(member, true, true),
             7,
             2,
-            make_current(HashMap::new()),
+            &make_current(HashMap::new()),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(label) {
+                Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

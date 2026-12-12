@@ -2,8 +2,8 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 562,
- "full": 503,
+ "total": 554,
+ "full": 495,
  "partial": 26,
  "unsupported": [
   {

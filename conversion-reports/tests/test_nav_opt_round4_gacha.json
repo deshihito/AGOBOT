@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_round4_gacha.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 58,
+ "total": 75,
+ "full": 57,
  "partial": 9,
  "unsupported": [
   {

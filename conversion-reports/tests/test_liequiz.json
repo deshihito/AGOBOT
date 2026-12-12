@@ -2,8 +2,8 @@
  "source": "tests/test_liequiz.py",
  "from": "python",
  "to": "rust",
- "total": 168,
- "full": 162,
+ "total": 166,
+ "full": 160,
  "partial": 3,
  "unsupported": [
   {

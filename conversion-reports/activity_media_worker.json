@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 392,
  "full": 304,
- "partial": 41,
+ "partial": 42,
  "unsupported": [
   {
    "src": "activity_media_worker.py:23:0",
@@ -83,12 +83,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "activity_media_worker.py:122:71",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "activity_media_worker.py:142:18",

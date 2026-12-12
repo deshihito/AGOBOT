@@ -2,9 +2,9 @@
  "source": "core/general/items/items.py",
  "from": "python",
  "to": "rust",
- "total": 908,
- "full": 872,
- "partial": 23,
+ "total": 1239,
+ "full": 1201,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/general/items/items.py:35:0",
@@ -13,28 +13,16 @@
    "reason": "import `typing` has runtime use (Any, Callable) and is not erased"
   },
   {
-   "src": "core/general/items/items.py:528:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function item_def: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/general/items/items.py:534:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/items/items.py:557:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/items/items.py:561:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
+   "src": "core/general/items/items.py:590:62",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/items/items.py:610:0",
@@ -49,18 +37,6 @@
    "reason": "decorator `@register_effect(FEE_DISCOUNT_EFFECT)` is unsupported by default"
   },
   {
-   "src": "core/general/items/items.py:619:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fee_discount_handler` has unannotated parameter(s): definition"
-  },
-  {
-   "src": "core/general/items/items.py:627:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handler` has unannotated parameter(s): definition"
-  },
-  {
    "src": "core/general/items/items.py:657:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -71,12 +47,6 @@
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/general/items/items.py:494:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `BOX_DROPS` has an unsupported type annotation"
   },
   {
    "src": "core/general/items/items.py:550:14",
@@ -153,10 +123,28 @@
    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/general/items/items.py:139:0",
+   "src": "core/general/items/items.py:489:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `ITEM_DEFS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "reason": "module-level data `BOX_NEVER_DROP` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/items/items.py:489:17",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/items/items.py:489:27",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/items/items.py:494:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BOX_DROPS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/items/items.py:518:4",
@@ -177,6 +165,30 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "core/general/items/items.py:567:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/items.py:571:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/items.py:586:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/items.py:589:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
    "src": "core/general/items/items.py:607:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -193,18 +205,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/items/items.py:489:17",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/items/items.py:489:27",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

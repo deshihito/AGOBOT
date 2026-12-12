@@ -7,6 +7,12 @@
 
 use std::collections::HashMap;
 
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2189,6 +2195,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3500,11 +3565,13 @@ impl RateEngineTest {
             );
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(rates.iter().all(|r| {
-                let __cmp_1 = *r;
-                (crate::core::general::market::market::RATE_MIN <= __cmp_1)
-                    && (__cmp_1 <= crate::core::general::market::market::RATE_MAX)
-            })),
+            __XlatePyVal::Bool(
+                (rates.iter().all(|r| {
+                    let __cmp_1 = *r;
+                    (crate::core::general::market::market::RATE_MIN <= __cmp_1)
+                        && (__cmp_1 <= crate::core::general::market::market::RATE_MAX)
+                })),
+            ),
             self.__base.long_message,
             None,
         );
@@ -3533,7 +3600,13 @@ impl RateEngineTest {
             Some(market.JST),
         ));
         // import math (mapped)
-        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((((__truediv((after as f64), (before as f64)) as f64).ln()).abs())),
+            __XlatePyVal::Float((crate::core::general::market::market::TICK_CLAMP + 0.000000001)),
+            "less_equal",
+            self.__base.long_message,
+            None,
+        );
         __td_2.exit();
     }
     pub fn test_band_pulls_rate_back_toward_anchor(&mut self) {
@@ -3854,30 +3927,116 @@ impl ChartMathTest {
     pub fn test_ohlc_and_moving_average(&mut self) {
         let mut now = __XlateDatetime::new(2026, 1, 1, 12, 0, 0, 0, Some(market.JST));
         let mut history = vec![
-            serde_json::json!({ "t": ((now ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0))).isoformat(), "rate": 100.0, "volume": 5 }),
-            serde_json::json!({ "t": ((now ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0))).isoformat(), "rate": 110.0, "volume": 7 }),
-            serde_json::json!({ "t": now.isoformat(), "rate": 105.0, "volume": 3 }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("t").to_string(),
+                        serde_json::to_value(
+                            &(((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0)))
+                                .isoformat()),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("rate").to_string(),
+                        serde_json::to_value(&(100.0)).unwrap(),
+                    ),
+                    (("volume").to_string(), serde_json::to_value(&(5)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("t").to_string(),
+                        serde_json::to_value(
+                            &(((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0)))
+                                .isoformat()),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("rate").to_string(),
+                        serde_json::to_value(&(110.0)).unwrap(),
+                    ),
+                    (("volume").to_string(), serde_json::to_value(&(7)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("t").to_string(),
+                        serde_json::to_value(&(now.isoformat())).unwrap(),
+                    ),
+                    (
+                        ("rate").to_string(),
+                        serde_json::to_value(&(105.0)).unwrap(),
+                    ),
+                    (("volume").to_string(), serde_json::to_value(&(3)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
-        let mut buckets = market.ohlc_buckets(history);
+        let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, now);
         __xlate_assert_eq(
             __XlatePyVal::Int(((buckets).len() as i64) as i128),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&buckets, 1 as i64))
+                    .get("open")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "open")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((100.0)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&buckets, 1 as i64))
+                    .get("high")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "high")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((110.0)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&buckets, 2 as i64))
+                    .get("low")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "low")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((105.0)),
+            self.__base.long_message,
+            None,
         );
-        let mut ma = crate::core::general::market::market::moving_average(vec![1.0] * 25, 20);
+        let mut ma = crate::core::general::market::market::moving_average(
+            {
+                let __seq = (vec![1.0]);
+                let __n = (25).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+            20,
+        );
         {
-            let __v = match &__xlate_index(&ma, 18 as i64) {
-                Some(__pyv_18) => __XlatePyVal::Float(*__pyv_18),
+            let __v = match &(__xlate_index(&ma, 18 as i64)) {
+                Some(__pyv_18) => __XlatePyVal::Float(*(__pyv_18)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3889,11 +4048,11 @@ impl ChartMathTest {
             }
         };
         __xlate_assert_eq(
-            match &__xlate_index(&ma, 19 as i64) {
-                Some(__pyv_20) => __XlatePyVal::Float(*__pyv_20),
+            match &(__xlate_index(&ma, 19 as i64)) {
+                Some(__pyv_20) => __XlatePyVal::Float(*(__pyv_20)),
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Float(1.0),
+            __XlatePyVal::Float((1.0)),
             self.__base.long_message,
             None,
         );
@@ -3947,7 +4106,10 @@ impl RegistryTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        for action_id in ("general:token_buy", "general:token_sell").into_iter() {
+        for action_id in {
+            let __t = (("general:token_buy", "general:token_sell"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }

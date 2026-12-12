@@ -1145,6 +1145,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2403,12 +2462,12 @@ pub use crate::core::general::fast_html::FastHtmlMixin;
 
 pub fn __data_CDN_URL() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| format!("{}{}", "https://cdn.discordapp.com/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd1234ef56&is=67345abc1234ef56&hm=", "a" * 64))
+    DATA.get_or_init(|| format!("{}{}", "https://cdn.discordapp.com/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd1234ef56&is=67345abc1234ef56&hm=", ("a").repeat(((64)).max(0) as usize)))
 }
 
 pub fn __data_MEDIA_URL() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| format!("{}{}", "https://media.discordapp.net/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd&is=67345abc&hm=", "b" * 64))
+    DATA.get_or_init(|| format!("{}{}", "https://media.discordapp.net/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd&is=67345abc&hm=", ("b").repeat(((64)).max(0) as usize)))
 }
 
 pub fn _b64url_decode(text: String) -> Vec<u8> {
@@ -2416,7 +2475,7 @@ pub fn _b64url_decode(text: String) -> Vec<u8> {
         &format!(
             "{}{}",
             text,
-            "=" * __pymod(-((text).chars().count() as i64), 4)
+            ("=").repeat((__pymod(-((text).chars().count() as i64), 4)).max(0) as usize)
         ),
         true,
     )
@@ -2427,7 +2486,7 @@ pub fn _verify_token(token: String, key: Vec<u8>) -> Value {
         .split(&".")
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>();
-    if version != "v1" {
+    if version.as_str() != "v1" {
         __xlate_raise("ValueError", format!("{}", "bad version"));
     }
     let mut expected = __XlateHash {
@@ -2537,13 +2596,13 @@ impl AttachmentTest {
         let mut att = _Att::new(
             "PAGE.HTML".to_string(),
             100,
-            serde_json::json!(__data_CDN_URL()),
+            serde_json::to_value(&(__data_CDN_URL())).unwrap(),
         );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         let mut att2 = _Att::new(
             "x.htm".to_string(),
             100,
-            serde_json::json!(__data_CDN_URL()),
+            serde_json::to_value(&(__data_CDN_URL())).unwrap(),
         );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
@@ -2562,14 +2621,14 @@ impl AttachmentTest {
         let mut error = fast_html_attachment_error(_Att::new(
             "page.html".to_string(),
             FAST_HTML_MAX_BYTES + 1,
-            serde_json::json!(__data_CDN_URL()),
+            serde_json::to_value(&(__data_CDN_URL())).unwrap(),
         ));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_public_url(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(fast_html_public_url("abc123".to_string()).to_string()),
-            __XlatePyVal::Str("https://fast.agobot.app/fast/abc123".to_string()),
+            __XlatePyVal::Str((fast_html_public_url("abc123".to_string())).to_string()),
+            __XlatePyVal::Str(("https://fast.agobot.app/fast/abc123").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2652,7 +2711,7 @@ impl _FakeMessage {
         __this.channel = _FakeChannel::new(channel_id);
         __this.attachments = Some(attachments);
         __this.replies = vec![];
-        __this.delete = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.delete = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
     // UNIMPLEMENTED: return type of `reply` cannot be determined uniquely from its return statements (tests/test_fast_html.py:187:4)
@@ -2673,11 +2732,11 @@ impl _FakeInteraction {
             response: None,
             edit_original_response: None,
         };
-        __this.user = _FakeUser::new(serde_json::json!(user_id));
-        __this.channel = _FakeChannel::new(serde_json::json!(channel_id));
-        __this.response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.user = _FakeUser::new(serde_json::to_value(&(user_id)).unwrap());
+        __this.channel = _FakeChannel::new(serde_json::to_value(&(channel_id)).unwrap());
+        __this.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        __this.edit_original_response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.edit_original_response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
 }
@@ -2700,7 +2759,7 @@ impl _ButtonInteraction {
             response: None,
         };
         __this.user = _FakeUser::new(user_id);
-        __this.response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this.response.edit_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this
@@ -2751,19 +2810,37 @@ impl RegistryTest {
     pub fn test_genre_and_actions_registered(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
         use crate::core::general::common::GENERAL_GENRES;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut values = GENERAL_ACTIONS
+        __xlate_assert_in(
+            __XlatePyVal::Str(("make_image").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
+                    .iter()
+                    .map(|__pyv_0| {
+                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
+                            let __pyt_1 = (&__pyv_0.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut values = (GENERAL_ACTIONS
             .iter()
             .find(|(__k, _)| *__k == "make_image")
             .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .chars()
-            .map(|__c| __c.to_string())
-            .filter_map(|__comp_item| {
-                let (_label, value) = __comp_item.clone();
-                Some(value)
-            })
-            .collect::<Vec<_>>();
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
+        .iter()
+        .cloned()
+        .filter_map(|__comp_item| {
+            let (_label, value) = __comp_item.clone();
+            Some(value)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_fast_html_blocked_for_ai(&mut self) {
@@ -2777,7 +2854,17 @@ impl RegistryTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:fast_html").to_string()),
+            __XlatePyVal::Set(
+                (action_registry.AI_BLOCKED_IDS)
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

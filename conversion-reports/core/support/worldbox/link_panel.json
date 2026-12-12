@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 35,
- "full": 22,
+ "full": 23,
  "partial": 3,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/worldbox/link_panel.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.worldbox.link` has unresolved symbol(s): parse_nation_guild_ids, parse_union_events, parse_union_link"
   },
   {
    "src": "core/support/worldbox/link_panel.py:51:0",

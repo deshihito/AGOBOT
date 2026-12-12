@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 101,
- "full": 79,
- "partial": 3,
+ "full": 80,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_items.py:7:0",
@@ -25,18 +25,6 @@
    "reason": "unknown function `_item_pick_options` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nav_opt_items.py:21:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_items.py:21:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "tests/test_nav_opt_items.py:22:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -47,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): _item_pick_options"
-  },
-  {
-   "src": "tests/test_nav_opt_items.py:31:24",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_nav_opt_items.py:32:8",

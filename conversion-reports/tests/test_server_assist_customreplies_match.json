@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_customreplies_match.py",
  "from": "python",
  "to": "rust",
- "total": 212,
- "full": 169,
- "partial": 19,
+ "total": 253,
+ "full": 230,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_server_assist_customreplies_match.py:9:0",
@@ -23,102 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `reply` has unannotated parameter(s): trigger, match, reaction, rid"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:35:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:53:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:57:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:62:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_normalize` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:67:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_normalize` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:71:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_normalize` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:73:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_normalize` has no rule"
   },
   {
    "src": "tests/test_server_assist_customreplies_match.py:97:4",
@@ -175,30 +79,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:62:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:67:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:71:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:73:40",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_server_assist_customreplies_match.py:77:0",

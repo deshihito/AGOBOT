@@ -2,45 +2,15 @@
  "source": "core/general/workshop/craft.py",
  "from": "python",
  "to": "rust",
- "total": 112,
- "full": 91,
- "partial": 8,
+ "total": 952,
+ "full": 929,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/workshop/craft.py:37:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore"
-  },
-  {
-   "src": "core/general/workshop/craft.py:150:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function find_recipe: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/workshop/craft.py:155:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function public_recipes: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/workshop/craft.py:164:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function hidden_recipes: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/workshop/craft.py:189:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `outcome_weights` has unannotated parameter(s): recipe"
-  },
-  {
-   "src": "core/general/workshop/craft.py:197:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `roll_outcome` has unannotated parameter(s): recipe"
   },
   {
    "src": "core/general/workshop/craft.py:216:11",
@@ -67,22 +37,22 @@
    "reason": "except handler for unmodeled exception `ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/general/workshop/craft.py:234:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function execute_craft: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/workshop/craft.py:251:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/workshop/craft.py:47:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `RECIPES` has an unsupported type annotation"
+   "src": "core/general/workshop/craft.py:251:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
   },
   {
-   "src": "core/general/workshop/craft.py:145:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_RECIPES_BY_KEY` has an unsupported type annotation"
+   "src": "core/general/workshop/craft.py:146:4",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [
@@ -97,6 +67,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/craft.py:47:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RECIPES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/workshop/craft.py:161:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/workshop/craft.py:165:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   },
   {
    "src": "core/general/workshop/craft.py:170:20",
@@ -129,10 +117,34 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/workshop/craft.py:191:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/craft.py:204:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/general/workshop/craft.py:220:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/craft.py:250:49",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+  },
+  {
+   "src": "core/general/workshop/craft.py:145:57",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

@@ -2,21 +2,15 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 177,
- "full": 147,
- "partial": 19,
+ "total": 295,
+ "full": 260,
+ "partial": 25,
  "unsupported": [
   {
    "src": "deploy/write_build_status.py:33:28",
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "deploy/write_build_status.py:43:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function collect_prs: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "deploy/write_build_status.py:102:10",
@@ -139,6 +133,24 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "deploy/write_build_status.py:59:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "deploy/write_build_status.py:60:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "deploy/write_build_status.py:66:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "deploy/write_build_status.py:90:11",

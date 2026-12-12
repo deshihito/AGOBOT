@@ -6,6 +6,8 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -108,15 +110,6 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
-}
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -881,6 +874,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2198,19 +2250,22 @@ impl RoleIdTest {
         __errs
     }
     pub fn test_every_role_has_unique_url_safe_slug(&mut self) {
-        let mut names = crate::core::game::jinrou::common::HELP_ROLES
-            .into_iter()
-            .map(|r| r[0 as usize])
+        let mut names = (crate::core::game::jinrou::common::HELP_ROLES)
+            .iter()
+            .cloned()
+            .map(|r| (r).0)
             .collect::<Vec<_>>();
-        let mut slugs = crate::core::game::jinrou::common::HELP_ROLES
-            .into_iter()
-            .map(|r| r[4 as usize])
+        let mut slugs = (crate::core::game::jinrou::common::HELP_ROLES)
+            .iter()
+            .cloned()
+            .map(|r| (r).4)
             .collect::<Vec<_>>();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::game::jinrou::common::HELP_ROLES
-                    .into_iter()
-                    .all(|r| ((*r).len() as i64) == 5),
+                ((crate::core::game::jinrou::common::HELP_ROLES)
+                    .iter()
+                    .cloned()
+                    .all(|r| ((*r).len() as i64) == 5)),
             ),
             self.__base.long_message,
             None,
@@ -2218,8 +2273,8 @@ impl RoleIdTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((names
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -2230,8 +2285,8 @@ impl RoleIdTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((slugs
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -2247,7 +2302,7 @@ impl RoleIdTest {
     pub fn test_url_follows_switch(&mut self) {
         // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_jinrou_guide.py:47:8)
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::jinrou::jinrou_guide::ROLE_URL_USE_SLUG),
+            __XlatePyVal::Bool((crate::core::game::jinrou::jinrou_guide::ROLE_URL_USE_SLUG)),
             self.__base.long_message,
             None,
         );
@@ -2255,13 +2310,13 @@ impl RoleIdTest {
         if true {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    crate::core::game::jinrou::jinrou_guide::role_url("ハゲ").to_string(),
+                    (crate::core::game::jinrou::jinrou_guide::role_url("ハゲ")).to_string(),
                 ),
                 __XlatePyVal::Str(
-                    format!(
+                    (format!(
                         "{}/hage",
                         crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL
-                    )
+                    ))
                     .to_string(),
                 ),
                 self.__base.long_message,
@@ -2269,9 +2324,9 @@ impl RoleIdTest {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    crate::core::game::jinrou::jinrou_guide::role_url("人狼").to_string(),
+                    (crate::core::game::jinrou::jinrou_guide::role_url("人狼")).to_string(),
                 ),
-                __XlatePyVal::Str("https://agobot.app/jinrou/roles/werewolf".to_string()),
+                __XlatePyVal::Str(("https://agobot.app/jinrou/roles/werewolf").to_string()),
                 self.__base.long_message,
                 None,
             );
@@ -2288,44 +2343,60 @@ impl RoleIdTest {
                 .join("jinrou-roles.ts"),
         )
         .unwrap();
-        let mut site_ids = serde_json::from_str::<serde_json::Value>(
-            &re.search("JINROU_ROLES: JinrouRole\\[\\] = (\\[.*\\]);", text, re.S)
-                .as_ref()
-                .unwrap()
-                .group(1),
-        )
-        .unwrap()
-        .as_array()
-        .into_iter()
-        .flat_map(|__a| __a.iter().cloned())
+        let mut site_ids = {
+            let __v = (serde_json::from_str::<serde_json::Value>(
+                &re.search("JINROU_ROLES: JinrouRole\\[\\] = (\\[.*\\]);", text, re.S)
+                    .as_ref()
+                    .unwrap()
+                    .group(1),
+            )
+            .unwrap());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
         .map(|r| {
-            r.get("id")
+            (r).get("id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                 .clone()
         })
         .collect::<std::collections::HashSet<_>>();
-        for (name, ..) in crate::core::game::jinrou::common::HELP_ROLES.into_iter() {
+        for (name, ..) in (crate::core::game::jinrou::common::HELP_ROLES)
+            .iter()
+            .cloned()
+        {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::game::jinrou::jinrou_guide::role_url(None).to_string()),
             __XlatePyVal::Str(
-                crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL.to_string(),
+                (crate::core::game::jinrou::jinrou_guide::role_url(None)).to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL).to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::game::jinrou::jinrou_guide::role_url("未知の役職").starts_with(
+                (crate::core::game::jinrou::jinrou_guide::role_url("未知の役職").starts_with(
                     &format!(
                         "{}{}",
                         crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL,
                         "/%E6"
                     ),
-                ),
+                )),
             ),
             self.__base.long_message,
             None,
@@ -2374,7 +2445,10 @@ impl GuideTextTest {
         __errs
     }
     pub fn test_every_role_has_full_guide(&mut self) {
-        for (name, team, desc, ..) in crate::core::game::jinrou::common::HELP_ROLES.into_iter() {
+        for (name, team, desc, ..) in (crate::core::game::jinrou::common::HELP_ROLES)
+            .iter()
+            .cloned()
+        {
             let mut fields = crate::core::game::jinrou::jinrou_guide::guide_fields(name)
                 .into_iter()
                 .collect::<std::collections::HashMap<_, _>>();
@@ -2382,24 +2456,24 @@ impl GuideTextTest {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             __xlate_assert_true(
                 __XlatePyVal::Str(
-                    fields
+                    (fields
                         .get("勝利条件")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "勝利条件")))
-                        .clone()
-                        .to_string(),
+                        .clone())
+                    .to_string(),
                 ),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_true(
                 __XlatePyVal::Str(
-                    fields
+                    (fields
                         .get("今夜やること")
                         .unwrap_or_else(|| {
                             __xlate_raise("KeyError", format!("{:?}", "今夜やること"))
                         })
-                        .clone()
-                        .to_string(),
+                        .clone())
+                    .to_string(),
                 ),
                 self.__base.long_message,
                 None,
@@ -2413,25 +2487,25 @@ impl GuideTextTest {
                 .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                fields
+                (fields
                     .get("陣営")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "陣営")))
-                    .clone()
-                    .to_string(),
+                    .clone())
+                .to_string(),
             ),
-            __XlatePyVal::Str("不明".to_string()),
+            __XlatePyVal::Str(("不明").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                fields
+                (fields
                     .get("今夜やること")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "今夜やること")))
-                    .clone()
-                    .to_string(),
+                    .clone())
+                .to_string(),
             ),
-            __XlatePyVal::Str(crate::core::game::jinrou::jinrou_guide::PASSIVE_TODO.to_string()),
+            __XlatePyVal::Str((crate::core::game::jinrou::jinrou_guide::PASSIVE_TODO).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2450,51 +2524,51 @@ impl GuideTextTest {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_assert_eq(
                         __XlatePyVal::Str(
-                            crate::core::game::jinrou::jinrou_guide::guide_fields(
+                            (crate::core::game::jinrou::jinrou_guide::guide_fields(
                                 "新しい役職".to_string(),
                             )
                             .into_iter()
                             .collect::<std::collections::HashMap<_, _>>()
                             .get("能力")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "能力")))
-                            .clone()
+                            .clone())
                             .to_string(),
                         ),
-                        __XlatePyVal::Str("テスト".to_string()),
+                        __XlatePyVal::Str(("テスト").to_string()),
                         self.__base.long_message,
                         None,
                     );
                     __xlate_assert_true(
                         __XlatePyVal::Bool(
-                            crate::core::game::jinrou::jinrou_guide::role_url("新しい役職")
-                                .ends_with(&"/new-role"),
+                            (crate::core::game::jinrou::jinrou_guide::role_url("新しい役職")
+                                .ends_with(&"/new-role")),
                         ),
                         self.__base.long_message,
                         None,
                     );
                     __xlate_assert_eq(
                         __XlatePyVal::Str(
-                            crate::core::game::jinrou::jinrou_guide::role_id(
+                            (crate::core::game::jinrou::jinrou_guide::role_id(
                                 "新しい役職".to_string(),
                                 false,
-                            )
+                            ))
                             .to_string(),
                         ),
                         __XlatePyVal::Str(
-                            "%E6%96%B0%E3%81%97%E3%81%84%E5%BD%B9%E8%81%B7".to_string(),
+                            ("%E6%96%B0%E3%81%97%E3%81%84%E5%BD%B9%E8%81%B7").to_string(),
                         ),
                         self.__base.long_message,
                         None,
                     );
                     __xlate_assert_eq(
                         __XlatePyVal::Str(
-                            crate::core::game::jinrou::jinrou_guide::role_id(
+                            (crate::core::game::jinrou::jinrou_guide::role_id(
                                 "新しい役職".to_string(),
                                 true,
-                            )
+                            ))
                             .to_string(),
                         ),
-                        __XlatePyVal::Str("new-role".to_string()),
+                        __XlatePyVal::Str(("new-role").to_string()),
                         self.__base.long_message,
                         None,
                     );
@@ -2511,8 +2585,8 @@ impl GuideTextTest {
                     __try_pend_2 = Some(__payload);
                 }
             }
-            guide._roles.pop("新しい役職", ());
-            guide.ROLE_IDS.pop("新しい役職", ());
+            guide._roles.remove("新しい役職").unwrap_or(());
+            guide.ROLE_IDS.remove("新しい役職").unwrap_or(());
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }
@@ -2523,36 +2597,37 @@ impl GuideTextTest {
     }
     pub fn test_win_conditions(&mut self) {
         __xlate_assert_in(
-            __XlatePyVal::Str("人狼陣営の勝ち".to_string()),
+            __XlatePyVal::Str(("人狼陣営の勝ち").to_string()),
             __XlatePyVal::Str(
-                crate::core::game::jinrou::jinrou_guide::win_condition("狂人".to_string())
+                (crate::core::game::jinrou::jinrou_guide::win_condition("狂人".to_string()))
                     .to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("村人陣営の勝ち".to_string()),
+            __XlatePyVal::Str(("村人陣営の勝ち").to_string()),
             __XlatePyVal::Str(
-                crate::core::game::jinrou::jinrou_guide::win_condition("占い師".to_string())
+                (crate::core::game::jinrou::jinrou_guide::win_condition("占い師".to_string()))
                     .to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("追放されたら".to_string()),
+            __XlatePyVal::Str(("追放されたら").to_string()),
             __XlatePyVal::Str(
-                crate::core::game::jinrou::jinrou_guide::win_condition("ハゲ".to_string())
+                (crate::core::game::jinrou::jinrou_guide::win_condition("ハゲ".to_string()))
                     .to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("襲う".to_string()),
+            __XlatePyVal::Str(("襲う").to_string()),
             __XlatePyVal::Str(
-                crate::core::game::jinrou::jinrou_guide::night_todo("人狼".to_string()).to_string(),
+                (crate::core::game::jinrou::jinrou_guide::night_todo("人狼".to_string()))
+                    .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -2650,15 +2725,27 @@ impl RoleNoticeTest {
         let mut it = interaction(1);
         let mut view = jinrou.RoleCheckView(game, cog);
         (view.check.callback(it)).await;
-        it.response.send_message.assert_awaited_once();
-        let mut kwargs = it.response.send_message.await_args.kwargs;
+        it.get_attr("response").send_message.assert_awaited_once();
+        let mut kwargs = it.get_attr("response").send_message.await_args.kwargs;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut text = view_text(kwargs["view"]);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("🔰 今夜やること").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (crate::core::game::jinrou::jinrou_guide::role_url("占い師")).to_string(),
+            ),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::game::jinrou::jinrou_guide::role_url("占い師").ends_with(&"/seer"),
+                (crate::core::game::jinrou::jinrou_guide::role_url("占い師").ends_with(&"/seer")),
             ),
             self.__base.long_message,
             None,
@@ -2670,14 +2757,27 @@ impl RoleNoticeTest {
         cog.get_wolves_names.return_value = "なし";
         let mut it = interaction(1);
         (jinrou.RoleCheckView(game, cog).check.callback(it)).await;
-        let mut text = view_text(it.response.send_message.await_args.kwargs["view"]);
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        let mut text = view_text(it.get_attr("response").send_message.await_args.kwargs["view"]);
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("入狼").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("nyurou").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (crate::core::game::jinrou::jinrou_guide::role_url("一般通過あごむに")).to_string(),
+            ),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2758,19 +2858,38 @@ impl PhaseButtonTest {
     pub async fn test_button_sends_ephemeral_phase_help(&mut self) {
         let mut game = crate::core::game::jinrou::game::JinrouGame::new();
         game.roles = HashMap::from([(1, "騎士")]);
-        for phase in ("night", "day", "vote").into_iter() {
+        for phase in {
+            let __t = (("night", "day", "vote"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             let mut button = guide.PhaseHelpButton(phase, jinrou._guide_role_lookup(game));
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut it = interaction(1);
             (button.callback(it)).await;
-            let mut kwargs = it.response.send_message.await_args.kwargs;
+            let mut kwargs = it.get_attr("response").send_message.await_args.kwargs;
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             let mut text = view_text(kwargs["view"]);
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str(
+                    ((crate::core::game::jinrou::jinrou_guide::PHASES
+                        .iter()
+                        .find(|(__k, _)| *__k == phase)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", phase))))
+                    .0)
+                        .to_string(),
+                ),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                None,
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str(
+                    (crate::core::game::jinrou::jinrou_guide::role_url("騎士")).to_string(),
+                ),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                None,
             );
         }
         let mut it = interaction(99);
@@ -2778,12 +2897,22 @@ impl PhaseButtonTest {
             .PhaseHelpButton("vote", jinrou._guide_role_lookup(game))
             .callback(it))
         .await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL).to_string(),
+            ),
+            __XlatePyVal::Str(
+                (view_text(it.get_attr("response").send_message.await_args.kwargs["view"]))
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_phase_messages_have_help_button(&mut self) {
         let mut game = crate::core::game::jinrou::game::JinrouGame::new();
         let mut sent = vec![];
-        game.game_channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        game.game_channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         game.is_running = true;
         let mut cog = jinrou.JinrouCog.__new__(jinrou.JinrouCog);
         // import asyncio (mapped)
@@ -2943,9 +3072,9 @@ impl YandereTeamTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("人狼陣営の勝ち".to_string()),
+            __XlatePyVal::Str(("人狼陣営の勝ち").to_string()),
             __XlatePyVal::Str(
-                crate::core::game::jinrou::jinrou_guide::win_condition("ヤンデレ".to_string())
+                (crate::core::game::jinrou::jinrou_guide::win_condition("ヤンデレ".to_string()))
                     .to_string(),
             ),
             self.__base.long_message,
@@ -2982,11 +3111,14 @@ impl YandereTeamTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        for p in (__data_ROOT(), __data_ROOT().join("tests")).into_iter() {
-            if !Vec::<String>::new().contains(&format!("{}", p)) {
+        for p in {
+            let __t = ((__data_ROOT(), __data_ROOT().join("tests")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
                 {
                     let _ = 0;
-                    let _ = format!("{}", p);
+                    let _ = p.to_string_lossy().into_owned();
                 };
             }
         }

@@ -679,6 +679,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2045,7 +2104,7 @@ impl SharedAudioSourceTest {
         let mut mixed = array.array("h");
         mixed.frombytes(_mix_frames(vec![pcm(1000), pcm(1000)]));
         __xlate_assert_true(
-            __XlatePyVal::Bool(mixed.into_iter().all(|value| *value == 1414)),
+            __XlatePyVal::Bool((mixed.into_iter().all(|value| *value == 1414))),
             self.__base.long_message,
             None,
         );
@@ -2059,20 +2118,22 @@ impl SharedAudioSourceTest {
             pcm(32767),
         ]));
         __xlate_assert_true(
-            __XlatePyVal::Bool(mixed.into_iter().all(|value| {
-                let __cmp_0 = *value;
-                (-32768 <= __cmp_0) && (__cmp_0 <= 32767)
-            })),
+            __XlatePyVal::Bool(
+                (mixed.into_iter().all(|value| {
+                    let __cmp_0 = *value;
+                    (-32768 <= __cmp_0) && (__cmp_0 <= 32767)
+                })),
+            ),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_eof_removes_only_ended_source_and_notifies_callback(&mut self) {
         let mut bus = SharedAudioSource();
-        let mut ending = FakeSource::new(vec![serde_json::json!(pcm(500))]);
+        let mut ending = FakeSource::new(vec![serde_json::to_value(&(pcm(500))).unwrap()]);
         let mut continuing = FakeSource::new(vec![
-            serde_json::json!(pcm(1000)),
-            serde_json::json!(pcm(1000)),
+            serde_json::to_value(&(pcm(1000))).unwrap(),
+            serde_json::to_value(&(pcm(1000))).unwrap(),
         ]);
         let mut completed = vec![];
         bus.add("tts", ending, completed.append);
@@ -2080,7 +2141,7 @@ impl SharedAudioSourceTest {
         bus.read();
         bus.read();
         __xlate_assert_true(
-            __XlatePyVal::Bool(ending.cleaned),
+            __XlatePyVal::Bool((ending.cleaned)),
             self.__base.long_message,
             None,
         );
@@ -2095,19 +2156,19 @@ impl SharedAudioSourceTest {
     pub fn test_removing_one_source_does_not_clean_other_layers(&mut self) {
         let mut bus = SharedAudioSource();
         let (mut music, mut tts) = (
-            FakeSource::new(vec![serde_json::json!(pcm(1000))]),
-            FakeSource::new(vec![serde_json::json!(pcm(500))]),
+            FakeSource::new(vec![serde_json::to_value(&(pcm(1000))).unwrap()]),
+            FakeSource::new(vec![serde_json::to_value(&(pcm(500))).unwrap()]),
         );
         bus.add("music", music);
         bus.add("tts", tts);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(tts.cleaned),
+            __XlatePyVal::Bool((tts.cleaned)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(music.cleaned),
+            __XlatePyVal::Bool((music.cleaned)),
             self.__base.long_message,
             None,
         );
@@ -2117,10 +2178,10 @@ impl SharedAudioSourceTest {
         let mut vc = FakeVoiceClient::new();
         let (mut music, mut tts) = (
             FakeSource::new(vec![
-                serde_json::json!(pcm(1000)),
-                serde_json::json!(pcm(1000)),
+                serde_json::to_value(&(pcm(1000))).unwrap(),
+                serde_json::to_value(&(pcm(1000))).unwrap(),
             ]),
-            FakeSource::new(vec![serde_json::json!(pcm(1000))]),
+            FakeSource::new(vec![serde_json::to_value(&(pcm(1000))).unwrap()]),
         );
         add_audio_source(vc, "music", music);
         add_audio_source(vc, "tts", tts);
@@ -2133,7 +2194,7 @@ impl SharedAudioSourceTest {
         let mut mixed = array.array("h");
         mixed.frombytes(vc.source.read());
         __xlate_assert_true(
-            __XlatePyVal::Bool(mixed.into_iter().all(|value| *value == 1414)),
+            __XlatePyVal::Bool((mixed.into_iter().all(|value| *value == 1414))),
             self.__base.long_message,
             None,
         );
@@ -2141,12 +2202,12 @@ impl SharedAudioSourceTest {
         let mut remaining = array.array("h");
         remaining.frombytes(vc.source.read());
         __xlate_assert_true(
-            __XlatePyVal::Bool(remaining.into_iter().all(|value| *value == 1000)),
+            __XlatePyVal::Bool((remaining.into_iter().all(|value| *value == 1000))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(music.cleaned),
+            __XlatePyVal::Bool((music.cleaned)),
             self.__base.long_message,
             None,
         );
@@ -2161,47 +2222,46 @@ impl SharedAudioSourceTest {
         mux.write(user, packet);
         __xlate_assert_eq(
             __XlatePyVal::List(
-                gvc.packets
+                (gvc.packets)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json(__pyv_3))
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
-                __XlatePyVal::Repr(format!("{:?}", user), "object".to_string()),
-                __XlatePyVal::Repr(format!("{:?}", packet), "object".to_string()),
+                __XlatePyVal::Repr(format!("{:?}", (user)), "object".to_string()),
+                __XlatePyVal::Repr(format!("{:?}", (packet)), "object".to_string()),
             ])]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                transcription
-                    .packets
+                (transcription.packets)
                     .iter()
-                    .map(|__pyv_5| __xlate_py_from_json(__pyv_5))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
-                __XlatePyVal::Repr(format!("{:?}", user), "object".to_string()),
-                __XlatePyVal::Repr(format!("{:?}", packet), "object".to_string()),
+                __XlatePyVal::Repr(format!("{:?}", (user)), "object".to_string()),
+                __XlatePyVal::Repr(format!("{:?}", (packet)), "object".to_string()),
             ])]),
             self.__base.long_message,
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(transcription.cleaned),
+            __XlatePyVal::Bool((transcription.cleaned)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(gvc.cleaned),
+            __XlatePyVal::Bool((gvc.cleaned)),
             self.__base.long_message,
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(gvc.cleaned),
+            __XlatePyVal::Bool((gvc.cleaned)),
             self.__base.long_message,
             None,
         );

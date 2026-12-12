@@ -116,6 +116,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -322,7 +414,7 @@ pub struct UserAudioBuffer {
     pub user_id: i64,
     pub display_name: String,
     pub avatar_url: Option<String>,
-    pub buffer: Option<Value>,
+    pub buffer: Vec<u8>,
     pub pre_roll: Option<Value>,
     pub last_speech_time: Option<Value>,
     pub is_speaking: bool,
@@ -340,7 +432,7 @@ impl UserAudioBuffer {
             user_id: 0i64,
             display_name: String::new(),
             avatar_url: None,
-            buffer: None,
+            buffer: Vec::new(),
             pre_roll: None,
             last_speech_time: None,
             is_speaking: false,
@@ -355,9 +447,9 @@ impl UserAudioBuffer {
         __this.user_id = user_id;
         __this.display_name = display_name;
         __this.avatar_url = avatar_url;
-        __this.buffer = Some(serde_json::json!(bytearray()));
-        __this.pre_roll = Some(serde_json::json!(deque()));
-        __this.last_speech_time = Some(serde_json::json!(__xlate_monotonic()));
+        __this.buffer = bytearray();
+        __this.pre_roll = Some(serde_json::to_value(&(deque())).unwrap());
+        __this.last_speech_time = Some(serde_json::to_value(&(__xlate_monotonic())).unwrap());
         __this.is_speaking = false;
         __this.loud_frames = 0;
         __this.speech_detector = SpeechDetector::new(VAD_AGGRESSIVENESS);
@@ -380,7 +472,7 @@ impl UserAudioBuffer {
         } else if self._last_arrival.is_some() {
             let mut gap = now - self._last_arrival - FRAME_SEC;
             if gap > 0.06 {
-                missing = (gap * (DISCORD_SAMPLE_RATE as f64) as i64);
+                missing = (gap * DISCORD_SAMPLE_RATE as i64);
             }
         }
         self._last_arrival = Some(now);
@@ -394,7 +486,7 @@ impl UserAudioBuffer {
         let mut floor = if self.noise_floor.is_some() {
             self.noise_floor
         } else {
-            std::cmp::min((rms).max(20.0), 300.0)
+            ((rms).max(20.0)).min(300.0)
         };
         let mut is_voice = vad_speech
             && rms >= std::cmp::max(MIN_VOICE_RMS, floor * VOICE_SNR_RATIO)
@@ -432,7 +524,7 @@ impl UserAudioBuffer {
             }
             self.is_speaking = true;
             self.loud_frames = self.voice_run - 1;
-            self.last_speech_time = Some(serde_json::json!(now));
+            self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
             for chunk in self.pre_roll.into_iter() {
                 self.buffer.extend(chunk);
             }
@@ -442,7 +534,7 @@ impl UserAudioBuffer {
             self.buffer.extend(bytes(missing * FRAME_SIZE));
         }
         if is_voice && self.voice_run >= CONFIRM_FRAMES {
-            self.last_speech_time = Some(serde_json::json!(now));
+            self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
             self.loud_frames += 1;
             self.buffer.extend(pcm_data);
             self.voiced_end = ((self.buffer).len() as i64);
@@ -471,7 +563,12 @@ impl UserAudioBuffer {
             ((self.buffer).len() as i64),
             self.voiced_end + (__truediv(TAIL_PAD_SEC, FRAME_SEC) as i64) * BYTES_PER_FRAME,
         );
-        let mut pcm = bytes(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+        let mut pcm = bytes(__xlate_slice_vec(
+            &self.buffer,
+            None,
+            Some(keep as i64),
+            None,
+        ));
         let mut loud_frames = self.loud_frames;
         self.buffer.clear();
         self.is_speaking = false;

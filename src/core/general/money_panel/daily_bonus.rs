@@ -12,6 +12,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -724,9 +728,35 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/money_panel/daily_bonus.py:43:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![(
+            ("claimed").to_string(),
+            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+        )]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/money_panel/daily_bonus.py:47:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut claimed = __get(&raw, "claimed");
+    if (claimed.is_object()) {
+        for (uid, day) in claimed.as_object().unwrap().iter() {
+            if (day.is_string()) {
+                (state)
+                    .get("claimed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(&(day)).unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn _default_path() -> PathBuf {
     let mut r#override = std::env::var(&"DAILY_BONUS_DATA_PATH").ok();
@@ -752,7 +782,7 @@ pub fn _default_path() -> PathBuf {
 pub struct DailyBonusStore {
     pub path: Option<Value>,
     pub _lock: Option<Value>,
-    pub _state: Option<Value>,
+    pub _state: Value,
     pub _dirty: bool,
     pub _events_since_flush: i64,
     pub _last_flush: f64,
@@ -762,33 +792,105 @@ impl DailyBonusStore {
         let mut __this = Self {
             path: None,
             _lock: None,
-            _state: None,
+            _state: serde_json::Value::Null,
             _dirty: false,
             _events_since_flush: 0i64,
             _last_flush: 0.0f64,
         };
-        __this.path = Some(serde_json::json!(
-            ({
-                let __v = (path).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    _default_path()
-                }
-            })
-        ));
-        __this._lock = Some(serde_json::json!(threading.RLock()));
-        __this._state = Some(serde_json::json!(__this._load()));
+        __this.path = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (path).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        _default_path()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
+        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
+        __this._state = __this._load();
         __this._dirty = false;
         __this._events_since_flush = 0;
         __this._last_flush = __xlate_monotonic();
         __this
     }
-    pub fn _load(&mut self) {
-        todo!("UNIMPLEMENTED: method `_load` return type annotation has no Rust equivalent")
+    pub fn _load(&mut self) -> Value {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Value> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    let handle = self.path.to_string();
+                    return Some(_clean_state(json.load(handle)));
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    return Some(_empty_state());
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "OSError|ValueError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "daily_bonus: 状態ファイルの読み込みに失敗しました"
+                                    ));
+                                    return Some(_empty_state());
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        unreachable!();
     }
-    pub fn snapshot(&mut self) {
-        todo!("UNIMPLEMENTED: method `snapshot` return type annotation has no Rust equivalent")
+    pub fn snapshot(&mut self) -> Value {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:89:8)
     }
     pub fn flush(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:93:8)
@@ -842,7 +944,7 @@ pub fn __data__SHARED_LOCK() -> &'static std::sync::Arc<__XlateLock> {
 
 pub fn shared_store() -> DailyBonusStore {
     if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
-        let __lock_0 = {
+        let __lock_5 = {
             let __l = __data__SHARED_LOCK();
             __l.acquire();
             __l
@@ -850,7 +952,7 @@ pub fn shared_store() -> DailyBonusStore {
         if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
             *__global__SHARED_STORE().lock().unwrap() = Some(DailyBonusStore::new(None));
         }
-        __lock_0.release();
+        __lock_5.release();
     }
     __global__SHARED_STORE().lock().unwrap().clone().unwrap()
 }

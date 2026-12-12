@@ -130,7 +130,7 @@
    "src": "core/support/bot_fixer.py:517:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_bot_fixer_settings` has unannotated parameter(s): interaction, preset"
+   "reason": "function `show_bot_fixer_settings` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/bot_fixer.py:534:4",

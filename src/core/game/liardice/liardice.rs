@@ -791,11 +791,16 @@ impl LiarDiceGame {
             __xlate_raise("ValueError", format!("{}", "2人以上必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(serde_json::json!(if rng.is_some() {
-            rng
-        } else {
-            __XlateSystemRandom::new()
-        }));
+        __this.rng = Some(
+            serde_json::to_value(
+                &(if rng.is_some() {
+                    rng
+                } else {
+                    __XlateSystemRandom::new()
+                }),
+            )
+            .unwrap(),
+        );
         __this.dice_count = __this
             .players
             .iter()
@@ -804,7 +809,7 @@ impl LiarDiceGame {
         __this.hands = HashMap::new();
         __this.bid = None;
         __this.bidder = None;
-        __this.turn_index = Some(serde_json::json!(0));
+        __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.round_starter = None;
         __this.winner = None;
         __this.last_result = None;
@@ -853,14 +858,14 @@ impl LiarDiceGame {
     pub fn _roll_all(&mut self) {
         self.hands = self
             .alive()
-            .into_iter()
+            .iter()
             .map(|uid| {
                 (
-                    uid,
+                    *uid,
                     (0..self
                         .dice_count
-                        .get(&uid)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                        .get(&*uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *uid)))
                         .clone())
                         .collect::<Vec<i64>>()
                         .iter()
@@ -871,15 +876,18 @@ impl LiarDiceGame {
             .collect::<std::collections::HashMap<_, _>>();
     }
     pub fn _set_turn_to(&mut self, user_id: i64) {
-        self.turn_index = Some(serde_json::json!(
-            ({
-                let __v = user_id;
-                match self.players.iter().position(|__x| __x == &__v) {
-                    Some(__p) => __p as i64,
-                    None => __xlate_raise("ValueError", "value is not in list".to_string()),
-                }
-            })
-        ));
+        self.turn_index = Some(
+            serde_json::to_value(
+                &({
+                    let __v = user_id;
+                    match self.players.iter().position(|__x| __x == &__v) {
+                        Some(__p) => __p as i64,
+                        None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                    }
+                }),
+            )
+            .unwrap(),
+        );
     }
     pub fn _advance_turn(&mut self) {
         for _ in 0..((self.players).len() as i64) {
@@ -910,8 +918,108 @@ impl LiarDiceGame {
         self._advance_turn();
         true
     }
-    pub fn challenge<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `challenge` return type annotation has no Rust equivalent")
+    pub fn challenge(&mut self, user_id: i64) -> Option<Value> {
+        if self.finished()
+            || self.bid.is_none()
+            || user_id != self.current()
+            || self.bidder == user_id
+        {
+            return None;
+        }
+        let (mut count, mut face) = self.bid;
+        let mut actual = count_matching(self.all_dice(), face);
+        let mut bid_true = actual >= count;
+        let mut loser = if bid_true { user_id } else { self.bidder };
+        let mut revealed = self
+            .alive()
+            .iter()
+            .map(|uid| {
+                (
+                    *uid,
+                    self.hands
+                        .get(&*uid)
+                        .cloned()
+                        .unwrap_or(vec![])
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        self.dice_count
+            .get(&loser)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
+            .clone() -= 1;
+        let mut result = serde_json::Value::Object(
+            vec![
+                (
+                    ("bid").to_string(),
+                    serde_json::to_value(&(self.bid)).unwrap(),
+                ),
+                (
+                    ("bidder").to_string(),
+                    serde_json::to_value(&(self.bidder)).unwrap(),
+                ),
+                (
+                    ("challenger").to_string(),
+                    serde_json::to_value(&(user_id)).unwrap(),
+                ),
+                (
+                    ("actual").to_string(),
+                    serde_json::to_value(&(actual)).unwrap(),
+                ),
+                (
+                    ("bid_true").to_string(),
+                    serde_json::to_value(&(bid_true)).unwrap(),
+                ),
+                (
+                    ("loser").to_string(),
+                    serde_json::to_value(&(loser)).unwrap(),
+                ),
+                (
+                    ("revealed").to_string(),
+                    serde_json::to_value(&(revealed)).unwrap(),
+                ),
+                (
+                    ("eliminated").to_string(),
+                    serde_json::to_value(
+                        &(self
+                            .dice_count
+                            .get(&loser)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
+                            .clone()
+                            <= 0),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        self.last_result = Some(result);
+        let mut alive = self.alive();
+        if ((alive).len() as i64) == 1 {
+            self.winner = Some(__xlate_index(&alive, 0 as i64));
+            return Some(result);
+        }
+        self.bid = None;
+        self.bidder = None;
+        self._roll_all();
+        self.round_starter = Some(
+            if self
+                .dice_count
+                .get(&loser)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
+                .clone()
+                > 0
+            {
+                loser
+            } else {
+                self._next_alive(loser)
+            },
+        );
+        self._set_turn_to(self.round_starter);
+        Some(result)
     }
     pub fn _next_alive(&mut self, user_id: i64) -> i64 {
         let mut i = {

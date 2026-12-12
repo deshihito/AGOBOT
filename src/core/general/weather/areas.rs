@@ -186,7 +186,7 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
         }
     }
     for (code, name) in OFFICE_NAMES.iter() {
-        if name.startswith(text) || name.contains(&text) {
+        if name.starts_with(&text) || name.contains(&text) {
             return Some(code);
         }
     }

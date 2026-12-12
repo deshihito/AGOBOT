@@ -757,6 +757,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2011,10 +2070,45 @@ pub use crate::core::vc::music::search::SearchMixin;
 // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): build_music_panel_layout (tests/test_music_panel_v2.py:18:0)
 
 pub fn fake_cog() -> __XlateNamespace {
-    let mut state = serde_json::json!({ "speed": 1.0, "volume": 0.5, "eq": "default", "custom_eq_filter": (), "loop_mode": "off", "shuffle_enabled": false, "is_paused": false, "current_track": (), "queue": () });
+    let mut state = serde_json::Value::Object(
+        vec![
+            (("speed").to_string(), serde_json::to_value(&(1.0)).unwrap()),
+            (
+                ("volume").to_string(),
+                serde_json::to_value(&(0.5)).unwrap(),
+            ),
+            (
+                ("eq").to_string(),
+                serde_json::to_value(&("default")).unwrap(),
+            ),
+            (
+                ("custom_eq_filter").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("loop_mode").to_string(),
+                serde_json::to_value(&("off")).unwrap(),
+            ),
+            (
+                ("shuffle_enabled").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("is_paused").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("current_track").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (("queue").to_string(), serde_json::to_value(&(())).unwrap()),
+        ]
+        .into_iter()
+        .collect(),
+    );
     __XlateNamespace::new(vec![(
         "get_state".to_string(),
-        serde_json::json!(|guild_id| state),
+        serde_json::to_value(&(|guild_id| state)).unwrap(),
     )])
 }
 
@@ -2075,9 +2169,9 @@ impl MusicPanelNativeV2Test {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                children.into_iter().any(|c| {
+                (children.into_iter().any(|c| {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                }),
+                })),
             ),
             self.__base.long_message,
             None,
@@ -2100,10 +2194,32 @@ impl MusicPanelNativeV2Test {
     pub fn test_controls_are_identical_with_and_without_thumbnail(&mut self) {
         let mut plain = build_music_panel_layout(fake_cog(), 1, "panel text");
         let mut rich = build_music_panel_layout(fake_cog(), 1, "panel text");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (structure_signature(plain))
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(
+                (structure_signature(rich))
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (structure_signature(plain))
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_non_http_thumbnail_is_ignored(&mut self) {
         let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text");
@@ -2168,7 +2284,54 @@ impl MusicPanelNameResolutionTest {
     }
 }
 
-// UNIMPLEMENTED: return type of `_panel_state` cannot be determined uniquely from its return statements (tests/test_music_panel_v2.py:100:0)
+pub fn _panel_state(overrides: HashMap<String, Value>) -> Value {
+    let mut state = serde_json::Value::Object(
+        vec![
+            (("speed").to_string(), serde_json::to_value(&(1.0)).unwrap()),
+            (
+                ("volume").to_string(),
+                serde_json::to_value(&(0.5)).unwrap(),
+            ),
+            (
+                ("eq").to_string(),
+                serde_json::to_value(&("default")).unwrap(),
+            ),
+            (
+                ("custom_eq_filter").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("loop_mode").to_string(),
+                serde_json::to_value(&("off")).unwrap(),
+            ),
+            (
+                ("shuffle_enabled").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("is_paused").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("current_track").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (("queue").to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                ("panel_message").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("current_thumbnail_url").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    state.update(overrides);
+    state
+}
 
 #[derive(Debug)]
 pub struct _FakeResponder {
@@ -2185,10 +2348,16 @@ impl _FakeResponder {
             sent: Vec::new(),
             message: __XlateNamespace::new(),
         };
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        )]);
         __this.source = __XlateObject::new();
         __this.sent = vec![];
-        __this.message = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(999))]);
+        __this.message = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(999)).unwrap(),
+        )]);
         __this
     }
     pub async fn defer(&mut self) {}
@@ -2297,10 +2466,10 @@ impl MusicPanelImplDriveTest {
         );
         __xlate_assert_is_instance(
             __xlate_py_from_json(
-                &__xlate_index(&responder.sent, 0 as i64)
+                &(__xlate_index(&responder.sent, 0 as i64)
                     .get("view")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
-                    .clone(),
+                    .clone()),
             ),
             &["LayoutView"],
             false,
@@ -2315,17 +2484,23 @@ impl MusicPanelImplDriveTest {
         let mut state = _panel_state(HashMap::from([
             (
                 "panel_message".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(555)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "queue".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "qsize".to_string(),
-                    serde_json::json!(|| 0)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "qsize".to_string(),
+                        serde_json::to_value(&(|| 0)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]));
         // UNIMPLEMENTED: class _Cog: inheritance from PanelMixin is not supported in v1 (tests/test_music_panel_v2.py:159:8)
@@ -2352,7 +2527,7 @@ impl MusicPanelImplDriveTest {
             .clone();
         let mut inner = sent_view.get("panel").cloned().unwrap_or(sent_view);
         __xlate_assert_is_instance(
-            __xlate_py_from_json(&inner),
+            __xlate_py_from_json(&(inner)),
             &["SpatialControlView"],
             false,
             self.__base.long_message,
@@ -2428,17 +2603,23 @@ impl MusicPanelHeadingEmojiTest {
         let mut state = _panel_state(HashMap::from([
             (
                 "panel_message".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(555)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "queue".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "qsize".to_string(),
-                    serde_json::json!(|| 0)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "qsize".to_string(),
+                        serde_json::to_value(&(|| 0)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]));
         // UNIMPLEMENTED: class _Cog: inheritance from PanelMixin is not supported in v1 (tests/test_music_panel_v2.py:201:8)
@@ -2512,9 +2693,9 @@ impl VoiceControlViewEmojiTest {
                 false
             } {
                 __xlate_assert_not_in(
-                    __XlatePyVal::Str("<:".to_string()),
+                    __XlatePyVal::Str(("<:").to_string()),
                     {
-                        let _ = label;
+                        let _ = (label);
                         __XlatePyVal::Null
                     },
                     self.__base.long_message,
@@ -2527,9 +2708,9 @@ impl VoiceControlViewEmojiTest {
                 false
             } {
                 __xlate_assert_not_in(
-                    __XlatePyVal::Str("<:".to_string()),
+                    __XlatePyVal::Str(("<:").to_string()),
                     {
-                        let _ = placeholder;
+                        let _ = (placeholder);
                         __XlatePyVal::Null
                     },
                     self.__base.long_message,
@@ -2539,16 +2720,22 @@ impl VoiceControlViewEmojiTest {
         }
     }
     pub fn test_search_and_library_buttons_use_emoji_arg(&mut self) {
-        let mut by_emoji = serde_json::json!({});
+        let mut by_emoji = serde_json::Value::Object(vec![].into_iter().collect());
         for child in self._view().children {
             let mut emoji = getattr(child, "emoji", ());
             if emoji.is_some() {
-                by_emoji[emoji.name] = serde_json::json!(child);
+                by_emoji[emoji.name] = serde_json::to_value(&(child)).unwrap();
             }
         }
-        for name in ("loupe", "book").into_iter() {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        for name in {
+            let __t = (("loupe", "book"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((name).to_string()),
+                __xlate_py_from_json(&(by_emoji)),
+                self.__base.long_message,
+                None,
             );
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
@@ -2598,9 +2785,11 @@ impl VoiceControlViewEmojiTest {
         let mut row = children[idx + 1];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(row.children.into_iter().any(|item| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            })),
+            __XlatePyVal::Bool(
+                (row.children.into_iter().any(|item| {
+                    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                })),
+            ),
             self.__base.long_message,
             None,
         );

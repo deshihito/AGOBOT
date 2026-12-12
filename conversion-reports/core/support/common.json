@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 547,
- "full": 503,
- "partial": 14,
+ "full": 502,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/support/common.py:10:0",
@@ -255,16 +255,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/support/common.py:205:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
+   "src": "core/support/common.py:201:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SUPPORT_ACTION_BY_VALUE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/common.py:201:27",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/common.py:205:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/support/common.py:208:27",

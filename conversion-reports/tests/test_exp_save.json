@@ -2,9 +2,9 @@
  "source": "tests/test_exp_save.py",
  "from": "python",
  "to": "rust",
- "total": 450,
- "full": 361,
- "partial": 45,
+ "total": 513,
+ "full": 440,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_exp_save.py:14:0",
@@ -25,10 +25,10 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_exp_save.py:22:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_user` cannot be determined uniquely from its return statements"
+   "src": "tests/test_exp_save.py:30:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_exp_save.py:45:4",
@@ -55,28 +55,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_exp_save.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_save.py:90:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_exp_save.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_exp_save.py:99:8",
@@ -91,12 +73,6 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_exp_save.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_save.py:115:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -109,28 +85,10 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_exp_save.py:137:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_save.py:146:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_exp_save.py:147:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:148:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_exp_save.py:158:8",
@@ -139,28 +97,10 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_exp_save.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:160:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_save.py:170:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_exp_save.py:171:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_exp_save.py:181:4",
@@ -241,12 +181,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_save.py:257:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_exp_save.py:275:12",
    "node": "With",
    "rule": "py-with",
@@ -307,6 +241,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_exp_save.py:22:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_user` inferred as `Value`"
   },
   {
    "src": "tests/test_exp_save.py:34:0",
@@ -403,42 +343,6 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_exp_save.py:191:30",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:197:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:197:58",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:198:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:199:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:208:48",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_exp_save.py:224:16",

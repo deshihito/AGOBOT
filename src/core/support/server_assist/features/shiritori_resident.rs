@@ -5,6 +5,34 @@
 //! posts when the chain breaks.  Word judgement reuses the session game's
 //! pure helpers (``core.game.shiritori.cog``).
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -99,6 +127,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -1895,13 +2015,14 @@ pub use crate::core::game::shiritori::cog::normalize;
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/server_assist/features/shiritori_resident.py:16:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/shiritori_resident.py:17:0)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name (core/support/server_assist/features/shiritori_resident.py:18:0)
 
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/shiritori_resident.py:19:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/shiritori_resident.py:20:0)
 
@@ -1918,21 +2039,433 @@ pub const KEY: &str = "shiritori_resident";
 
 pub const MAX_CHANNELS: i64 = 5;
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/shiritori_resident.py:37:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("last_word").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("used").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (("chain").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (("best").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (("breaks").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (
+                ("players").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_normalize_state` has unannotated parameter(s): raw (core/support/server_assist/features/shiritori_resident.py:48:0)
+pub fn _normalize_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut last_word = __get(&raw, "last_word");
+    state["last_word"] = serde_json::to_value(
+        &(if {
+            let __v = (last_word.is_string()).clone();
+            if __v {
+                last_word
+            } else {
+                __v
+            }
+        } {
+            __str_of(&last_word)
+        } else {
+            ()
+        }),
+    )
+    .unwrap();
+    let mut used = __get(&raw, "used");
+    if (used.is_array()) {
+        state["used"] = serde_json::to_value(
+            &({
+                let __v = (used);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|word| (word.is_string()))
+            .map(|word| __str_of(&word))
+            .collect::<Vec<_>>()),
+        )
+        .unwrap();
+    }
+    for field in {
+        let __t = (("chain", "best", "breaks"));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+    } {
+        let mut value = __get(&raw, field);
+        state[field] = serde_json::to_value(
+            &(if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) && value >= 0 {
+                value
+            } else {
+                0
+            }),
+        )
+        .unwrap();
+    }
+    let mut players = __get(&raw, "players");
+    if (players.is_object()) {
+        state["players"] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                players
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .into_iter()
+                    .filter_map(|__comp_item| {
+                        let (user_id, count) = __comp_item.clone();
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                            && !(todo!(
+                                "UNIMPLEMENTED: isinstance target/class is not statically known"
+                            ))
+                            && count > 0
+                        {
+                            Some((
+                                format!("{}", user_id),
+                                serde_json::to_value(&(count)).unwrap(),
+                            ))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<serde_json::Map<_, _>>(),
+            )),
+        )
+        .unwrap();
+    }
+    state
+}
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/shiritori_resident.py:70:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut channels: HashMap<i64, Value> = HashMap::new();
+    let mut raw_channels = __get(&raw, "channels");
+    if (raw_channels.is_object()) {
+        for (channel_id, state) in raw_channels.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/shiritori_resident.py:76:12)
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channels").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(
+                        &channels
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<_>>()
+                            .iter()
+                            .cloned()
+                            .collect::<Vec<_>>(),
+                        None,
+                        Some(MAX_CHANNELS as i64),
+                        None,
+                    )
+                    .into_iter()
+                    .collect::<std::collections::HashMap<_, _>>()),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_serialize` has unannotated parameter(s): channels (core/support/server_assist/features/shiritori_resident.py:86:0)
+pub fn _serialize(channels: HashMap<i64, Value>) -> Value {
+    serde_json::Value::Object(
+        channels
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (channel_id, state) = __comp_item.clone();
+                Some((format!("{}", channel_id), (state).clone()))
+            })
+            .collect::<serde_json::Map<_, _>>(),
+    )
+}
 
-// UNIMPLEMENTED: function `_save_channels` has unannotated parameter(s): channels (core/support/server_assist/features/shiritori_resident.py:90:0)
+pub async fn _save_channels(guild_id: i64, channels: HashMap<i64, Value>) {
+    (update_settings(
+        guild_id,
+        KEY.to_string(),
+        HashMap::from([("channels".to_string(), _serialize(channels))]),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function `apply_word` has unannotated parameter(s): state, word, user_id (core/support/server_assist/features/shiritori_resident.py:94:0)
+pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, String, i64) {
+    let mut text = format!("{}", {
+        let __v = (word).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string();
+    if !(is_kana_word(text)) {
+        return ("ignore".to_string(), "".to_string(), 0);
+    }
+    let mut norm = normalize(text);
+    if (state)
+        .get("last_word")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word")))
+        .clone()
+        .is_none()
+    {
+        if norm.ends_with(&"ん") {
+            (state)
+                .get("breaks")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "breaks")))
+                .clone() += 1;
+            return (
+                "break".to_string(),
+                "「ん」で終わる言葉では始められません".to_string(),
+                0,
+            );
+        }
+        state["last_word"] = serde_json::to_value(&(text)).unwrap();
+        state["used"] = serde_json::to_value(&(vec![norm])).unwrap();
+        state["chain"] = serde_json::to_value(&(1)).unwrap();
+        state["best"] = serde_json::to_value(
+            &(std::cmp::max(
+                (state)
+                    .get("best")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best")))
+                    .clone(),
+                1,
+            )),
+        )
+        .unwrap();
+        _count_player(state, user_id);
+        return ("start".to_string(), "".to_string(), 1);
+    }
+    let (mut result, mut reason) = check_answer(
+        (state)
+            .get("last_word")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word")))
+            .clone(),
+        text,
+        {
+            let __v = ((state)
+                .get("used")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "used")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .cloned()
+        .collect::<std::collections::HashSet<_>>(),
+    );
+    if result == "ok" {
+        state["last_word"] = serde_json::to_value(&(text)).unwrap();
+        (state)
+            .get("used")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "used")))
+            .clone()
+            .push(norm);
+        (state)
+            .get("chain")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+            .clone() += 1;
+        state["best"] = serde_json::to_value(
+            &(std::cmp::max(
+                (state)
+                    .get("best")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best")))
+                    .clone(),
+                (state)
+                    .get("chain")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+                    .clone(),
+            )),
+        )
+        .unwrap();
+        _count_player(state, user_id);
+        return (
+            "accept".to_string(),
+            "".to_string(),
+            (state)
+                .get("chain")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+                .clone(),
+        );
+    }
+    let mut achieved = (state)
+        .get("chain")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
+        .clone();
+    state["best"] = serde_json::to_value(
+        &(std::cmp::max(
+            (state)
+                .get("best")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best")))
+                .clone(),
+            achieved,
+        )),
+    )
+    .unwrap();
+    state["last_word"] = serde_json::to_value(&(())).unwrap();
+    state["used"] = serde_json::to_value(&(vec![])).unwrap();
+    state["chain"] = serde_json::to_value(&(0)).unwrap();
+    (state)
+        .get("breaks")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "breaks")))
+        .clone() += 1;
+    ("break".to_string(), reason, achieved)
+}
 
-// UNIMPLEMENTED: function `_count_player` has unannotated parameter(s): state, user_id (core/support/server_assist/features/shiritori_resident.py:134:0)
+pub fn _count_player(state: &Value, user_id: &Value) {
+    let mut key = __str_of(&user_id);
+    (state)
+        .get("players")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+        .clone()[key] = serde_json::to_value(
+        &((__get_or(
+            &(state)
+                .get("players")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                .clone(),
+            key,
+            serde_json::to_value(&(0)).unwrap(),
+        ) as i64)
+            + 1),
+    )
+    .unwrap();
+}
 
-// UNIMPLEMENTED: function `on_message` has unannotated parameter(s): cog, message (core/support/server_assist/features/shiritori_resident.py:139:0)
+pub async fn on_message(cog: &Value, message: &Value) {
+    let mut guild = message
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut author = message
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut channel = message
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none() || author.is_none() || channel.is_none() {
+        return;
+    }
+    if {
+        let __v = ({
+            let _ = &author;
+            false
+        })
+        .clone();
+        if __v {
+            __v
+        } else {
+            {
+                let _ = &author;
+                ()
+            }
+        }
+    } {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) {
+        return;
+    }
+    let mut state = __get(
+        &(current)
+            .get("channels")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
+            .clone(),
+        {
+            let _ = &channel;
+            ()
+        },
+    );
+    if state.is_none() {
+        return;
+    }
+    let (mut kind, mut reason, mut achieved) = apply_word(
+        state,
+        message
+            .get("content")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap()),
+        {
+            let _ = &author;
+            0
+        },
+    );
+    if kind.as_str() == "ignore" {
+        return;
+    }
+    (_save_channels(
+        guild.id,
+        (current)
+            .get("channels")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
+            .clone(),
+    ))
+    .await;
+    if kind.as_str() != "break" {
+        return;
+    }
+    if achieved > 0 {
+        let mut text = format!("しりとりが途切れました（{}）。**{} 連**で終了です。最長記録は {} 連。かなの言葉を送ると新しいチェーンが始まります。", reason, achieved, __str_of(&(state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone()));
+    } else {
+        let mut text = format!("{}。かなの言葉を送るとチェーンが始まります。", reason);
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/shiritori_resident.py:166:4)
+}
 
 // UNIMPLEMENTED: class ShiritoriChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/server_assist/features/shiritori_resident.py:172:0)
 
@@ -2104,7 +2637,9 @@ impl ShiritoriResetButton {
 
 // UNIMPLEMENTED: class ShiritoriResidentSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/shiritori_resident.py:245:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/shiritori_resident.py:294:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> ShiritoriResidentSettingsView {
+    ShiritoriResidentSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

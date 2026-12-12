@@ -897,7 +897,32 @@ pub fn main() {
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
         crate::core::game::hub::party_ranking::register("jinrou".to_string());
         let mut db_api = config.db_api;
-        let mut URA_YAKUSHOKU = serde_json::json!({ "入狼": ("end", "一般通過あごむに"), "もくもく": ("death_or_end", "一般通過あごむに"), "ビー玉ブレイカー": ("end", "一般通過あごむに"), "タフむに": ("death_or_end", "一般通過あごむに"), "アホ": ("end", ()) });
+        let mut URA_YAKUSHOKU = serde_json::Value::Object(
+            vec![
+                (
+                    ("入狼").to_string(),
+                    serde_json::to_value(&(("end", "一般通過あごむに"))).unwrap(),
+                ),
+                (
+                    ("もくもく").to_string(),
+                    serde_json::to_value(&(("death_or_end", "一般通過あごむに"))).unwrap(),
+                ),
+                (
+                    ("ビー玉ブレイカー").to_string(),
+                    serde_json::to_value(&(("end", "一般通過あごむに"))).unwrap(),
+                ),
+                (
+                    ("タフむに").to_string(),
+                    serde_json::to_value(&(("death_or_end", "一般通過あごむに"))).unwrap(),
+                ),
+                (
+                    ("アホ").to_string(),
+                    serde_json::to_value(&(("end", ()))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         jinrou_guide.register_roles(HELP_ROLES);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

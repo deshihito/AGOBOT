@@ -351,6 +351,7 @@ pub use crate::core::general::miq::miq::_miq_clean_text;
 pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
 pub use crate::core::general::miq::miq::_miq_emoji_width;
+pub use crate::core::general::miq::miq::_miq_fallback_fonts;
 pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
@@ -359,7 +360,7 @@ pub use crate::core::general::miq::miq::render_miq_png;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::MIQ_LINE_MAX_IMAGES;
 pub use crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format (core/general/miq/miq_line.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format (core/general/miq/miq_line.py:6:0)
 
 // UNIMPLEMENTED: project import `meme` has unresolved symbol(s): MEME_MAX_IMAGE_BYTES (core/general/miq/miq_line.py:18:0)
 
@@ -387,8 +388,9 @@ pub use crate::core::general::miq::miq_cards::render_miq_ticket_png;
 
 pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
 
-pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<Option<Vec<Value>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<Value>>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -533,7 +535,84 @@ impl MiqLineMixin {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _MIQ_FORMAT_RENDERERS = serde_json::json!({ "manga": render_miq_manga_png, "music": render_miq_music_png, "news": render_miq_news_png, "xpost": render_miq_xpost_png, "rpg": render_miq_rpg_png, "blueprint": render_miq_blueprint_png, "pixel": render_miq_pixel_png, "card": render_miq_card_png, "neon": render_miq_neon_png, "dark": render_miq_dark_png, "pop": render_miq_pop_png, "pastel": render_miq_pastel_png, "ticket": render_miq_ticket_png, "note": render_miq_note_png, "luxury": render_miq_luxury_png, "tate": render_miq_tate_png, "novel": render_miq_novel_png, "glass": render_miq_glass_png });
+        let mut _MIQ_FORMAT_RENDERERS = serde_json::Value::Object(
+            vec![
+                (
+                    ("manga").to_string(),
+                    serde_json::to_value(&(render_miq_manga_png)).unwrap(),
+                ),
+                (
+                    ("music").to_string(),
+                    serde_json::to_value(&(render_miq_music_png)).unwrap(),
+                ),
+                (
+                    ("news").to_string(),
+                    serde_json::to_value(&(render_miq_news_png)).unwrap(),
+                ),
+                (
+                    ("xpost").to_string(),
+                    serde_json::to_value(&(render_miq_xpost_png)).unwrap(),
+                ),
+                (
+                    ("rpg").to_string(),
+                    serde_json::to_value(&(render_miq_rpg_png)).unwrap(),
+                ),
+                (
+                    ("blueprint").to_string(),
+                    serde_json::to_value(&(render_miq_blueprint_png)).unwrap(),
+                ),
+                (
+                    ("pixel").to_string(),
+                    serde_json::to_value(&(render_miq_pixel_png)).unwrap(),
+                ),
+                (
+                    ("card").to_string(),
+                    serde_json::to_value(&(render_miq_card_png)).unwrap(),
+                ),
+                (
+                    ("neon").to_string(),
+                    serde_json::to_value(&(render_miq_neon_png)).unwrap(),
+                ),
+                (
+                    ("dark").to_string(),
+                    serde_json::to_value(&(render_miq_dark_png)).unwrap(),
+                ),
+                (
+                    ("pop").to_string(),
+                    serde_json::to_value(&(render_miq_pop_png)).unwrap(),
+                ),
+                (
+                    ("pastel").to_string(),
+                    serde_json::to_value(&(render_miq_pastel_png)).unwrap(),
+                ),
+                (
+                    ("ticket").to_string(),
+                    serde_json::to_value(&(render_miq_ticket_png)).unwrap(),
+                ),
+                (
+                    ("note").to_string(),
+                    serde_json::to_value(&(render_miq_note_png)).unwrap(),
+                ),
+                (
+                    ("luxury").to_string(),
+                    serde_json::to_value(&(render_miq_luxury_png)).unwrap(),
+                ),
+                (
+                    ("tate").to_string(),
+                    serde_json::to_value(&(render_miq_tate_png)).unwrap(),
+                ),
+                (
+                    ("novel").to_string(),
+                    serde_json::to_value(&(render_miq_novel_png)).unwrap(),
+                ),
+                (
+                    ("glass").to_string(),
+                    serde_json::to_value(&(render_miq_glass_png)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut _MIQ_DATED_FORMATS = std::collections::HashSet::from([
             "blueprint".to_string(),
             "card".to_string(),

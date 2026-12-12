@@ -150,9 +150,11 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub use crate::core::support::worldbox::link::build_link_status_fields;
 pub use crate::core::support::worldbox::link::build_union_settings_record;
+pub use crate::core::support::worldbox::link::parse_nation_guild_ids;
+pub use crate::core::support::worldbox::link::parse_union_events;
+pub use crate::core::support::worldbox::link::parse_union_link;
 pub use crate::core::support::worldbox::link::NATIONS_NS;
 pub use crate::core::support::worldbox::link::UNION_SETTINGS_NS;
-// UNIMPLEMENTED: project import `core.support.worldbox.link` has unresolved symbol(s): parse_nation_guild_ids, parse_union_events, parse_union_link (core/support/worldbox/link_panel.py:31:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

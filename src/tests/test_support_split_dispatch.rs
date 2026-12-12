@@ -726,6 +726,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2032,7 +2091,7 @@ pub fn __data_REMOVED_VALUES() -> &'static HashSet<String> {
 }
 
 pub fn make_interaction() -> __XlateNamespace {
-    __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(42)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(true)), ("manage_roles".to_string(), serde_json::json!(true)), ("manage_channels".to_string(), serde_json::json!(true)), ("manage_messages".to_string(), serde_json::json!(true))])))]))), ("guild_id".to_string(), serde_json::json!(1)), ("guild".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]))), ("channel".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(10))]))), ("message".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(99))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))])
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_channels".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_messages".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(10)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())])
 }
 
 // UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): cogs (tests/test_support_split_dispatch.py:46:0)
@@ -2097,49 +2156,47 @@ impl RegistryShapeTest {
             .map(|choice| choice.value)
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_true(
-            __XlatePyVal::Bool(__data_NEW_VALUES() <= values),
+            __XlatePyVal::Bool((__data_NEW_VALUES() <= values)),
             self.__base.long_message,
             None,
         );
-        __xlate_assert_false(
-            __XlatePyVal::Set(
-                __data_REMOVED_VALUES()
-                    & values
-                        .iter()
-                        .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
-                        .collect(),
-            ),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                SUPPORT_GENRES
+            {
+                let __pyt_1 = (SUPPORT_GENRES
                     .iter()
                     .find(|(__k, _)| *__k == "boardnotify")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "boardnotify")))
-                    .to_string(),
-            ),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "boardnotify"))));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                ])
+            },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("boardNotify".to_string()),
-                __XlatePyVal::Str("".to_string()),
+                __XlatePyVal::Str(("boardNotify").to_string()),
+                __XlatePyVal::Str(("").to_string()),
             ]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                SUPPORT_GENRES
+            {
+                let __pyt_3 = (SUPPORT_GENRES
                     .iter()
                     .find(|(__k, _)| *__k == "sns")
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sns")))
-                    .to_string(),
-            ),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sns"))));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                ])
+            },
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("SNS通知".to_string()),
-                __XlatePyVal::Str("".to_string()),
+                __XlatePyVal::Str(("SNS通知").to_string()),
+                __XlatePyVal::Str(("").to_string()),
             ]),
             self.__base.long_message,
             None,
@@ -2332,7 +2389,7 @@ impl DispatchTest {
         __errs
     }
     pub async fn test_legacy_bumprta_values_still_dispatch(&mut self) {
-        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_status")).await;
@@ -2343,7 +2400,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_legacy_sokunuke_values_still_dispatch(&mut self) {
-        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = make_cog(HashMap::from([("SokuNukeRta".to_string(), sokunuke)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_off")).await;
@@ -2354,7 +2411,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_sokunuke_settings_dispatches_to_cog(&mut self) {
-        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = make_cog(HashMap::from([("SokuNukeRta".to_string(), sokunuke)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_settings")).await;
@@ -2365,7 +2422,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_bumprta_service_opens_service_panel_not_fallthrough(&mut self) {
-        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_is_enabled".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_role_id".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_reminders".to_string(), serde_json::json!({  }))]);
+        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_is_enabled".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_role_id".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_reminders".to_string(), serde_json::Value::Object(vec![].into_iter().collect()))]);
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_bump")).await;
@@ -2384,7 +2441,7 @@ impl DispatchTest {
     }
     pub async fn test_bumprta_settings_opens_settings_view(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView (tests/test_support_split_dispatch.py:126:8)
-        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_is_enabled".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_role_id".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_reminders".to_string(), serde_json::json!({  }))]);
+        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_is_enabled".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_role_id".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_reminders".to_string(), serde_json::Value::Object(vec![].into_iter().collect()))]);
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_settings")).await;
@@ -2396,7 +2453,7 @@ impl DispatchTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_assist_preset_uses_preset_route_not_generic(&mut self) {
-        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("show_feature_preset".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_feature_preset".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = make_cog(HashMap::from([("ServerAssistCog".to_string(), assistant)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "assist_reminder")).await;
@@ -2413,7 +2470,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_assist_goodbye_preset_maps_to_welcome(&mut self) {
-        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("show_feature_preset".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_feature_preset".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = make_cog(HashMap::from([("ServerAssistCog".to_string(), assistant)]));
         (cog.dispatch(make_interaction(), "assist_goodbye")).await;
         let (mut args, mut kwargs) = assistant.get_attr("show_feature_preset").await_args;
@@ -2425,7 +2482,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_sns_platform_dispatch(&mut self) {
-        let mut cog = make_cog(serde_json::json!({}));
+        let mut cog = make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
         cog.show_sns_notify_settings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sns_youtube")).await;
@@ -2441,7 +2498,7 @@ impl DispatchTest {
             .assert_awaited_once_with(interaction);
     }
     pub async fn test_bot_fixer_presets(&mut self) {
-        let mut cog = make_cog(serde_json::json!({}));
+        let mut cog = make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
         cog.show_bot_fixer_settings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bot_fixer_bots")).await;
@@ -2453,7 +2510,7 @@ impl DispatchTest {
             .assert_awaited_once_with(interaction);
     }
     pub async fn test_ticket_splits(&mut self) {
-        let mut ticket = __XlateNamespace::new(vec![("show_advanced_settings".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("show_assign_guide".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("show_settings".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut ticket = __XlateNamespace::new(vec![("show_advanced_settings".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_assign_guide".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_settings".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = make_cog(HashMap::from([("TicketCog".to_string(), ticket)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "ticket_types")).await;
@@ -2515,12 +2572,37 @@ impl PresetUnitTest {
     }
     pub fn test_bot_fixer_panel_preset(&mut self) {
         // UNIMPLEMENTED: project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel (tests/test_support_split_dispatch.py:202:8)
-        let mut settings = serde_json::json!({ "mode": "off", "actions": vec![], "rates": serde_json::json!({  }) });
-        let mut panel = BotFixerPanel((), settings, serde_json::json!({}));
+        let mut settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("actions").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("rates").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut panel = BotFixerPanel(
+            (),
+            settings,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        panel = BotFixerPanel((), settings, serde_json::json!({}));
+        panel = BotFixerPanel(
+            (),
+            settings,
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2530,26 +2612,198 @@ impl PresetUnitTest {
     }
     pub fn test_command_control_self_excludes_new_bot_fixer_ids(&mut self) {
         // project import `core.support` resolved via crate::
-        let mut settings = command_control.normalize_settings(serde_json::json!({ "mode": "deny", "actions": vec!["support:bot_fixer".to_string(), "support:bot_fixer_bots".to_string(), "support:bot_fixer_rates".to_string(), "general:pay".to_string()], "rates": serde_json::json!({ "support:bot_fixer_rates": HashMap::from([("count".to_string(), 1), ("window_seconds".to_string(), 60)]) }) }));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut settings =
+            crate::core::support::command_control::normalize_settings(&serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("deny")).unwrap(),
+                    ),
+                    (
+                        ("actions").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&("support:bot_fixer")).unwrap(),
+                                serde_json::to_value(&("support:bot_fixer_bots")).unwrap(),
+                                serde_json::to_value(&("support:bot_fixer_rates")).unwrap(),
+                                serde_json::to_value(&("general:pay")).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("rates").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("support:bot_fixer_rates").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("count").to_string(),
+                                            serde_json::to_value(&(1)).unwrap(),
+                                        ),
+                                        (
+                                            ("window_seconds").to_string(),
+                                            serde_json::to_value(&(60)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("actions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("general:pay").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("rates")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
-        for action_id in (
-            "support:bot_fixer",
-            "support:bot_fixer_bots",
-            "support:bot_fixer_rates",
-        )
-            .into_iter()
-        {
-            todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        for action_id in {
+            let __t = ((
+                "support:bot_fixer",
+                "support:bot_fixer_bots",
+                "support:bot_fixer_rates",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            __xlate_assert_false(
+                __XlatePyVal::Bool(
+                    (crate::core::support::command_control::mode_blocks(
+                        &serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("mode").to_string(),
+                                    serde_json::to_value(&("allow")).unwrap(),
+                                ),
+                                (
+                                    ("actions").to_string(),
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                        action_id,
+                    )),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_sns_panel_preset_filters_subs(&mut self) {
         // UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsNotifyPanel (tests/test_support_split_dispatch.py:227:8)
-        let mut settings = serde_json::json!({ "enabled": true, "channel_id": (), "role_id": (), "live_role_id": (), "live_enabled": true, "uploads_enabled": true, "subs": vec![serde_json::json!({ "platform": "youtube", "key": "a", "name": "YT", "uid": (), "seen": vec![], "error": (), "options": serde_json::json!({  }) }), serde_json::json!({ "platform": "x", "key": "b", "name": "X", "uid": (), "seen": vec![], "error": (), "options": serde_json::json!({  }) })] });
+        let mut settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("role_id").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("live_role_id").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("live_enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("uploads_enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("subs").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("platform").to_string(),
+                                        serde_json::to_value(&("youtube")).unwrap(),
+                                    ),
+                                    (("key").to_string(), serde_json::to_value(&("a")).unwrap()),
+                                    (("name").to_string(), serde_json::to_value(&("YT")).unwrap()),
+                                    (("uid").to_string(), serde_json::to_value(&(())).unwrap()),
+                                    (
+                                        ("seen").to_string(),
+                                        serde_json::to_value(&(vec![])).unwrap(),
+                                    ),
+                                    (("error").to_string(), serde_json::to_value(&(())).unwrap()),
+                                    (
+                                        ("options").to_string(),
+                                        (serde_json::Value::Object(vec![].into_iter().collect()))
+                                            .clone(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("platform").to_string(),
+                                        serde_json::to_value(&("x")).unwrap(),
+                                    ),
+                                    (("key").to_string(), serde_json::to_value(&("b")).unwrap()),
+                                    (("name").to_string(), serde_json::to_value(&("X")).unwrap()),
+                                    (("uid").to_string(), serde_json::to_value(&(())).unwrap()),
+                                    (
+                                        ("seen").to_string(),
+                                        serde_json::to_value(&(vec![])).unwrap(),
+                                    ),
+                                    (("error").to_string(), serde_json::to_value(&(())).unwrap()),
+                                    (
+                                        ("options").to_string(),
+                                        (serde_json::Value::Object(vec![].into_iter().collect()))
+                                            .clone(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut panel = SnsNotifyPanel((), settings);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

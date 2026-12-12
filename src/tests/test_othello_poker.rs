@@ -726,6 +726,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2141,14 +2200,20 @@ impl OthelloSelectTest {
     pub async fn test_select_places_the_corresponding_legal_move(&mut self) {
         let mut game = OthelloGame(1, 1, 1);
         let mut black = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
-            ("mention".to_string(), serde_json::json!("<@1>")),
-            ("bot".to_string(), serde_json::json!(false)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@1>")).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
         let mut white = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
-            ("mention".to_string(), serde_json::json!("<@2>")),
-            ("bot".to_string(), serde_json::json!(false)),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@2>")).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
         game.players = HashMap::from([(BLACK, black), (WHITE, white)]);
         game.phase = "playing";
@@ -2165,8 +2230,11 @@ impl OthelloSelectTest {
             }
         }
         let mut interaction = __XlateNamespace::new(vec![
-            ("user".to_string(), serde_json::json!(black)),
-            ("response".to_string(), serde_json::json!(Response())),
+            ("user".to_string(), serde_json::to_value(&(black)).unwrap()),
+            (
+                "response".to_string(),
+                serde_json::to_value(&(Response())).unwrap(),
+            ),
         ]);
         let mut view = OthelloMoveView((), game, moves);
         let mut select = view.selects[0 as usize];
@@ -2180,14 +2248,20 @@ impl OthelloSelectTest {
     pub async fn test_other_players_cannot_use_select(&mut self) {
         let mut game = OthelloGame(1, 1, 1);
         let mut black = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
-            ("mention".to_string(), serde_json::json!("<@1>")),
-            ("bot".to_string(), serde_json::json!(false)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@1>")).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
         let mut white = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
-            ("mention".to_string(), serde_json::json!("<@2>")),
-            ("bot".to_string(), serde_json::json!(false)),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@2>")).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
         game.players = HashMap::from([(BLACK, black), (WHITE, white)]);
         game.phase = "playing";
@@ -2195,8 +2269,11 @@ impl OthelloSelectTest {
         // UNIMPLEMENTED: class Response: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_othello_poker.py:76:8)
         let mut response = Response();
         let mut interaction = __XlateNamespace::new(vec![
-            ("user".to_string(), serde_json::json!(white)),
-            ("response".to_string(), serde_json::json!(response)),
+            ("user".to_string(), serde_json::to_value(&(white)).unwrap()),
+            (
+                "response".to_string(),
+                serde_json::to_value(&(response)).unwrap(),
+            ),
         ]);
         let mut view = OthelloMoveView((), game, moves);
         let mut select = view.selects[0 as usize];
@@ -2215,18 +2292,31 @@ impl OthelloSelectTest {
     pub async fn test_stale_select_during_cpu_turn_is_rejected_without_exception(&mut self) {
         let mut game = OthelloGame(1, 1, 1);
         let mut black = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
-            ("mention".to_string(), serde_json::json!("<@1>")),
-            ("bot".to_string(), serde_json::json!(false)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@1>")).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
-        game.players = serde_json::json!({ BLACK: black, WHITE: () });
+        game.players = serde_json::Value::Object(
+            vec![
+                ((BLACK).to_string(), serde_json::to_value(&(black)).unwrap()),
+                ((WHITE).to_string(), serde_json::to_value(&(())).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         game.phase = "playing";
         let mut moves = legal_moves(game.board, BLACK);
         // UNIMPLEMENTED: class Response: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_othello_poker.py:104:8)
         let mut response = Response();
         let mut interaction = __XlateNamespace::new(vec![
-            ("user".to_string(), serde_json::json!(black)),
-            ("response".to_string(), serde_json::json!(response)),
+            ("user".to_string(), serde_json::to_value(&(black)).unwrap()),
+            (
+                "response".to_string(),
+                serde_json::to_value(&(response)).unwrap(),
+            ),
         ]);
         let mut view = OthelloMoveView((), game, moves);
         let mut select = view.selects[0 as usize];

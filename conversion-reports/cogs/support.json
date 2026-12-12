@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 109,
- "full": 76,
- "partial": 8,
+ "full": 75,
+ "partial": 9,
  "unsupported": [
   {
    "src": "cogs/support.py:45:0",
@@ -106,13 +106,13 @@
    "src": "cogs/support.py:225:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.cog` has unresolved symbol(s): has_manage_permission, ServerAssistCog"
+   "reason": "project import `core.support.server_assist.cog` has unresolved symbol(s): ServerAssistCog"
   },
   {
    "src": "cogs/support.py:234:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, welcome_stats, WelcomeView, _missing, check_permissions, format_permission_report, check_onboarding_permissions, has_missing_permissions, format_onboarding_report, ServerSetup"
+   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, WelcomeView, _missing, check_permissions, check_onboarding_permissions, ServerSetup"
   },
   {
    "src": "cogs/support.py:260:0",
@@ -130,7 +130,7 @@
    "src": "cogs/support.py:280:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog"
+   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, get_ticket_settings, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog"
   },
   {
    "src": "cogs/support.py:315:0",
@@ -189,10 +189,10 @@
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
-   "src": "cogs/support.py:374:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `__getattr__` inferred as `Value`"
+   "src": "cogs/support.py:371:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_ALLSTATS_NAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "cogs/support.py:371:18",
@@ -205,6 +205,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "cogs/support.py:374:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__getattr__` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

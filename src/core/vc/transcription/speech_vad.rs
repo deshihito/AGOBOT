@@ -123,6 +123,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -141,19 +233,18 @@ pub fn __data_FRAME_BYTES() -> &'static i64 {
     DATA.get_or_init(|| __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2)
 }
 
-#[derive(Debug)]
 pub struct SpeechDetector {
     pub _vad: Option<Value>,
-    pub _pending: Option<Value>,
+    pub _pending: Vec<u8>,
 }
 impl SpeechDetector {
     pub fn new(aggressiveness: i64) -> Self {
         let mut __this = Self {
             _vad: None,
-            _pending: None,
+            _pending: Vec::new(),
         };
-        __this._vad = Some(serde_json::json!(webrtcvad.Vad(aggressiveness)));
-        __this._pending = Some(serde_json::json!(bytearray()));
+        __this._vad = Some(serde_json::to_value(&(webrtcvad.Vad(aggressiveness))).unwrap());
+        __this._pending = bytearray();
         __this
     }
     pub fn reset(&mut self) {
@@ -173,7 +264,12 @@ impl SpeechDetector {
         self._pending.extend(mono_16k.tobytes());
         let mut detected = false;
         while ((self._pending).len() as i64) >= __data_FRAME_BYTES() {
-            let mut frame = bytes(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+            let mut frame = bytes(__xlate_slice_vec(
+                &self._pending,
+                None,
+                Some(__data_FRAME_BYTES() as i64),
+                None,
+            ));
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/vc/transcription/speech_vad.py:37:12)
             detected = self._vad.is_speech(frame, SAMPLE_RATE) || detected;
         }

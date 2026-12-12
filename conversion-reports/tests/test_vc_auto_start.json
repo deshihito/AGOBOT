@@ -2,9 +2,9 @@
  "source": "tests/test_vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 702,
- "full": 591,
- "partial": 46,
+ "total": 744,
+ "full": 638,
+ "partial": 47,
  "unsupported": [
   {
    "src": "tests/test_vc_auto_start.py:24:0",
@@ -103,10 +103,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_vc_auto_start.py:79:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `base` cannot be determined uniquely from its return statements"
+   "src": "tests/test_vc_auto_start.py:82:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_vc_auto_start.py:86:25",
@@ -193,10 +193,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_vc_auto_start.py:111:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `voice` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_vc_auto_start.py:115:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
    "src": "tests/test_vc_auto_start.py:127:0",
@@ -259,12 +259,6 @@
    "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_vc_auto_start.py:251:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_vc_auto_start.py:272:14",
    "node": "MethodCall",
    "rule": null,
@@ -277,40 +271,10 @@
    "reason": "method `on_fresh_session` has no rule"
   },
   {
-   "src": "tests/test_vc_auto_start.py:289:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:299:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:300:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_vc_auto_start.py:323:8",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:331:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:337:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_vc_auto_start.py:353:8",
@@ -445,6 +409,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `make_store` inferred as `GuildSettings`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:79:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `base` inferred as `Value`"
   },
   {
    "src": "tests/test_vc_auto_start.py:86:54",

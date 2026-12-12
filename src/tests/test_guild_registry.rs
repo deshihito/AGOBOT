@@ -1,7 +1,5 @@
 //! GuildRegistry（Web ダッシュボードの導入判定に使うサーバー一覧）のテスト。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -829,6 +827,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2093,7 +2150,7 @@ impl FakeKV {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -2257,69 +2314,105 @@ impl GuildRegistryTest {
             None,
         );
         let (mut key, mut value) = __xlate_index(&kv.set_calls, 0 as i64);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(key)),
+            __XlatePyVal::Str(("123").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((value)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("テスト鯖").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((value)
+                    .get("member_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "member_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((value)
+                    .get("icon")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "icon")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("updated_at").to_string()),
+            __xlate_py_from_json(&(value)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_record_includes_structure_snapshot(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(kv, None);
         (registry.record(rich_guild(123))).await;
-        let mut value = __xlate_index(&kv.set_calls, 0 as i64)
-            .get(1 as usize)
+        let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
+            .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &value
+                &((value)
                     .get("channels")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Dict(vec![
                     (
-                        __XlatePyVal::Str("id".to_string()),
-                        __XlatePyVal::Str("9002".to_string()),
+                        __XlatePyVal::Str(("id").to_string()),
+                        __XlatePyVal::Str(("9002").to_string()),
                     ),
                     (
-                        __XlatePyVal::Str("name".to_string()),
-                        __XlatePyVal::Str("通話".to_string()),
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("通話").to_string()),
                     ),
                     (
-                        __XlatePyVal::Str("type".to_string()),
+                        __XlatePyVal::Str(("type").to_string()),
                         __XlatePyVal::Int((2) as i128),
                     ),
                     (
-                        __XlatePyVal::Str("position".to_string()),
+                        __XlatePyVal::Str(("position").to_string()),
                         __XlatePyVal::Int((1) as i128),
                     ),
                 ]),
                 __XlatePyVal::Dict(vec![
                     (
-                        __XlatePyVal::Str("id".to_string()),
-                        __XlatePyVal::Str("9001".to_string()),
+                        __XlatePyVal::Str(("id").to_string()),
+                        __XlatePyVal::Str(("9001").to_string()),
                     ),
                     (
-                        __XlatePyVal::Str("name".to_string()),
-                        __XlatePyVal::Str("雑談".to_string()),
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("雑談").to_string()),
                     ),
                     (
-                        __XlatePyVal::Str("type".to_string()),
+                        __XlatePyVal::Str(("type").to_string()),
                         __XlatePyVal::Int((0) as i128),
                     ),
                     (
-                        __XlatePyVal::Str("position".to_string()),
+                        __XlatePyVal::Str(("position").to_string()),
                         __XlatePyVal::Int((2) as i128),
                     ),
                 ]),
@@ -2327,24 +2420,58 @@ impl GuildRegistryTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ({
+                    let __v = ((value)
+                        .get("roles")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "roles")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|r| {
+                    (r).get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("8001").to_string()),
+                __XlatePyVal::Str(("8002").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &value
+                &((value)
                     .get("bots")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bots")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("id".to_string()),
-                    __XlatePyVal::Str("7002".to_string()),
+                    __XlatePyVal::Str(("id").to_string()),
+                    __XlatePyVal::Str(("7002").to_string()),
                 ),
                 (
-                    __XlatePyVal::Str("name".to_string()),
-                    __XlatePyVal::Str("他のBot".to_string()),
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("他のBot").to_string()),
                 ),
             ])]),
             self.__base.long_message,
@@ -2352,19 +2479,19 @@ impl GuildRegistryTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &value
+                &((value)
                     .get("bot")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bot")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("id".to_string()),
-                    __XlatePyVal::Str("7001".to_string()),
+                    __XlatePyVal::Str(("id").to_string()),
+                    __XlatePyVal::Str(("7001").to_string()),
                 ),
                 (
-                    __XlatePyVal::Str("name".to_string()),
-                    __XlatePyVal::Str("AGOBOT".to_string()),
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("AGOBOT").to_string()),
                 ),
             ]),
             self.__base.long_message,
@@ -2375,16 +2502,16 @@ impl GuildRegistryTest {
         let mut kv = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(kv, None);
         (registry.record(fake_guild(456, "サーバー", 42))).await;
-        let mut value = __xlate_index(&kv.set_calls, 0 as i64)
-            .get(1 as usize)
+        let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
+            .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &value
+                &((value)
                     .get("channels")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -2392,10 +2519,10 @@ impl GuildRegistryTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &value
+                &((value)
                     .get("roles")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "roles")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -2403,10 +2530,10 @@ impl GuildRegistryTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &value
+                &((value)
                     .get("bots")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bots")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -2414,10 +2541,10 @@ impl GuildRegistryTest {
         );
         {
             let __v = __xlate_py_from_json(
-                &value
+                &((value)
                     .get("bot")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bot")))
-                    .clone(),
+                    .clone()),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -2429,25 +2556,36 @@ impl GuildRegistryTest {
         };
     }
     pub async fn test_remove_deletes_key(&mut self) {
-        let mut kv =
-            FakeKV::new(serde_json::json!({ "123": HashMap::from([("name".to_string(), "x")]) }));
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                ("123").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("name").to_string(), serde_json::to_value(&("x")).unwrap())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut registry = GuildRegistry::new(kv, None);
         (registry.remove(123)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                kv.delete_calls
+                (kv.delete_calls)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str("123".to_string())]),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("123").to_string())]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("123".to_string()),
-            match &kv.rows {
-                Some(__pyv_3) => __xlate_py_from_json(__pyv_3),
+            __XlatePyVal::Str(("123").to_string()),
+            match &(kv.rows) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2455,37 +2593,50 @@ impl GuildRegistryTest {
         );
     }
     pub async fn test_sync_all_writes_current_and_removes_stale(&mut self) {
-        let mut kv = FakeKV::new(
-            serde_json::json!({ "999": HashMap::from([("name".to_string(), "抜けた鯖")]) }),
-        );
+        let mut kv = FakeKV::new(serde_json::Value::Object(
+            vec![(
+                ("999").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        ("name").to_string(),
+                        serde_json::to_value(&("抜けた鯖")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut registry = GuildRegistry::new(kv, None);
         (registry.sync_all(vec![
-            fake_guild(111, "サーバー", 42),
-            fake_guild(222, "サーバー", 42),
+            serde_json::to_value(&(fake_guild(111, "サーバー", 42))).unwrap(),
+            serde_json::to_value(&(fake_guild(222, "サーバー", 42))).unwrap(),
         ]))
         .await;
         __xlate_assert_in(
-            __XlatePyVal::Str("111".to_string()),
-            match &kv.rows {
-                Some(__pyv_5) => __xlate_py_from_json(__pyv_5),
+            __XlatePyVal::Str(("111").to_string()),
+            match &(kv.rows) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("222".to_string()),
-            match &kv.rows {
-                Some(__pyv_7) => __xlate_py_from_json(__pyv_7),
+            __XlatePyVal::Str(("222").to_string()),
+            match &(kv.rows) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("999".to_string()),
-            match &kv.rows {
-                Some(__pyv_9) => __xlate_py_from_json(__pyv_9),
+            __XlatePyVal::Str(("999").to_string()),
+            match &(kv.rows) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2496,23 +2647,41 @@ impl GuildRegistryTest {
         let mut kv = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(kv, None);
         (registry.sync_all(vec![
-            __XlateNamespace::new(vec![
-                ("id".to_string(), serde_json::json!(true)),
-                ("name".to_string(), serde_json::json!("bool")),
-                ("member_count".to_string(), serde_json::json!(1)),
-                ("icon".to_string(), serde_json::json!(())),
-            ]),
-            __XlateNamespace::new(vec![
-                ("id".to_string(), serde_json::json!("abc")),
-                ("name".to_string(), serde_json::json!("str")),
-                ("member_count".to_string(), serde_json::json!(1)),
-                ("icon".to_string(), serde_json::json!(())),
-            ]),
-            fake_guild(333, "サーバー", 42),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(true)).unwrap()),
+                    ("name".to_string(), serde_json::to_value(&("bool")).unwrap()),
+                    (
+                        "member_count".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                    ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+                ])),
+            )
+            .unwrap(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&("abc")).unwrap()),
+                    ("name".to_string(), serde_json::to_value(&("str")).unwrap()),
+                    (
+                        "member_count".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                    ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+                ])),
+            )
+            .unwrap(),
+            serde_json::to_value(&(fake_guild(333, "サーバー", 42))).unwrap(),
         ]))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_list_of(match &(kv.rows) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            }),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("333").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
 }

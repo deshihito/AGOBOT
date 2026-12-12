@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 199,
- "full": 156,
- "partial": 13,
+ "total": 216,
+ "full": 172,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",
@@ -91,10 +91,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/jinrou/ai_fill.py:284:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_chat` has unannotated parameter(s): messages"
+   "src": "core/game/jinrou/ai_fill.py:291:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:298:0",
@@ -265,6 +265,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:294:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

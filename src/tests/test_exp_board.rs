@@ -811,6 +811,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2051,7 +2110,116 @@ fn __xlate_assert_count_eq(
 // project import `core.general.exp` resolved via crate::
 
 pub fn sample_data() -> Value {
-    serde_json::json!({ "100": serde_json::json!({ "1": HashMap::from([("chat_exp".to_string(), 5000), ("vc_exp".to_string(), 3000)]), "2": HashMap::from([("chat_exp".to_string(), 4000), ("vc_exp".to_string(), 4500)]), "3": HashMap::from([("chat_exp".to_string(), 100), ("vc_exp".to_string(), 50)]) }), "200": serde_json::json!({ "1": HashMap::from([("chat_exp".to_string(), 700), ("vc_exp".to_string(), 100)]), "4": HashMap::from([("chat_exp".to_string(), 9999), ("vc_exp".to_string(), 1)]) }) })
+    serde_json::Value::Object(
+        vec![
+            (
+                ("100").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("chat_exp").to_string(),
+                                        serde_json::to_value(&(5000)).unwrap(),
+                                    ),
+                                    (
+                                        ("vc_exp").to_string(),
+                                        serde_json::to_value(&(3000)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                        (
+                            ("2").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("chat_exp").to_string(),
+                                        serde_json::to_value(&(4000)).unwrap(),
+                                    ),
+                                    (
+                                        ("vc_exp").to_string(),
+                                        serde_json::to_value(&(4500)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                        (
+                            ("3").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("chat_exp").to_string(),
+                                        serde_json::to_value(&(100)).unwrap(),
+                                    ),
+                                    (("vc_exp").to_string(), serde_json::to_value(&(50)).unwrap()),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            ),
+            (
+                ("200").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("chat_exp").to_string(),
+                                        serde_json::to_value(&(700)).unwrap(),
+                                    ),
+                                    (
+                                        ("vc_exp").to_string(),
+                                        serde_json::to_value(&(100)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                        (
+                            ("4").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("chat_exp").to_string(),
+                                        serde_json::to_value(&(9999)).unwrap(),
+                                    ),
+                                    (("vc_exp").to_string(), serde_json::to_value(&(1)).unwrap()),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
 }
 
 pub struct AggregationTest {
@@ -2156,7 +2324,10 @@ impl AggregationTest {
         );
     }
     pub fn test_progress_within_unit_interval(&mut self) {
-        for axis in crate::core::general::exp::exp_board::AXES.into_iter() {
+        for axis in {
+            let __t = (crate::core::general::exp::exp_board::AXES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             for row in board.build_rows(sample_data(), axis, 100) {
                 todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
@@ -2211,33 +2382,108 @@ impl PaginateTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        let mut data = serde_json::json!({ "1": serde_json::Value::Object((0..25).collect::<Vec<i64>>().iter().map(|i| (format!("{}", *i), HashMap::from([("chat_exp".to_string(), 1000 - *i), ("vc_exp".to_string(), 0)]))).collect::<serde_json::Map<_, _>>()) });
-        self.rows = Some(serde_json::json!(board.build_rows(data, "chat", 1)));
+        let mut data = serde_json::Value::Object(
+            vec![(
+                ("1").to_string(),
+                (serde_json::Value::Object(
+                    (0..25)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|i| {
+                            (
+                                format!("{}", *i),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("chat_exp").to_string(),
+                                            serde_json::to_value(&(1000 - *i)).unwrap(),
+                                        ),
+                                        (
+                                            ("vc_exp").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )
+                        })
+                        .collect::<serde_json::Map<_, _>>(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        self.rows = Some(serde_json::to_value(&(board.build_rows(data, "chat", 1))).unwrap());
     }
     pub fn test_pages_of_ten(&mut self) {
-        let (mut page0, mut total, mut idx) = board.paginate(self.rows, 0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut page0, mut total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int(((page0).len() as i64) as i128),
+                __XlatePyVal::Int((total) as i128),
+                __XlatePyVal::Int((idx) as i128),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((10) as i128),
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        let (mut page2, _, mut idx2) = board.paginate(self.rows, 2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut page2, _, mut idx2) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int(((page2).len() as i64) as i128),
+                __XlatePyVal::Int((idx2) as i128),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((5) as i128),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_page_clamped(&mut self) {
-        let (mut _rows, mut _total, mut idx) = board.paginate(self.rows, 99);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut _rows, mut _total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::Int((idx) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        let (mut _rows, mut _total, mut idx) = board.paginate(self.rows, -3);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut _rows, mut _total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::Int((idx) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_empty_rows(&mut self) {
-        let (mut page, mut total, mut idx) = board.paginate(vec![], 0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut page, mut total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(
+                    (page)
+                        .iter()
+                        .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((total) as i128),
+                __XlatePyVal::Int((idx) as i128),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![]),
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2291,11 +2537,8 @@ impl RivalTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.rows = Some(serde_json::json!(board.build_rows(
-            sample_data(),
-            "chat",
-            100
-        )));
+        self.rows =
+            Some(serde_json::to_value(&(board.build_rows(sample_data(), "chat", 100))).unwrap());
     }
     pub fn test_middle_user_has_rival_above(&mut self) {
         let mut info = board.rival_info(self.rows, 2);
@@ -2394,11 +2637,8 @@ impl RenderTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.rows = Some(serde_json::json!(board.build_rows(
-            sample_data(),
-            "general",
-            100
-        )));
+        self.rows =
+            Some(serde_json::to_value(&(board.build_rows(sample_data(), "general", 100))).unwrap());
         self.names = HashMap::from([(1, "さくら"), (2, "たろう"), (3, "さん")]);
     }
     pub fn test_board_first_page_has_podium_layout(&mut self) {
@@ -2415,8 +2655,45 @@ impl RenderTest {
         );
     }
     pub fn test_board_later_page_and_missing_avatars(&mut self) {
-        let mut rows = board.build_rows(serde_json::json!({ "1": serde_json::Value::Object((0..15).collect::<Vec<i64>>().iter().map(|i| (format!("{}", *i), HashMap::from([("chat_exp".to_string(), 5000 - *i * 10), ("vc_exp".to_string(), 0)]))).collect::<serde_json::Map<_, _>>()) }), "chat", 1);
-        let (mut page_rows, mut total, _) = board.paginate(rows, 1);
+        let mut rows = board.build_rows(
+            serde_json::Value::Object(
+                vec![(
+                    ("1").to_string(),
+                    (serde_json::Value::Object(
+                        (0..15)
+                            .collect::<Vec<i64>>()
+                            .iter()
+                            .map(|i| {
+                                (
+                                    format!("{}", *i),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("chat_exp").to_string(),
+                                                serde_json::to_value(&(5000 - *i * 10)).unwrap(),
+                                            ),
+                                            (
+                                                ("vc_exp").to_string(),
+                                                serde_json::to_value(&(0)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                )
+                            })
+                            .collect::<serde_json::Map<_, _>>(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            "chat",
+            1,
+        );
+        let (mut page_rows, mut total, _) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut png = board.render_board_png(page_rows);
         let mut img = Image.open(io.BytesIO(png));
         todo!(
@@ -2461,7 +2738,7 @@ impl RenderTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -2551,21 +2828,98 @@ impl ActivityExtractionTest {
     }
     pub fn test_top_clan_picks_highest_points(&mut self) {
         let mut clans = vec![
-            serde_json::json!({ "name": "弱小", "total_points": 10, "level": 1, "member_count": 2 }),
-            serde_json::json!({ "name": "最強", "total_points": 999, "level": 5, "member_count": 9 }),
-            serde_json::json!({ "name": "中堅", "total_points": 100, "level": 2, "member_count": 4 }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("弱小")).unwrap(),
+                    ),
+                    (
+                        ("total_points").to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    ),
+                    (("level").to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (
+                        ("member_count").to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("最強")).unwrap(),
+                    ),
+                    (
+                        ("total_points").to_string(),
+                        serde_json::to_value(&(999)).unwrap(),
+                    ),
+                    (("level").to_string(), serde_json::to_value(&(5)).unwrap()),
+                    (
+                        ("member_count").to_string(),
+                        serde_json::to_value(&(9)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("中堅")).unwrap(),
+                    ),
+                    (
+                        ("total_points").to_string(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ),
+                    (("level").to_string(), serde_json::to_value(&(2)).unwrap()),
+                    (
+                        ("member_count").to_string(),
+                        serde_json::to_value(&(4)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(crate::core::general::exp::exp_board::top_clan(clans)["name"])),
+            __XlatePyVal::Str(("最強").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_top_clan_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::general::exp::exp_board::top_clan(vec![])) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::exp::exp_board::top_clan(())) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     // UNIMPLEMENTED: return type of `_activity_view` cannot be determined uniquely from its return statements (tests/test_exp_board.py:183:4)
     pub fn test_activity_embed_sections(&mut self) {
@@ -2625,20 +2979,42 @@ impl RankingViewWiringTest {
             .into_iter()
             .map(|item| getattr(item, "label", ()))
             .collect::<Vec<_>>();
-        for expected in (
-            "総合",
-            "チャット",
-            "VC",
-            "サーバー内",
-            "全体",
-            "更新",
-            "自分の順位",
-            "活動ボード",
-        )
+        for expected in {
+            let __t = ((
+                "総合",
+                "チャット",
+                "VC",
+                "サーバー内",
+                "全体",
+                "更新",
+                "自分の順位",
+                "活動ボード",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+            ]
             .into_iter()
-        {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((expected).to_string()),
+                __XlatePyVal::List(
+                    (labels)
+                        .iter()
+                        .map(|__pyv_7| {
+                            let _ = (__pyv_7);
+                            __XlatePyVal::Null
+                        })
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
@@ -2653,7 +3029,7 @@ impl RankingViewWiringTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(view.board_file().filename == "exp_board.png"),
+            __XlatePyVal::Bool((view.board_file().filename == "exp_board.png")),
             self.__base.long_message,
             None,
         );

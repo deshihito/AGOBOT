@@ -2,9 +2,9 @@
  "source": "tests/test_visibility_public.py",
  "from": "python",
  "to": "rust",
- "total": 362,
- "full": 283,
- "partial": 18,
+ "total": 400,
+ "full": 317,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_visibility_public.py:17:0",
@@ -19,10 +19,28 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_visibility_public.py:24:0",
+   "src": "tests/test_visibility_public.py:27:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `fake_interaction` cannot be determined uniquely from its return statements"
+   "reason": "function `send_message` has unannotated parameter(s): content"
+  },
+  {
+   "src": "tests/test_visibility_public.py:36:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_visibility_public.py:37:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_visibility_public.py:39:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_visibility_public.py:44:0",
@@ -73,12 +91,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_visibility_public.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_visibility_public.py:75:8",
    "node": "Import",
    "rule": "project-import",
@@ -97,12 +109,6 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_visibility_public.py:82:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_visibility_public.py:89:16",
    "node": "MethodCall",
    "rule": null,
@@ -119,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `to_components` has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:95:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_visibility_public.py:107:8",
@@ -167,24 +167,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_visibility_public.py:118:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_visibility_public.py:119:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_visibility_public.py:120:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_visibility_public.py:127:4",
@@ -385,6 +367,36 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_visibility_public.py:24:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_interaction` inferred as `(__XlateNamespace, Value)`"
+  },
+  {
+   "src": "tests/test_visibility_public.py:31:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_visibility_public.py:33:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_visibility_public.py:34:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_visibility_public.py:39:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_visibility_public.py:57:30",

@@ -26,6 +26,9 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -218,6 +221,56 @@ fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
 
 // typing import (Any, Iterable) (erased)
 
+pub fn __data_PARAM_TYPES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "text".to_string(),
+            "int".to_string(),
+            "number".to_string(),
+            "bool".to_string(),
+            "choice".to_string(),
+            "member".to_string(),
+            "user".to_string(),
+            "channel".to_string(),
+            "role".to_string(),
+            "duration".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_SURFACE_NAMES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "panel".to_string(),
+            "shortcut".to_string(),
+            "aitools".to_string(),
+            "palette".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_RISK_LEVELS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "safe".to_string(),
+            "confirm".to_string(),
+            "blocked".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub const ROOT_ORDER: (&str, &str, &str, &str, &str) = ("general", "vc", "game", "support", "help");
 
 pub const ROOT_LABELS: &[(&str, &str)] = &[
@@ -228,12 +281,185 @@ pub const ROOT_LABELS: &[(&str, &str)] = &[
     ("help", "/help"),
 ];
 
+pub fn __data_ALL_SURFACES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "panel".to_string(),
+            "shortcut".to_string(),
+            "aitools".to_string(),
+            "palette".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_AI_BLOCKED_IDS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "general:pay".to_string(),
+            "general:token_buy".to_string(),
+            "general:token_sell".to_string(),
+            "general:item_buy".to_string(),
+            "general:item_use".to_string(),
+            "general:box_open".to_string(),
+            "general:machine_buy".to_string(),
+            "general:workshop_claim".to_string(),
+            "general:craft".to_string(),
+            "general:mining".to_string(),
+            "general:lottery_buy".to_string(),
+            "general:steal".to_string(),
+            "general:slot".to_string(),
+            "general:double".to_string(),
+            "general:blackjack".to_string(),
+            "general:dice".to_string(),
+            "general:bj_duel".to_string(),
+            "general:daily_report".to_string(),
+            "general:gacha".to_string(),
+            "general:fujo_register".to_string(),
+            "general:fujo_freeze".to_string(),
+            "general:fujo_panic_disable".to_string(),
+            "general:shortcut_manage".to_string(),
+            "general:ai_default".to_string(),
+            "general:reasoning_default".to_string(),
+            "general:optout_settings".to_string(),
+            "general:translation_settings".to_string(),
+            "general:zeta_reset".to_string(),
+            "general:status".to_string(),
+            "general:miq_settings".to_string(),
+            "general:meme_create".to_string(),
+            "general:story54".to_string(),
+            "general:fast_html".to_string(),
+            "general:bg_cutout".to_string(),
+            "general:item_sell".to_string(),
+            "general:starter_claim".to_string(),
+            "general:daily_bonus_claim".to_string(),
+            "general:craft_commission".to_string(),
+            "general:miq_refuse".to_string(),
+            "general:miq_create".to_string(),
+            "general:ai_chat".to_string(),
+            "general:role_shop_manage".to_string(),
+            "general:gacha_party".to_string(),
+            "support:clear".to_string(),
+            "support:role_bulk".to_string(),
+            "support:muted".to_string(),
+            "support:ticket".to_string(),
+            "support:honeypot".to_string(),
+            "support:whisper".to_string(),
+            "support:binjou".to_string(),
+            "support:message_log".to_string(),
+            "support:moderation_log".to_string(),
+            "vc:record_start".to_string(),
+            "vc:transcribe_start".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_MESSAGE_SHORTCUT_BLOCKED_IDS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "general:miq_settings".to_string(),
+            "general:ai_default".to_string(),
+            "general:reasoning_default".to_string(),
+            "general:translation_settings".to_string(),
+            "general:optout_settings".to_string(),
+            "general:exp_status".to_string(),
+            "general:status".to_string(),
+            "general:garden".to_string(),
+            "general:items".to_string(),
+            "general:workshop".to_string(),
+            "general:money_panel".to_string(),
+            "general:starter_claim".to_string(),
+            "general:daily_bonus_claim".to_string(),
+            "general:jailbreak".to_string(),
+            "general:miq_refuse".to_string(),
+            "general:fujo_status".to_string(),
+            "general:daily_report".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_AI_CONFIRM_IDS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "vc:echo_start".to_string(),
+            "vc:karaoke_start".to_string(),
+            "vc:global_start".to_string(),
+            "vc:match_start".to_string(),
+            "vc:changer_start".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
+pub fn __data_SUPPORT_AI_EXCLUDED_VALUES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "sticky".to_string(),
+            "giveaway".to_string(),
+            "auth_panel".to_string(),
+            "role_panel".to_string(),
+            "language".to_string(),
+            "auto_react".to_string(),
+            "sns_notify".to_string(),
+            "quest_notify".to_string(),
+            "levelup_notify".to_string(),
+            "voice_trigger".to_string(),
+            "vc_auto_start".to_string(),
+            "globalchat".to_string(),
+            "bot_fixer".to_string(),
+            "sokunuke_settings".to_string(),
+            "person_analysis".to_string(),
+            "server_analytics".to_string(),
+            "bumprta_settings".to_string(),
+            "sns_youtube".to_string(),
+            "sns_x".to_string(),
+            "sns_github".to_string(),
+            "sns_rss".to_string(),
+            "sns_youtube_live".to_string(),
+            "earthquake".to_string(),
+            "bot_fixer_bots".to_string(),
+            "bot_fixer_rates".to_string(),
+            "muted_settings".to_string(),
+            "ticket_types".to_string(),
+            "ticket_transcript".to_string(),
+            "ticket_assign".to_string(),
+            "auth_questions".to_string(),
+            "globalchat_mod".to_string(),
+            "worldbox_link".to_string(),
+            "tempvoice_panel".to_string(),
+            "levelup_card_theme".to_string(),
+            "binjou_custom".to_string(),
+            "quest_manual".to_string(),
+            "commentgacha".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct ParamSpec {
     pub name: String,
     pub label: String,
     pub r#type: String,
     pub required: bool,
+    pub default: Value,
     pub min_value: Option<f64>,
     pub max_value: Option<f64>,
     pub help: String,
@@ -265,6 +491,8 @@ impl std::fmt::Display for ParamSpec {
             if self.required { "True" } else { "False" }
         )?;
         write!(__f, ", ")?;
+        write!(__f, "default={:?}", self.default)?;
+        write!(__f, ", ")?;
         write!(__f, "min_value={:?}", self.min_value)?;
         write!(__f, ", ")?;
         write!(__f, "max_value={:?}", self.max_value)?;
@@ -283,6 +511,7 @@ impl ParamSpec {
         label: String,
         r#type: String,
         required: bool,
+        default: &Value,
         min_value: Option<f64>,
         max_value: Option<f64>,
         help: String,
@@ -292,15 +521,15 @@ impl ParamSpec {
             label,
             r#type,
             required,
+            default,
             min_value,
             max_value,
             help,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:183:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:184:4)
     pub fn __post_init__(&self) {
-        if !PARAM_TYPES.contains(&self.r#type) {
+        if !__data_PARAM_TYPES().contains(&self.r#type) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -543,7 +772,7 @@ impl ActionSpec {
                 ),
             );
         }
-        if !RISK_LEVELS.contains(&self.risk) {
+        if !__data_RISK_LEVELS().contains(&self.risk) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -561,7 +790,7 @@ impl ActionSpec {
             .into_iter()
             .copied()
             .collect::<std::collections::HashSet<_>>()
-            - SURFACE_NAMES;
+            - __data_SURFACE_NAMES();
         if unknown {
             __xlate_raise(
                 "ValueError",
@@ -622,9 +851,39 @@ impl ActionSpec {
 
 // UNIMPLEMENTED: function `convert_param_input` has unannotated parameter(s): param (core/general/action_registry.py:244:0)
 
-// UNIMPLEMENTED: function `validate_params` has unannotated parameter(s): params (core/general/action_registry.py:297:0)
+pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
+    if !((params).is_some()) {
+        return serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        __xlate_raise(
+            "ValueError",
+            format!("{}", "params は辞書で指定してください。"),
+        );
+    }
+    let mut by_name = spec
+        .params
+        .into_iter()
+        .map(|param| (param.name, param))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (name, value) in params.iter() {
+        let mut param = by_name.get(name);
+        if param.is_none() {
+            __xlate_raise(
+                "ValueError",
+                format!(
+                    "{}",
+                    format!("{}: 未知のパラメータです: {}", spec.label, name)
+                ),
+            );
+        }
+        cleaned[name] = serde_json::to_value(&(_validate_param_value(param, value))).unwrap();
+    }
+    cleaned
+}
 
-// UNIMPLEMENTED: function `_validate_param_value` has unannotated parameter(s): param, value (core/general/action_registry.py:318:0)
+// UNIMPLEMENTED: function `_validate_param_value` has unannotated parameter(s): param (core/general/action_registry.py:318:0)
 
 // UNIMPLEMENTED: function `_check_param_range` has unannotated parameter(s): param (core/general/action_registry.py:349:0)
 
@@ -637,29 +896,42 @@ pub fn make_action(
     kwargs: HashMap<String, Value>,
 ) -> ActionSpec {
     let mut action_id = format!("{}:{}", root, value);
-    if AI_BLOCKED_IDS.contains(&action_id) {
+    if __data_AI_BLOCKED_IDS().contains(&action_id) {
         kwargs
             .entry("risk".to_string())
             .or_insert("blocked")
             .clone();
-        let mut surfaces = kwargs
-            .get("surfaces")
-            .cloned()
-            .unwrap_or(serde_json::json!(ALL_SURFACES))
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .cloned()
-            .collect::<std::collections::HashSet<_>>();
-        surfaces.discard("aitools");
+        let mut surfaces = {
+            let __v = (kwargs
+                .get("surfaces")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(__data_ALL_SURFACES())).unwrap()));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        {
+            surfaces.remove("aitools");
+        };
         kwargs.insert(
             "surfaces",
             surfaces
-                .into_iter()
-                .copied()
+                .iter()
+                .cloned()
                 .collect::<std::collections::HashSet<_>>(),
         );
-    } else if AI_CONFIRM_IDS.contains(&action_id) {
+    } else if __data_AI_CONFIRM_IDS().contains(&action_id) {
         kwargs
             .entry("risk".to_string())
             .or_insert("confirm")
@@ -679,80 +951,59 @@ pub fn make_action(
     )
 }
 
-#[derive(Debug)]
-pub struct ActionRegistry {
-    pub _by_id: HashMap<String, ActionSpec>,
-}
+pub struct ActionRegistry {}
 impl ActionRegistry {
-    pub fn new(specs: Value) -> Self {
-        let mut __this = Self {
-            _by_id: std::collections::HashMap::new(),
-        };
-        __this._by_id = HashMap::new();
-        __this.register_many(specs);
-        __this
+    pub fn new(specs: Vec<ActionSpec>) -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/general/action_registry.py:381:8)
+        self.register_many(specs);
+        Self {}
     }
-    pub fn register(&mut self, spec: ActionSpec) -> ActionSpec {
-        if self._by_id.contains_key(&spec.id) {
+    pub fn register(&self, spec: ActionSpec) -> ActionSpec {
+        if self._by_id.contains(&spec.id) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", format!("アクション id が重複しています: {}", spec.id)),
             );
         }
-        self._by_id.insert(spec.id, spec);
+        // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:387:8)
         spec
     }
-    pub fn register_many<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `register_many` has unannotated parameter `specs`")
+    pub fn register_many(&self, specs: Vec<ActionSpec>) {
+        for spec in specs {
+            self.register(spec);
+        }
     }
-    pub fn all(&mut self) -> Vec<ActionSpec> {
-        self._by_id
-            .values()
-            .cloned()
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>()
+    pub fn all(&self) -> Vec<ActionSpec> {
+        self._by_id.values().into_iter().collect::<Vec<_>>()
     }
-    pub fn __len__(&mut self) -> i64 {
+    pub fn __len__(&self) -> i64 {
         ((self._by_id).len() as i64)
     }
-    pub fn __contains__(&mut self, action_id: String) -> bool {
-        self._by_id.contains_key(&action_id)
+    pub fn __contains__(&self, action_id: String) -> bool {
+        self._by_id.contains(&action_id)
     }
-    pub fn by_id(&mut self, action_id: String) -> ActionSpec {
-        self._by_id
-            .get(&action_id)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
-            .clone()
+    pub fn by_id(&self, action_id: String) -> ActionSpec {
+        self._by_id[action_id]
     }
-    pub fn get(&mut self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
-        Some(self._by_id.get(&action_id).cloned().unwrap_or(default))
+    pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
+        Some(self._by_id.get(action_id, default))
     }
-    pub fn by_root(&mut self, root: String) -> Vec<ActionSpec> {
+    pub fn by_root(&self, root: String) -> Vec<ActionSpec> {
         self._by_id
             .values()
-            .cloned()
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
+            .into_iter()
             .filter(|spec| spec.root == root)
             .map(|spec| spec)
-            .iter()
-            .cloned()
+            .into_iter()
             .collect::<Vec<_>>()
     }
-    pub fn for_surface(&mut self, surface: String) -> Vec<ActionSpec> {
+    pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
         self._by_id
             .values()
-            .cloned()
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
+            .into_iter()
             .filter(|spec| spec.surfaces.contains(&surface))
             .map(|spec| spec)
-            .iter()
-            .cloned()
+            .into_iter()
             .collect::<Vec<_>>()
     }
 }
@@ -814,12 +1065,58 @@ pub fn __data_VC_SHORTCUT_ACTIONS() -> &'static Vec<(String, String)> {
     })
 }
 
+pub fn __data_VC_FORM_ACTION_VALUES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "gvc_room_create".to_string(),
+            "gvc_room_theme".to_string(),
+            "gvc_room_info".to_string(),
+            "gvc_room_delete".to_string(),
+            "gvc_lang_setting".to_string(),
+            "gvc_chat_connect".to_string(),
+            "tts_start".to_string(),
+            "tts_say".to_string(),
+            "tts_config".to_string(),
+            "trigger_register".to_string(),
+            "echo_delay".to_string(),
+            "music_search".to_string(),
+            "gvc_auto_connect".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = vec![];
     for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
-        // UNIMPLEMENTED: annotated assignment `kwargs` has an unsupported type annotation (core/general/action_registry.py:574:8)
-        if VC_FORM_ACTION_VALUES.contains(&value) {
-            // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:576:12)
+        let mut kwargs: Value = serde_json::Value::Object(
+            vec![(
+                ("params").to_string(),
+                (__get_or(
+                    &VC_ACTION_PARAMS,
+                    value,
+                    serde_json::to_value(&(())).unwrap(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        if __data_VC_FORM_ACTION_VALUES().contains(&value) {
+            kwargs["surfaces"] = serde_json::to_value(
+                &(std::collections::HashSet::from([
+                    "panel".to_string(),
+                    "shortcut".to_string(),
+                    "palette".to_string(),
+                ])
+                .iter()
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap();
         }
         specs.push(make_action(
             "vc".to_string(),
@@ -856,14 +1153,17 @@ pub fn build_help_actions() -> Vec<ActionSpec> {
             .to_string(),
         HashMap::from([(
             "surfaces".to_string(),
-            serde_json::json!(std::collections::HashSet::from([
-                "panel".to_string(),
-                "shortcut".to_string(),
-                "aitools".to_string()
-            ])
-            .iter()
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()),
+            serde_json::to_value(
+                &(std::collections::HashSet::from([
+                    "panel".to_string(),
+                    "shortcut".to_string(),
+                    "aitools".to_string(),
+                ])
+                .iter()
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
         )]),
     )]
 }
@@ -897,9 +1197,8 @@ pub fn default_registry() -> ActionRegistry {
         .clone()
         .is_none()
     {
-        *__global__default_registry().lock().unwrap() = Some(ActionRegistry::new(
-            serde_json::json!(default_action_specs()),
-        ));
+        *__global__default_registry().lock().unwrap() =
+            Some(ActionRegistry::new(default_action_specs()));
     }
     __global__default_registry()
         .lock()
@@ -908,203 +1207,67 @@ pub fn default_registry() -> ActionRegistry {
         .unwrap()
 }
 
-// UNIMPLEMENTED: function `build_shortcut_roots` has unannotated parameter(s): specs (core/general/action_registry.py:676:0)
+pub fn build_shortcut_roots(
+    specs: Option<Vec<ActionSpec>>,
+) -> HashMap<String, (String, Vec<Value>)> {
+    if specs.is_none() {
+        specs = default_registry().all();
+    }
+    let mut by_root: HashMap<String, Vec<Value>> = {
+        let __t = (ROOT_ORDER);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
+        .into_iter()
+    }
+    .map(|root| (root.to_string(), vec![]))
+    .collect::<std::collections::HashMap<_, _>>();
+    for spec in specs.into_iter() {
+        if spec.surfaces.contains(&"shortcut") && by_root.contains_key(&spec.root) {
+            by_root
+                .get(&spec.root)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root)))
+                .clone()
+                .push((spec.label, spec.value));
+        }
+    }
+    {
+        let __t = (ROOT_ORDER);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
+        .into_iter()
+    }
+    .map(|root| {
+        (
+            root.to_string(),
+            (
+                ROOT_LABELS
+                    .iter()
+                    .find(|(__k, _)| *__k == root)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root))),
+                by_root
+                    .get(root)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))
+                    .clone(),
+            ),
+        )
+    })
+    .collect::<std::collections::HashMap<_, _>>()
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut PARAM_TYPES = std::collections::HashSet::from([
-            "text".to_string(),
-            "int".to_string(),
-            "number".to_string(),
-            "bool".to_string(),
-            "choice".to_string(),
-            "member".to_string(),
-            "user".to_string(),
-            "channel".to_string(),
-            "role".to_string(),
-            "duration".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut SURFACE_NAMES = std::collections::HashSet::from([
-            "panel".to_string(),
-            "shortcut".to_string(),
-            "aitools".to_string(),
-            "palette".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut RISK_LEVELS = std::collections::HashSet::from([
-            "safe".to_string(),
-            "confirm".to_string(),
-            "blocked".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut ALL_SURFACES = std::collections::HashSet::from([
-            "panel".to_string(),
-            "shortcut".to_string(),
-            "aitools".to_string(),
-            "palette".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut AI_BLOCKED_IDS = std::collections::HashSet::from([
-            "general:pay".to_string(),
-            "general:token_buy".to_string(),
-            "general:token_sell".to_string(),
-            "general:item_buy".to_string(),
-            "general:item_use".to_string(),
-            "general:box_open".to_string(),
-            "general:machine_buy".to_string(),
-            "general:workshop_claim".to_string(),
-            "general:craft".to_string(),
-            "general:mining".to_string(),
-            "general:lottery_buy".to_string(),
-            "general:steal".to_string(),
-            "general:slot".to_string(),
-            "general:double".to_string(),
-            "general:blackjack".to_string(),
-            "general:dice".to_string(),
-            "general:bj_duel".to_string(),
-            "general:daily_report".to_string(),
-            "general:gacha".to_string(),
-            "general:fujo_register".to_string(),
-            "general:fujo_freeze".to_string(),
-            "general:fujo_panic_disable".to_string(),
-            "general:shortcut_manage".to_string(),
-            "general:ai_default".to_string(),
-            "general:reasoning_default".to_string(),
-            "general:optout_settings".to_string(),
-            "general:translation_settings".to_string(),
-            "general:zeta_reset".to_string(),
-            "general:status".to_string(),
-            "general:miq_settings".to_string(),
-            "general:meme_create".to_string(),
-            "general:story54".to_string(),
-            "general:fast_html".to_string(),
-            "general:bg_cutout".to_string(),
-            "general:item_sell".to_string(),
-            "general:starter_claim".to_string(),
-            "general:daily_bonus_claim".to_string(),
-            "general:craft_commission".to_string(),
-            "general:miq_refuse".to_string(),
-            "general:miq_create".to_string(),
-            "general:ai_chat".to_string(),
-            "general:role_shop_manage".to_string(),
-            "general:gacha_party".to_string(),
-            "support:clear".to_string(),
-            "support:role_bulk".to_string(),
-            "support:muted".to_string(),
-            "support:ticket".to_string(),
-            "support:honeypot".to_string(),
-            "support:whisper".to_string(),
-            "support:binjou".to_string(),
-            "support:message_log".to_string(),
-            "support:moderation_log".to_string(),
-            "vc:record_start".to_string(),
-            "vc:transcribe_start".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut MESSAGE_SHORTCUT_BLOCKED_IDS = std::collections::HashSet::from([
-            "general:miq_settings".to_string(),
-            "general:ai_default".to_string(),
-            "general:reasoning_default".to_string(),
-            "general:translation_settings".to_string(),
-            "general:optout_settings".to_string(),
-            "general:exp_status".to_string(),
-            "general:status".to_string(),
-            "general:garden".to_string(),
-            "general:items".to_string(),
-            "general:workshop".to_string(),
-            "general:money_panel".to_string(),
-            "general:starter_claim".to_string(),
-            "general:daily_bonus_claim".to_string(),
-            "general:jailbreak".to_string(),
-            "general:miq_refuse".to_string(),
-            "general:fujo_status".to_string(),
-            "general:daily_report".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut AI_CONFIRM_IDS = std::collections::HashSet::from([
-            "vc:echo_start".to_string(),
-            "vc:karaoke_start".to_string(),
-            "vc:global_start".to_string(),
-            "vc:match_start".to_string(),
-            "vc:changer_start".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut SUPPORT_AI_EXCLUDED_VALUES = std::collections::HashSet::from([
-            "sticky".to_string(),
-            "giveaway".to_string(),
-            "auth_panel".to_string(),
-            "role_panel".to_string(),
-            "language".to_string(),
-            "auto_react".to_string(),
-            "sns_notify".to_string(),
-            "quest_notify".to_string(),
-            "levelup_notify".to_string(),
-            "voice_trigger".to_string(),
-            "vc_auto_start".to_string(),
-            "globalchat".to_string(),
-            "bot_fixer".to_string(),
-            "sokunuke_settings".to_string(),
-            "person_analysis".to_string(),
-            "server_analytics".to_string(),
-            "bumprta_settings".to_string(),
-            "sns_youtube".to_string(),
-            "sns_x".to_string(),
-            "sns_github".to_string(),
-            "sns_rss".to_string(),
-            "sns_youtube_live".to_string(),
-            "earthquake".to_string(),
-            "bot_fixer_bots".to_string(),
-            "bot_fixer_rates".to_string(),
-            "muted_settings".to_string(),
-            "ticket_types".to_string(),
-            "ticket_transcript".to_string(),
-            "ticket_assign".to_string(),
-            "auth_questions".to_string(),
-            "globalchat_mod".to_string(),
-            "worldbox_link".to_string(),
-            "tempvoice_panel".to_string(),
-            "levelup_card_theme".to_string(),
-            "binjou_custom".to_string(),
-            "quest_manual".to_string(),
-            "commentgacha".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut VC_FORM_ACTION_VALUES = std::collections::HashSet::from([
-            "gvc_room_create".to_string(),
-            "gvc_room_theme".to_string(),
-            "gvc_room_info".to_string(),
-            "gvc_room_delete".to_string(),
-            "gvc_lang_setting".to_string(),
-            "gvc_chat_connect".to_string(),
-            "tts_start".to_string(),
-            "tts_say".to_string(),
-            "tts_config".to_string(),
-            "trigger_register".to_string(),
-            "echo_delay".to_string(),
-            "music_search".to_string(),
-            "gvc_auto_connect".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
         // UNIMPLEMENTED: annotated assignment `_CHANGER_PARAMS` has an unsupported type annotation (core/general/action_registry.py:495:0)
         // UNIMPLEMENTED: annotated assignment `VC_ACTION_PARAMS` has an unsupported type annotation (core/general/action_registry.py:504:0)
     })) {

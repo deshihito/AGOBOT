@@ -2,9 +2,9 @@
  "source": "core/vc/music/history.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 111,
- "partial": 16,
+ "total": 363,
+ "full": 321,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/vc/music/history.py:58:11",
@@ -49,22 +49,76 @@
    "reason": "function `reset_store` has unannotated parameter(s): path"
   },
   {
-   "src": "core/vc/music/history.py:298:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_weighted_pick` has unannotated parameter(s): items"
+   "src": "core/vc/music/history.py:345:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
-   "src": "core/vc/music/history.py:309:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_as_candidate` has unannotated parameter(s): track"
+   "src": "core/vc/music/history.py:348:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
   },
   {
-   "src": "core/vc/music/history.py:323:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `select_autoplay_candidate` has unannotated parameter(s): histories, related, global_pool, exclude_keys"
+   "src": "core/vc/music/history.py:349:20",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/music/history.py:349:39",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/music/history.py:354:35",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/music/history.py:354:35",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/music/history.py:355:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/history.py:355:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/history.py:364:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/history.py:364:46",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/history.py:370:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/history.py:370:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   }
  ],
  "partial_notes": [
@@ -145,6 +199,48 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "core/vc/music/history.py:302:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/music/history.py:341:17",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+  },
+  {
+   "src": "core/vc/music/history.py:342:14",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/vc/music/history.py:352:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/history.py:353:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/music/history.py:363:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/history.py:368:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

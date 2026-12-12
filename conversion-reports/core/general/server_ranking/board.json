@@ -16,7 +16,7 @@
    "src": "core/general/server_ranking/board.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `render_board_png` has unannotated parameter(s): page_rows, names, icons, highlight_guild_id"
+   "reason": "function `render_board_png` has unannotated parameter(s): highlight_guild_id"
   }
  ],
  "partial_notes": [],

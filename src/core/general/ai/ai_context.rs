@@ -6,6 +6,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1728,17 +1730,207 @@ pub fn _sanitize(text: String) -> String {
     text.replace(&"【", &"[").replace(&"】", &"]")
 }
 
-// UNIMPLEMENTED: function `_message_text` has unannotated parameter(s): message (core/general/ai/ai_context.py:323:0)
+pub fn _message_text(message: &Value) -> String {
+    let mut parts = vec![message.clean_content || !("").is_empty()];
+    for embed in message.embeds {
+        if embed.title || embed.description {
+            parts.push(
+                format!(
+                    "{} {}",
+                    embed.title || !("").is_empty(),
+                    embed.description || !("").is_empty()
+                )
+                .trim()
+                .to_string(),
+            );
+        }
+    }
+    if message.attachments {
+        parts.push(format!("{}{}", format!("{}{}", "（添付: ", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|item| item.filename).join(", ")), "）"));
+    }
+    _sanitize(
+        parts
+            .into_iter()
+            .filter(|part| part)
+            .map(|part| part)
+            .join(" ")
+            .replace(&"\n", &" ")
+            .trim()
+            .to_string(),
+    )
+}
 
-// UNIMPLEMENTED: function `_line` has unannotated parameter(s): message (core/general/ai/ai_context.py:333:0)
+pub fn _line(message: &Value) -> String {
+    let mut stamp = message
+        .created_at
+        .astimezone(__data_JST())
+        .strftime("%m/%d %H:%M");
+    let mut name = format!(
+        "{}{}",
+        _sanitize(message.author.display_name),
+        if message.author.bot { "(bot)" } else { "" }
+    );
+    format!(
+        "[{}] {}: {}",
+        stamp,
+        name,
+        _clip(_message_text(message), MAX_MESSAGE_CHARS)
+    )
+}
 
-// UNIMPLEMENTED: function `_check_history_permission` has unannotated parameter(s): ctx (core/general/ai/ai_context.py:339:0)
+pub fn _check_history_permission(ctx: &Value) {
+    if ctx.guild.is_none() {
+        return;
+    }
+    let mut channel = ctx.channel;
+    if !(channel.permissions_for(ctx.author).read_message_history) {
+        __xlate_raise(
+            "ContextError|ValueError|Exception",
+            format!(
+                "{}",
+                "このチャンネルの履歴を閲覧する権限がないため、会話履歴は参照できません。"
+            ),
+        );
+    }
+    if !(channel.permissions_for(ctx.guild.me).read_message_history) {
+        __xlate_raise(
+            "ContextError|ValueError|Exception",
+            format!(
+                "{}",
+                "Botにこのチャンネルの「メッセージ履歴を読む」権限がありません。"
+            ),
+        );
+    }
+}
 
-// UNIMPLEMENTED: function `collect_history` has unannotated parameter(s): ctx (core/general/ai/ai_context.py:349:0)
+pub async fn collect_history(ctx: &Value, limit: i64) -> Vec<String> {
+    _check_history_permission(ctx);
+    let mut lines: Vec<String> = vec![];
+    let mut used = 0;
+    // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/general/ai/ai_context.py:354:4)
+    lines.reverse();
+    lines
+}
 
-// UNIMPLEMENTED: function `_referenced_message` has unannotated parameter(s): ctx (core/general/ai/ai_context.py:366:0)
+pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
+    let mut r#ref = getattr(ctx.message, "reference", ());
+    if r#ref.is_none() {
+        return None;
+    }
+    let mut resolved = r#ref.resolved;
+    if resolved.is_some() && hasattr(resolved, "content") {
+        return Some(resolved);
+    }
+    if r#ref.message_id {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_context.py:374:8)
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `build_context` has unannotated parameter(s): ctx (core/general/ai/ai_context.py:383:0)
+pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResult {
+    let mut result = ContextResult::new("".to_string(), Vec::new(), 0, false);
+    let mut blocks: Vec<String> = vec![];
+    let mut urls = if options.read_links {
+        extract_urls(options.prompt)
+    } else {
+        vec![]
+    };
+    let mut referenced = (_referenced_message(ctx)).await;
+    if referenced.is_some() {
+        let mut ref_text = _clip(_message_text(referenced), MAX_REPLY_CHARS);
+        if !(ref_text).is_empty() {
+            let mut who = _sanitize(referenced.author.display_name);
+            blocks.push(format!("【返信元メッセージ: {}】\n{}", who, ref_text));
+            result.reply_included = true;
+        }
+        if options.read_links {
+            for url in extract_urls(referenced.content || !("").is_empty()) {
+                if !urls.contains(&url) {
+                    urls.push(url);
+                }
+            }
+        }
+    }
+    if !(urls).is_empty() {
+        result.links =
+            (fetch_links(__xlate_slice_vec(&urls, None, Some(MAX_LINKS as i64), None))).await;
+        for link in result.links {
+            __data_logger().info(&format!("!ai link: {} -> {}", link.url, {
+                let __v = (link.error).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    format!("ok {}文字", ((link.text).chars().count() as i64))
+                }
+            }));
+        }
+        let mut budget = MAX_LINK_TOTAL_CHARS;
+        for (index, link) in result
+            .links
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 1, __x))
+        {
+            if (link.error).is_some() {
+                blocks.push(format!(
+                    "【参照リンク {}: {}】\n取得失敗: {}",
+                    index, link.url, link.error
+                ));
+                continue;
+            }
+            let mut body = __xlate_slice_str(
+                &_sanitize(link.text),
+                None,
+                Some(std::cmp::min(MAX_PAGE_CHARS, std::cmp::max(budget, 0)) as i64),
+                None,
+            );
+            budget -= ((body).chars().count() as i64);
+            let mut cut = if link.truncated
+                || ((link.text).chars().count() as i64) > ((body).chars().count() as i64)
+            {
+                " …（以降省略）"
+            } else {
+                ""
+            };
+            let mut title = if !(link.title).is_empty() {
+                format!("タイトル: {}\n", _sanitize(link.title))
+            } else {
+                ""
+            };
+            blocks.push(format!(
+                "【参照リンク {}: {}】\n{}{}{}",
+                index,
+                {
+                    let __v = (link.final_url).clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        link.url
+                    }
+                },
+                title,
+                body,
+                cut
+            ));
+        }
+    }
+    if (options.history != 0) {
+        let mut lines = (collect_history(ctx, options.history)).await;
+        result.history_count = ((lines).len() as i64);
+        if !(lines).is_empty() {
+            blocks.push(format!(
+                "{}{}",
+                "【チャット履歴（古い順）】\n",
+                lines.join("\n")
+            ));
+        } else {
+            blocks.push("【チャット履歴】\n（参照できる履歴はありませんでした）".to_string());
+        }
+    }
+    result.text = blocks.join("\n\n");
+    result
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

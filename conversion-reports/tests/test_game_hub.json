@@ -220,7 +220,7 @@
    "src": "tests/test_game_hub.py:142:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (inter, rules, message, back, labels, back_panel) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (labels, rules, inter, message, back, back_panel) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:164:59",
@@ -316,7 +316,7 @@
    "src": "tests/test_game_hub.py:206:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:221:14",

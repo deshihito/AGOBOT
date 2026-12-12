@@ -2,27 +2,15 @@
  "source": "core/support/server_assist/features/stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 42,
- "partial": 11,
+ "total": 258,
+ "full": 225,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stickyroles.py:7:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:11:0",
@@ -55,40 +43,46 @@
    "reason": "method `load_all` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:56:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/stickyroles.py:71:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:64:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_assignable_roles` has unannotated parameter(s): guild, roles"
+   "src": "core/support/server_assist/features/stickyroles.py:91:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:81:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_member_remove` has unannotated parameter(s): cog, member"
+   "src": "core/support/server_assist/features/stickyroles.py:94:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:97:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_member_join` has unannotated parameter(s): cog, member"
+   "src": "core/support/server_assist/features/stickyroles.py:106:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_role` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:108:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:115:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:118:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:142:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -115,6 +109,24 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:67:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:86:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:106:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

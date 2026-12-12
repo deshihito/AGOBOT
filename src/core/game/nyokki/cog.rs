@@ -880,7 +880,7 @@ impl _Match {
         };
         __this.channel = Some(channel);
         __this.session = session;
-        __this.lock = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")));
+        __this.lock = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
         __this.panel_msg = None;
         __this.pending_message = None;
         __this.forced_end = false;

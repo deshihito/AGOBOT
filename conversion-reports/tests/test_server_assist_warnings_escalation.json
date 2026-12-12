@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_warnings_escalation.py",
  "from": "python",
  "to": "rust",
- "total": 150,
- "full": 108,
- "partial": 16,
+ "total": 201,
+ "full": 172,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_server_assist_warnings_escalation.py:10:0",
@@ -19,52 +19,10 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:22:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_current` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:35:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_server_assist_warnings_escalation.py:29:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:51:23",
@@ -85,18 +43,6 @@
    "reason": "field `_member` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:70:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_escalation` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_server_assist_warnings_escalation.py:72:8",
    "node": "MethodCall",
    "rule": null,
@@ -109,52 +55,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:78:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_escalation` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:81:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_server_assist_warnings_escalation.py:82:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:86:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_escalation` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_server_assist_warnings_escalation.py:88:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:92:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_escalation` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:93:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:96:0",
@@ -193,6 +103,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:22:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_current` inferred as `Value`"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": ":0:0",

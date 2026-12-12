@@ -2,9 +2,9 @@
  "source": "core/game/mendou/mendou.py",
  "from": "python",
  "to": "rust",
- "total": 326,
- "full": 308,
- "partial": 12,
+ "total": 401,
+ "full": 383,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/mendou/mendou.py:33:15",
@@ -35,12 +35,6 @@
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/game/mendou/mendou.py:127:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `accept` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -115,6 +109,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:143:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

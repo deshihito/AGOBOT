@@ -6,6 +6,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1215,6 +1223,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2507,7 +2574,7 @@ impl LevelupCardThemeTest {
     pub fn test_next_theme_cycles_through_all(&mut self) {
         let mut seen = vec![];
         let mut current = crate::core::general::exp::levelup_card::DEFAULT_THEME;
-        for _ in 0..((levelup_card.THEMES).len() as i64) {
+        for _ in 0..__len(&levelup_card.THEMES) {
             current = crate::core::general::exp::levelup_card::next_theme(current);
             seen.push(current);
         }
@@ -2522,7 +2589,7 @@ impl LevelupCardThemeTest {
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
-            __XlatePyVal::Int(((levelup_card.THEMES).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&levelup_card.THEMES)) as i128),
             self.__base.long_message,
             None,
         );
@@ -2627,14 +2694,16 @@ impl LevelupCardPrefsTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.store = Some(serde_json::json!(KVStore("levelup_card_prefs")));
+        self.store = Some(serde_json::to_value(&(KVStore("levelup_card_prefs"))).unwrap());
         levelup_card.set_store_for_tests(self.store);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub async fn test_default_theme_without_prefs(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::general::exp::levelup_card::get_theme(123).to_string()),
-            __XlatePyVal::Str("default".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::general::exp::levelup_card::get_theme(123)).to_string(),
+            ),
+            __XlatePyVal::Str(("default").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2642,15 +2711,19 @@ impl LevelupCardPrefsTest {
     pub async fn test_set_and_get_theme_round_trip(&mut self) {
         (crate::core::general::exp::levelup_card::set_theme(123, "sakura".to_string())).await;
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::general::exp::levelup_card::get_theme(123).to_string()),
-            __XlatePyVal::Str("sakura".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::general::exp::levelup_card::get_theme(123)).to_string(),
+            ),
+            __XlatePyVal::Str(("sakura").to_string()),
             self.__base.long_message,
             None,
         );
         (crate::core::general::exp::levelup_card::set_theme(123, "bogus".to_string())).await;
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::general::exp::levelup_card::get_theme(123).to_string()),
-            __XlatePyVal::Str("default".to_string()),
+            __XlatePyVal::Str(
+                (crate::core::general::exp::levelup_card::get_theme(123)).to_string(),
+            ),
+            __XlatePyVal::Str(("default").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2659,20 +2732,20 @@ impl LevelupCardPrefsTest {
         (crate::core::general::exp::levelup_card::set_theme(1, "midnight".to_string())).await;
         (crate::core::general::exp::levelup_card::set_theme(2, "ocean".to_string())).await;
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::general::exp::levelup_card::get_theme(1).to_string()),
-            __XlatePyVal::Str("midnight".to_string()),
+            __XlatePyVal::Str((crate::core::general::exp::levelup_card::get_theme(1)).to_string()),
+            __XlatePyVal::Str(("midnight").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::general::exp::levelup_card::get_theme(2).to_string()),
-            __XlatePyVal::Str("ocean".to_string()),
+            __XlatePyVal::Str((crate::core::general::exp::levelup_card::get_theme(2)).to_string()),
+            __XlatePyVal::Str(("ocean").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(crate::core::general::exp::levelup_card::get_theme(3).to_string()),
-            __XlatePyVal::Str("default".to_string()),
+            __XlatePyVal::Str((crate::core::general::exp::levelup_card::get_theme(3)).to_string()),
+            __XlatePyVal::Str(("default").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2743,18 +2816,18 @@ impl LevelupCardRenderThemeTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(default_png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((default_png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(midnight_png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((midnight_png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_ne(
-            __XlatePyVal::Bytes(default_png.clone()),
-            __XlatePyVal::Bytes(midnight_png.clone()),
+            __XlatePyVal::Bytes((default_png).clone()),
+            __XlatePyVal::Bytes((midnight_png).clone()),
             self.__base.long_message,
             None,
         );
@@ -2763,7 +2836,7 @@ impl LevelupCardRenderThemeTest {
         use crate::core::general::exp::levelup::render_levelup_card;
         __xlate_assert_eq(
             __XlatePyVal::Bytes(
-                render_levelup_card(
+                (render_levelup_card(
                     None,
                     "aoi".to_string(),
                     4,
@@ -2774,11 +2847,11 @@ impl LevelupCardRenderThemeTest {
                     None,
                     None,
                     None,
-                )
+                ))
                 .clone(),
             ),
             __XlatePyVal::Bytes(
-                render_levelup_card(
+                (render_levelup_card(
                     None,
                     "aoi".to_string(),
                     4,
@@ -2789,7 +2862,7 @@ impl LevelupCardRenderThemeTest {
                     None,
                     None,
                     None,
-                )
+                ))
                 .clone(),
             ),
             self.__base.long_message,
@@ -2839,8 +2912,8 @@ impl LevelupCardXpBarTest {
         use crate::core::general::exp::levelup::levelup_xp_info;
         let (mut prog, mut crem, mut vrem) = levelup_xp_info(0, 0);
         __xlate_assert_eq(
-            __XlatePyVal::Float(prog),
-            __XlatePyVal::Float(0.0),
+            __XlatePyVal::Float((prog)),
+            __XlatePyVal::Float((0.0)),
             self.__base.long_message,
             None,
         );
@@ -2858,8 +2931,8 @@ impl LevelupCardXpBarTest {
         );
         let (mut prog, mut crem, mut vrem) = levelup_xp_info(25, 0);
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float(prog),
-            __XlatePyVal::Float(0.25),
+            __XlatePyVal::Float((prog)),
+            __XlatePyVal::Float((0.25)),
             None,
             None,
             false,
@@ -2906,13 +2979,13 @@ impl LevelupCardXpBarTest {
             340,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(barred.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((barred.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_ne(
-            __XlatePyVal::Bytes(plain.clone()),
-            __XlatePyVal::Bytes(barred.clone()),
+            __XlatePyVal::Bytes((plain).clone()),
+            __XlatePyVal::Bytes((barred).clone()),
             self.__base.long_message,
             None,
         );

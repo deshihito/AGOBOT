@@ -806,14 +806,19 @@ impl PartyRanking {
             _warned: false,
             _monthly_warned: false,
         };
-        __this.client = Some(serde_json::json!(if client == __data__MISSING() {
-            _default_client()
-        } else {
-            client
-        }));
+        __this.client = Some(
+            serde_json::to_value(
+                &(if client == __data__MISSING() {
+                    _default_client()
+                } else {
+                    client
+                }),
+            )
+            .unwrap(),
+        );
         __this.timeout = timeout;
-        __this.memory = serde_json::json!({});
-        __this.monthly_memory = serde_json::json!({});
+        __this.memory = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.monthly_memory = serde_json::Value::Object(vec![].into_iter().collect());
         __this.remote_disabled = false;
         __this._disabled_at = None;
         __this._warned = false;
@@ -885,7 +890,7 @@ pub fn __global__shared() -> &'static std::sync::Mutex<()> {
 pub fn shared() -> PartyRanking {
     if __global__shared().lock().unwrap().clone().is_none() {
         *__global__shared().lock().unwrap() =
-            PartyRanking::new(serde_json::json!(__data__MISSING()), 5.0);
+            PartyRanking::new(serde_json::to_value(&(__data__MISSING())).unwrap(), 5.0);
     }
     __global__shared().lock().unwrap().clone()
 }

@@ -2,7 +2,7 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3063,
+ "total": 3064,
  "full": 2605,
  "partial": 167,
  "unsupported": [
@@ -22,7 +22,7 @@
    "src": "tests/test_gambling.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_store` has unannotated parameter(s): rng, state"
+   "reason": "function `_store` has unannotated parameter(s): rng"
   },
   {
    "src": "tests/test_gambling.py:70:0",
@@ -1165,6 +1165,18 @@
    "reason": "method `execute_double_cashout` has no rule"
   },
   {
+   "src": "tests/test_gambling.py:648:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:649:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
    "src": "tests/test_gambling.py:657:24",
    "node": "MethodCall",
    "rule": null,
@@ -1724,12 +1736,6 @@
   },
   {
    "src": "tests/test_gambling.py:1013:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:1014:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -87,7 +87,7 @@ pub fn _cache_put(user_id: i64, name: String) {
 
 // UNIMPLEMENTED: function `cached_display_name` has unannotated parameter(s): bot, user_id (core/general/user_names.py:53:0)
 
-// UNIMPLEMENTED: function `resolve_display_names` has unannotated parameter(s): bot, user_ids, stored (core/general/user_names.py:77:0)
+// UNIMPLEMENTED: function `resolve_display_names` has unannotated parameter(s): bot, user_ids (core/general/user_names.py:77:0)
 
 // UNIMPLEMENTED: function `display_name` has unannotated parameter(s): bot, user_id (core/general/user_names.py:123:0)
 

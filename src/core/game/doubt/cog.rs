@@ -903,16 +903,37 @@ impl DoubtEngine {
             next_required_num: 0i64,
             pass_count: 0i64,
         };
-        __this.players = Some(serde_json::json!(player_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
-        __this.hands = Some(serde_json::json!(__this
-            .players
-            .into_iter()
-            .map(|p_id| (p_id, vec![]))
-            .collect::<std::collections::HashMap<_, _>>()));
+        __this.players = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (player_ids);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
+        __this.hands = Some(
+            serde_json::to_value(
+                &(__this
+                    .players
+                    .into_iter()
+                    .map(|p_id| (p_id, vec![]))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.field = vec![];
         __this.current_turn_idx = 0;
         __this.last_claimed_num = None;
@@ -951,7 +972,9 @@ impl DoubtEngine {
             // UNIMPLEMENTED: assignment target is unsupported (core/game/doubt/cog.py:101:12)
         }
     }
-    // UNIMPLEMENTED: return type of `current_player_id` cannot be determined uniquely from its return statements (core/game/doubt/cog.py:104:4)
+    pub fn current_player_id(&mut self) -> Value {
+        self.players[self.current_turn_idx as usize]
+    }
     pub fn next_turn(&mut self) {
         self.current_turn_idx = __pymod(self.current_turn_idx + 1, ((self.players).len() as i64));
     }

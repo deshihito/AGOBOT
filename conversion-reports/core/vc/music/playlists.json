@@ -2,9 +2,9 @@
  "source": "core/vc/music/playlists.py",
  "from": "python",
  "to": "rust",
- "total": 75,
- "full": 38,
- "partial": 14,
+ "total": 164,
+ "full": 116,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/vc/music/playlists.py:1:0",
@@ -121,16 +121,58 @@
    "reason": "unknown function `PlaylistLibraryView` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/music/playlists.py:56:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_serialize_personal_playlist` cannot be determined uniquely from its return statements"
+   "src": "core/vc/music/playlists.py:58:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_state` has no rule"
   },
   {
-   "src": "core/vc/music/playlists.py:86:4",
+   "src": "core/vc/music/playlists.py:60:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/playlists.py:63:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/playlists.py:93:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_state` has no rule"
+  },
+  {
+   "src": "core/vc/music/playlists.py:96:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `_server_playlist_ids` cannot be determined uniquely from its return statements"
+   "reason": "function `add` has unannotated parameter(s): track, is_current"
+  },
+  {
+   "src": "core/vc/music/playlists.py:118:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/playlists.py:118:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `add` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/playlists.py:118:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/playlists.py:120:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `add` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/playlists.py:124:4",
@@ -229,6 +271,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/playlists.py:56:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_serialize_personal_playlist` inferred as `Vec<String>`"
+  },
+  {
+   "src": "core/vc/music/playlists.py:71:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/playlists.py:86:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_server_playlist_ids` inferred as `Vec<String>`"
+  },
+  {
+   "src": "core/vc/music/playlists.py:119:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

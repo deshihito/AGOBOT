@@ -665,6 +665,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2145,15 +2204,15 @@ impl PayTest {
     }
     pub fn setUp(&mut self) {
         self.db = ThreadSafeFakeDBAPI::new();
-        self.patch = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self.patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.patch.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         fn rpc_unavailable(_args: Vec<Value>, _kwargs: HashMap<String, Value>) {
             __xlate_raise("APIError", format!("{}", "function is not available"));
         }
         self.db.rpc = rpc_unavailable;
-        self.bot = Some(serde_json::json!(commands.Bot()));
-        self.cog = Some(serde_json::json!(wallet_module.WalletCog(self.bot)));
+        self.bot = Some(serde_json::to_value(&(commands.Bot())).unwrap());
+        self.cog = Some(serde_json::to_value(&(wallet_module.WalletCog(self.bot))).unwrap());
     }
     pub fn set_balance<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `set_balance` has unannotated parameter `user_id`")
@@ -2210,7 +2269,7 @@ impl PayTest {
     }
     pub fn test_coin_image_is_in_assets(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(std::path::Path::new(&wallet_module.COIN_PATH).exists()),
+            __XlatePyVal::Bool((std::path::Path::new(&wallet_module.COIN_PATH).exists())),
             self.__base.long_message,
             None,
         );
@@ -2281,7 +2340,7 @@ impl PayTest {
         self.set_balance(SENDER, 100);
         self.set_balance(RECEIVER, 5);
         // UNIMPLEMENTED: function `fail_receiver_update` has unannotated parameter(s): query (tests/test_pay_gvc.py:190:8)
-        self.db.hooks[("users", "update")] = serde_json::json!(fail_receiver_update);
+        self.db.hooks[("users", "update")] = serde_json::to_value(&(fail_receiver_update)).unwrap();
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (sent) escape into enclosing scope (tests/test_pay_gvc.py:194:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2297,7 +2356,7 @@ impl PayTest {
         self.set_balance(RECEIVER, 5);
         let mut calls = HashMap::from([("update".to_string(), 0)]);
         // UNIMPLEMENTED: function `fail_after_debit` has unannotated parameter(s): query (tests/test_pay_gvc.py:206:8)
-        self.db.hooks[("users", "update")] = serde_json::json!(fail_after_debit);
+        self.db.hooks[("users", "update")] = serde_json::to_value(&(fail_after_debit)).unwrap();
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (sent) escape into enclosing scope (tests/test_pay_gvc.py:211:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2309,7 +2368,7 @@ impl PayTest {
         self.set_balance(RECEIVER, 0);
         let mut done = HashMap::from([("value".to_string(), false)]);
         // UNIMPLEMENTED: function `interfere` has unannotated parameter(s): query (tests/test_pay_gvc.py:224:8)
-        self.db.hooks[("users", "update")] = serde_json::json!(interfere);
+        self.db.hooks[("users", "update")] = serde_json::to_value(&(interfere)).unwrap();
         __xlate_block_on(self.pay(user(RECEIVER, false), 30));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2428,14 +2487,19 @@ impl GvcDeleteTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.bot = Some(serde_json::json!(commands.Bot()));
-        self.cog = Some(serde_json::json!(gvc.GlobalVCCog(self.bot)));
-        self.saved = Some(serde_json::json!((
-            dict(gvc.ROOMS),
-            dict(gvc.GLOBAL_ROOMS),
-            dict(gvc.ROOM_TEXT_LINKS),
-            dict(gvc.CHANNEL_TO_ROOM)
-        )));
+        self.bot = Some(serde_json::to_value(&(commands.Bot())).unwrap());
+        self.cog = Some(serde_json::to_value(&(gvc.GlobalVCCog(self.bot))).unwrap());
+        self.saved = Some(
+            serde_json::to_value(
+                &((
+                    dict(gvc.ROOMS),
+                    dict(gvc.GLOBAL_ROOMS),
+                    dict(gvc.ROOM_TEXT_LINKS),
+                    dict(gvc.CHANNEL_TO_ROOM),
+                )),
+            )
+            .unwrap(),
+        );
         for target in (
             gvc.ROOMS,
             gvc.GLOBAL_ROOMS,

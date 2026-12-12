@@ -41,6 +41,17 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -959,22 +970,43 @@ impl BettingRound {
             _acted: None,
             _next: None,
         };
-        __this.order = Some(serde_json::json!(order
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this.order = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (order);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.stacks = Some(stacks);
-        __this.contributions = Some(serde_json::json!(__this
-            .order
-            .into_iter()
-            .map(|uid| (uid, 0))
-            .collect::<std::collections::HashMap<_, _>>()));
+        __this.contributions = Some(
+            serde_json::to_value(
+                &(__this
+                    .order
+                    .into_iter()
+                    .map(|uid| (uid, 0))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         __this.folded = std::collections::HashSet::new();
-        __this.current_bet = Some(serde_json::json!(0));
+        __this.current_bet = Some(serde_json::to_value(&(0)).unwrap());
         __this.raises = 0;
-        __this._acted = Some(serde_json::json!(std::collections::HashSet::new()));
-        __this._next = Some(serde_json::json!(0));
+        __this._acted = Some(serde_json::to_value(&(std::collections::HashSet::new())).unwrap());
+        __this._next = Some(serde_json::to_value(&(0)).unwrap());
         __this
     }
     // UNIMPLEMENTED: return type of `live` cannot be determined uniquely from its return statements (core/game/poker/cog.py:169:4)
@@ -991,7 +1023,18 @@ impl BettingRound {
         }
         live.into_iter().all(|uid| !(self._needs_action(*uid)))
     }
-    // UNIMPLEMENTED: return type of `current_player` cannot be determined uniquely from its return statements (core/game/poker/cog.py:186:4)
+    pub fn current_player(&mut self) -> Option<Value> {
+        if ((self.live()).len() as i64) <= 1 {
+            return None;
+        }
+        for n in 0..((self.order).len() as i64) {
+            let mut uid = self.order[__pymod(self._next + n, ((self.order).len() as i64))];
+            if self._needs_action(uid) {
+                return Some(uid);
+            }
+        }
+        None
+    }
     pub fn can_raise<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `can_raise` has unannotated parameter `uid`")
     }
@@ -1053,7 +1096,7 @@ impl ChipCustodyStore {
         } else {
             chips_path()
         };
-        __this.data = serde_json::json!({});
+        __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -1065,7 +1108,7 @@ impl ChipCustodyStore {
                     )
                     .unwrap();
                     if (raw.is_object()) {
-                        __this.data = serde_json::json!(raw.as_object().unwrap().iter().into_iter().filter_map(|__comp_item| { let (ch, users) = __comp_item.clone(); if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { Some((format!("{}", ch), users.items().into_iter().filter_map(|__comp_item| { let (uid, amount) = __comp_item.clone(); if (amount as i64) > 0 { Some((format!("{}", uid), (amount as i64))) } else { None } }).collect::<std::collections::HashMap<_, _>>())) } else { None } }).collect::<std::collections::HashMap<_, _>>());
+                        __this.data = serde_json::to_value(&(raw.as_object().unwrap().iter().into_iter().filter_map(|__comp_item| { let (ch, users) = __comp_item.clone(); if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { Some((format!("{}", ch), users.items().into_iter().filter_map(|__comp_item| { let (uid, amount) = __comp_item.clone(); if (amount as i64) > 0 { Some((format!("{}", uid), (amount as i64))) } else { None } }).collect::<std::collections::HashMap<_, _>>())) } else { None } }).collect::<std::collections::HashMap<_, _>>())).unwrap();
                     }
                     None
                 },
@@ -1239,9 +1282,9 @@ impl PokerTable {
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.stacks = serde_json::json!({});
-        __this.hands = serde_json::json!({});
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.stacks = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
         __this.deck = vec![];
         __this.submitted = std::collections::HashSet::new();
         __this.leaving = std::collections::HashSet::new();

@@ -136,15 +136,6 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1009,8 +1000,8 @@ pub const LOSE_TOKENS: i64 = 2;
 
 #[derive(Debug)]
 pub struct CipherGame {
-    pub teams: Option<Value>,
-    pub keywords: Option<Value>,
+    pub teams: Vec<Vec<i64>>,
+    pub keywords: HashMap<i64, Vec<String>>,
     pub rng: Option<Value>,
     pub round_index: i64,
     pub codes: Option<Value>,
@@ -1019,15 +1010,15 @@ pub struct CipherGame {
     pub decodes: Value,
     pub intercept_tokens: Vec<i64>,
     pub miscom_tokens: Vec<i64>,
-    pub history: HashMap<i64, Vec<String>>,
+    pub history: HashMap<i64, Vec<Value>>,
     pub winner: Option<i64>,
     pub phase: String,
 }
 impl CipherGame {
     pub fn new(teams: Vec<Vec<i64>>, keywords: HashMap<i64, Vec<String>>, rng: Value) -> Self {
         let mut __this = Self {
-            teams: None,
-            keywords: None,
+            teams: Vec::new(),
+            keywords: std::collections::HashMap::new(),
             rng: None,
             round_index: 0i64,
             codes: None,
@@ -1043,13 +1034,16 @@ impl CipherGame {
         if ((teams).len() as i64) != 2 || teams.iter().any(|t| ((*t).len() as i64) < 2) {
             __xlate_raise("ValueError", format!("{}", "2チーム・各2名以上が必要です"));
         }
-        __this.teams = Some(serde_json::json!(teams
+        __this.teams = teams
             .iter()
             .map(|t| *t.iter().cloned().collect::<Vec<_>>())
-            .collect::<Vec<_>>()));
-        __this.keywords = Some(serde_json::json!((0, 1)
-            .into_iter()
-            .map(|i| (
+            .collect::<Vec<_>>();
+        __this.keywords = {
+            let __t = ((0, 1));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        }
+        .map(|i| {
+            (
                 i,
                 keywords
                     .get(&i)
@@ -1057,15 +1051,17 @@ impl CipherGame {
                     .clone()
                     .iter()
                     .cloned()
-                    .collect::<Vec<_>>()
-            ))
-            .collect::<std::collections::HashMap<_, _>>()));
-        __this.rng = Some(serde_json::json!(if rng.is_some() { rng } else { random }));
+                    .collect::<Vec<_>>(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+        __this.rng =
+            Some(serde_json::to_value(&(if rng.is_some() { rng } else { random })).unwrap());
         __this.round_index = -1;
-        __this.codes = Some(serde_json::json!({}));
+        __this.codes = Some(serde_json::Value::Object(vec![].into_iter().collect()));
         __this.hints = HashMap::new();
-        __this.intercepts = serde_json::json!({});
-        __this.decodes = serde_json::json!({});
+        __this.intercepts = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.decodes = serde_json::Value::Object(vec![].into_iter().collect());
         __this.intercept_tokens = vec![0, 0];
         __this.miscom_tokens = vec![0, 0];
         __this.history = HashMap::from([(0, vec![]), (1, vec![])]);
@@ -1076,7 +1072,8 @@ impl CipherGame {
     pub fn team_of(&mut self, user_id: i64) -> Option<i64> {
         for (i, team) in self
             .teams
-            .into_iter()
+            .iter()
+            .cloned()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
@@ -1090,8 +1087,13 @@ impl CipherGame {
         self.winner.is_some()
     }
     pub fn encryptor(&mut self, team: i64) -> i64 {
-        self.teams[team as usize]
-            [__pymod(self.round_index, ((self.teams[team as usize]).len() as i64)) as usize]
+        __xlate_index(
+            &__xlate_index(&self.teams, team as i64),
+            __pymod(
+                self.round_index,
+                ((__xlate_index(&self.teams, team as i64)).len() as i64),
+            ) as i64,
+        )
     }
     pub fn start_round(&mut self) -> bool {
         if self.finished() {
@@ -1102,19 +1104,28 @@ impl CipherGame {
             self._finish_by_score();
             return false;
         }
-        self.codes = Some(serde_json::json!((0, 1)
-            .into_iter()
-            .map(|t| (
-                t,
-                self.rng
-                    .sample(vec![1, 2, 3, 4], 3)
-                    .into_iter()
-                    .collect::<Vec<_>>()
-            ))
-            .collect::<std::collections::HashMap<_, _>>()));
+        self.codes = Some(
+            serde_json::to_value(
+                &({
+                    let __t = ((0, 1));
+                    vec![__t.0.clone(), __t.1.clone()].into_iter()
+                }
+                .map(|t| {
+                    (
+                        t,
+                        self.rng
+                            .sample(vec![1, 2, 3, 4], 3)
+                            .into_iter()
+                            .collect::<Vec<_>>(),
+                    )
+                })
+                .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         self.hints = HashMap::new();
-        self.intercepts = serde_json::json!({});
-        self.decodes = serde_json::json!({});
+        self.intercepts = serde_json::Value::Object(vec![].into_iter().collect());
+        self.decodes = serde_json::Value::Object(vec![].into_iter().collect());
         self.phase = "hints".to_string();
         true
     }
@@ -1185,10 +1196,12 @@ impl CipherGame {
             || __xlate_index(&self.intercept_tokens, 1 - team as i64) >= LOSE_TOKENS
     }
     pub fn _check_end(&mut self) {
-        let mut lost = (0, 1)
-            .into_iter()
-            .map(|t| self._team_lost(t))
-            .collect::<Vec<_>>();
+        let mut lost = {
+            let __t = ((0, 1));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        }
+        .map(|t| self._team_lost(t))
+        .collect::<Vec<_>>();
         if __xlate_index(&lost, 0 as i64) && __xlate_index(&lost, 1 as i64) {
             self.winner = Some(-1);
         } else if __xlate_index(&lost, 0 as i64) {
@@ -1200,13 +1213,15 @@ impl CipherGame {
         }
     }
     pub fn _finish_by_score(&mut self) {
-        let mut scores = (0, 1)
-            .into_iter()
-            .map(|t| {
-                __xlate_index(&self.intercept_tokens, t as i64)
-                    - __xlate_index(&self.miscom_tokens, t as i64)
-            })
-            .collect::<Vec<_>>();
+        let mut scores = {
+            let __t = ((0, 1));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        }
+        .map(|t| {
+            __xlate_index(&self.intercept_tokens, t as i64)
+                - __xlate_index(&self.miscom_tokens, t as i64)
+        })
+        .collect::<Vec<_>>();
         if __xlate_index(&scores, 0 as i64) == __xlate_index(&scores, 1 as i64) {
             self.winner = Some(-1);
         } else {
@@ -1229,16 +1244,44 @@ impl CipherGame {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team)))
             .clone()
         {
-            for (digit, hint) in __xlate_str_index(&entry, "code" as i64)
-                .chars()
-                .map(|__c| __c.to_string())
-                .zip(
-                    __xlate_str_index(&entry, "hints" as i64)
+            for (digit, hint) in {
+                let __v = ((entry)
+                    .get("code")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "code")))
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
                         .chars()
-                        .map(|__c| __c.to_string()),
-                )
-                .map(|(__a, __b)| (__a.clone(), __b.clone()))
-                .collect::<Vec<_>>()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .zip({
+                let __v = ((entry)
+                    .get("hints")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hints")))
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            })
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
             {
                 slots
                     .get(&digit)

@@ -717,6 +717,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2014,35 +2073,33 @@ impl IsConnectionErrorTests {
     }
     pub fn test_connection_error_code(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(is_connection_error(CONN_ERROR)),
+            __XlatePyVal::Bool((is_connection_error(CONN_ERROR))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_other_api_error_codes(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_connection_error(OTHER_API_ERROR)),
+            __XlatePyVal::Bool((is_connection_error(OTHER_API_ERROR))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_connection_error(APIError::new(
-                "x".to_string(),
-                "API_ERROR",
-                (),
-            ))),
+            __XlatePyVal::Bool(
+                (is_connection_error(APIError::new("x".to_string(), "API_ERROR", ()))),
+            ),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_non_api_error(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_connection_error(RuntimeError("boom"))),
+            __XlatePyVal::Bool((is_connection_error(RuntimeError("boom")))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_connection_error(ConnectionRefusedError("refused"))),
+            __XlatePyVal::Bool((is_connection_error(ConnectionRefusedError("refused")))),
             self.__base.long_message,
             None,
         );
@@ -2054,7 +2111,7 @@ impl IsConnectionErrorTests {
             pub const code: &'static str = "API_CONNECTION_ERROR";
         }
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_connection_error(Fake())),
+            __XlatePyVal::Bool((is_connection_error(Fake()))),
             self.__base.long_message,
             None,
         );
@@ -2223,8 +2280,11 @@ impl ReminderWorkerLoggingTests {
 
 pub fn _make_fujo(error: BaseException) -> FujoSurvival {
     let mut cog = FujoSurvival.__new__(FujoSurvival);
-    cog.bot = __XlateNamespace::new(vec![("get_user".to_string(), serde_json::json!(|uid| ()))]);
-    cog.users = serde_json::json!({});
+    cog.bot = __XlateNamespace::new(vec![(
+        "get_user".to_string(),
+        serde_json::to_value(&(|uid| ())).unwrap(),
+    )]);
+    cog.users = serde_json::Value::Object(vec![].into_iter().collect());
     cog.users_loaded = true;
     cog._ensure_users = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
     cog
@@ -2520,10 +2580,15 @@ impl PublicRankingLoggingTests {
         __errs
     }
     pub fn _make_cog(&mut self) -> PublicRankingCog {
-        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::json!(vec![])), ("wait_until_ready".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![])).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         PublicRankingCog(bot)
     }
-    // UNIMPLEMENTED: return type of `_run_loop` cannot be determined uniquely from its return statements (tests/test_periodic_api_error_logging.py:134:4)
+    pub async fn _run_loop(&mut self, error: BaseException) {
+        let mut cog = self._make_cog();
+        let mut registry = __XlateNamespace::new(vec![("sync_all".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_periodic_api_error_logging.py:137:8)
+        cm
+    }
     pub async fn test_loop_connection_error_is_quiet_warning(&mut self) {
         let mut cm = (self._run_loop(CONN_ERROR)).await;
         let mut record = _single_record(cm);

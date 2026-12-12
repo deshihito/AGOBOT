@@ -101,6 +101,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1166,6 +1174,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2484,8 +2551,23 @@ impl BuildSnapshotTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
-        for forbidden in ("111", "222", "333", "user_id", "guild").into_iter() {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        for forbidden in {
+            let __t = (("111", "222", "333", "user_id", "guild"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            __xlate_assert_not_in(
+                __XlatePyVal::Str((forbidden).to_string()),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_top_n_cut(&mut self) {
@@ -2511,7 +2593,11 @@ impl BuildSnapshotTest {
         );
     }
     pub fn test_missing_name_becomes_empty_string(&mut self) {
-        let mut snapshot = build_snapshot(vec![exp_row(999, 5, 1)], vec![], serde_json::json!({}));
+        let mut snapshot = build_snapshot(
+            vec![exp_row(999, 5, 1)],
+            vec![],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2540,12 +2626,31 @@ impl BuildSnapshotTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
-        for forbidden in ("111", "222", "333", "user_id", "guild").into_iter() {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        for forbidden in {
+            let __t = (("111", "222", "333", "user_id", "guild"));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            __xlate_assert_not_in(
+                __XlatePyVal::Str((forbidden).to_string()),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_rta_defaults_to_empty(&mut self) {
-        let mut snapshot = build_snapshot(vec![], vec![], serde_json::json!({}));
+        let mut snapshot = build_snapshot(
+            vec![],
+            vec![],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2555,7 +2660,8 @@ impl BuildSnapshotTest {
     }
 }
 
-// UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): best_rta_rows, pool_rta_boards (tests/test_public_ranking_snapshot.py:100:0)
+pub use crate::core::support::public_ranking::snapshot::best_rta_rows;
+pub use crate::core::support::public_ranking::snapshot::pool_rta_boards;
 
 // UNIMPLEMENTED: function `event` has unannotated parameter(s): user_id, elapsed_ms, completed_at (tests/test_public_ranking_snapshot.py:105:0)
 
@@ -2602,9 +2708,46 @@ impl BestRtaRowsTest {
             event(222, 4500, "2026-12-02T10:00:00+00:00"),
             event(111, 6000, "2026-12-03T10:00:00+00:00"),
         ];
-        let mut picked = best_rta_rows(rows);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut picked = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (picked)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("user_id").to_string()),
+                        __XlatePyVal::Int((111) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("elapsed_ms").to_string()),
+                        __XlatePyVal::Int((3000) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("completed_at").to_string()),
+                        __XlatePyVal::Str(("2026-12-01T10:00:00+00:00").to_string()),
+                    ),
+                ]),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("user_id").to_string()),
+                        __XlatePyVal::Int((222) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("elapsed_ms").to_string()),
+                        __XlatePyVal::Int((4500) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("completed_at").to_string()),
+                        __XlatePyVal::Str(("2026-12-02T10:00:00+00:00").to_string()),
+                    ),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_limit_and_bad_rows(&mut self) {
@@ -2613,19 +2756,53 @@ impl BestRtaRowsTest {
             .iter()
             .map(|i| event(1000 + *i, 100 + *i, ()))
             .collect::<Vec<_>>();
-        rows.insert(
-            0,
-            serde_json::json!({ "user_id": "x", "elapsed_ms": 1, "completed_at": () }),
-        );
-        let mut picked = best_rta_rows(rows);
+        {
+            let __i = 0;
+            let __len = rows.len() as i64;
+            let __pos = if __i < 0 {
+                (__len + __i).max(0)
+            } else {
+                __i.min(__len)
+            };
+            rows.insert(
+                __pos as usize,
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("x")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(1)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            );
+        };
+        let mut picked = best_rta_rows(rows, false, 3);
         __xlate_assert_eq(
             __XlatePyVal::Int(((picked).len() as i64) as i128),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&picked, 0 as i64))
+                    .get("completed_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "completed_at")))
+                    .clone()),
+            ),
+            __XlatePyVal::Null,
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2672,40 +2849,246 @@ impl PoolRtaBoardsTest {
             (
                 "bump".to_string(),
                 vec![
-                    serde_json::json!({ "user_id": 111, "elapsed_ms": 5000, "completed_at": "2026-12-01T10:00:00+00:00" }),
-                    serde_json::json!({ "user_id": 222, "elapsed_ms": 8000, "completed_at": "2026-12-02T10:00:00+00:00" }),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(111)).unwrap(),
+                            ),
+                            (
+                                ("elapsed_ms").to_string(),
+                                serde_json::to_value(&(5000)).unwrap(),
+                            ),
+                            (
+                                ("completed_at").to_string(),
+                                serde_json::to_value(&("2026-12-01T10:00:00+00:00")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(222)).unwrap(),
+                            ),
+                            (
+                                ("elapsed_ms").to_string(),
+                                serde_json::to_value(&(8000)).unwrap(),
+                            ),
+                            (
+                                ("completed_at").to_string(),
+                                serde_json::to_value(&("2026-12-02T10:00:00+00:00")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
                 ],
             ),
             (
                 "up".to_string(),
                 vec![
-                    serde_json::json!({ "user_id": 222, "elapsed_ms": 4000, "completed_at": "2026-12-05T10:00:00+00:00" }),
-                    serde_json::json!({ "user_id": 333, "elapsed_ms": 9000, "completed_at": "2026-12-06T10:00:00+00:00" }),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(222)).unwrap(),
+                            ),
+                            (
+                                ("elapsed_ms").to_string(),
+                                serde_json::to_value(&(4000)).unwrap(),
+                            ),
+                            (
+                                ("completed_at").to_string(),
+                                serde_json::to_value(&("2026-12-05T10:00:00+00:00")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(333)).unwrap(),
+                            ),
+                            (
+                                ("elapsed_ms").to_string(),
+                                serde_json::to_value(&(9000)).unwrap(),
+                            ),
+                            (
+                                ("completed_at").to_string(),
+                                serde_json::to_value(&("2026-12-06T10:00:00+00:00")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
                 ],
             ),
         ]);
-        let mut pooled = pool_rta_boards(boards);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut pooled = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (pooled
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed_ms")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed_ms"))
+                                })
+                                .clone(),
+                            (*r).get("service")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "service"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_4| {
+                    let __pyt_5 = (__pyv_4);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_5.0)),
+                        __xlate_py_from_json((&__pyt_5.1)),
+                        __xlate_py_from_json((&__pyt_5.2)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((222) as i128),
+                    __XlatePyVal::Int((4000) as i128),
+                    __XlatePyVal::Str(("up").to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((111) as i128),
+                    __XlatePyVal::Int((5000) as i128),
+                    __XlatePyVal::Str(("bump").to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((222) as i128),
+                    __XlatePyVal::Int((8000) as i128),
+                    __XlatePyVal::Str(("bump").to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((333) as i128),
+                    __XlatePyVal::Int((9000) as i128),
+                    __XlatePyVal::Str(("up").to_string()),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&pooled, 0 as i64))
+                    .get("completed_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "completed_at")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("2026-12-05T10:00:00+00:00").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_slowest_pools_in_descending_order(&mut self) {
         let mut boards = HashMap::from([
             (
                 "bump".to_string(),
-                vec![serde_json::json!({ "user_id": 111, "elapsed_ms": 5000, "completed_at": () })],
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&(111)).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(5000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             ),
             (
                 "up".to_string(),
-                vec![serde_json::json!({ "user_id": 111, "elapsed_ms": 7000, "completed_at": () })],
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&(111)).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(7000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             ),
         ]);
         let mut pooled = pool_rta_boards(boards);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (pooled
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("elapsed_ms")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed_ms"))
+                                })
+                                .clone(),
+                            (*r).get("service")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "service"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_8| {
+                    let __pyt_9 = (__pyv_8);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_9.0)),
+                        __xlate_py_from_json((&__pyt_9.1)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((7000) as i128),
+                    __XlatePyVal::Str(("up").to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((5000) as i128),
+                    __XlatePyVal::Str(("bump").to_string()),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2748,7 +3131,72 @@ impl BuildSnapshotRtaBoardsTest {
         __errs
     }
     pub fn test_rta_shape_and_legacy_keys(&mut self) {
-        let mut boards = serde_json::json!({ "bump": HashMap::from([("fast".to_string(), vec![serde_json::json!({ "user_id": 111, "elapsed_ms": 5300, "completed_at": "2026-12-25T10:00:00+00:00" })]), ("slow".to_string(), vec![serde_json::json!({ "user_id": 222, "elapsed_ms": 90000, "completed_at": "2026-12-26T10:00:00+00:00" })])]) });
+        let mut boards = serde_json::Value::Object(
+            vec![(
+                ("bump").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (
+                            ("fast").to_string(),
+                            serde_json::to_value(
+                                &(vec![(serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("user_id").to_string(),
+                                            serde_json::to_value(&(111)).unwrap(),
+                                        ),
+                                        (
+                                            ("elapsed_ms").to_string(),
+                                            serde_json::to_value(&(5300)).unwrap(),
+                                        ),
+                                        (
+                                            ("completed_at").to_string(),
+                                            serde_json::to_value(&("2026-12-25T10:00:00+00:00"))
+                                                .unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone()]),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("slow").to_string(),
+                            serde_json::to_value(
+                                &(vec![(serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("user_id").to_string(),
+                                            serde_json::to_value(&(222)).unwrap(),
+                                        ),
+                                        (
+                                            ("elapsed_ms").to_string(),
+                                            serde_json::to_value(&(90000)).unwrap(),
+                                        ),
+                                        (
+                                            ("completed_at").to_string(),
+                                            serde_json::to_value(&("2026-12-26T10:00:00+00:00"))
+                                                .unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone()]),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut names = HashMap::from([(111, "アゴ太郎"), (222, "ミリィ")]);
         let mut snapshot = build_snapshot(vec![], vec![], names);
         todo!(
@@ -2770,12 +3218,109 @@ impl BuildSnapshotRtaBoardsTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
-        for forbidden in ("user_id", "guild").into_iter() {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        for forbidden in {
+            let __t = (("user_id", "guild"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            __xlate_assert_not_in(
+                __XlatePyVal::Str((forbidden).to_string()),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_rta_board_keeps_same_user_per_service(&mut self) {
-        let mut boards = serde_json::json!({ "bump": serde_json::json!({ "fast": vec![serde_json::json!({ "user_id": 111, "elapsed_ms": 5300, "completed_at": "2026-12-25T10:00:00+00:00" })], "slow": vec![] }), "up": serde_json::json!({ "fast": vec![serde_json::json!({ "user_id": 111, "elapsed_ms": 4000, "completed_at": "2026-12-24T10:00:00+00:00" })], "slow": vec![] }) });
+        let mut boards = serde_json::Value::Object(
+            vec![
+                (
+                    ("bump").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("fast").to_string(),
+                                serde_json::to_value(
+                                    &(vec![(serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&(111)).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed_ms").to_string(),
+                                                serde_json::to_value(&(5300)).unwrap(),
+                                            ),
+                                            (
+                                                ("completed_at").to_string(),
+                                                serde_json::to_value(
+                                                    &("2026-12-25T10:00:00+00:00"),
+                                                )
+                                                .unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone()]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("slow").to_string(),
+                                serde_json::to_value(&(vec![])).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("up").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("fast").to_string(),
+                                serde_json::to_value(
+                                    &(vec![(serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&(111)).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed_ms").to_string(),
+                                                serde_json::to_value(&(4000)).unwrap(),
+                                            ),
+                                            (
+                                                ("completed_at").to_string(),
+                                                serde_json::to_value(
+                                                    &("2026-12-24T10:00:00+00:00"),
+                                                )
+                                                .unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone()]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("slow").to_string(),
+                                serde_json::to_value(&(vec![])).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut names = HashMap::from([(111, "アゴ太郎")]);
         let mut snapshot = build_snapshot(vec![], vec![], names);
         todo!(

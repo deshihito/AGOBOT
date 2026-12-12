@@ -2,8 +2,8 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 420,
- "full": 373,
+ "total": 417,
+ "full": 371,
  "partial": 24,
  "unsupported": [
   {
@@ -107,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:104:23",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `>7` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "code-harness/harness/prepass.py:117:29",

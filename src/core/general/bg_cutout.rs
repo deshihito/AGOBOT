@@ -14,6 +14,8 @@
 //! リンク自体は発行者本人だけに見せる（エフェメラル）。パネル側には
 //! 「リンクを発行した」旨だけを公開表示し、存在感と秘匿を両立させる。
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -125,6 +127,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2560,8 +2570,8 @@ pub const BG_CUTOUT_COOLDOWN_SECONDS: f64 = 10.0;
 
 pub const BG_CUTOUT_POLL_SECONDS: f64 = 30.0;
 
-pub fn __data_BG_CUTOUT_RESULT_TTL_SECONDS() -> &'static i64 {
-    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+pub fn __data_BG_CUTOUT_RESULT_TTL_SECONDS() -> &'static f64 {
+    static DATA: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
     DATA.get_or_init(|| (__data_BG_CUTOUT_TTL_SECONDS() as f64) + 300.0)
 }
 
@@ -2615,7 +2625,7 @@ pub fn _b64url_decode(text: String) -> Vec<u8> {
         &format!(
             "{}{}",
             text,
-            "=" * __pymod(-((text).chars().count() as i64), 4)
+            ("=").repeat((__pymod(-((text).chars().count() as i64), 4)).max(0) as usize)
         ),
         true,
     )
@@ -2655,7 +2665,50 @@ pub fn create_bgcut_token(
         now
     } as i64);
     let mut expires_at = issued + __data_BG_CUTOUT_TTL_SECONDS();
-    let mut payload = serde_json::to_string(&serde_json::json!({ "u": (user_id as i64), "p": purpose, "g": (guild_id as i64), "c": (channel_id as i64), "j": ({ let __v = (job_id).clone(); if __v.is_some() { __v } else { String::from_utf8(__xlate_b64encode(&__xlate_random_bytes(12 as usize), true)).unwrap().trim_end_matches('=').to_string() } }), "exp": expires_at })).unwrap();
+    let mut payload = serde_json::to_string(&serde_json::Value::Object(
+        vec![
+            (
+                ("u").to_string(),
+                serde_json::to_value(&(user_id as i64)).unwrap(),
+            ),
+            (("p").to_string(), serde_json::to_value(&(purpose)).unwrap()),
+            (
+                ("g").to_string(),
+                serde_json::to_value(&(guild_id as i64)).unwrap(),
+            ),
+            (
+                ("c").to_string(),
+                serde_json::to_value(&(channel_id as i64)).unwrap(),
+            ),
+            (
+                ("j").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (job_id).clone();
+                        if __v.is_some() {
+                            __v
+                        } else {
+                            String::from_utf8(__xlate_b64encode(
+                                &__xlate_random_bytes(12 as usize),
+                                true,
+                            ))
+                            .unwrap()
+                            .trim_end_matches('=')
+                            .to_string()
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("exp").to_string(),
+                serde_json::to_value(&(expires_at)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+    .unwrap();
     let mut signing_input = format!(
         "{}.{}",
         BG_CUTOUT_TOKEN_VERSION,
@@ -2677,7 +2730,66 @@ pub fn create_bgcut_token(
     ))
 }
 
-// UNIMPLEMENTED: function verify_bgcut_token: return type annotation has no Rust equivalent in v1 (core/general/bg_cutout.py:134:0)
+pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
+    let mut key = _bgcut_signing_key();
+    if key.is_none()
+        || !({
+            let _ = &token;
+            true
+        })
+    {
+        return None;
+    }
+    let mut parts = token
+        .split(&".")
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>();
+    if ((parts).len() as i64) != 3
+        || __xlate_index(&parts, 0 as i64).as_str() != BG_CUTOUT_TOKEN_VERSION
+    {
+        return None;
+    }
+    let mut expected = __XlateHash {
+        algo: "sha256".to_string(),
+        data: Vec::new(),
+        precomputed: Some(__xlate_hmac_digest(
+            "sha256",
+            &key,
+            &format!(
+                "{}.{}",
+                __xlate_index(&parts, 0 as i64),
+                __xlate_index(&parts, 1 as i64)
+            )
+            .encode("ascii"),
+        )),
+    }
+    .digest();
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (given, payload) escape into enclosing scope (core/general/bg_cutout.py:148:4)
+    if ((given).len() as i64) != ((expected).len() as i64) || !(given == expected) {
+        return None;
+    }
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        return None;
+    }
+    let mut exp = payload.get("exp");
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+        || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+    {
+        return None;
+    }
+    let mut current = if now.is_none() {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
+    } else {
+        now
+    };
+    if exp <= current {
+        return None;
+    }
+    Some(payload)
+}
 
 pub fn bgcut_public_url(token: String) -> String {
     format!("{}/bgcut/{}", BG_CUTOUT_PUBLIC_BASE, token)
@@ -2796,7 +2908,13 @@ impl BgCutoutMixin {
         }
         for (key, record) in posts {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/bg_cutout.py:373:12)
-            let mut channel = (self._bgcut_result_channel((record["channel_id"] as i64))).await;
+            let mut channel = (self._bgcut_result_channel(
+                ((record)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone() as i64),
+            ))
+            .await;
             if channel.is_none() {
                 continue;
             }

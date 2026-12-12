@@ -2,9 +2,9 @@
  "source": "core/game/loveletter/loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 186,
- "full": 160,
- "partial": 12,
+ "total": 218,
+ "full": 191,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/loveletter/loveletter.py:44:0",
@@ -37,22 +37,16 @@
    "reason": "method `index` has no rule"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:86:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `current` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "core/game/loveletter/loveletter.py:91:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `current_cards` has unannotated parameter `player`"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:99:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `begin_turn` cannot be determined uniquely from its return statements"
+   "src": "core/game/loveletter/loveletter.py:104:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
    "src": "core/game/loveletter/loveletter.py:109:4",
@@ -163,6 +157,18 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:86:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:99:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `begin_turn` inferred as `Option<Value>`"
   }
  ],
  "llm_filled": 0,

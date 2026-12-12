@@ -697,9 +697,78 @@ pub const ROWS: i64 = 4;
 
 pub fn __data_DIFFICULTIES() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "easy": ("かんたん", 4, ROWS, COLS), "normal": ("ふつう", 6, ROWS, COLS), "hard": ("むずかしい", 8, ROWS, COLS), "wide": ("ひろびろ", 10, 9, 9), "expert": ("エキスパート", 35, 12, 16) }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("easy").to_string(),
+                    serde_json::to_value(&(("かんたん", 4, ROWS, COLS))).unwrap(),
+                ),
+                (
+                    ("normal").to_string(),
+                    serde_json::to_value(&(("ふつう", 6, ROWS, COLS))).unwrap(),
+                ),
+                (
+                    ("hard").to_string(),
+                    serde_json::to_value(&(("むずかしい", 8, ROWS, COLS))).unwrap(),
+                ),
+                (
+                    ("wide").to_string(),
+                    serde_json::to_value(&(("ひろびろ", 10, 9, 9))).unwrap(),
+                ),
+                (
+                    ("expert").to_string(),
+                    serde_json::to_value(&(("エキスパート", 35, 12, 16))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
-// UNIMPLEMENTED: class MinesweeperBoard: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/minesweeper/minesweeper.py:28:0)
+pub struct MinesweeperBoard {
+    pub difficulty: String,
+    pub rng: __XlateRandom,
+    pub started: bool,
+    pub exploded: (),
+    pub cleared: bool,
+}
+impl MinesweeperBoard {
+    pub fn new(difficulty: String, rng: __XlateRandom) -> Self {
+        if !__data_DIFFICULTIES().get(&difficulty).is_some() {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", format!("unknown difficulty: {}", difficulty)),
+            );
+        }
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/minesweeper/minesweeper.py:33:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/minesweeper/minesweeper.py:35:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/minesweeper/minesweeper.py:36:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/minesweeper/minesweeper.py:37:8)
+        Self {
+            difficulty,
+            rng: {
+                let __v = (rng).clone();
+                if __v {
+                    __v
+                } else {
+                    __XlateRandom::new_unseeded()
+                }
+            },
+            started: false,
+            exploded: (),
+            cleared: false,
+        }
+    }
+    // UNIMPLEMENTED: function `neighbors` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:43:4)
+    // UNIMPLEMENTED: function `count_around` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:53:4)
+    // UNIMPLEMENTED: function `_place_mines` has unannotated parameter(s): safe_cell (core/game/minesweeper/minesweeper.py:57:4)
+    // UNIMPLEMENTED: function `open` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:64:4)
+    // UNIMPLEMENTED: function `toggle_flag` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:89:4)
+    pub fn mines_left(&self) -> i64 {
+        self.mine_total - ((self.flags).len() as i64)
+    }
+}
 
 fn main() {}

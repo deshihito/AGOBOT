@@ -2,9 +2,9 @@
  "source": "core/general/translation.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 3,
- "partial": 1,
+ "total": 18,
+ "full": 10,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/general/translation.py:7:0",
@@ -17,12 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/general/translation.py:59:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `translation_settings_update` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/translation.py:68:0",
@@ -55,9 +49,17 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/translation.py:59:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `translation_settings_update` inferred as `Value`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

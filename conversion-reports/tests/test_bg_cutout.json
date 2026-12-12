@@ -2,9 +2,9 @@
  "source": "tests/test_bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 546,
- "full": 430,
- "partial": 30,
+ "total": 608,
+ "full": 497,
+ "partial": 31,
  "unsupported": [
   {
    "src": "tests/test_bg_cutout.py:19:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_bg_cutout.py:26:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text, verify_bgcut_token"
+   "reason": "project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text"
   },
   {
    "src": "tests/test_bg_cutout.py:39:0",
@@ -283,10 +283,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:221:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_record` cannot be determined uniquely from its return statements"
+   "src": "tests/test_bg_cutout.py:240:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_bg_cutout.py:249:4",
@@ -397,18 +397,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:317:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:318:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bg_cutout.py:322:14",
    "node": "Call",
    "rule": null,
@@ -421,12 +409,6 @@
    "reason": "method `_bgcut_post_pending_results` has no rule"
   },
   {
-   "src": "tests/test_bg_cutout.py:324:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bg_cutout.py:332:14",
    "node": "Call",
    "rule": null,
@@ -437,18 +419,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_bgcut_post_pending_results` has no rule"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:333:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:334:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bg_cutout.py:342:8",
@@ -488,12 +458,6 @@
   },
   {
    "src": "tests/test_bg_cutout.py:353:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:354:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -595,6 +559,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bg_cutout.py:221:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_record` inferred as `Value`"
   },
   {
    "src": "tests/test_bg_cutout.py:244:0",

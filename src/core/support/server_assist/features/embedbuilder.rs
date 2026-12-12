@@ -2,6 +2,30 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -96,6 +120,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2036,11 +2174,14 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/embedbuilder.py:9:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::has_manage_permission as _can_manage;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings, has_manage_permission (core/support/server_assist/features/embedbuilder.py:11:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/embedbuilder.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/embedbuilder.py:13:0)
 
@@ -2076,20 +2217,460 @@ pub const MAX_TEMPLATES: i64 = 5;
 
 pub const MAX_FIELDS: i64 = 10;
 
-// UNIMPLEMENTED: function `_clean_spec` has unannotated parameter(s): raw (core/support/server_assist/features/embedbuilder.py:41:0)
+pub fn __data__last_spec() -> &'static HashMap<(i64, i64), Value> {
+    static DATA: std::sync::OnceLock<HashMap<(i64, i64), Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+pub fn _clean_spec(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut title = __xlate_slice_str(
+        &format!("{}", {
+            let __v = (__get(&raw, "title")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        }),
+        None,
+        Some(256 as i64),
+        None,
+    );
+    let mut description = __xlate_slice_str(
+        &format!("{}", {
+            let __v = (__get(&raw, "description")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        }),
+        None,
+        Some(4000 as i64),
+        None,
+    );
+    if !(!(title).is_empty()) && !(!(description).is_empty()) {
+        return None;
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (color) escape into enclosing scope (core/support/server_assist/features/embedbuilder.py:48:4)
+    let mut fields: Vec<Value> = Vec::new();
+    for item in if (__get(&raw, "fields").is_array()) {
+        __get(&raw, "fields")
+    } else {
+        vec![]
+    } {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            continue;
+        }
+        let mut name = __xlate_slice_str(
+            &format!("{}", item.get("name") || !("").is_empty()),
+            None,
+            Some(256 as i64),
+            None,
+        );
+        let mut value = __xlate_slice_str(
+            &format!("{}", item.get("value") || !("").is_empty()),
+            None,
+            Some(1024 as i64),
+            None,
+        );
+        if !({
+            let __v = (name).clone();
+            if !__v.is_empty() {
+                value
+            } else {
+                __v
+            }
+        })
+        .is_empty()
+        {
+            fields.push(serde_json::Value::Object(
+                vec![
+                    (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(value)).unwrap(),
+                    ),
+                    (
+                        ("inline").to_string(),
+                        serde_json::to_value(&(item.get("inline"))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        if ((fields).len() as i64) >= MAX_FIELDS {
+            break;
+        }
+    }
+    let mut image_url = __xlate_slice_str(
+        &format!("{}", {
+            let __v = (__get(&raw, "image_url")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        }),
+        None,
+        Some(1000 as i64),
+        None,
+    );
+    let mut thumbnail_url = __xlate_slice_str(
+        &format!("{}", {
+            let __v = (__get(&raw, "thumbnail_url")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        }),
+        None,
+        Some(1000 as i64),
+        None,
+    );
+    Some(serde_json::Value::Object(
+        vec![
+            (
+                ("title").to_string(),
+                serde_json::to_value(&(title)).unwrap(),
+            ),
+            (
+                ("description").to_string(),
+                serde_json::to_value(&(description)).unwrap(),
+            ),
+            (
+                ("color").to_string(),
+                serde_json::to_value(&(color)).unwrap(),
+            ),
+            (
+                ("footer").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &format!("{}", {
+                            let __v = (__get(&raw, "footer")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                ""
+                            }
+                        }),
+                        None,
+                        Some(2048 as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("image_url").to_string(),
+                serde_json::to_value(
+                    &(if _is_http_url(image_url) {
+                        image_url
+                    } else {
+                        ""
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("thumbnail_url").to_string(),
+                serde_json::to_value(
+                    &(if _is_http_url(thumbnail_url) {
+                        thumbnail_url
+                    } else {
+                        ""
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("fields").to_string(),
+                serde_json::to_value(&(fields)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+}
 
 pub fn _is_http_url(value: String) -> bool {
     (value.starts_with(&"http://") || value.starts_with(&"https://"))
         && ((value).chars().count() as i64) > 10
 }
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/embedbuilder.py:79:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut channel_id = __get(&raw, "channel_id");
+    let mut templates: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    let mut raw_templates = __get(&raw, "templates");
+    if (raw_templates.is_object()) {
+        for (name, spec) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
+            let mut cleaned = _clean_spec(spec);
+            if { let __v = (cleaned.is_some()).clone(); if __v { format!("{}", name).trim().to_string() } else { __v } } {
+                templates[__xlate_slice_str(&format!("{}", name), None, Some(30 as i64), None)] = serde_json::to_value(&(cleaned)).unwrap();
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (channel_id.is_i64() || channel_id.is_u64()) && !(channel_id.is_boolean())
+                    {
+                        channel_id
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (("templates").to_string(), (templates).clone()),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function parse_extra_lines: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/embedbuilder.py:100:0)
+pub fn parse_extra_lines(text: String) -> Value {
+    let mut extra: Value = serde_json::Value::Object(
+        vec![
+            (
+                ("image_url").to_string(),
+                serde_json::to_value(&("")).unwrap(),
+            ),
+            (
+                ("thumbnail_url").to_string(),
+                serde_json::to_value(&("")).unwrap(),
+            ),
+            (
+                ("fields").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    for line in {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .splitlines()
+    {
+        line = line.strip();
+        if !(line) {
+            continue;
+        }
+        if line.startswith("画像:") || line.startswith("画像：") {
+            extra["image_url"] = serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").strip())).unwrap();
+        } else if line.startswith("サムネ:") || line.startswith("サムネ：") {
+            extra["thumbnail_url"] = serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").strip())).unwrap();
+        } else if line.startswith(("F:", "F：")) {
+            let mut parts = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").split("|").into_iter().map(|part| part.strip()).collect::<Vec<_>>();
+            if ((parts).len() as i64) >= 2 && parts[0 as usize] && parts[1 as usize] {
+                (extra).get("fields").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields"))).clone().push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("value").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("inline").to_string(), serde_json::to_value(&(((parts).len() as i64) >= 3 && ("inline", "横並び").contains(&parts[2 as usize].lower()))).unwrap())].into_iter().collect()));
+            }
+        }
+    }
+    extra["fields"] = serde_json::to_value(
+        &(__xlate_slice_value(
+            &(extra)
+                .get("fields")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields")))
+                .clone(),
+            None,
+            Some(MAX_FIELDS as i64),
+            None,
+        )),
+    )
+    .unwrap();
+    extra
+}
 
-// UNIMPLEMENTED: function `build_embed_from_spec` has unannotated parameter(s): spec (core/support/server_assist/features/embedbuilder.py:126:0)
+pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
+    for (key_name, label) in {
+        let __t = ((("image_url", "画像URL"), ("thumbnail_url", "サムネイルURL")));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut url = format!("{}", {
+            let __v = (__get(&spec, key_name)).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                ""
+            }
+        });
+        if {
+            let __v = (url).clone();
+            if !__v.is_empty() {
+                !(_is_http_url(url))
+            } else {
+                __v
+            }
+        } {
+            __xlate_raise(
+                "ValueError",
+                format!(
+                    "{}",
+                    format!("{}は http/https のURLで指定してください。", label)
+                ),
+            );
+        }
+    }
+    let mut embed = __XlateEmbed::new(
+        Some(format!("{}", {
+            let __v = (__xlate_slice_str(
+                &format!("{}", {
+                    let __v = (__get(&spec, "title")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        ""
+                    }
+                }),
+                None,
+                Some(256 as i64),
+                None,
+            ))
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ()
+            }
+        })),
+        Some(format!("{}", {
+            let __v = (__xlate_slice_str(
+                &format!("{}", {
+                    let __v = (__get(&spec, "description")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        ""
+                    }
+                }),
+                None,
+                Some(4000 as i64),
+                None,
+            ))
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ()
+            }
+        })),
+        None,
+        Some(
+            if (__get(&spec, "color").is_i64() || __get(&spec, "color").is_u64()) {
+                __get(&spec, "color")
+            } else {
+                16777215
+            },
+        ),
+        None,
+    );
+    let mut footer = format!("{}", {
+        let __v = (__get(&spec, "footer")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string();
+    if !(footer).is_empty() {
+        embed.set_footer(
+            Some(__xlate_slice_str(&footer, None, Some(2048 as i64), None)),
+            None,
+        );
+    }
+    if __truthy(&__get(&spec, "image_url")) {
+        embed.set_image(__str_of(
+            &(spec)
+                .get("image_url")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image_url")))
+                .clone(),
+        ));
+    }
+    if __truthy(&__get(&spec, "thumbnail_url")) {
+        embed.set_thumbnail(__str_of(
+            &(spec)
+                .get("thumbnail_url")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "thumbnail_url")))
+                .clone(),
+        ));
+    }
+    for field in {
+        let __v = (__get(&spec, "fields")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        embed.add_field(
+            format!("{}", field["name"]),
+            format!("{}", field["value"]),
+            field.get("inline"),
+        );
+    }
+    if ((embed).len() as i64) > 6000 {
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!(
+                    "Embedの合計が6000文字を超えています（{}文字）。",
+                    ((embed).len() as i64)
+                )
+            ),
+        );
+    }
+    embed
+}
 
-// UNIMPLEMENTED: function `parse_color` has unannotated parameter(s): value (core/support/server_assist/features/embedbuilder.py:151:0)
+pub fn parse_color(value: &Value) -> Option<i64> {
+    let mut text = format!("{}", {
+        let __v = (value).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string();
+    if !(!(text).is_empty()) {
+        return None;
+    }
+    let mut r#match = __data_COLOR_RE().match_(&text);
+    if r#match.is_none() {
+        __xlate_raise("ValueError", format!("{}", "invalid color"));
+    }
+    Some(int(r#match.as_ref().unwrap().group(1), 16))
+}
 
 #[derive(Clone)]
 pub struct EmbedCreateModal {
@@ -2176,11 +2757,11 @@ impl EmbedCreateModal {
                 __ui_16, __ui_17, None, __ui_20, None, __ui_19, None, __ui_18, None, None,
             )
         };
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        __this.clone().add_item(__this.title_input.into_item());
+        __this.clone().add_item(__this.body_input.into_item());
+        __this.clone().add_item(__this.color_input.into_item());
+        __this.clone().add_item(__this.footer_input.into_item());
+        __this.clone().add_item(__this.extra_input.into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -2500,7 +3081,9 @@ impl EmbedTemplateDeleteButton {
 
 // UNIMPLEMENTED: class EmbedSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/embedbuilder.py:390:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/embedbuilder.py:423:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> EmbedSettingsView {
+    EmbedSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2513,7 +3096,6 @@ pub fn main() {
             90,
             "core.support.server_assist.features.embedbuilder".to_string(),
         );
-        // UNIMPLEMENTED: annotated assignment `_last_spec` has an unsupported type annotation (core/support/server_assist/features/embedbuilder.py:38:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

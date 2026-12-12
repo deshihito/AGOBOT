@@ -3,6 +3,8 @@
 //! Discord には接続せず、設定の正規化・権限判定・custom_id の振り分けなど
 //! 「壊れると静かにチケットが作れない／権限が漏れる」部分を固定する。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -716,6 +718,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1956,8 +2017,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_ticket.py:11:0)
 
+pub use crate::core::support::ticket::cog::_int_list;
+pub use crate::core::support::ticket::cog::_ticket_embed;
+pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, TicketPanelView, _int_list, _ticket_embed, get_ticket_settings (tests/test_ticket.py:13:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, get_ticket_settings (tests/test_ticket.py:13:0)
 
 #[derive(Debug)]
 pub struct _FakeStore {
@@ -2017,24 +2081,93 @@ impl IntListTests {
         __errs
     }
     pub fn test_non_list_returns_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_int_list((), 25))
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_int_list("123", 25))
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_int_list(5, 25))
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_filters_invalid_and_dedupes(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_int_list(
+                    vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(1)).unwrap(),
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(0)).unwrap(),
+                        serde_json::to_value(&(-2)).unwrap(),
+                        serde_json::to_value(&(true)).unwrap(),
+                        serde_json::to_value(&("5")).unwrap(),
+                        serde_json::to_value(&(2.5)).unwrap(),
+                        serde_json::to_value(&(7)).unwrap(),
+                    ],
+                    25,
+                ))
+                .iter()
+                .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((7) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_limit(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_int_list(
+                    (1..40)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>(),
+                    25,
+                ))
+                .iter()
+                .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
+                .collect(),
+            ),
+            __xlate_py_list_of(__XlatePyVal::List(
+                ((1..26).collect::<Vec<i64>>())
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128))
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2089,7 +2222,7 @@ impl GetTicketSettingsTests {
         __errs
     }
     pub fn test_defaults_when_empty(&mut self) {
-        let mut s = _settings(serde_json::json!({}));
+        let mut s = _settings(serde_json::Value::Object(vec![].into_iter().collect()));
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2130,14 +2263,40 @@ impl GetTicketSettingsTests {
         );
     }
     pub fn test_invalid_ids_become_none(&mut self) {
-        let mut s = _settings(serde_json::json!({ "panel_channel_id": -5, "category_id": "abc" }));
+        let mut s = _settings(serde_json::Value::Object(
+            vec![
+                (
+                    ("panel_channel_id").to_string(),
+                    serde_json::to_value(&(-5)).unwrap(),
+                ),
+                (
+                    ("category_id").to_string(),
+                    serde_json::to_value(&("abc")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        s = _settings(serde_json::json!({ "panel_channel_id": true, "category_id": 42 }));
+        s = _settings(serde_json::Value::Object(
+            vec![
+                (
+                    ("panel_channel_id").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("category_id").to_string(),
+                    serde_json::to_value(&(42)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -2206,23 +2365,103 @@ impl TicketEmbedTests {
         __errs
     }
     pub fn test_thread_mode_hides_category(&mut self) {
-        let mut s = _settings(serde_json::json!({ "mode": "thread", "category_id": 555 }));
-        let mut desc = _ticket_embed(s).description;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut s = _settings(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("thread")).unwrap(),
+                ),
+                (
+                    ("category_id").to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        let mut desc = _ticket_embed(s, None).description;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("プライベートスレッド").to_string()),
+            match &(desc) {
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("チャンネルカテゴリ: 不要").to_string()),
+            match &(desc) {
+                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_channel_mode_shows_category_and_delete_label(&mut self) {
-        let mut s = _settings(
-            serde_json::json!({ "mode": "channel", "category_id": 555, "delete_after": 86400, "enabled": true }),
+        let mut s = _settings(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("category_id").to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                ),
+                (
+                    ("delete_after").to_string(),
+                    serde_json::to_value(&(86400)).unwrap(),
+                ),
+                (
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        let mut desc = _ticket_embed(s, None).description;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("専用チャンネル").to_string()),
+            match &(desc) {
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
-        let mut desc = _ticket_embed(s).description;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("<#555>").to_string()),
+            match &(desc) {
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("自動削除: **1日**").to_string()),
+            match &(desc) {
+                Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("状態: **オン**").to_string()),
+            match &(desc) {
+                Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_notice_is_prepended(&mut self) {
-        let mut s = _settings(serde_json::json!({}));
+        let mut s = _settings(serde_json::Value::Object(vec![].into_iter().collect()));
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -2311,7 +2550,7 @@ impl RoomOwnerTests {
     pub async fn test_owner_parsed_from_topic(&mut self) {
         let mut room = __XlateNamespace::new(vec![(
             "topic".to_string(),
-            serde_json::json!("support-ticket-owner:424242"),
+            serde_json::to_value(&("support-ticket-owner:424242")).unwrap(),
         )]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2470,15 +2709,39 @@ impl CanOperateTests {
     ) {
         todo!("UNIMPLEMENTED: method `_interaction` has unannotated parameter `role_ids`")
     }
-    // UNIMPLEMENTED: return type of `_settings` cannot be determined uniquely from its return statements (tests/test_ticket.py:137:4)
+    pub fn _settings(&mut self, overrides: HashMap<String, Value>) -> Value {
+        let mut base = serde_json::Value::Object(
+            vec![
+                (
+                    ("operator_role_ids").to_string(),
+                    serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap(),
+                ),
+                (
+                    ("operator_user_ids").to_string(),
+                    serde_json::to_value(&(vec![serde_json::to_value(&(99)).unwrap()])).unwrap(),
+                ),
+                (
+                    ("user_manage").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        base.update(overrides);
+        base
+    }
     pub fn _room(&mut self, topic: String) -> __XlateNamespace {
-        __XlateNamespace::new(vec![("topic".to_string(), serde_json::json!(topic))])
+        __XlateNamespace::new(vec![(
+            "topic".to_string(),
+            serde_json::to_value(&(topic)).unwrap(),
+        )])
     }
     pub async fn test_admin_always_allowed(&mut self) {
         let mut ok = (self._cog()._can_operate(
             self._interaction(1, (), true, false),
             self._room("support-ticket-owner:7".to_string()),
-            self._settings(serde_json::json!({})),
+            self._settings(serde_json::Value::Object(vec![].into_iter().collect())),
         ))
         .await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2492,7 +2755,7 @@ impl CanOperateTests {
         let mut ok = (self._cog()._can_operate(
             self._interaction(5, (), false, false),
             self._room("support-ticket-owner:7".to_string()),
-            self._settings(serde_json::json!({})),
+            self._settings(serde_json::Value::Object(vec![].into_iter().collect())),
         ))
         .await;
         todo!(
@@ -2547,7 +2810,7 @@ impl ViewShapeTests {
         __errs
     }
     pub fn test_panel_view_has_create_button(&mut self) {
-        let mut view = TicketPanelView();
+        let mut view = TicketPanelView::new(None);
         let mut ids = view
             .children
             .into_iter()

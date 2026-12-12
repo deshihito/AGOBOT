@@ -2,6 +2,25 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2131,11 +2150,13 @@ impl std::fmt::Display for __XlateModal {
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/server_assist/features/webhookbuilder.py:11:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/webhookbuilder.py:12:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/webhookbuilder.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/webhookbuilder.py:14:0)
 
@@ -2157,7 +2178,44 @@ pub fn __data__last_post() -> &'static HashMap<(i64, i64), f64> {
     DATA.get_or_init(|| HashMap::new())
 }
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/webhookbuilder.py:35:0)
+pub fn __data__webhook_cache() -> &'static HashMap<i64, Value> {
+    static DATA: std::sync::OnceLock<HashMap<i64, Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut channel_id = __get(&raw, "channel_id");
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (channel_id.is_i64() || channel_id.is_u64()) && !(channel_id.is_boolean())
+                    {
+                        channel_id
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn sanitize_username(name: Option<String>) -> Option<String> {
     let mut text = {
@@ -2206,9 +2264,48 @@ pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
     None
 }
 
-// UNIMPLEMENTED: function `get_or_create_webhook` has unannotated parameter(s): channel (core/support/server_assist/features/webhookbuilder.py:67:0)
+pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) -> Value {
+    let mut cached = __data__webhook_cache().get(&channel.id).cloned();
+    if cached.is_some() {
+        return cached.unwrap();
+    }
+    for webhook in (channel.webhooks()).await {
+        let mut owner = getattr(webhook, "user", ());
+        if {
+            let __v = (getattr(webhook, "name", ()) == WEBHOOK_NAME).clone();
+            if __v {
+                {
+                    let __v = (bot_user_id.is_none()
+                        || (owner.is_some() && owner.id == bot_user_id))
+                        .clone();
+                    if __v {
+                        getattr(webhook, "token", ())
+                    } else {
+                        __v
+                    }
+                }
+            } else {
+                __v
+            }
+        } {
+            __data__webhook_cache().insert(channel.id, webhook);
+            return webhook;
+        }
+    }
+    let mut webhook = (channel.create_webhook()).await;
+    __data__webhook_cache().insert(channel.id, webhook);
+    webhook
+}
 
-// UNIMPLEMENTED: function `post_via_webhook` has unannotated parameter(s): channel (core/support/server_assist/features/webhookbuilder.py:86:0)
+pub async fn post_via_webhook(
+    channel: &Value,
+    bot_user_id: Option<i64>,
+    content: String,
+    username: Option<String>,
+    avatar_url: Option<String>,
+) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/webhookbuilder.py:88:4)
+}
 
 #[derive(Clone)]
 pub struct WebhookPostButton {
@@ -2297,12 +2394,13 @@ impl WebhookPostButton {
 
 // UNIMPLEMENTED: class WebhookSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/webhookbuilder.py:185:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/webhookbuilder.py:216:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> WebhookSettingsView {
+    WebhookSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/webhookbuilder.py:24:0)
         let mut FEATURE = Feature::new(
             KEY.to_string(),
             "Webhookビルダー".to_string(),

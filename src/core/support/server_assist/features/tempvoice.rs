@@ -2,6 +2,25 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -96,6 +115,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
@@ -1903,11 +2036,14 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/tempvoice.py:8:0)
 
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::register_persistent_views;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings (core/support/server_assist/features/tempvoice.py:10:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/tempvoice.py:11:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/tempvoice.py:12:0)
 
@@ -1930,8 +2066,8 @@ pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1975,35 +2111,454 @@ pub fn _entry_store() -> KVStore {
     __global__entries().lock().unwrap().clone().unwrap()
 }
 
-// UNIMPLEMENTED: function _entries_cache: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/tempvoice.py:67:0)
+pub async fn _entries_cache() -> Value {
+    if __global__cache().lock().unwrap().clone().is_none() {
+        *__global__cache().lock().unwrap() = Some(dict((_entry_store().load_all()).await));
+    }
+    __global__cache().lock().unwrap().clone().unwrap()
+}
 
-// UNIMPLEMENTED: function `_put_entry` has unannotated parameter(s): entry (core/support/server_assist/features/tempvoice.py:74:0)
+pub async fn _put_entry(channel_id: i64, entry: &Value) {
+    let mut cache = (_entries_cache()).await;
+    let mut key = format!("{}", channel_id);
+    cache[key] =
+        serde_json::to_value(&(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)))
+            .unwrap();
+    (_entry_store().set(
+        key,
+        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function _pop_entry: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/tempvoice.py:81:0)
+pub async fn _pop_entry(channel_id: i64) -> Option<Value> {
+    let mut cache = (_entries_cache()).await;
+    let mut key = format!("{}", channel_id);
+    let mut entry = cache.pop(key, ());
+    if entry.is_some() {
+        (_entry_store().delete(key)).await;
+    }
+    Some(entry)
+}
 
-// UNIMPLEMENTED: function _find_owned: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/tempvoice.py:90:0)
+pub async fn _find_owned(guild_id: i64, owner_id: i64) -> Option<Value> {
+    for entry in (_entries_cache()).await.as_object().unwrap().values() {
+        if __get(&entry, "guild_id") == guild_id && __get(&entry, "owner_id") == owner_id {
+            return Some(entry);
+        }
+    }
+    None
+}
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/tempvoice.py:97:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut template = __get(&raw, "name_template");
+    if !(template.is_string()) || !(template.strip()) {
+        template = DEFAULT_TEMPLATE;
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (limit) escape into enclosing scope (core/support/server_assist/features/tempvoice.py:102:4)
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("join_channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "join_channel_id").is_i64()
+                        || __get(&raw, "join_channel_id").is_u64())
+                    {
+                        __get(&raw, "join_channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("name_template").to_string(),
+                (__xlate_slice_value(&template, None, Some(100 as i64), None)).clone(),
+            ),
+            (
+                ("user_limit").to_string(),
+                serde_json::to_value(&(std::cmp::max(0, std::cmp::min(99, limit)))).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_build_name` has unannotated parameter(s): member (core/support/server_assist/features/tempvoice.py:114:0)
+pub fn _build_name(template: String, member: &Value) -> String {
+    let mut name = {
+        let __v = (template).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            DEFAULT_TEMPLATE
+        }
+    };
+    name = name.replace("{user}", {
+        let __v = (member
+            .get("display_name")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            member
+                .get("name")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("メンバー")).unwrap())
+        }
+    });
+    name = name.replace("{name}", {
+        let __v = (member
+            .get("display_name")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            "メンバー"
+        }
+    });
+    name = name.replace(
+        "{id}",
+        format!(
+            "{}",
+            member
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap())
+        ),
+    );
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+}
 
-// UNIMPLEMENTED: function `build_panel_embed` has unannotated parameter(s): channel (core/support/server_assist/features/tempvoice.py:122:0)
+pub fn build_panel_embed(channel: &Value, owner_id: i64) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("一時VC".to_string()),
+        Some(format!(
+            "作成者: <@{}>\n退出して誰もいなくなると、自動で削除されます。",
+            owner_id
+        )),
+        None,
+        Some(16777215),
+        None,
+    );
+    let mut channel_name = channel
+        .get("name")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&("")).unwrap());
+    if !(channel_name).is_empty() {
+        embed.set_footer(
+            Some(__xlate_slice_str(
+                &format!("#{}", channel_name),
+                None,
+                Some(2048 as i64),
+                None,
+            )),
+            None,
+        );
+    }
+    embed
+}
 
-// UNIMPLEMENTED: class TempVoiceControlView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/tempvoice.py:137:0)
+#[derive(Clone)]
+pub struct TempVoiceControlView {
+    pub __base: __XlateView,
+    pub rename: __XlateButton,
+    pub limit: __XlateButton,
+    pub lock: __XlateButton,
+    pub unlock: __XlateButton,
+    pub delete: __XlateButton,
+    pub cog: Value,
+}
+impl TempVoiceControlView {
+    pub fn new(cog: Value) -> Self {
+        let __item_rename: __XlateButton = {
+            let __ui_0 = Some("名前変更".to_string());
+            let __ui_1 = 1i64;
+            let __ui_2 = Some("assist:tempvoice:rename".to_string());
+            let __ui_3 = Some(0);
+            __XlateButton::new(
+                __ui_1, __ui_0, false, __ui_2, None, None, __ui_3, None, None,
+            )
+        };
+        let __item_limit: __XlateButton = {
+            let __ui_4 = Some("人数制限".to_string());
+            let __ui_5 = 2i64;
+            let __ui_6 = Some("assist:tempvoice:limit".to_string());
+            let __ui_7 = Some(0);
+            __XlateButton::new(
+                __ui_5, __ui_4, false, __ui_6, None, None, __ui_7, None, None,
+            )
+        };
+        let __item_lock: __XlateButton = {
+            let __ui_8 = Some("ロック".to_string());
+            let __ui_9 = 4i64;
+            let __ui_10 = Some("assist:tempvoice:lock".to_string());
+            let __ui_11 = Some(0);
+            __XlateButton::new(
+                __ui_9, __ui_8, false, __ui_10, None, None, __ui_11, None, None,
+            )
+        };
+        let __item_unlock: __XlateButton = {
+            let __ui_12 = Some("解除".to_string());
+            let __ui_13 = 3i64;
+            let __ui_14 = Some("assist:tempvoice:unlock".to_string());
+            let __ui_15 = Some(0);
+            __XlateButton::new(
+                __ui_13, __ui_12, false, __ui_14, None, None, __ui_15, None, None,
+            )
+        };
+        let __item_delete: __XlateButton = {
+            let __ui_16 = Some("削除".to_string());
+            let __ui_17 = 4i64;
+            let __ui_18 = Some("assist:tempvoice:delete".to_string());
+            let __ui_19 = Some(0);
+            __XlateButton::new(
+                __ui_17, __ui_16, false, __ui_18, None, None, __ui_19, None, None,
+            )
+        };
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            rename: __item_rename.clone(),
+            limit: __item_limit.clone(),
+            lock: __item_lock.clone(),
+            unlock: __item_unlock.clone(),
+            delete: __item_delete.clone(),
+            cog: serde_json::Value::Null,
+        };
+        __this.cog = cog;
+        __this.__base = {
+            let __ui_20 = None;
+            __XlateView::new(__ui_20)
+        };
+        __this.__base.init_children(vec![
+            __item_rename.clone().into_item(),
+            __item_limit.clone().into_item(),
+            __item_lock.clone().into_item(),
+            __item_unlock.clone().into_item(),
+            __item_delete.clone().into_item(),
+        ]);
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `rename` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:144:4)
+    // UNIMPLEMENTED: function `limit` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:149:4)
+    // UNIMPLEMENTED: function `lock` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:154:4)
+    // UNIMPLEMENTED: function `unlock` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:159:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:164:4)
+}
 
-// UNIMPLEMENTED: function `register_views` has unannotated parameter(s): cog (core/support/server_assist/features/tempvoice.py:168:0)
+pub fn register_views(cog: &Value) {
+    register_persistent_views(
+        cog,
+        "一時VCの操作パネルを永続登録できませんでした".to_string(),
+        vec![serde_json::to_value(&(TempVoiceControlView)).unwrap()],
+    );
+}
 
-// UNIMPLEMENTED: function `_allowed` has unannotated parameter(s): interaction, entry (core/support/server_assist/features/tempvoice.py:172:0)
+// UNIMPLEMENTED: function `_allowed` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:172:0)
 
-// UNIMPLEMENTED: function `_update_panel` has unannotated parameter(s): guild, channel, entry, cog (core/support/server_assist/features/tempvoice.py:183:0)
+pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &Value) {
+    let mut panel_id = __get(&entry, "panel_id");
+    if !(__truthy(&panel_id)) {
+        return;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:187:4)
+}
 
-// UNIMPLEMENTED: function `_delete_temp` has unannotated parameter(s): guild, channel (core/support/server_assist/features/tempvoice.py:197:0)
+pub async fn _delete_temp(guild: &Value, channel: &Value) {
+    let mut entry = __get(&(_entries_cache()).await, format!("{}", channel.id));
+    if entry.is_none() {
+        return;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:201:4)
+    (_pop_entry(channel.id)).await;
+}
 
-// UNIMPLEMENTED: function `_create_temp` has unannotated parameter(s): cog, guild, member, join_channel, current (core/support/server_assist/features/tempvoice.py:211:0)
+pub async fn _create_temp(
+    cog: &Value,
+    guild: &Value,
+    member: &Value,
+    join_channel: &Value,
+    current: &Value,
+) {
+    let mut existing = (_find_owned(guild.id, member.id)).await;
+    if existing.is_some() {
+        let mut channel = guild.get_channel(existing.get("channel_id"));
+        if channel.is_some() {
+            // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:216:12)
+            return;
+        }
+    }
+    let mut kwargs: Value = serde_json::Value::Object(
+        vec![(
+            ("reason").to_string(),
+            serde_json::to_value(&("TempVoice")).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    let mut category = join_channel
+        .get("category")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if category.is_some() {
+        kwargs["category"] = serde_json::to_value(&(category)).unwrap();
+    }
+    if __truthy(&__get(&current, "user_limit")) {
+        kwargs["user_limit"] = serde_json::to_value(
+            &((current)
+                .get("user_limit")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_limit")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:227:4)
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:232:4)
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:236:4)
+    (_put_entry(
+        channel.id,
+        &serde_json::Value::Object(
+            vec![
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(channel.id)).unwrap(),
+                ),
+                (
+                    ("guild_id").to_string(),
+                    serde_json::to_value(&(guild.id)).unwrap(),
+                ),
+                (
+                    ("owner_id").to_string(),
+                    serde_json::to_value(&(member.id)).unwrap(),
+                ),
+                (
+                    ("panel_id").to_string(),
+                    serde_json::to_value(&(getattr(panel, "id", ()))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+    ))
+    .await;
+}
 
-// UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): cog, member, before, after (core/support/server_assist/features/tempvoice.py:252:0)
+pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, after: &Value) {
+    if member
+        .get("bot")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(false)).unwrap())
+    {
+        return;
+    }
+    let mut guild = member
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if guild.is_none() {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) || (current)
+        .get("join_channel_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "join_channel_id")))
+        .clone()
+        .is_none()
+    {
+        return;
+    }
+    let mut cache = (_entries_cache()).await;
+    let mut before_channel = before
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if before_channel.is_some() && cache.get(&format!("{}", before_channel.id)).is_some() {
+        if !({
+            let _ = &before_channel;
+            ()
+        }) {
+            (_delete_temp(guild, before_channel)).await;
+        }
+    }
+    let mut join_channel = guild.get_channel(
+        (current)
+            .get("join_channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "join_channel_id")))
+            .clone(),
+    );
+    if join_channel.is_none() {
+        return;
+    }
+    let mut after_channel = after
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if after_channel.is_some() && after_channel.id == join_channel.id {
+        if before_channel.is_none() || before_channel.id != join_channel.id {
+            (_create_temp(cog, guild, member, join_channel, &current)).await;
+        }
+    }
+}
 
-// UNIMPLEMENTED: function `handle_action` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/tempvoice.py:275:0)
+// UNIMPLEMENTED: function `handle_action` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:275:0)
 
 // UNIMPLEMENTED: class TempVoiceRenameModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/tempvoice.py:330:0)
 
@@ -2019,10 +2574,12 @@ impl TempVoiceTemplateButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("名前テンプレート".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some(2);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_21 = Some("名前テンプレート".to_string());
+            let __ui_22 = 1i64;
+            let __ui_23 = Some(2);
+            __XlateButton::new(
+                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
+            )
         };
         __this
     }
@@ -2102,10 +2659,12 @@ impl TempVoiceLimitButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_3 = Some("既定の人数上限".to_string());
-            let __ui_4 = 1i64;
-            let __ui_5 = Some(2);
-            __XlateButton::new(__ui_4, __ui_3, false, None, None, None, __ui_5, None, None)
+            let __ui_24 = Some("既定の人数上限".to_string());
+            let __ui_25 = 1i64;
+            let __ui_26 = Some(2);
+            __XlateButton::new(
+                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
+            )
         };
         __this
     }
@@ -2181,7 +2740,9 @@ impl TempVoiceLimitButton {
 
 // UNIMPLEMENTED: class TempVoiceSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/tempvoice.py:476:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/tempvoice.py:506:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> TempVoiceSettingsView {
+    TempVoiceSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

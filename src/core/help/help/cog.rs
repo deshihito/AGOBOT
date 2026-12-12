@@ -737,7 +737,7 @@ pub const HIDDEN_FEATURE_LINE: &str =
 
 // UNIMPLEMENTED: function `category_pages` has unannotated parameter(s): catalog (core/help/help/cog.py:135:0)
 
-// UNIMPLEMENTED: function `command_embed` has unannotated parameter(s): entry, catalog (core/help/help/cog.py:163:0)
+// UNIMPLEMENTED: function `command_embed` has unannotated parameter(s): entry (core/help/help/cog.py:163:0)
 
 pub fn guide_embed(title: String, guide: String) -> __XlateEmbed {
     __XlateEmbed::new(

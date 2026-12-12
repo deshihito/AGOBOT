@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 306,
- "full": 242,
+ "full": 243,
  "partial": 13,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-  },
-  {
-   "src": "core/game/rta/worker.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.clock` has unresolved symbol(s): _query_ntp_offset"
   },
   {
    "src": "core/game/rta/worker.py:20:0",

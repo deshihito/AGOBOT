@@ -8,8 +8,6 @@
 //! - PartyRanking の月次ビュー失敗が WARNING に残り、リモート無効化が自動で解けること
 //! - 即抜けRTA の同時参加で joins が落ちないこと
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -1152,6 +1150,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2504,7 +2561,7 @@ impl KVStoreLoopBlockingTest {
         __td_0.exit();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
-            __XlatePyVal::Bool(threads.iter().all(|t| *t != threading.main_thread())),
+            __XlatePyVal::Bool((threads.iter().all(|t| *t != threading.main_thread()))),
             self.__base.long_message,
             Some(format!(
                 "{}",
@@ -2618,18 +2675,35 @@ impl KVStoreFailureLoggingTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                caught
+                (caught
                     .output
                     .into_iter()
-                    .any(|line| *line.contains(&"読み込み")),
+                    .any(|line| *line.contains(&"読み込み"))),
             ),
             self.__base.long_message,
             None,
         );
         client.error = ();
-        client.rows = vec![
-            serde_json::json!({ "namespace": "guild_settings", "key": "1", "value": HashMap::from([("a".to_string(), 1)]) }),
-        ];
+        client.rows = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("namespace").to_string(),
+                    serde_json::to_value(&("guild_settings")).unwrap(),
+                ),
+                (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
+                (
+                    ("value").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope (tests/test_db_health_regressions.py:71:12)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2639,10 +2713,10 @@ impl KVStoreFailureLoggingTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                caught2
+                (caught2
                     .output
                     .into_iter()
-                    .any(|line| *line.contains(&"復旧")),
+                    .any(|line| *line.contains(&"復旧"))),
             ),
             self.__base.long_message,
             None,
@@ -2670,10 +2744,10 @@ impl KVStoreFailureLoggingTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                caught
+                (caught
                     .output
                     .iter()
-                    .any(|line| *line.contains("TimeoutError")),
+                    .any(|line| *line.contains("TimeoutError"))),
             ),
             self.__base.long_message,
             Some(format!(
@@ -2755,17 +2829,54 @@ impl GuildSettingsRecoveryTest {
         let mut kv = KVStore("guild_settings");
         let mut store = GuildSettings::new(kv);
         (store.ensure_loaded()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(store.get(42, "welcome".to_string()))),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
         client.error = ();
-        client.rows = vec![
-            serde_json::json!({ "namespace": "guild_settings", "key": "42", "value": serde_json::json!({ "welcome": HashMap::from([("welcome_enabled".to_string(), true)]) }) }),
-        ];
+        client.rows = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("namespace").to_string(),
+                    serde_json::to_value(&("guild_settings")).unwrap(),
+                ),
+                (("key").to_string(), serde_json::to_value(&("42")).unwrap()),
+                (
+                    ("value").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("welcome").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("welcome_enabled").to_string(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         store.reload_interval = 0.0;
         (store.ensure_loaded()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(store.get(42, "welcome".to_string()))),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("welcome_enabled").to_string()),
+                __XlatePyVal::Bool((true)),
+            )]),
+            self.__base.long_message,
+            None,
         );
         __td_6.exit();
     }
@@ -2840,20 +2951,65 @@ impl WelcomeDispatchRefreshTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let mut client = FakeKVSupabase::new(
-            vec![
-                serde_json::json!({ "namespace": "guild_settings", "key": "4242", "value": serde_json::json!({ "assist_welcome": serde_json::json!({ "welcome_enabled": true, "welcome_channel_id": 777, "welcome_message": "hi {user}" }) }) }),
-            ],
+            vec![(serde_json::Value::Object(
+                vec![
+                    (
+                        ("namespace").to_string(),
+                        serde_json::to_value(&("guild_settings")).unwrap(),
+                    ),
+                    (
+                        ("key").to_string(),
+                        serde_json::to_value(&("4242")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("assist_welcome").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("welcome_enabled").to_string(),
+                                            serde_json::to_value(&(true)).unwrap(),
+                                        ),
+                                        (
+                                            ("welcome_channel_id").to_string(),
+                                            serde_json::to_value(&(777)).unwrap(),
+                                        ),
+                                        (
+                                            ("welcome_message").to_string(),
+                                            serde_json::to_value(&("hi {user}")).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone()],
             (),
         );
         let mut kv = KVStore("guild_settings");
         let mut store = GuildSettings::new(kv);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(store.get(4242, "assist_welcome".to_string()))),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
         crate::core::support::guild_settings::set_store(store);
         let mut sent = vec![];
         // UNIMPLEMENTED: function `fake_send` has unannotated parameter(s): guild, member, kind, settings_value (tests/test_db_health_regressions.py:127:12)
-        let mut original_send = welcome_mod._send;
+        let mut original_send = crate::core::support::server_assist::features::welcome::_send;
         welcome_mod._send = fake_send;
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:133:12)
         __td_7.exit();
@@ -2938,7 +3094,7 @@ impl ApiAllowlistTest {
         }
         {
             let __v = {
-                let _ = tables;
+                let _ = (tables);
                 __XlatePyVal::Null
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -2950,9 +3106,9 @@ impl ApiAllowlistTest {
             }
         };
         __xlate_assert_in(
-            __XlatePyVal::Str("party_game_monthly_ranking".to_string()),
+            __XlatePyVal::Str(("party_game_monthly_ranking").to_string()),
             {
-                let _ = tables;
+                let _ = (tables);
                 __XlatePyVal::Null
             },
             self.__base.long_message,
@@ -3077,10 +3233,10 @@ impl PartyRankingHealthTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                caught
+                (caught
                     .output
                     .into_iter()
-                    .any(|line| *line.contains(&"月次ビュー")),
+                    .any(|line| *line.contains(&"月次ビュー"))),
             ),
             self.__base.long_message,
             None,

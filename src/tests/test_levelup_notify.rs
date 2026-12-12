@@ -737,6 +737,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2006,7 +2065,7 @@ impl FakeStore {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -2032,9 +2091,15 @@ impl FakeStore {
 
 pub fn fake_user() -> __XlateNamespace {
     __XlateNamespace::new(vec![
-        ("id".to_string(), serde_json::json!(42)),
-        ("mention".to_string(), serde_json::json!("<@42>")),
-        ("display_name".to_string(), serde_json::json!("テスト")),
+        ("id".to_string(), serde_json::to_value(&(42)).unwrap()),
+        (
+            "mention".to_string(),
+            serde_json::to_value(&("<@42>")).unwrap(),
+        ),
+        (
+            "display_name".to_string(),
+            serde_json::to_value(&("テスト")).unwrap(),
+        ),
     ])
 }
 
@@ -2091,7 +2156,20 @@ impl GetLevelupSettingsTests {
     }
     pub fn test_stored_values_are_used(&mut self) {
         let mut cfg = get_levelup_settings(
-            store_with(serde_json::json!({ "enabled": false, "channel_id": 555 })),
+            store_with(serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
             GUILD_ID,
         );
         todo!(
@@ -2300,31 +2378,44 @@ impl NotifyLevelupRoutingTests {
         let mut fallback = fake_channel(200, true, true, false);
         let mut guild = fake_guild(());
         (self._notify(FakeStore::new(serde_json::Value::Null), guild, fallback)).await;
-        fallback.send.assert_awaited_once();
-        let mut content = fallback.send.await_args.kwargs["content"];
+        fallback.get_attr("send").assert_awaited_once();
+        let mut content = fallback.get_attr("send").await_args.kwargs["content"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_off_sends_nothing(&mut self) {
         let mut custom = fake_channel(555, true, true, false);
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(serde_json::json!({ 555: custom }));
-        let mut store = store_with(serde_json::json!({ "enabled": false, "channel_id": 555 }));
+        let mut guild = fake_guild(HashMap::from([(555, custom)]));
+        let mut store = store_with(serde_json::Value::Object(
+            vec![
+                (
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         (self._notify(store, guild, fallback)).await;
-        custom.send.assert_not_awaited();
-        fallback.send.assert_not_awaited();
+        custom.get_attr("send").assert_not_awaited();
+        fallback.get_attr("send").assert_not_awaited();
     }
     pub async fn test_custom_channel_receives_only(&mut self) {
         let mut custom = fake_channel(555, true, true, false);
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(serde_json::json!({ 555: custom }));
+        let mut guild = fake_guild(HashMap::from([(555, custom)]));
         (self._notify(
             store_with(HashMap::from([("channel_id".to_string(), 555)])),
             guild,
             fallback,
         ))
         .await;
-        custom.send.assert_awaited_once();
-        fallback.send.assert_not_awaited();
+        custom.get_attr("send").assert_awaited_once();
+        fallback.get_attr("send").assert_not_awaited();
     }
     pub async fn test_deleted_custom_channel_falls_back_with_warning(&mut self) {
         let mut fallback = fake_channel(200, true, true, false);
@@ -2348,21 +2439,23 @@ impl NotifyLevelupRoutingTests {
             false,
             self.__base.long_message,
         );
-        fallback.send.assert_awaited_once();
+        fallback.get_attr("send").assert_awaited_once();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .iter()
-                    .any(|line| *line.contains("指定チャンネル")),
+                    .any(|line| *line.contains("指定チャンネル"))),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .iter()
-                    .any(|line| *line.contains("EXPが入った場所へ通知します")),
+                    .any(|line| *line.contains("EXPが入った場所へ通知します"))),
             ),
             self.__base.long_message,
             None,
@@ -2371,7 +2464,7 @@ impl NotifyLevelupRoutingTests {
     pub async fn test_unpostable_custom_channel_falls_back_with_warning(&mut self) {
         let mut custom = fake_channel(555, true, false, false);
         let mut fallback = fake_channel(200, true, true, false);
-        let mut guild = fake_guild(serde_json::json!({ 555: custom }));
+        let mut guild = fake_guild(HashMap::from([(555, custom)]));
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_2 = __xlate_catch_future(async {
             (self._notify(
@@ -2391,13 +2484,14 @@ impl NotifyLevelupRoutingTests {
             false,
             self.__base.long_message,
         );
-        custom.send.assert_not_awaited();
-        fallback.send.assert_awaited_once();
+        custom.get_attr("send").assert_not_awaited();
+        fallback.get_attr("send").assert_awaited_once();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .iter()
-                    .any(|line| *line.contains("指定チャンネル")),
+                    .any(|line| *line.contains("指定チャンネル"))),
             ),
             self.__base.long_message,
             None,
@@ -2406,7 +2500,7 @@ impl NotifyLevelupRoutingTests {
     pub async fn test_no_postable_channel_sends_nothing_and_warns(&mut self) {
         let mut custom = fake_channel(555, true, false, false);
         let mut fallback = fake_channel(200, true, false, false);
-        let mut guild = fake_guild(serde_json::json!({ 555: custom }));
+        let mut guild = fake_guild(HashMap::from([(555, custom)]));
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_4 = __xlate_catch_future(async {
             (self._notify(
@@ -2426,13 +2520,14 @@ impl NotifyLevelupRoutingTests {
             false,
             self.__base.long_message,
         );
-        custom.send.assert_not_awaited();
-        fallback.send.assert_not_awaited();
+        custom.get_attr("send").assert_not_awaited();
+        fallback.get_attr("send").assert_not_awaited();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                logs.output
+                (logs
+                    .output
                     .iter()
-                    .any(|line| *line.contains("通知をスキップします")),
+                    .any(|line| *line.contains("通知をスキップします"))),
             ),
             self.__base.long_message,
             None,
@@ -2455,12 +2550,12 @@ impl NotifyLevelupRoutingTests {
             true,
             self.__base.long_message,
         );
-        fallback.send.assert_not_awaited();
+        fallback.get_attr("send").assert_not_awaited();
     }
 }
 
 pub fn fake_panel_interaction() -> __XlateNamespace {
-    __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(GUILD_ID)), ("guild".to_string(), serde_json::json!(())), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(7)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(false)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))])
+    __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(GUILD_ID)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())])
 }
 
 pub struct LevelUpPanelTests {
@@ -2609,8 +2704,14 @@ impl LevelUpPanelTests {
         let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());
         let mut denied = fake_panel_interaction();
         denied.get_attr("user").guild_permissions = __XlateNamespace::new(vec![
-            ("administrator".to_string(), serde_json::json!(false)),
-            ("manage_guild".to_string(), serde_json::json!(false)),
+            (
+                "administrator".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                "manage_guild".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
         ]);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2624,8 +2725,14 @@ impl LevelUpPanelTests {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut admin = fake_panel_interaction();
         admin.get_attr("user").guild_permissions = __XlateNamespace::new(vec![
-            ("administrator".to_string(), serde_json::json!(true)),
-            ("manage_guild".to_string(), serde_json::json!(false)),
+            (
+                "administrator".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                "manage_guild".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
         ]);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -2634,8 +2741,16 @@ impl LevelUpPanelTests {
         let mut panel = self._panel(store, ());
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:239:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.sections[(GUILD_ID, LEVELUP_SECTION)])
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((555) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2648,7 +2763,7 @@ impl LevelUpPanelTests {
         let mut select = LevelUpChannelSelect(panel);
         select._values = vec![__XlateNamespace::new(vec![(
             "id".to_string(),
-            serde_json::json!(777),
+            serde_json::to_value(&(777)).unwrap(),
         )])];
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:253:8)

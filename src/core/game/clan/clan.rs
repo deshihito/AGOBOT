@@ -17,8 +17,31 @@
 //! メモリ主体＋バッチフラッシュ＋原子差し替え。コインの支払いは
 //! cogs/clan.py が wallet の CAS 経路で行う。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -882,11 +905,324 @@ pub fn normalize_name(name: String) -> String {
     normalized.split().join(" ")
 }
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/clan/clan.py:128:0)
+pub fn _empty_state() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("clans").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("user_clan").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (("next_id").to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                ("cooldowns").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("bonus_claims").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_stats` has unannotated parameter(s): raw (core/game/clan/clan.py:133:0)
+pub fn _clean_stats(raw: &Value) -> HashMap<String, i64> {
+    let mut stats = {
+        let __t = (ACTIVITIES);
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+    }
+    .map(|activity| (activity.to_string(), 0))
+    .collect::<std::collections::HashMap<_, _>>();
+    if (raw.is_object()) {
+        for activity in {
+            let __t = (ACTIVITIES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            let mut value = __get(&raw, activity);
+            if (value.is_i64() || value.is_u64()) && value > 0 {
+                stats.insert(activity, value);
+            }
+        }
+    }
+    stats
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/clan/clan.py:143:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state = _empty_state();
+    if !(raw.is_object()) {
+        return state;
+    }
+    let mut clans = __get(&raw, "clans");
+    if (clans.is_object()) {
+        for (clan_id, entry) in clans.as_object().unwrap().iter() {
+            if !(entry.is_object()) {
+                continue;
+            }
+            let mut members_raw = __get(&entry, "members");
+            let mut members: Value = serde_json::Value::Object(vec![].into_iter().collect());
+            if (members_raw.is_object()) {
+                for (uid, member) in members_raw.as_object().unwrap().iter() {
+                    if !(member.is_object()) {
+                        continue;
+                    }
+                    let mut points = __get(&member, "points");
+                    members[format!("{}", uid)] = serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("joined_at").to_string(),
+                                    serde_json::to_value(
+                                        &(format!("{}", {
+                                            let __v = (__get(&member, "joined_at")).clone();
+                                            if __truthy(&__v) {
+                                                __v
+                                            } else {
+                                                ""
+                                            }
+                                        })),
+                                    )
+                                    .unwrap(),
+                                ),
+                                (
+                                    ("points").to_string(),
+                                    serde_json::to_value(
+                                        &(if (points.is_i64() || points.is_u64()) && points > 0 {
+                                            (points as i64)
+                                        } else {
+                                            0
+                                        }),
+                                    )
+                                    .unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap();
+                }
+            }
+            if {
+                let __v = (__get(&entry, "leader").is_some()).clone();
+                if __v {
+                    members
+                } else {
+                    __v
+                }
+            } {
+                let mut total = __get(&entry, "total_points");
+                let mut announced = __get(&entry, "level_announced");
+                (state)
+                    .get("clans")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clans")))
+                    .clone()[format!("{}", clan_id)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(
+                                    &(format!("{}", {
+                                        let __v = (__get(&entry, "name")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    })),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("leader").to_string(),
+                                serde_json::to_value(
+                                    &(__str_of(
+                                        &(entry)
+                                            .get("leader")
+                                            .unwrap_or_else(|| {
+                                                __xlate_raise("KeyError", format!("'{}'", "leader"))
+                                            })
+                                            .clone(),
+                                    )),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("created_at").to_string(),
+                                serde_json::to_value(
+                                    &(format!("{}", {
+                                        let __v = (__get(&entry, "created_at")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    })),
+                                )
+                                .unwrap(),
+                            ),
+                            (("members").to_string(), (members).clone()),
+                            (
+                                ("total_points").to_string(),
+                                serde_json::to_value(
+                                    &(if (total.is_i64() || total.is_u64()) && total > 0 {
+                                        (total as i64)
+                                    } else {
+                                        members
+                                            .as_object()
+                                            .unwrap()
+                                            .values()
+                                            .map(|m| {
+                                                (m).get("points")
+                                                    .unwrap_or_else(|| {
+                                                        __xlate_raise(
+                                                            "KeyError",
+                                                            format!("'{}'", "points"),
+                                                        )
+                                                    })
+                                                    .clone()
+                                            })
+                                            .sum::<i64>()
+                                    }),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("stats").to_string(),
+                                serde_json::to_value(&(_clean_stats(__get(&entry, "stats"))))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("invite_code").to_string(),
+                                serde_json::to_value(
+                                    &(format!("{}", {
+                                        let __v = (__get(&entry, "invite_code")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    })),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("level_announced").to_string(),
+                                serde_json::to_value(
+                                    &(if (announced.is_i64() || announced.is_u64()) && announced > 0
+                                    {
+                                        (announced as i64)
+                                    } else {
+                                        1
+                                    }),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+    }
+    let mut user_clan = __get(&raw, "user_clan");
+    if (user_clan.is_object()) {
+        for (uid, clan_id) in user_clan.as_object().unwrap().iter() {
+            if (state)
+                .get("clans")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clans")))
+                .clone()
+                .get(&__str_of(&clan_id))
+                .is_some()
+                && (((state)
+                    .get("clans")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clans")))
+                    .clone())
+                .get(__str_of(&clan_id).as_str())
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", __str_of(&clan_id).as_str()))
+                })
+                .clone())
+                .get("members")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members")))
+                .clone()
+                .get(&format!("{}", uid))
+                .is_some()
+            {
+                (state)
+                    .get("user_clan")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_clan")))
+                    .clone()[format!("{}", uid)] =
+                    serde_json::to_value(&(__str_of(&clan_id))).unwrap();
+            }
+        }
+    }
+    let mut next_id = __get(&raw, "next_id");
+    if (next_id.is_i64() || next_id.is_u64()) && next_id > 0 {
+        state["next_id"] = serde_json::to_value(&(next_id)).unwrap();
+    }
+    let mut cooldowns = __get(&raw, "cooldowns");
+    if (cooldowns.is_object()) {
+        for (uid, entry) in cooldowns.as_object().unwrap().iter() {
+            if (entry.is_object()) && (__get(&entry, "until").is_string()) {
+                (state)
+                    .get("cooldowns")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cooldowns")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("until").to_string(),
+                                ((entry)
+                                    .get("until")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "until"))
+                                    })
+                                    .clone())
+                                .clone(),
+                            ),
+                            (
+                                ("kind").to_string(),
+                                serde_json::to_value(
+                                    &(format!("{}", {
+                                        let __v = (__get(&entry, "kind")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    })),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+    }
+    let mut bonus_claims = __get(&raw, "bonus_claims");
+    if (bonus_claims.is_object()) {
+        for (uid, day) in bonus_claims.as_object().unwrap().iter() {
+            if (day.is_string()) {
+                (state)
+                    .get("bonus_claims")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bonus_claims")))
+                    .clone()[format!("{}", uid)] = serde_json::to_value(&(day)).unwrap();
+            }
+        }
+    }
+    state
+}
 
 pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();

@@ -15,6 +15,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -2105,6 +2109,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3346,7 +3409,12 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_visibility_public.py:19:0)
 
-// UNIMPLEMENTED: return type of `fake_interaction` cannot be determined uniquely from its return statements (tests/test_visibility_public.py:24:0)
+pub fn fake_interaction() -> (__XlateNamespace, Value) {
+    let mut sent = serde_json::Value::Object(vec![].into_iter().collect());
+    // UNIMPLEMENTED: function `send_message` has unannotated parameter(s): content (tests/test_visibility_public.py:27:4)
+    let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+    (interaction, sent)
+}
 
 // UNIMPLEMENTED: function `find_button` has unannotated parameter(s): view, custom_id, label (tests/test_visibility_public.py:44:0)
 
@@ -3430,27 +3498,38 @@ impl GameRankingVisibilityTest {
         let (mut interaction, mut sent) = fake_interaction();
         let mut embed = __XlateEmbed::new(Some("ranking".to_string()), None, None, None, None);
         // UNIMPLEMENTED: function `followup_send` has unannotated parameter(s): content (tests/test_visibility_public.py:61:8)
-        interaction.followup.send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        interaction.get_attr("followup").send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_visibility_public.py:66:8)
-        interaction.response.defer.assert_awaited_once();
+        interaction.get_attr("response").defer.assert_awaited_once();
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_rating_button_stays_ephemeral(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_visibility_public.py:75:8)
         let mut cog = __XlateNamespace::new(vec![(
             "bot".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "get_cog".to_string(),
-                serde_json::json!(|_name| ())
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "get_cog".to_string(),
+                    serde_json::to_value(&(|_name| ())).unwrap(),
+                )])),
+            )
+            .unwrap(),
         )]);
         let mut view = GameDetailView(cog, "jinrou");
         let (mut interaction, mut sent) = fake_interaction();
         let mut button = find_button(view, "panel:game:rating", ());
         (button.callback(interaction)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3526,12 +3605,27 @@ impl MusicQueueVisibilityTest {
         let (mut interaction, mut sent) = fake_interaction();
         (mixin._queue_impl(interaction)).await;
         __xlate_assert_in(
-            __XlatePyVal::Str("queue".to_string()),
-            __XlatePyVal::Str(format!("{}", sent["view"].to_components()).to_string()),
+            __XlatePyVal::Str(("queue").to_string()),
+            __XlatePyVal::Str(
+                (format!(
+                    "{}",
+                    (sent)
+                        .get("view")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
+                        .clone()
+                        .to_components()
+                ))
+                .to_string(),
+            ),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3612,13 +3706,28 @@ impl MarketChartVisibilityTest {
         ));
         let mut cog = MarketCog(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|_name| ()),
+            serde_json::to_value(&(|_name| ())).unwrap(),
         )]));
         let (mut interaction, mut sent) = fake_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_visibility_public.py:115:12)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("view").to_string()),
+            __xlate_py_from_json(&(sent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("files").to_string()),
+            __xlate_py_from_json(&(sent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_ne(
+            __xlate_py_from_json((__get(&sent, "ephemeral"))),
+            __XlatePyVal::Bool((true)),
+            self.__base.long_message,
+            None,
+        );
         __td_0.exit();
     }
 }
@@ -3709,8 +3818,10 @@ impl GeneralRankingVisibilityTest {
     pub async fn test_exp_ranking_dispatch_posts_publicly(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_visibility_public.py:132:8)
         let mut cog = GeneralCog.__new__(GeneralCog);
-        cog.bot =
-            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::json!(|_name| ()))]);
+        cog.bot = __XlateNamespace::new(vec![(
+            "get_cog".to_string(),
+            serde_json::to_value(&(|_name| ())).unwrap(),
+        )]);
         let (mut interaction, mut _sent) = fake_interaction();
         (cog.dispatch_general(interaction, "exp_ranking")).await;
         let mut kwargs = self.followup_kwargs(interaction);
@@ -3720,8 +3831,10 @@ impl GeneralRankingVisibilityTest {
     pub async fn test_exp_status_dispatch_is_public(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_visibility_public.py:144:8)
         let mut cog = GeneralCog.__new__(GeneralCog);
-        cog.bot =
-            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::json!(|_name| ()))]);
+        cog.bot = __XlateNamespace::new(vec![(
+            "get_cog".to_string(),
+            serde_json::to_value(&(|_name| ())).unwrap(),
+        )]);
         let (mut interaction, mut _sent) = fake_interaction();
         (cog.dispatch_general(interaction, "exp_status")).await;
         let mut kwargs = self.followup_kwargs(interaction);
@@ -3769,7 +3882,65 @@ impl GameStartNoticeSourceTest {
     }
     fn __classvar_START_FILES() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| serde_json::json!({ "core/game/chess/cog.py": ("チェスの募集を開始しました", "CPU対戦"), "core/game/othello/cog.py": ("オセロの募集を開始しました", "オセロCPU対戦"), "core/game/shogi/cog.py": ("将棋の募集を開始しました", "将棋CPU対戦"), "core/game/poker/cog.py": ("ポーカーの募集を開始しました",), "core/game/uno/cog.py": ("UNOゲームの募集を開始しました",), "core/game/doubt/cog.py": ("ダウトの募集を開始しました",), "core/game/babanuki/cog.py": ("ババ抜きの募集を開始しました",), "core/game/daifugo/cog.py": ("大富豪の募集を開始しました",), "core/game/janken/cog.py": ("じゃんけんの募集を開始しました",), "core/support/ngword/cog.py": ("NGワードの募集を開始しました",), "core/game/shinkei/cog.py": ("神経衰弱の募集を開始しました",), "core/game/shiritori/cog.py": ("お題しりとりの募集を開始しました",) })).clone()
+        DATA.get_or_init(|| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("core/game/chess/cog.py").to_string(),
+                        serde_json::to_value(&(("チェスの募集を開始しました", "CPU対戦"))).unwrap(),
+                    ),
+                    (
+                        ("core/game/othello/cog.py").to_string(),
+                        serde_json::to_value(&(("オセロの募集を開始しました", "オセロCPU対戦")))
+                            .unwrap(),
+                    ),
+                    (
+                        ("core/game/shogi/cog.py").to_string(),
+                        serde_json::to_value(&(("将棋の募集を開始しました", "将棋CPU対戦")))
+                            .unwrap(),
+                    ),
+                    (
+                        ("core/game/poker/cog.py").to_string(),
+                        serde_json::to_value(&(("ポーカーの募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/uno/cog.py").to_string(),
+                        serde_json::to_value(&(("UNOゲームの募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/doubt/cog.py").to_string(),
+                        serde_json::to_value(&(("ダウトの募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/babanuki/cog.py").to_string(),
+                        serde_json::to_value(&(("ババ抜きの募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/daifugo/cog.py").to_string(),
+                        serde_json::to_value(&(("大富豪の募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/janken/cog.py").to_string(),
+                        serde_json::to_value(&(("じゃんけんの募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/support/ngword/cog.py").to_string(),
+                        serde_json::to_value(&(("NGワードの募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/shinkei/cog.py").to_string(),
+                        serde_json::to_value(&(("神経衰弱の募集を開始しました",))).unwrap(),
+                    ),
+                    (
+                        ("core/game/shiritori/cog.py").to_string(),
+                        serde_json::to_value(&(("お題しりとりの募集を開始しました",))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .clone()
     }
     pub fn test_start_notices_are_not_ephemeral(&mut self) {
         for (rel, markers) in GameStartNoticeSourceTest::__classvar_START_FILES()
@@ -3785,16 +3956,27 @@ impl GameStartNoticeSourceTest {
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 0, __x))
             {
-                if markers
-                    .as_array()
-                    .into_iter()
-                    .flat_map(|__a| __a.iter().cloned())
-                    .any(|marker| line.contains(&*marker))
+                if {
+                    let __v = (markers);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .any(|marker| line.contains(&*marker))
                 {
                     let mut window = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join("\n");
                     __xlate_assert_not_in(
-                        __XlatePyVal::Str("ephemeral=True".to_string()),
-                        __XlatePyVal::Str(window.to_string()),
+                        __XlatePyVal::Str(("ephemeral=True").to_string()),
+                        __XlatePyVal::Str((window).to_string()),
                         self.__base.long_message,
                         Some(format!(
                             "{}",
@@ -3867,15 +4049,18 @@ impl Wave2PublicSourceTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        for rel in ("core/game/hub/cog.py", "core/vc/hub.py").into_iter() {
+        for rel in {
+            let __t = (("core/game/hub/cog.py", "core/vc/hub.py"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut src = self.read(rel);
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
             __xlate_assert_true(
                 __XlatePyVal::Bool(
-                    src.contains(&"await interaction.followup.send(view=as_panel_v2(view))")
-                        || src.contains(&"await interaction.followup.send(view=panel)"),
+                    (src.contains(&"await interaction.followup.send(view=as_panel_v2(view))")
+                        || src.contains(&"await interaction.followup.send(view=panel)")),
                 ),
                 self.__base.long_message,
                 Some(format!("{}", rel)),
@@ -3883,28 +4068,30 @@ impl Wave2PublicSourceTest {
         }
     }
     pub fn test_panels_have_owner_checks(&mut self) {
-        for rel in (
-            "core/general/panel.py",
-            "core/vc/hub.py",
-            "core/game/hub/cog.py",
-            "core/help/help/cog.py",
-        )
-            .into_iter()
-        {
+        for rel in {
+            let __t = ((
+                "core/general/panel.py",
+                "core/vc/hub.py",
+                "core/game/hub/cog.py",
+                "core/help/help/cog.py",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
     }
     pub fn test_economy_panels_public_with_owner_check(&mut self) {
-        for rel in (
-            "core/general/items/cog.py",
-            "core/general/workshop/cog.py",
-            "core/general/circulation/cog.py",
-            "core/general/market/cog.py",
-        )
-            .into_iter()
-        {
+        for rel in {
+            let __t = ((
+                "core/general/items/cog.py",
+                "core/general/workshop/cog.py",
+                "core/general/circulation/cog.py",
+                "core/general/market/cog.py",
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );

@@ -2,8 +2,8 @@
  "source": "core/game/yotsuba/yotsuba.py",
  "from": "python",
  "to": "rust",
- "total": 464,
- "full": 448,
+ "total": 534,
+ "full": 519,
  "partial": 12,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `shuffle` has no rule"
-  },
-  {
-   "src": "core/game/yotsuba/yotsuba.py:100:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `place` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [

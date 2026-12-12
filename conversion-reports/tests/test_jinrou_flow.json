@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_flow.py",
  "from": "python",
  "to": "rust",
- "total": 357,
- "full": 298,
+ "total": 383,
+ "full": 328,
  "partial": 12,
  "unsupported": [
   {
@@ -91,24 +91,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_jinrou_flow.py:69:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_flow.py:80:15",
    "node": "MethodCall",
    "rule": null,
@@ -128,12 +110,6 @@
   },
   {
    "src": "tests/test_jinrou_flow.py:95:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:96:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

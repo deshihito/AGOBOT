@@ -2,123 +2,21 @@
  "source": "tests/test_game_records_round4.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 71,
- "partial": 5,
+ "total": 122,
+ "full": 117,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_game_records_round4.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_records` has unresolved symbol(s): GameRecordsStore"
-  },
   {
    "src": "tests/test_game_records_round4.py:12:21",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameRecordsStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:18:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_justone` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:20:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_justone` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:22:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:23:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:24:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:27:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_ito` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:28:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_ito` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:29:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:32:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_hanabi` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:33:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_hanabi` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:34:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:35:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_game_records_round4.py:36:17",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameRecordsStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:37:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

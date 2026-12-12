@@ -1776,6 +1776,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3172,19 +3231,40 @@ impl Base {
             .to_string_lossy()
             .into_owned();
         self.now = vec![1000000.0];
-        self.channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(50)), ("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("get_partial_message".to_string(), serde_json::json!(|mid| __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(mid)), ("edit".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
-        self.wallet = FakeWallet::new(serde_json::json!(
-            serde_json::json!({ 1: 100, 2: 5, 3: 100 })
-        ));
-        self.cogs = serde_json::json!({ "WalletCog": self.wallet });
+        self.channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(50)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("get_partial_message".to_string(), serde_json::to_value(&(|mid| __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(mid)).unwrap()), ("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        self.wallet = FakeWallet::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&(100)).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&(5)).unwrap()),
+                        ((3).to_string(), serde_json::to_value(&(100)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
+        self.cogs = serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(self.wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         self.bot = __XlateNamespace::new(vec![
             (
                 "get_channel".to_string(),
-                serde_json::json!(|cid| if cid == 50 { self.channel } else { () }),
+                serde_json::to_value(&(|cid| if cid == 50 { self.channel } else { () })).unwrap(),
             ),
-            ("get_cog".to_string(), serde_json::json!(self.cogs.get)),
+            (
+                "get_cog".to_string(),
+                serde_json::to_value(&(self.cogs.get)).unwrap(),
+            ),
         ]);
-        self.cog = Some(serde_json::json!(self.new_cog()));
+        self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
     }
     // UNIMPLEMENTED: return type of `new_cog` cannot be determined uniquely from its return statements (tests/test_giveaway.py:58:4)
     // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
@@ -3210,11 +3290,14 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        for p in (ROOT, ROOT.join("tests")).into_iter() {
-            if !Vec::<String>::new().contains(&format!("{}", p)) {
+        for p in {
+            let __t = ((ROOT, ROOT.join("tests")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
                 {
                     let _ = 0;
-                    let _ = format!("{}", p);
+                    let _ = p.to_string_lossy().into_owned();
                 };
             }
         }

@@ -2,9 +2,9 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 407,
- "full": 320,
- "partial": 22,
+ "total": 445,
+ "full": 360,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_music_panel_v2.py:8:0",
@@ -127,18 +127,6 @@
    "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_music_panel_v2.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:76:17",
    "node": "Call",
    "rule": null,
@@ -181,10 +169,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_panel_v2.py:100:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_panel_state` cannot be determined uniquely from its return statements"
+   "src": "tests/test_music_panel_v2.py:107:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_music_panel_v2.py:130:8",
@@ -337,12 +325,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_music_panel_v2.py:248:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:249:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -415,6 +397,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:100:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_panel_state` inferred as `Value`"
   },
   {
    "src": "tests/test_music_panel_v2.py:111:0",

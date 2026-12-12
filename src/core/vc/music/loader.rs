@@ -1340,7 +1340,7 @@ impl LoaderMixin {
     // UNIMPLEMENTED: function `start_playlist_load` has unannotated parameter(s): ctx, tracks (core/vc/music/loader.py:118:4)
     // UNIMPLEMENTED: function `get_duration` has unannotated parameter(s): url (core/vc/music/loader.py:134:4)
     // UNIMPLEMENTED: return type of `get_attachment_info` cannot be determined uniquely from its return statements (core/vc/music/loader.py:157:4)
-    // UNIMPLEMENTED: function `enqueue_track` has unannotated parameter(s): track, auto (core/vc/music/loader.py:178:4)
+    // UNIMPLEMENTED: function `enqueue_track` has unannotated parameter(s): track (core/vc/music/loader.py:178:4)
 }
 
 fn main() {}

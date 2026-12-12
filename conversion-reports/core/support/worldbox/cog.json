@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 29,
- "full": 16,
+ "full": 17,
  "partial": 1,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.worldbox.state` has unresolved symbol(s): build_state_lines, _as_dict"
   },
   {
    "src": "core/support/worldbox/cog.py:37:20",

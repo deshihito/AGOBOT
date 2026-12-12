@@ -91,7 +91,7 @@ pub fn _action_labels() -> HashMap<String, String> {
 
 pub struct BotFixerSupportMixin {}
 impl BotFixerSupportMixin {
-    // UNIMPLEMENTED: function `show_bot_fixer_settings` has unannotated parameter(s): interaction, preset (core/support/bot_fixer.py:517:4)
+    // UNIMPLEMENTED: function `show_bot_fixer_settings` has unannotated parameter(s): interaction (core/support/bot_fixer.py:517:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_message")` is unsupported by default (core/support/bot_fixer.py:534:4)
     // UNIMPLEMENTED: function `on_message_bot_control` has unannotated parameter(s): message (core/support/bot_fixer.py:534:4)
 }

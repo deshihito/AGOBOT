@@ -1615,6 +1615,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2957,20 +3016,22 @@ impl ExtractEmojisTest {
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("🎉".to_string()),
+            __XlatePyVal::Str(("🎉").to_string()),
             __XlatePyVal::List(
-                keys.iter()
-                    .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
+                (keys)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("👍".to_string()),
+            __XlatePyVal::Str(("👍").to_string()),
             __XlatePyVal::List(
-                keys.iter()
-                    .map(|__pyv_3| __XlatePyVal::Str(__pyv_3.to_string()))
+                (keys)
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2980,9 +3041,9 @@ impl ExtractEmojisTest {
     pub fn test_plain_text_has_none(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::support::server_analytics::store::extract_emojis("ただの文章です")
+                (crate::core::support::server_analytics::store::extract_emojis("ただの文章です"))
                     .iter()
-                    .map(|__pyv_5| __XlatePyVal::Str(__pyv_5.to_string()))
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2991,9 +3052,9 @@ impl ExtractEmojisTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::support::server_analytics::store::extract_emojis("")
+                (crate::core::support::server_analytics::store::extract_emojis(""))
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str(__pyv_7.to_string()))
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3002,9 +3063,9 @@ impl ExtractEmojisTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::support::server_analytics::store::extract_emojis(None)
+                (crate::core::support::server_analytics::store::extract_emojis(None))
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str(__pyv_9.to_string()))
+                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3079,9 +3140,14 @@ impl StoreRecordTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.store = Some(serde_json::json!(sa_store.ServerAnalyticsStore(
-            std::path::PathBuf::from(self.tmp.name()).join("analytics.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(sa_store.ServerAnalyticsStore(
+                    std::path::PathBuf::from(self.tmp.name()).join("analytics.json"),
+                )),
+            )
+            .unwrap(),
+        );
     }
     pub fn test_message_aggregation(&mut self) {
         self.store
@@ -3106,11 +3172,8 @@ impl StoreRecordTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((day["hours"].into_iter().sum::<i64>()) as i128),
-            __XlatePyVal::Int((3) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_day_rollover_by_jst(&mut self) {
@@ -3261,7 +3324,154 @@ impl MetricsTest {
         __errs
     }
     pub fn test_overview_window_and_tops(&mut self) {
-        let mut snapshot = serde_json::json!({ "started_at": "", "days": serde_json::json!({ "2026-10-26": _day(999, HashMap::from([(99, 999)]), (), HashMap::new()), "2026-11-08": _day(3, HashMap::from([(10, 2), (20, 1)]), (), HashMap::from([("emojis".to_string(), serde_json::json!({ "🎉": 2 })), ("reacted".to_string(), serde_json::json!(serde_json::json!({ 20: 4 }))), ("mentioned".to_string(), serde_json::json!(serde_json::json!({ 30: 1 }))), ("new_members".to_string(), serde_json::json!(1)), ("vc_seconds".to_string(), serde_json::json!(serde_json::json!({ 10: 7200 })))])), "2026-11-09": _day(5, HashMap::from([(10, 5)]), (), HashMap::from([("emojis".to_string(), serde_json::json!({ "🎉": 1, "👍": 7 })), ("reacted".to_string(), serde_json::json!(serde_json::json!({ 10: 2 }))), ("mentioned".to_string(), serde_json::json!(serde_json::json!({ 30: 2 })))])) }) });
+        let mut snapshot = serde_json::Value::Object(
+            vec![
+                (
+                    ("started_at").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("days").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("2026-10-26").to_string(),
+                                (_day(999, HashMap::from([(99, 999)]), (), HashMap::new())).clone(),
+                            ),
+                            (
+                                ("2026-11-08").to_string(),
+                                (_day(
+                                    3,
+                                    HashMap::from([(10, 2), (20, 1)]),
+                                    (),
+                                    HashMap::from([
+                                        (
+                                            "emojis".to_string(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    ("🎉").to_string(),
+                                                    serde_json::to_value(&(2)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
+                                        ),
+                                        (
+                                            "reacted".to_string(),
+                                            serde_json::to_value(
+                                                &(serde_json::Value::Object(
+                                                    vec![(
+                                                        (20).to_string(),
+                                                        serde_json::to_value(&(4)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                )),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                        (
+                                            "mentioned".to_string(),
+                                            serde_json::to_value(
+                                                &(serde_json::Value::Object(
+                                                    vec![(
+                                                        (30).to_string(),
+                                                        serde_json::to_value(&(1)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                )),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                        (
+                                            "new_members".to_string(),
+                                            serde_json::to_value(&(1)).unwrap(),
+                                        ),
+                                        (
+                                            "vc_seconds".to_string(),
+                                            serde_json::to_value(
+                                                &(serde_json::Value::Object(
+                                                    vec![(
+                                                        (10).to_string(),
+                                                        serde_json::to_value(&(7200)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                )),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                    ]),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("2026-11-09").to_string(),
+                                (_day(
+                                    5,
+                                    HashMap::from([(10, 5)]),
+                                    (),
+                                    HashMap::from([
+                                        (
+                                            "emojis".to_string(),
+                                            serde_json::Value::Object(
+                                                vec![
+                                                    (
+                                                        ("🎉").to_string(),
+                                                        serde_json::to_value(&(1)).unwrap(),
+                                                    ),
+                                                    (
+                                                        ("👍").to_string(),
+                                                        serde_json::to_value(&(7)).unwrap(),
+                                                    ),
+                                                ]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
+                                        ),
+                                        (
+                                            "reacted".to_string(),
+                                            serde_json::to_value(
+                                                &(serde_json::Value::Object(
+                                                    vec![(
+                                                        (10).to_string(),
+                                                        serde_json::to_value(&(2)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                )),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                        (
+                                            "mentioned".to_string(),
+                                            serde_json::to_value(
+                                                &(serde_json::Value::Object(
+                                                    vec![(
+                                                        (30).to_string(),
+                                                        serde_json::to_value(&(2)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                )),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                    ]),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut ov = metrics.build_overview(snapshot);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3301,11 +3511,56 @@ impl MetricsTest {
         );
     }
     pub fn test_heatmap_weekday_rows(&mut self) {
-        let mut monday_hours = vec![0] * 24;
+        let mut monday_hours = {
+            let __seq = (vec![0]);
+            let __n = (24).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
         monday_hours[19 as usize] = 4;
-        let mut sunday_hours = vec![0] * 24;
+        let mut sunday_hours = {
+            let __seq = (vec![0]);
+            let __n = (24).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
         sunday_hours[3 as usize] = 2;
-        let mut snapshot = serde_json::json!({ "started_at": "", "days": serde_json::json!({ "2026-11-09": _day(4, (), monday_hours, HashMap::new()), "2026-11-08": _day(2, (), sunday_hours, HashMap::new()) }) });
+        let mut snapshot = serde_json::Value::Object(
+            vec![
+                (
+                    ("started_at").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("days").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("2026-11-09").to_string(),
+                                (_day(4, (), monday_hours, HashMap::new())).clone(),
+                            ),
+                            (
+                                ("2026-11-08").to_string(),
+                                (_day(2, (), sunday_hours, HashMap::new())).clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut matrix = metrics.build_heatmap(snapshot);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3313,16 +3568,8 @@ impl MetricsTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (matrix
-                    .into_iter()
-                    .map(|row| row.into_iter().sum::<i64>())
-                    .sum::<i64>()) as i128,
-            ),
-            __XlatePyVal::Int((6) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
 }
@@ -3374,12 +3621,49 @@ impl RenderTest {
         todo!("UNIMPLEMENTED: method `_overview_data` has unannotated parameter `snapshot`")
     }
     pub fn test_overview_png(&mut self) {
-        let mut snapshot = serde_json::json!({ "started_at": "", "days": serde_json::json!({ "2026-11-09": _day(5, HashMap::from([(10, 5)]), (), HashMap::from([("emojis".to_string(), serde_json::json!({ "🎉": 3 }))])) }) });
+        let mut snapshot = serde_json::Value::Object(
+            vec![
+                (
+                    ("started_at").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("days").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("2026-11-09").to_string(),
+                            (_day(
+                                5,
+                                HashMap::from([(10, 5)]),
+                                (),
+                                HashMap::from([(
+                                    "emojis".to_string(),
+                                    serde_json::Value::Object(
+                                        vec![(
+                                            ("🎉").to_string(),
+                                            serde_json::to_value(&(3)).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ),
+                                )]),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut png = crate::core::support::server_analytics::render::render_overview_png(
             self._overview_data(snapshot),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3393,18 +3677,73 @@ impl RenderTest {
     }
     pub fn test_overview_empty_png(&mut self) {
         let mut png = crate::core::support::server_analytics::render::render_overview_png(
-            self._overview_data(
-                serde_json::json!({ "started_at": "", "days": serde_json::json!({  }) }),
-            ),
+            self._overview_data(serde_json::Value::Object(
+                vec![
+                    (
+                        ("started_at").to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    ),
+                    (
+                        ("days").to_string(),
+                        (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_heatmap_png(&mut self) {
-        let mut matrix = metrics.build_heatmap(serde_json::json!({ "started_at": "", "days": serde_json::json!({ "2026-11-09": _day(1, (), vec![1] + vec![0] * 23, HashMap::new()) }) }));
+        let mut matrix = metrics.build_heatmap(serde_json::Value::Object(
+            vec![
+                (
+                    ("started_at").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("days").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("2026-11-09").to_string(),
+                            (_day(
+                                1,
+                                (),
+                                (vec![1])
+                                    .iter()
+                                    .cloned()
+                                    .chain(
+                                        ({
+                                            let __seq = (vec![0]);
+                                            let __n = (23).max(0) as usize;
+                                            __seq
+                                                .iter()
+                                                .cloned()
+                                                .cycle()
+                                                .take(__seq.len() * __n)
+                                                .collect::<Vec<_>>()
+                                        })
+                                        .iter()
+                                        .cloned(),
+                                    )
+                                    .collect::<Vec<_>>(),
+                                HashMap::new(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         let mut data = crate::core::support::server_analytics::render::HeatmapImage::new(
             "テストサーバー",
             "",
@@ -3414,7 +3753,7 @@ impl RenderTest {
         );
         let mut png = crate::core::support::server_analytics::render::render_heatmap_png(data);
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3577,15 +3916,19 @@ impl CogCollectionTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.store = Some(serde_json::json!(sa_store.ServerAnalyticsStore(
-            std::path::PathBuf::from(self.tmp.name()).join("analytics.json")
-        )));
-        self.cog = Some(serde_json::json!(
-            ServerAnalyticsCog.__new__(ServerAnalyticsCog)
-        ));
+        self.store = Some(
+            serde_json::to_value(
+                &(sa_store.ServerAnalyticsStore(
+                    std::path::PathBuf::from(self.tmp.name()).join("analytics.json"),
+                )),
+            )
+            .unwrap(),
+        );
+        self.cog =
+            Some(serde_json::to_value(&(ServerAnalyticsCog.__new__(ServerAnalyticsCog))).unwrap());
         self.cog.bot = ();
         self.cog.store = self.store;
-        self.cog._vc_since = serde_json::json!({});
+        self.cog._vc_since = serde_json::Value::Object(vec![].into_iter().collect());
     }
     pub async fn _run_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_run_message` has unannotated parameter `message`")
@@ -3609,7 +3952,7 @@ impl CogCollectionTest {
     pub async fn test_message_recorded_when_unset(&mut self) {
         (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), ())).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), serde_json::json!({  }))).await;
+        (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), serde_json::Value::Object(vec![].into_iter().collect()))).await;
         let mut day = self.store.guild_snapshot(1)["days"]["2026-11-09"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3740,12 +4083,20 @@ impl PanelDisplayTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.store = Some(serde_json::json!(sa_store.ServerAnalyticsStore(
-            std::path::PathBuf::from(self.tmp.name()).join("analytics.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(sa_store.ServerAnalyticsStore(
+                    std::path::PathBuf::from(self.tmp.name()).join("analytics.json"),
+                )),
+            )
+            .unwrap(),
+        );
         self.cog = __XlateNamespace::new(vec![
-            ("store".to_string(), serde_json::json!(self.store)),
-            ("bot".to_string(), serde_json::json!(())),
+            (
+                "store".to_string(),
+                serde_json::to_value(&(self.store)).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
     }
     pub fn _view<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
@@ -3878,14 +4229,22 @@ impl PanelToggleTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.store = Some(serde_json::json!(sa_store.ServerAnalyticsStore(
-            std::path::PathBuf::from(self.tmp.name()).join("analytics.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(sa_store.ServerAnalyticsStore(
+                    std::path::PathBuf::from(self.tmp.name()).join("analytics.json"),
+                )),
+            )
+            .unwrap(),
+        );
         self.cog = __XlateNamespace::new(vec![
-            ("store".to_string(), serde_json::json!(self.store)),
-            ("bot".to_string(), serde_json::json!(())),
+            (
+                "store".to_string(),
+                serde_json::to_value(&(self.store)).unwrap(),
+            ),
+            ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
-        self.saved = serde_json::json!({});
+        self.saved = serde_json::Value::Object(vec![].into_iter().collect());
         let mut outer = self;
         #[derive(Debug)]
         pub struct FakeSettingsStore {}
@@ -3893,10 +4252,10 @@ impl PanelToggleTest {
             // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_server_analytics.py:374:12)
             // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_server_analytics.py:377:12)
         }
-        self.settings_store = Some(serde_json::json!(FakeSettingsStore()));
+        self.settings_store = Some(serde_json::to_value(&(FakeSettingsStore())).unwrap());
     }
     pub fn _interaction(&mut self) -> __XlateNamespace {
-        __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(true)), ("manage_guild".to_string(), serde_json::json!(false))])))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))])
+        __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())])
     }
     pub async fn _toggle<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_toggle` has unannotated parameter `view`")
@@ -3904,7 +4263,7 @@ impl PanelToggleTest {
     pub async fn test_toggle_off_then_on_persists_explicit_values(&mut self) {
         let mut view = ServerAnalyticsView(self.cog, 1);
         (self._toggle(view)).await;
-        __xlate_assert_eq(__xlate_py_from_json(&self.saved.get(crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()))).clone()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str("enabled".to_string()), __XlatePyVal::Bool(false))]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((self.saved).get(crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()))).clone())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false)))]), self.__base.long_message, None);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3914,7 +4273,7 @@ impl PanelToggleTest {
         );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         (self._toggle(view)).await;
-        __xlate_assert_eq(__xlate_py_from_json(&self.saved.get(crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()))).clone()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str("enabled".to_string()), __XlatePyVal::Bool(true))]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((self.saved).get(crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION.as_str()))).clone())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true)))]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }

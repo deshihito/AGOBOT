@@ -22,6 +22,10 @@
 //! チャンネルへ行う。再投稿の本文は、メンションが飛ばないよう
 //! allowed_mentions=none に加えてトークン自体も無力化する。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -116,6 +120,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -814,6 +910,129 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -999,11 +1218,149 @@ pub const DRAW_WINDOW: i64 = 50;
 
 pub const DRAW_ATTEMPTS: i64 = 3;
 
-// UNIMPLEMENTED: function `_eligible` has unannotated parameter(s): message, exclude_id (core/general/commentgacha/cog.py:54:0)
+pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
+    if message
+        .get("id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+        == exclude_id
+    {
+        return false;
+    }
+    let mut author = message
+        .get("author")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if author.is_none() || {
+        let _ = &author;
+        false
+    } {
+        return false;
+    }
+    if optout.is_opted_out(
+        {
+            let _ = &author;
+            ()
+        },
+        crate::core::general::optout::FEATURE_COMMENTGACHA,
+    ) {
+        return false;
+    }
+    if message
+        .get("webhook_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+        .is_some()
+    {
+        return false;
+    }
+    let mut message_type = message
+        .get("type")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message_type.is_some()
+        && !(discord.MessageType.default, discord.MessageType.reply).contains(&message_type)
+    {
+        return false;
+    }
+    let mut content = {
+        let __v = (message
+            .get("content")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    };
+    if content.contains(TRIGGER_PHRASE) {
+        return false;
+    }
+    let mut attachments = {
+        let __v = (message
+            .get("attachments")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    };
+    !(format!("{}", content).trim().to_string()).is_empty() || attachments
+}
 
-// UNIMPLEMENTED: function `_edge_message` has unannotated parameter(s): channel (core/general/commentgacha/cog.py:80:0)
+pub async fn _edge_message(channel: &Value, oldest: bool) -> Option<Value> {
+    let mut history = channel
+        .get("history")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if !(callable(history)) {
+        return None;
+    }
+    let mut kwargs: Value = serde_json::Value::Object(
+        vec![(("limit").to_string(), serde_json::to_value(&(1)).unwrap())]
+            .into_iter()
+            .collect(),
+    );
+    if oldest {
+        kwargs["oldest_first"] = serde_json::to_value(&(true)).unwrap();
+    }
+    // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/general/commentgacha/cog.py:88:4)
+    None
+}
 
-// UNIMPLEMENTED: function `draw_random_message` has unannotated parameter(s): channel, exclude_id (core/general/commentgacha/cog.py:93:0)
+pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<Value> {
+    let mut latest_id = channel
+        .get("last_message_id")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if latest_id.is_none() {
+        let mut latest = (_edge_message(channel, false)).await;
+        if latest.is_none() {
+            return None;
+        }
+        latest_id = latest.id;
+    }
+    let mut history = channel
+        .get("history")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if !(callable(history)) {
+        return None;
+    }
+    let mut floor = {
+        let __v = (channel
+            .get("id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(0)).unwrap()))
+        .clone();
+        if (__v != 0) {
+            __v
+        } else {
+            0
+        }
+    };
+    if floor > latest_id {
+        floor = latest_id;
+    }
+    for _ in 0..DRAW_ATTEMPTS {
+        let mut pivot = __xlate_rand_randint(floor, latest_id);
+        let mut window = vec![];
+        // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/general/commentgacha/cog.py:124:8)
+        if !(window).is_empty() {
+            return Some(__xlate_with_global_random(|__r| __r.choice(&window)));
+        }
+    }
+    let mut first = (_edge_message(channel, true)).await;
+    if first.is_some() && _eligible(first, exclude_id) {
+        return first;
+    }
+    None
+}
 
 pub fn __data__USER_MENTION_RE() -> &'static __XlatePattern {
     static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
@@ -1022,9 +1379,133 @@ pub fn __data__TRAILING_CHANNEL_RE() -> &'static __XlatePattern {
 
 pub const _ZERO_WIDTH: &str = "​";
 
-// UNIMPLEMENTED: function `_neutralize_mentions` has unannotated parameter(s): source (core/general/commentgacha/cog.py:146:0)
+pub fn _neutralize_mentions(content: String, source: &Value) -> String {
+    if !(!(content).is_empty()) {
+        return content;
+    }
+    let mut users = {
+        let __v = (source
+            .get("mentions")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .into_iter()
+    .map(|m| (m.id, m))
+    .collect::<std::collections::HashMap<_, _>>();
+    let mut roles = {
+        let __v = (source
+            .get("role_mentions")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .into_iter()
+    .map(|r| (r.id, r))
+    .collect::<std::collections::HashMap<_, _>>();
+    // UNIMPLEMENTED: function `user_sub` has unannotated parameter(s): match (core/general/commentgacha/cog.py:159:4)
+    // UNIMPLEMENTED: function `role_sub` has unannotated parameter(s): match (core/general/commentgacha/cog.py:165:4)
+    content = __data__USER_MENTION_RE().sub(&user_sub, &content);
+    content = __data__ROLE_MENTION_RE().sub(&role_sub, &content);
+    content
+        .replace(&"@everyone", &format!("@{}everyone", _ZERO_WIDTH))
+        .replace(&"@here", &format!("@{}here", _ZERO_WIDTH))
+}
 
-// UNIMPLEMENTED: function `_resolve_source_channel` has unannotated parameter(s): message (core/general/commentgacha/cog.py:178:0)
+pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
+    let mut content = {
+        let __v = (message
+            .get("content")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap()))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    };
+    let mut trigger_at = __xlate_str_find(&content, &TRIGGER_PHRASE);
+    let mut tail = if trigger_at >= 0 {
+        __xlate_slice_str(
+            &content,
+            Some(trigger_at + ((TRIGGER_PHRASE).chars().count() as i64) as i64),
+            None,
+            None,
+        )
+    } else {
+        ""
+    };
+    for mentioned in {
+        let __v = (message
+            .get("channel_mentions")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    } {
+        if tail.contains(&format!("<#{}>", mentioned.id)) {
+            return Some(mentioned);
+        }
+    }
+    let mut r#match = __data__TRAILING_CHANNEL_RE().search(&tail);
+    if r#match.is_none() {
+        return Some(message.channel);
+    }
+    let mut guild = message
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut name = r#match.as_ref().unwrap().group(1);
+    let mut candidates = {
+        let __v = ({
+            let _ = &guild;
+            ()
+        })
+        .clone();
+        if __v {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .into_iter()
+    .collect::<Vec<_>>()
+        + {
+            let __v = ({
+                let _ = &guild;
+                ()
+            })
+            .clone();
+            if __v {
+                __v
+            } else {
+                vec![]
+            }
+        }
+        .into_iter()
+        .collect::<Vec<_>>();
+    for candidate in candidates {
+        if getattr(candidate, "name", ()) == name {
+            return Some(candidate);
+        }
+    }
+    None
+}
 
 // UNIMPLEMENTED: class CommentGachaCog: inheritance from commands.Cog is not supported in v1 (core/general/commentgacha/cog.py:206:0)
 

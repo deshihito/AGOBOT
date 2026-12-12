@@ -2,51 +2,69 @@
  "source": "core/support/worldbox/link.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 113,
- "partial": 5,
+ "total": 270,
+ "full": 250,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "core/support/worldbox/link.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_as_dict` has unannotated parameter(s): raw"
+   "src": "core/support/worldbox/link.py:37:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
   },
   {
-   "src": "core/support/worldbox/link.py:45:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `is_channel_id` has unannotated parameter(s): value"
+   "src": "core/support/worldbox/link.py:41:25",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/worldbox/link.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_union_link` has unannotated parameter(s): raw"
+   "src": "core/support/worldbox/link.py:57:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/worldbox/link.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_union_events` has unannotated parameter(s): raw"
+   "src": "core/support/worldbox/link.py:61:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/worldbox/link.py:98:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `payload` has an unsupported type annotation"
+   "src": "core/support/worldbox/link.py:67:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/worldbox/link.py:104:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "src": "core/support/worldbox/link.py:78:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/worldbox/link.py:108:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_nation_guild_ids` has unannotated parameter(s): raw"
+   "src": "core/support/worldbox/link.py:116:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/worldbox/link.py:117:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/worldbox/link.py:119:36",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/worldbox/link.py:119:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
   },
   {
    "src": "core/support/worldbox/link.py:122:0",
@@ -79,6 +97,24 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/worldbox/link.py:115:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/worldbox/link.py:118:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/worldbox/link.py:119:11",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -2397,6 +2397,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3702,9 +3761,10 @@ impl MinimalPanel {
 pub async fn drain_background_records() {
     let mut tasks = action_usage
         ._background_tasks
-        .into_iter()
+        .iter()
+        .cloned()
         .collect::<Vec<_>>();
-    if tasks {
+    if !(tasks).is_empty() {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
 }
@@ -3810,26 +3870,32 @@ impl PanelLayoutViewOnErrorTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.view = Some(serde_json::json!(PanelLayoutView(MinimalPanel::new())));
+        self.view = Some(serde_json::to_value(&(PanelLayoutView(MinimalPanel::new()))).unwrap());
     }
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
-        for done in (true, false).into_iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_panel_ack_race.py:69:12)
+        for done in {
+            let __t = ((true, false));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_panel_ack_race.py:69:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
         let mut interaction = fake_interaction(true);
         (self.view.on_error(interaction, RuntimeError("boom"))).await;
-        interaction.followup.send.assert_awaited_once();
-        let (mut args, mut kwargs) = interaction.followup.send.call_args;
+        interaction.get_attr("followup").send.assert_awaited_once();
+        let (mut args, mut kwargs) = interaction.get_attr("followup").send.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_normal_error_is_shown_via_response_when_not_done(&mut self) {
         let mut interaction = fake_interaction(false);
         (self.view.on_error(interaction, RuntimeError("boom"))).await;
-        interaction.response.send_message.assert_awaited_once();
-        let (mut args, mut kwargs) = interaction.response.send_message.call_args;
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+        let (mut args, mut kwargs) = interaction.get_attr("response").send_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -3911,7 +3977,10 @@ impl ReportCallbackErrorTest {
     }
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:95:8)
-        for done in (true, false).into_iter() {
+        for done in {
+            let __t = ((true, false));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_panel_ack_race.py:98:12)
         }
     }
@@ -3919,8 +3988,8 @@ impl ReportCallbackErrorTest {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:106:8)
         let mut interaction = fake_interaction(true);
         (report_callback_error(interaction, "テスト用")).await;
-        interaction.followup.send.assert_awaited_once();
-        let (mut args, mut _kwargs) = interaction.followup.send.call_args;
+        interaction.get_attr("followup").send.assert_awaited_once();
+        let (mut args, mut _kwargs) = interaction.get_attr("followup").send.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }
@@ -4222,7 +4291,7 @@ impl LotteryAckOrderTest {
         async fn defer(kwargs: HashMap<String, Value>) {
             events.push("defer".to_string());
         }
-        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(123)), ("guild".to_string(), serde_json::json!(())), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(456))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_ack_race.py:225:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4361,30 +4430,51 @@ impl SlowCallbackRaceTest {
         let mut interaction = __XlateNamespace::new(vec![
             (
                 "type".to_string(),
-                serde_json::json!(discord.InteractionType.component),
+                serde_json::to_value(&(discord.InteractionType.component)).unwrap(),
             ),
             (
                 "data".to_string(),
-                serde_json::json!({ "custom_id": "panel:general:history" }),
+                serde_json::Value::Object(
+                    vec![(
+                        ("custom_id").to_string(),
+                        serde_json::to_value(&("panel:general:history")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
             ),
-            ("guild_id".to_string(), serde_json::json!(123)),
-            ("guild".to_string(), serde_json::json!(())),
+            (
+                "guild_id".to_string(),
+                serde_json::to_value(&(123)).unwrap(),
+            ),
+            ("guild".to_string(), serde_json::to_value(&(())).unwrap()),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(456)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(456)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         interaction.set_attr(
             "response",
-            serde_json::json!(FakeResponse::new(serde_json::json!(|| interaction))),
+            serde_json::to_value(
+                &(FakeResponse::new(serde_json::to_value(&(|| interaction)).unwrap())),
+            )
+            .unwrap(),
         );
-        interaction.set_attr("followup", serde_json::json!(FakeFollowup::new()));
+        interaction.set_attr(
+            "followup",
+            serde_json::to_value(&(FakeFollowup::new())).unwrap(),
+        );
         let mut cog = GeneralCog.__new__(GeneralCog);
-        cog.bot =
-            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::json!(|_name| ()))]);
+        cog.bot = __XlateNamespace::new(vec![(
+            "get_cog".to_string(),
+            serde_json::to_value(&(|_name| ())).unwrap(),
+        )]);
         let mut layout_view = PanelLayoutView(MinimalPanel::new());
         // UNIMPLEMENTED: function `slow_load` has unannotated parameter(s): self (tests/test_panel_ack_race.py:285:8)
         async fn callback() {
@@ -4392,7 +4482,7 @@ impl SlowCallbackRaceTest {
         }
         let mut recovery = panel_recovery.PanelRecoveryCog(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|_name| ()),
+            serde_json::to_value(&(|_name| ())).unwrap(),
         )]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_ack_race.py:298:8)
         todo!(
@@ -4408,9 +4498,9 @@ impl SlowCallbackRaceTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         for (args, kwargs) in interaction.get_attr("followup").sent {
             __xlate_assert_not_in(
-                __XlatePyVal::Str("内部エラー".to_string()),
+                __XlatePyVal::Str(("内部エラー").to_string()),
                 __XlatePyVal::Str(
-                    format!("{}{}", format!("{}", args), format!("{}", kwargs)).to_string(),
+                    (format!("{}{}", format!("{}", args), format!("{}", kwargs))).to_string(),
                 ),
                 self.__base.long_message,
                 None,
@@ -4456,8 +4546,8 @@ impl RecoveryWaitTest {
     pub fn test_wait_seconds_covers_api_round_trip(&mut self) {
         // project import `cogs.support` resolved via crate::
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::cogs::support::RECOVERY_WAIT_SECONDS),
-            __XlatePyVal::Float(1.5),
+            __XlatePyVal::Float((crate::cogs::support::RECOVERY_WAIT_SECONDS)),
+            __XlatePyVal::Float((1.5)),
             self.__base.long_message,
             None,
         );

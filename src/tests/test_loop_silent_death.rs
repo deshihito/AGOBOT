@@ -660,6 +660,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1917,7 +1976,8 @@ pub use crate::core::support::sns::SnsSupportMixin;
 
 // project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioCog, save_radio_settings (tests/test_loop_silent_death.py:29:0)
+pub use crate::core::vc::radio::save_radio_settings;
+// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioCog (tests/test_loop_silent_death.py:29:0)
 
 // project import `core.vc.globalvc` resolved via crate::
 
@@ -2030,9 +2090,9 @@ impl GlobalVCLoopSurvivalTest {
     }
     pub async fn asyncSetUp(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_loop_silent_death.py:44:8)
-        self.saved = Some(serde_json::json!(dict(gvc.GLOBAL_ROOMS)));
+        self.saved = Some(serde_json::to_value(&(dict(gvc.GLOBAL_ROOMS))).unwrap());
         gvc.GLOBAL_ROOMS.clear();
-        self.cog = Some(serde_json::json!(gvc.GlobalVCCog(self.bot)));
+        self.cog = Some(serde_json::to_value(&(gvc.GlobalVCCog(self.bot))).unwrap());
     }
     pub async fn asyncTearDown(&mut self) {
         (self.manager.close()).await;
@@ -2306,8 +2366,28 @@ impl RadioSupervisorSurvivalTest {
     }
     pub async fn test_supervisor_skips_failing_guild_and_continues(&mut self) {
         let (mut guild1, mut guild2) = (FakeGuild::new(1), FakeGuild::new(2));
-        for guild in (guild1, guild2).into_iter() {
-            (save_radio_settings(guild.id)).await;
+        for guild in {
+            let __t = ((guild1, guild2));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            (save_radio_settings(
+                guild.id,
+                HashMap::from([
+                    (
+                        "always_on".to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        "playing".to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        "channel_id".to_string(),
+                        serde_json::to_value(&(guild.channel.id)).unwrap(),
+                    ),
+                ]),
+            ))
+            .await;
         }
         let mut cog = self.make_cog(vec![guild1, guild2]);
         cog.start_radio = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");

@@ -95,6 +95,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1233,6 +1241,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2519,7 +2586,7 @@ impl DeckTest {
             self.__base.long_message,
             None,
         );
-        for color in COLORS.into_iter() {
+        for color in (COLORS).iter().cloned() {
             for (num, cnt) in COUNTS.iter() {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             }
@@ -2555,7 +2622,46 @@ impl DeckTest {
     }
 }
 
-// UNIMPLEMENTED: return type of `rigged_game` cannot be determined uniquely from its return statements (tests/test_hanabi.py:21:0)
+pub fn rigged_game() -> HanabiGame {
+    let mut g = HanabiGame::new(vec![10, 20], __XlateRandom::new_seeded(0));
+    g.hands = HashMap::from([
+        (
+            10,
+            vec![("赤", 1), ("青", 2), ("黄", 3), ("緑", 4), ("白", 5)],
+        ),
+        (
+            20,
+            vec![("赤", 2), ("青", 1), ("黄", 1), ("緑", 1), ("白", 1)],
+        ),
+    ]);
+    g.knowledge = g
+        .hands
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (uid, hand) = __comp_item.clone();
+            Some((
+                uid,
+                hand.iter()
+                    .map(|_| HashMap::from([("color".to_string(), ()), ("number".to_string(), ())]))
+                    .collect::<Vec<_>>(),
+            ))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    g.deck = {
+        let __seq = (vec![("赤", 3)]);
+        let __n = (10).max(0) as usize;
+        __seq
+            .iter()
+            .cloned()
+            .cycle()
+            .take(__seq.len() * __n)
+            .collect::<Vec<_>>()
+    };
+    g
+}
 
 pub struct HanabiFlowTest {
     pub __base: __XlateTestCase,
@@ -2608,38 +2714,76 @@ impl HanabiFlowTest {
     }
     pub fn test_hint_marks_all_matching_and_costs_token(&mut self) {
         let mut g = rigged_game();
-        let mut result = g.hint(10, 20, "number", 1);
+        let mut result = g.hint(10, 20, "number".to_string(), 1);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.hints) as i128),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (1, 2, 3, 4)
-                    .into_iter()
-                    .all(|i| g.knowledge[20 as usize][*i]["number"] == 1),
+                ({
+                    let __t = ((1, 2, 3, 4));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+                }
+                .all(|i| {
+                    (__xlate_index(
+                        &g.knowledge
+                            .get(&20)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 20)))
+                            .clone(),
+                        *i as i64,
+                    ))
+                    .get("number")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "number")))
+                    .clone()
+                        == 1
+                })),
             ),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((__xlate_index(
+                    &g.knowledge
+                        .get(&20)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 20)))
+                        .clone(),
+                    0 as i64,
+                ))
+                .get("number")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "number")))
+                .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_hint_no_match_rejected_without_cost(&mut self) {
         let mut g = rigged_game();
-        let mut result = g.hint(10, 20, "number", 4);
+        let mut result = g.hint(10, 20, "number".to_string(), 4);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.hints) as i128),
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2649,8 +2793,16 @@ impl HanabiFlowTest {
         let mut g = rigged_game();
         let mut result = g.play(10, 0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (g.piles
+                    .get("赤")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "赤")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         result = g.play(20, 0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2659,8 +2811,11 @@ impl HanabiFlowTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g2.fuse) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_discard_restores_hint_and_blocked_when_full(&mut self) {
@@ -2671,23 +2826,48 @@ impl HanabiFlowTest {
         g.hints = 5;
         let mut result = g.discard(10, 0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.hints) as i128),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_three_misses_finish(&mut self) {
         let mut g = rigged_game();
         for _ in 0..3 {
             let mut actor = g.current;
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_hanabi.py:74:12)
+            g.hands
+                .get(&actor)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
+                .clone()[0 as usize] = ("青", 5);
             let mut result = g.play(actor, 0);
             todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.fuse) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.finished)),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = match &(g.fail_reason) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_score_is_piles_sum(&mut self) {
         let mut g = rigged_game();

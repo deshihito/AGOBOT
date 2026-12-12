@@ -2,15 +2,51 @@
  "source": "code-harness/harness/web/gateway.py",
  "from": "python",
  "to": "rust",
- "total": 7,
- "full": 3,
- "partial": 3,
+ "total": 86,
+ "full": 70,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "code-harness/harness/web/gateway.py:16:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_lock` has no usable type annotation (from the __init__ parameter)"
+   "src": "code-harness/harness/web/gateway.py:22:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:28:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:33:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:45:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:51:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:60:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_check` has unannotated parameter(s): payload"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:70:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_chat` has unannotated parameter(s): payload"
   }
  ],
  "partial_notes": [
@@ -31,9 +67,47 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:18:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:27:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:32:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:38:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:44:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:48:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `handle_models` inferred as `(i64, Value)`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

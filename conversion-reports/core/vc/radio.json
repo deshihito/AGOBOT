@@ -2,8 +2,8 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 77,
+ "total": 157,
+ "full": 133,
  "partial": 5,
  "unsupported": [
   {
@@ -31,22 +31,52 @@
    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
-   "src": "core/vc/radio.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `clean_radio_settings` has unannotated parameter(s): raw"
+   "src": "core/vc/radio.py:73:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/radio.py:87:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function radio_settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/vc/radio.py:76:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/radio.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function save_radio_settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/vc/radio.py:77:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/vc/radio.py:77:42",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/vc/radio.py:82:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/radio.py:83:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/radio.py:88:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/radio.py:92:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "core/vc/radio.py:95:0",

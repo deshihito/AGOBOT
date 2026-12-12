@@ -714,6 +714,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2036,7 +2095,21 @@ impl BoardAiTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `empty_shogi` cannot be determined uniquely from its return statements (tests/test_board_ai.py:13:4)
+    pub fn empty_shogi(&mut self) -> ShogiGame {
+        let mut game = ShogiGame::new();
+        game.board = (0..9)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                (0..9)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|_| ())
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        game
+    }
     pub fn test_othello_difficulties_return_legal_moves(&mut self) {
         let mut board = new_board();
         for difficulty in 1..11 {
@@ -2051,7 +2124,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (promote, drop_type, move, dest, game, source) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (promote, drop_type, game, move, source, dest) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -2092,7 +2165,7 @@ impl BoardAiTest {
             .collect::<Vec<_>>();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:54:8)
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.make_move((3, 3), (2, 3), true, None)),
+            __XlatePyVal::Bool((game.make_move((3, 3), (2, 3), true, None))),
             self.__base.long_message,
             None,
         );
@@ -2100,7 +2173,7 @@ impl BoardAiTest {
         game.turn = Color.SENTE;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:59:8)
         __xlate_assert_true(
-            __XlatePyVal::Bool(game.make_move((), (4, 4), false, PieceType.ROOK)),
+            __XlatePyVal::Bool((game.make_move((), (4, 4), false, PieceType.ROOK))),
             self.__base.long_message,
             None,
         );
@@ -2116,8 +2189,10 @@ impl BoardAiTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:66:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:67:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:68:8)
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.make_move((7, 4), (7, 3), false, None))),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
@@ -2159,8 +2234,16 @@ impl BoardAiTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:108:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:109:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:110:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.is_in_check(Color.SENTE))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.is_checkmate(Color.SENTE, true))),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2295,15 +2378,24 @@ impl ShogiMoveFlowTest {
         }
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = __XlateNamespace::new(vec![
-            ("response".to_string(), serde_json::json!(Response())),
+            (
+                "response".to_string(),
+                serde_json::to_value(&(Response())).unwrap(),
+            ),
             (
                 "message".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "channel".to_string(),
-                    serde_json::json!(channel)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(&(channel)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("channel".to_string(), serde_json::json!(channel)),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(channel)).unwrap(),
+            ),
         ]);
         (cog.handle_select(interaction, session, dict(labels), "A")).await;
         (cog.handle_select(interaction, session, dict(labels), "B")).await;
@@ -2416,7 +2508,7 @@ impl ShogiMoveFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        interaction.followup.reset_mock();
+        interaction.get_attr("followup").reset_mock();
         (cog.handle_select(
             interaction,
             session,
@@ -2433,8 +2525,8 @@ impl ShogiMoveFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        interaction.followup.send.assert_awaited_once();
-        let (_, mut kwargs) = interaction.followup.send.call_args;
+        interaction.get_attr("followup").send.assert_awaited_once();
+        let (_, mut kwargs) = interaction.get_attr("followup").send.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -2481,7 +2573,25 @@ impl ShogiPaginationTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `drop_setup` cannot be determined uniquely from its return statements (tests/test_board_ai.py:230:4)
+    pub fn drop_setup(&mut self) -> ShogiGame {
+        let mut game = ShogiGame::new();
+        game.board = (0..9)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                (0..9)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|_| ())
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:233:8)
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:234:8)
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:235:8)
+        game.turn = Color.SENTE;
+        game
+    }
     pub fn test_drop_destinations_are_all_reachable_across_pages(&mut self) {
         let mut game = self.drop_setup();
         let mut drops = game.get_drop_squares(PieceType.ROOK);
@@ -2542,7 +2652,7 @@ impl ShogiPaginationTest {
         );
         let mut session = __XlateNamespace::new(vec![(
             "state".to_string(),
-            serde_json::json!("select_drop_dest"),
+            serde_json::to_value(&("select_drop_dest")).unwrap(),
         )]);
         let mut view = ShogiMoveView((), session, labels);
         let mut options = view.select.options;
@@ -2556,12 +2666,12 @@ impl ShogiPaginationTest {
     }
     pub fn test_shogi_has_no_reaction_input_path(&mut self) {
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(Shogi, "on_reaction_add")),
+            __XlatePyVal::Bool((hasattr(Shogi, "on_reaction_add"))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(hasattr(Shogi(()), "reaction_sessions")),
+            __XlatePyVal::Bool((hasattr(Shogi(()), "reaction_sessions"))),
             self.__base.long_message,
             None,
         );
@@ -2667,7 +2777,7 @@ impl ShogiPageTurnTest {
             }
         }
         let mut channel = __XlateNamespace::new(vec![]);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(Response())), ("message".to_string(), serde_json::json!(__XlateNamespace::new(vec![("channel".to_string(), serde_json::json!(channel))]))), ("channel".to_string(), serde_json::json!(channel)), ("followup".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(Response())).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(channel)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(channel)).unwrap()), ("followup".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         (cog.handle_select(interaction, session, labels, PAGE_NEXT_VALUE)).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2680,9 +2790,9 @@ impl ShogiPageTurnTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
+                (todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
                     .into_iter()
-                    .all(|__x| __x),
+                    .all(|__x| __x)),
             ),
             self.__base.long_message,
             None,

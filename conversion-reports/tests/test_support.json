@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 966,
- "full": 769,
- "partial": 60,
+ "full": 770,
+ "partial": 59,
  "unsupported": [
   {
    "src": "tests/test_support.py:4:0",
@@ -1009,18 +1009,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_support.py:268:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_support.py:279:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_support.py:302:16",

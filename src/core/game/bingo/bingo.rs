@@ -101,6 +101,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -961,59 +969,118 @@ pub const SIZE: i64 = 5;
 #[derive(Debug)]
 pub struct BingoCard {
     pub grid: Option<Value>,
-    pub marked: Option<Value>,
+    pub marked: Vec<Vec<bool>>,
 }
 impl BingoCard {
     pub fn new(grid: Value) -> Self {
         let mut __this = Self {
             grid: None,
-            marked: None,
+            marked: Vec::new(),
         };
         __this.grid = Some(grid);
-        __this.marked = Some(serde_json::json!((0..SIZE)
+        __this.marked = (0..SIZE)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| vec![false] * SIZE)
-            .collect::<Vec<_>>()));
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/bingo/bingo.py:19:8)
+            .map(|_| {
+                let __seq = (vec![false]);
+                let __n = (SIZE).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        self.marked[2 as usize][2 as usize] = true;
         __this
     }
     // UNIMPLEMENTED: return type of `generate` cannot be determined uniquely from its return statements (core/game/bingo/bingo.py:22:4)
     pub fn mark(&mut self, number: i64) -> bool {
         for r in 0..SIZE {
             for c in 0..SIZE {
-                if self.grid[r as usize][c as usize] == number {
-                    // UNIMPLEMENTED: assignment target is unsupported (core/game/bingo/bingo.py:36:20)
+                if (self.grid[r as usize])
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    == number
+                {
+                    self.marked[r as usize][c as usize] = true;
                     return true;
                 }
             }
         }
         false
     }
-    // UNIMPLEMENTED: return type of `_lines` cannot be determined uniquely from its return statements (core/game/bingo/bingo.py:40:4)
+    pub fn _lines(&mut self) -> Vec<String> {
+        let mut lines = vec![];
+        for r in 0..SIZE {
+            lines.push(
+                (0..SIZE)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|c| (r, *c))
+                    .collect::<Vec<_>>(),
+            );
+        }
+        for c in 0..SIZE {
+            lines.push(
+                (0..SIZE)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|r| (*r, c))
+                    .collect::<Vec<_>>(),
+            );
+        }
+        lines.push(
+            (0..SIZE)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|i| (*i, *i))
+                .collect::<Vec<_>>(),
+        );
+        lines.push(
+            (0..SIZE)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|i| (*i, SIZE - 1 - *i))
+                .collect::<Vec<_>>(),
+        );
+        lines
+    }
     pub fn has_bingo(&mut self) -> bool {
-        self._lines()
-            .into_iter()
-            .any(|line| *line.into_iter().all(|(r, c)| self.marked[r][c]))
+        self._lines().iter().any(|line| {
+            *line
+                .chars()
+                .map(|__c| __c.to_string())
+                .all(|(r, c)| __xlate_index(&__xlate_index(&self.marked, r as i64), c as i64))
+        })
     }
     pub fn is_reach(&mut self) -> bool {
         if self.has_bingo() {
             return false;
         }
-        self._lines().into_iter().any(|line| {
+        self._lines().iter().any(|line| {
             *line
-                .into_iter()
-                .filter(|(r, c)| !(self.marked[r][c]))
+                .chars()
+                .map(|__c| __c.to_string())
+                .filter(|(r, c)| !(__xlate_index(&__xlate_index(&self.marked, r as i64), c as i64)))
                 .count() as i64
                 == 1
         })
     }
     pub fn marks_needed(&mut self) -> i64 {
         self._lines()
-            .into_iter()
+            .iter()
+            .cloned()
             .map(|line| {
-                line.into_iter()
-                    .filter(|(r, c)| !(self.marked[r][c]))
+                line.chars()
+                    .map(|__c| __c.to_string())
+                    .filter(|(r, c)| {
+                        !(__xlate_index(&__xlate_index(&self.marked, r as i64), c as i64))
+                    })
                     .count() as i64
             })
             .iter()
@@ -1038,10 +1105,15 @@ pub fn format_card(card: BingoCard) -> String {
     for r in 0..SIZE {
         let mut cells: Vec<String> = Vec::new();
         for c in 0..SIZE {
-            let mut value = card.grid[r as usize][c as usize];
+            let mut value = (card.grid[r as usize])
+                .get((c) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone();
             if value.is_none() {
                 cells.push(" ★ ".to_string());
-            } else if card.marked[r as usize][c as usize] {
+            } else if __xlate_index(&__xlate_index(&card.marked, r as i64), c as i64) {
                 cells.push(format!("[{}]", todo!("UNIMPLEMENTED: f-string format spec `2d` on a value whose type is not statically known is unsupported")));
             } else {
                 cells.push(format!(" {} ", todo!("UNIMPLEMENTED: f-string format spec `2d` on a value whose type is not statically known is unsupported")));

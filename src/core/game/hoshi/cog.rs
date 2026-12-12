@@ -5,6 +5,8 @@
 //! めくれ結果だけ で、中身は最後まで共有面に出ない（秘匿の構造担保）。
 //! 操作フェーズごとにパネルを差し替える（配置/競り/めくり）。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -297,7 +299,77 @@ pub fn status_text(game: HoshiGame) -> String {
     lines.join("\n")
 }
 
-// UNIMPLEMENTED: function board_rows: return type annotation has no Rust equivalent in v1 (core/game/hoshi/cog.py:40:0)
+pub fn board_rows(game: HoshiGame) -> Vec<Value> {
+    let mut rows: Vec<Value> = Vec::new();
+    for (i, uid) in game
+        .players
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let mut label = format!("プレイヤー{}", i + 1);
+        if game.eliminated.contains(&uid) {
+            label.push_str("（脱落）");
+        } else {
+            label.push_str(&format!(
+                "（成功{}/2）",
+                game.wins
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone()
+            ));
+        }
+        rows.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("label").to_string(),
+                    serde_json::to_value(&(label)).unwrap(),
+                ),
+                (
+                    ("stack").to_string(),
+                    serde_json::to_value(
+                        &((game
+                            .stacks
+                            .get(&uid)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                            .clone())
+                        .len() as i64),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("flipped").to_string(),
+                    serde_json::to_value(
+                        &(game
+                            .flipped
+                            .iter()
+                            .filter_map(|__comp_item| {
+                                let (owner, kind) = __comp_item.clone();
+                                if owner == uid {
+                                    Some(kind)
+                                } else {
+                                    None
+                                }
+                            })
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("active").to_string(),
+                    serde_json::to_value(
+                        &(game.phase.as_str() != "done" && getattr(game, "current", ()) == uid),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    rows
+}
 
 // UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/hoshi/cog.py:58:0)
 

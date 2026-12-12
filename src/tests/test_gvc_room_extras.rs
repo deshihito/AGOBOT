@@ -1199,6 +1199,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2470,10 +2529,10 @@ pub struct RoomStateTestCase {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
     pub store: Option<Value>,
-    pub _rooms: Option<Value>,
-    pub _global: Option<Value>,
-    pub _links: Option<Value>,
-    pub _chan: Option<Value>,
+    pub _rooms: HashMap<String, RoomConfig>,
+    pub _global: Value,
+    pub _links: HashMap<String, Vec<TextLink>>,
+    pub _chan: HashMap<i64, String>,
 }
 impl RoomStateTestCase {
     pub fn new() -> Self {
@@ -2481,10 +2540,10 @@ impl RoomStateTestCase {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
             store: None,
-            _rooms: None,
-            _global: None,
-            _links: None,
-            _chan: None,
+            _rooms: std::collections::HashMap::new(),
+            _global: serde_json::Value::Null,
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
         };
         __this
     }
@@ -2517,13 +2576,19 @@ impl RoomStateTestCase {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(voice_restore.reset_store(
-            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json")
-        )));
-        self._rooms = Some(serde_json::json!(dict(rooms_mod.ROOMS)));
-        self._global = Some(serde_json::json!(dict(rooms_mod.GLOBAL_ROOMS)));
-        self._links = Some(serde_json::json!(dict(textlink_mod.ROOM_TEXT_LINKS)));
-        self._chan = Some(serde_json::json!(dict(textlink_mod.CHANNEL_TO_ROOM)));
+        self.store = Some(
+            serde_json::to_value(
+                &(voice_restore.reset_store(
+                    std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+                )),
+            )
+            .unwrap(),
+        );
+        self._rooms = rooms_mod.ROOMS.clone();
+        self._global =
+            serde_json::to_value(&(rooms_mod.GLOBAL_ROOMS)).unwrap_or(serde_json::Value::Null);
+        self._links = textlink_mod.ROOM_TEXT_LINKS.clone();
+        self._chan = textlink_mod.CHANNEL_TO_ROOM.clone();
         rooms_mod.ROOMS.clear();
         rooms_mod.GLOBAL_ROOMS.clear();
         textlink_mod.ROOM_TEXT_LINKS.clear();
@@ -2531,13 +2596,13 @@ impl RoomStateTestCase {
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
-        rooms_mod.ROOMS.update(self._rooms);
+        rooms_mod.ROOMS.extend(self._rooms);
         rooms_mod.GLOBAL_ROOMS.clear();
         rooms_mod.GLOBAL_ROOMS.update(self._global);
         textlink_mod.ROOM_TEXT_LINKS.clear();
-        textlink_mod.ROOM_TEXT_LINKS.update(self._links);
+        textlink_mod.ROOM_TEXT_LINKS.extend(self._links);
         textlink_mod.CHANNEL_TO_ROOM.clear();
-        textlink_mod.CHANNEL_TO_ROOM.update(self._chan);
+        textlink_mod.CHANNEL_TO_ROOM.extend(self._chan);
         self.tmp.cleanup();
     }
 }
@@ -2565,10 +2630,10 @@ impl FakeChannel {
         __this.allow_webhook = allow_webhook;
         __this.sent = vec![];
         __this.webhook = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(777)),
+            ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
             (
                 "url".to_string(),
-                serde_json::json!("https://example.invalid/wh"),
+                serde_json::to_value(&("https://example.invalid/wh")).unwrap(),
             ),
         ]);
         __this
@@ -2602,10 +2667,13 @@ impl FakeResponder {
             sent: Vec::new(),
         };
         __this.user = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(user_id)),
-            ("voice".to_string(), serde_json::json!(())),
+            ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+            ("voice".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        )]);
         __this.channel = None;
         __this.sent = vec![];
         __this

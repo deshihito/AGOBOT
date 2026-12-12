@@ -18,10 +18,25 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -678,6 +693,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1947,11 +2021,119 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // UNIMPLEMENTED: return type of `_main_tree` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:47:0)
 
-// UNIMPLEMENTED: return type of `dispatch_cog_names` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:51:0)
+pub fn dispatch_cog_names() -> HashSet<Value> {
+    let mut names = std::collections::HashSet::new();
+    for node in ast.walk(_main_tree()) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && node.name == "_restore_voice_sessions"
+        {
+            for sub in ast.walk(node) {
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                {
+                    for elt in sub.iter.elts {
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                            && todo!(
+                                "UNIMPLEMENTED: isinstance target/class is not statically known"
+                            )
+                        {
+                            {
+                                names.insert(elt.value);
+                            };
+                        }
+                    }
+                }
+            }
+        }
+    }
+    names
+}
 
 // UNIMPLEMENTED: return type of `logged_game_cog_ids` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:64:0)
 
-// UNIMPLEMENTED: return type of `restore_capable_game_cogs` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:77:0)
+pub fn restore_capable_game_cogs() -> Value {
+    let mut found = serde_json::Value::Object(vec![].into_iter().collect());
+    for (label, module_path) in {
+        let __t = (crate::cogs::game::_FEATURE_MODULES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+            __t.8.clone(),
+            __t.9.clone(),
+            __t.10.clone(),
+            __t.11.clone(),
+            __t.12.clone(),
+            __t.13.clone(),
+            __t.14.clone(),
+            __t.15.clone(),
+            __t.16.clone(),
+            __t.17.clone(),
+            __t.18.clone(),
+            __t.19.clone(),
+            __t.20.clone(),
+            __t.21.clone(),
+            __t.22.clone(),
+            __t.23.clone(),
+            __t.24.clone(),
+            __t.25.clone(),
+            __t.26.clone(),
+            __t.27.clone(),
+            __t.28.clone(),
+            __t.29.clone(),
+            __t.30.clone(),
+            __t.31.clone(),
+            __t.32.clone(),
+            __t.33.clone(),
+            __t.34.clone(),
+            __t.35.clone(),
+            __t.36.clone(),
+            __t.37.clone(),
+            __t.38.clone(),
+            __t.39.clone(),
+            __t.40.clone(),
+            __t.41.clone(),
+            __t.42.clone(),
+            __t.43.clone(),
+            __t.44.clone(),
+            __t.45.clone(),
+            __t.46.clone(),
+            __t.47.clone(),
+            __t.48.clone(),
+            __t.49.clone(),
+            __t.50.clone(),
+            __t.51.clone(),
+            __t.52.clone(),
+            __t.53.clone(),
+            __t.54.clone(),
+            __t.55.clone(),
+            __t.56.clone(),
+        ]
+        .into_iter()
+    } {
+        let mut module = importlib.import_module(module_path);
+        let mut names = vars(module)
+            .values()
+            .into_iter()
+            .filter(|obj| {
+                inspect.isclass(obj)
+                    && issubclass(obj, commands.Cog)
+                    && obj.__module__ == module.__name__
+                    && hasattr(obj, "restore_after_restart")
+            })
+            .map(|obj| obj.__name__)
+            .collect::<Vec<_>>();
+        if names {
+            found[label] = serde_json::to_value(&(names)).unwrap();
+        }
+    }
+    found
+}
 
 pub struct RestoreWiringTest {
     pub __base: __XlateTestCase,
@@ -2016,33 +2198,33 @@ impl RestoreWiringTest {
     }
     pub fn setUpClass() {
         *RestoreWiringTest::__classvar_dispatch().lock().unwrap() =
-            Some(serde_json::json!(dispatch_cog_names()));
+            Some(serde_json::to_value(&(dispatch_cog_names())).unwrap());
         *RestoreWiringTest::__classvar_game_cogs().lock().unwrap() =
-            Some(serde_json::json!(restore_capable_game_cogs()));
+            Some(restore_capable_game_cogs());
         *RestoreWiringTest::__classvar_logged_ids().lock().unwrap() =
-            Some(serde_json::json!(logged_game_cog_ids()));
+            Some(serde_json::to_value(&(logged_game_cog_ids())).unwrap());
     }
     pub fn test_dispatch_list_found(&mut self) {
         __xlate_assert_in(
-            __XlatePyVal::Str("VoiceCog".to_string()),
-            match &RestoreWiringTest::__classvar_dispatch()
+            __XlatePyVal::Str(("VoiceCog").to_string()),
+            match &(RestoreWiringTest::__classvar_dispatch()
                 .lock()
                 .unwrap()
-                .clone()
+                .clone())
             {
-                Some(__pyv_1) => __xlate_py_from_json(__pyv_1),
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            match &RestoreWiringTest::__classvar_game_cogs()
+            match &(RestoreWiringTest::__classvar_game_cogs()
                 .lock()
                 .unwrap()
-                .clone()
+                .clone())
             {
-                Some(__pyv_3) => __xlate_py_from_json(__pyv_3),
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2050,12 +2232,105 @@ impl RestoreWiringTest {
         );
     }
     pub fn test_every_game_id_has_exactly_one_restore_cog(&mut self) {
-        for game_id in crate::core::game::hub::game_restore::GAME_IDS.into_iter() {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_restore_wiring.py:106:12)
+        for game_id in {
+            let __t = (crate::core::game::hub::game_restore::GAME_IDS);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+                __t.9.clone(),
+                __t.10.clone(),
+                __t.11.clone(),
+                __t.12.clone(),
+            ]
+            .into_iter()
+        } {
+            let __ut_label_5 = vec![format!(
+                "game_id={}",
+                __xlate_py_repr(&__XlatePyVal::Str((game_id).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_4 = __xlate_catch(|| {
+                __xlate_assert_in(
+                    __XlatePyVal::Str((game_id).to_string()),
+                    match &(RestoreWiringTest::__classvar_game_cogs()
+                        .lock()
+                        .unwrap()
+                        .clone())
+                    {
+                        Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                        None => __XlatePyVal::Null,
+                    },
+                    self.__base.long_message,
+                    Some(format!(
+                        "{}",
+                        format!(
+                            "{}: 復旧可能な cog が登録テーブルから見つかりません",
+                            game_id
+                        )
+                    )),
+                );
+                __xlate_assert_eq(
+                    __XlatePyVal::Int(
+                        (__len(
+                            &RestoreWiringTest::__classvar_game_cogs()
+                                .lock()
+                                .unwrap()
+                                .clone()[game_id],
+                        )) as i128,
+                    ),
+                    __XlatePyVal::Int((1) as i128),
+                    self.__base.long_message,
+                    Some(format!(
+                        "{}",
+                        format!(
+                            "{}: 復旧可能な cog が複数あります {}",
+                            game_id,
+                            __str_of(
+                                &RestoreWiringTest::__classvar_game_cogs()
+                                    .lock()
+                                    .unwrap()
+                                    .clone()[game_id]
+                            )
+                        )
+                    )),
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_4 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_5, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_every_game_cog_is_dispatched(&mut self) {
-        for game_id in crate::core::game::hub::game_restore::GAME_IDS.into_iter() {
+        for game_id in {
+            let __t = (crate::core::game::hub::game_restore::GAME_IDS);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+                __t.9.clone(),
+                __t.10.clone(),
+                __t.11.clone(),
+                __t.12.clone(),
+            ]
+            .into_iter()
+        } {
             for cog_name in RestoreWiringTest::__classvar_game_cogs()
                 .lock()
                 .unwrap()

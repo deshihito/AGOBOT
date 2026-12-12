@@ -6,6 +6,17 @@
 
 use serde_json::Value;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -131,28 +142,45 @@ impl ThirtyOneGame {
             finished: false,
             winner: None,
         };
-        let mut ids = player_ids
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>();
+        let mut ids = {
+            let __v = (player_ids);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
         if !({
             let __cmp_0 = ((ids).len() as i64);
             (2 <= __cmp_0) && (__cmp_0 <= 8)
         }) {
             __xlate_raise("ValueError", format!("{}", "31ゲームは2〜8人です"));
         }
-        __this.players = Some(serde_json::json!(ids));
-        __this.alive = Some(serde_json::json!(ids.into_iter().collect::<Vec<_>>()));
+        __this.players = Some(serde_json::to_value(&(ids)).unwrap());
+        __this.alive =
+            Some(serde_json::to_value(&(ids.iter().cloned().collect::<Vec<_>>())).unwrap());
         __this.total = 0;
-        __this.turn_index = Some(serde_json::json!(0));
+        __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.eliminated = vec![];
-        __this.last_said = Some(serde_json::json!(vec![]));
+        __this.last_said = Some(serde_json::to_value(&(vec![])).unwrap());
         __this.finished = false;
         __this.winner = None;
         __this
     }
-    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/thirtyone/thirtyone.py:29:4)
+    pub fn current(&mut self) -> Option<Value> {
+        if self.finished {
+            return None;
+        }
+        Some(self.alive[__pymod(self.turn_index, ((self.alive).len() as i64))])
+    }
     pub fn apply<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `apply` return type annotation has no Rust equivalent")
     }

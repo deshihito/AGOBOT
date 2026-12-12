@@ -924,6 +924,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2193,8 +2252,92 @@ pub use crate::core::support::common::SUPPORT_GENRES;
 // UNIMPLEMENTED: function `child_ids` has unannotated parameter(s): view (tests/test_panel_recovery.py:30:0)
 
 pub fn make_catalog() -> Value {
-    let mut entry = serde_json::json!({ "kind": "slash", "name": "general", "category": "general", "summary": "一般機能のパネル", "usage": "/general", "guide": "ガイド本文", "permissions": vec![], "options": vec![], "aliases": vec![], "guild_only": false, "hidden": false });
-    serde_json::json!({ "categories": vec![HashMap::from([("id".to_string(), "general"), ("label".to_string(), "一般"), ("description".to_string(), "説明"), ("guide".to_string(), "")])], "commands": vec![entry] })
+    let mut entry = serde_json::Value::Object(
+        vec![
+            (
+                ("kind").to_string(),
+                serde_json::to_value(&("slash")).unwrap(),
+            ),
+            (
+                ("name").to_string(),
+                serde_json::to_value(&("general")).unwrap(),
+            ),
+            (
+                ("category").to_string(),
+                serde_json::to_value(&("general")).unwrap(),
+            ),
+            (
+                ("summary").to_string(),
+                serde_json::to_value(&("一般機能のパネル")).unwrap(),
+            ),
+            (
+                ("usage").to_string(),
+                serde_json::to_value(&("/general")).unwrap(),
+            ),
+            (
+                ("guide").to_string(),
+                serde_json::to_value(&("ガイド本文")).unwrap(),
+            ),
+            (
+                ("permissions").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("options").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("aliases").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("guild_only").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                ("hidden").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    serde_json::Value::Object(
+        vec![
+            (
+                ("categories").to_string(),
+                serde_json::to_value(
+                    &(vec![(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("id").to_string(),
+                                serde_json::to_value(&("general")).unwrap(),
+                            ),
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("一般")).unwrap(),
+                            ),
+                            (
+                                ("description").to_string(),
+                                serde_json::to_value(&("説明")).unwrap(),
+                            ),
+                            (("guide").to_string(), serde_json::to_value(&("")).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone()]),
+                )
+                .unwrap(),
+            ),
+            (
+                ("commands").to_string(),
+                serde_json::to_value(&(vec![(entry).clone()])).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
 }
 
 pub struct CustomIdTest {
@@ -2257,8 +2400,14 @@ impl CustomIdTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut specs = vec![__XlateNamespace::new(vec![
-            ("label".to_string(), serde_json::json!("プレイヤー状況")),
-            ("value".to_string(), serde_json::json!("status")),
+            (
+                "label".to_string(),
+                serde_json::to_value(&("プレイヤー状況")).unwrap(),
+            ),
+            (
+                "value".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
         ])];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2275,8 +2424,14 @@ impl CustomIdTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut specs = vec![__XlateNamespace::new(vec![
-            ("label".to_string(), serde_json::json!("プレイヤー状況")),
-            ("value".to_string(), serde_json::json!("status")),
+            (
+                "label".to_string(),
+                serde_json::to_value(&("プレイヤー状況")).unwrap(),
+            ),
+            (
+                "value".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
         ])];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2364,14 +2519,14 @@ impl CustomIdTest {
         let mut ids = child_ids(HelpView(catalog, "general"));
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                std::collections::HashSet::from([
+                (std::collections::HashSet::from([
                     "panel:help:category".to_string(),
                     "panel:help:function".to_string(),
                     "panel:help:guide".to_string(),
                     "panel:help:prev".to_string(),
                     "panel:help:next".to_string(),
                     "panel:help:top".to_string(),
-                ]) <= ids,
+                ]) <= ids),
             ),
             self.__base.long_message,
             Some(format!("{}", ids)),
@@ -2380,20 +2535,20 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut entry = catalog
+        let mut entry = ((catalog)
             .get("commands")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut no_guide = {
             let mut __d = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
             if let serde_json::Value::Object(__m) = &mut __d {
-                __m.insert("guide".to_string(), serde_json::json!(""));
+                __m.insert("guide".to_string(), serde_json::to_value(&("")).unwrap());
             }
             __d
         };
@@ -2457,7 +2612,7 @@ impl FakeBot {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }),
         );
@@ -2628,10 +2783,36 @@ impl FallbackTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cogs = serde_json::json!({ "GeneralCog": __XlateObject::new(), "VoiceHub": __XlateObject::new(), "SupportCog": __XlateObject::new(), "GameHub": __XlateObject::new(), "HelpCog": FakeHelpCog::new(make_catalog()) });
-        self.recovery = Some(serde_json::json!(
-            panel_recovery.PanelRecoveryCog(FakeBot::new(self.cogs))
-        ));
+        self.cogs = serde_json::Value::Object(
+            vec![
+                (
+                    ("GeneralCog").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("VoiceHub").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("SupportCog").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("GameHub").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("HelpCog").to_string(),
+                    serde_json::to_value(&(FakeHelpCog::new(make_catalog()))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        self.recovery = Some(
+            serde_json::to_value(&(panel_recovery.PanelRecoveryCog(FakeBot::new(self.cogs))))
+                .unwrap(),
+        );
     }
     pub async fn dispatch<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `dispatch` has unannotated parameter `interaction`")
@@ -2654,7 +2835,7 @@ impl FallbackTest {
             ("panel:help:next", "cogs.help", "HelpView"),
         ];
         for (custom_id, module_name, class_name) in cases {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, panel_type) escape into enclosing scope (tests/test_panel_recovery.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope (tests/test_panel_recovery.py:233:12)
         }
     }
     pub async fn test_responded_interaction_is_left_alone(&mut self) {
@@ -2664,16 +2845,25 @@ impl FallbackTest {
         );
     }
     pub async fn test_other_custom_ids_are_ignored(&mut self) {
-        for custom_id in (
-            "assist:poll:vote",
-            "support_ticket:create",
-            "giveaway:join:1",
-            "verify_button:123",
-            "panel:unknown:genre",
-            "panel:",
-        )
+        for custom_id in {
+            let __t = ((
+                "assist:poll:vote",
+                "support_ticket:create",
+                "giveaway:join:1",
+                "verify_button:123",
+                "panel:unknown:genre",
+                "panel:",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
             .into_iter()
-        {
+        } {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls) escape into enclosing scope (tests/test_panel_recovery.py:245:12)
         }
     }
@@ -2689,9 +2879,14 @@ impl FallbackTest {
         );
     }
     pub async fn test_missing_cog_sends_fallback_message(&mut self) {
-        self.recovery = Some(serde_json::json!(
-            panel_recovery.PanelRecoveryCog(FakeBot::new(serde_json::json!({})))
-        ));
+        self.recovery = Some(
+            serde_json::to_value(
+                &(panel_recovery.PanelRecoveryCog(FakeBot::new(serde_json::Value::Object(
+                    vec![].into_iter().collect(),
+                )))),
+            )
+            .unwrap(),
+        );
         let mut calls = (self.dispatch(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((calls).len() as i64) as i128),
@@ -2788,8 +2983,15 @@ impl LiveCallbackExpectedTest {
     }
     pub fn setUp(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): _live_callback_expected (tests/test_panel_recovery.py:322:8)
-        self.expected = Some(serde_json::json!(_live_callback_expected));
-        self.cogs = serde_json::json!({ "GeneralCog": __XlateObject::new() });
+        self.expected = Some(serde_json::to_value(&(_live_callback_expected)).unwrap());
+        self.cogs = serde_json::Value::Object(
+            vec![(
+                ("GeneralCog").to_string(),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
     }
     pub fn test_no_connection_info_is_conservative(&mut self) {
         let mut interaction = make_store_interaction("panel:general:genre", ());
@@ -2806,7 +3008,10 @@ impl LiveCallbackExpectedTest {
             MESSAGE_ID,
             HashMap::from([(
                 GENERAL_GENRE_KEY,
-                __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(()))]),
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                )]),
             )]),
         )]);
         let mut interaction = make_store_interaction("panel:general:genre", ());
@@ -2821,7 +3026,7 @@ impl LiveCallbackExpectedTest {
                 GENERAL_GENRE_KEY,
                 __XlateNamespace::new(vec![(
                     "view".to_string(),
-                    serde_json::json!(live_view(true)),
+                    serde_json::to_value(&(live_view(true))).unwrap(),
                 )]),
             )]),
         )]);
@@ -2837,7 +3042,7 @@ impl LiveCallbackExpectedTest {
                 GENERAL_GENRE_KEY,
                 __XlateNamespace::new(vec![(
                     "view".to_string(),
-                    serde_json::json!(live_view(false)),
+                    serde_json::to_value(&(live_view(false))).unwrap(),
                 )]),
             )]),
         )]);
@@ -2851,7 +3056,7 @@ impl LiveCallbackExpectedTest {
                 GENERAL_GENRE_KEY,
                 __XlateNamespace::new(vec![(
                     "view".to_string(),
-                    serde_json::json!(live_view(false)),
+                    serde_json::to_value(&(live_view(false))).unwrap(),
                 )]),
             )]),
         )]);
@@ -2861,7 +3066,7 @@ impl LiveCallbackExpectedTest {
     pub fn test_dynamic_item_match_means_expected(&mut self) {
         let mut bot = StoreBot::new(
             self.cogs,
-            serde_json::json!({}),
+            serde_json::Value::Object(vec![].into_iter().collect()),
             HashMap::from([(__XlatePattern::new(&"panel:.*"), __XlateObject::new())]),
         );
         let mut interaction = make_store_interaction("panel:general:genre", ());
@@ -3013,21 +3218,52 @@ impl RecoveryLivenessFlowTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cogs = serde_json::json!({ "GeneralCog": __XlateObject::new(), "VoiceHub": __XlateObject::new(), "SupportCog": __XlateObject::new(), "GameHub": __XlateObject::new(), "HelpCog": FakeHelpCog::new(make_catalog()) });
+        self.cogs = serde_json::Value::Object(
+            vec![
+                (
+                    ("GeneralCog").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("VoiceHub").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("SupportCog").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("GameHub").to_string(),
+                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                ),
+                (
+                    ("HelpCog").to_string(),
+                    serde_json::to_value(&(FakeHelpCog::new(make_catalog()))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
     }
     // UNIMPLEMENTED: return type of `make_recovery` cannot be determined uniquely from its return statements (tests/test_panel_recovery.py:373:4)
     pub async fn test_dead_panel_reopens_without_waiting(&mut self) {
-        let mut recovery =
-            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
+        let mut recovery = self.make_recovery(serde_json::Value::Object(
+            vec![(
+                ("views").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut interaction = make_store_interaction("panel:general:genre", ());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:381:8)
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.calls).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        let (mut _args, mut kwargs) = interaction.response.calls[0 as usize];
+        let (mut _args, mut kwargs) = interaction.get_attr("response").calls[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -3036,14 +3272,17 @@ impl RecoveryLivenessFlowTest {
             MESSAGE_ID,
             HashMap::from([(
                 GENERAL_GENRE_KEY,
-                __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(()))]),
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                )]),
             )]),
         )]);
         let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
         let mut interaction = make_store_interaction("panel:general:genre", ());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:392:8)
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.calls).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -3056,7 +3295,7 @@ impl RecoveryLivenessFlowTest {
                 GENERAL_GENRE_KEY,
                 __XlateNamespace::new(vec![(
                     "view".to_string(),
-                    serde_json::json!(live_view(false)),
+                    serde_json::to_value(&(live_view(false))).unwrap(),
                 )]),
             )]),
         )]);
@@ -3064,7 +3303,7 @@ impl RecoveryLivenessFlowTest {
         let mut interaction = make_store_interaction("panel:general:genre", ());
         async fn respond_later() {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            interaction.response._done = true;
+            interaction.get_attr("response")._done = true;
         }
         let mut flip = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut started = __xlate_monotonic();
@@ -3075,7 +3314,7 @@ impl RecoveryLivenessFlowTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_cmp(
-            __XlatePyVal::Float(elapsed),
+            __XlatePyVal::Float((elapsed)),
             __XlatePyVal::Int((2) as i128),
             "less",
             self.__base.long_message,
@@ -3089,7 +3328,7 @@ impl RecoveryLivenessFlowTest {
                 GENERAL_GENRE_KEY,
                 __XlateNamespace::new(vec![(
                     "view".to_string(),
-                    serde_json::json!(live_view(false)),
+                    serde_json::to_value(&(live_view(false))).unwrap(),
                 )]),
             )]),
         )]);
@@ -3099,14 +3338,14 @@ impl RecoveryLivenessFlowTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:422:8)
         let mut elapsed = __xlate_monotonic() - started;
         __xlate_assert_cmp(
-            __XlatePyVal::Float(elapsed),
-            __XlatePyVal::Float(0.15),
+            __XlatePyVal::Float((elapsed)),
+            __XlatePyVal::Float((0.15)),
             "greater_equal",
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.calls).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -3115,32 +3354,83 @@ impl RecoveryLivenessFlowTest {
     pub async fn test_expired_interaction_is_handled_quietly(&mut self) {
         let mut error = discord.NotFound(
             __XlateNamespace::new(vec![
-                ("status".to_string(), serde_json::json!(404)),
-                ("reason".to_string(), serde_json::json!("Not Found")),
+                ("status".to_string(), serde_json::to_value(&(404)).unwrap()),
+                (
+                    "reason".to_string(),
+                    serde_json::to_value(&("Not Found")).unwrap(),
+                ),
             ]),
-            serde_json::json!({ "message": "Unknown interaction", "code": 10062 }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("message").to_string(),
+                        serde_json::to_value(&("Unknown interaction")).unwrap(),
+                    ),
+                    (
+                        ("code").to_string(),
+                        serde_json::to_value(&(10062)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
-        let mut recovery =
-            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
+        let mut recovery = self.make_recovery(serde_json::Value::Object(
+            vec![(
+                ("views").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut interaction =
             make_store_interaction("panel:general:genre", RaisingResponse::new(error));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:437:8)
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.calls).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_already_acknowledged_is_handled_quietly(&mut self) {
-        let mut error = discord.HTTPException(__XlateNamespace::new(vec![("status".to_string(), serde_json::json!(400)), ("reason".to_string(), serde_json::json!("Bad Request"))]), serde_json::json!({ "message": "Interaction has already been acknowledged.", "code": 40060 }));
-        let mut recovery =
-            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
+        let mut error = discord.HTTPException(
+            __XlateNamespace::new(vec![
+                ("status".to_string(), serde_json::to_value(&(400)).unwrap()),
+                (
+                    "reason".to_string(),
+                    serde_json::to_value(&("Bad Request")).unwrap(),
+                ),
+            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("message").to_string(),
+                        serde_json::to_value(&("Interaction has already been acknowledged."))
+                            .unwrap(),
+                    ),
+                    (
+                        ("code").to_string(),
+                        serde_json::to_value(&(40060)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
+        let mut recovery = self.make_recovery(serde_json::Value::Object(
+            vec![(
+                ("views").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut interaction =
             make_store_interaction("panel:general:genre", RaisingResponse::new(error));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:450:8)
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.calls).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -3150,21 +3440,37 @@ impl RecoveryLivenessFlowTest {
     pub async fn test_other_http_errors_still_log_and_fallback(&mut self) {
         let mut error = discord.HTTPException(
             __XlateNamespace::new(vec![
-                ("status".to_string(), serde_json::json!(500)),
+                ("status".to_string(), serde_json::to_value(&(500)).unwrap()),
                 (
                     "reason".to_string(),
-                    serde_json::json!("Internal Server Error"),
+                    serde_json::to_value(&("Internal Server Error")).unwrap(),
                 ),
             ]),
-            serde_json::json!({ "message": "Internal Server Error", "code": 0 }),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("message").to_string(),
+                        serde_json::to_value(&("Internal Server Error")).unwrap(),
+                    ),
+                    (("code").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
-        let mut recovery =
-            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
+        let mut recovery = self.make_recovery(serde_json::Value::Object(
+            vec![(
+                ("views").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut interaction =
             make_store_interaction("panel:general:genre", RaisingResponse::new(error));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:465:8)
         __xlate_assert_eq(
-            __XlatePyVal::Int(((interaction.response.calls).len() as i64) as i128),
+            __XlatePyVal::Int(((interaction.get_attr("response").calls).len() as i64) as i128),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,

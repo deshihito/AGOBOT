@@ -2,8 +2,8 @@
  "source": "core/support/api_client.py",
  "from": "python",
  "to": "rust",
- "total": 154,
- "full": 108,
+ "total": 246,
+ "full": 185,
  "partial": 12,
  "unsupported": [
   {
@@ -19,22 +19,46 @@
    "reason": "import `requests` has no Rust mapping"
   },
   {
-   "src": "core/support/api_client.py:26:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
    "src": "core/support/api_client.py:52:11",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/api_client.py:55:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_json_default` has unannotated parameter(s): value"
+   "src": "core/support/api_client.py:56:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:57:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/api_client.py:58:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:59:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `to_integral_value` has no rule"
+  },
+  {
+   "src": "core/support/api_client.py:60:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:62:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/api_client.py:68:8",
@@ -52,19 +76,19 @@
    "src": "core/support/api_client.py:74:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `insert` has unannotated parameter(s): values"
+   "reason": "function insert: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:78:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `upsert` has unannotated parameter(s): values"
+   "reason": "function upsert: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:82:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `update` has unannotated parameter(s): values"
+   "reason": "function update: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:86:4",
@@ -76,43 +100,43 @@
    "src": "core/support/api_client.py:90:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_filter` has unannotated parameter(s): value"
+   "reason": "function _filter: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:94:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `eq` has unannotated parameter(s): value"
+   "reason": "function eq: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:97:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `neq` has unannotated parameter(s): value"
+   "reason": "function neq: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:100:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `gt` has unannotated parameter(s): value"
+   "reason": "function gt: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:103:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `gte` has unannotated parameter(s): value"
+   "reason": "function gte: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:106:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `lt` has unannotated parameter(s): value"
+   "reason": "function lt: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:109:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `lte` has unannotated parameter(s): value"
+   "reason": "function lte: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:112:4",
@@ -130,19 +154,19 @@
    "src": "core/support/api_client.py:118:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `contains` has unannotated parameter(s): value"
+   "reason": "function contains: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:121:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `is_` has unannotated parameter(s): value"
+   "reason": "function is_: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:124:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `in_` has unannotated parameter(s): values"
+   "reason": "function in_: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:127:4",
@@ -163,10 +187,76 @@
    "reason": "function range: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/api_client.py:157:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `base_url` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/api_client.py:163:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function table: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/api_client.py:166:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function rpc: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/api_client.py:170:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `requests.RequestException` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/api_client.py:186:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (body) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/api_client.py:191:47",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:191:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/api_client.py:192:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:194:17",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:195:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/api_client.py:196:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/api_client.py:200:39",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/api_client.py:200:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/api_client.py:211:16",

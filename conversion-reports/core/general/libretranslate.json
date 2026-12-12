@@ -2,8 +2,8 @@
  "source": "core/general/libretranslate.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 39,
+ "total": 65,
+ "full": 52,
  "partial": 4,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
-   "src": "core/general/libretranslate.py:23:8",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `payload` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/libretranslate.py:30:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/general/libretranslate.py:31:8",

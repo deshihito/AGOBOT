@@ -2,9 +2,9 @@
  "source": "core/vc/music/common.py",
  "from": "python",
  "to": "rust",
- "total": 361,
- "full": 310,
- "partial": 25,
+ "total": 447,
+ "full": 393,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/vc/music/common.py:1:0",
@@ -133,28 +133,22 @@
    "reason": "function `is_same_voice_channel` has unannotated parameter(s): user, voice_client"
   },
   {
-   "src": "core/vc/music/common.py:156:19",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `.6f` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/vc/music/common.py:207:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_ffmpeg_headers` has unannotated parameter(s): headers"
-  },
-  {
    "src": "core/vc/music/common.py:221:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.FFmpegPCMAudio is not supported in v1"
   },
   {
-   "src": "core/vc/music/common.py:281:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `decode_full_id` cannot be determined uniquely from its return statements"
+   "src": "core/vc/music/common.py:286:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/vc/music/common.py:286:42",
+   "node": "BinOp",
+   "rule": "py-pow-dynamic-exp",
+   "reason": "`**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)"
   },
   {
    "src": "core/vc/music/common.py:59:4",
@@ -285,6 +279,30 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/vc/music/common.py:213:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/common.py:214:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/vc/music/common.py:281:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `decode_full_id` inferred as `(i64, i64, i64)`"
+  },
+  {
+   "src": "core/vc/music/common.py:285:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/vc/music/common.py:64:22",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -294,7 +312,7 @@
    "src": "core/vc/music/common.py:201:26",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   }
  ],
  "llm_filled": 0,

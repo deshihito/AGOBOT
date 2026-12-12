@@ -1244,6 +1244,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2607,7 +2666,7 @@ impl FakeQuery {
         };
         __this.db = db;
         __this.table = table;
-        __this.action = Some(serde_json::json!("select"));
+        __this.action = Some(serde_json::to_value(&("select")).unwrap());
         __this.payload = ();
         __this.on_conflict = ();
         __this.filters = vec![];
@@ -2618,11 +2677,16 @@ impl FakeQuery {
         __this
     }
     pub fn select(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeQuery {
-        self.action = Some(serde_json::json!(if self.action == "select" {
-            "select"
-        } else {
-            self.action
-        }));
+        self.action = Some(
+            serde_json::to_value(
+                &(if self.action == "select" {
+                    "select"
+                } else {
+                    self.action
+                }),
+            )
+            .unwrap(),
+        );
         self
     }
     pub fn insert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -2635,7 +2699,7 @@ impl FakeQuery {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `payload`")
     }
     pub fn delete(&mut self, kwargs: HashMap<String, Value>) -> FakeQuery {
-        self.action = Some(serde_json::json!("delete"));
+        self.action = Some(serde_json::to_value(&("delete")).unwrap());
         self
     }
     pub fn _add<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -2708,7 +2772,21 @@ impl FakeQuery {
             for payload in payloads {
                 let mut existing = ();
                 if self.action == "upsert" {
-                    let mut match_keys = keys || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+                    let mut match_keys = keys
+                        || !(__xlate_slice_vec(
+                            &{
+                                let __t = (("id", "user_id", "guild_id", "name"));
+                                vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()]
+                                    .into_iter()
+                            }
+                            .filter(|k| payload.contains(&k))
+                            .map(|k| k)
+                            .collect::<Vec<_>>(),
+                            None,
+                            Some(1 as i64),
+                            None,
+                        ))
+                        .is_empty();
                     existing = rows
                         .into_iter()
                         .filter(|r| {
@@ -2730,7 +2808,10 @@ impl FakeQuery {
                     out.push(serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null));
                 }
             }
-            return FakeResponse::new(serde_json::json!(out), serde_json::Value::Null);
+            return FakeResponse::new(
+                serde_json::to_value(&(out)).unwrap(),
+                serde_json::Value::Null,
+            );
         }
         let mut matched = rows
             .into_iter()
@@ -2742,7 +2823,8 @@ impl FakeQuery {
                 row.update(self.payload);
             }
             return FakeResponse::new(
-                serde_json::json!(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>()),
+                serde_json::to_value(&(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>()))
+                    .unwrap(),
                 serde_json::Value::Null,
             );
         }
@@ -2751,7 +2833,8 @@ impl FakeQuery {
                 rows.remove(row);
             }
             return FakeResponse::new(
-                serde_json::json!(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>()),
+                serde_json::to_value(&(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>()))
+                    .unwrap(),
                 serde_json::Value::Null,
             );
         }
@@ -2777,11 +2860,14 @@ impl FakeQuery {
         let mut data = matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>();
         if self._single {
             return FakeResponse::new(
-                serde_json::json!(if data { data[0 as usize] } else { () }),
-                serde_json::json!(((data).len() as i64)),
+                serde_json::to_value(&(if data { data[0 as usize] } else { () })).unwrap(),
+                serde_json::to_value(&((data).len() as i64)).unwrap(),
             );
         }
-        FakeResponse::new(serde_json::json!(data), serde_json::Value::Null)
+        FakeResponse::new(
+            serde_json::to_value(&(data)).unwrap(),
+            serde_json::Value::Null,
+        )
     }
 }
 
@@ -2982,17 +3068,22 @@ impl AllCommandsTest {
             .unwrap()
             .to_string_lossy()
             .into_owned();
-        *AllCommandsTest::__classvar_preexisting().lock().unwrap() =
-            Some(serde_json::json!(std::fs::read_dir(&__data_ROOT())
-                .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
-                .filter_map(|__e| __e.ok().map(|__e| __e.path()))
-                .collect::<Vec<std::path::PathBuf>>()
-                .iter()
-                .map(|p| *p
-                    .file_name()
-                    .map(|__s| __s.to_string_lossy().into_owned())
-                    .unwrap_or_default())
-                .collect::<std::collections::HashSet<_>>()));
+        *AllCommandsTest::__classvar_preexisting().lock().unwrap() = Some(
+            serde_json::to_value(
+                &(std::fs::read_dir(&__data_ROOT())
+                    .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+                    .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+                    .collect::<Vec<std::path::PathBuf>>()
+                    .iter()
+                    .map(|p| {
+                        *p.file_name()
+                            .map(|__s| __s.to_string_lossy().into_owned())
+                            .unwrap_or_default()
+                    })
+                    .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
+        );
         *AllCommandsTest::__classvar_tmp().lock().unwrap() =
             __XlateTempDir::new(None, None, None, false, true);
         let mut work = std::path::PathBuf::from(
@@ -3002,16 +3093,22 @@ impl AllCommandsTest {
                 .clone()
                 .name(),
         );
-        for name in ("Assets", "assets", "font.ttf", "model").into_iter() {
-            if __data_ROOT().join(name).exists() {
-                work.join(name).symlink_to(__data_ROOT().join(name));
+        for name in {
+            let __t = (("Assets", "assets", "font.ttf", "model"));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
+            if __data_ROOT().join(&name).exists() {
+                work.join(&name).symlink_to(__data_ROOT().join(&name));
             }
         }
-        for name in ("global_channels.json",).into_iter() {
-            if __data_ROOT().join(name).exists() {
+        for name in {
+            let __t = (("global_channels.json",));
+            vec![__t.0.clone()].into_iter()
+        } {
+            if __data_ROOT().join(&name).exists() {
                 {
-                    let __src = std::path::PathBuf::from(&__data_ROOT().join(name));
-                    let __dst0 = std::path::PathBuf::from(&work.join(name));
+                    let __src = std::path::PathBuf::from(&__data_ROOT().join(&name));
+                    let __dst0 = std::path::PathBuf::from(&work.join(&name));
                     let __dst = if __dst0.is_dir() {
                         __dst0.join(__src.file_name().unwrap_or_default())
                     } else {
@@ -3027,7 +3124,7 @@ impl AllCommandsTest {
         *AllCommandsTest::__classvar_db_api().lock().unwrap() = FakeDBAPI::new();
         // project import `config` resolved via crate::
         // project import `core.support` resolved via crate::
-        *AllCommandsTest::__classvar_patches().lock().unwrap() = Some(serde_json::json!(vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")]));
+        *AllCommandsTest::__classvar_patches().lock().unwrap() = Some(serde_json::to_value(&(vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")])).unwrap());
         for item in AllCommandsTest::__classvar_patches()
             .lock()
             .unwrap()
@@ -3036,7 +3133,7 @@ impl AllCommandsTest {
         {
             item.start();
         }
-        *AllCommandsTest::__classvar_loop().lock().unwrap() = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")));
+        *AllCommandsTest::__classvar_loop().lock().unwrap() = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.slash_results` is unsupported (tests/test_all_commands.py:438:8)
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.prefix_results` is unsupported (tests/test_all_commands.py:438:8)
         {
@@ -3130,7 +3227,8 @@ impl AllCommandsTest {
         } {
             // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_all_commands.py:454:12)
         }
-        *AllCommandsTest::__classvar_patches().lock().unwrap() = Some(serde_json::json!(vec![]));
+        *AllCommandsTest::__classvar_patches().lock().unwrap() =
+            Some(serde_json::to_value(&(vec![])).unwrap());
         os.chdir(AllCommandsTest::__classvar__cwd().lock().unwrap().clone());
         AllCommandsTest::__classvar_tmp()
             .lock()
@@ -3140,7 +3238,7 @@ impl AllCommandsTest {
     }
     pub async fn _run_all() {
         *AllCommandsTest::__classvar_bot().lock().unwrap() =
-            Some(serde_json::json!(commands.Bot()));
+            Some(serde_json::to_value(&(commands.Bot())).unwrap());
         AllCommandsTest::__classvar_bot()
             .lock()
             .unwrap()
@@ -3148,7 +3246,8 @@ impl AllCommandsTest {
             .db_api = AllCommandsTest::__classvar_db_api().lock().unwrap().clone();
         AllCommandsTest::__classvar_bot().lock().unwrap().clone().wait_until_ready = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         AllCommandsTest::__classvar_bot().lock().unwrap().clone().r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
-        *AllCommandsTest::__classvar_skipped().lock().unwrap() = serde_json::json!({});
+        *AllCommandsTest::__classvar_skipped().lock().unwrap() =
+            serde_json::Value::Object(vec![].into_iter().collect());
         for name in {
             let mut __v = std::fs::read_dir(&__data_ROOT().join("cogs"))
                 .unwrap()
@@ -3168,29 +3267,37 @@ impl AllCommandsTest {
             let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
             // UNIMPLEMENTED: except handler for unmodeled exception `commands.ExtensionFailed` is unsupported (inheritance hierarchy cannot be verified statically) (tests/test_all_commands.py:471:12)
         }
-        *AllCommandsTest::__classvar_slash().lock().unwrap() =
-            Some(serde_json::json!(AllCommandsTest::__classvar_bot()
-                .lock()
-                .unwrap()
-                .clone()
-                .tree
-                .walk_commands()
-                .into_iter()
-                .filter(|c| !(todo!(
-                    "UNIMPLEMENTED: isinstance target/class is not statically known"
-                )))
-                .map(|c| (c.qualified_name, c))
-                .collect::<std::collections::HashMap<_, _>>()));
-        *AllCommandsTest::__classvar_prefix().lock().unwrap() =
-            Some(serde_json::json!(AllCommandsTest::__classvar_bot()
-                .lock()
-                .unwrap()
-                .clone()
-                .walk_commands()
-                .into_iter()
-                .filter(|c| !__data_BUILTIN_PREFIX().contains(&c.qualified_name))
-                .map(|c| (c.qualified_name, c))
-                .collect::<std::collections::HashMap<_, _>>()));
+        *AllCommandsTest::__classvar_slash().lock().unwrap() = Some(
+            serde_json::to_value(
+                &(AllCommandsTest::__classvar_bot()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .tree
+                    .walk_commands()
+                    .into_iter()
+                    .filter(|c| {
+                        !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+                    })
+                    .map(|c| (c.qualified_name, c))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        *AllCommandsTest::__classvar_prefix().lock().unwrap() = Some(
+            serde_json::to_value(
+                &(AllCommandsTest::__classvar_bot()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .walk_commands()
+                    .into_iter()
+                    .filter(|c| !__data_BUILTIN_PREFIX().contains(&c.qualified_name))
+                    .map(|c| (c.qualified_name, c))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
         for (name, command) in {
             let mut __v = AllCommandsTest::__classvar_slash()
                 .lock()
@@ -3258,7 +3365,9 @@ impl AllCommandsTest {
     }
     pub fn test_every_command_has_arguments(&mut self) {
         let mut known_slash = SLASH_ARGUMENTS
-            .items()
+            .as_object()
+            .unwrap()
+            .iter()
             .into_iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
@@ -3283,7 +3392,9 @@ impl AllCommandsTest {
             .copied()
             .collect::<std::collections::HashSet<_>>()
             | SLASH_ARGUMENTS
-                .items()
+                .as_object()
+                .unwrap()
+                .iter()
                 .into_iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
@@ -3294,11 +3405,70 @@ impl AllCommandsTest {
                     }
                 })
                 .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::Set(
+                ({
+                    let __v = (SLASH_ARGUMENTS);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()
+                    - loaded_or_optional)
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
+            )),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            Some(format!("{}", "存在しないスラッシュコマンドが残っています")),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::Set(
+                ({
+                    let __v = (PREFIX_ARGUMENTS);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()
+                    - AllCommandsTest::__classvar_prefix()
+                        .lock()
+                        .unwrap()
+                        .clone()
+                        .into_iter()
+                        .copied()
+                        .collect::<std::collections::HashSet<_>>())
+                .iter()
+                .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                .collect(),
+            )),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                "存在しないプレフィックスコマンドが残っています"
+            )),
         );
     }
     pub fn test_commands_do_not_raise(&mut self) {
@@ -3394,11 +3564,201 @@ pub fn main() {
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in serde_json::json!({ "BOT_API_BASE_URL": "http://127.0.0.1:8787", "BOT_API_KEY": "dummy-key", "GROQ_API_KEY": "dummy-key", "GEMINI_API_KEY": "dummy-key", "USAGE_STATS_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned(), "VOICE_RESTORE_DATA_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned() }).as_object().unwrap().iter() {
-            { let __k = _name.to_string(); let __d = _value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+                (
+                    ("GROQ_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+                (
+                    ("GEMINI_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+                (
+                    ("USAGE_STATS_PATH").to_string(),
+                    serde_json::to_value(
+                        &(std::path::PathBuf::from(
+                            &std::env::temp_dir().to_string_lossy().into_owned(),
+                        )
+                        .join(&"ago_test_usage_stats.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("VOICE_RESTORE_DATA_PATH").to_string(),
+                    serde_json::to_value(
+                        &(std::path::PathBuf::from(
+                            &std::env::temp_dir().to_string_lossy().into_owned(),
+                        )
+                        .join(&"ago_test_voice_restore.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+        .as_object()
+        .unwrap()
+        .iter()
+        {
+            {
+                let __k = _name.to_string();
+                let __d = _value.to_string();
+                match std::env::var(&__k) {
+                    Ok(__v) => __v,
+                    Err(_) => {
+                        std::env::set_var(&__k, &__d);
+                        __d
+                    }
+                }
+            };
         }
-        let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action".to_string(), "存在しない機能")]) });
-        let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword".to_string(), "discord")]), "coin": HashMap::from([("amount".to_string(), 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name".to_string(), "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id".to_string(), "123456789012345678")]) });
+        let mut SLASH_ARGUMENTS = serde_json::Value::Object(
+            vec![
+                (
+                    ("general").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("vc").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("support").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("game").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("help").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("quick").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("action").to_string(),
+                            serde_json::to_value(&("存在しない機能")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut PREFIX_ARGUMENTS = serde_json::Value::Object(
+            vec![
+                (
+                    ("all_stats").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("mood").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("doubt").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("terminal").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("guild").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("d1ping").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("check_api").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("ggrks").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("keyword").to_string(),
+                            serde_json::to_value(&("discord")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("coin").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(("amount").to_string(), serde_json::to_value(&(1)).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("ffversion").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("ai").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("gvcperm").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("room_name").to_string(),
+                            serde_json::to_value(&("room")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("logs").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("usage_stats").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("wbstate").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("123456789012345678")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

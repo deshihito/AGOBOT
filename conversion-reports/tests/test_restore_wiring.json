@@ -2,9 +2,9 @@
  "source": "tests/test_restore_wiring.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 67,
- "partial": 17,
+ "total": 196,
+ "full": 145,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_restore_wiring.py:20:0",
@@ -37,10 +37,46 @@
    "reason": "return type of `_main_tree` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_restore_wiring.py:51:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `dispatch_cog_names` cannot be determined uniquely from its return statements"
+   "src": "tests/test_restore_wiring.py:54:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.walk` has no rule"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:55:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:56:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.walk` has no rule"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:57:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:57:48",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:59:27",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:59:61",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_restore_wiring.py:64:0",
@@ -49,16 +85,52 @@
    "reason": "return type of `logged_game_cog_ids` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_restore_wiring.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `restore_capable_game_cogs` cannot be determined uniquely from its return statements"
+   "src": "tests/test_restore_wiring.py:82:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
   },
   {
-   "src": "tests/test_restore_wiring.py:106:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "subTest parameter type cannot be proven"
+   "src": "tests/test_restore_wiring.py:83:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `vars` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:83:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:83:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `vars` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:83:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:84:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `inspect.isclass` has no rule"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:84:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `issubclass` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:86:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_restore_wiring.py:117:28",
@@ -115,6 +187,54 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:51:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `dispatch_cog_names` inferred as `HashSet<Value>`"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:53:12",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:54:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:56:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:58:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:77:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `restore_capable_game_cogs` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:81:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:83:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_restore_wiring.py:105:8",

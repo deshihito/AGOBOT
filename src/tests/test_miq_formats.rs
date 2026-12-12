@@ -16,10 +16,20 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
 }
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
@@ -134,6 +144,15 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2533,6 +2552,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3864,7 +3942,7 @@ impl MiqRendererTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -3915,8 +3993,8 @@ impl MiqRendererTest {
             self.font_path,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Bytes(a.clone()),
-            __XlatePyVal::Bytes(b.clone()),
+            __XlatePyVal::Bytes((a).clone()),
+            __XlatePyVal::Bytes((b).clone()),
             self.__base.long_message,
             None,
         );
@@ -3934,7 +4012,7 @@ impl MiqRendererTest {
         let mut img = self._check_png(g.render_miq_line_png(entries));
         let mut raw = img.convert("RGB").tobytes();
         let mut green = bytes((131, 226, 79));
-        __xlate_assert_true(__XlatePyVal::Bool({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().any(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == green)), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().any(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == green))), self.__base.long_message, None);
     }
     pub fn test_line_renderer_four_entries(&mut self) {
         let mut entries = vec![
@@ -3966,7 +4044,7 @@ impl MiqRendererTest {
             .map(|i| {
                 _entry(
                     format!("作者{}", *i),
-                    "長い会話のテストです。" * 4,
+                    ("長い会話のテストです。").repeat((4).max(0) as usize),
                     __pymod(*i, 2),
                     30 + *i,
                     (),
@@ -4039,8 +4117,8 @@ impl MiqFormatPrefsTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._orig_file = Some(serde_json::json!(g.MIQ_FILE));
-        self._orig_data = Some(serde_json::json!(g._MIQ_DATA));
+        self._orig_file = Some(serde_json::to_value(&(g.MIQ_FILE)).unwrap());
+        self._orig_data = Some(serde_json::to_value(&(g._MIQ_DATA)).unwrap());
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         g.MIQ_FILE = std::path::PathBuf::from(self._tmp.name()).join("miq.json");
         g._MIQ_DATA = ();
@@ -4057,7 +4135,33 @@ impl MiqFormatPrefsTest {
         );
     }
     pub fn test_invalid_format_falls_back_to_default(&mut self) {
-        g.MIQ_FILE.write_text(serde_json::to_string(&serde_json::json!({ "users": serde_json::json!({ "222": HashMap::from([("format".to_string(), "bogus-format")]) }) })).unwrap());
+        g.MIQ_FILE.write_text(
+            serde_json::to_string(&serde_json::Value::Object(
+                vec![(
+                    ("users").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("222").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("format").to_string(),
+                                    serde_json::to_value(&("bogus-format")).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        );
         g._MIQ_DATA = ();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4073,34 +4177,61 @@ impl MiqFormatPrefsTest {
         );
     }
     pub fn test_each_format_roundtrips(&mut self) {
-        for (i, fmt) in (
-            "quote",
-            "manga",
-            "music",
-            "line",
-            "news",
-            "xpost",
-            "rpg",
-            "random",
-            "blueprint",
-            "pixel",
-            "card",
-            "neon",
-            "dark",
-            "pop",
-            "pastel",
-            "ticket",
-            "note",
-            "pair",
-            "luxury",
-            "tate",
-            "novel",
-            "glass",
-            "versus",
-        )
+        for (i, fmt) in {
+            let __t = ((
+                "quote",
+                "manga",
+                "music",
+                "line",
+                "news",
+                "xpost",
+                "rpg",
+                "random",
+                "blueprint",
+                "pixel",
+                "card",
+                "neon",
+                "dark",
+                "pop",
+                "pastel",
+                "ticket",
+                "note",
+                "pair",
+                "luxury",
+                "tate",
+                "novel",
+                "glass",
+                "versus",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+                __t.9.clone(),
+                __t.10.clone(),
+                __t.11.clone(),
+                __t.12.clone(),
+                __t.13.clone(),
+                __t.14.clone(),
+                __t.15.clone(),
+                __t.16.clone(),
+                __t.17.clone(),
+                __t.18.clone(),
+                __t.19.clone(),
+                __t.20.clone(),
+                __t.21.clone(),
+                __t.22.clone(),
+            ]
             .into_iter()
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        }
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
             let mut prefs = g.miq_get_prefs(400 + i);
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:168:12)
@@ -4204,10 +4335,33 @@ impl MiqResolveFormatTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                seen <= crate::core::general::miq::miq::MIQ_RANDOM_POOL
+                (seen <= {
+                    let __t = (crate::core::general::miq::miq::MIQ_RANDOM_POOL);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                        __t.6.clone(),
+                        __t.7.clone(),
+                        __t.8.clone(),
+                        __t.9.clone(),
+                        __t.10.clone(),
+                        __t.11.clone(),
+                        __t.12.clone(),
+                        __t.13.clone(),
+                        __t.14.clone(),
+                        __t.15.clone(),
+                        __t.16.clone(),
+                        __t.17.clone(),
+                        __t.18.clone(),
+                    ]
                     .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>(),
+                }
+                .copied()
+                .collect::<std::collections::HashSet<_>>()),
             ),
             self.__base.long_message,
             None,
@@ -4216,116 +4370,116 @@ impl MiqResolveFormatTest {
     }
     pub fn test_random_pool_composition(&mut self) {
         __xlate_assert_not_in(
-            __XlatePyVal::Str("line".to_string()),
+            __XlatePyVal::Str(("line").to_string()),
             {
-                let __pyt_1 = crate::core::general::miq::miq::MIQ_RANDOM_POOL;
+                let __pyt_1 = (crate::core::general::miq::miq::MIQ_RANDOM_POOL);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_1.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_1.18.to_string()),
+                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.18).to_string()),
                 ])
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("pair".to_string()),
+            __XlatePyVal::Str(("pair").to_string()),
             {
-                let __pyt_3 = crate::core::general::miq::miq::MIQ_RANDOM_POOL;
+                let __pyt_3 = (crate::core::general::miq::miq::MIQ_RANDOM_POOL);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_3.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_3.18.to_string()),
+                    __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_3.18).to_string()),
                 ])
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("versus".to_string()),
+            __XlatePyVal::Str(("versus").to_string()),
             {
-                let __pyt_5 = crate::core::general::miq::miq::MIQ_RANDOM_POOL;
+                let __pyt_5 = (crate::core::general::miq::miq::MIQ_RANDOM_POOL);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_5.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_5.18.to_string()),
+                    __XlatePyVal::Str((&__pyt_5.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_5.18).to_string()),
                 ])
             },
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("random".to_string()),
+            __XlatePyVal::Str(("random").to_string()),
             {
-                let __pyt_7 = crate::core::general::miq::miq::MIQ_RANDOM_POOL;
+                let __pyt_7 = (crate::core::general::miq::miq::MIQ_RANDOM_POOL);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str(&__pyt_7.0.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.1.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.2.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.3.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.4.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.5.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.6.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.7.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.8.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.9.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.10.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.11.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.12.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.13.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.14.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.15.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.16.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.17.to_string()),
-                    __XlatePyVal::Str(&__pyt_7.18.to_string()),
+                    __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_7.18).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -4339,37 +4493,108 @@ impl MiqResolveFormatTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of({
+                let __pyt_9 = (crate::core::general::miq::miq::MIQ_RANDOM_POOL);
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_9.18).to_string()),
+                ])
+            }),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str(("quote").to_string()),
+                __XlatePyVal::Str(("manga").to_string()),
+                __XlatePyVal::Str(("music").to_string()),
+                __XlatePyVal::Str(("news").to_string()),
+                __XlatePyVal::Str(("xpost").to_string()),
+                __XlatePyVal::Str(("rpg").to_string()),
+                __XlatePyVal::Str(("blueprint").to_string()),
+                __XlatePyVal::Str(("pixel").to_string()),
+                __XlatePyVal::Str(("card").to_string()),
+                __XlatePyVal::Str(("neon").to_string()),
+                __XlatePyVal::Str(("dark").to_string()),
+                __XlatePyVal::Str(("pop").to_string()),
+                __XlatePyVal::Str(("pastel").to_string()),
+                __XlatePyVal::Str(("ticket").to_string()),
+                __XlatePyVal::Str(("note").to_string()),
+                __XlatePyVal::Str(("luxury").to_string()),
+                __XlatePyVal::Str(("tate").to_string()),
+                __XlatePyVal::Str(("novel").to_string()),
+                __XlatePyVal::Str(("glass").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_concrete_formats_pass_through(&mut self) {
-        for fmt in (
-            "quote",
-            "manga",
-            "music",
-            "line",
-            "news",
-            "xpost",
-            "rpg",
-            "blueprint",
-            "pixel",
-            "card",
-            "neon",
-            "dark",
-            "pop",
-            "pastel",
-            "ticket",
-            "note",
-            "pair",
-            "luxury",
-            "tate",
-            "novel",
-            "glass",
-            "versus",
-        )
+        for fmt in {
+            let __t = ((
+                "quote",
+                "manga",
+                "music",
+                "line",
+                "news",
+                "xpost",
+                "rpg",
+                "blueprint",
+                "pixel",
+                "card",
+                "neon",
+                "dark",
+                "pop",
+                "pastel",
+                "ticket",
+                "note",
+                "pair",
+                "luxury",
+                "tate",
+                "novel",
+                "glass",
+                "versus",
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+                __t.9.clone(),
+                __t.10.clone(),
+                __t.11.clone(),
+                __t.12.clone(),
+                __t.13.clone(),
+                __t.14.clone(),
+                __t.15.clone(),
+                __t.16.clone(),
+                __t.17.clone(),
+                __t.18.clone(),
+                __t.19.clone(),
+                __t.20.clone(),
+                __t.21.clone(),
+            ]
             .into_iter()
-        {
+        } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -4455,7 +4680,7 @@ impl MiqNewRendererTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -4471,7 +4696,7 @@ impl MiqNewRendererTest {
         let mut img = self._check_png(data);
         let mut raw = img.convert("RGB").tobytes();
         let mut red = bytes((208, 28, 38));
-        __xlate_assert_true(__XlatePyVal::Bool({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().any(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == red)), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().any(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == red))), self.__base.long_message, None);
     }
     pub fn test_news_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_news_png(
@@ -4508,8 +4733,8 @@ impl MiqNewRendererTest {
             self.font_path,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Bytes(a.clone()),
-            __XlatePyVal::Bytes(b.clone()),
+            __XlatePyVal::Bytes((a).clone()),
+            __XlatePyVal::Bytes((b).clone()),
             self.__base.long_message,
             None,
         );
@@ -4629,7 +4854,7 @@ impl MiqExtraRendererTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -4645,7 +4870,7 @@ impl MiqExtraRendererTest {
         );
         let mut img = self._check_png(data);
         __xlate_assert_true(
-            __XlatePyVal::Bool(_has_color(img, (27, 90, 190))),
+            __XlatePyVal::Bool((_has_color(img, (27, 90, 190)))),
             self.__base.long_message,
             None,
         );
@@ -4687,8 +4912,8 @@ impl MiqExtraRendererTest {
             self.font_path,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Bytes(a.clone()),
-            __XlatePyVal::Bytes(b.clone()),
+            __XlatePyVal::Bytes((a).clone()),
+            __XlatePyVal::Bytes((b).clone()),
             self.__base.long_message,
             None,
         );
@@ -4749,7 +4974,7 @@ impl MiqExtraRendererTest {
             self.font_path,
         ));
         __xlate_assert_true(
-            __XlatePyVal::Bool(_has_color(img, (255, 208, 40))),
+            __XlatePyVal::Bool((_has_color(img, (255, 208, 40)))),
             self.__base.long_message,
             None,
         );
@@ -4948,7 +5173,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -4995,7 +5220,7 @@ impl MiqMoreFormatsTest {
             self._pair_entry("Cちゃん", "ciajo08", "こちらもなし", 2, 40),
         ];
         for entry in entries {
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:439:12)
+            entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
         self._check_png(g.render_miq_pair_png(entries));
     }
@@ -5048,7 +5273,7 @@ impl MiqMoreFormatsTest {
             self._pair_entry("Cちゃん", "ciajo08", "こちらもなし", 2, 40),
         ];
         for entry in entries {
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:483:12)
+            entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
         self._check_png(g.render_miq_versus_png(entries));
     }
@@ -5063,7 +5288,7 @@ impl MiqMoreFormatsTest {
             ),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(_has_color(img, (232, 201, 128))),
+            __XlatePyVal::Bool((_has_color(img, (232, 201, 128)))),
             self.__base.long_message,
             None,
         );
@@ -5072,7 +5297,7 @@ impl MiqMoreFormatsTest {
         self._check_png(
             crate::core::general::miq::miq_styles::render_miq_luxury_png(
                 self.avatar,
-                "長い文章も縦書きで収まるはずです。" * 6.to_string(),
+                ("長い文章も縦書きで収まるはずです。").repeat((6).max(0) as usize),
                 "sahen".to_string(),
                 "lln_hen".to_string(),
                 self.font_path,
@@ -5141,7 +5366,7 @@ impl MiqMoreFormatsTest {
     pub fn test_glass_renderer_long_text(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(
             self.avatar,
-            "長い本文でもカードの中に収まります。" * 8.to_string(),
+            ("長い本文でもカードの中に収まります。").repeat((8).max(0) as usize),
             "sahen".to_string(),
             "karld114514".to_string(),
             self.font_path,
@@ -5159,25 +5384,13 @@ impl MiqMoreFormatsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                columns
-                    .into_iter()
-                    .map(|col| col.join(""))
-                    .join("")
-                    .to_string(),
-            ),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str((columns.into_iter().map(|col| col.join("")).join("")).to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         for col in columns {
-            __xlate_assert_cmp(
-                __XlatePyVal::Int((((col).len() as i64) * adv) as i128),
-                __XlatePyVal::Int((200) as i128),
-                "less_equal",
-                self.__base.long_message,
-                None,
-            );
+            todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_vertical_columns_newline_breaks_column(&mut self) {
@@ -5185,18 +5398,18 @@ impl MiqMoreFormatsTest {
         let (mut columns, mut _adv) = g._miq_vertical_columns("あっ\nイク\nあう", font, 1000);
         __xlate_assert_eq(
             __XlatePyVal::List(
-                columns
+                (columns
                     .into_iter()
                     .map(|col| col.join(""))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str(__pyv_9.to_string()))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                .collect(),
             ),
             __XlatePyVal::List(vec![
-                __XlatePyVal::Str("あっ".to_string()),
-                __XlatePyVal::Str("イク".to_string()),
-                __XlatePyVal::Str("あう".to_string()),
+                __XlatePyVal::Str(("あっ").to_string()),
+                __XlatePyVal::Str(("イク").to_string()),
+                __XlatePyVal::Str(("あう").to_string()),
             ]),
             self.__base.long_message,
             None,
@@ -5204,18 +5417,12 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_fit_vertical_fits_width(&mut self) {
         let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = g._miq_fit_vertical(
-            "長い文章を縦書きにすると列が増えていきます" * 4,
+            ("長い文章を縦書きにすると列が増えていきます").repeat((4).max(0) as usize),
             self.font_path,
             300,
             400,
         );
-        __xlate_assert_cmp(
-            __XlatePyVal::Int((((columns).len() as i64) * adv_x) as i128),
-            __XlatePyVal::Int((400) as i128),
-            "less_equal",
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
     }
 }
 
@@ -5259,10 +5466,20 @@ impl MiqHiddenVariationTest {
         __errs
     }
     pub fn test_ticket_palettes_are_weighted_with_standard_first(&mut self) {
-        let mut weights = crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES
+        let mut weights = {
+            let __t = (crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+            ]
             .into_iter()
-            .map(|p| p[0 as usize])
-            .collect::<Vec<_>>();
+        }
+        .map(|p| (p).0)
+        .collect::<Vec<_>>();
         __xlate_assert_cmp(
             __XlatePyVal::Int(
                 ((crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES).len() as i64) as i128,
@@ -5272,8 +5489,25 @@ impl MiqHiddenVariationTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((__xlate_index(&weights, 0 as i64)) as i128),
+            __XlatePyVal::Int(
+                (weights
+                    .iter()
+                    .cloned()
+                    .reduce(|__a: i64, __b: i64| {
+                        if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                            __b
+                        } else {
+                            __a
+                        }
+                    })
+                    .unwrap_or_else(|| {
+                        __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                    })) as i128,
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut rng = __XlateRandom::new_seeded(42);
         for _ in 0..50 {
@@ -5283,22 +5517,77 @@ impl MiqHiddenVariationTest {
         }
     }
     pub fn test_card_rarities_are_weighted_descending(&mut self) {
-        let mut weights = crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES
-            .into_iter()
-            .map(|p| p[0 as usize])
-            .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut weights = {
+            let __t = (crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        }
+        .map(|p| (p).0)
+        .collect::<Vec<_>>();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (weights)
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Int((*(__pyv_13)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(
+                ({
+                    let mut __v = weights.clone();
+                    __v.sort();
+                    if true {
+                        __v.reverse();
+                    }
+                    __v
+                })
+                .iter()
+                .map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
-        for (_w, (lo, hi), mult, key) in
-            crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES.into_iter()
-        {
+        __xlate_assert_cmp(
+            __XlatePyVal::Float(
+                (__truediv(
+                    (weights
+                        .iter()
+                        .cloned()
+                        .reduce(|__a: i64, __b: i64| {
+                            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {
+                                __b
+                            } else {
+                                __a
+                            }
+                        })
+                        .unwrap_or_else(|| {
+                            __xlate_raise(
+                                "ValueError",
+                                "min() arg is an empty sequence".to_string(),
+                            )
+                        }) as f64),
+                    (weights.iter().cloned().sum::<i64>() as f64),
+                )),
+            ),
+            __XlatePyVal::Float((0.05)),
+            "less_equal",
+            self.__base.long_message,
+            None,
+        );
+        for (_w, (lo, hi), mult, key) in {
+            let __t = (crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_cmp(
+                __XlatePyVal::Float((mult)),
+                __XlatePyVal::Float((1.0)),
+                "greater_equal",
+                self.__base.long_message,
+                None,
+            );
         }
         let mut rng = __XlateRandom::new_seeded(1);
         for _ in 0..50 {
@@ -5363,7 +5652,7 @@ impl MiqAgoOverlayTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
         g._MIQ_AGO_CACHE = ();
         self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(
             _avatar_bytes((200, 80, 120)),
@@ -5395,8 +5684,8 @@ impl MiqAgoOverlayTest {
     }
     pub fn test_rare_rate_is_two_percent(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Float(crate::core::general::miq::miq_line::MIQ_AGO_RARE_RATE),
-            __XlatePyVal::Float(0.02),
+            __XlatePyVal::Float((crate::core::general::miq::miq_line::MIQ_AGO_RARE_RATE)),
+            __XlatePyVal::Float((0.02)),
             self.__base.long_message,
             None,
         );
@@ -5477,7 +5766,7 @@ impl MiqLineMediaTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.font_path = Some(serde_json::json!(_font_path()));
+        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -5485,10 +5774,10 @@ impl MiqLineMediaTest {
     pub fn test_image_only_entry_renders(&mut self) {
         let mut color = (255, 0, 128);
         let mut entry = _entry("写真家", "", 1, 39, ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:691:8)
+        entry["images"] = serde_json::to_value(&(vec![_solid_bytes(color, (120, 90))])).unwrap();
         let mut img = self._check_png(g.render_miq_line_png(vec![entry]));
         __xlate_assert_true(
-            __XlatePyVal::Bool(_has_color(img, color)),
+            __XlatePyVal::Bool((_has_color(img, color))),
             self.__base.long_message,
             None,
         );
@@ -5496,10 +5785,34 @@ impl MiqLineMediaTest {
     pub fn test_custom_emoji_segment_renders_inline(&mut self) {
         let mut color = (10, 200, 90);
         let mut entry = _entry("絵文字", "", 1, 39, ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:698:8)
+        entry["segments"] = serde_json::to_value(
+            &(vec![
+                HashMap::from([("type".to_string(), "text"), ("text".to_string(), "すごい")]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("type").to_string(),
+                            serde_json::to_value(&("emoji")).unwrap(),
+                        ),
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&("party")).unwrap(),
+                        ),
+                        (
+                            ("image").to_string(),
+                            serde_json::to_value(&(_solid_bytes(color, (64, 64)))).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                HashMap::from([("type".to_string(), "text"), ("text".to_string(), "！")]),
+            ]),
+        )
+        .unwrap();
         let mut img = self._check_png(g.render_miq_line_png(vec![entry]));
         __xlate_assert_true(
-            __XlatePyVal::Bool(_has_color(img, color)),
+            __XlatePyVal::Bool((_has_color(img, color))),
             self.__base.long_message,
             None,
         );
@@ -5507,10 +5820,10 @@ impl MiqLineMediaTest {
     pub fn test_sticker_entry_renders_without_bubble(&mut self) {
         let mut color = (255, 140, 0);
         let mut entry = _entry("スタンプ", "", 1, 39, ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:709:8)
+        entry["stickers"] = serde_json::to_value(&(vec![_solid_bytes(color, (160, 160))])).unwrap();
         let mut img = self._check_png(g.render_miq_line_png(vec![entry]));
         __xlate_assert_true(
-            __XlatePyVal::Bool(_has_color(img, color)),
+            __XlatePyVal::Bool((_has_color(img, color))),
             self.__base.long_message,
             None,
         );
@@ -5577,8 +5890,13 @@ impl MiqLineMediaTest {
     }
     pub fn test_unicode_emoji_probe(&mut self) {
         __xlate_assert_in(
-            __XlatePyVal::Bool(crate::core::general::miq::miq_line::_miq_unicode_emoji_supported()),
-            __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(true), __XlatePyVal::Bool(false)]),
+            __XlatePyVal::Bool(
+                (crate::core::general::miq::miq_line::_miq_unicode_emoji_supported()),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Bool((true)),
+                __XlatePyVal::Bool((false)),
+            ]),
             self.__base.long_message,
             None,
         );
@@ -5712,7 +6030,7 @@ impl MiqLineChainTest {
     }
     pub fn test_chain_is_capped_at_four_and_chronological(&mut self) {
         let mut msgs = self._build_chain(6);
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(msgs[-1 as usize]));
+        let mut chain = __xlate_block_on(g.miq_collect_line_chain(__xlate_index(&msgs, -1 as i64)));
         __xlate_assert_eq(
             __XlatePyVal::Int(((chain).len() as i64) as i128),
             __XlatePyVal::Int((crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES) as i128),
@@ -5731,7 +6049,7 @@ impl MiqLineChainTest {
     }
     pub fn test_chain_single_message_without_reference(&mut self) {
         let mut msg = _FakeMessage::new(
-            serde_json::json!(1),
+            serde_json::to_value(&(1)).unwrap(),
             "msg".to_string(),
             serde_json::Value::Null,
         );
@@ -5742,32 +6060,42 @@ impl MiqLineChainTest {
     }
     pub fn test_chain_full_when_short(&mut self) {
         let mut msgs = self._build_chain(3);
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(msgs[-1 as usize]));
+        let mut chain = __xlate_block_on(g.miq_collect_line_chain(__xlate_index(&msgs, -1 as i64)));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_chain_cycle_does_not_loop(&mut self) {
         let mut a = _FakeMessage::new(
-            serde_json::json!(1),
+            serde_json::to_value(&(1)).unwrap(),
             "a".to_string(),
             serde_json::Value::Null,
         );
         let mut b = _FakeMessage::new(
-            serde_json::json!(2),
+            serde_json::to_value(&(2)).unwrap(),
             "b".to_string(),
             serde_json::Value::Null,
         );
-        a.reference = Some(serde_json::json!(_FakeReference::new(
-            serde_json::json!(2),
-            serde_json::json!(b),
-            serde_json::Value::Null
-        )));
-        b.reference = Some(serde_json::json!(_FakeReference::new(
-            serde_json::json!(1),
-            serde_json::json!(a),
-            serde_json::Value::Null
-        )));
+        a.reference = Some(
+            serde_json::to_value(
+                &(_FakeReference::new(
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(b)).unwrap(),
+                    serde_json::Value::Null,
+                )),
+            )
+            .unwrap(),
+        );
+        b.reference = Some(
+            serde_json::to_value(
+                &(_FakeReference::new(
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(a)).unwrap(),
+                    serde_json::Value::Null,
+                )),
+            )
+            .unwrap(),
+        );
         let mut chain = __xlate_block_on(g.miq_collect_line_chain(a));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -5786,16 +6114,21 @@ impl MiqLineChainTest {
             pub const reason: &'static str = "Not Found";
         }
         let mut msg = _FakeMessage::new(
-            serde_json::json!(5),
+            serde_json::to_value(&(5)).unwrap(),
             "top".to_string(),
             serde_json::Value::Null,
         );
-        msg.reference = Some(serde_json::json!(_FakeReference::new(
-            serde_json::json!(4),
-            serde_json::Value::Null,
-            serde_json::Value::Null
-        )));
-        msg.channel = Some(serde_json::json!(_Channel()));
+        msg.reference = Some(
+            serde_json::to_value(
+                &(_FakeReference::new(
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::Value::Null,
+                    serde_json::Value::Null,
+                )),
+            )
+            .unwrap(),
+        );
+        msg.channel = Some(serde_json::to_value(&(_Channel())).unwrap());
         let mut chain = __xlate_block_on(g.miq_collect_line_chain(msg));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -5864,27 +6197,46 @@ impl MiqFontPathRegressionTest {
         __errs
     }
     pub fn test_asset_fonts_dir_is_bundled_dir(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((_miq_mod._MIQ_ASSET_FONTS.is_dir())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (_miq_mod
+                    ._MIQ_ASSET_FONTS
+                    .join("DelaGothicOne-Regular.ttf")
+                    .is_file()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Path((_miq_mod._MIQ_ASSET_FONTS).display().to_string()),
+            __XlatePyVal::Path(
+                (std::path::PathBuf::from(ROOT).join("assets").join("fonts"))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_repo_font_points_at_existing_file(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(std::path::PathBuf::from(_miq_mod._MIQ_REPO_FONT).is_file()),
+            __XlatePyVal::Bool((std::path::PathBuf::from(_miq_mod._MIQ_REPO_FONT).is_file())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Path(
-                std::path::PathBuf::from(_miq_mod._MIQ_REPO_FONT)
+                (std::path::PathBuf::from(_miq_mod._MIQ_REPO_FONT))
                     .display()
                     .to_string(),
             ),
             __XlatePyVal::Path(
-                std::path::PathBuf::from(ROOT)
-                    .join("font.ttf")
+                (std::path::PathBuf::from(ROOT).join("font.ttf"))
                     .display()
                     .to_string(),
             ),
@@ -5897,8 +6249,8 @@ impl MiqFontPathRegressionTest {
             "DelaGothicOne".to_string(),
         ]);
         {
-            let __v = match &found {
-                Some(__pyv_11) => __XlatePyVal::Str(__pyv_11.to_string()),
+            let __v = match &(found) {
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -5910,12 +6262,12 @@ impl MiqFontPathRegressionTest {
             }
         };
         __xlate_assert_true(
-            __XlatePyVal::Bool(std::path::PathBuf::from(found).is_file()),
+            __XlatePyVal::Bool((std::path::PathBuf::from(found).is_file())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::general::miq::miq::_font_covers_japanese(found)),
+            __XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(found))),
             self.__base.long_message,
             None,
         );
@@ -5952,18 +6304,53 @@ impl MiqFontPathRegressionTest {
         if (std::env::var(&"MIQ_DATA_PATH").ok()).is_some() {
             __xlate_skip(format!("{}", "MIQ_DATA_PATH 指定時は既定パスの対象外"));
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((_miq_mod.MIQ_FILE).display().to_string()),
+            __XlatePyVal::Path(
+                (std::path::PathBuf::from(ROOT).join("data").join("miq.json"))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_read_file_falls_back_to_stray(&mut self) {
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut main = std::path::PathBuf::from(tmp).join("miq.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
-        std::fs::write(&stray, &serde_json::to_string(&serde_json::json!({ "users": serde_json::json!({ "42": HashMap::from([("format".to_string(), "pop")]) }) })).unwrap()).unwrap();
+        std::fs::write(
+            &stray,
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![(
+                    ("users").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("42").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("format").to_string(),
+                                    serde_json::to_value(&("pop")).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        )
+        .unwrap();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_miq_formats.py:901:12)
-        __td_12.exit();
+        __td_18.exit();
     }
 }
 
@@ -6029,10 +6416,10 @@ impl MiqBundledOnlyRenderTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._orig_defs = Some(serde_json::json!(_miq_mod._MIQ_FONT_DEFS));
-        self._orig_symbols = Some(serde_json::json!(
-            crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS
-        ));
+        self._orig_defs = Some(serde_json::to_value(&(_miq_mod._MIQ_FONT_DEFS)).unwrap());
+        self._orig_symbols = Some(
+            serde_json::to_value(&(crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS)).unwrap(),
+        );
         let mut root = std::path::PathBuf::from(ROOT);
         // UNIMPLEMENTED: function `_bundled` has unannotated parameter(s): paths (tests/test_miq_formats.py:924:8)
         _miq_mod._MIQ_FONT_DEFS = self
@@ -6062,15 +6449,15 @@ impl MiqBundledOnlyRenderTest {
         let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
         __xlate_assert_true(
             __XlatePyVal::List(
-                fonts
+                (fonts)
                     .iter()
-                    .map(|__pyv_16| {
-                        let __pyt_17 = __pyv_16;
+                    .map(|__pyv_22| {
+                        let __pyt_23 = (__pyv_22);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str(&__pyt_17.0.to_string()),
-                            __XlatePyVal::Str(&__pyt_17.1.to_string()),
-                            match &__pyt_17.2 {
-                                Some(__pyv_18) => __XlatePyVal::Str(__pyv_18.to_string()),
+                            __XlatePyVal::Str((&__pyt_23.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_23.1).to_string()),
+                            match (&__pyt_23.2) {
+                                Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ])
@@ -6081,14 +6468,16 @@ impl MiqBundledOnlyRenderTest {
             None,
         );
         for (_key, _label, path) in fonts {
-            if path {
+            if (path).is_some() {
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             }
         }
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::general::miq::miq::_font_covers_japanese(
-                (__xlate_index(&fonts, 0 as i64)).2,
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::general::miq::miq::_font_covers_japanese(
+                    (__xlate_index(&fonts, 0 as i64)).2,
+                )),
+            ),
             self.__base.long_message,
             None,
         );
@@ -6099,7 +6488,7 @@ impl MiqBundledOnlyRenderTest {
             0 as i64,
         ))
         .2;
-        let mut chain = _miq_mod._miq_fallback_fonts(font_path, 40);
+        let mut chain = crate::core::general::miq::miq::_miq_fallback_fonts(font_path, 40);
         let mut emoji_path = crate::core::general::miq::miq::_miq_emoji_font_path();
         for unit in
             crate::core::general::miq::miq::_miq_split_units("アミノともうします".to_string())
@@ -6125,16 +6514,22 @@ impl MiqBundledOnlyRenderTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Int((self._dark_pixels(img, (60, 110, 760, 590))) as i128),
+            __XlatePyVal::Int((300) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Int((self._dark_pixels(img, (860, 428, 1128, 476))) as i128),
+            __XlatePyVal::Int((50) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::general::miq::miq::_font_covers_japanese(
-                font_path,
-            )),
+            __XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(font_path))),
             self.__base.long_message,
             None,
         );
@@ -6150,7 +6545,10 @@ impl MiqBundledOnlyRenderTest {
             "アミノともうします".to_string(),
             "アミノ".to_string(),
             "amino".to_string(),
-            HashMap::from([("font_path".to_string(), serde_json::json!(font_path))]),
+            HashMap::from([(
+                "font_path".to_string(),
+                serde_json::to_value(&(font_path)).unwrap(),
+            )]),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
@@ -6165,7 +6563,7 @@ impl MiqBundledOnlyRenderTest {
 
 pub struct MiqRegenerateDispatchTest {
     pub __base: __XlateTestCase,
-    pub _orig_file: Option<Value>,
+    pub _orig_file: PathBuf,
     pub _orig_data: Option<Value>,
     pub _tmp: __XlateTempDir,
     pub cog: _FakeCogForRegen,
@@ -6174,7 +6572,7 @@ impl MiqRegenerateDispatchTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            _orig_file: None,
+            _orig_file: std::path::PathBuf::new(),
             _orig_data: None,
             _tmp: __XlateTempDir::new(None, None, None, true, true),
             cog: _FakeCogForRegen::new(),
@@ -6252,8 +6650,8 @@ impl MiqRegenerateDispatchTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._orig_file = Some(serde_json::json!(_miq_mod.MIQ_FILE));
-        self._orig_data = Some(serde_json::json!(_miq_mod._MIQ_DATA));
+        self._orig_file = _miq_mod.MIQ_FILE;
+        self._orig_data = _miq_mod._MIQ_DATA;
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         _miq_mod.MIQ_FILE = std::path::PathBuf::from(self._tmp.name()).join("miq.json");
         _miq_mod._MIQ_DATA = ();
@@ -6265,7 +6663,11 @@ impl MiqRegenerateDispatchTest {
         self._tmp.cleanup();
     }
     pub fn _target(&mut self, author_id: i64, text: String) -> _FakeMessage {
-        _FakeMessage::new(serde_json::json!(author_id), text, serde_json::Value::Null)
+        _FakeMessage::new(
+            serde_json::to_value(&(author_id)).unwrap(),
+            text,
+            serde_json::Value::Null,
+        )
     }
     pub fn _regen<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_regen` has unannotated parameter `target`")
@@ -6364,11 +6766,29 @@ impl MiqRegenerateDispatchTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&self.cog.calls, 0 as i64), 1 as i64),
+                    "font" as i64,
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("gothic").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&self.cog.calls, 0 as i64), 1 as i64),
+                    "format" as i64,
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("manga").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_refusing_author_blocks_regeneration(&mut self) {
@@ -6384,8 +6804,16 @@ impl MiqRegenerateDispatchTest {
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.cog.calls)
+                    .iter()
+                    .map(|__pyv_26| __XlatePyVal::Str((__pyv_26).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_own_message_allowed_even_when_refusing(&mut self) {
@@ -6426,8 +6854,16 @@ impl MiqRegenerateDispatchTest {
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.cog.calls)
+                    .iter()
+                    .map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -6495,7 +6931,7 @@ impl _FakeInteractionFollowup {
     }
 }
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_miq_formats.py:1142:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `message` has no usable type annotation (from the __init__ parameter) (tests/test_miq_formats.py:1142:0)
 
 #[derive(Debug)]
 pub struct _FakeChannel {
@@ -6546,11 +6982,16 @@ impl _FakeCogForOutputView {
             regen_calls: Vec::new(),
         };
         __this.bot = _FakeBotForOutput::new(channel);
-        __this.regen_result = Some(serde_json::json!(if regen_result.is_some() {
-            regen_result
-        } else {
-            (__XlateObject::new(), "neon", ())
-        }));
+        __this.regen_result = Some(
+            serde_json::to_value(
+                &(if regen_result.is_some() {
+                    regen_result
+                } else {
+                    (__XlateObject::new(), "neon", ())
+                }),
+            )
+            .unwrap(),
+        );
         __this.regen_calls = vec![];
         __this
     }
@@ -6652,7 +7093,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_select_options_cover_all_formats_within_limit(&mut self) {
-        let mut view = self._view((), serde_json::json!({}));
+        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
         let mut select = self._select_of(view);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6675,7 +7116,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_delete_by_requester(&mut self) {
-        let mut view = self._view((), serde_json::json!({}));
+        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_delete(_FakeInteraction::new(100, msg)));
         __xlate_assert_eq(
@@ -6686,7 +7127,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_delete_by_target_author(&mut self) {
-        let mut view = self._view((), serde_json::json!({}));
+        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_delete(_FakeInteraction::new(200, msg)));
         __xlate_assert_eq(
@@ -6697,7 +7138,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_delete_denied_for_third_party(&mut self) {
-        let mut view = self._view((), serde_json::json!({}));
+        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(300, msg);
         __xlate_block_on(view.handle_delete(inter));
@@ -6713,22 +7154,42 @@ impl MiqOutputViewTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                (__get(
+                    &(__xlate_index(&inter.response.messages, 0 as i64))
+                        .get((1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    "ephemeral",
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_format_change_edits_message_with_new_file(&mut self) {
         let mut sentinel = __XlateObject::new();
         let mut cog = _FakeCogForOutputView::new(
-            serde_json::json!(_FakeChannel::new(
-                serde_json::json!(_FakeMessage::new(
-                    serde_json::json!(200),
-                    "本文です".to_string(),
-                    serde_json::Value::Null
+            serde_json::to_value(
+                &(_FakeChannel::new(
+                    serde_json::to_value(
+                        &(_FakeMessage::new(
+                            serde_json::to_value(&(200)).unwrap(),
+                            "本文です".to_string(),
+                            serde_json::Value::Null,
+                        )),
+                    )
+                    .unwrap(),
+                    serde_json::Value::Null,
                 )),
-                serde_json::Value::Null
-            )),
-            serde_json::json!((sentinel, "neon", ())),
+            )
+            .unwrap(),
+            serde_json::to_value(&((sentinel, "neon", ()))).unwrap(),
         );
-        let mut view = self._view(cog, serde_json::json!({}));
+        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_format(_FakeInteraction::new(200, msg), "neon"));
         __xlate_assert_eq(
@@ -6739,12 +7200,12 @@ impl MiqOutputViewTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&cog.regen_calls, 0 as i64)
-                    .get(1 as usize)
+                &((__xlate_index(&cog.regen_calls, 0 as i64))
+                    .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
@@ -6752,14 +7213,14 @@ impl MiqOutputViewTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&cog.regen_calls, 0 as i64)
-                    .get(2 as usize)
+                &((__xlate_index(&cog.regen_calls, 0 as i64))
+                    .get((2) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("neon".to_string()),
+            __XlatePyVal::Str(("neon").to_string()),
             self.__base.long_message,
             None,
         );
@@ -6771,13 +7232,13 @@ impl MiqOutputViewTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &__xlate_index(&msg.edits, 0 as i64)
+                &(__xlate_index(&msg.edits, 0 as i64)
                     .get("attachments")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "attachments")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Repr(
-                format!("{:?}", sentinel),
+                format!("{:?}", (sentinel)),
                 "object".to_string(),
             )]),
             self.__base.long_message,
@@ -6793,32 +7254,38 @@ impl MiqOutputViewTest {
     }
     pub fn test_format_change_failure_keeps_message(&mut self) {
         let mut cog = _FakeCogForOutputView::new(
-            serde_json::json!(_FakeChannel::new(
-                serde_json::json!(_FakeMessage::new(
-                    serde_json::json!(200),
-                    "本文です".to_string(),
-                    serde_json::Value::Null
+            serde_json::to_value(
+                &(_FakeChannel::new(
+                    serde_json::to_value(
+                        &(_FakeMessage::new(
+                            serde_json::to_value(&(200)).unwrap(),
+                            "本文です".to_string(),
+                            serde_json::Value::Null,
+                        )),
+                    )
+                    .unwrap(),
+                    serde_json::Value::Null,
                 )),
-                serde_json::Value::Null
-            )),
-            serde_json::json!(((), (), "作れませんでした理由")),
+            )
+            .unwrap(),
+            serde_json::to_value(&(((), (), "作れませんでした理由"))).unwrap(),
         );
-        let mut view = self._view(cog, serde_json::json!({}));
+        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
         __xlate_block_on(view.handle_format(inter, "neon"));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                msg.edits
+                (msg.edits)
                     .iter()
-                    .map(|__pyv_22| {
+                    .map(|__pyv_32| {
                         __XlatePyVal::Dict(
-                            __pyv_22
+                            (__pyv_32)
                                 .iter()
-                                .map(|(__pyk_23, __pyv_24)| {
+                                .map(|(__pyk_33, __pyv_34)| {
                                     (
-                                        __XlatePyVal::Str(__pyk_23.to_string()),
-                                        __xlate_py_from_json(__pyv_24),
+                                        __XlatePyVal::Str((__pyk_33).to_string()),
+                                        __xlate_py_from_json((__pyv_34)),
                                     )
                                 })
                                 .collect(),
@@ -6839,7 +7306,21 @@ impl MiqOutputViewTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                (__get(
+                    &(__xlate_index(&inter.followup.messages, 0 as i64))
+                        .get((1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    "ephemeral",
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_format_change_missing_target_keeps_message(&mut self) {
         #[derive(Debug)]
@@ -6850,21 +7331,24 @@ impl MiqOutputViewTest {
         }
         let mut error = g.discord.NotFound();
         let mut cog = _FakeCogForOutputView::new(
-            serde_json::json!(_FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::json!(error)
-            )),
+            serde_json::to_value(
+                &(_FakeChannel::new(
+                    serde_json::Value::Null,
+                    serde_json::to_value(&(error)).unwrap(),
+                )),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
-        let mut view = self._view(cog, serde_json::json!({}));
+        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
         __xlate_block_on(view.handle_format(inter, "neon"));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cog.regen_calls
+                (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_26| __xlate_py_from_json(__pyv_26))
+                    .map(|__pyv_36| __xlate_py_from_json((__pyv_36)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6873,16 +7357,16 @@ impl MiqOutputViewTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                msg.edits
+                (msg.edits)
                     .iter()
-                    .map(|__pyv_30| {
+                    .map(|__pyv_40| {
                         __XlatePyVal::Dict(
-                            __pyv_30
+                            (__pyv_40)
                                 .iter()
-                                .map(|(__pyk_31, __pyv_32)| {
+                                .map(|(__pyk_41, __pyv_42)| {
                                     (
-                                        __XlatePyVal::Str(__pyk_31.to_string()),
-                                        __xlate_py_from_json(__pyv_32),
+                                        __XlatePyVal::Str((__pyk_41).to_string()),
+                                        __xlate_py_from_json((__pyv_42)),
                                     )
                                 })
                                 .collect(),
@@ -6903,25 +7387,31 @@ impl MiqOutputViewTest {
     }
     pub fn test_format_change_denied_for_third_party(&mut self) {
         let mut cog = _FakeCogForOutputView::new(
-            serde_json::json!(_FakeChannel::new(
-                serde_json::json!(_FakeMessage::new(
-                    serde_json::json!(200),
-                    "本文です".to_string(),
-                    serde_json::Value::Null
+            serde_json::to_value(
+                &(_FakeChannel::new(
+                    serde_json::to_value(
+                        &(_FakeMessage::new(
+                            serde_json::to_value(&(200)).unwrap(),
+                            "本文です".to_string(),
+                            serde_json::Value::Null,
+                        )),
+                    )
+                    .unwrap(),
+                    serde_json::Value::Null,
                 )),
-                serde_json::Value::Null
-            )),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
-        let mut view = self._view(cog, serde_json::json!({}));
+        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(300, msg);
         __xlate_block_on(view.handle_format(inter, "neon"));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                cog.regen_calls
+                (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_34| __xlate_py_from_json(__pyv_34))
+                    .map(|__pyv_44| __xlate_py_from_json((__pyv_44)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6930,16 +7420,16 @@ impl MiqOutputViewTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                msg.edits
+                (msg.edits)
                     .iter()
-                    .map(|__pyv_38| {
+                    .map(|__pyv_48| {
                         __XlatePyVal::Dict(
-                            __pyv_38
+                            (__pyv_48)
                                 .iter()
-                                .map(|(__pyk_39, __pyv_40)| {
+                                .map(|(__pyk_49, __pyv_50)| {
                                     (
-                                        __XlatePyVal::Str(__pyk_39.to_string()),
-                                        __xlate_py_from_json(__pyv_40),
+                                        __XlatePyVal::Str((__pyk_49).to_string()),
+                                        __xlate_py_from_json((__pyv_50)),
                                     )
                                 })
                                 .collect(),
@@ -6951,7 +7441,21 @@ impl MiqOutputViewTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                (__get(
+                    &(__xlate_index(&inter.response.messages, 0 as i64))
+                        .get((1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    "ephemeral",
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

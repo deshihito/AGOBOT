@@ -4,11 +4,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -1374,6 +1373,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2678,26 +2736,40 @@ impl WelcomeCardRenderTest {
         __errs
     }
     pub fn test_render_returns_png_for_each_theme(&mut self) {
-        for theme in welcome.CARD_THEMES {
+        for theme in {
+            let __v = (welcome.CARD_THEMES);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
             let mut png =
                 crate::core::support::server_assist::features::welcome::render_welcome_card(
                     None,
                     "あおい".to_string(),
                     "テストサーバー".to_string(),
                     42,
-                    theme,
+                    __str_of(&theme),
                 );
             __xlate_assert_true(
-                __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+                __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
                 self.__base.long_message,
-                Some(format!("{}", theme)),
+                Some(__str_of(&theme)),
             );
             __xlate_assert_cmp(
                 __XlatePyVal::Int(((png).len() as i64) as i128),
                 __XlatePyVal::Int((1000) as i128),
                 "greater",
                 self.__base.long_message,
-                Some(format!("{}", theme)),
+                Some(__str_of(&theme)),
             );
         }
     }
@@ -2710,7 +2782,7 @@ impl WelcomeCardRenderTest {
             "bogus".to_string(),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -2731,8 +2803,8 @@ impl WelcomeCardRenderTest {
             "dark".to_string(),
         );
         __xlate_assert_ne(
-            __XlatePyVal::Bytes(white.clone()),
-            __XlatePyVal::Bytes(dark.clone()),
+            __XlatePyVal::Bytes((white).clone()),
+            __XlatePyVal::Bytes((dark).clone()),
             self.__base.long_message,
             None,
         );
@@ -2741,13 +2813,21 @@ impl WelcomeCardRenderTest {
 
 pub struct WelcomeCardFontTest {
     pub __base: __XlateTestCase,
-    pub _orig_candidates: Option<Value>,
+    pub _orig_candidates: (String, String, String, String, String, String, String),
 }
 impl WelcomeCardFontTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            _orig_candidates: None,
+            _orig_candidates: (
+                String::new(),
+                String::new(),
+                String::new(),
+                String::new(),
+                String::new(),
+                String::new(),
+                String::new(),
+            ),
         };
         __this
     }
@@ -2797,7 +2877,7 @@ impl WelcomeCardFontTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._orig_candidates = Some(serde_json::json!(welcome._FONT_CANDIDATES));
+        self._orig_candidates = welcome._FONT_CANDIDATES;
         self.__base
             .cleanups
             .push(__XlateCleanup::Named("_restore_font_state".to_string()));
@@ -2807,26 +2887,56 @@ impl WelcomeCardFontTest {
         welcome._CARD_FONT_PATH = false;
     }
     pub fn _bundled_only(&mut self) {
-        welcome._FONT_CANDIDATES = welcome
-            ._FONT_CANDIDATES
+        welcome._FONT_CANDIDATES = {
+            let __t = (welcome._FONT_CANDIDATES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+            ]
             .into_iter()
-            .filter(|c| c.startswith(format!("{}", welcome._REPO_ROOT)))
-            .map(|c| c)
-            .into_iter()
-            .collect::<Vec<_>>();
+        }
+        .filter(|c| c.starts_with(&welcome._REPO_ROOT.to_string_lossy().into_owned()))
+        .map(|c| c)
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
         welcome._CARD_FONT_PATH = false;
     }
     pub fn test_bundled_candidates_exist(&mut self) {
-        let mut bundled = welcome
-            ._FONT_CANDIDATES
+        let mut bundled = {
+            let __t = (welcome._FONT_CANDIDATES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+            ]
             .into_iter()
-            .filter(|c| c.startswith(format!("{}", welcome._REPO_ROOT)))
-            .map(|c| c)
-            .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        }
+        .filter(|c| c.starts_with(&welcome._REPO_ROOT.to_string_lossy().into_owned()))
+        .map(|c| c)
+        .collect::<Vec<_>>();
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (bundled)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         for path in bundled {
             __xlate_assert_true(
-                __XlatePyVal::Bool(std::path::PathBuf::from(path).is_file()),
+                __XlatePyVal::Bool((std::path::PathBuf::from(path).is_file())),
                 self.__base.long_message,
                 Some(format!("{}", path)),
             );
@@ -2835,61 +2945,58 @@ impl WelcomeCardFontTest {
     pub fn test_first_candidate_covers_japanese(&mut self) {
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::support::server_assist::features::welcome::_font_covers_japanese(
-                    welcome._FONT_CANDIDATES[0 as usize],
-                ),
+                (crate::core::support::server_assist::features::welcome::_font_covers_japanese(
+                    (welcome._FONT_CANDIDATES).0,
+                )),
             ),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_pick_skips_font_without_japanese(&mut self) {
-        let mut fonts_dir = __truediv(
-            (__truediv((welcome._REPO_ROOT as f64), ("assets" as f64)) as f64),
-            ("fonts" as f64),
-        );
-        let mut latin_only = format!(
-            "{}",
-            __truediv((fonts_dir as f64), ("Exo2-Regular.ttf" as f64))
-        );
+        let mut fonts_dir = welcome._REPO_ROOT.join("assets").join("fonts");
+        let mut latin_only = fonts_dir
+            .join("Exo2-Regular.ttf")
+            .to_string_lossy()
+            .into_owned();
         __xlate_assert_true(
-            __XlatePyVal::Bool(std::path::PathBuf::from(latin_only).is_file()),
+            __XlatePyVal::Bool((std::path::PathBuf::from(latin_only).is_file())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                crate::core::support::server_assist::features::welcome::_font_covers_japanese(
+                (crate::core::support::server_assist::features::welcome::_font_covers_japanese(
                     latin_only,
-                ),
+                )),
             ),
             self.__base.long_message,
             None,
         );
         welcome._FONT_CANDIDATES = (
-            format!(
-                "{}",
-                __truediv((fonts_dir as f64), ("no-such-font.ttf" as f64))
-            ),
+            fonts_dir
+                .join("no-such-font.ttf")
+                .to_string_lossy()
+                .into_owned(),
             latin_only,
-            format!(
-                "{}",
-                __truediv((fonts_dir as f64), ("MPLUSRounded1c-Regular.ttf" as f64))
-            ),
+            fonts_dir
+                .join("MPLUSRounded1c-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
         );
         welcome._CARD_FONT_PATH = false;
         let mut picked =
             crate::core::support::server_assist::features::welcome::_pick_card_font_path();
         __xlate_assert_eq(
-            match &picked {
-                Some(__pyv_1) => __XlatePyVal::Str(__pyv_1.to_string()),
+            match &(picked) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(
-                format!(
-                    "{}",
-                    __truediv((fonts_dir as f64), ("MPLUSRounded1c-Regular.ttf" as f64))
-                )
+                (fonts_dir
+                    .join("MPLUSRounded1c-Regular.ttf")
+                    .to_string_lossy()
+                    .into_owned())
                 .to_string(),
             ),
             self.__base.long_message,
@@ -2901,8 +3008,8 @@ impl WelcomeCardFontTest {
         let mut picked =
             crate::core::support::server_assist::features::welcome::_pick_card_font_path();
         {
-            let __v = match &picked {
-                Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+            let __v = match &(picked) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -2915,20 +3022,20 @@ impl WelcomeCardFontTest {
         };
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                picked
+                (picked
                     .as_deref()
                     .unwrap_or("None")
                     .to_string()
-                    .starts_with(&format!("{}", welcome._REPO_ROOT)),
+                    .starts_with(&welcome._REPO_ROOT.to_string_lossy().into_owned())),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                crate::core::support::server_assist::features::welcome::_font_covers_japanese(
+                (crate::core::support::server_assist::features::welcome::_font_covers_japanese(
                     picked,
-                ),
+                )),
             ),
             self.__base.long_message,
             None,
@@ -2941,14 +3048,14 @@ impl WelcomeCardFontTest {
             img.tobytes()
         }
         __xlate_assert_ne(
-            __XlatePyVal::Bytes(glyph("で".to_string()).clone()),
-            __XlatePyVal::Bytes(glyph("し".to_string()).clone()),
+            __XlatePyVal::Bytes((glyph("で".to_string())).clone()),
+            __XlatePyVal::Bytes((glyph("し".to_string())).clone()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_ne(
-            __XlatePyVal::Bytes(glyph("で".to_string()).clone()),
-            __XlatePyVal::Bytes(glyph("漢".to_string()).clone()),
+            __XlatePyVal::Bytes((glyph("で".to_string())).clone()),
+            __XlatePyVal::Bytes((glyph("漢".to_string())).clone()),
             self.__base.long_message,
             None,
         );
@@ -2968,7 +3075,7 @@ impl WelcomeCardFontTest {
             .zip(band_b.iter())
             .map(|(__a, __b)| (__a.clone(), __b.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .filter(|(x, y)| x != y)
             .count() as i64;
         __xlate_assert_cmp(

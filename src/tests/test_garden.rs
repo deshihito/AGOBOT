@@ -1718,6 +1718,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2961,7 +3020,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general.garden` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.garden.render` has unresolved symbol(s): render_garden_png (tests/test_garden.py:21:0)
+pub use crate::core::general::garden::render::render_garden_png;
 
 pub const T0: i64 = 1700000000;
 
@@ -3013,36 +3072,99 @@ impl GrowthStageTest {
         __errs
     }
     pub fn test_grass_stages(&mut self) {
-        let mut plant = g.new_plant("grass", T0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(&plant, T0)).to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_SEED).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(
+                    &plant,
+                    T0 + (0.12 * 12.0 * (HOUR as f64) as i64),
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_SPROUT).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(
+                    &plant,
+                    T0 + (0.45 * 12.0 * (HOUR as f64) as i64),
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_GROWING).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(&plant, T0 + 12 * HOUR - 1))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_GROWING).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(&plant, T0 + 12 * HOUR))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_seconds_to_next_stage(&mut self) {
-        let mut plant = g.new_plant("grass", T0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+        __xlate_assert_eq(
+            match &(crate::core::general::garden::garden::seconds_to_next_stage(&plant, T0)) {
+                Some(__pyv_1) => __XlatePyVal::Int((*(__pyv_1)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((0.12 * 12.0 * (HOUR as f64) as i64) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::general::garden::garden::seconds_to_next_stage(
+                &plant,
+                T0 + 12 * HOUR,
+            )) {
+                Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_no_death_when_left_alone(&mut self) {
-        let mut plant = g.new_plant("grass", T0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(&plant, T0 + 365 * __data_DAY()))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3085,26 +3207,75 @@ impl WaterTest {
         __errs
     }
     pub fn test_boost_and_cooldown(&mut self) {
-        let mut plant = g.new_plant("grass", T0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+        __xlate_assert_true(
+            __XlatePyVal::Bool((crate::core::general::garden::garden::apply_water(&plant, T0))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float(
+                (crate::core::general::garden::garden::effective_growth(&plant, T0)),
+            ),
+            __XlatePyVal::Int((g.WATER_BOOST_SECONDS) as i128),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::can_water(&plant, T0 + HOUR)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::apply_water(&plant, T0 + HOUR)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::can_water(
+                    &plant,
+                    T0 + g.WATER_COOLDOWN_SECONDS,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_water_can_push_to_mature(&mut self) {
-        let mut plant = g.new_plant("grass", T0);
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
         let mut now = T0 + 11 * HOUR;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((crate::core::general::garden::garden::apply_water(&plant, now))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::garden::garden::stage_of(&plant, now)).to_string(),
+            ),
+            __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::can_water(
+                    &plant,
+                    now + g.WATER_COOLDOWN_SECONDS,
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3150,41 +3321,135 @@ impl TreeFruitTest {
         __errs
     }
     pub fn test_fruit_cycle(&mut self) {
-        let mut plant = g.new_plant("tree", T0);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::fruit_ready(
+                    &plant,
+                    T0 + 4 * __data_DAY() - 1,
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        g.settle_plant(plant, T0 + 4 * __data_DAY());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        crate::core::general::garden::garden::settle_plant(&plant, T0 + 4 * __data_DAY());
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((plant)
+                    .get("matured_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "matured_at")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((T0 + 4 * __data_DAY()) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::fruit_ready(&plant, T0 + 4 * __data_DAY())),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::apply_pick_fruit(
+                    &plant,
+                    T0 + 4 * __data_DAY(),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::fruit_ready(
+                    &plant,
+                    T0 + 5 * __data_DAY() - 1,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(crate::core::general::garden::garden::fruit_in_seconds(
+                &plant,
+                T0 + 4 * __data_DAY(),
+            )) {
+                Some(__pyv_5) => __XlatePyVal::Int((*(__pyv_5)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((__data_DAY()) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::fruit_ready(&plant, T0 + 5 * __data_DAY())),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_fruit_ready_without_settle(&mut self) {
-        let mut plant = g.new_plant("tree", T0);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, None);
+        {
+            let __v = __xlate_py_from_json(
+                &((plant)
+                    .get("fruit_ready_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_ready_at")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::fruit_ready(&plant, T0 + 4 * __data_DAY())),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::fruit_ready(
+                    &plant,
+                    T0 + 4 * __data_DAY() - 1,
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_matured_at_with_water_boost(&mut self) {
-        let mut plant = g.new_plant("tree", T0);
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, None);
         let mut water_at = T0 + 4 * __data_DAY() - HOUR;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        g.settle_plant(plant, water_at);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::apply_water(&plant, water_at)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        crate::core::general::garden::garden::settle_plant(&plant, water_at);
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((plant)
+                    .get("matured_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "matured_at")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((water_at) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3236,73 +3501,94 @@ impl BonsaiTest {
         __errs
     }
     pub fn test_trait_assigned(&mut self) {
-        let mut plant = g.new_plant("bonsai", T0, __XlateRandom::new_seeded(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        let mut plant = crate::core::general::garden::garden::new_plant(
+            "bonsai".to_string(),
+            T0,
+            __XlateRandom::new_seeded(1),
         );
+        __xlate_assert_in(
+            __xlate_py_from_json(
+                &((plant)
+                    .get("trait")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trait")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(
+                (g.BONSAI_TRAITS)
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = __xlate_py_from_json(
+                &((crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None))
+                    .get("trait")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trait")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_form_bands(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::form_band(0.0))
-                    .0
-                    .to_string(),
+                ((crate::core::general::garden::garden::form_band(0.0)).0).to_string(),
             ),
-            __XlatePyVal::Str("若木".to_string()),
+            __XlatePyVal::Str(("若木").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::form_band(10.0))
-                    .0
-                    .to_string(),
+                ((crate::core::general::garden::garden::form_band(10.0)).0).to_string(),
             ),
-            __XlatePyVal::Str("佳作".to_string()),
+            __XlatePyVal::Str(("佳作").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::form_band(30.0))
-                    .0
-                    .to_string(),
+                ((crate::core::general::garden::garden::form_band(30.0)).0).to_string(),
             ),
-            __XlatePyVal::Str("名品".to_string()),
+            __XlatePyVal::Str(("名品").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::form_band(60.0))
-                    .0
-                    .to_string(),
+                ((crate::core::general::garden::garden::form_band(60.0)).0).to_string(),
             ),
-            __XlatePyVal::Str("逸品".to_string()),
+            __XlatePyVal::Str(("逸品").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::form_band(100.0))
-                    .0
-                    .to_string(),
+                ((crate::core::general::garden::garden::form_band(100.0)).0).to_string(),
             ),
-            __XlatePyVal::Str("国宝級".to_string()),
+            __XlatePyVal::Str(("国宝級").to_string()),
             self.__base.long_message,
             None,
         );
         let (mut label, mut rest) = crate::core::general::garden::garden::form_band(25.0);
         __xlate_assert_eq(
-            __XlatePyVal::Str(label.to_string()),
-            __XlatePyVal::Str("佳作".to_string()),
+            __XlatePyVal::Str((label).to_string()),
+            __XlatePyVal::Str(("佳作").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            match &rest {
-                Some(__pyv_1) => __XlatePyVal::Float(*__pyv_1),
+            match &(rest) {
+                Some(__pyv_9) => __XlatePyVal::Float(*(__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((5) as i128),
@@ -3311,31 +3597,100 @@ impl BonsaiTest {
         );
     }
     pub fn test_prune_only_after_mature(&mut self) {
-        let mut plant = g.new_plant("bonsai", T0);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::can_prune(&plant, T0 + __data_DAY())),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut mature_at = T0 + 7 * __data_DAY();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::can_prune(&plant, mature_at)),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::apply_prune(&plant, mature_at)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float(
+                (crate::core::general::garden::garden::form_points(&plant, mature_at)),
+            ),
+            __XlatePyVal::Float((crate::core::general::garden::garden::PRUNE_FORM_POINTS)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::apply_prune(&plant, mature_at + HOUR)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::can_prune(
+                    &plant,
+                    mature_at + g.PRUNE_COOLDOWN_SECONDS,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_water_after_mature_adds_form(&mut self) {
-        let mut plant = g.new_plant("bonsai", T0);
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, None);
         let mut mature_at = T0 + 7 * __data_DAY();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut points = g.form_points(plant, mature_at);
-        todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::garden::garden::apply_water(&plant, mature_at)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut points = crate::core::general::garden::garden::form_points(&plant, mature_at);
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((points)),
+            __XlatePyVal::Float((crate::core::general::garden::garden::WATER_FORM_POINTS)),
+            "greater_equal",
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((points)),
+            __XlatePyVal::Float((crate::core::general::garden::garden::WATER_FORM_POINTS + 0.2)),
+            "less",
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_passive_form_growth(&mut self) {
-        let mut plant = g.new_plant("bonsai", T0);
-        let mut points = g.form_points(plant, T0 + 17 * __data_DAY());
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        let mut plant =
+            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, None);
+        let mut points =
+            crate::core::general::garden::garden::form_points(&plant, T0 + 17 * __data_DAY());
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((points)),
+            __XlatePyVal::Float((10.0)),
+            Some(5),
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3400,7 +3755,7 @@ impl StoreTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.path = std::path::PathBuf::from(self.tmp.name()).join("garden.json");
-        self.store = Some(serde_json::json!(g.GardenStore(self.path)));
+        self.store = Some(serde_json::to_value(&(g.GardenStore(self.path))).unwrap());
     }
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
@@ -3451,7 +3806,58 @@ impl StoreTest {
     }
     pub fn test_pot_count_enforced_on_load(&mut self) {
         // import json (mapped)
-        let mut payload = serde_json::json!({ "version": 1, "users": serde_json::json!({ "9": serde_json::json!({ "pots": vec![g.new_plant("grass", T0)] * 5, "records": serde_json::json!({  }) }) }) });
+        let mut payload = serde_json::Value::Object(
+            vec![
+                (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
+                (
+                    ("users").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("9").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("pots").to_string(),
+                                        serde_json::to_value(
+                                            &({
+                                                let __seq = (vec![
+                                                    crate::core::general::garden::garden::new_plant(
+                                                        "grass".to_string(),
+                                                        T0,
+                                                        None,
+                                                    ),
+                                                ]);
+                                                let __n = (5).max(0) as usize;
+                                                __seq
+                                                    .iter()
+                                                    .cloned()
+                                                    .cycle()
+                                                    .take(__seq.len() * __n)
+                                                    .collect::<Vec<_>>()
+                                            }),
+                                        )
+                                        .unwrap(),
+                                    ),
+                                    (
+                                        ("records").to_string(),
+                                        (serde_json::Value::Object(vec![].into_iter().collect()))
+                                            .clone(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         std::fs::write(&self.path, &serde_json::to_string(&payload).unwrap()).unwrap();
         let mut store = g.GardenStore(self.path);
         __xlate_assert_eq(
@@ -3539,14 +3945,22 @@ impl PanelBranchTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = Some(serde_json::json!(g.GardenStore(
-            std::path::PathBuf::from(self.tmp.name()).join("garden.json")
-        )));
+        self.store = Some(
+            serde_json::to_value(
+                &(g.GardenStore(std::path::PathBuf::from(self.tmp.name()).join("garden.json"))),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: project import `core.general.garden.cog` has unresolved symbol(s): GardenView (tests/test_garden.py:205:8)
-        self.view = Some(serde_json::json!(GardenView(
-            _StubCog::new(serde_json::json!(self.store)),
-            555
-        )));
+        self.view = Some(
+            serde_json::to_value(
+                &(GardenView(
+                    _StubCog::new(serde_json::to_value(&(self.store)).unwrap()),
+                    555,
+                )),
+            )
+            .unwrap(),
+        );
         self.view.load();
         self.view.refresh();
     }
@@ -3562,18 +3976,81 @@ impl PanelBranchTest {
     }
     pub fn test_empty_pot_shows_plant_buttons(&mut self) {
         let mut labels = self.labels();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("草を植える").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_11| {
+                        let _ = (__pyv_11);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("木を植える").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_13| {
+                        let _ = (__pyv_13);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("盆栽を植える").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_15| {
+                        let _ = (__pyv_15);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("水やり").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_17| {
+                        let _ = (__pyv_17);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_growing_shows_water(&mut self) {
         self.store.plant(555, 0, "grass", _now_seconds());
         self.view.load();
         self.view.refresh();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("水やり").to_string()),
+            __XlatePyVal::List(
+                (self.labels())
+                    .iter()
+                    .map(|__pyv_19| {
+                        let _ = (__pyv_19);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_mature_grass_shows_harvest(&mut self) {
         // import time (mapped)
@@ -3586,9 +4063,33 @@ impl PanelBranchTest {
         self.view.load();
         self.view.refresh();
         let mut labels = self.labels();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("収穫する").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_21| {
+                        let _ = (__pyv_21);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("水やり").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_23| {
+                        let _ = (__pyv_23);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3640,12 +4141,24 @@ impl RenderTest {
     }
     pub fn test_render_mixed_garden(&mut self) {
         let mut pots = vec![
-            g.new_plant("grass", T0, __XlateRandom::new_seeded(1)),
-            g.new_plant("tree", T0, __XlateRandom::new_seeded(2)),
+            crate::core::general::garden::garden::new_plant(
+                "grass".to_string(),
+                T0,
+                __XlateRandom::new_seeded(1),
+            ),
+            crate::core::general::garden::garden::new_plant(
+                "tree".to_string(),
+                T0,
+                __XlateRandom::new_seeded(2),
+            ),
             (),
         ];
         let mut png = render_garden_png(pots, T0 + 5 * __data_DAY());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((png).len() as i64) as i128),
             __XlatePyVal::Int((1000) as i128),
@@ -3656,14 +4169,22 @@ impl RenderTest {
     }
     pub fn test_render_bonsai_mature(&mut self) {
         let mut pots = vec![
-            g.new_plant("bonsai", T0, __XlateRandom::new_seeded(5)),
+            crate::core::general::garden::garden::new_plant(
+                "bonsai".to_string(),
+                T0,
+                __XlateRandom::new_seeded(5),
+            ),
             (),
             (),
         ];
-        let mut plant = pots[0 as usize];
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_garden.py:259:8)
+        let mut plant = __xlate_index(&pots, 0 as i64);
+        plant["form"] = serde_json::to_value(&(120.0)).unwrap();
         let mut png = render_garden_png(pots, T0 + 30 * __data_DAY());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3707,23 +4228,26 @@ impl RegistrationTest {
     pub fn test_genre_and_action(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
         use crate::core::general::common::GENERAL_GENRES;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("grass simulator".to_string()),
-                __XlatePyVal::Str("garden".to_string()),
-            ]),
-            __XlatePyVal::Str(
-                GENERAL_ACTIONS
+            __XlatePyVal::Str(("garden").to_string()),
+            __XlatePyVal::Dict(
+                GENERAL_GENRES
                     .iter()
-                    .find(|(__k, _)| *__k == "garden")
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "garden")))
-                    .to_string(),
+                    .map(|__pyv_24| {
+                        (__XlatePyVal::Str((&__pyv_24.0).to_string()), {
+                            let __pyt_25 = (&__pyv_24.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_25.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_25.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
             ),
             self.__base.long_message,
             None,
         );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_registry_spec(&mut self) {
         // project import `core.general` resolved via crate::

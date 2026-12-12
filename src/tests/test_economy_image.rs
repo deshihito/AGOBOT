@@ -2127,6 +2127,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3480,11 +3539,44 @@ impl RendererBasicsTest {
     pub fn test_chart_png_from_history(&mut self) {
         let mut base = ((__XlateDatetime::now(Some(config.JST)))
             - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
-        let mut history = (0..24).collect::<Vec<i64>>().iter().map(|i| serde_json::json!({ "t": ((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * *i, 0, 0))).isoformat(), "rate": 100.0 + (*i as f64), "volume": 10.0 })).collect::<Vec<_>>();
-        let mut buckets = market_core.ohlc_buckets(history);
+        let mut history = (0..24)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("t").to_string(),
+                            serde_json::to_value(
+                                &(((base)
+                                    + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * *i, 0, 0)))
+                                .isoformat()),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("rate").to_string(),
+                            serde_json::to_value(&(100.0 + (*i as f64))).unwrap(),
+                        ),
+                        (
+                            ("volume").to_string(),
+                            serde_json::to_value(&(10.0)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )
+            })
+            .collect::<Vec<_>>();
+        let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, None);
         let mut closes = buckets
-            .into_iter()
-            .map(|bucket| bucket["close"])
+            .iter()
+            .map(|bucket| {
+                (*bucket)
+                    .get("close")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "close")))
+                    .clone()
+            })
             .collect::<Vec<_>>();
         let mut png = render_market_chart_png();
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
@@ -3688,12 +3780,22 @@ impl ItemsImageTest {
             .map(|(__a, __b)| (__a.clone(), __b.clone()))
             .collect::<Vec<_>>()
         {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_true(
+                __XlatePyVal::Bool((line.starts_with(&format!("・{} — ", row.label)))),
+                self.__base.long_message,
+                None,
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((row.value).to_string()),
+                __XlatePyVal::Str((line).to_string()),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_in(
+                __XlatePyVal::Str((row.sub).to_string()),
+                __XlatePyVal::Str((line).to_string()),
+                self.__base.long_message,
+                None,
             );
         }
         let mut png = items_cog.items_panel_png(store, 1);
@@ -3762,9 +3864,10 @@ impl WorkshopImageTest {
             .iter()
             .map(|f| ((*f).name, (*f).value))
             .collect::<std::collections::HashMap<_, _>>();
-        let (mut _banner, mut sections) = workshop_cog.workshop_panel_content(cog, 1);
+        let (mut _banner, mut sections) =
+            crate::core::general::workshop::cog::workshop_panel_content(cog, 1);
         let mut by_title = sections
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (t, rs) = __comp_item.clone();
                 Some((t, rs))
@@ -3803,7 +3906,7 @@ impl WorkshopImageTest {
         }
         let mut png = crate::core::general::workshop::cog::workshop_panel_png(cog, 1);
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3815,7 +3918,7 @@ impl WorkshopImageTest {
         let (mut cog, mut _store) = self._cog(tmp);
         let mut png = crate::core::general::workshop::cog::workshop_panel_png(cog, 7);
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3891,7 +3994,7 @@ impl LotteryImageTest {
         );
         let mut png = crate::core::general::circulation::cog::lottery_panel_png(cog, 1);
         __xlate_assert_true(
-            __XlatePyVal::Bool(png.starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
             None,
         );
@@ -3901,7 +4004,41 @@ impl LotteryImageTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let (mut cog, mut store) = self._cog(tmp);
-        store.last_result = || serde_json::json!({ "round_id": 7, "winners": vec![HashMap::from([("user_id".to_string(), 42), ("prize".to_string(), 5000), ("tickets".to_string(), 2)])], "boost": 0 });
+        store.last_result = || {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("round_id").to_string(),
+                        serde_json::to_value(&(7)).unwrap(),
+                    ),
+                    (
+                        ("winners").to_string(),
+                        serde_json::to_value(
+                            &(vec![(serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("user_id").to_string(),
+                                        serde_json::to_value(&(42)).unwrap(),
+                                    ),
+                                    (
+                                        ("prize").to_string(),
+                                        serde_json::to_value(&(5000)).unwrap(),
+                                    ),
+                                    (("tickets").to_string(), serde_json::to_value(&(2)).unwrap()),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone()]),
+                        )
+                        .unwrap(),
+                    ),
+                    (("boost").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        };
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
         let mut fields = embed
             .fields
@@ -3993,8 +4130,20 @@ impl RoleShopImageTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_empty_products_no_image(&mut self) {
-        let mut snapshot =
-            serde_json::json!({ "products": vec![], "grants": serde_json::json!({  }) });
+        let mut snapshot = serde_json::Value::Object(
+            vec![
+                (
+                    ("products").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("grants").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

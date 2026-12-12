@@ -20,11 +20,47 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
     }
     a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -128,6 +164,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -3703,9 +3831,121 @@ pub fn _percentile(sorted_values: Vec<i64>, pct: f64) -> i64 {
     (__xlate_index(&sorted_values, index as i64) as i64)
 }
 
-// UNIMPLEMENTED: function compute_distribution: return type annotation has no Rust equivalent in v1 (tools/coin_distribution.py:46:0)
+pub fn compute_distribution(values: Vec<i64>) -> Value {
+    let mut ordered = {
+        let mut __v = values.iter().cloned().map(|v| (v as i64)).clone();
+        __v.sort();
+        if false {
+            __v.reverse();
+        }
+        __v
+    };
+    let mut count = ((ordered).len() as i64);
+    let mut total = ordered.iter().cloned().sum::<i64>();
+    let mut zero_count = ordered.iter().filter(|v| **v <= 0).count() as i64;
+    let mut top10 = if (count != 0) {
+        __xlate_slice_vec(&ordered, Some(-10 as i64), None, None)
+            .iter()
+            .cloned()
+            .sum::<i64>()
+    } else {
+        0
+    };
+    serde_json::Value::Object(
+        vec![
+            (
+                ("users").to_string(),
+                serde_json::to_value(&(count)).unwrap(),
+            ),
+            (
+                ("total").to_string(),
+                serde_json::to_value(&(total)).unwrap(),
+            ),
+            (
+                ("zero_ratio").to_string(),
+                serde_json::to_value(
+                    &(if (count != 0) {
+                        __truediv((zero_count as f64), (count as f64))
+                    } else {
+                        0.0
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("median").to_string(),
+                serde_json::to_value(&(_percentile(ordered, 50.0))).unwrap(),
+            ),
+            (
+                ("mean").to_string(),
+                serde_json::to_value(
+                    &(if (count != 0) {
+                        __truediv((total as f64), (count as f64))
+                    } else {
+                        0.0
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("p75").to_string(),
+                serde_json::to_value(&(_percentile(ordered, 75.0))).unwrap(),
+            ),
+            (
+                ("p90").to_string(),
+                serde_json::to_value(&(_percentile(ordered, 90.0))).unwrap(),
+            ),
+            (
+                ("p99").to_string(),
+                serde_json::to_value(&(_percentile(ordered, 99.0))).unwrap(),
+            ),
+            (
+                ("max").to_string(),
+                serde_json::to_value(
+                    &(if !(ordered).is_empty() {
+                        __xlate_index(&ordered, -1 as i64)
+                    } else {
+                        0
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("top10_share").to_string(),
+                serde_json::to_value(
+                    &(if (total != 0) {
+                        __truediv((top10 as f64), (total as f64))
+                    } else {
+                        0.0
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `suggest_constants` has unannotated parameter(s): balance_dist (tools/coin_distribution.py:67:0)
+pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
+    let mut total = ({
+        let __v = (__get(&balance_dist, "total")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut p90 = ({
+        let __v = (__get(&balance_dist, "p90")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    serde_json::Value::Object(vec![(("pool_seed_ago_cap").to_string(), serde_json::to_value(&(std::cmp::min(1000000, __floordiv(total, 10)))).unwrap()), (("starter_coins_guide").to_string(), serde_json::to_value(&(1400 + 3000)).unwrap()), (("clan_create_cost_range").to_string(), serde_json::to_value(&((((p90 as f64) * 0.2 as i64), ((p90 as f64) * 0.3 as i64)))).unwrap()), (("token_holders").to_string(), serde_json::to_value(&((token_holders as i64))).unwrap()), (("note").to_string(), serde_json::to_value(&("ガチャ単発の確定には中央値ユーザーの日次獲得額の実測が別途必要（このツールでは残高分布のみを測る）。")).unwrap())].into_iter().collect())
+}
 
 pub fn fetch_balances() -> Vec<i64> {
     // project import `config` resolved via crate::
@@ -3780,7 +4020,7 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
         .map(|amount| (*amount as i64))
         .collect::<Vec<_>>();
     let mut token_dist = compute_distribution(token_values);
-    let mut suggestions = suggest_constants(dist, ((tokens).len() as i64));
+    let mut suggestions = suggest_constants(&dist, ((tokens).len() as i64));
     println!("{}", "=== コイン残高の分布 ===");
     println!("総ユーザー数: {}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
     println!("総残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
@@ -3791,7 +4031,12 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
     println!();
     println!("{}", "=== トークン保有の分布 ===");
     println!("保有者数: {}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
-    if token_dist["users"] {
+    if __truthy(
+        &(token_dist)
+            .get("users")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+            .clone(),
+    ) {
         println!("中央値: {} AGA / 最大: {} AGA", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
     }
     println!();
@@ -3801,9 +4046,20 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
     );
     println!("POOL_SEED_AGO の上限: {} AGO（現行 1,000,000）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
     println!("スターター額の目安: {} AGO（現行 3,000）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
-    let (mut low, mut high) = suggestions["clan_create_cost_range"];
+    let (mut low, mut high) = (suggestions)
+        .get("clan_create_cost_range")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clan_create_cost_range")))
+        .clone();
     println!("クラン作成費の範囲: {}〜{} AGO（現行 10,000）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
-    println!("備考: {}", suggestions["note"]);
+    println!(
+        "備考: {}",
+        __str_of(
+            &(suggestions)
+                .get("note")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "note")))
+                .clone()
+        )
+    );
     0
 }
 

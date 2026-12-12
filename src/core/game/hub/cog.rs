@@ -2511,16 +2511,17 @@ impl WordlistSelect {
             None,
         );
         let mut __this = Self { __base };
-        let mut options = WORDWOLF_LISTS
-            .into_iter()
+        let mut options = (WORDWOLF_LISTS)
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (value, name) = __comp_item.clone();
                 Some(__XlateSelectOption::new(
                     format!("お題: {}", name),
-                    format!("{}", value),
+                    value.to_string(),
                     None,
                     None,
-                    value == selected,
+                    value == selected.as_str(),
                 ))
             })
             .collect::<Vec<_>>();
@@ -2658,18 +2659,20 @@ impl NGTimeSelect {
             None,
         );
         let mut __this = Self { __base };
-        let mut options = NG_TIME_CHOICES
-            .into_iter()
-            .map(|m| {
-                __XlateSelectOption::new(
-                    format!("制限時間: {}分", m),
-                    format!("{}", m),
-                    None,
-                    None,
-                    m == selected,
-                )
-            })
-            .collect::<Vec<_>>();
+        let mut options = {
+            let __t = (NG_TIME_CHOICES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|m| {
+            __XlateSelectOption::new(
+                format!("制限時間: {}分", m),
+                format!("{}", m),
+                None,
+                None,
+                m == selected,
+            )
+        })
+        .collect::<Vec<_>>();
         __this.__base = {
             let __ui_12 = Some("制限時間".to_string());
             let __ui_13 = options.clone();
@@ -2943,19 +2946,21 @@ impl WordleModeSelect {
             None,
         );
         let mut __this = Self { __base };
-        let mut options = WORDLE_MODES
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (value, label) = __comp_item.clone();
-                Some(__XlateSelectOption::new(
-                    format!("{}", label),
-                    format!("{}", value),
-                    None,
-                    None,
-                    value == selected,
-                ))
-            })
-            .collect::<Vec<_>>();
+        let mut options = {
+            let __t = (WORDLE_MODES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (value, label) = __comp_item.clone();
+            Some(__XlateSelectOption::new(
+                label.to_string(),
+                value.to_string(),
+                None,
+                None,
+                value == selected.as_str(),
+            ))
+        })
+        .collect::<Vec<_>>();
         __this.__base = {
             let __ui_20 = Some("モード".to_string());
             let __ui_21 = options.clone();

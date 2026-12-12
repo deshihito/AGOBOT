@@ -2,9 +2,9 @@
  "source": "tests/test_poker_table.py",
  "from": "python",
  "to": "rust",
- "total": 853,
- "full": 710,
- "partial": 50,
+ "total": 821,
+ "full": 678,
+ "partial": 49,
  "unsupported": [
   {
    "src": "tests/test_poker_table.py:20:0",
@@ -229,10 +229,10 @@
    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:91:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "src": "tests/test_poker_table.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:92:8",
@@ -265,10 +265,10 @@
    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:101:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "src": "tests/test_poker_table.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:102:8",
@@ -295,10 +295,10 @@
    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:110:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "src": "tests/test_poker_table.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:111:8",
@@ -319,10 +319,10 @@
    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:126:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "src": "tests/test_poker_table.py:126:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:127:58",
@@ -347,6 +347,12 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `settle_hand` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_poker_table.py:137:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:138:8",
@@ -729,12 +735,6 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
-   "src": "tests/test_poker_table.py:126:63",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
    "src": "tests/test_poker_table.py:128:12",
    "node": "For",
    "rule": "py-for-iter",
@@ -777,12 +777,6 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "tests/test_poker_table.py:137:29",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
    "src": "tests/test_poker_table.py:141:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -799,6 +793,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_poker_table.py:177:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_poker_table.py:243:8",

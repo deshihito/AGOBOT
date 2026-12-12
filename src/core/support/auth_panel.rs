@@ -1938,7 +1938,7 @@ impl AuthSupportMixin {
     // UNIMPLEMENTED: function `show_auth_settings` has unannotated parameter(s): interaction (core/support/auth_panel.py:714:4)
     // UNIMPLEMENTED: function `show_auth_question_settings` has unannotated parameter(s): interaction (core/support/auth_panel.py:738:4)
     // UNIMPLEMENTED: function `handle_auth_start` has unannotated parameter(s): interaction (core/support/auth_panel.py:763:4)
-    // UNIMPLEMENTED: function `finish_auth_form` has unannotated parameter(s): interaction, answers (core/support/auth_panel.py:836:4)
+    // UNIMPLEMENTED: function `finish_auth_form` has unannotated parameter(s): interaction (core/support/auth_panel.py:836:4)
 }
 
 fn main() {}

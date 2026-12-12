@@ -729,6 +729,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2039,8 +2098,11 @@ impl MajorityFinalResultTest {
     pub async fn test_play_reaches_final_result_with_display_names(&mut self) {
         let mut cog = majority_cog.Majority(__XlateNamespace::new(vec![]));
         cog._bars_file = |rows, filename| ();
-        let mut session = MajoritySession::new(vec!["お題".to_string()]);
-        for uid in (1, 2, 3).into_iter() {
+        let mut session = MajoritySession::new(vec![serde_json::to_value(&("お題")).unwrap()]);
+        for uid in {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             session.add_player(uid);
         }
         session.submit(1, "りんご".to_string());
@@ -2052,8 +2114,8 @@ impl MajorityFinalResultTest {
             sent.push(kwargs);
             ()
         }
-        let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(999)), ("guild".to_string(), serde_json::json!(())), ("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        let mut panels = __XlateNamespace::new(vec![("replace".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("clear".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut panels = __XlateNamespace::new(vec![("replace".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("clear".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sweep2_majority_result.py:38:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((sent).len() as i64) as i128),
@@ -2063,14 +2125,14 @@ impl MajorityFinalResultTest {
         );
         let mut body = format!("{}", __xlate_index(&sent, 0 as i64)["view"].to_components());
         __xlate_assert_in(
-            __XlatePyVal::Str("Alice".to_string()),
-            __XlatePyVal::Str(body.to_string()),
+            __XlatePyVal::Str(("Alice").to_string()),
+            __XlatePyVal::Str((body).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("<@1>".to_string()),
-            __XlatePyVal::Str(body.to_string()),
+            __XlatePyVal::Str(("<@1>").to_string()),
+            __XlatePyVal::Str((body).to_string()),
             self.__base.long_message,
             None,
         );

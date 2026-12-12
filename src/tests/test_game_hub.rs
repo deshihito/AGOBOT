@@ -655,6 +655,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2269,27 +2328,29 @@ impl GameHubTest {
         self.guild = FakeGuild::new(1);
         self.channel = FakeChannel::new(400, self.guild, "game".to_string());
         self.host = FakeMember::new(1, self.guild, ());
-        self.bot = HubBot::new(vec![serde_json::json!(self.channel)]);
-        self.hub = Some(serde_json::json!(self.bot.add(game.GameHub(self.bot))));
-        self.jinrou = Some(serde_json::json!(self.bot.add(jinrou.JinrouCog(self.bot))));
-        self.wordwolf = Some(serde_json::json!(self
-            .bot
-            .add(wordwolf.CustomWordWolf(self.bot))));
-        self.uno = Some(serde_json::json!(self.bot.add(uno.Uno(self.bot))));
-        self.doubt = Some(serde_json::json!(self.bot.add(doubt.Doubt(self.bot))));
-        self.ngword = Some(serde_json::json!(self.bot.add(ngword.NGWord(self.bot))));
-        self.shiritori = Some(serde_json::json!(self
-            .bot
-            .add(shiritori.OdaiShiritori(self.bot))));
-        self.janken = Some(serde_json::json!(self.bot.add(janken.Janken(self.bot))));
-        self.wordle = Some(serde_json::json!(self.bot.add(wordle.Wordle(self.bot))));
-        self.shinkei = Some(serde_json::json!(self.bot.add(shinkei.Shinkei(self.bot))));
-        self.babanuki = Some(serde_json::json!(self.bot.add(babanuki.Babanuki(self.bot))));
-        self.guess = Some(serde_json::json!(self.bot.add(guess.Guess(self.bot))));
-        self.flash = Some(serde_json::json!(self
-            .bot
-            .add(flash.FlashMentalArithmetic(self.bot))));
-        self.daifugo = Some(serde_json::json!(self.bot.add(daifugo.Daifugo(self.bot))));
+        self.bot = HubBot::new(vec![serde_json::to_value(&(self.channel)).unwrap()]);
+        self.hub = Some(serde_json::to_value(&(self.bot.add(game.GameHub(self.bot)))).unwrap());
+        self.jinrou =
+            Some(serde_json::to_value(&(self.bot.add(jinrou.JinrouCog(self.bot)))).unwrap());
+        self.wordwolf =
+            Some(serde_json::to_value(&(self.bot.add(wordwolf.CustomWordWolf(self.bot)))).unwrap());
+        self.uno = Some(serde_json::to_value(&(self.bot.add(uno.Uno(self.bot)))).unwrap());
+        self.doubt = Some(serde_json::to_value(&(self.bot.add(doubt.Doubt(self.bot)))).unwrap());
+        self.ngword = Some(serde_json::to_value(&(self.bot.add(ngword.NGWord(self.bot)))).unwrap());
+        self.shiritori =
+            Some(serde_json::to_value(&(self.bot.add(shiritori.OdaiShiritori(self.bot)))).unwrap());
+        self.janken = Some(serde_json::to_value(&(self.bot.add(janken.Janken(self.bot)))).unwrap());
+        self.wordle = Some(serde_json::to_value(&(self.bot.add(wordle.Wordle(self.bot)))).unwrap());
+        self.shinkei =
+            Some(serde_json::to_value(&(self.bot.add(shinkei.Shinkei(self.bot)))).unwrap());
+        self.babanuki =
+            Some(serde_json::to_value(&(self.bot.add(babanuki.Babanuki(self.bot)))).unwrap());
+        self.guess = Some(serde_json::to_value(&(self.bot.add(guess.Guess(self.bot)))).unwrap());
+        self.flash = Some(
+            serde_json::to_value(&(self.bot.add(flash.FlashMentalArithmetic(self.bot)))).unwrap(),
+        );
+        self.daifugo =
+            Some(serde_json::to_value(&(self.bot.add(daifugo.Daifugo(self.bot)))).unwrap());
     }
     pub async fn open_hub(&mut self) -> FakeMessage {
         let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
@@ -2355,8 +2416,8 @@ impl GameHubTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for g in GAME_ORDER.into_iter() {
-            let mut fields = crate::core::game::hub::cog::detail_embed(g)
+        for g in (GAME_ORDER).iter().cloned() {
+            let mut fields = crate::core::game::hub::cog::detail_embed(g.to_string())
                 .fields
                 .iter()
                 .map(|f| ((*f).name, (*f).value))
@@ -2366,12 +2427,12 @@ impl GameHubTest {
         }
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
-        for game_id in GAME_ORDER.into_iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, rules, message, back, labels, back_panel) escape into enclosing scope (tests/test_game_hub.py:142:12)
+        for game_id in (GAME_ORDER).iter().cloned() {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, rules, inter, message, back, back_panel) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
-        for game_id in GAME_ORDER.into_iter() {
+        for game_id in (GAME_ORDER).iter().cloned() {
             let mut message = (self.open_detail(game_id)).await;
             let mut selects = message
                 .view
@@ -2381,8 +2442,8 @@ impl GameHubTest {
                 .map(|c| c)
                 .collect::<Vec<_>>();
             __xlate_assert_eq(
-                __XlatePyVal::Bool(selects),
-                __XlatePyVal::Bool(game_id == "jinrou"),
+                __XlatePyVal::Bool((selects)),
+                __XlatePyVal::Bool((game_id == "jinrou")),
                 self.__base.long_message,
                 Some(format!("{}", game_id)),
             );
@@ -2414,7 +2475,7 @@ impl GameHubTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_end_and_rating_buttons_only_where_needed(&mut self) {
-        for game_id in GAME_ORDER.into_iter() {
+        for game_id in (GAME_ORDER).iter().cloned() {
             let mut message = (self.open_detail(game_id)).await;
             let mut ids = message
                 .view
@@ -2424,14 +2485,14 @@ impl GameHubTest {
                 .map(|c| getattr(c, "callback", ()) && c.label)
                 .collect::<std::collections::HashSet<_>>();
             __xlate_assert_eq(
-                __XlatePyVal::Bool(ids.contains(&"ゲームを終了")),
-                __XlatePyVal::Bool(("jinrou", "uno").contains(&game_id)),
+                __XlatePyVal::Bool((ids.contains(&"ゲームを終了"))),
+                __XlatePyVal::Bool((("jinrou", "uno").contains(&game_id))),
                 self.__base.long_message,
                 Some(format!("{}", game_id)),
             );
             __xlate_assert_eq(
-                __XlatePyVal::Bool(ids.contains(&"レート")),
-                __XlatePyVal::Bool(game_id == "jinrou"),
+                __XlatePyVal::Bool((ids.contains(&"レート"))),
+                __XlatePyVal::Bool((game_id == "jinrou")),
                 self.__base.long_message,
                 Some(format!("{}", game_id)),
             );
@@ -2458,8 +2519,11 @@ impl GameHubTest {
         todo!("UNIMPLEMENTED: method `plain_member` has unannotated parameter `user_id`")
     }
     pub async fn test_jinrou_end_by_participant_and_admin(&mut self) {
-        for kind in ("participant", "admin").into_iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope (tests/test_game_hub.py:206:12)
+        for kind in {
+            let __t = (("participant", "admin"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
@@ -2554,26 +2618,26 @@ impl GameHubTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(text.starts_with(&"**概要**")),
+            __XlatePyVal::Bool((text.starts_with(&"**概要**"))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("続き".to_string()),
-            __XlatePyVal::Str(text.to_string()),
+            __XlatePyVal::Str(("続き").to_string()),
+            __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
             None,
         );
         let mut full = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         __xlate_assert_not_in(
-            __XlatePyVal::Str("**人数**".to_string()),
-            __XlatePyVal::Str(full.to_string()),
+            __XlatePyVal::Str(("**人数**").to_string()),
+            __XlatePyVal::Str((full).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("**役職**".to_string()),
-            __XlatePyVal::Str(full.to_string()),
+            __XlatePyVal::Str(("**役職**").to_string()),
+            __XlatePyVal::Str((full).to_string()),
             self.__base.long_message,
             None,
         );

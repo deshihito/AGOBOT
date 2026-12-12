@@ -1492,6 +1492,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2765,7 +2824,7 @@ impl FakeStore {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }
             .as_object()
@@ -2774,7 +2833,7 @@ impl FakeStore {
             .into_iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                Some((format!("{}", k), serde_json::json!(dict(v))))
+                Some((format!("{}", k), serde_json::to_value(&(dict(v))).unwrap()))
             })
             .collect::<serde_json::Map<_, _>>(),
         );
@@ -2888,14 +2947,146 @@ impl RankHelpersTest {
             HashMap::from([("elapsed".to_string(), "abc")]),
             HashMap::from([("elapsed".to_string(), 10.0)]),
             "junk".to_string(),
-            serde_json::json!({}),
+            serde_json::Value::Object(vec![].into_iter().collect()),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_global_worst_records(&mut self) {
-        let mut all_settings = serde_json::json!({ "10": HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 30.0 }), serde_json::json!({ "user_id": "2", "elapsed": 300.0 }), serde_json::json!({ "user_id": "3", "elapsed": 10.0 })])]), "20": HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 5.0 }), serde_json::json!({ "user_id": "4", "elapsed": 200.0 }), HashMap::from([("user_id".to_string(), "5"), ("elapsed".to_string(), "abc")]), "junk".to_string()])]), "30": "not-a-dict" });
+        let mut all_settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("10").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("records").to_string(),
+                            serde_json::to_value(
+                                &(vec![
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&("2")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed").to_string(),
+                                                serde_json::to_value(&(30.0)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&("2")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed").to_string(),
+                                                serde_json::to_value(&(300.0)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&("3")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed").to_string(),
+                                                serde_json::to_value(&(10.0)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ]),
+                            )
+                            .unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("20").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("records").to_string(),
+                            serde_json::to_value(
+                                &(vec![
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&("2")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed").to_string(),
+                                                serde_json::to_value(&(5.0)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&("4")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed").to_string(),
+                                                serde_json::to_value(&(200.0)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("user_id").to_string(),
+                                                serde_json::to_value(&("5")).unwrap(),
+                                            ),
+                                            (
+                                                ("elapsed").to_string(),
+                                                serde_json::to_value(&("abc")).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                    serde_json::to_value(&("junk")).unwrap(),
+                                ]),
+                            )
+                            .unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("30").to_string(),
+                    serde_json::to_value(&("not-a-dict")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut rows = _global_worst_records(all_settings);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3010,26 +3201,160 @@ impl AnnounceRecordTest {
         let mut joined = ((__XlateDatetime::now(Some(__XlateTimezone::utc())))
             - (__XlateTimedelta::from_parts(0, 300, 0, 0, 0, 0, 0)))
         .isoformat();
-        self.store = Some(serde_json::json!(use_store(
-            self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 }), serde_json::json!({ "user_id": "4", "elapsed": 900.0 })] }) }), "9": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "5", "elapsed": 60.0 })])]) }) })
+        self.store = Some(
+            serde_json::to_value(
+                &(use_store(
+                    self,
+                    FakeStore::new(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("1").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (__data_SECTION()).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![
+                                                (
+                                                    ("joins").to_string(),
+                                                    (serde_json::Value::Object(
+                                                        vec![(
+                                                            ("2").to_string(),
+                                                            serde_json::to_value(&(joined))
+                                                                .unwrap(),
+                                                        )]
+                                                        .into_iter()
+                                                        .collect(),
+                                                    ))
+                                                    .clone(),
+                                                ),
+                                                (
+                                                    ("records").to_string(),
+                                                    serde_json::to_value(
+                                                        &(vec![
+                                                            (serde_json::Value::Object(
+                                                                vec![
+                                                                    (
+                                                                        ("user_id").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &("3"),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                    (
+                                                                        ("elapsed").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &(100.0),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                ]
+                                                                .into_iter()
+                                                                .collect(),
+                                                            ))
+                                                            .clone(),
+                                                            (serde_json::Value::Object(
+                                                                vec![
+                                                                    (
+                                                                        ("user_id").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &("4"),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                    (
+                                                                        ("elapsed").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &(900.0),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                ]
+                                                                .into_iter()
+                                                                .collect(),
+                                                            ))
+                                                            .clone(),
+                                                        ]),
+                                                    )
+                                                    .unwrap(),
+                                                ),
+                                            ]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("9").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (__data_SECTION()).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![(serde_json::Value::Object(
+                                                        vec![
+                                                            (
+                                                                ("user_id").to_string(),
+                                                                serde_json::to_value(&("5"))
+                                                                    .unwrap(),
+                                                            ),
+                                                            (
+                                                                ("elapsed").to_string(),
+                                                                serde_json::to_value(&(60.0))
+                                                                    .unwrap(),
+                                                            ),
+                                                        ]
+                                                        .into_iter()
+                                                        .collect(),
+                                                    ))
+                                                    .clone()]),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )),
             )
-        )));
-        self.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+            .unwrap(),
+        );
+        self.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "system_channel".to_string(),
-                serde_json::json!(self.channel),
+                serde_json::to_value(&(self.channel)).unwrap(),
             ),
         ]);
         self.member = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
-            ("bot".to_string(), serde_json::json!(false)),
-            ("guild".to_string(), serde_json::json!(guild)),
-            ("display_name".to_string(), serde_json::json!("ぬけお")),
-            ("name".to_string(), serde_json::json!("nukeo")),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("ぬけお")).unwrap(),
+            ),
+            (
+                "name".to_string(),
+                serde_json::to_value(&("nukeo")).unwrap(),
+            ),
         ]);
     }
     pub async fn test_record_announces_embed_with_ranks(&mut self) {
@@ -3153,15 +3478,39 @@ impl StatusPanelTest {
     pub async fn test_status_shows_measurement_only(&mut self) {
         use_store(
             self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("vc_auto_join_enabled".to_string(), true)]) }) }),
-            ),
+            FakeStore::new(serde_json::Value::Object(
+                vec![(
+                    ("1").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            (__data_SECTION()).to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("vc_auto_join_enabled").to_string(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
         );
         let mut cog = SokuNukeRta(__XlateNamespace::new(vec![]));
-        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (cog.sokunuke_command(
             interaction,
-            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
+            __XlateChoice::new(
+                "状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ),
         ))
         .await;
         let mut kwargs = interaction
@@ -3295,15 +3644,155 @@ impl SlowestBoardTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.store = Some(serde_json::json!(use_store(
-            self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 30.0 }), serde_json::json!({ "user_id": "3", "elapsed": 300.0 }), serde_json::json!({ "user_id": "2", "elapsed": 120.0 })])]) }), "9": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 600.0 }), serde_json::json!({ "user_id": "4", "elapsed": 45.0 })])]) }) })
+        self.store = Some(
+            serde_json::to_value(
+                &(use_store(
+                    self,
+                    FakeStore::new(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("1").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (__data_SECTION()).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed").to_string(),
+                                                                    serde_json::to_value(&(30.0))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("user_id").to_string(),
+                                                                    serde_json::to_value(&("3"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed").to_string(),
+                                                                    serde_json::to_value(&(300.0))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed").to_string(),
+                                                                    serde_json::to_value(&(120.0))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                    ]),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("9").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (__data_SECTION()).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("user_id").to_string(),
+                                                                    serde_json::to_value(&("2"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed").to_string(),
+                                                                    serde_json::to_value(&(600.0))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                        (serde_json::Value::Object(
+                                                            vec![
+                                                                (
+                                                                    ("user_id").to_string(),
+                                                                    serde_json::to_value(&("4"))
+                                                                        .unwrap(),
+                                                                ),
+                                                                (
+                                                                    ("elapsed").to_string(),
+                                                                    serde_json::to_value(&(45.0))
+                                                                        .unwrap(),
+                                                                ),
+                                                            ]
+                                                            .into_iter()
+                                                            .collect(),
+                                                        ))
+                                                        .clone(),
+                                                    ]),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )),
             )
-        )));
-        self.cog = Some(serde_json::json!(SokuNukeRta(__XlateNamespace::new(
-            vec![]
-        ))));
+            .unwrap(),
+        );
+        self.cog =
+            Some(serde_json::to_value(&(SokuNukeRta(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn test_local_slowest_board(&mut self) {
         let (mut embed, mut png) = (self.cog.build_board(1, 2)).await;
@@ -3433,7 +3922,8 @@ impl BoardViewTest {
     }
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_sokunuke_rta_improvements.py:232:4)
     pub fn test_buttons_match_unified_board_layout(&mut self) {
-        let (mut view, mut _cog) = self.make_view(serde_json::json!({}));
+        let (mut view, mut _cog) =
+            self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut labels = view
             .children
             .into_iter()
@@ -3458,9 +3948,10 @@ impl BoardViewTest {
         );
     }
     pub async fn test_scope_switch_reloads_as_pressing_user(&mut self) {
-        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
+        let (mut view, mut cog) =
+            self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
         (view.load()).await;
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(9))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         ((view._make_scope("me"))(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3477,8 +3968,9 @@ impl BoardViewTest {
         );
     }
     pub async fn test_speed_switch(&mut self) {
-        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(2))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let (mut view, mut cog) =
+            self.make_view(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(2)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         ((view._make_speed(true))(interaction)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -3560,13 +4052,14 @@ impl SokunukeBoardDispatchTest {
             Some(16777215),
             None,
         );
-        let mut sokunuke = __XlateNamespace::new(vec![("build_board".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut sokunuke = __XlateNamespace::new(vec![("build_board".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = GeneralCog.__new__(GeneralCog);
         cog.bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "SokuNukeRta" { sokunuke } else { () }),
+            serde_json::to_value(&(|name| if name == "SokuNukeRta" { sokunuke } else { () }))
+                .unwrap(),
         )]);
-        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(123)), ("guild".to_string(), serde_json::json!(())), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(456)), ("display_name".to_string(), serde_json::json!("自分"))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| false)), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sokunuke_rta_improvements.py:298:8)
         interaction.get_attr("response").defer.assert_awaited_once();
         let mut kwargs = interaction.get_attr("followup").send.await_args.kwargs;
@@ -3654,13 +4147,18 @@ impl ResolveNotifyChannelTest {
     }
     pub fn test_designated_channel_wins(&mut self) {
         let mut custom = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(777)),
+            ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
             (
                 "permissions_for".to_string(),
-                serde_json::json!(|me| __XlateNamespace::new(vec![(
-                    "send_messages".to_string(),
-                    serde_json::json!(true)
-                )])),
+                serde_json::to_value(
+                    &(|me| {
+                        __XlateNamespace::new(vec![(
+                            "send_messages".to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        )])
+                    }),
+                )
+                .unwrap(),
             ),
         ]);
         let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
@@ -3668,20 +4166,28 @@ impl ResolveNotifyChannelTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_missing_channel_falls_back_to_system(&mut self) {
-        let mut guild = self.make_guild(serde_json::json!({}), "SYSTEM".to_string());
+        let mut guild = self.make_guild(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            "SYSTEM".to_string(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_unpostable_channel_falls_back_to_system(&mut self) {
         let mut custom = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(777)),
+            ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
             (
                 "permissions_for".to_string(),
-                serde_json::json!(|me| __XlateNamespace::new(vec![(
-                    "send_messages".to_string(),
-                    serde_json::json!(false)
-                )])),
+                serde_json::to_value(
+                    &(|me| {
+                        __XlateNamespace::new(vec![(
+                            "send_messages".to_string(),
+                            serde_json::to_value(&(false)).unwrap(),
+                        )])
+                    }),
+                )
+                .unwrap(),
             ),
         ]);
         let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
@@ -3792,35 +4298,106 @@ impl AnnounceChannelTest {
         let mut joined = ((__XlateDatetime::now(Some(__XlateTimezone::utc())))
             - (__XlateTimedelta::from_parts(0, 300, 0, 0, 0, 0, 0)))
         .isoformat();
-        self.store = Some(serde_json::json!(use_store(
-            self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 })] }) }) })
+        self.store = Some(
+            serde_json::to_value(
+                &(use_store(
+                    self,
+                    FakeStore::new(serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    (__data_SECTION()).to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("joins").to_string(),
+                                                (serde_json::Value::Object(
+                                                    vec![(
+                                                        ("2").to_string(),
+                                                        serde_json::to_value(&(joined)).unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                ))
+                                                .clone(),
+                                            ),
+                                            (
+                                                ("records").to_string(),
+                                                serde_json::to_value(
+                                                    &(vec![(serde_json::Value::Object(
+                                                        vec![
+                                                            (
+                                                                ("user_id").to_string(),
+                                                                serde_json::to_value(&("3"))
+                                                                    .unwrap(),
+                                                            ),
+                                                            (
+                                                                ("elapsed").to_string(),
+                                                                serde_json::to_value(&(100.0))
+                                                                    .unwrap(),
+                                                            ),
+                                                        ]
+                                                        .into_iter()
+                                                        .collect(),
+                                                    ))
+                                                    .clone()]),
+                                                )
+                                                .unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )),
             )
-        )));
-        self.system = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        self.custom = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(777)), ("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("permissions_for".to_string(), serde_json::json!(|me| __XlateNamespace::new(vec![("send_messages".to_string(), serde_json::json!(true))])))]);
+            .unwrap(),
+        );
+        self.system = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        self.custom = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(777)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("permissions_for".to_string(), serde_json::to_value(&(|me| __XlateNamespace::new(vec![("send_messages".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
-            ("system_channel".to_string(), serde_json::json!(self.system)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "system_channel".to_string(),
+                serde_json::to_value(&(self.system)).unwrap(),
+            ),
             (
                 "me".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(99)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(99)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
             (
                 "get_channel".to_string(),
-                serde_json::json!(|cid| if cid == 777 { self.custom } else { () }),
+                serde_json::to_value(&(|cid| if cid == 777 { self.custom } else { () })).unwrap(),
             ),
         ]);
         self.member = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
-            ("bot".to_string(), serde_json::json!(false)),
-            ("guild".to_string(), serde_json::json!(guild)),
-            ("display_name".to_string(), serde_json::json!("ぬけお")),
-            ("name".to_string(), serde_json::json!("nukeo")),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("ぬけお")).unwrap(),
+            ),
+            (
+                "name".to_string(),
+                serde_json::to_value(&("nukeo")).unwrap(),
+            ),
         ]);
     }
     pub async fn test_designated_channel_receives_record(&mut self) {
@@ -3840,7 +4417,7 @@ impl AnnounceChannelTest {
 }
 
 pub fn fake_panel_interaction() -> __XlateNamespace {
-    __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(7)), ("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(false)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true)), ("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])
+    __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
 }
 
 pub struct SettingsPanelTest {
@@ -4017,19 +4594,19 @@ impl SettingsPanelTest {
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             {
-                let _ = __xlate_index(&labels, 0 as i64);
+                let _ = (__xlate_index(&labels, 0 as i64));
                 __XlatePyVal::Null
             },
-            __XlatePyVal::Str("計測をオフにする".to_string()),
+            __XlatePyVal::Str(("計測をオフにする").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             {
-                let _ = __xlate_index(&labels, 1 as i64);
+                let _ = (__xlate_index(&labels, 1 as i64));
                 __XlatePyVal::Null
             },
-            __XlatePyVal::Str("VC自動参加をオフにする".to_string()),
+            __XlatePyVal::Str(("VC自動参加をオフにする").to_string()),
             self.__base.long_message,
             None,
         );
@@ -4075,7 +4652,7 @@ impl SettingsPanelTest {
         let mut select = view.children[2 as usize];
         select._values = vec![__XlateNamespace::new(vec![(
             "id".to_string(),
-            serde_json::json!(777),
+            serde_json::to_value(&(777)).unwrap(),
         )])];
         let mut interaction = fake_panel_interaction();
         (select.callback(interaction)).await;
@@ -4103,8 +4680,14 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut denied = fake_panel_interaction();
         denied.get_attr("user").guild_permissions = __XlateNamespace::new(vec![
-            ("administrator".to_string(), serde_json::json!(false)),
-            ("manage_guild".to_string(), serde_json::json!(false)),
+            (
+                "administrator".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                "manage_guild".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
         ]);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -4112,10 +4695,13 @@ impl SettingsPanelTest {
     }
     pub async fn test_settings_action_opens_panel(&mut self) {
         self.make_view(());
-        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("guild".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (self.cog.sokunuke_command(
             interaction,
-            __XlateChoice::new("即抜けRTA設定".to_string(), serde_json::json!("settings")),
+            __XlateChoice::new(
+                "即抜けRTA設定".to_string(),
+                serde_json::to_value(&("settings")).unwrap(),
+            ),
         ))
         .await;
         let mut kwargs = interaction
@@ -4129,10 +4715,10 @@ impl SettingsPanelTest {
     }
     pub async fn test_legacy_actions_still_work(&mut self) {
         self.make_view(());
-        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (self.cog.sokunuke_command(
             interaction,
-            __XlateChoice::new("オフ".to_string(), serde_json::json!("off")),
+            __XlateChoice::new("オフ".to_string(), serde_json::to_value(&("off")).unwrap()),
         ))
         .await;
         todo!(
@@ -4140,7 +4726,10 @@ impl SettingsPanelTest {
         );
         (self.cog.sokunuke_command(
             interaction,
-            __XlateChoice::new("オン".to_string(), serde_json::json!("vc_off")),
+            __XlateChoice::new(
+                "オン".to_string(),
+                serde_json::to_value(&("vc_off")).unwrap(),
+            ),
         ))
         .await;
         todo!(
@@ -4223,44 +4812,86 @@ impl VoiceAutoJoinTimeoutTest {
     pub fn setUp(&mut self) {
         use_store(
             self,
-            FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("vc_auto_join_enabled".to_string(), true)]) }) }),
-            ),
+            FakeStore::new(serde_json::Value::Object(
+                vec![(
+                    ("1").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            (__data_SECTION()).to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("vc_auto_join_enabled").to_string(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
         );
-        self.cog = Some(serde_json::json!(SokuNukeRta(__XlateNamespace::new(
-            vec![]
-        ))));
+        self.cog =
+            Some(serde_json::to_value(&(SokuNukeRta(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn test_connect_timeout_is_swallowed(&mut self) {
-        let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(555)), ("voice_states".to_string(), serde_json::json!({  })), ("connect".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(555)).unwrap()), ("voice_states".to_string(), serde_json::Value::Object(vec![].into_iter().collect())), ("connect".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut member = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(42)),
-            ("bot".to_string(), serde_json::json!(false)),
-            ("display_name".to_string(), serde_json::json!("誰か")),
+            ("id".to_string(), serde_json::to_value(&(42)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("誰か")).unwrap(),
+            ),
         ]);
         let mut state = __XlateNamespace::new(vec![
-            ("channel".to_string(), serde_json::json!(channel)),
-            ("member".to_string(), serde_json::json!(member)),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(channel)).unwrap(),
+            ),
+            (
+                "member".to_string(),
+                serde_json::to_value(&(member)).unwrap(),
+            ),
         ]);
         channel.set_attr(
             "voice_states",
-            serde_json::json!(HashMap::from([(42, state)])),
+            serde_json::to_value(&(HashMap::from([(42, state)]))).unwrap(),
         );
         let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(1)),
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "voice_channels".to_string(),
-                serde_json::json!(vec![channel]),
+                serde_json::to_value(&(vec![serde_json::to_value(&(channel)).unwrap()])).unwrap(),
             ),
-            ("stage_channels".to_string(), serde_json::json!(vec![])),
-            ("voice_client".to_string(), serde_json::json!(())),
-            ("get_member".to_string(), serde_json::json!(|uid| member)),
+            (
+                "stage_channels".to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                "voice_client".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                "get_member".to_string(),
+                serde_json::to_value(&(|uid| member)).unwrap(),
+            ),
         ]);
-        member.set_attr("guild", serde_json::json!(guild));
-        let mut before =
-            __XlateNamespace::new(vec![("channel".to_string(), serde_json::json!(()))]);
-        let mut after =
-            __XlateNamespace::new(vec![("channel".to_string(), serde_json::json!(channel))]);
+        member.set_attr("guild", serde_json::to_value(&(guild)).unwrap());
+        let mut before = __XlateNamespace::new(vec![(
+            "channel".to_string(),
+            serde_json::to_value(&(())).unwrap(),
+        )]);
+        let mut after = __XlateNamespace::new(vec![(
+            "channel".to_string(),
+            serde_json::to_value(&(channel)).unwrap(),
+        )]);
         (self.cog.on_voice_state_update(member, before, after)).await;
         channel.get_attr("connect").assert_awaited_once();
     }

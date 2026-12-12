@@ -2,8 +2,8 @@
  "source": "core/game/ruins/cog.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 118,
+ "total": 131,
+ "full": 119,
  "partial": 6,
  "unsupported": [
   {

@@ -4,6 +4,14 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1213,6 +1221,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2501,23 +2568,78 @@ impl ParseExtraTest {
         __errs
     }
     pub fn test_parse_image_thumbnail_fields(&mut self) {
-        let mut extra = embedbuilder.parse_extra_lines("画像: https://example.com/a.png\nサムネ: https://example.com/b.png\nF: 見出し | 内容\nF: 横 | 並び | inline\n関係ない行");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut extra = crate::core::support::server_assist::features::embedbuilder::parse_extra_lines("画像: https://example.com/a.png\nサムネ: https://example.com/b.png\nF: 見出し | 内容\nF: 横 | 並び | inline\n関係ない行".to_string());
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((extra)
+                    .get("image_url")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image_url")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("https://example.com/a.png").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((extra["fields"]).len() as i64) as i128),
+            __xlate_py_from_json(
+                &((extra)
+                    .get("thumbnail_url")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "thumbnail_url")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("https://example.com/b.png").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (__len(
+                    &(extra)
+                        .get("fields")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((((extra)
+                    .get("fields")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields")))
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("inline")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inline")))
+                .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((((extra)
+                    .get("fields")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields")))
+                    .clone())
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("inline")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inline")))
+                .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_fields_capped(&mut self) {
         let mut text = (0..30)
@@ -2526,16 +2648,7 @@ impl ParseExtraTest {
             .cloned()
             .map(|i| format!("F: h{} | v{}", i, i))
             .join("\n");
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                ((embedbuilder.parse_extra_lines(text)["fields"]).len() as i64) as i128,
-            ),
-            __XlatePyVal::Int(
-                (crate::core::support::server_assist::features::embedbuilder::MAX_FIELDS) as i128,
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::Int(((__len(&(crate::core::support::server_assist::features::embedbuilder::parse_extra_lines(text)).get("fields").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields"))).clone()))) as i128), __XlatePyVal::Int(((crate::core::support::server_assist::features::embedbuilder::MAX_FIELDS)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -2580,8 +2693,56 @@ impl BuildEmbedTest {
         __errs
     }
     pub fn test_build_with_image_and_fields(&mut self) {
-        let mut spec = serde_json::json!({ "title": "t", "description": "d", "color": 1193046, "footer": "f", "image_url": "https://example.com/a.png", "thumbnail_url": "https://example.com/b.png", "fields": vec![serde_json::json!({ "name": "n", "value": "v", "inline": true })] });
-        let mut embed = embedbuilder.build_embed_from_spec(spec);
+        let mut spec = serde_json::Value::Object(
+            vec![
+                (("title").to_string(), serde_json::to_value(&("t")).unwrap()),
+                (
+                    ("description").to_string(),
+                    serde_json::to_value(&("d")).unwrap(),
+                ),
+                (
+                    ("color").to_string(),
+                    serde_json::to_value(&(1193046)).unwrap(),
+                ),
+                (
+                    ("footer").to_string(),
+                    serde_json::to_value(&("f")).unwrap(),
+                ),
+                (
+                    ("image_url").to_string(),
+                    serde_json::to_value(&("https://example.com/a.png")).unwrap(),
+                ),
+                (
+                    ("thumbnail_url").to_string(),
+                    serde_json::to_value(&("https://example.com/b.png")).unwrap(),
+                ),
+                (
+                    ("fields").to_string(),
+                    serde_json::to_value(
+                        &(vec![(serde_json::Value::Object(
+                            vec![
+                                (("name").to_string(), serde_json::to_value(&("n")).unwrap()),
+                                (("value").to_string(), serde_json::to_value(&("v")).unwrap()),
+                                (
+                                    ("inline").to_string(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone()]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut embed =
+            crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
+                &spec,
+            );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2605,7 +2766,9 @@ impl BuildEmbedTest {
             ("image_url".to_string(), "javascript:alert(1)"),
         ]);
         let __ut_res_0 = __xlate_catch(|| {
-            embedbuilder.build_embed_from_spec(spec);
+            crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
+                &spec,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_0,
@@ -2618,12 +2781,17 @@ impl BuildEmbedTest {
     }
     pub fn test_build_rejects_overlong(&mut self) {
         let mut spec = HashMap::from([
-            ("title".to_string(), "t" * 256),
-            ("description".to_string(), "d" * 4000),
-            ("footer".to_string(), "f" * 2048),
+            ("title".to_string(), ("t").repeat((256).max(0) as usize)),
+            (
+                "description".to_string(),
+                ("d").repeat((4000).max(0) as usize),
+            ),
+            ("footer".to_string(), ("f").repeat((2048).max(0) as usize)),
         ]);
         let __ut_res_1 = __xlate_catch(|| {
-            embedbuilder.build_embed_from_spec(spec);
+            crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
+                &spec,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_1,

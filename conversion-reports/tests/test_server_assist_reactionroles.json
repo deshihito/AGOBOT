@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 107,
- "full": 81,
+ "full": 82,
  "partial": 13,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles"
-  },
-  {
    "src": "tests/test_server_assist_reactionroles.py:32:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -40,7 +34,7 @@
    "src": "tests/test_server_assist_reactionroles.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `add_roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:49:28",

@@ -1299,6 +1299,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2605,41 +2664,41 @@ impl KanaLogicTest {
     pub fn test_normalize(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::normalize("リンゴ".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::normalize("リンゴ".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("りんご".to_string()),
+            __XlatePyVal::Str(("りんご").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::normalize("きゃっと".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::normalize("きゃっと".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("きやつと".to_string()),
+            __XlatePyVal::Str(("きやつと").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::normalize("ラーメン".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::normalize("ラーメン".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("らあめん".to_string()),
+            __XlatePyVal::Str(("らあめん").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::normalize("すきー".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::normalize("すきー".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("すきい".to_string()),
+            __XlatePyVal::Str(("すきい").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::normalize("コーヒー".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::normalize("コーヒー".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("こおひい".to_string()),
+            __XlatePyVal::Str(("こおひい").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2647,70 +2706,66 @@ impl KanaLogicTest {
     pub fn test_first_last_loose_dakuten(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::last_kana("かば".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::last_kana("かば".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("は".to_string()),
+            __XlatePyVal::Str(("は").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::first_kana("パンダ".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::first_kana("パンダ".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("は".to_string()),
+            __XlatePyVal::Str(("は").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::last_kana("でんしゃ".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::last_kana("でんしゃ".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("や".to_string()),
+            __XlatePyVal::Str(("や").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                crate::core::game::shiritori::cog::last_kana("サッカー".to_string()).to_string(),
+                (crate::core::game::shiritori::cog::last_kana("サッカー".to_string())).to_string(),
             ),
-            __XlatePyVal::Str("あ".to_string()),
+            __XlatePyVal::Str(("あ").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_is_kana_word(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::is_kana_word(
-                "ねこ".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::shiritori::cog::is_kana_word("ねこ".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::is_kana_word(
-                "コーヒー".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::shiritori::cog::is_kana_word("コーヒー".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::is_kana_word(
-                "猫".to_string(),
-            )),
+            __XlatePyVal::Bool((crate::core::game::shiritori::cog::is_kana_word("猫".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::is_kana_word(
-                "ね".to_string(),
-            )),
+            __XlatePyVal::Bool((crate::core::game::shiritori::cog::is_kana_word("ね".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::is_kana_word(
-                "neko".to_string(),
-            )),
+            __XlatePyVal::Bool(
+                (crate::core::game::shiritori::cog::is_kana_word("neko".to_string())),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2747,24 +2802,27 @@ impl KanaLogicTest {
     }
     pub fn test_topic_verdict(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::topic_verdict(0, 0)),
+            __XlatePyVal::Bool((crate::core::game::shiritori::cog::topic_verdict(0, 0))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::topic_verdict(1, 1)),
+            __XlatePyVal::Bool((crate::core::game::shiritori::cog::topic_verdict(1, 1))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(crate::core::game::shiritori::cog::topic_verdict(0, 1)),
+            __XlatePyVal::Bool((crate::core::game::shiritori::cog::topic_verdict(0, 1))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_turn_order_and_elimination(&mut self) {
         let mut g = crate::core::game::shiritori::cog::ShiritoriGame::new(1, 1, 1);
-        for uid in (1, 2, 3, 4).into_iter() {
+        for uid in {
+            let __t = ((1, 2, 3, 4));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_shiritori_flow.py:55:12)
         }
         todo!(
@@ -2794,13 +2852,13 @@ impl KanaLogicTest {
         for (topic, words) in crate::core::game::shiritori::cog::TOPICS.iter() {
             for w in words {
                 __xlate_assert_true(
-                    __XlatePyVal::Bool(crate::core::game::shiritori::cog::is_kana_word(w)),
+                    __XlatePyVal::Bool((crate::core::game::shiritori::cog::is_kana_word(w))),
                     self.__base.long_message,
                     Some(format!("{}", w)),
                 );
                 __xlate_assert_false(
                     __XlatePyVal::Bool(
-                        crate::core::game::shiritori::cog::normalize(w).ends_with(&"ん"),
+                        (crate::core::game::shiritori::cog::normalize(w).ends_with(&"ん")),
                     ),
                     self.__base.long_message,
                     Some(format!("{}", w)),
@@ -2962,13 +3020,14 @@ impl ShiritoriFlowTest {
     pub async fn asyncSetUp(&mut self) {
         self.guild = FakeGuild::new(1);
         self.channel = FakeChannel::new(600, self.guild, "game".to_string());
-        self.members = (1, 2, 3)
-            .into_iter()
-            .map(|i| FakeMember::new(i, self.guild, ()))
-            .collect::<Vec<_>>();
-        self.cog = Some(serde_json::json!(
-            s.OdaiShiritori(__XlateNamespace::new(vec![]))
-        ));
+        self.members = {
+            let __t = ((1, 2, 3));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|i| FakeMember::new(i, self.guild, ()))
+        .collect::<Vec<_>>();
+        self.cog =
+            Some(serde_json::to_value(&(s.OdaiShiritori(__XlateNamespace::new(vec![])))).unwrap());
     }
     pub async fn start<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
@@ -2991,14 +3050,14 @@ impl ShiritoriFlowTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shiritori_flow.py:112:8)
         let mut texts = self.channel.texts().join(" ");
         __xlate_assert_in(
-            __XlatePyVal::Str("「ん」で終わりました".to_string()),
-            __XlatePyVal::Str(texts.to_string()),
+            __XlatePyVal::Str(("「ん」で終わりました").to_string()),
+            __XlatePyVal::Str((texts).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("時間切れ".to_string()),
-            __XlatePyVal::Str(texts.to_string()),
+            __XlatePyVal::Str(("時間切れ").to_string()),
+            __XlatePyVal::Str((texts).to_string()),
             self.__base.long_message,
             None,
         );

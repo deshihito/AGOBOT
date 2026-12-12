@@ -14,6 +14,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -168,43 +176,80 @@ impl FakeKV {
     }
 }
 
-// UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_worldbox_chat.py:30:0)
+pub fn entry(over: HashMap<String, Value>) -> Value {
+    let mut now_ms = (std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0 as i64);
+    let mut base = serde_json::Value::Object(
+        vec![
+            (("id").to_string(), serde_json::to_value(&("m1")).unwrap()),
+            (
+                ("channelId").to_string(),
+                serde_json::to_value(&("123456789012345678")).unwrap(),
+            ),
+            (
+                ("name").to_string(),
+                serde_json::to_value(&("でし")).unwrap(),
+            ),
+            (
+                ("text").to_string(),
+                serde_json::to_value(&("こんにちは")).unwrap(),
+            ),
+            (("at").to_string(), serde_json::to_value(&(now_ms)).unwrap()),
+            (
+                ("status").to_string(),
+                serde_json::to_value(&("pending")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    base.update(over);
+    base
+}
 
 pub fn test_parse_valid_and_invalid() {
-    if !(chat.parse_outbox_entry(entry(HashMap::new())).is_some()) {
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&entry(
+        HashMap::new(),
+    ))
+    .is_some())
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat
-        .parse_outbox_entry(entry(HashMap::from([(
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&entry(
+        HashMap::from([(
             "channelId".to_string(),
-            serde_json::json!("abc"),
-        )])))
-        .is_none())
+            serde_json::to_value(&("abc")).unwrap(),
+        )]),
+    ))
+    .is_none())
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat
-        .parse_outbox_entry(entry(HashMap::from([(
-            "text".to_string(),
-            serde_json::json!(""),
-        )])))
-        .is_none())
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&entry(
+        HashMap::from([("text".to_string(), serde_json::to_value(&("")).unwrap())]),
+    ))
+    .is_none())
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat
-        .parse_outbox_entry(entry(HashMap::from([(
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&entry(
+        HashMap::from([(
             "status".to_string(),
-            serde_json::json!("sent"),
-        )])))
-        .is_none())
+            serde_json::to_value(&("sent")).unwrap(),
+        )]),
+    ))
+    .is_none())
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat.parse_outbox_entry("not json").is_none()) {
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry("not json").is_none())
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat.parse_outbox_entry(()).is_none()) {
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(()).is_none()) {
         __xlate_raise("AssertionError", String::new());
     }
 }
@@ -212,7 +257,11 @@ pub fn test_parse_valid_and_invalid() {
 pub fn test_poll_sends_and_deletes() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:56:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 1) {
@@ -228,7 +277,11 @@ pub fn test_poll_sends_and_deletes() {
 
 pub fn test_poll_keeps_failed_for_retry() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:69:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 0) {
@@ -248,12 +301,32 @@ pub fn test_poll_cleans_broken_and_expired() {
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        - chat.ENTRY_MAX_AGE_SECONDS
+        - (chat.ENTRY_MAX_AGE_SECONDS as f64)
         - 60.0)
         * 1000.0 as i64);
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "broken": HashMap::from([("id".to_string(), 123)]), "expired": entry(HashMap::from([("id".to_string(), serde_json::json!("m2")), ("at".to_string(), serde_json::json!(old_ms))])) }),
-    );
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![
+            (
+                ("broken").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("id").to_string(), serde_json::to_value(&(123)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            ),
+            (
+                ("expired").to_string(),
+                (entry(HashMap::from([
+                    ("id".to_string(), serde_json::to_value(&("m2")).unwrap()),
+                    ("at".to_string(), serde_json::to_value(&(old_ms)).unwrap()),
+                ])))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 2) {
@@ -287,14 +360,18 @@ pub fn test_poll_kv_failure_returns_zero() {
 }
 
 pub fn test_poll_claims_before_send() {
-    let mut seen = serde_json::json!({});
+    let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:113:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(seen
+    if !((seen)
         .get("status")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
         .clone()
@@ -304,19 +381,20 @@ pub fn test_poll_claims_before_send() {
         __xlate_raise("AssertionError", String::new());
     }
     if !({
-        let __v = (seen
+        let __v = ((seen)
             .get("claim")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
             .clone()
             .is_object())
         .clone();
         if __v {
-            seen.get("claim")
+            ((seen)
+                .get("claim")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
-                .clone()
-                .get("token")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token")))
-                .clone()
+                .clone())
+            .get("token")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token")))
+            .clone()
         } else {
             __v
         }
@@ -332,7 +410,11 @@ pub fn test_poll_no_resend_when_delete_fails() {
     // UNIMPLEMENTED: class DeleteFailsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:128:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:134:4)
-    let mut kv = DeleteFailsKV(serde_json::json!({ "m1": entry(HashMap::new()) }));
+    let mut kv = DeleteFailsKV(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     __xlate_block_on(worker.poll_once());
     if !(sent == vec!["こんにちは".to_string()]) {
@@ -354,9 +436,34 @@ pub fn test_poll_drops_stale_claim_without_resend() {
         - crate::core::general::circulation::worldbox_chat::CLAIM_STALE_SECONDS
         - 10.0)
         * 1000.0 as i64);
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "m1": entry(HashMap::from([("status".to_string(), serde_json::json!("sending")), ("claim".to_string(), serde_json::json!({ "token": "old", "at": old_ms }))])) }),
-    );
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(
+            ("m1").to_string(),
+            (entry(HashMap::from([
+                (
+                    "status".to_string(),
+                    serde_json::to_value(&("sending")).unwrap(),
+                ),
+                (
+                    "claim".to_string(),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("token").to_string(),
+                                serde_json::to_value(&("old")).unwrap(),
+                            ),
+                            (("at").to_string(), serde_json::to_value(&(old_ms)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ])))
+            .clone(),
+        )]
+        .into_iter()
+        .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
@@ -377,9 +484,34 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
         .unwrap()
         .as_secs_f64()
         * 1000.0 as i64);
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "m1": entry(HashMap::from([("status".to_string(), serde_json::json!("sending")), ("claim".to_string(), serde_json::json!({ "token": "other", "at": now_ms }))])) }),
-    );
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(
+            ("m1").to_string(),
+            (entry(HashMap::from([
+                (
+                    "status".to_string(),
+                    serde_json::to_value(&("sending")).unwrap(),
+                ),
+                (
+                    "claim".to_string(),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("token").to_string(),
+                                serde_json::to_value(&("other")).unwrap(),
+                            ),
+                            (("at").to_string(), serde_json::to_value(&(now_ms)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ])))
+            .clone(),
+        )]
+        .into_iter()
+        .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -398,7 +530,11 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
 pub fn test_poll_releases_claim_on_send_failure() {
     let mut calls = HashMap::from([("n".to_string(), 0)]);
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:184:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -406,10 +542,17 @@ pub fn test_poll_releases_claim_on_send_failure() {
     if !(kv.records.contains(&"m1")) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat.parse_outbox_entry(kv.records["m1"])["status"] == "pending") {
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&kv.records["m1"])
+        ["status"]
+        .as_str()
+        == Some("pending"))
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat.parse_outbox_entry(kv.records["m1"])["claim"].is_none()) {
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&kv.records["m1"])
+        ["claim"]
+        .is_none())
+    {
         __xlate_raise("AssertionError", String::new());
     }
     if !(__xlate_block_on(worker.poll_once()) == 1) {
@@ -424,7 +567,11 @@ pub fn test_poll_claim_lost_race_skips_send() {
     // UNIMPLEMENTED: class RaceLostKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:202:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:210:4)
-    let mut kv = RaceLostKV(serde_json::json!({ "m1": entry(HashMap::new()) }));
+    let mut kv = RaceLostKV(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -435,34 +582,45 @@ pub fn test_poll_claim_lost_race_skips_send() {
 }
 
 pub fn test_event_entry_length_and_event_sender_dispatch() {
-    let mut long_text =
-        "x" * (crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT + 20);
-    let mut parsed_event = chat.parse_outbox_entry(entry(HashMap::from([
-        ("kind".to_string(), serde_json::json!("event")),
-        ("text".to_string(), serde_json::json!(long_text)),
-    ])));
+    let mut long_text = ("x").repeat(
+        (crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT + 20).max(0) as usize,
+    );
+    let mut parsed_event = crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &entry(HashMap::from([
+            (
+                "kind".to_string(),
+                serde_json::to_value(&("event")).unwrap(),
+            ),
+            (
+                "text".to_string(),
+                serde_json::to_value(&(long_text)).unwrap(),
+            ),
+        ])),
+    );
     if !(parsed_event.is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(parsed_event["kind"] == "event") {
+    if !(parsed_event["kind"].as_str() == Some("event")) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(((parsed_event["text"]).len() as i64)
+    if !(__len(&parsed_event["text"])
         == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut parsed_chat = chat.parse_outbox_entry(entry(HashMap::from([(
-        "text".to_string(),
-        serde_json::json!(long_text),
-    )])));
+    let mut parsed_chat = crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &entry(HashMap::from([(
+            "text".to_string(),
+            serde_json::to_value(&(long_text)).unwrap(),
+        )])),
+    );
     if !(parsed_chat.is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(parsed_chat["kind"] == "chat") {
+    if !(parsed_chat["kind"].as_str() == Some("chat")) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(((parsed_chat["text"]).len() as i64)
+    if !(__len(&parsed_chat["text"])
         == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT)
     {
         __xlate_raise("AssertionError", String::new());
@@ -471,9 +629,48 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     let mut events = vec![];
     // UNIMPLEMENTED: function `chat_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:235:4)
     // UNIMPLEMENTED: function `event_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:239:4)
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "c1": entry(HashMap::from([("id".to_string(), serde_json::json!("c1")), ("text".to_string(), serde_json::json!("会話"))])), "e1": entry(HashMap::from([("id".to_string(), serde_json::json!("e1")), ("kind".to_string(), serde_json::json!("event")), ("name".to_string(), serde_json::json!("戦争")), ("text".to_string(), serde_json::json!("宣戦布告")), ("at".to_string(), serde_json::json!((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() * 1000.0 as i64) + 1))])) }),
-    );
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![
+            (
+                ("c1").to_string(),
+                (entry(HashMap::from([
+                    ("id".to_string(), serde_json::to_value(&("c1")).unwrap()),
+                    ("text".to_string(), serde_json::to_value(&("会話")).unwrap()),
+                ])))
+                .clone(),
+            ),
+            (
+                ("e1").to_string(),
+                (entry(HashMap::from([
+                    ("id".to_string(), serde_json::to_value(&("e1")).unwrap()),
+                    (
+                        "kind".to_string(),
+                        serde_json::to_value(&("event")).unwrap(),
+                    ),
+                    ("name".to_string(), serde_json::to_value(&("戦争")).unwrap()),
+                    (
+                        "text".to_string(),
+                        serde_json::to_value(&("宣戦布告")).unwrap(),
+                    ),
+                    (
+                        "at".to_string(),
+                        serde_json::to_value(
+                            &((std::time::SystemTime::now()
+                                .duration_since(std::time::UNIX_EPOCH)
+                                .unwrap()
+                                .as_secs_f64()
+                                * 1000.0 as i64)
+                                + 1),
+                        )
+                        .unwrap(),
+                    ),
+                ])))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 2) {
         __xlate_raise("AssertionError", String::new());

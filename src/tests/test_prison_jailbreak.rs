@@ -1544,6 +1544,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2807,11 +2866,27 @@ pub struct _ScriptedRandom {
 impl _ScriptedRandom {
     pub fn new(values: Value) -> Self {
         let mut __this = Self { _values: None };
-        __this._values = Some(serde_json::json!(values
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-            .collect::<Vec<_>>()));
+        __this._values = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (values);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this
     }
     // UNIMPLEMENTED: return type of `random` cannot be determined uniquely from its return statements (tests/test_prison_jailbreak.py:33:4)
@@ -2878,16 +2953,29 @@ impl PrisonDurationBandTest {
             self.__base.long_message,
             None,
         );
-        for minutes in (
-            crate::core::game::hub::prison::BATON_PRISON_MINUTES,
-            crate::core::game::hub::prison::DAI_BATON_PRISON_MINUTES,
-            crate::core::game::hub::prison::MUD_HAT_PRISON_MINUTES,
-            crate::core::game::hub::prison::DAI_MUD_HAT_PRISON_MINUTES,
-        )
-            .into_iter()
-        {
-            todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+        for minutes in {
+            let __t = ((
+                crate::core::game::hub::prison::BATON_PRISON_MINUTES,
+                crate::core::game::hub::prison::DAI_BATON_PRISON_MINUTES,
+                crate::core::game::hub::prison::MUD_HAT_PRISON_MINUTES,
+                crate::core::game::hub::prison::DAI_MUD_HAT_PRISON_MINUTES,
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
+            __xlate_assert_cmp(
+                __XlatePyVal::Int((minutes) as i128),
+                __XlatePyVal::Int((30) as i128),
+                "greater_equal",
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_cmp(
+                __XlatePyVal::Int((minutes) as i128),
+                __XlatePyVal::Int((60) as i128),
+                "less_equal",
+                self.__base.long_message,
+                None,
+            );
         }
     }
 }
@@ -2949,7 +3037,12 @@ impl JailbreakStoreTest {
     pub fn test_success_releases_immediately(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = _store(tmp, _ScriptedRandom::new(serde_json::json!(vec![0.0])));
+        let mut store = _store(
+            tmp,
+            _ScriptedRandom::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
+            ),
+        );
         store.imprison("1");
         let mut result = store.attempt_jailbreak("1");
         todo!(
@@ -2963,7 +3056,12 @@ impl JailbreakStoreTest {
     pub fn test_failure_extends_by_ten_minutes(&mut self) {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
-        let mut store = _store(tmp, _ScriptedRandom::new(serde_json::json!(vec![0.99])));
+        let mut store = _store(
+            tmp,
+            _ScriptedRandom::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap()])).unwrap(),
+            ),
+        );
         store.imprison("1");
         let mut result = store.attempt_jailbreak("1");
         todo!(
@@ -2978,7 +3076,17 @@ impl JailbreakStoreTest {
         let tmp = __td_2.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(serde_json::json!(vec![0.99, 0.99, 0.99, 0.99])),
+            _ScriptedRandom::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
         );
         store.imprison("1");
         store.attempt_jailbreak("1");
@@ -2997,7 +3105,15 @@ impl JailbreakStoreTest {
         let tmp = __td_3.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(serde_json::json!(vec![0.99, 0.0])),
+            _ScriptedRandom::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.0)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
         );
         store.imprison("1");
         let mut first = store.attempt_jailbreak("1");
@@ -3021,7 +3137,12 @@ impl JailbreakStoreTest {
     pub fn test_not_imprisoned_cannot_jailbreak(&mut self) {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
-        let mut store = _store(tmp, _ScriptedRandom::new(serde_json::json!(vec![0.0])));
+        let mut store = _store(
+            tmp,
+            _ScriptedRandom::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
+            ),
+        );
         let mut result = store.attempt_jailbreak("1");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3055,7 +3176,15 @@ impl JailbreakStoreTest {
         let tmp = __td_6.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(serde_json::json!(vec![0.99, 0.0])),
+            _ScriptedRandom::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.0)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
         );
         store.imprison("1");
         store.attempt_jailbreak("1");
@@ -3141,7 +3270,10 @@ impl JailbreakPanelTest {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelView (tests/test_prison_jailbreak.py:162:8)
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
-        let (mut cog, mut store) = self._cog(tmp, _ScriptedRandom::new(serde_json::json!(vec![])));
+        let (mut cog, mut store) = self._cog(
+            tmp,
+            _ScriptedRandom::new(serde_json::to_value(&(vec![])).unwrap()),
+        );
         let mut view = MoneyPanelView(cog, 1);
         let mut labels = view
             .children
@@ -3149,12 +3281,12 @@ impl JailbreakPanelTest {
             .map(|c| getattr(c, "label", ()))
             .collect::<Vec<_>>();
         __xlate_assert_not_in(
-            __XlatePyVal::Str("脱獄を試みる".to_string()),
+            __XlatePyVal::Str(("脱獄を試みる").to_string()),
             __XlatePyVal::List(
-                labels
+                (labels)
                     .iter()
                     .map(|__pyv_9| {
-                        let _ = __pyv_9;
+                        let _ = (__pyv_9);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -3170,12 +3302,12 @@ impl JailbreakPanelTest {
             .map(|c| getattr(c, "label", ()))
             .collect::<Vec<_>>();
         __xlate_assert_in(
-            __XlatePyVal::Str("脱獄を試みる".to_string()),
+            __XlatePyVal::Str(("脱獄を試みる").to_string()),
             __XlatePyVal::List(
-                labels
+                (labels)
                     .iter()
                     .map(|__pyv_11| {
-                        let _ = __pyv_11;
+                        let _ = (__pyv_11);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -3190,7 +3322,15 @@ impl JailbreakPanelTest {
         let tmp = __td_12.name();
         let (mut cog, mut store) = self._cog(
             tmp,
-            _ScriptedRandom::new(serde_json::json!(vec![0.99, 0.0])),
+            _ScriptedRandom::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.0)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
         );
         let mut message = __xlate_block_on(cog.attempt_jailbreak(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3204,8 +3344,12 @@ impl JailbreakPanelTest {
     pub fn test_cog_attempt_success(&mut self) {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
-        let (mut cog, mut store) =
-            self._cog(tmp, _ScriptedRandom::new(serde_json::json!(vec![0.0])));
+        let (mut cog, mut store) = self._cog(
+            tmp,
+            _ScriptedRandom::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
+            ),
+        );
         store.imprison("1");
         let mut message = __xlate_block_on(cog.attempt_jailbreak(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

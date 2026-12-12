@@ -2,9 +2,9 @@
  "source": "tests/test_sarashina_ai.py",
  "from": "python",
  "to": "rust",
- "total": 121,
- "full": 88,
- "partial": 17,
+ "total": 140,
+ "full": 110,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_sarashina_ai.py:9:0",
@@ -37,34 +37,16 @@
    "reason": "return type of `next_response` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_sarashina_ai.py:78:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `auths` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_sarashina_ai.py:82:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `form_fields` has unannotated parameter(s): form"
   },
   {
-   "src": "tests/test_sarashina_ai.py:101:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "tests/test_sarashina_ai.py:108:16",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_sarashina_ai.py:109:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "tests/test_sarashina_ai.py:116:16",
@@ -89,18 +71,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from SarashinaTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_sarashina_ai.py:289:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sarashina_ai.py:290:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -139,6 +109,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `client_session` inferred as `FakeSession`"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:78:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `auths` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:79:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_sarashina_ai.py:98:33",

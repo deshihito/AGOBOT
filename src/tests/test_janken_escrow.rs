@@ -1189,6 +1189,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2456,7 +2515,7 @@ impl FakeWallet {
                 .into_iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    Some((format!("{}", k), serde_json::json!(v)))
+                    Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
                 })
                 .collect::<serde_json::Map<_, _>>(),
         );
@@ -2629,12 +2688,24 @@ impl JankenEscrowTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.path = std::path::PathBuf::from(self.tmp.name()).join("janken_escrow.json");
-        self.wallet = FakeWallet::new(serde_json::json!(
-            serde_json::json!({ 1: 1000, 2: 1000, 3: 1000 })
-        ));
+        self.wallet = FakeWallet::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&(1000)).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&(1000)).unwrap()),
+                        ((3).to_string(), serde_json::to_value(&(1000)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         self.bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::json!(|name| if name == "WalletCog" { self.wallet } else { () }),
+            serde_json::to_value(&(|name| if name == "WalletCog" { self.wallet } else { () }))
+                .unwrap(),
         )]);
     }
     // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_janken_escrow.py:51:4)
@@ -2647,18 +2718,18 @@ impl JankenEscrowTest {
         let mut game = self.make_game(100, (1, 2, 3));
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
             ]),
@@ -2671,18 +2742,18 @@ impl JankenEscrowTest {
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
             ]),
@@ -2696,18 +2767,18 @@ impl JankenEscrowTest {
         let mut cog3 = self.make_cog();
         (cog3._refund_orphaned()).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
             ]),
@@ -2721,18 +2792,18 @@ impl JankenEscrowTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         (cog._pay_winners(game, vec![1])).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1200) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
             ]),
@@ -2748,18 +2819,18 @@ impl JankenEscrowTest {
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1200) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
             ]),
@@ -2775,18 +2846,18 @@ impl JankenEscrowTest {
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((900) as i128),
                 ),
             ]),
@@ -2800,18 +2871,18 @@ impl JankenEscrowTest {
         let mut cog3 = self.make_cog();
         (cog3._refund_orphaned()).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
             ]),
@@ -2823,25 +2894,25 @@ impl JankenEscrowTest {
         );
     }
     pub async fn test_collect_failure_rolls_back_and_ledger_matches(&mut self) {
-        self.wallet.balances["3"] = serde_json::json!(50);
+        self.wallet.balances["3"] = serde_json::to_value(&(50)).unwrap();
         let mut cog = self.make_cog();
         let mut game = self.make_game(100, (1, 2, 3));
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((50) as i128),
                 ),
             ]),
@@ -2857,18 +2928,18 @@ impl JankenEscrowTest {
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((50) as i128),
                 ),
             ]),
@@ -2884,23 +2955,23 @@ impl JankenEscrowTest {
         game.players = HashMap::from([(1, FakeMember::new(1, guild, ()))]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_janken_escrow.py:141:8)
         __xlate_assert_false(
-            __XlatePyVal::Bool(self.path.exists()),
+            __XlatePyVal::Bool((self.path.exists())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_from_json(&self.wallet.balances),
+            __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
                 (
-                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
                 (
-                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
                     __XlatePyVal::Int((1000) as i128),
                 ),
             ]),

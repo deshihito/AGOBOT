@@ -870,7 +870,7 @@ pub struct GomokuGame {
     pub acted: bool,
     pub phase: String,
     pub mode: String,
-    pub difficulty: Option<Value>,
+    pub difficulty: i64,
     pub last_move: Option<Value>,
 }
 impl GomokuGame {
@@ -888,27 +888,24 @@ impl GomokuGame {
             acted: false,
             phase: String::new(),
             mode: String::new(),
-            difficulty: None,
+            difficulty: 0i64,
             last_move: None,
         };
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.board = Some(serde_json::json!(new_board()));
-        __this.turn = Some(serde_json::json!(BLACK));
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.board = Some(serde_json::to_value(&(new_board())).unwrap());
+        __this.turn = Some(serde_json::to_value(&(BLACK)).unwrap());
         __this.acted = false;
         __this.phase = "recruit".to_string();
         __this.mode = mode;
-        __this.difficulty = Some(serde_json::json!(std::cmp::max(
-            1,
-            std::cmp::min(10, (difficulty as i64))
-        )));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
         __this.last_move = None;
         __this
     }
-    pub fn current_user(&mut self) -> &Value {
-        __get(&self.players, self.turn)
+    pub fn current_user(&mut self) -> Value {
+        __get(&self.players, self.turn).clone()
     }
 }
 

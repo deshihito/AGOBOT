@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 2702,
- "full": 2366,
- "partial": 73,
+ "total": 2834,
+ "full": 2518,
+ "partial": 75,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:26:0",
@@ -295,12 +295,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:212:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:227:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -451,12 +445,6 @@
    "reason": "module function `g.render_miq_pair_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:439:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_miq_formats.py:440:24",
    "node": "Call",
    "rule": null,
@@ -559,12 +547,6 @@
    "reason": "module function `g.render_miq_versus_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:483:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_miq_formats.py:484:24",
    "node": "Call",
    "rule": null,
@@ -587,6 +569,12 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g._miq_vertical_columns` has no rule"
+  },
+  {
+   "src": "tests/test_miq_formats.py:544:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:547:15",
@@ -613,25 +601,13 @@
    "reason": "module function `g._miq_fit_vertical` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:566:8",
+   "src": "tests/test_miq_formats.py:557:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:569:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:573:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:575:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -644,12 +620,6 @@
   },
   {
    "src": "tests/test_miq_formats.py:578:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:579:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -715,12 +685,6 @@
    "reason": "method `_check_png` has unannotated parameter `data`"
   },
   {
-   "src": "tests/test_miq_formats.py:691:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_miq_formats.py:692:30",
    "node": "Call",
    "rule": null,
@@ -733,12 +697,6 @@
    "reason": "module function `g.render_miq_line_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:698:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_miq_formats.py:703:30",
    "node": "Call",
    "rule": null,
@@ -749,12 +707,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.render_miq_line_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:709:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_miq_formats.py:710:30",
@@ -997,24 +949,6 @@
    "reason": "from unittest import mock is unsupported"
   },
   {
-   "src": "tests/test_miq_formats.py:862:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:863:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:864:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:879:8",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -1043,12 +977,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `glob` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:893:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:901:12",
@@ -1081,12 +1009,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:953:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `_miq_mod._miq_fallback_fonts` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:956:26",
    "node": "Call",
    "rule": null,
@@ -1112,18 +1034,6 @@
   },
   {
    "src": "tests/test_miq_formats.py:965:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:967:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:969:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1279,18 +1189,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:1076:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1077:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:1080:16",
    "node": "Call",
    "rule": null,
@@ -1316,12 +1214,6 @@
   },
   {
    "src": "tests/test_miq_formats.py:1085:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1086:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1387,12 +1279,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:1107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:1127:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -1408,7 +1294,7 @@
    "src": "tests/test_miq_formats.py:1142:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_miq_formats.py:1156:4",
@@ -1501,12 +1387,6 @@
    "reason": "method `handle_delete` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:1229:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:1239:20",
    "node": "MethodCall",
    "rule": null,
@@ -1543,12 +1423,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:1262:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:1269:16",
    "node": "Call",
    "rule": null,
@@ -1571,12 +1445,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_format` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1287:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:590:20",
@@ -1651,12 +1519,6 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_miq_formats.py:149:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_miq_formats.py:162:8",
@@ -1783,12 +1645,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_miq_formats.py:900:57",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_miq_formats.py:927:34",

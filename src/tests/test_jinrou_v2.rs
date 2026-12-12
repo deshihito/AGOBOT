@@ -2333,6 +2333,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -3653,7 +3712,7 @@ impl AllViewsAreV2Test {
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
         self.channel = FakeChannel::new(300, self.guild, "game".to_string());
-        self.game = Some(serde_json::json!(make_game(self.guild, self.channel, 5)));
+        self.game = Some(serde_json::to_value(&(make_game(self.guild, self.channel, 5))).unwrap());
         let mut opts = self
             .game
             .alive_players
@@ -3788,7 +3847,10 @@ impl RestoreRecoveryTest {
         todo!("UNIMPLEMENTED: method `restore` has unannotated parameter `boundary`")
     }
     pub async fn test_restore_from_every_boundary_renders_v2_panel(&mut self) {
-        for boundary in crate::core::game::jinrou::jinrou_snapshot::BOUNDARIES.into_iter() {
+        for boundary in {
+            let __t = (crate::core::game::jinrou::jinrou_snapshot::BOUNDARIES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             let (mut ok, mut resume, mut channel) = (self.restore(boundary)).await;
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             resume.assert_awaited_once();
@@ -3912,11 +3974,14 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        for p in (ROOT, ROOT.join("tests")).into_iter() {
-            if !Vec::<String>::new().contains(&format!("{}", p)) {
+        for p in {
+            let __t = ((ROOT, ROOT.join("tests")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
                 {
                     let _ = 0;
-                    let _ = format!("{}", p);
+                    let _ = p.to_string_lossy().into_owned();
                 };
             }
         }

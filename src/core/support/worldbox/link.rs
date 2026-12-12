@@ -15,6 +15,10 @@
 //! 持たず、mode "channel" は正しい形式の channelId が必須、旧形式
 //! { chatChannelId } は mode "channel" として移行読込する。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -367,13 +371,60 @@ pub fn __data__CHANNEL_ID_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"^\\d{17,20}$"))
 }
 
-// UNIMPLEMENTED: function `_as_dict` has unannotated parameter(s): raw (core/support/worldbox/link.py:33:0)
+pub fn _as_dict(raw: &Value) -> Option<Value> {
+    if (raw.is_object()) {
+        return Some(raw);
+    }
+    if (raw.is_string()) {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/worldbox/link.py:37:8)
+        return Some(
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                parsed
+            } else {
+                ()
+            },
+        );
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `is_channel_id` has unannotated parameter(s): value (core/support/worldbox/link.py:45:0)
+pub fn is_channel_id(value: &Value) -> bool {
+    (value.is_string()) && (__data__CHANNEL_ID_RE().match_(&value)).is_some()
+}
 
-// UNIMPLEMENTED: function `parse_union_link` has unannotated parameter(s): raw (core/support/worldbox/link.py:49:0)
+pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
+    let mut data = _as_dict(raw);
+    if data.is_none() {
+        return ("none".to_string(), None);
+    }
+    let mut mode = data.get("mode");
+    if mode == "global" {
+        return ("global".to_string(), None);
+    }
+    if mode == "channel" {
+        let mut channel_id = data.get("channelId");
+        if is_channel_id(channel_id) {
+            return ("channel".to_string(), channel_id);
+        }
+        return ("none".to_string(), None);
+    }
+    if mode == "none" {
+        return ("none".to_string(), None);
+    }
+    let mut legacy = data.get("chatChannelId");
+    if is_channel_id(legacy) {
+        return ("channel".to_string(), legacy);
+    }
+    ("none".to_string(), None)
+}
 
-// UNIMPLEMENTED: function `parse_union_events` has unannotated parameter(s): raw (core/support/worldbox/link.py:73:0)
+pub fn parse_union_events(raw: &Value) -> bool {
+    let mut data = _as_dict(raw);
+    if data.is_none() {
+        return true;
+    }
+    data.get("events") != false
+}
 
 pub fn build_union_settings_record(
     mode: String,
@@ -401,14 +452,44 @@ pub fn build_union_settings_record(
     } else {
         let mut stored_id = ();
     }
-    // UNIMPLEMENTED: annotated assignment `payload` has an unsupported type annotation (core/support/worldbox/link.py:98:4)
+    let mut payload: Value = serde_json::Value::Object(
+        vec![
+            (("mode").to_string(), serde_json::to_value(&(mode)).unwrap()),
+            (
+                ("channelId").to_string(),
+                serde_json::to_value(&(stored_id)).unwrap(),
+            ),
+            (
+                ("updatedAt").to_string(),
+                serde_json::to_value(&(now_ms as i64)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     if events == false {
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/worldbox/link.py:104:8)
+        payload["events"] = serde_json::to_value(&(false)).unwrap();
     }
     serde_json::to_string(&payload).unwrap()
 }
 
-// UNIMPLEMENTED: function `parse_nation_guild_ids` has unannotated parameter(s): raw (core/support/worldbox/link.py:108:0)
+pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
+    let mut data = _as_dict(raw);
+    if data.is_none() {
+        return std::collections::HashSet::new();
+    }
+    let mut inner = data.get("nations");
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        return std::collections::HashSet::new();
+    }
+    inner
+        .into_iter()
+        .filter(|key| {
+            todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && key.isdigit()
+        })
+        .map(|key| key)
+        .collect::<std::collections::HashSet<_>>()
+}
 
 // UNIMPLEMENTED: function `global_reuse_channel_id` has unannotated parameter(s): global_channel_ids (core/support/worldbox/link.py:122:0)
 

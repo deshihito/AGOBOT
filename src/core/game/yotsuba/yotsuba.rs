@@ -940,25 +940,47 @@ impl YotsubaGame {
             __xlate_raise("ValueError", format!("{}", "3人以上必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.boards = Some(serde_json::json!(__this
-            .players
-            .iter()
-            .map(|uid| (
-                *uid,
-                boards
-                    .get(*uid as usize)
-                    .unwrap_or_else(|| __xlate_raise(
-                        "IndexError",
-                        "list index out of range".to_string()
-                    ))
-                    .clone()
-                    .as_array()
-                    .into_iter()
-                    .flat_map(|__a| __a.iter().cloned())
-                    .collect::<Vec<_>>()
-            ))
-            .collect::<std::collections::HashMap<_, _>>()));
-        __this.rng = Some(serde_json::json!(if rng.is_some() { rng } else { random }));
+        __this.boards = Some(
+            serde_json::to_value(
+                &(__this
+                    .players
+                    .iter()
+                    .map(|uid| {
+                        (
+                            *uid,
+                            {
+                                let __v = ((boards)
+                                    .get((*uid) as usize)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise(
+                                            "IndexError",
+                                            "list index out of range".to_string(),
+                                        )
+                                    })
+                                    .clone());
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .collect::<Vec<_>>(),
+                        )
+                    })
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        __this.rng =
+            Some(serde_json::to_value(&(if rng.is_some() { rng } else { random })).unwrap());
         __this.hints = HashMap::new();
         let mut pool = __this
             .players
@@ -967,21 +989,30 @@ impl YotsubaGame {
             .collect::<Vec<_>>()
             + vec![(
                 (),
-                dummy_words
-                    .as_array()
-                    .into_iter()
-                    .flat_map(|__a| __a.iter().cloned())
-                    .collect::<Vec<_>>(),
+                {
+                    let __v = (dummy_words);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>(),
             )];
         __this.rng.shuffle(pool);
-        __this.pool = Some(serde_json::json!(pool));
+        __this.pool = Some(serde_json::to_value(&(pool)).unwrap());
         __this.used = std::collections::HashSet::new();
         __this.placements = HashMap::new();
-        __this.solve_order = Some(serde_json::json!(__this
-            .players
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>()));
+        __this.solve_order = Some(
+            serde_json::to_value(&(__this.players.iter().cloned().collect::<Vec<_>>())).unwrap(),
+        );
         __this.rng.shuffle(__this.solve_order);
         __this.solve_index = 0;
         __this
@@ -1038,8 +1069,52 @@ impl YotsubaGame {
             .map(|i| *i)
             .collect::<Vec<_>>()
     }
-    pub fn place<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `place` return type annotation has no Rust equivalent")
+    pub fn place(&mut self, solver_id: i64, card_index: i64, rotation: i64) -> Option<Value> {
+        let mut owner = self.current_board_owner();
+        if owner.is_none() || solver_id == owner || !self.players.contains(&solver_id) {
+            return None;
+        }
+        if !self.available_cards().contains(&card_index) || !(0, 1, 2, 3).contains(&rotation) {
+            return None;
+        }
+        {
+            self.used.insert(card_index);
+        };
+        self.placements.insert(owner, (card_index, rotation));
+        let mut result = self.score_board(owner);
+        self.solve_index += 1;
+        Some(serde_json::Value::Object(
+            vec![
+                (
+                    ("owner").to_string(),
+                    serde_json::to_value(&(owner)).unwrap(),
+                ),
+                (
+                    ("card_index").to_string(),
+                    serde_json::to_value(&(card_index)).unwrap(),
+                ),
+                (
+                    ("rotation").to_string(),
+                    serde_json::to_value(&(rotation)).unwrap(),
+                ),
+                (
+                    ("score").to_string(),
+                    serde_json::to_value(&(result)).unwrap(),
+                ),
+                (
+                    ("card_owner").to_string(),
+                    ((self.pool[card_index as usize])
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
     }
     pub fn skip_board(&mut self) {
         if self.current_board_owner().is_some() {
@@ -1063,7 +1138,15 @@ impl YotsubaGame {
         (0..4)
             .collect::<Vec<i64>>()
             .iter()
-            .filter(|i| placed[**i as usize] == self.boards[owner as usize][**i as usize])
+            .filter(|i| {
+                placed[**i as usize]
+                    == (self.boards[owner as usize])
+                        .get((**i) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+            })
             .count() as i64
     }
     pub fn total_score(&mut self) -> i64 {

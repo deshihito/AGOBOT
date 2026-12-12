@@ -505,8 +505,8 @@ pub fn post_lines(event: QuakeEvent) -> Vec<String> {
 }
 
 pub fn areas_text(event: QuakeEvent) -> String {
-    let mut groups = feed.group_points(event.points);
-    if !(groups) {
+    let mut groups = crate::core::support::earthquake::feed::group_points(event.points, 10);
+    if !(!(groups).is_empty()) {
         return "".to_string();
     }
     let mut parts: Vec<String> = vec![];

@@ -17,6 +17,29 @@
 //!
 //! 書き込み・読み取りの失敗は警告ログのみでループを止めない。
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -203,6 +226,28 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -547,17 +592,241 @@ pub fn _now_ms() -> i64 {
         * 1000.0 as i64)
 }
 
-// UNIMPLEMENTED: function `_as_obj` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:61:0)
+pub fn _as_obj(raw: &Value) -> Value {
+    if (raw.is_string()) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Value> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    return Some(serde_json::from_str::<serde_json::Value>(&raw).unwrap());
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    return Some(());
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+    }
+    raw.clone()
+}
 
-// UNIMPLEMENTED: function `build_directory_entry` has unannotated parameter(s): channels (core/general/circulation/worldbox_discord.py:70:0)
+pub fn build_directory_entry(
+    channels: Vec<Value>,
+    global_channel_ids: HashSet<String>,
+    now_ms: i64,
+) -> Value {
+    let mut result: Vec<HashMap<String, String>> = vec![];
+    let mut seen: HashSet<String> = std::collections::HashSet::new();
+    let mut global_id: Option<String> = None;
+    for ch in channels {
+        let mut cid = __get(&ch, "id");
+        let mut name = __get(&ch, "name");
+        if !(cid.is_string())
+            || !((__data__CHANNEL_ID_RE().match_(&cid)).is_some())
+            || seen.contains(&cid)
+        {
+            continue;
+        }
+        {
+            seen.insert(cid);
+        };
+        result.push(serde_json::Value::Object(
+            vec![
+                (("id").to_string(), (cid).clone()),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(if {
+                            let __v = (name.is_string()).clone();
+                            if __v {
+                                name
+                            } else {
+                                __v
+                            }
+                        } {
+                            __xlate_slice_value(&name, None, Some(100 as i64), None)
+                        } else {
+                            cid
+                        }),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        if global_id.is_none() && global_channel_ids.contains(&cid) {
+            global_id = cid;
+        }
+        if ((result).len() as i64) >= MAX_CHANNELS {
+            break;
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("channels").to_string(),
+                serde_json::to_value(&(result)).unwrap(),
+            ),
+            (
+                ("globalChatChannelId").to_string(),
+                serde_json::to_value(&(global_id)).unwrap(),
+            ),
+            (
+                ("updatedAt").to_string(),
+                serde_json::to_value(&(now_ms)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `parse_nation_guild_ids` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:93:0)
+pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
+    let mut data = _as_obj(raw);
+    if !(data.is_object()) {
+        return std::collections::HashSet::new();
+    }
+    let mut inner = __get(&data, "nations");
+    if !(inner.is_object()) {
+        return std::collections::HashSet::new();
+    }
+    {
+        let __v = (inner);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter(|k| (k.is_string()) && k.isdigit())
+    .map(|k| k)
+    .collect::<std::collections::HashSet<_>>()
+}
 
-// UNIMPLEMENTED: function `parse_union_link` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:104:0)
+pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
+    let mut data = _as_obj(raw);
+    if !(data.is_object()) {
+        return ("none".to_string(), None);
+    }
+    let mut mode = __get(&data, "mode");
+    if mode.as_str() == Some("global") {
+        return ("global".to_string(), None);
+    }
+    if mode.as_str() == Some("channel") {
+        let mut cid = __get(&data, "channelId");
+        if {
+            let __v = (cid.is_string()).clone();
+            if __v {
+                __data__CHANNEL_ID_RE().match_(&cid)
+            } else {
+                __v
+            }
+        } {
+            return ("channel".to_string(), cid);
+        }
+        return ("none".to_string(), None);
+    }
+    if mode.as_str() == Some("none") {
+        return ("none".to_string(), None);
+    }
+    let mut legacy = __get(&data, "chatChannelId");
+    if {
+        let __v = (legacy.is_string()).clone();
+        if __v {
+            __data__CHANNEL_ID_RE().match_(&legacy)
+        } else {
+            __v
+        }
+    } {
+        return ("channel".to_string(), legacy);
+    }
+    ("none".to_string(), None)
+}
 
-// UNIMPLEMENTED: function `parse_directory_entry` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:125:0)
+pub fn parse_directory_entry(raw: &Value) -> Option<Value> {
+    let mut data = _as_obj(raw);
+    if !(data.is_object()) || !(__get(&data, "channels").is_array()) {
+        return None;
+    }
+    Some(data)
+}
 
-// UNIMPLEMENTED: function `resolve_receive_channel_id` has unannotated parameter(s): directory (core/general/circulation/worldbox_discord.py:132:0)
+pub fn resolve_receive_channel_id(
+    link: (String, Option<String>),
+    directory: Option<Value>,
+) -> Option<String> {
+    let (mut mode, mut channel_id) = link;
+    if mode.as_str() == "channel" {
+        return channel_id;
+    }
+    if mode.as_str() == "global" {
+        if directory.is_none() {
+            return None;
+        }
+        let mut gid = directory.get("globalChatChannelId");
+        return Some(
+            if {
+                let __v = (todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+                    .clone();
+                if __v {
+                    __data__CHANNEL_ID_RE().match_(&gid)
+                } else {
+                    __v
+                }
+            } {
+                gid
+            } else {
+                ()
+            },
+        );
+    }
+    None
+}
 
 pub fn is_relay_text(text: String) -> bool {
     (__data__RELAY_FORMAT_RE().match_(&{
@@ -593,12 +862,85 @@ pub fn sanitize_relay_text(text: String) -> String {
     __xlate_slice_str(&cleaned, None, Some(TEXT_MAX as i64), None)
 }
 
-// UNIMPLEMENTED: function `parse_board` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:165:0)
+pub fn parse_board(raw: &Value) -> Vec<Value> {
+    let mut data = _as_obj(raw);
+    if !(data.is_array()) {
+        return vec![];
+    }
+    let mut board: Vec<Value> = vec![];
+    for entry in {
+        let __v = (data);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(entry.is_object()) {
+            continue;
+        }
+        if __get(&entry, "channel").as_str() != Some("union") {
+            continue;
+        }
+        if !(__get(&entry, "id").is_string()) || !(__truthy(&__get(&entry, "id"))) {
+            continue;
+        }
+        if !(__get(&entry, "text").is_string()) || !(__truthy(&__get(&entry, "text"))) {
+            continue;
+        }
+        let mut at = __get(&entry, "at");
+        if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
+            continue;
+        }
+        board.push(entry);
+    }
+    board
+}
 
-// UNIMPLEMENTED: function build_board_entry: return type annotation has no Rust equivalent in v1 (core/general/circulation/worldbox_discord.py:187:0)
+pub fn build_board_entry(
+    message_id: String,
+    guild_id: String,
+    name: String,
+    text: String,
+    at_ms: i64,
+) -> Value {
+    serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("discord:{}", message_id))).unwrap()), (("channel").to_string(), serde_json::to_value(&("union")).unwrap()), (("name").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("at").to_string(), serde_json::to_value(&(at_ms)).unwrap()), (("x").to_string(), serde_json::to_value(&(0)).unwrap()), (("y").to_string(), serde_json::to_value(&(0)).unwrap()), (("space").to_string(), serde_json::to_value(&("world")).unwrap()), (("guildId").to_string(), serde_json::to_value(&(guild_id)).unwrap()), (("source").to_string(), serde_json::to_value(&("discord")).unwrap())].into_iter().collect())
+}
 
-// UNIMPLEMENTED: function `append_board_entry` has unannotated parameter(s): board, entry (core/general/circulation/worldbox_discord.py:205:0)
+pub fn append_board_entry(board: Vec<Value>, entry: &Value, now_ms: i64) -> Vec<Value> {
+    let mut merged = board
+        .iter()
+        .filter(|e| {
+            __get(&**e, "id")
+                != (entry)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()
+        })
+        .map(|e| *e)
+        .collect::<Vec<_>>();
+    merged.push(entry);
+    let mut fresh = merged
+        .iter()
+        .filter(|e| {
+            (now_ms as f64) - (__get_or(&**e, "at", serde_json::to_value(&(0)).unwrap()) as f64)
+                <= (__data_BOARD_TTL_MS() as f64)
+        })
+        .map(|e| *e)
+        .collect::<Vec<_>>();
+    fresh.sort_by_cached_key(|e| {
+        std::cmp::Reverse((__get_or(&*e, "at", serde_json::to_value(&(0)).unwrap()) as f64))
+    });
+    __xlate_slice_vec(&fresh, None, Some(BOARD_LIMIT as i64), None)
+}
 
-// UNIMPLEMENTED: class WorldBoxDiscordWorker: field `_directory_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_discord.py:216:0)
+// UNIMPLEMENTED: class WorldBoxDiscordWorker: field `_guild_channels_provider` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_discord.py:216:0)
 
 fn main() {}

@@ -2,8 +2,8 @@
  "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total": 303,
- "full": 227,
+ "total": 315,
+ "full": 243,
  "partial": 16,
  "unsupported": [
   {
@@ -28,31 +28,7 @@
    "src": "tests/test_memory_footprint.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.member_access` has unresolved symbol(s): bot_client_kwargs, build_intents, get_or_fetch_member, list_all_members"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:35:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bot_client_kwargs` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:37:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "project import `core.member_access` has unresolved symbol(s): build_intents, get_or_fetch_member, list_all_members"
   },
   {
    "src": "tests/test_memory_footprint.py:40:14",

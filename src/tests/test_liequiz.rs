@@ -1232,6 +1232,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2513,7 +2572,7 @@ impl LieQuizBankTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(QUESTIONS.into_iter().all(|(q, a)| q && a)),
+            __XlatePyVal::Bool(((QUESTIONS).iter().cloned().all(|(q, a)| q && a))),
             self.__base.long_message,
             None,
         );
@@ -2577,32 +2636,32 @@ impl LieQuizFlowTest {
     pub fn test_submit_rules(&mut self) {
         let mut s = self.session;
         __xlate_assert_eq(
-            __XlatePyVal::Str(s.submit_lie(10, "本物".to_string()).to_string()),
-            __XlatePyVal::Str("is_truth".to_string()),
+            __XlatePyVal::Str((s.submit_lie(10, "本物".to_string())).to_string()),
+            __XlatePyVal::Str(("is_truth").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(s.submit_lie(10, "嘘A".to_string()).to_string()),
-            __XlatePyVal::Str("ok".to_string()),
+            __XlatePyVal::Str((s.submit_lie(10, "嘘A".to_string())).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(s.submit_lie(20, "嘘A".to_string()).to_string()),
-            __XlatePyVal::Str("duplicate".to_string()),
+            __XlatePyVal::Str((s.submit_lie(20, "嘘A".to_string())).to_string()),
+            __XlatePyVal::Str(("duplicate").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(s.submit_lie(20, "嘘B".to_string()).to_string()),
-            __XlatePyVal::Str("ok".to_string()),
+            __XlatePyVal::Str((s.submit_lie(20, "嘘B".to_string())).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(s.submit_lie(10, "嘘C".to_string()).to_string()),
-            __XlatePyVal::Str("invalid".to_string()),
+            __XlatePyVal::Str((s.submit_lie(10, "嘘C".to_string())).to_string()),
+            __XlatePyVal::Str(("invalid").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2620,14 +2679,20 @@ impl LieQuizFlowTest {
             None,
         );
         let mut truth_idx = choices
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if c["author"].is_none() {
+                if (c)
+                    .get("author")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
+                    .clone()
+                    .is_none()
+                {
                     Some(i)
                 } else {
                     None
@@ -2637,14 +2702,21 @@ impl LieQuizFlowTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut lie_a_idx = choices
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if c["text"] == "嘘A" {
+                if (c)
+                    .get("text")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+                    .clone()
+                    .as_str()
+                    == Some("嘘A")
+                {
                     Some(i)
                 } else {
                     None
@@ -2654,22 +2726,22 @@ impl LieQuizFlowTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_false(
-            __XlatePyVal::Bool(s.vote(10, lie_a_idx)),
+            __XlatePyVal::Bool((s.vote(10, lie_a_idx))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(s.vote(20, lie_a_idx)),
+            __XlatePyVal::Bool((s.vote(20, lie_a_idx))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(s.vote(30, truth_idx)),
+            __XlatePyVal::Bool((s.vote(30, truth_idx))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(s.vote(10, truth_idx)),
+            __XlatePyVal::Bool((s.vote(10, truth_idx))),
             self.__base.long_message,
             None,
         );
@@ -2685,9 +2757,9 @@ impl LieQuizFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                s.winners()
+                (s.winners())
                     .iter()
-                    .map(|__pyv_1| __XlatePyVal::Int((*__pyv_1) as i128))
+                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),

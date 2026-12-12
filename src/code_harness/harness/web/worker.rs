@@ -149,12 +149,14 @@ pub fn __py_main(spec_path: String) -> i64 {
     )
     .unwrap();
     let mut log_path = std::path::PathBuf::from(
-        spec.get("log_path")
+        (spec)
+            .get("log_path")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_path")))
             .clone(),
     );
     let mut result_path = std::path::PathBuf::from(
-        spec.get("result_path")
+        (spec)
+            .get("result_path")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result_path")))
             .clone(),
     );
@@ -184,7 +186,7 @@ pub fn __py_main(spec_path: String) -> i64 {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 });
                 let mut profile = cfg.profile({
@@ -196,12 +198,14 @@ pub fn __py_main(spec_path: String) -> i64 {
                     }
                 }) || cfg.main;
                 let mut client = GatewayClient(
-                    spec.get("gateway_url")
+                    (spec)
+                        .get("gateway_url")
                         .unwrap_or_else(|| {
                             __xlate_raise("KeyError", format!("'{}'", "gateway_url"))
                         })
                         .clone(),
-                    spec.get("gateway_token")
+                    (spec)
+                        .get("gateway_token")
                         .unwrap_or_else(|| {
                             __xlate_raise("KeyError", format!("'{}'", "gateway_token"))
                         })
@@ -209,12 +213,14 @@ pub fn __py_main(spec_path: String) -> i64 {
                 );
                 let mut factory = || {
                     GatewayClient(
-                        spec.get("gateway_url")
+                        (spec)
+                            .get("gateway_url")
                             .unwrap_or_else(|| {
                                 __xlate_raise("KeyError", format!("'{}'", "gateway_url"))
                             })
                             .clone(),
-                        spec.get("gateway_token")
+                        (spec)
+                            .get("gateway_token")
                             .unwrap_or_else(|| {
                                 __xlate_raise("KeyError", format!("'{}'", "gateway_token"))
                             })
@@ -223,12 +229,14 @@ pub fn __py_main(spec_path: String) -> i64 {
                 };
                 let mut runner = AgentRunner(
                     cfg,
-                    spec.get("workspace")
+                    (spec)
+                        .get("workspace")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace")))
                         .clone(),
                 );
                 let mut result = runner.run(
-                    spec.get("task")
+                    (spec)
+                        .get("task")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "task")))
                         .clone(),
                     profile,
@@ -256,7 +264,28 @@ pub fn __py_main(spec_path: String) -> i64 {
                             || -> Option<i64> {
                                 let exc: String = __exc.msg.clone();
                                 _log(format!("worker failed: {}: {}", r#type(exc).__name__, exc));
-                                std::fs::write(&result_path, &serde_json::to_string(&serde_json::json!({ "status": "failed", "error": format!("{}: {}", r#type(exc).__name__, exc) })).unwrap()).unwrap();
+                                std::fs::write(
+                                    &result_path,
+                                    &serde_json::to_string(&serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("status").to_string(),
+                                                serde_json::to_value(&("failed")).unwrap(),
+                                            ),
+                                            (
+                                                ("error").to_string(),
+                                                serde_json::to_value(
+                                                    &(format!("{}: {}", r#type(exc).__name__, exc)),
+                                                )
+                                                .unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .unwrap(),
+                                )
+                                .unwrap();
                                 return Some(1);
                                 None
                             },

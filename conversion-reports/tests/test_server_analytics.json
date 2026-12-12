@@ -2,8 +2,8 @@
  "source": "tests/test_server_analytics.py",
  "from": "python",
  "to": "rust",
- "total": 926,
- "full": 735,
+ "total": 915,
+ "full": 722,
  "partial": 39,
  "unsupported": [
   {
@@ -116,6 +116,12 @@
   },
   {
    "src": "tests/test_server_analytics.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_analytics.py:87:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -542,6 +548,12 @@
   },
   {
    "src": "tests/test_server_analytics.py:237:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_analytics.py:238:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

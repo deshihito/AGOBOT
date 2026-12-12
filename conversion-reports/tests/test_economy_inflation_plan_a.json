@@ -2,9 +2,9 @@
  "source": "tests/test_economy_inflation_plan_a.py",
  "from": "python",
  "to": "rust",
- "total": 1115,
- "full": 899,
- "partial": 88,
+ "total": 1239,
+ "full": 1036,
+ "partial": 102,
  "unsupported": [
   {
    "src": "tests/test_economy_inflation_plan_a.py:33:0",
@@ -595,24 +595,6 @@
    "reason": "method `set_balance` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_economy_inflation_plan_a.py:435:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_reset_fixture` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:461:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_bytes` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:462:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_bytes` has no rule"
-  },
-  {
    "src": "tests/test_economy_inflation_plan_a.py:463:17",
    "node": "Call",
    "rule": null,
@@ -629,150 +611,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:466:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:468:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:471:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:477:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:477:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_reset` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:479:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:483:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:486:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:486:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:492:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:492:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:507:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:507:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_reset` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:509:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:509:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_reset` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:511:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:520:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:520:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_reset` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:522:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `restore_backup` has no rule"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:523:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:524:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:525:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:527:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:527:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   }
  ],
  "partial_notes": [
@@ -1117,6 +955,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:435:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_reset_fixture` inferred as `(_FakeUsersIO, PathBuf)`"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:458:8",

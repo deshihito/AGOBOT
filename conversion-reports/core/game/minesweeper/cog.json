@@ -2,9 +2,9 @@
  "source": "core/game/minesweeper/cog.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 31,
- "partial": 3,
+ "total": 120,
+ "full": 103,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/minesweeper/cog.py:23:0",
@@ -40,19 +40,13 @@
    "src": "core/game/minesweeper/cog.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES, MinesweeperBoard"
+   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES"
   },
   {
    "src": "core/game/minesweeper/cog.py:31:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/minesweeper/cog.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `board_states` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/minesweeper/cog.py:68:0",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/minesweeper/cog.py:49:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `board_states` inferred as `Vec<String>`"
   }
  ],
  "llm_filled": 0,

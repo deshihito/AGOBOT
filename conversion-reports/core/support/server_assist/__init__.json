@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 104,
- "full": 80,
- "partial": 8,
+ "total": 308,
+ "full": 262,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/server_assist/__init__.py:9:0",
@@ -28,55 +28,79 @@
    "src": "core/support/server_assist/__init__.py:34:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
+   "reason": "return type of `build_view` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/support/server_assist/__init__.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function get_settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/__init__.py:47:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/__init__.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function update_settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/__init__.py:51:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/__init__.py:56:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `has_manage_permission` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/__init__.py:51:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
-   "src": "core/support/server_assist/__init__.py:64:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `as_int` has unannotated parameter(s): value"
+   "src": "core/support/server_assist/__init__.py:71:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/__init__.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `register_persistent_views` has unannotated parameter(s): cog"
+   "src": "core/support/server_assist/__init__.py:75:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `add_view` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/__init__.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `usable_text_channels` has unannotated parameter(s): guild"
+   "src": "core/support/server_assist/__init__.py:75:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `factory` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/__init__.py:100:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `can_assign_roles` has unannotated parameter(s): interaction, guild"
+   "src": "core/support/server_assist/__init__.py:86:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `is_hidden_channel` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/__init__.py:122:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_template` has unannotated parameter(s): member, guild"
+   "src": "core/support/server_assist/__init__.py:90:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:111:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_role` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:114:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:138:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:139:11",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:151:4",
@@ -121,6 +145,36 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:73:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:77:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:85:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:110:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:137:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/server_assist/__init__.py:142:0",

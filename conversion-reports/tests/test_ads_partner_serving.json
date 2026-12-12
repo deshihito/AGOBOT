@@ -2,15 +2,15 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 271,
- "full": 225,
- "partial": 29,
+ "total": 291,
+ "full": 242,
+ "partial": 32,
  "unsupported": [
   {
-   "src": "tests/test_ads_partner_serving.py:35:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `record` cannot be determined uniquely from its return statements"
+   "src": "tests/test_ads_partner_serving.py:44:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_ads_partner_serving.py:56:4",
@@ -145,6 +145,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FUTURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:31:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PAST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:35:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `record` inferred as `Value`"
   },
   {
    "src": "tests/test_ads_partner_serving.py:48:0",

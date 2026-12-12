@@ -663,6 +663,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2016,11 +2075,11 @@ impl GuessTest {
     }
     pub fn setUp(&mut self) {
         self.db = FakeDBAPI::new();
-        self.patch = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self.patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self.patch.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.bot = Some(serde_json::json!(commands.Bot()));
-        self.cog = Some(serde_json::json!(guess_module.Guess(self.bot)));
+        self.bot = Some(serde_json::to_value(&(commands.Bot())).unwrap());
+        self.cog = Some(serde_json::to_value(&(guess_module.Guess(self.bot))).unwrap());
     }
     pub fn set_balance<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `set_balance` has unannotated parameter `balance`")
@@ -2061,7 +2120,12 @@ impl GuessTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("-15").to_string()),
+            __XlatePyVal::Str((sent_text(sent[0 as usize])).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2076,7 +2140,12 @@ impl GuessTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("+28").to_string()),
+            __XlatePyVal::Str((sent_text(sent[0 as usize])).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2107,7 +2176,10 @@ impl GuessTest {
     }
     pub fn test_non_positive_bet_is_rejected(&mut self) {
         self.set_balance(100);
-        for bet in (0, -5).into_iter() {
+        for bet in {
+            let __t = ((0, -5));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (sent, played) escape into enclosing scope (tests/test_guess_clear.py:135:12)
         }
         todo!(
@@ -2123,7 +2195,12 @@ impl GuessTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("-5").to_string()),
+            __XlatePyVal::Str((sent_text(sent[0 as usize])).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_update_failure_is_reported_not_silent(&mut self) {
         self.set_balance(100);
@@ -2205,8 +2282,8 @@ impl ClearTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.bot = Some(serde_json::json!(commands.Bot()));
-        self.cog = Some(serde_json::json!(ClearCog(self.bot)));
+        self.bot = Some(serde_json::to_value(&(commands.Bot())).unwrap());
+        self.cog = Some(serde_json::to_value(&(ClearCog(self.bot))).unwrap());
     }
     pub fn invoke<__T0, __T1, __T2, __T3>(
         &mut self,
@@ -2245,7 +2322,10 @@ impl ClearTest {
         );
     }
     pub fn test_amount_is_capped(&mut self) {
-        for amount in (0, -1, MAX_CLEAR + 1, 10000).into_iter() {
+        for amount in {
+            let __t = ((0, -1, MAX_CLEAR + 1, 10000));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+        } {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction) escape into enclosing scope (tests/test_guess_clear.py:201:12)
         }
         let mut interaction = self.invoke(MAX_CLEAR, discord.Permissions(), (), ());
@@ -2263,7 +2343,20 @@ impl ClearTest {
             (r#type(
                 "R",
                 (),
-                serde_json::json!({ "status": 403, "reason": "Forbidden" }),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("status").to_string(),
+                            serde_json::to_value(&(403)).unwrap(),
+                        ),
+                        (
+                            ("reason").to_string(),
+                            serde_json::to_value(&("Forbidden")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))(),
             "Missing Permissions",
         );

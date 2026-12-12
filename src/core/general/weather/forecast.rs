@@ -11,11 +11,40 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
     v.get(k)
         .and_then(|x| x.as_str())
         .map(|s| s.to_string())
         .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -990,23 +1019,410 @@ pub fn weather_kind(weather_code: Option<String>) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `_to_int` has unannotated parameter(s): value (core/general/weather/forecast.py:87:0)
+pub fn _to_int(value: &Value) -> Option<i64> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<i64>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                if value.is_none() || value.as_str() == Some("") {
+                    return Some(None);
+                }
+                return Some(Some(((value as f64) as i64)));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<i64>> {
+                                return Some(None);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 pub fn _date_of(iso: String) -> String {
     __xlate_slice_str(&format!("{}", iso), None, Some(10 as i64), None)
 }
 
-// UNIMPLEMENTED: function `_parse_dt` has unannotated parameter(s): iso (core/general/weather/forecast.py:100:0)
+pub fn _parse_dt(iso: &Value) -> Option<__XlateDatetime> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Option<__XlateDatetime>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<__XlateDatetime>> {
+                return Some(Some(__XlateDatetime::fromisoformat(&__str_of(&iso))));
+                None
+            },
+        ));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<__XlateDatetime>> {
+                                return Some(None);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 // UNIMPLEMENTED: function `_series_with` has unannotated parameter(s): report (core/general/weather/forecast.py:107:0)
 
-// UNIMPLEMENTED: function `_area_by_code` has unannotated parameter(s): series (core/general/weather/forecast.py:115:0)
+pub fn _area_by_code(series: Option<Value>, code: String) -> Option<Value> {
+    if !((series).is_some()) {
+        return None;
+    }
+    for area in series.get("areas", vec![]) {
+        if area.get("area")
+            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect())).get("code")
+                == code
+        {
+            return Some(area);
+        }
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `_daily_temps` has unannotated parameter(s): series (core/general/weather/forecast.py:124:0)
+pub fn _daily_temps(
+    series: Option<Value>,
+    today: Option<String>,
+) -> HashMap<String, HashMap<String, Option<i64>>> {
+    let mut result: HashMap<String, HashMap<String, Option<i64>>> = HashMap::new();
+    if !((series).is_some()) {
+        return result;
+    }
+    let mut areas = series.get("areas") || !(vec![]).is_empty();
+    if !(areas) {
+        return result;
+    }
+    let mut temps = areas[0 as usize].get("temps") || !(vec![]).is_empty();
+    for (iso, value) in series
+        .get("timeDefines", vec![])
+        .into_iter()
+        .zip(temps.into_iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
+    {
+        let mut moment = _parse_dt(iso);
+        let mut temp = _to_int(value);
+        if moment.is_none() || temp.is_none() {
+            continue;
+        }
+        let mut date = _date_of(iso);
+        let mut slot = result
+            .entry(date)
+            .or_insert(HashMap::from([
+                ("min".to_string(), ()),
+                ("max".to_string(), ()),
+            ]))
+            .clone();
+        if date == today {
+            slot.insert(
+                "max",
+                if slot
+                    .get("max")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max")))
+                    .clone()
+                    .is_none()
+                {
+                    temp
+                } else {
+                    std::cmp::max(
+                        slot.get("max")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max")))
+                            .clone(),
+                        temp,
+                    )
+                },
+            );
+            slot.insert("min", ());
+        } else if moment.hour == 0 {
+            slot.insert("min", temp);
+        } else if moment.hour == 9 {
+            slot.insert("max", temp);
+        }
+    }
+    result
+}
 
-// UNIMPLEMENTED: function `_daily_pops` has unannotated parameter(s): series (core/general/weather/forecast.py:162:0)
+pub fn _daily_pops(series: Option<Value>, area_code: String) -> HashMap<String, i64> {
+    let mut result: HashMap<String, i64> = HashMap::new();
+    let mut area = _area_by_code(series, area_code);
+    if area.is_none() {
+        return result;
+    }
+    for (iso, value) in series
+        .get("timeDefines", vec![])
+        .into_iter()
+        .zip(area.get("pops") || !(vec![]).is_empty().into_iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
+    {
+        let mut pop = _to_int(value);
+        if pop.is_none() {
+            continue;
+        }
+        let mut date = _date_of(iso);
+        result.insert(
+            date,
+            std::cmp::max(pop, result.get(&date).cloned().unwrap_or(-1)),
+        );
+    }
+    result
+}
 
-// UNIMPLEMENTED: function `parse_forecast` has unannotated parameter(s): payload (core/general/weather/forecast.py:177:0)
+pub fn parse_forecast(
+    payload: &Value,
+    office_code: String,
+    fetched_at: __XlateDatetime,
+) -> AreaForecast {
+    if !(payload.is_array()) || !(__truthy(&payload)) {
+        __xlate_raise(
+            "WeatherFetchError|RuntimeError|Exception",
+            format!("{}", "予報データの形式が想定と異なります"),
+        );
+    }
+    let mut short = if ((payload)
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()
+        .is_object())
+    {
+        (payload)
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    let mut weather_series = _series_with(short, "weatherCodes".to_string());
+    if weather_series.is_none() || !(weather_series.get("areas")) {
+        __xlate_raise(
+            "WeatherFetchError|RuntimeError|Exception",
+            format!("{}", "予報データに天気系列がありません"),
+        );
+    }
+    let mut head = (weather_series["areas"])
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+    let mut area_info = {
+        let __v = (__get(&head, "area")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut area_code = format!("{}", area_info.get("code") || !("").is_empty());
+    let mut area_name = format!("{}", area_info.get("name") || !("").is_empty());
+    let mut pops = _daily_pops(_series_with(short, "pops".to_string()), area_code);
+    let mut temps_series = _series_with(short, "temps".to_string());
+    let mut _defines = weather_series.get("timeDefines") || !(vec![]).is_empty();
+    let mut _today = if _defines {
+        _date_of(_defines[0 as usize])
+    } else {
+        ()
+    };
+    let mut temps = _daily_temps(temps_series, _today);
+    let mut point_name = "";
+    if (temps_series).is_some() && temps_series.get("areas") {
+        point_name = format!(
+            "{}",
+            {
+                let __v = (__get(
+                    &(temps_series["areas"])
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    "area",
+                ))
+                .clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            }
+            .get("name")
+                || !("").is_empty()
+        );
+    }
+    let mut weekly: Vec<WeeklyDay> = vec![];
+    if __len(&payload) > 1
+        && ((payload)
+            .get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
+            .is_object())
+    {
+        weekly = _parse_weekly(
+            (payload)
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
+            area_code,
+        );
+    }
+    let mut weekly_by_date = weekly
+        .iter()
+        .map(|day| ((*day).date, *day))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut days: Vec<DayForecast> = vec![];
+    let mut codes = {
+        let __v = (__get(&head, "weatherCodes")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    };
+    let mut texts = {
+        let __v = (__get(&head, "weathers")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            vec![]
+        }
+    };
+    for (index, iso) in weather_series
+        .get("timeDefines", vec![])
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let mut date = _date_of(iso);
+        let mut slot = temps
+            .get(&date)
+            .cloned()
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut fill = weekly_by_date.get(&date).cloned();
+        let mut _tmin = if slot.get("min").cloned().is_some() {
+            slot.get("min").cloned()
+        } else {
+            if {
+                let __v = (fill).clone();
+                if __v.is_some() {
+                    date != _today
+                } else {
+                    __v
+                }
+            } {
+                fill.temp_min
+            } else {
+                ()
+            }
+        };
+        let mut _tmax = if slot.get("max").cloned().is_some() {
+            slot.get("max").cloned()
+        } else {
+            if (fill).is_some() {
+                fill.temp_max
+            } else {
+                ()
+            }
+        };
+        if _tmin.is_some() && _tmax.is_some() && _tmin > _tmax {
+            _tmin = ();
+        }
+        days.push(DayForecast::new(
+            date,
+            if index < ((codes).len() as i64) {
+                format!("{}", codes[index as usize])
+            } else {
+                ""
+            },
+            if index < ((texts).len() as i64) {
+                format!("{}", texts[index as usize])
+            } else {
+                ""
+            },
+            if pops.get(&date).cloned().is_some() {
+                pops.get(&date).cloned()
+            } else {
+                if (fill).is_some() {
+                    fill.pop
+                } else {
+                    ()
+                }
+            },
+            _tmin,
+            _tmax,
+        ));
+    }
+    AreaForecast::new()
+}
 
 // UNIMPLEMENTED: function `_parse_weekly` has unannotated parameter(s): report (core/general/weather/forecast.py:254:0)
 

@@ -2,9 +2,9 @@
  "source": "core/general/circulation/cog.py",
  "from": "python",
  "to": "rust",
- "total": 301,
- "full": 266,
- "partial": 10,
+ "total": 410,
+ "full": 370,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/circulation/cog.py:33:0",
@@ -79,10 +79,40 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/circulation/cog.py:147:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `lottery_panel_content` cannot be determined uniquely from its return statements"
+   "src": "core/general/circulation/cog.py:154:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `current_round` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:160:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `sections` has an unsupported type annotation"
+  },
+  {
+   "src": "core/general/circulation/cog.py:164:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `last_result` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:170:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `cached_display_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/circulation/cog.py:171:20",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/circulation/cog.py:175:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:184:11",
@@ -95,24 +125,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/circulation/cog.py:201:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `removeprefix` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:212:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:213:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:222:0",
@@ -199,6 +211,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/circulation/cog.py:147:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `lottery_panel_content` inferred as `(PanelHero, Vec<((), Vec<PanelRow>)>)`"
+  },
+  {
+   "src": "core/general/circulation/cog.py:159:22",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "core/general/circulation/cog.py:168:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/circulation/cog.py:202:4",

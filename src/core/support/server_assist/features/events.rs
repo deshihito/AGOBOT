@@ -2,6 +2,25 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -96,6 +115,104 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2460,11 +2577,16 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/events.py:12:0)
 
+pub use crate::core::support::server_assist::as_int;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::has_manage_permission as _can_manage;
+pub use crate::core::support::server_assist::register_persistent_views;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, register_persistent_views, get_settings, has_manage_permission, update_settings (core/support/server_assist/features/events.py:14:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/events.py:15:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/events.py:16:0)
 
@@ -2493,8 +2615,8 @@ pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -2529,13 +2651,62 @@ pub fn _store() -> KVStore {
     __global__entries().lock().unwrap().clone().unwrap()
 }
 
-// UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:61:0)
+pub async fn _cache_data() -> Value {
+    if __global__cache().lock().unwrap().clone().is_none() {
+        *__global__cache().lock().unwrap() = Some(dict((_store().load_all()).await));
+    }
+    __global__cache().lock().unwrap().clone().unwrap()
+}
 
-// UNIMPLEMENTED: function `_put_entry` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:68:0)
+pub async fn _put_entry(message_id: i64, entry: &Value) {
+    let mut cache = (_cache_data()).await;
+    cache[format!("{}", message_id)] =
+        serde_json::to_value(&(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)))
+            .unwrap();
+    (_store().set(
+        format!("{}", message_id),
+        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+    ))
+    .await;
+}
 
 // UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:74:0)
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:78:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(as_int(__get(&raw, "channel_id")))).unwrap(),
+            ),
+            (
+                ("sync_scheduled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "sync_scheduled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
@@ -2566,41 +2737,454 @@ pub fn __data__JP_DATE_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"(\\d{1,2})月(\\d{1,2})日\\s*(\\d{1,2}):(\\d{2})"))
 }
 
-// UNIMPLEMENTED: function `parse_start_time` has unannotated parameter(s): when_text (core/support/server_assist/features/events.py:94:0)
+pub fn parse_start_time(
+    when_text: &Value,
+    now: Option<__XlateDatetime>,
+) -> Option<__XlateDatetime> {
+    let mut text = format!("{}", {
+        let __v = (when_text).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            ""
+        }
+    });
+    now = {
+        let __v = (now).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __XlateDatetime::now(Some(__data_JST()))
+        }
+    };
+    let mut r#match = __data__FULL_DATE_RE().search(&text);
+    if (r#match).is_some() {
+        let (mut year, mut month, mut day, mut hour, mut minute) = r#match
+            .as_ref()
+            .unwrap()
+            .groups()
+            .iter()
+            .cloned()
+            .map(|group| __xlate_parse_int(&group));
+    } else {
+        r#match = {
+            let __v = (__data__SHORT_DATE_RE().search(&text)).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                __data__JP_DATE_RE().search(&text)
+            }
+        };
+        if !((r#match).is_some()) {
+            return None;
+        }
+        let (mut month, mut day, mut hour, mut minute) = r#match
+            .as_ref()
+            .unwrap()
+            .groups()
+            .iter()
+            .cloned()
+            .map(|group| __xlate_parse_int(&group));
+        let mut year = now.year;
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (candidate) escape into enclosing scope (core/support/server_assist/features/events.py:111:8)
+        if candidate < todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported") {
+            year += 1;
+        }
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (start) escape into enclosing scope (core/support/server_assist/features/events.py:117:4)
+    Some(if start > now { start } else { () })
+}
 
-// UNIMPLEMENTED: function `_sync_create` has unannotated parameter(s): guild, entry (core/support/server_assist/features/events.py:124:0)
+pub async fn _sync_create(guild: &Value, entry: &Value) -> Option<i64> {
+    if guild.is_none() || !(guild.get("create_scheduled_event").is_some()) {
+        return None;
+    }
+    let mut start = parse_start_time(__get(&entry, "when_text"), None);
+    if start.is_none() {
+        return None;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/events.py:131:4)
+    Some(getattr(scheduled, "id", ()))
+}
 
-// UNIMPLEMENTED: function `_sync_delete` has unannotated parameter(s): guild, entry (core/support/server_assist/features/events.py:147:0)
+pub async fn _sync_delete(guild: &Value, entry: &Value) {
+    let mut scheduled_id = __get(&entry, "scheduled_event_id");
+    if !(__truthy(&scheduled_id))
+        || guild.is_none()
+        || !(guild.get("fetch_scheduled_event").is_some())
+    {
+        return;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/events.py:152:4)
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/events.py:156:4)
+}
 
-// UNIMPLEMENTED: function `_users` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:165:0)
+pub fn _users(entry: &Value, field: String) -> Vec<i64> {
+    let mut raw = __get(&entry, field);
+    if !(raw.is_array()) {
+        return vec![];
+    }
+    {
+        let __v = (raw);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter(|user| (user.is_i64() || user.is_u64()))
+    .map(|user| (user as i64))
+    .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function `_status_label` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:172:0)
+pub fn _status_label(entry: &Value) -> String {
+    if __get(&entry, "status").as_str() == Some("closed") {
+        "終了"
+    } else {
+        "受付中"
+    }
+    .to_string()
+}
 
 pub fn build_panel_embed() -> __XlateEmbed {
     __XlateEmbed::new(Some("イベント".to_string()), Some("投稿されたイベントには「参加 / 不参加 / 未定」で回答できます。\n終了できるのは作成者か「サーバーの管理」権限を持つ人だけです。".to_string()), None, Some(16777215), None)
 }
 
-// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:187:0)
+pub fn build_embed(entry: &Value) -> __XlateEmbed {
+    let mut when_text = format!("{}", {
+        let __v = (__get(&entry, "when_text")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            "未設定"
+        }
+    });
+    let mut location = format!("{}", {
+        let __v = (__get(&entry, "location")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            "未設定"
+        }
+    });
+    let mut embed = __XlateEmbed::new(
+        Some(__xlate_slice_str(
+            &format!("{}", {
+                let __v = (__get(&entry, "title")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    "イベント"
+                }
+            }),
+            None,
+            Some(256 as i64),
+            None,
+        )),
+        Some(__xlate_slice_str(
+            &format!(
+                "{}\n\n**日時**: {}\n**場所**: {}",
+                __xlate_slice_str(
+                    &format!("{}", {
+                        let __v = (__get(&entry, "description")).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            ""
+                        }
+                    }),
+                    None,
+                    Some(3500 as i64),
+                    None
+                ),
+                __xlate_slice_str(&when_text, None, Some(200 as i64), None),
+                __xlate_slice_str(&location, None, Some(200 as i64), None)
+            ),
+            None,
+            Some(4096 as i64),
+            None,
+        )),
+        None,
+        Some(16777215),
+        None,
+    );
+    embed.add_field(
+        "参加".to_string(),
+        format!("{}", ((_users(entry, "yes".to_string())).len() as i64)),
+        true,
+    );
+    embed.add_field(
+        "不参加".to_string(),
+        format!("{}", ((_users(entry, "no".to_string())).len() as i64)),
+        true,
+    );
+    embed.add_field(
+        "未定".to_string(),
+        format!("{}", ((_users(entry, "maybe".to_string())).len() as i64)),
+        true,
+    );
+    embed.add_field("状態".to_string(), _status_label(entry), true);
+    if __truthy(&__get(&entry, "scheduled_event_id")) {
+        embed.add_field("Discordイベント".to_string(), "連携済み".to_string(), true);
+    }
+    embed.set_footer(
+        Some(__xlate_slice_str(
+            &format!("作成: {}", {
+                let __v = (__get(&entry, "author_name")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    "メンバー"
+                }
+            }),
+            None,
+            Some(2048 as i64),
+            None,
+        )),
+        None,
+    );
+    embed
+}
 
-// UNIMPLEMENTED: class EventPanelView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/events.py:211:0)
+#[derive(Clone)]
+pub struct EventPanelView {
+    pub __base: __XlateView,
+    pub create: __XlateButton,
+    pub cog: Value,
+}
+impl EventPanelView {
+    pub fn new(cog: Value) -> Self {
+        let __item_create: __XlateButton = {
+            let __ui_0 = Some("イベントを作成".to_string());
+            let __ui_1 = 1i64;
+            let __ui_2 = Some("assist:event:create".to_string());
+            let __ui_3 = Some(0);
+            __XlateButton::new(
+                __ui_1, __ui_0, false, __ui_2, None, None, __ui_3, None, None,
+            )
+        };
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            create: __item_create.clone(),
+            cog: serde_json::Value::Null,
+        };
+        __this.cog = cog;
+        __this.__base = {
+            let __ui_4 = None;
+            __XlateView::new(__ui_4)
+        };
+        __this
+            .__base
+            .init_children(vec![__item_create.clone().into_item()]);
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `create` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:218:4)
+}
 
 // UNIMPLEMENTED: class EventRsvpButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/events.py:222:0)
 
 // UNIMPLEMENTED: class EventRsvpView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/events.py:240:0)
 
-// UNIMPLEMENTED: function `register_views` has unannotated parameter(s): cog (core/support/server_assist/features/events.py:251:0)
+pub fn register_views(cog: &Value) {
+    register_persistent_views(
+        cog,
+        "イベントの永続ビューを登録できませんでした".to_string(),
+        vec![
+            serde_json::to_value(&(EventPanelView)).unwrap(),
+            serde_json::to_value(&(EventRsvpView)).unwrap(),
+        ],
+    );
+}
 
-// UNIMPLEMENTED: class EventCreateModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/events.py:255:0)
+#[derive(Clone)]
+pub struct EventCreateModal {
+    pub __base: __XlateModal,
+    pub cog: Value,
+    pub guild_id: i64,
+    pub title_input: __XlateTextInput,
+    pub description_input: __XlateTextInput,
+    pub when_input: __XlateTextInput,
+    pub location_input: __XlateTextInput,
+}
+impl EventCreateModal {
+    pub fn new(cog: Value, guild_id: i64) -> Self {
+        let __base: __XlateModal = {
+            let __ui_5 = Some("イベントを作成".to_string());
+            __XlateModal::new(__ui_5, None, None)
+        };
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+            guild_id: 0i64,
+            title_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            description_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            when_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            location_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        };
+        __this.__base = {
+            let __ui_6 = Some("イベントを作成".to_string());
+            __XlateModal::new(__ui_6, None, None)
+        };
+        __this.cog = cog;
+        __this.guild_id = guild_id;
+        __this.title_input = {
+            let __ui_7 = Some("タイトル".to_string());
+            let __ui_8 = Some(100);
+            let __ui_9 = true;
+            __XlateTextInput::new(
+                __ui_7, 1i64, None, None, None, __ui_9, None, __ui_8, None, None,
+            )
+        };
+        __this.description_input = {
+            let __ui_10 = Some("説明".to_string());
+            let __ui_11 = 2i64;
+            let __ui_12 = Some(1000);
+            let __ui_13 = true;
+            __XlateTextInput::new(
+                __ui_10, __ui_11, None, None, None, __ui_13, None, __ui_12, None, None,
+            )
+        };
+        __this.when_input = {
+            let __ui_14 = Some("日時".to_string());
+            let __ui_15 = Some(100);
+            let __ui_16 = true;
+            let __ui_17 = Some("例: 10月30日 20:00〜".to_string());
+            __XlateTextInput::new(
+                __ui_14, 1i64, None, __ui_17, None, __ui_16, None, __ui_15, None, None,
+            )
+        };
+        __this.location_input = {
+            let __ui_18 = Some("場所".to_string());
+            let __ui_19 = Some(100);
+            let __ui_20 = false;
+            let __ui_21 = Some("例: ボイスチャンネル「雑談」".to_string());
+            __XlateTextInput::new(
+                __ui_18, 1i64, None, __ui_21, None, __ui_20, None, __ui_19, None, None,
+            )
+        };
+        __this.clone().add_item(__this.title_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.description_input.into_item());
+        __this.clone().add_item(__this.when_input.into_item());
+        __this.clone().add_item(__this.location_input.into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:275:4)
+}
 
-// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:328:0)
+// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:328:0)
 
-// UNIMPLEMENTED: function `_handle_rsvp` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:337:0)
+// UNIMPLEMENTED: function `_handle_rsvp` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:337:0)
 
-// UNIMPLEMENTED: function `handle_rsvp` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:374:0)
+// UNIMPLEMENTED: function `handle_rsvp` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:374:0)
 
-// UNIMPLEMENTED: function `handle_close` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:378:0)
+// UNIMPLEMENTED: function `handle_close` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:378:0)
 
-// UNIMPLEMENTED: function `handle_refresh` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:414:0)
+// UNIMPLEMENTED: function `handle_refresh` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:414:0)
 
 #[derive(Clone)]
 pub struct EventPanelButton {
@@ -2612,10 +3196,12 @@ impl EventPanelButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("パネルを送信".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some(2);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_22 = Some("パネルを送信".to_string());
+            let __ui_23 = 1i64;
+            let __ui_24 = Some(2);
+            __XlateButton::new(
+                __ui_23, __ui_22, false, None, None, None, __ui_24, None, None,
+            )
         };
         __this
     }
@@ -2687,7 +3273,9 @@ impl EventPanelButton {
 
 // UNIMPLEMENTED: class EventSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/events.py:459:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/events.py:488:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> EventSettingsView {
+    EventSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

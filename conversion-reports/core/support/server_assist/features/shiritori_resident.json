@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 27,
- "partial": 2,
+ "total": 480,
+ "full": 448,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:13:0",
@@ -25,22 +25,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
-  },
-  {
    "src": "core/support/server_assist/features/shiritori_resident.py:18:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView"
   },
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:20:0",
@@ -49,52 +37,34 @@
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:37:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/shiritori_resident.py:65:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:48:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize_state` has unannotated parameter(s): raw"
+   "src": "core/support/server_assist/features/shiritori_resident.py:65:46",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/shiritori_resident.py:76:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:86:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_serialize` has unannotated parameter(s): channels"
+   "src": "core/support/server_assist/features/shiritori_resident.py:117:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `check_answer` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:90:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_save_channels` has unannotated parameter(s): channels"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:94:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_word` has unannotated parameter(s): state, word, user_id"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:134:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_count_player` has unannotated parameter(s): state, user_id"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:139:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_message` has unannotated parameter(s): cog, message"
+   "src": "core/support/server_assist/features/shiritori_resident.py:166:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:172:0",
@@ -119,12 +89,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:294:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_view` has unannotated parameter(s): cog"
   }
  ],
  "partial_notes": [
@@ -139,6 +103,66 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:56:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:57:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:62:27",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:72:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:75:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:82:30",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:87:60",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:87:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/shiritori_resident.py:117:60",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

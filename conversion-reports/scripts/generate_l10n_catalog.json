@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 122,
  "full": 97,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
   {
    "src": "scripts/generate_l10n_catalog.py:4:0",
@@ -101,12 +101,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:31:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "scripts/generate_l10n_catalog.py:31:0",

@@ -713,7 +713,106 @@ pub const MIQ_LINE_MAX_IMAGES: i64 = 2;
 
 pub fn __data_MIQ_FORMATS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "random": ("ランダム", DICE), "quote": ("引用 (従来)", "🖼️"), "manga": ("漫画風", "💥"), "music": ("音楽再生風", MUSIC), "line": ("LINE風", "💬"), "news": ("ニュース速報風", "📺"), "xpost": ("X投稿風", "🐦"), "rpg": ("RPG風", GAME), "blueprint": ("設計図風", "📐"), "pixel": ("レトロゲーム風", "👾"), "card": ("トレカ風", "🎴"), "neon": ("ネオン風", "🌃"), "dark": ("ダーク風", "🎬"), "pop": ("ポップ風", "💛"), "pastel": ("パステル風", "🌸"), "ticket": ("チケット風", AGO_TICKET), "note": ("ノート風", "📓"), "pair": ("ペアハート風", "💞"), "versus": ("VS対決風", "⚔️"), "luxury": ("ゴールド縦書き風", "👑"), "tate": ("和風縦書き風", "🎋"), "novel": ("小説風", BOOK), "glass": ("グラスカード風", "💠") }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("random").to_string(),
+                    serde_json::to_value(&(("ランダム", DICE))).unwrap(),
+                ),
+                (
+                    ("quote").to_string(),
+                    serde_json::to_value(&(("引用 (従来)", "🖼️"))).unwrap(),
+                ),
+                (
+                    ("manga").to_string(),
+                    serde_json::to_value(&(("漫画風", "💥"))).unwrap(),
+                ),
+                (
+                    ("music").to_string(),
+                    serde_json::to_value(&(("音楽再生風", MUSIC))).unwrap(),
+                ),
+                (
+                    ("line").to_string(),
+                    serde_json::to_value(&(("LINE風", "💬"))).unwrap(),
+                ),
+                (
+                    ("news").to_string(),
+                    serde_json::to_value(&(("ニュース速報風", "📺"))).unwrap(),
+                ),
+                (
+                    ("xpost").to_string(),
+                    serde_json::to_value(&(("X投稿風", "🐦"))).unwrap(),
+                ),
+                (
+                    ("rpg").to_string(),
+                    serde_json::to_value(&(("RPG風", GAME))).unwrap(),
+                ),
+                (
+                    ("blueprint").to_string(),
+                    serde_json::to_value(&(("設計図風", "📐"))).unwrap(),
+                ),
+                (
+                    ("pixel").to_string(),
+                    serde_json::to_value(&(("レトロゲーム風", "👾"))).unwrap(),
+                ),
+                (
+                    ("card").to_string(),
+                    serde_json::to_value(&(("トレカ風", "🎴"))).unwrap(),
+                ),
+                (
+                    ("neon").to_string(),
+                    serde_json::to_value(&(("ネオン風", "🌃"))).unwrap(),
+                ),
+                (
+                    ("dark").to_string(),
+                    serde_json::to_value(&(("ダーク風", "🎬"))).unwrap(),
+                ),
+                (
+                    ("pop").to_string(),
+                    serde_json::to_value(&(("ポップ風", "💛"))).unwrap(),
+                ),
+                (
+                    ("pastel").to_string(),
+                    serde_json::to_value(&(("パステル風", "🌸"))).unwrap(),
+                ),
+                (
+                    ("ticket").to_string(),
+                    serde_json::to_value(&(("チケット風", AGO_TICKET))).unwrap(),
+                ),
+                (
+                    ("note").to_string(),
+                    serde_json::to_value(&(("ノート風", "📓"))).unwrap(),
+                ),
+                (
+                    ("pair").to_string(),
+                    serde_json::to_value(&(("ペアハート風", "💞"))).unwrap(),
+                ),
+                (
+                    ("versus").to_string(),
+                    serde_json::to_value(&(("VS対決風", "⚔️"))).unwrap(),
+                ),
+                (
+                    ("luxury").to_string(),
+                    serde_json::to_value(&(("ゴールド縦書き風", "👑"))).unwrap(),
+                ),
+                (
+                    ("tate").to_string(),
+                    serde_json::to_value(&(("和風縦書き風", "🎋"))).unwrap(),
+                ),
+                (
+                    ("novel").to_string(),
+                    serde_json::to_value(&(("小説風", BOOK))).unwrap(),
+                ),
+                (
+                    ("glass").to_string(),
+                    serde_json::to_value(&(("グラスカード風", "💠"))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub const MIQ_RANDOM_POOL: (
@@ -764,17 +863,25 @@ pub fn _miq_repo_root() -> PathBuf {
     _shared_repo_root()
 }
 
+pub fn __data__MIQ_ASSET_FONTS() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| _MIQ_REPO_ROOT.join("assets").join("fonts"))
+}
+
 pub fn _miq_af(name: String) -> String {
-    format!("{}", __truediv((_MIQ_ASSET_FONTS as f64), (name as f64)))
+    __data__MIQ_ASSET_FONTS()
+        .join(&name)
+        .to_string_lossy()
+        .into_owned()
 }
 
 pub fn __data__MIQ_REPO_FONT() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        format!(
-            "{}",
-            __truediv((_MIQ_REPO_ROOT as f64), ("font.ttf" as f64))
-        )
+        _MIQ_REPO_ROOT
+            .join("font.ttf")
+            .to_string_lossy()
+            .into_owned()
     })
 }
 
@@ -916,12 +1023,16 @@ pub fn _font_covers_japanese(path: String) -> bool {
 
 pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:186:4)
-    if !(_MIQ_ASSET_FONTS.is_dir()) {
+    if !(__data__MIQ_ASSET_FONTS().is_dir()) {
         return vec![];
     }
     let mut discovered: Vec<(String, String, String)> = vec![];
     for entry in {
-        let mut __v = _MIQ_ASSET_FONTS.iterdir().clone();
+        let mut __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS())
+            .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+            .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+            .collect::<Vec<std::path::PathBuf>>()
+            .clone();
         let __kf = |p| p.name.lower();
         __v.sort_by(|__a, __b| {
             __kf(__a)
@@ -933,10 +1044,18 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         }
         __v
     } {
-        if !(entry.is_file()) || !(".ttf", ".otf", ".ttc").contains(&entry.suffix.lower()) {
+        if !(entry.is_file())
+            || !(".ttf", ".otf", ".ttc").contains(
+                &entry
+                    .extension()
+                    .map(|__s| format!(".{}", __s.to_string_lossy()))
+                    .unwrap_or_default()
+                    .to_lowercase(),
+            )
+        {
             continue;
         }
-        let mut path = format!("{}", entry);
+        let mut path = entry.to_string_lossy().into_owned();
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:195:8)
         if !(_font_covers_japanese(path)) {
             continue;
@@ -945,7 +1064,14 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
             let __v = ({
                 let __chars = "_";
                 __XlatePattern::new(&"[^a-z0-9]+")
-                    .sub(&"_", &entry.stem.lower())
+                    .sub(
+                        &"_",
+                        &entry
+                            .file_stem()
+                            .map(|__s| __s.to_string_lossy().into_owned())
+                            .unwrap_or_default()
+                            .to_lowercase(),
+                    )
                     .trim_matches(|__c: char| __chars.contains(__c))
                     .to_string()
             })
@@ -956,7 +1082,14 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
                 "asset"
             }
         };
-        discovered.push((key, entry.stem, path));
+        discovered.push((
+            key,
+            entry
+                .file_stem()
+                .map(|__s| __s.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+            path,
+        ));
     }
     discovered
 }
@@ -1119,9 +1252,12 @@ pub fn _miq_emoji_font_path() -> Option<String> {
     }
     *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = "";
     let mut root = _MIQ_REPO_ROOT;
-    for cand in _MIQ_EMOJI_PATHS.into_iter() {
-        let mut p = if !(cand.startswith("/")) {
-            format!("{}", __truediv((root as f64), (cand as f64)))
+    for cand in {
+        let __t = (_MIQ_EMOJI_PATHS);
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        let mut p = if !(cand.starts_with(&"/")) {
+            root.join(cand).to_string_lossy().into_owned()
         } else {
             cand
         };
@@ -1139,7 +1275,70 @@ pub fn _miq_emoji_font_path() -> Option<String> {
     })
 }
 
-// UNIMPLEMENTED: return type of `_miq_font_cmap` cannot be determined uniquely from its return statements (core/general/miq/miq.py:316:0)
+pub fn _miq_font_cmap(path: String) -> Option<Value> {
+    if _MIQ_FONT_CMAP_CACHE.get(&path).is_some() {
+        return Some(
+            (_MIQ_FONT_CMAP_CACHE)
+                .get(path.as_str())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", path.as_str())))
+                .clone(),
+        );
+    }
+    let mut cmap = ();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<Option<Value>> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:321:8)
+                cmap = TTFont(path).getBestCmap();
+                None
+            }));
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                logger.debug("MIQ: フォントの cmap 取得に失敗しました");
+                                cmap = ();
+                                None
+                            },
+                        ));
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return __v;
+        }
+    }
+    _MIQ_FONT_CMAP_CACHE[path] = serde_json::to_value(&(cmap)).unwrap();
+    Some(cmap)
+}
 
 pub fn _miq_font_has_char(path: String, ch: String) -> bool {
     let mut cmap = _miq_font_cmap(path);
@@ -1159,8 +1358,8 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
         while i < n {
             let mut o = __xlate_ord(&__xlate_str_index(&text, i as i64));
             if (65039, 65038).contains(&o) || {
-                let __cmp_12 = o;
-                (127995 <= __cmp_12) && (__cmp_12 <= 127999)
+                let __cmp_16 = o;
+                (127995 <= __cmp_16) && (__cmp_16 <= 127999)
             } {
                 unit.push_str(&__xlate_str_index(&text, i as i64));
                 i += 1;
@@ -1193,8 +1392,8 @@ pub fn _miq_unit_bases(unit: String) -> String {
         .filter(|ch| {
             !(65039, 65038, 8205, 8419).contains(&__xlate_ord(&ch))
                 && !({
-                    let __cmp_13 = __xlate_ord(&ch);
-                    (127995 <= __cmp_13) && (__cmp_13 <= 127999)
+                    let __cmp_17 = __xlate_ord(&ch);
+                    (127995 <= __cmp_17) && (__cmp_17 <= 127999)
                 })
         })
         .map(|ch| ch)
@@ -1216,16 +1415,80 @@ pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
     _miq_font_has_char(emoji_path, __xlate_str_index(&bases, 0 as i64))
 }
 
-// UNIMPLEMENTED: return type of `_miq_fallback_fonts` cannot be determined uniquely from its return statements (core/general/miq/miq.py:387:0)
+pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<String> {
+    let mut chain = vec![];
+    // UNIMPLEMENTED: annotated assignment `seen` has an unsupported type annotation (core/general/miq/miq.py:390:4)
+    // UNIMPLEMENTED: function `_add` has unannotated parameter(s): path (core/general/miq/miq.py:392:4)
+    _add(primary_path);
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_19: Option<Vec<String>> = None;
+        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_18 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                for (_k, _l, path) in _miq_available_fonts() {
+                    _add(path);
+                }
+                None
+            }));
+        match __try_res_18 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_19 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<String>> {
+                                logger.debug("MIQ: フォールバックフォントの収集に失敗しました");
+                                None
+                            },
+                        ));
+                        match __h_res_21 {
+                            Ok(__hr) => {
+                                __try_ret_19 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_20 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_20 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_20 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_20 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_19 {
+            return __v;
+        }
+    }
+    _add(__data__MIQ_REPO_FONT());
+    for cand in {
+        let __t = (_MIQ_SYMBOL_PATHS);
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        _add(cand);
+    }
+    chain
+}
 
 // UNIMPLEMENTED: function `_miq_unit_font` has unannotated parameter(s): chain (core/general/miq/miq.py:419:0)
 
 pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_15: Option<f64> = None;
-        let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_23: Option<f64> = None;
+        let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<f64> {
                 // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:433:8)
                 let mut font = ImageFont.truetype(emoji_path, _MIQ_EMOJI_SIZE);
@@ -1239,10 +1502,10 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                 None
             },
         ));
-        match __try_res_14 {
+        match __try_res_22 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_15 = __r;
+                    __try_ret_23 = __r;
                 } else {
                 }
             }
@@ -1250,33 +1513,33 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
                                 logger.debug("MIQ: 絵文字幅の計測に失敗しました");
                                 return Some((size as f64));
                                 None
                             },
                         ));
-                        match __h_res_17 {
+                        match __h_res_25 {
                             Ok(__hr) => {
-                                __try_ret_15 = __hr;
+                                __try_ret_23 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_16 = Some(__hp);
+                                __try_pend_24 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_16 = Some(__payload);
+                        __try_pend_24 = Some(__payload);
                     }
                 } else {
-                    __try_pend_16 = Some(__payload);
+                    __try_pend_24 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_16 {
+        if let Some(__p) = __try_pend_24 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_15 {
+        if let Some(__v) = __try_ret_23 {
             return __v;
         }
     }
@@ -1305,7 +1568,7 @@ pub fn _miq_display_text(text: Option<String>) -> String {
     if !((text).is_some()) {
         return "".to_string();
     }
-    let mut out: Vec<String> = Vec::new();
+    let mut out = vec![];
     for ch in text.into_iter() {
         let mut o = __xlate_ord(&ch);
         if o < 32 || o == 127 {
@@ -1333,17 +1596,17 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
     });
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_19: Option<String> = None;
-        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_18 =
+        let mut __try_ret_27: Option<String> = None;
+        let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_26 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 text = discord.utils.remove_markdown(text);
                 None
             }));
-        match __try_res_18 {
+        match __try_res_26 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_19 = __r;
+                    __try_ret_27 = __r;
                 } else {
                 }
             }
@@ -1351,32 +1614,32 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
                                 logger.debug("MIQ: マークダウン除去に失敗しました");
                                 None
                             },
                         ));
-                        match __h_res_21 {
+                        match __h_res_29 {
                             Ok(__hr) => {
-                                __try_ret_19 = __hr;
+                                __try_ret_27 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_20 = Some(__hp);
+                                __try_pend_28 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_20 = Some(__payload);
+                        __try_pend_28 = Some(__payload);
                     }
                 } else {
-                    __try_pend_20 = Some(__payload);
+                    __try_pend_28 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_20 {
+        if let Some(__p) = __try_pend_28 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_19 {
+        if let Some(__v) = __try_ret_27 {
             return __v;
         }
     }
@@ -1493,11 +1756,52 @@ pub fn __data__MIQ_STRAY_FILE() -> &'static PathBuf {
 
 pub fn __data_MIQ_DEFAULT_PREFS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "grayscale": true, "color_text": false, "flip": false, "bold": false, "full": false, "gif": false, "font": (), "theme": "bw", "format": "random", "refuse": false }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("grayscale").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("color_text").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("flip").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("bold").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("full").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (("gif").to_string(), serde_json::to_value(&(false)).unwrap()),
+                (("font").to_string(), serde_json::to_value(&(())).unwrap()),
+                (
+                    ("theme").to_string(),
+                    serde_json::to_value(&("bw")).unwrap(),
+                ),
+                (
+                    ("format").to_string(),
+                    serde_json::to_value(&("random")).unwrap(),
+                ),
+                (
+                    ("refuse").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
-pub fn __global__MIQ_DATA() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__MIQ_DATA() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1567,7 +1871,7 @@ impl MiqMixin {
                 .into_iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    if now - v < 60.0 {
+                    if now - v < 60 {
                         Some((k, v))
                     } else {
                         None
@@ -1597,7 +1901,6 @@ pub fn main() {
         let (mut MIQ_W, mut MIQ_H) = (1200, 630);
         let (mut MIQ_NEW_W, mut MIQ_NEW_H) = (1200, 675);
         let mut _MIQ_REPO_ROOT = _miq_repo_root();
-        let mut _MIQ_ASSET_FONTS = _MIQ_REPO_ROOT.join("assets").join("fonts");
         let mut _MIQ_FONT_DEFS = (
             (
                 "mplus",

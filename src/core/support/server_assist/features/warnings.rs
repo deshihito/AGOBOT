@@ -2,6 +2,36 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1985,11 +2015,15 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/warnings.py:11:0)
 
+pub use crate::core::support::server_assist::as_int;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::register_persistent_views;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, register_persistent_views, update_settings (core/support/server_assist/features/warnings.py:13:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/warnings.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/warnings.py:15:0)
 
@@ -2014,8 +2048,8 @@ pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -2038,7 +2072,12 @@ pub fn _store() -> KVStore {
     __global__entries().lock().unwrap().clone().unwrap()
 }
 
-// UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/warnings.py:54:0)
+pub async fn _cache_data() -> Value {
+    if __global__cache().lock().unwrap().clone().is_none() {
+        *__global__cache().lock().unwrap() = Some(dict((_store().load_all()).await));
+    }
+    __global__cache().lock().unwrap().clone().unwrap()
+}
 
 pub fn _cache_key(guild_id: i64, user_id: i64) -> String {
     format!("{}:{}", guild_id, user_id)
@@ -2057,13 +2096,155 @@ pub const ESCALATION_PRESETS: ((&str, i64), (&str, i64), (&str, i64), (&str, i64
     ("kick", 0),
 );
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/warnings.py:75:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut threshold = as_int(__get(&raw, "escalation_threshold"));
+    let mut timeout_minutes = as_int(__get(&raw, "escalation_timeout_minutes"));
+    let mut action = __get(&raw, "escalation_action");
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("panel_channel_id").to_string(),
+                serde_json::to_value(&(as_int(__get(&raw, "panel_channel_id")))).unwrap(),
+            ),
+            (
+                ("log_channel_id").to_string(),
+                serde_json::to_value(&(as_int(__get(&raw, "log_channel_id")))).unwrap(),
+            ),
+            (
+                ("mod_role_id").to_string(),
+                serde_json::to_value(&(as_int(__get(&raw, "mod_role_id")))).unwrap(),
+            ),
+            (
+                ("escalation_enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "escalation_enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("escalation_threshold").to_string(),
+                serde_json::to_value(
+                    &(if ESCALATION_THRESHOLDS.contains(&threshold) {
+                        threshold
+                    } else {
+                        3
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("escalation_action").to_string(),
+                serde_json::to_value(
+                    &(if ESCALATION_ACTIONS.contains(&action) {
+                        action
+                    } else {
+                        "timeout"
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("escalation_timeout_minutes").to_string(),
+                serde_json::to_value(
+                    &(if timeout_minutes.is_some() && {
+                        let __cmp_0 = timeout_minutes;
+                        (1 <= __cmp_0) && (__cmp_0 <= 40320)
+                    } {
+                        timeout_minutes
+                    } else {
+                        60
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `escalation_action_for` has unannotated parameter(s): current (core/support/server_assist/features/warnings.py:94:0)
+pub fn escalation_action_for(total: i64, current: &Value) -> Option<String> {
+    if !(__truthy(&__get(&current, "escalation_enabled"))) {
+        return None;
+    }
+    let mut threshold = ({
+        let __v = (__get(&current, "escalation_threshold")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            3
+        }
+    } as i64);
+    if total <= 0 || __pymod(total, threshold) != 0 {
+        return None;
+    }
+    Some(format!("{}", {
+        let __v = (__get(&current, "escalation_action")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            "timeout"
+        }
+    }))
+}
 
-// UNIMPLEMENTED: function `escalation_label` has unannotated parameter(s): current (core/support/server_assist/features/warnings.py:104:0)
+pub fn escalation_label(current: &Value) -> String {
+    if __get(&current, "escalation_action").as_str() == Some("kick") {
+        return "キック".to_string();
+    }
+    let mut minutes = ({
+        let __v = (__get(&current, "escalation_timeout_minutes")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            60
+        }
+    } as i64);
+    format!("タイムアウト{}分", minutes)
+}
 
-// UNIMPLEMENTED: function `apply_escalation` has unannotated parameter(s): guild, current (core/support/server_assist/features/warnings.py:111:0)
+pub async fn apply_escalation(
+    guild: &Value,
+    user_id: i64,
+    total: i64,
+    current: &Value,
+) -> Option<String> {
+    let mut action = escalation_action_for(total, current);
+    if action.is_none() || guild.is_none() {
+        return None;
+    }
+    // UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): get_or_fetch_member (core/support/server_assist/features/warnings.py:118:4)
+    let mut member = (get_or_fetch_member(guild, user_id)).await;
+    if member.is_none() {
+        return None;
+    }
+    let mut me = guild
+        .get("me")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut permissions = {
+        let _ = &me;
+        ()
+    };
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/warnings.py:124:4)
+    Some(escalation_label(current))
+}
 
 // UNIMPLEMENTED: function `can_warn` has unannotated parameter(s): interaction (core/support/server_assist/features/warnings.py:143:0)
 
@@ -2113,15 +2294,310 @@ pub fn build_log_embed(
     embed
 }
 
-// UNIMPLEMENTED: function `_record` has unannotated parameter(s): warning (core/support/server_assist/features/warnings.py:182:0)
+pub async fn _record(guild_id: i64, user_id: i64, warning: &Value) -> (Value, i64) {
+    let mut key = _cache_key(guild_id, user_id);
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/warnings.py:184:4)
+}
 
-// UNIMPLEMENTED: class WarningMemberSelect: inheritance from discord.ui.UserSelect is not supported in v1 (core/support/server_assist/features/warnings.py:200:0)
+#[derive(Clone)]
+pub struct WarningMemberSelect {
+    pub __base: __XlateSelect,
+    pub cog: Value,
+}
+impl WarningMemberSelect {
+    pub fn new(cog: Value) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+        };
+        __this.cog = cog;
+        __this.__base = {
+            let __ui_1 = Some("警告するメンバーを選ぶ".to_string());
+            let __ui_2 = 1;
+            let __ui_3 = 1;
+            let __ui_4 = Some("assist:warn:member".to_string());
+            let __ui_5 = Some(0);
+            __XlateSelect::new(
+                5i64,
+                __ui_4,
+                __ui_1,
+                __ui_2,
+                __ui_3,
+                false,
+                false,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                __ui_5,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/warnings.py:211:4)
+}
 
-// UNIMPLEMENTED: class WarningPanelView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/warnings.py:224:0)
+#[derive(Clone)]
+pub struct WarningPanelView {
+    pub __base: __XlateView,
+    pub cog: Value,
+}
+impl WarningPanelView {
+    pub fn new(cog: Value) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+        };
+        __this.cog = cog;
+        __this.__base = {
+            let __ui_6 = None;
+            __XlateView::new(__ui_6)
+        };
+        __this
+            .clone()
+            .add_item(WarningMemberSelect::new(&cog).into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+}
 
-// UNIMPLEMENTED: function `register_views` has unannotated parameter(s): cog (core/support/server_assist/features/warnings.py:231:0)
+pub fn register_views(cog: &Value) {
+    register_persistent_views(
+        cog,
+        "警告パネルの永続ビューを登録できませんでした".to_string(),
+        vec![serde_json::to_value(&(WarningPanelView)).unwrap()],
+    );
+}
 
-// UNIMPLEMENTED: class WarningReasonModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/warnings.py:235:0)
+#[derive(Clone)]
+pub struct WarningReasonModal {
+    pub __base: __XlateModal,
+    pub cog: Value,
+    pub guild_id: Option<i64>,
+    pub user_id: i64,
+    pub user_name: String,
+    pub reason_input: __XlateTextInput,
+}
+impl WarningReasonModal {
+    pub fn new(cog: Value, guild_id: Option<i64>, user_id: i64, user_name: String) -> Self {
+        let __base: __XlateModal = {
+            let __ui_7 = Some("警告".to_string());
+            __XlateModal::new(__ui_7, None, None)
+        };
+        let mut __this = Self {
+            __base,
+            cog: serde_json::Value::Null,
+            guild_id: None,
+            user_id: 0i64,
+            user_name: String::new(),
+            reason_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        };
+        __this.__base = {
+            let __ui_8 = Some("警告".to_string());
+            __XlateModal::new(__ui_8, None, None)
+        };
+        __this.cog = cog;
+        __this.guild_id = guild_id;
+        __this.user_id = user_id;
+        __this.user_name = user_name;
+        __this.reason_input = {
+            let __ui_9 = Some("理由".to_string());
+            let __ui_10 = 2i64;
+            let __ui_11 = Some(500);
+            let __ui_12 = true;
+            __XlateTextInput::new(
+                __ui_9, __ui_10, None, None, None, __ui_12, None, __ui_11, None, None,
+            )
+        };
+        __this.clone().add_item(__this.reason_input.into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/warnings.py:250:4)
+}
 
 // UNIMPLEMENTED: class WarningRoleSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/warnings.py:317:0)
 
@@ -2135,10 +2611,12 @@ impl WarningPanelButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("パネルを送信".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some(3);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_13 = Some("パネルを送信".to_string());
+            let __ui_14 = 1i64;
+            let __ui_15 = Some(3);
+            __XlateButton::new(
+                __ui_14, __ui_13, false, None, None, None, __ui_15, None, None,
+            )
         };
         __this
     }
@@ -2218,10 +2696,12 @@ impl WarningEscalationThresholdButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_3 = Some("エスカレーション閾値".to_string());
-            let __ui_4 = 2i64;
-            let __ui_5 = Some(3);
-            __XlateButton::new(__ui_4, __ui_3, false, None, None, None, __ui_5, None, None)
+            let __ui_16 = Some("エスカレーション閾値".to_string());
+            let __ui_17 = 2i64;
+            let __ui_18 = Some(3);
+            __XlateButton::new(
+                __ui_17, __ui_16, false, None, None, None, __ui_18, None, None,
+            )
         };
         __this
     }
@@ -2301,10 +2781,12 @@ impl WarningEscalationActionButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_6 = Some("エスカレーション処罰".to_string());
-            let __ui_7 = 2i64;
-            let __ui_8 = Some(3);
-            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, __ui_8, None, None)
+            let __ui_19 = Some("エスカレーション処罰".to_string());
+            let __ui_20 = 2i64;
+            let __ui_21 = Some(3);
+            __XlateButton::new(
+                __ui_20, __ui_19, false, None, None, None, __ui_21, None, None,
+            )
         };
         __this
     }
@@ -2376,7 +2858,9 @@ impl WarningEscalationActionButton {
 
 // UNIMPLEMENTED: class WarningSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/warnings.py:413:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/warnings.py:450:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> WarningSettingsView {
+    WarningSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

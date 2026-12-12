@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -195,7 +197,10 @@ pub fn exp_for_next(level: i64, base: i64, ratio: f64) -> i64 {
     if level < 1 {
         level = 1;
     }
-    std::cmp::max(1, (base as f64) * __pypow_f64(ratio, (level - 1 as f64)))
+    std::cmp::max(
+        1,
+        __xlate_round_f64((base as f64) * __pypow_f64(ratio, (level - 1 as f64)), None) as i64,
+    )
 }
 
 pub fn level_from_exp(total_exp: i64, base: i64, ratio: f64) -> (i64, i64, i64) {
@@ -247,8 +252,8 @@ pub fn __data__EXP_STRAY_FILE() -> &'static PathBuf {
     })
 }
 
-pub fn __global__EXP_DATA() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__EXP_DATA() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 

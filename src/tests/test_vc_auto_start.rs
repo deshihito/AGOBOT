@@ -731,6 +731,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1988,11 +2047,11 @@ pub struct FakeKV {
 impl FakeKV {
     pub fn new() -> Self {
         Self {
-            data: serde_json::json!({}),
+            data: serde_json::Value::Object(vec![].into_iter().collect()),
         }
     }
     pub fn load_local(&self) -> Value {
-        serde_json::json!({})
+        serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub async fn load_all(&self) -> Value {
         self.data
@@ -2173,10 +2232,40 @@ impl PlanTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `base` cannot be determined uniquely from its return statements (tests/test_vc_auto_start.py:79:4)
+    pub fn base(&mut self, overrides: HashMap<String, Value>) -> Value {
+        let mut settings = serde_json::Value::Object(
+            vec![
+                (("tts").to_string(), serde_json::to_value(&(false)).unwrap()),
+                (
+                    ("transcribe").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("music_panel").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("global").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("global_room").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("global_password").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        settings.update(overrides);
+        settings
+    }
     pub fn test_all_off_plans_nothing(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::json!({})),
+            self.base(serde_json::Value::Object(vec![].into_iter().collect())),
             std::collections::HashSet::from(["music".to_string()]),
         );
         todo!(
@@ -2209,7 +2298,7 @@ impl PlanTest {
     }
     pub fn test_global_without_room_is_reported_not_started(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::json!({})),
+            self.base(serde_json::Value::Object(vec![].into_iter().collect())),
             std::collections::HashSet::from(["music".to_string()]),
         );
         todo!(
@@ -2233,8 +2322,24 @@ impl PlanTest {
     }
 }
 
-// UNIMPLEMENTED: class FakeMember: field `voice` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:111:0)
+#[derive(Debug)]
+pub struct FakeMember {
+    pub id: i64,
+    pub bot: bool,
+    pub voice: (),
+}
+impl FakeMember {
+    pub fn new(user_id: i64, bot: bool) -> Self {
+        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (tests/test_vc_auto_start.py:115:8)
+        Self {
+            id: user_id,
+            bot,
+            voice: (),
+        }
+    }
+}
 
+#[derive(Debug)]
 pub struct FakeVoiceChannel {
     pub id: i64,
     pub guild: Option<Value>,
@@ -2292,6 +2397,7 @@ impl FakeTextChannel {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeGuild {
     pub id: i64,
     pub voice_client: Option<Value>,
@@ -2308,8 +2414,8 @@ impl FakeGuild {
         };
         __this.id = guild_id;
         __this.voice_client = None;
-        __this.vc_channel = FakeVoiceChannel::new(serde_json::json!(__this), 900);
-        __this.text_channel = FakeTextChannel::new(serde_json::json!(__this), 500);
+        __this.vc_channel = FakeVoiceChannel::new(serde_json::to_value(&(__this)).unwrap(), 900);
+        __this.text_channel = FakeTextChannel::new(serde_json::to_value(&(__this)).unwrap(), 500);
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
@@ -2335,10 +2441,10 @@ impl FakeSession {
             channel_id: None,
         };
         __this.guild = Some(guild);
-        __this.guild_id = Some(serde_json::json!(guild.id));
+        __this.guild_id = Some(serde_json::to_value(&(guild.id)).unwrap());
         __this.feature = feature;
-        __this.shared_leases = serde_json::json!({});
-        __this.channel_id = Some(serde_json::json!(guild.vc_channel.id));
+        __this.shared_leases = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.channel_id = Some(serde_json::to_value(&(guild.vc_channel.id)).unwrap());
         __this
     }
 }
@@ -2352,7 +2458,7 @@ pub struct FakeTTSCog {
 impl FakeTTSCog {
     pub fn new(fail: bool) -> Self {
         Self {
-            read_channels: serde_json::json!({}),
+            read_channels: serde_json::Value::Object(vec![].into_iter().collect()),
             calls: 0,
             fail,
         }
@@ -2368,7 +2474,7 @@ pub struct FakeTranscriptionCog {
 impl FakeTranscriptionCog {
     pub fn new() -> Self {
         Self {
-            sessions: serde_json::json!({}),
+            sessions: serde_json::Value::Object(vec![].into_iter().collect()),
             calls: 0,
         }
     }
@@ -2383,7 +2489,7 @@ pub struct FakeMusicCog {
 impl FakeMusicCog {
     pub fn new() -> Self {
         Self {
-            state: serde_json::json!({}),
+            state: serde_json::Value::Object(vec![].into_iter().collect()),
             calls: 0,
         }
     }
@@ -2693,18 +2799,42 @@ impl RunnerTest {
     }
     pub async fn asyncSetUp(&mut self) {
         auto_start._SELF_STARTED.clear();
-        self.store = Some(serde_json::json!(make_store()));
+        self.store = Some(serde_json::to_value(&(make_store())).unwrap());
         crate::core::support::guild_settings::set_store(self.store);
         self.guild = FakeGuild::new(42);
-        self.session = FakeSession::new(serde_json::json!(self.guild), "music".to_string());
-        self.manager = FakeManager::new(serde_json::json!(self.session));
+        self.session = FakeSession::new(
+            serde_json::to_value(&(self.guild)).unwrap(),
+            "music".to_string(),
+        );
+        self.manager = FakeManager::new(serde_json::to_value(&(self.session)).unwrap());
         self.tts = FakeTTSCog::new(false);
         self.transcribe = FakeTranscriptionCog::new();
         self.music = FakeMusicCog::new();
-        self.global_cog = FakeGlobalCog::new(serde_json::json!(self.manager));
+        self.global_cog = FakeGlobalCog::new(serde_json::to_value(&(self.manager)).unwrap());
         self.bot = FakeBot::new(
-            serde_json::json!({ "TTSCog": self.tts, "TranscriptionCog": self.transcribe, "VoiceCog": self.music, "GlobalVCCog": self.global_cog }),
-            serde_json::json!(self.manager),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("TTSCog").to_string(),
+                        serde_json::to_value(&(self.tts)).unwrap(),
+                    ),
+                    (
+                        ("TranscriptionCog").to_string(),
+                        serde_json::to_value(&(self.transcribe)).unwrap(),
+                    ),
+                    (
+                        ("VoiceCog").to_string(),
+                        serde_json::to_value(&(self.music)).unwrap(),
+                    ),
+                    (
+                        ("GlobalVCCog").to_string(),
+                        serde_json::to_value(&(self.global_cog)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::to_value(&(self.manager)).unwrap(),
         );
         self.user = FakeMember::new(7, false);
     }
@@ -2728,18 +2858,16 @@ impl RunnerTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.guild
-                    .text_channel
-                    .sent
+                (self.guild.text_channel.sent)
                     .iter()
                     .map(|__pyv_3| {
                         __XlatePyVal::Dict(
-                            __pyv_3
+                            (__pyv_3)
                                 .iter()
                                 .map(|(__pyk_4, __pyv_5)| {
                                     (
-                                        __XlatePyVal::Str(__pyk_4.to_string()),
-                                        __xlate_py_from_json(__pyv_5),
+                                        __XlatePyVal::Str((__pyk_4).to_string()),
+                                        __xlate_py_from_json((__pyv_5)),
                                     )
                                 })
                                 .collect(),
@@ -2771,14 +2899,17 @@ impl RunnerTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("自動開始: 読み上げ、文字起こし").to_string()),
+            __XlatePyVal::Str((self.guild.text_channel.text()).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.guild
-                    .text_channel
-                    .plain_contents
+                (self.guild.text_channel.plain_contents)
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json(__pyv_7))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2801,8 +2932,18 @@ impl RunnerTest {
             None,
         );
         let mut text = self.guild.text_channel.text();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("文字起こし").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("読み上げ（tts boom）").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_already_active_feature_not_restarted(&mut self) {
         self.session.feature = "tts";
@@ -2858,41 +2999,49 @@ impl RunnerTest {
         );
     }
     pub async fn test_global_without_room_reports_reason(&mut self) {
-        (self.enable(serde_json::json!({}))).await;
+        (self.enable(serde_json::Value::Object(vec![].into_iter().collect()))).await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.global_cog
-                    .calls
+                (self.global_cog.calls)
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json(__pyv_9))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("グローバルVC（ルーム名が未設定）").to_string()),
+            __XlatePyVal::Str((self.guild.text_channel.text()).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_global_with_room_starts(&mut self) {
         (self.enable(HashMap::from([("global_room".to_string(), "room1")]))).await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.global_cog
-                    .calls
+                (self.global_cog.calls)
                     .iter()
-                    .map(|__pyv_11| __xlate_py_from_json(__pyv_11))
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str("join".to_string()),
-                __XlatePyVal::Str("room1".to_string()),
+                __XlatePyVal::Str(("join").to_string()),
+                __XlatePyVal::Str(("room1").to_string()),
             ])]),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("グローバルVC").to_string()),
+            __XlatePyVal::Str((self.guild.text_channel.text()).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_music_panel_self_started_is_not_duplicated(&mut self) {
         crate::core::vc::auto_start::note_self_started(42, "music_panel".to_string());
@@ -2988,18 +3137,24 @@ impl AcquireHookTest {
         let mut human = FakeMember::new(7, false);
         human.voice = __XlateNamespace::new(vec![(
             "channel".to_string(),
-            serde_json::json!(guild.vc_channel),
+            serde_json::to_value(&(guild.vc_channel)).unwrap(),
         )]);
         let mut vc = __XlateNamespace::new(vec![
-            ("channel".to_string(), serde_json::json!(guild.vc_channel)),
-            ("guild".to_string(), serde_json::json!(guild)),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(guild.vc_channel)).unwrap(),
+            ),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
         ]);
         fn is_connected() -> bool {
             true
         }
-        vc.set_attr("is_connected", serde_json::json!(is_connected));
+        vc.set_attr(
+            "is_connected",
+            serde_json::to_value(&(is_connected)).unwrap(),
+        );
         async fn connect(kwargs: HashMap<String, Value>) -> __XlateNamespace {
-            guild.voice_client = Some(serde_json::json!(vc));
+            guild.voice_client = Some(serde_json::to_value(&(vc)).unwrap());
             vc
         }
         guild.vc_channel.connect = connect;

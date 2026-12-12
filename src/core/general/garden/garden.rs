@@ -13,6 +13,33 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -115,6 +142,120 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
@@ -908,11 +1049,6 @@ pub const WATER_FORM_POINTS: f64 = 2.0;
 
 pub const FORM_PASSIVE_PER_DAY: f64 = 1.0;
 
-pub fn __data_SPECIES() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ "grass": serde_json::json!({ "name": "草", "mature_seconds": 12 * 3600 }), "tree": serde_json::json!({ "name": "木", "mature_seconds": 4 * 24 * 3600, "fruit_cycle_seconds": 24 * 3600 }), "bonsai": serde_json::json!({ "name": "盆栽", "mature_seconds": 7 * 24 * 3600 }) }))
-}
-
 pub const STAGE_SEED: &str = "seed";
 
 pub const STAGE_SPROUT: &str = "sprout";
@@ -923,7 +1059,30 @@ pub const STAGE_MATURE: &str = "mature";
 
 pub fn __data__STAGE_LABELS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ STAGE_SEED: "種", STAGE_SPROUT: "芽", STAGE_GROWING: "成長中", STAGE_MATURE: "成熟" }))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (STAGE_SEED).to_string(),
+                    serde_json::to_value(&("種")).unwrap(),
+                ),
+                (
+                    (STAGE_SPROUT).to_string(),
+                    serde_json::to_value(&("芽")).unwrap(),
+                ),
+                (
+                    (STAGE_GROWING).to_string(),
+                    serde_json::to_value(&("成長中")).unwrap(),
+                ),
+                (
+                    (STAGE_MATURE).to_string(),
+                    serde_json::to_value(&("成熟")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub fn __data_BONSAI_TRAITS() -> &'static Vec<String> {
@@ -956,27 +1115,310 @@ pub const _RECORD_KEYS: (&str, &str, &str, &str, &str) = (
     "planted",
 );
 
-// UNIMPLEMENTED: function new_plant: return type annotation has no Rust equivalent in v1 (core/general/garden/garden.py:121:0)
+pub fn new_plant(species_id: String, now: i64, rng: Option<__XlateRandom>) -> Value {
+    if !SPECIES.get(&species_id).is_some() {
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("unknown species: {}", species_id)),
+        );
+    }
+    rng = {
+        let __v = (rng).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __XlateRandom::new_unseeded()
+        }
+    };
+    serde_json::Value::Object(
+        vec![
+            (
+                ("species").to_string(),
+                serde_json::to_value(&(species_id)).unwrap(),
+            ),
+            (
+                ("planted_at").to_string(),
+                serde_json::to_value(&(now as i64)).unwrap(),
+            ),
+            (
+                ("growth").to_string(),
+                serde_json::to_value(&(0.0)).unwrap(),
+            ),
+            (
+                ("updated_at").to_string(),
+                serde_json::to_value(&(now as i64)).unwrap(),
+            ),
+            (
+                ("last_watered_at").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("matured_at").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("fruit_ready_at").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("trait").to_string(),
+                serde_json::to_value(
+                    &(if species_id.as_str() == "bonsai" {
+                        rng.choice(__data_BONSAI_TRAITS())
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (("form").to_string(), serde_json::to_value(&(0.0)).unwrap()),
+            (
+                ("last_prune_at").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `mature_seconds` has unannotated parameter(s): plant (core/general/garden/garden.py:140:0)
+pub fn mature_seconds(plant: &Value) -> f64 {
+    (((SPECIES)
+        .get(
+            ((plant)
+                .get("species")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+                .clone())
+            .as_str()
+            .unwrap_or(""),
+        )
+        .unwrap_or_else(|| {
+            __xlate_raise(
+                "KeyError",
+                format!(
+                    "'{}'",
+                    (plant)
+                        .get("species")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+                        .clone()
+                ),
+            )
+        })
+        .clone())
+    .get("mature_seconds")
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mature_seconds")))
+    .clone() as f64)
+}
 
-// UNIMPLEMENTED: function `effective_growth` has unannotated parameter(s): plant (core/general/garden/garden.py:144:0)
+pub fn effective_growth(plant: &Value, now: i64) -> f64 {
+    let mut elapsed = std::cmp::max(
+        0,
+        (now as i64)
+            - ((plant)
+                .get("updated_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+                .clone() as i64),
+    );
+    ((plant)
+        .get("growth")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+        .clone() as f64)
+        + (elapsed as f64)
+}
 
-// UNIMPLEMENTED: function `stage_of` has unannotated parameter(s): plant (core/general/garden/garden.py:150:0)
+pub fn stage_of(plant: &Value, now: i64) -> String {
+    let mut growth = effective_growth(plant, now);
+    let mut cap = mature_seconds(plant);
+    if growth >= cap {
+        return STAGE_MATURE.to_string();
+    }
+    let mut ratio = if cap > 0.0 {
+        __truediv(growth, cap)
+    } else {
+        1.0
+    };
+    for (threshold, stage) in _STAGE_THRESHOLDS {
+        if ratio >= threshold {
+            return stage;
+        }
+    }
+    STAGE_SEED.to_string()
+}
 
-// UNIMPLEMENTED: function `stage_label` has unannotated parameter(s): plant (core/general/garden/garden.py:163:0)
+pub fn stage_label(plant: &Value, now: i64) -> String {
+    let mut stage = stage_of(plant, now);
+    if stage.as_str() == STAGE_MATURE
+        && (plant)
+            .get("species")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+            .clone()
+            .as_str()
+            == Some("bonsai")
+    {
+        return "成木".to_string();
+    }
+    __str_of(
+        &(__data__STAGE_LABELS())
+            .get(stage.as_str())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", stage.as_str())))
+            .clone(),
+    )
+}
 
-// UNIMPLEMENTED: function `settle_plant` has unannotated parameter(s): plant (core/general/garden/garden.py:170:0)
+pub fn settle_plant(plant: &Value, now: i64) -> bool {
+    let mut changed = false;
+    now = (now as i64);
+    let mut old_growth = ((plant)
+        .get("growth")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+        .clone() as f64);
+    let mut old_updated = ((plant)
+        .get("updated_at")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+        .clone() as i64);
+    let mut growth = old_growth + (std::cmp::max(0, now - old_updated) as f64);
+    let mut cap = mature_seconds(plant);
+    if __get(&plant, "matured_at").is_none() && growth >= cap {
+        if old_growth >= cap {
+            plant["matured_at"] = serde_json::to_value(&(old_updated)).unwrap();
+        } else {
+            plant["matured_at"] =
+                serde_json::to_value(&(old_updated + (cap - old_growth as i64))).unwrap();
+        }
+        changed = true;
+        if (plant)
+            .get("species")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+            .clone()
+            .as_str()
+            == Some("tree")
+            && __get(&plant, "fruit_ready_at").is_none()
+        {
+            plant["fruit_ready_at"] = serde_json::to_value(
+                &((plant)
+                    .get("matured_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "matured_at")))
+                    .clone()),
+            )
+            .unwrap();
+        }
+    }
+    if growth != old_growth || old_updated != now {
+        plant["growth"] = serde_json::to_value(&(growth)).unwrap();
+        plant["updated_at"] = serde_json::to_value(&(now)).unwrap();
+        changed = true;
+    }
+    changed
+}
 
-// UNIMPLEMENTED: function `seconds_to_next_stage` has unannotated parameter(s): plant (core/general/garden/garden.py:201:0)
+pub fn seconds_to_next_stage(plant: &Value, now: i64) -> Option<i64> {
+    let mut growth = effective_growth(plant, now);
+    let mut cap = mature_seconds(plant);
+    if growth >= cap {
+        return None;
+    }
+    let mut ratio = if cap > 0.0 {
+        __truediv(growth, cap)
+    } else {
+        1.0
+    };
+    for threshold in {
+        let __t = ((0.12, 0.45, 1.0));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+    } {
+        if ratio < threshold {
+            return Some(std::cmp::max(0, (threshold * cap - growth as i64)));
+        }
+    }
+    None
+}
 
-// UNIMPLEMENTED: function `can_water` has unannotated parameter(s): plant (core/general/garden/garden.py:214:0)
+pub fn can_water(plant: &Value, now: i64) -> bool {
+    let mut last = __get(&plant, "last_watered_at");
+    if last.is_some() && (now as i64) - (last as i64) < __data_WATER_COOLDOWN_SECONDS() {
+        return false;
+    }
+    if stage_of(plant, now).as_str() == STAGE_MATURE
+        && (plant)
+            .get("species")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+            .clone()
+            .as_str()
+            != Some("bonsai")
+    {
+        return false;
+    }
+    true
+}
 
-// UNIMPLEMENTED: function `water_cooldown_left` has unannotated parameter(s): plant (core/general/garden/garden.py:226:0)
+pub fn water_cooldown_left(plant: &Value, now: i64) -> i64 {
+    let mut last = __get(&plant, "last_watered_at");
+    if last.is_none() {
+        return 0;
+    }
+    std::cmp::max(
+        0,
+        __data_WATER_COOLDOWN_SECONDS() - ((now as i64) - (last as i64)),
+    )
+}
 
-// UNIMPLEMENTED: function `apply_water` has unannotated parameter(s): plant (core/general/garden/garden.py:233:0)
+pub fn apply_water(plant: &Value, now: i64) -> bool {
+    if !(can_water(plant, now)) {
+        return false;
+    }
+    let mut was_mature = stage_of(plant, now).as_str() == STAGE_MATURE;
+    settle_plant(plant, now);
+    plant["growth"] = serde_json::to_value(
+        &(((plant)
+            .get("growth")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+            .clone() as f64)
+            + (__data_WATER_BOOST_SECONDS() as f64)),
+    )
+    .unwrap();
+    plant["last_watered_at"] = serde_json::to_value(&(now as i64)).unwrap();
+    if (plant)
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        == Some("bonsai")
+        && was_mature
+    {
+        plant["form"] = serde_json::to_value(
+            &(((plant)
+                .get("form")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
+                .clone() as f64)
+                + WATER_FORM_POINTS),
+        )
+        .unwrap();
+    }
+    settle_plant(plant, now);
+    true
+}
 
-// UNIMPLEMENTED: function `form_points` has unannotated parameter(s): plant (core/general/garden/garden.py:247:0)
+pub fn form_points(plant: &Value, now: i64) -> f64 {
+    if (plant)
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        != Some("bonsai")
+    {
+        return 0.0;
+    }
+    let mut points = ((plant)
+        .get("form")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
+        .clone() as f64);
+    let mut growth = effective_growth(plant, now);
+    let mut beyond = growth - mature_seconds(plant);
+    if beyond > 0.0 {
+        points += __truediv(beyond, 86400.0) * FORM_PASSIVE_PER_DAY;
+    }
+    points
+}
 
 pub fn form_band(points: f64) -> (String, Option<f64>) {
     for (index, (threshold, label)) in __data_BONSAI_FORM_BANDS()
@@ -1001,21 +1443,137 @@ pub fn form_band(points: f64) -> (String, Option<f64>) {
     )
 }
 
-// UNIMPLEMENTED: function `can_prune` has unannotated parameter(s): plant (core/general/garden/garden.py:269:0)
+pub fn can_prune(plant: &Value, now: i64) -> bool {
+    if (plant)
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        != Some("bonsai")
+    {
+        return false;
+    }
+    if stage_of(plant, now).as_str() != STAGE_MATURE {
+        return false;
+    }
+    let mut last = __get(&plant, "last_prune_at");
+    last.is_none() || (now as i64) - (last as i64) >= __data_PRUNE_COOLDOWN_SECONDS()
+}
 
-// UNIMPLEMENTED: function `prune_cooldown_left` has unannotated parameter(s): plant (core/general/garden/garden.py:279:0)
+pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
+    let mut last = __get(&plant, "last_prune_at");
+    if last.is_none() {
+        return 0;
+    }
+    std::cmp::max(
+        0,
+        __data_PRUNE_COOLDOWN_SECONDS() - ((now as i64) - (last as i64)),
+    )
+}
 
-// UNIMPLEMENTED: function `apply_prune` has unannotated parameter(s): plant (core/general/garden/garden.py:286:0)
+pub fn apply_prune(plant: &Value, now: i64) -> bool {
+    if !(can_prune(plant, now)) {
+        return false;
+    }
+    settle_plant(plant, now);
+    plant["form"] = serde_json::to_value(
+        &(((plant)
+            .get("form")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
+            .clone() as f64)
+            + PRUNE_FORM_POINTS),
+    )
+    .unwrap();
+    plant["last_prune_at"] = serde_json::to_value(&(now as i64)).unwrap();
+    true
+}
 
-// UNIMPLEMENTED: function `_implied_matured_at` has unannotated parameter(s): plant (core/general/garden/garden.py:295:0)
+pub fn _implied_matured_at(plant: &Value, now: i64) -> Option<i64> {
+    if __get(&plant, "matured_at").is_some() {
+        return Some(
+            ((plant)
+                .get("matured_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "matured_at")))
+                .clone() as i64),
+        );
+    }
+    let mut cap = mature_seconds(plant);
+    if effective_growth(plant, now) < cap {
+        return None;
+    }
+    let mut growth = ((plant)
+        .get("growth")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+        .clone() as f64);
+    let mut updated = ((plant)
+        .get("updated_at")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+        .clone() as i64);
+    if growth >= cap {
+        return Some(updated);
+    }
+    Some(updated + (cap - growth as i64))
+}
 
-// UNIMPLEMENTED: function `_fruit_ready_at` has unannotated parameter(s): plant (core/general/garden/garden.py:309:0)
+pub fn _fruit_ready_at(plant: &Value, now: i64) -> Option<i64> {
+    if __get(&plant, "fruit_ready_at").is_some() {
+        return Some(
+            ((plant)
+                .get("fruit_ready_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_ready_at")))
+                .clone() as i64),
+        );
+    }
+    _implied_matured_at(plant, now)
+}
 
-// UNIMPLEMENTED: function `fruit_ready` has unannotated parameter(s): plant (core/general/garden/garden.py:316:0)
+pub fn fruit_ready(plant: &Value, now: i64) -> bool {
+    if (plant)
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        != Some("tree")
+    {
+        return false;
+    }
+    let mut ready_at = _fruit_ready_at(plant, now);
+    ready_at.is_some() && (now as i64) >= ready_at
+}
 
-// UNIMPLEMENTED: function `fruit_in_seconds` has unannotated parameter(s): plant (core/general/garden/garden.py:324:0)
+pub fn fruit_in_seconds(plant: &Value, now: i64) -> Option<i64> {
+    if (plant)
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        != Some("tree")
+        || fruit_ready(plant, now)
+    {
+        return None;
+    }
+    let mut ready_at = _fruit_ready_at(plant, now);
+    if ready_at.is_none() {
+        return None;
+    }
+    Some(std::cmp::max(0, ready_at - (now as i64)))
+}
 
-// UNIMPLEMENTED: function `apply_pick_fruit` has unannotated parameter(s): plant (core/general/garden/garden.py:334:0)
+pub fn apply_pick_fruit(plant: &Value, now: i64) -> bool {
+    settle_plant(plant, now);
+    if !(fruit_ready(plant, now)) {
+        return false;
+    }
+    let mut cycle = (((SPECIES)
+        .get("tree")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tree")))
+        .clone())
+    .get("fruit_cycle_seconds")
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_cycle_seconds")))
+    .clone() as i64);
+    plant["fruit_ready_at"] = serde_json::to_value(&((now as i64) + cycle)).unwrap();
+    true
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PlantStatus {
@@ -1140,7 +1698,43 @@ impl PlantStatus {
     }
 }
 
-// UNIMPLEMENTED: function `plant_status` has unannotated parameter(s): plant (core/general/garden/garden.py:365:0)
+pub fn plant_status(plant: &Value, now: i64) -> PlantStatus {
+    let mut species = (plant)
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone();
+    let mut points = form_points(plant, now);
+    let (mut band, mut to_next) = if species.as_str() == Some("bonsai") {
+        form_band(points)
+    } else {
+        ((), ())
+    };
+    PlantStatus::new(
+        __str_of(&species),
+        __str_of(
+            &((SPECIES)
+                .get((species).as_str().unwrap_or(""))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", species)))
+                .clone())
+            .get("name")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+            .clone(),
+        ),
+        stage_of(plant, now),
+        stage_label(plant, now),
+        seconds_to_next_stage(plant, now),
+        can_water(plant, now),
+        water_cooldown_left(plant, now),
+        fruit_ready(plant, now),
+        fruit_in_seconds(plant, now),
+        points,
+        band,
+        to_next,
+        can_prune(plant, now),
+        prune_cooldown_left(plant, now),
+        __get(&plant, "trait"),
+    )
+}
 
 // UNIMPLEMENTED: function `format_duration` has unannotated parameter(s): seconds (core/general/garden/garden.py:389:0)
 
@@ -1161,25 +1755,350 @@ pub fn default_path() -> PathBuf {
 }
 
 pub fn _empty_records() -> HashMap<String, i64> {
-    _RECORD_KEYS
+    {
+        let __t = (_RECORD_KEYS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
         .into_iter()
-        .map(|key| (key, 0))
-        .collect::<std::collections::HashMap<_, _>>()
+    }
+    .map(|key| (key.to_string(), 0))
+    .collect::<std::collections::HashMap<_, _>>()
 }
 
-// UNIMPLEMENTED: function _empty_user: return type annotation has no Rust equivalent in v1 (core/general/garden/garden.py:421:0)
+pub fn _empty_user() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("pots").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![()]);
+                        let __n = (POT_COUNT).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("records").to_string(),
+                serde_json::to_value(&(_empty_records())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_plant` has unannotated parameter(s): raw (core/general/garden/garden.py:425:0)
+pub fn _clean_plant(raw: &Value) -> Option<Value> {
+    if !(raw.is_object()) {
+        return None;
+    }
+    let mut species = __get(&raw, "species");
+    if !SPECIES.get(&species).is_some() {
+        return None;
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (plant) escape into enclosing scope (core/general/garden/garden.py:432:4)
+    if species.as_str() == Some("bonsai") {
+        // UNIMPLEMENTED: assignment target is unsupported (core/general/garden/garden.py:448:8)
+    }
+    for key in {
+        let __t = ((
+            "last_watered_at",
+            "matured_at",
+            "fruit_ready_at",
+            "last_prune_at",
+        ));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        if plant[key].is_some() {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<Option<Value>> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Option<Value>> {
+                        // UNIMPLEMENTED: assignment target is unsupported (core/general/garden/garden.py:452:16)
+                        None
+                    },
+                ));
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                                        // UNIMPLEMENTED: assignment target is unsupported (core/general/garden/garden.py:454:16)
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return __v;
+                }
+            }
+        }
+    }
+    Some(plant)
+}
 
-// UNIMPLEMENTED: function `_clean_user` has unannotated parameter(s): raw (core/general/garden/garden.py:458:0)
+pub fn _clean_user(raw: &Value) -> Value {
+    let mut user = _empty_user();
+    if !(raw.is_object()) {
+        return user;
+    }
+    let mut pots = __get(&raw, "pots");
+    if (pots.is_array()) {
+        let mut cleaned = {
+            let __v = (__xlate_slice_value(&pots, None, Some(POT_COUNT as i64), None));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|p| _clean_plant(&p))
+        .collect::<Vec<_>>();
+        cleaned += {
+            let __seq = (vec![()]);
+            let __n = (POT_COUNT - ((cleaned).len() as i64)).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        };
+        user["pots"] = serde_json::to_value(&(cleaned)).unwrap();
+    }
+    let mut records = __get(&raw, "records");
+    if (records.is_object()) {
+        for key in {
+            let __t = (_RECORD_KEYS);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_5: Option<Value> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        (user)
+                            .get("records")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "records"))
+                            })
+                            .clone()[key] = serde_json::to_value(
+                            &(std::cmp::max(
+                                0,
+                                ({
+                                    let __v = (__get(&records, key)).clone();
+                                    if __truthy(&__v) {
+                                        __v
+                                    } else {
+                                        0
+                                    }
+                                } as i64),
+                            )),
+                        )
+                        .unwrap();
+                        None
+                    }));
+                match __try_res_4 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_5 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        (user)
+                                            .get("records")
+                                            .unwrap_or_else(|| {
+                                                __xlate_raise(
+                                                    "KeyError",
+                                                    format!("'{}'", "records"),
+                                                )
+                                            })
+                                            .clone()[key] = serde_json::to_value(&(0)).unwrap();
+                                        None
+                                    }),
+                                );
+                                match __h_res_7 {
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_6 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_6 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_5 {
+                    return __v;
+                }
+            }
+        }
+    }
+    user
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/garden/garden.py:477:0)
+pub fn _clean_state(raw: &Value) -> Value {
+    let mut state: Value = serde_json::Value::Object(
+        vec![
+            (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                ("users").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if (raw.is_object()) && (__get(&raw, "users").is_object()) {
+        for (user_id, entry) in (raw)
+            .get("users")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+            .clone()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
+            (state)
+                .get("users")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                .clone()[format!("{}", user_id)] =
+                serde_json::to_value(&(_clean_user(entry))).unwrap();
+        }
+    }
+    state
+}
 
 // UNIMPLEMENTED: class GardenStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/garden/garden.py:485:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut SPECIES: Value = serde_json::Value::Object(
+            vec![
+                (
+                    ("grass").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("name").to_string(), serde_json::to_value(&("草")).unwrap()),
+                            (
+                                ("mature_seconds").to_string(),
+                                serde_json::to_value(&(12 * 3600)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("tree").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("name").to_string(), serde_json::to_value(&("木")).unwrap()),
+                            (
+                                ("mature_seconds").to_string(),
+                                serde_json::to_value(&(4 * 24 * 3600)).unwrap(),
+                            ),
+                            (
+                                ("fruit_cycle_seconds").to_string(),
+                                serde_json::to_value(&(24 * 3600)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("bonsai").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("盆栽")).unwrap(),
+                            ),
+                            (
+                                ("mature_seconds").to_string(),
+                                serde_json::to_value(&(7 * 24 * 3600)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut _STAGE_THRESHOLDS: Vec<(f64, String)> = (
             (0.45, STAGE_GROWING),
             (0.12, STAGE_SPROUT),

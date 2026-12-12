@@ -6,8 +6,6 @@
 //! EXP 系の名前を差し替えるテスト互換のため、EXP の保存系を呼ぶ
 //! リスナー/タスク (on_message 等) はこのファイルに残している。
 
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -937,6 +935,8 @@ pub use crate::core::general::miq::miq::_miq_discover_asset_fonts;
 pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
 pub use crate::core::general::miq::miq::_miq_emoji_width;
+pub use crate::core::general::miq::miq::_miq_fallback_fonts;
+pub use crate::core::general::miq::miq::_miq_font_cmap;
 pub use crate::core::general::miq::miq::_miq_font_has_char;
 pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
 pub use crate::core::general::miq::miq::_miq_split_units;
@@ -946,7 +946,7 @@ pub use crate::core::general::miq::miq::_MIQ_EMOJI_PATHS;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::_MIQ_JP_PROBE;
 pub use crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
-// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fallback_fonts, _miq_fit, _miq_font_cmap, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fit, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
 
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
 // UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
@@ -990,8 +990,105 @@ pub use crate::core::general::shortcuts::ShortcutsMixin;
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SHORTCUT_ROOTS = action_registry.build_shortcut_roots();
-        let mut RTA_BOARD_PRESETS = serde_json::json!({ "bump_leaderboard": serde_json::json!({  }), "up_leaderboard": serde_json::json!({  }), "bump_global_leaderboard": HashMap::from([("scope".to_string(), "global")]), "up_global_leaderboard": HashMap::from([("scope".to_string(), "global")]), "bump_slowest": HashMap::from([("slowest".to_string(), true)]), "up_slowest": HashMap::from([("slowest".to_string(), true)]), "bump_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }), "up_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }) });
+        let mut SHORTCUT_ROOTS = crate::core::general::action_registry::build_shortcut_roots(None);
+        let mut RTA_BOARD_PRESETS = serde_json::Value::Object(
+            vec![
+                (
+                    ("bump_leaderboard").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("up_leaderboard").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("bump_global_leaderboard").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("scope").to_string(),
+                            serde_json::to_value(&("global")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("up_global_leaderboard").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("scope").to_string(),
+                            serde_json::to_value(&("global")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("bump_slowest").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("slowest").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("up_slowest").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("slowest").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("bump_global_slowest").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("scope").to_string(),
+                                serde_json::to_value(&("global")).unwrap(),
+                            ),
+                            (
+                                ("slowest").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("up_global_slowest").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("scope").to_string(),
+                                serde_json::to_value(&("global")).unwrap(),
+                            ),
+                            (
+                                ("slowest").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

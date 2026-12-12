@@ -12,6 +12,8 @@
 //! pooled した統合ボードで、同じユーザーの別サービスのエントリも
 //! それぞれ順位に数える。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -1151,6 +1153,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2433,7 +2494,7 @@ impl FakeQuery {
         };
         __this.db = db;
         __this.table = table;
-        __this.filters = serde_json::json!({});
+        __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.orders = vec![];
         __this.limit_n = None;
         __this.range_span = None;
@@ -2483,7 +2544,36 @@ impl FakeRpcCall {
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:83:4)
 }
 
-// UNIMPLEMENTED: class FakeDb: field `rpc_calls` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_record_ranks.py:87:0)
+#[derive(Debug)]
+pub struct FakeDb {
+    pub combined_ranks: bool,
+    pub fail_combined_save: bool,
+    pub tables: Value,
+    pub rpc_calls: Vec<String>,
+    pub fail_ranks: bool,
+}
+impl FakeDb {
+    pub fn new(fail_ranks: bool, combined_ranks: bool, fail_combined_save: bool) -> Self {
+        Self {
+            combined_ranks,
+            fail_combined_save,
+            tables: HashMap::from([
+                ("bump_rta_pending".to_string(), vec![]),
+                ("bump_rta_events".to_string(), vec![]),
+                ("bump_rta_records".to_string(), vec![]),
+                ("bump_rta_worst_records".to_string(), vec![]),
+                ("bump_rta_settings".to_string(), vec![]),
+            ]),
+            rpc_calls: vec![],
+            fail_ranks,
+        }
+    }
+    // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_bump_rta_record_ranks.py:104:4)
+    // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_record_ranks.py:107:4)
+    // UNIMPLEMENTED: function `_match` has unannotated parameter(s): row, filters (tests/test_bump_rta_record_ranks.py:110:4)
+    // UNIMPLEMENTED: function `run_query` has unannotated parameter(s): query (tests/test_bump_rta_record_ranks.py:113:4)
+    // UNIMPLEMENTED: function `run_rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_record_ranks.py:139:4)
+}
 
 // UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): db (tests/test_bump_rta_record_ranks.py:229:0)
 
@@ -2491,20 +2581,26 @@ impl FakeRpcCall {
 
 pub fn make_message() -> __XlateNamespace {
     __XlateNamespace::new(vec![
-        ("id".to_string(), serde_json::json!(999)),
+        ("id".to_string(), serde_json::to_value(&(999)).unwrap()),
         (
             "guild".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(456)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(456)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         ),
         (
             "channel".to_string(),
-            serde_json::json!(__XlateNamespace::new(vec![(
-                "id".to_string(),
-                serde_json::json!(789)
-            )])),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(789)).unwrap(),
+                )])),
+            )
+            .unwrap(),
         ),
     ])
 }
@@ -2715,22 +2811,21 @@ impl RecordRanksTest {
         let mut db = FakeDb::new(false, true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 90, "111", 321)).await;
-        let mut event = db
-            .tables
+        let mut event = ((db.tables)
             .get("bump_rta_events")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2738,12 +2833,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2751,12 +2846,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2764,12 +2859,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2777,12 +2872,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2790,12 +2885,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_fast_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_fast_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2803,12 +2898,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_slow_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_slow_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2816,12 +2911,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_slow_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_slow_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
@@ -2835,51 +2930,289 @@ impl RecordRanksTest {
     }
     pub async fn test_ranks_reflect_position_among_other_users(&mut self) {
         let mut db = FakeDb::new(false, true, false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "bump_message_id": "a1", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "bump", "elapsed_ms": 200000, "bump_message_id": "a2", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "bump_message_id": "b1", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 50000, "bump_message_id": "b2", "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(30000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(90000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(200000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(30000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a1")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(200000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a2")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(90000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("b1")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("222")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(50000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("b2")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &db.tables
-                .get("bump_rta_events")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-                .clone()
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .filter(|e| {
-                    e.get("bump_message_id")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
-                        })
-                        .clone()
-                        .as_str()
-                        == Some("c1")
-                })
-                .map(|e| e)
-                .collect::<Vec<_>>(),
+            &{
+                let __v = ((db.tables)
+                    .get("bump_rta_events")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))
+                    })
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|e| {
+                (e).get("bump_message_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("c1")
+            })
+            .map(|e| e)
+            .collect::<Vec<_>>(),
             0 as i64,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -2887,12 +3220,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -2900,12 +3233,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -2913,12 +3246,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -2930,47 +3263,173 @@ impl RecordRanksTest {
     }
     pub async fn test_ranks_use_all_services_entries_basis(&mut self) {
         let mut db = FakeDb::new(false, true, false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "vote", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "dicoall", "elapsed_ms": 30000, "bump_message_id": "a1", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "up", "elapsed_ms": 200000, "bump_message_id": "a2", "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&("456")).unwrap(),
+                    ),
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&("111")).unwrap(),
+                    ),
+                    (
+                        ("event_type").to_string(),
+                        serde_json::to_value(&("up")).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(30000)).unwrap(),
+                    ),
+                    (
+                        ("completed_at").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&("456")).unwrap(),
+                    ),
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&("111")).unwrap(),
+                    ),
+                    (
+                        ("event_type").to_string(),
+                        serde_json::to_value(&("vote")).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(200000)).unwrap(),
+                    ),
+                    (
+                        ("completed_at").to_string(),
+                        serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("dicoall")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(30000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a1")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(200000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a2")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &db.tables
-                .get("bump_rta_events")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-                .clone()
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .filter(|e| {
-                    e.get("bump_message_id")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
-                        })
-                        .clone()
-                        .as_str()
-                        == Some("c1")
-                })
-                .map(|e| e)
-                .collect::<Vec<_>>(),
+            &{
+                let __v = ((db.tables)
+                    .get("bump_rta_events")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))
+                    })
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|e| {
+                (e).get("bump_message_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("c1")
+            })
+            .map(|e| e)
+            .collect::<Vec<_>>(),
             0 as i64,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -2978,12 +3437,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -2991,12 +3450,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -3004,12 +3463,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -3018,51 +3477,289 @@ impl RecordRanksTest {
     }
     pub async fn test_ranks_count_each_service_entry_not_each_user(&mut self) {
         let mut db = FakeDb::new(false, true, false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 10000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 20000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 400000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "vote", "elapsed_ms": 350000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "dicoall", "elapsed_ms": 5000, "bump_message_id": "a1", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "sharkbot", "elapsed_ms": 15000, "bump_message_id": "a2", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "up", "elapsed_ms": 500000, "bump_message_id": "a3", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "takasumi", "elapsed_ms": 450000, "bump_message_id": "a4", "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(10000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(20000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(400000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("vote")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(350000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("dicoall")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(5000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a1")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("sharkbot")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(15000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a2")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(500000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a3")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("takasumi")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(450000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a4")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &db.tables
-                .get("bump_rta_events")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-                .clone()
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .filter(|e| {
-                    e.get("bump_message_id")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
-                        })
-                        .clone()
-                        .as_str()
-                        == Some("c1")
-                })
-                .map(|e| e)
-                .collect::<Vec<_>>(),
+            &{
+                let __v = ((db.tables)
+                    .get("bump_rta_events")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))
+                    })
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|e| {
+                (e).get("bump_message_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("c1")
+            })
+            .map(|e| e)
+            .collect::<Vec<_>>(),
             0 as i64,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -3070,12 +3767,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -3083,12 +3780,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -3096,12 +3793,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_slow_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_slow_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -3110,51 +3807,289 @@ impl RecordRanksTest {
     }
     pub async fn test_combined_ranks_count_each_user_once(&mut self) {
         let mut db = FakeDb::new(false, true, false);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 10000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 20000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 400000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "vote", "elapsed_ms": 350000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "dicoall", "elapsed_ms": 5000, "bump_message_id": "a1", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "sharkbot", "elapsed_ms": 15000, "bump_message_id": "a2", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "up", "elapsed_ms": 500000, "bump_message_id": "a3", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "takasumi", "elapsed_ms": 450000, "bump_message_id": "a4", "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(10000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(20000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(400000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("vote")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(350000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("dicoall")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(5000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a1")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("sharkbot")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(15000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a2")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(500000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a3")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("takasumi")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(450000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a4")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &db.tables
-                .get("bump_rta_events")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-                .clone()
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .filter(|e| {
-                    e.get("bump_message_id")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
-                        })
-                        .clone()
-                        .as_str()
-                        == Some("c1")
-                })
-                .map(|e| e)
-                .collect::<Vec<_>>(),
+            &{
+                let __v = ((db.tables)
+                    .get("bump_rta_events")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))
+                    })
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|e| {
+                (e).get("bump_message_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("c1")
+            })
+            .map(|e| e)
+            .collect::<Vec<_>>(),
             0 as i64,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
@@ -3162,12 +4097,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -3175,12 +4110,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_slow_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_slow_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -3188,12 +4123,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_fast_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_fast_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -3201,12 +4136,12 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_all_slow_global")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_all_slow_global"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -3220,30 +4155,29 @@ impl RecordRanksTest {
         let mut db = FakeDb::new(false, false, true);
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 90, "111", 321)).await;
-        let mut event = db
-            .tables
+        let mut event = ((db.tables)
             .get("bump_rta_events")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("rank_all_fast_local".to_string()),
-            __xlate_py_from_json(&event),
+            __XlatePyVal::Str(("rank_all_fast_local").to_string()),
+            __xlate_py_from_json(&(event)),
             self.__base.long_message,
             None,
         );
@@ -3254,59 +4188,297 @@ impl RecordRanksTest {
     }
     pub async fn test_fallback_combined_ranks_count_each_user_once(&mut self) {
         let mut db = FakeDb::new(false, false, true);
-        db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 10000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 20000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 400000, "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "vote", "elapsed_ms": 350000, "completed_at": __data_T0().isoformat() })
-        ]);
-        db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "dicoall", "elapsed_ms": 5000, "bump_message_id": "a1", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "sharkbot", "elapsed_ms": 15000, "bump_message_id": "a2", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "up", "elapsed_ms": 500000, "bump_message_id": "a3", "completed_at": __data_T0().isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "takasumi", "elapsed_ms": 450000, "bump_message_id": "a4", "completed_at": __data_T0().isoformat() })
-        ]);
+        db.tables["bump_rta_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(10000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(20000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_worst_records"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("bump")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(400000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("456")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("vote")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(350000)).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        db.tables["bump_rta_events"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("dicoall")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(5000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a1")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("sharkbot")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(15000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a2")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("up")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(500000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a3")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("guild_id").to_string(),
+                            serde_json::to_value(&("999")).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&("111")).unwrap(),
+                        ),
+                        (
+                            ("event_type").to_string(),
+                            serde_json::to_value(&("takasumi")).unwrap(),
+                        ),
+                        (
+                            ("elapsed_ms").to_string(),
+                            serde_json::to_value(&(450000)).unwrap(),
+                        ),
+                        (
+                            ("bump_message_id").to_string(),
+                            serde_json::to_value(&("a4")).unwrap(),
+                        ),
+                        (
+                            ("completed_at").to_string(),
+                            serde_json::to_value(&(__data_T0().isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &db.tables
-                .get("bump_rta_events")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-                .clone()
-                .as_array()
-                .into_iter()
-                .flat_map(|__a| __a.iter().cloned())
-                .filter(|e| {
-                    e.get("bump_message_id")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
-                        })
-                        .clone()
-                        .as_str()
-                        == Some("c1")
-                })
-                .map(|e| e)
-                .collect::<Vec<_>>(),
+            &{
+                let __v = ((db.tables)
+                    .get("bump_rta_events")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))
+                    })
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .filter(|e| {
+                (e).get("bump_message_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "bump_message_id"))
+                    })
+                    .clone()
+                    .as_str()
+                    == Some("c1")
+            })
+            .map(|e| e)
+            .collect::<Vec<_>>(),
             0 as i64,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &event
+                &((event)
                     .get("rank_fast_local")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("rank_all_fast_local".to_string()),
-            __xlate_py_from_json(&event),
+            __XlatePyVal::Str(("rank_all_fast_local").to_string()),
+            __xlate_py_from_json(&(event)),
             self.__base.long_message,
             None,
         );
@@ -3320,20 +4492,20 @@ impl RecordRanksTest {
         (self.record(cog, db, __data_T0(), 90, "111", 321)).await;
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((90000) as i128),
             self.__base.long_message,
@@ -3341,20 +4513,20 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_worst_records")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_worst_records"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("elapsed_ms")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("elapsed_ms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
+                .clone()),
             ),
             __XlatePyVal::Int((90000) as i128),
             self.__base.long_message,
@@ -3362,29 +4534,28 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((db.tables)
                     .get("bump_rta_pending")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_pending"))
                     })
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
         cog._send_timed.assert_awaited();
-        let mut event = db
-            .tables
+        let mut event = ((db.tables)
             .get("bump_rta_events")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events")))
-            .clone()
-            .get(0 as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         __xlate_assert_not_in(
-            __XlatePyVal::Str("rank_fast_local".to_string()),
-            __xlate_py_from_json(&event),
+            __XlatePyVal::Str(("rank_fast_local").to_string()),
+            __xlate_py_from_json(&(event)),
             self.__base.long_message,
             None,
         );
@@ -3398,7 +4569,7 @@ impl RecordRanksTest {
         (self.record(cog, db, __data_T0(), 90, "111", 321)).await;
         let mut names = db
             .rpc_calls
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (name, _) = __comp_item.clone();
                 Some(name)
@@ -3417,7 +4588,7 @@ impl RecordRanksTest {
         .await;
         names = db
             .rpc_calls
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (name, _) = __comp_item.clone();
                 Some(name)
@@ -3428,22 +4599,20 @@ impl RecordRanksTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &db.tables
+                &((((db.tables)
                     .get("bump_rta_events")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))
                     })
-                    .clone()
-                    .get(0 as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    .get("rank_fast_local")
-                    .unwrap_or_else(|| {
-                        __xlate_raise("KeyError", format!("'{}'", "rank_fast_local"))
-                    })
-                    .clone(),
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("rank_fast_local")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rank_fast_local")))
+                .clone()),
             ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,

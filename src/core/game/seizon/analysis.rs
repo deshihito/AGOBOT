@@ -1088,16 +1088,19 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     } else {
         0.0
     };
-    let mut y_max = std::cmp::max(max_avg * 1.15, 0.5);
-    for frac in (0.0, 0.5, 1.0).into_iter() {
-        let mut y = base_y - plot_h * frac;
+    let mut y_max = (max_avg * 1.15).max(0.5);
+    for frac in {
+        let __t = ((0.0, 0.5, 1.0));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+    } {
+        let mut y = (base_y as f64) - (plot_h as f64) * frac;
         draw.line(vec![(margin_left, y), (width - margin_right, y)]);
-        let mut label = format!("{}", todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"));
+        let mut label = format!("{}", __xlate_pyformat_f64(y_max * frac, ".1f"));
         let mut bbox = draw.textbbox((0, 0), label);
         draw.text(
             (
                 margin_left - 10 - (bbox[2 as usize] - bbox[0 as usize]),
-                y - 9,
+                y - 9.0,
             ),
             label,
         );
@@ -1112,11 +1115,10 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        let mut x0 =
-            ((margin_left as f64) + slot * (hour as f64) as f64) + __truediv(slot - bar_w, 2.0);
-        let mut x1 = (x0 as f64) + bar_w;
+        let mut x0 = (margin_left as f64) + slot * (hour as f64) + __truediv(slot - bar_w, 2.0);
+        let mut x1 = x0 + bar_w;
         let mut bar_h = if avg > 0.0 {
-            (plot_h as f64) * __truediv(avg, (y_max as f64))
+            (plot_h as f64) * __truediv(avg, y_max)
         } else {
             0.0
         };
@@ -1125,14 +1127,14 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
         } else {
             _BAR
         };
-        if bar_h > 0 {
-            draw.rectangle(vec![x0, base_y - bar_h, x1, base_y]);
+        if bar_h > 0.0 {
+            draw.rectangle(vec![x0, (base_y as f64) - bar_h, x1, base_y]);
             let mut value = format!("{}", __xlate_pyformat_f64(avg, ".1f"));
             let mut bbox = draw.textbbox((0, 0), value);
             draw.text(
                 (
-                    (x0 as f64) + __truediv(bar_w - (bbox[2 as usize] - bbox[0 as usize]), 2.0),
-                    base_y - bar_h - 22,
+                    x0 + __truediv((bar_w - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0),
+                    (base_y as f64) - bar_h - 22.0,
                 ),
                 value,
             );
@@ -1141,8 +1143,9 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
         let mut bbox = draw.textbbox((0, 0), hour_label);
         draw.text(
             (
-                ((margin_left as f64) + slot * (hour as f64) as f64)
-                    + __truediv(slot - (bbox[2 as usize] - bbox[0 as usize]), 2.0),
+                (margin_left as f64)
+                    + slot * (hour as f64)
+                    + __truediv((slot - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0),
                 base_y + 8,
             ),
             hour_label,

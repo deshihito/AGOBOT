@@ -2,8 +2,8 @@
  "source": "tests/test_guess_clear.py",
  "from": "python",
  "to": "rust",
- "total": 381,
- "full": 288,
+ "total": 393,
+ "full": 303,
  "partial": 9,
  "unsupported": [
   {
@@ -169,12 +169,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_guess_clear.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_guess_clear.py:104:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -194,12 +188,6 @@
   },
   {
    "src": "tests/test_guess_clear.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guess_clear.py:112:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -272,12 +260,6 @@
   },
   {
    "src": "tests/test_guess_clear.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guess_clear.py:153:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

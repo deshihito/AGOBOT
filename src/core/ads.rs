@@ -28,6 +28,29 @@
 //! guild_settings の "boardnotify" セクション（キー ads_enabled）は
 //! もう読み書きしない（保存済みの値が残っていても無視される）。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -475,11 +498,76 @@ pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-// UNIMPLEMENTED: function _get_kv: return type annotation has no Rust equivalent in v1 (core/ads.py:89:0)
+pub fn _get_kv(namespace: String) -> Value {
+    if __global__kv_factory().lock().unwrap().clone().is_some() {
+        return _kv_factory(namespace);
+    }
+    // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/ads.py:93:4)
+    KVStore(namespace)
+}
 
 // UNIMPLEMENTED: function `set_kv_factory` has unannotated parameter(s): factory (core/ads.py:98:0)
 
-// UNIMPLEMENTED: function `partner_creatives_from_records` has unannotated parameter(s): records (core/ads.py:104:0)
+pub fn partner_creatives_from_records(
+    records: &Value,
+    registry_guild_ids: HashSet<String>,
+) -> Vec<Creative> {
+    let mut result: Vec<Creative> = vec![];
+    for key in {
+        let mut __v = records.clone();
+        __v.sort();
+        if false {
+            __v.reverse();
+        }
+        __v
+    } {
+        let mut record = (records)
+            .get((key).as_str().unwrap_or(""))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key)))
+            .clone();
+        if !(record.is_object()) {
+            continue;
+        }
+        if __get(&record, "status").as_str() != Some("approved") {
+            continue;
+        }
+        let mut guild_id = __get(&record, "guild_id");
+        guild_id = if guild_id.is_some() {
+            __str_of(&guild_id)
+        } else {
+            ""
+        };
+        if !(guild_id) || !registry_guild_ids.contains(&guild_id) {
+            continue;
+        }
+        let mut text = __get(&record, "text");
+        let mut url = __get(&record, "url");
+        if !(text.is_string()) || !(text.strip()) {
+            continue;
+        }
+        if !(url.is_string()) || !(url.startswith("https://")) {
+            continue;
+        }
+        let mut name = __get(&record, "guild_name");
+        result.push(Creative::new(
+            if {
+                let __v = (name.is_string()).clone();
+                if __v {
+                    name
+                } else {
+                    __v
+                }
+            } {
+                __str_of(&name)
+            } else {
+                "パートナー"
+            },
+            __str_of(&text),
+            __str_of(&url),
+        ));
+    }
+    result
+}
 
 pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
     let mut now_mono = __xlate_monotonic();

@@ -266,6 +266,531 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_bytes_hex(__b: &[u8]) -> String {
+    __b.iter().map(|__c| format!("{:02x}", __c)).collect()
+}
+fn __xlate_bytes_decode(__b: &[u8]) -> String {
+    match std::str::from_utf8(__b) {
+        Ok(__s) => __s.to_string(),
+        Err(__e) => __xlate_raise(
+            "UnicodeDecodeError",
+            format!("'utf-8' codec can't decode bytes: {}", __e),
+        ),
+    }
+}
+fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
+    let __fill_b = __fill.first().copied().unwrap_or(b' ');
+    if __width <= __b.len() as i64 {
+        return __b.to_vec();
+    }
+    let __pad = (__width - __b.len() as i64) as usize;
+    match __mode {
+        "ljust" => {
+            let mut __out = __b.to_vec();
+            __out.extend(std::iter::repeat(__fill_b).take(__pad));
+            __out
+        }
+        "rjust" => {
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__pad).collect();
+            __out.extend_from_slice(__b);
+            __out
+        }
+        "zfill" => {
+            let __sign_len = if __b.first().is_some_and(|__c| *__c == b'+' || *__c == b'-') {
+                1
+            } else {
+                0
+            };
+            let mut __out = __b[..__sign_len].to_vec();
+            __out.extend(std::iter::repeat(b'0').take(__pad));
+            __out.extend_from_slice(&__b[__sign_len..]);
+            __out
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__left).collect();
+            __out.extend_from_slice(__b);
+            __out.extend(std::iter::repeat(__fill_b).take(__pad - __left));
+            __out
+        }
+    }
+}
+fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
+    ];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) =
+            (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_sha512(__data: &[u8]) -> Vec<u8> {
+    const K: [u64; 80] = [
+        0x428a2f98d728ae22,
+        0x7137449123ef65cd,
+        0xb5c0fbcfec4d3b2f,
+        0xe9b5dba58189dbbc,
+        0x3956c25bf348b538,
+        0x59f111f1b605d019,
+        0x923f82a4af194f9b,
+        0xab1c5ed5da6d8118,
+        0xd807aa98a3030242,
+        0x12835b0145706fbe,
+        0x243185be4ee4b28c,
+        0x550c7dc3d5ffb4e2,
+        0x72be5d74f27b896f,
+        0x80deb1fe3b1696b1,
+        0x9bdc06a725c71235,
+        0xc19bf174cf692694,
+        0xe49b69c19ef14ad2,
+        0xefbe4786384f25e3,
+        0x0fc19dc68b8cd5b5,
+        0x240ca1cc77ac9c65,
+        0x2de92c6f592b0275,
+        0x4a7484aa6ea6e483,
+        0x5cb0a9dcbd41fbd4,
+        0x76f988da831153b5,
+        0x983e5152ee66dfab,
+        0xa831c66d2db43210,
+        0xb00327c898fb213f,
+        0xbf597fc7beef0ee4,
+        0xc6e00bf33da88fc2,
+        0xd5a79147930aa725,
+        0x06ca6351e003826f,
+        0x142929670a0e6e70,
+        0x27b70a8546d22ffc,
+        0x2e1b21385c26c926,
+        0x4d2c6dfc5ac42aed,
+        0x53380d139d95b3df,
+        0x650a73548baf63de,
+        0x766a0abb3c77b2a8,
+        0x81c2c92e47edaee6,
+        0x92722c851482353b,
+        0xa2bfe8a14cf10364,
+        0xa81a664bbc423001,
+        0xc24b8b70d0f89791,
+        0xc76c51a30654be30,
+        0xd192e819d6ef5218,
+        0xd69906245565a910,
+        0xf40e35855771202a,
+        0x106aa07032bbd1b8,
+        0x19a4c116b8d2d0c8,
+        0x1e376c085141ab53,
+        0x2748774cdf8eeb99,
+        0x34b0bcb5e19b48a8,
+        0x391c0cb3c5c95a63,
+        0x4ed8aa4ae3418acb,
+        0x5b9cca4f7763e373,
+        0x682e6ff3d6b2b8a3,
+        0x748f82ee5defb2fc,
+        0x78a5636f43172f60,
+        0x84c87814a1f0ab72,
+        0x8cc702081a6439ec,
+        0x90befffa23631e28,
+        0xa4506cebde82bde9,
+        0xbef9a3f7b2c67915,
+        0xc67178f2e372532b,
+        0xca273eceea26619c,
+        0xd186b8c721c0c207,
+        0xeada7dd6cde0eb1e,
+        0xf57d4f7fee6ed178,
+        0x06f067aa72176fba,
+        0x0a637dc5a2c898a6,
+        0x113f9804bef90dae,
+        0x1b710b35131c471b,
+        0x28db77f523047d84,
+        0x32caab7b40c72493,
+        0x3c9ebe0a15c9bebc,
+        0x431d67c49c100d4c,
+        0x4cc5d4becb3e42b6,
+        0x597f299cfc657e2a,
+        0x5fcb6fab3ad6faec,
+        0x6c44198c4a475817,
+    ];
+    let mut h: [u64; 8] = [
+        0x6a09e667f3bcc908,
+        0xbb67ae8584caa73b,
+        0x3c6ef372fe94f82b,
+        0xa54ff53a5f1d36f1,
+        0x510e527fade682d1,
+        0x9b05688c2b3e6c1f,
+        0x1f83d9abfb41bd6b,
+        0x5be0cd19137e2179,
+    ];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u128) * 8;
+    msg.push(0x80);
+    while msg.len() % 128 != 112 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(128) {
+        let mut w = [0u64; 80];
+        for i in 0..16 {
+            let mut b = [0u8; 8];
+            b.copy_from_slice(&chunk[i * 8..i * 8 + 8]);
+            w[i] = u64::from_be_bytes(b);
+        }
+        for i in 16..80 {
+            let s0 = w[i - 15].rotate_right(1) ^ w[i - 15].rotate_right(8) ^ (w[i - 15] >> 7);
+            let s1 = w[i - 2].rotate_right(19) ^ w[i - 2].rotate_right(61) ^ (w[i - 2] >> 6);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) =
+            (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+        for i in 0..80 {
+            let s1 = e.rotate_right(14) ^ e.rotate_right(18) ^ e.rotate_right(41);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(28) ^ a.rotate_right(34) ^ a.rotate_right(39);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
+    let mut h: [u32; 5] = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 80];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..80 {
+            w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+        for i in 0..80 {
+            let (f, k) = match i {
+                0..=19 => ((b & c) | (!b & d), 0x5a827999u32),
+                20..=39 => (b ^ c ^ d, 0x6ed9eba1),
+                40..=59 => ((b & c) | (b & d) | (c & d), 0x8f1bbcdc),
+                _ => (b ^ c ^ d, 0xca62c1d6),
+            };
+            let tmp = a
+                .rotate_left(5)
+                .wrapping_add(f)
+                .wrapping_add(e)
+                .wrapping_add(k)
+                .wrapping_add(w[i]);
+            e = d;
+            d = c;
+            c = b.rotate_left(30);
+            b = a;
+            a = tmp;
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
+    const S: [u32; 64] = [
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
+        9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,
+        15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+    ];
+    const K: [u32; 64] = [
+        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613,
+        0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193,
+        0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d,
+        0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed,
+        0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122,
+        0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+        0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244,
+        0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb,
+        0xeb86d391,
+    ];
+    let (mut a0, mut b0, mut c0, mut d0) =
+        (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_le_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut m = [0u32; 16];
+        for i in 0..16 {
+            m[i] = u32::from_le_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        let (mut a, mut b, mut c, mut d) = (a0, b0, c0, d0);
+        for i in 0..64 {
+            let (f, g) = match i / 16 {
+                0 => ((b & c) | (!b & d), i),
+                1 => ((d & b) | (!d & c), (5 * i + 1) % 16),
+                2 => (b ^ c ^ d, (3 * i + 5) % 16),
+                _ => (c ^ (b | !d), (7 * i) % 16),
+            };
+            let tmp = d;
+            d = c;
+            c = b;
+            b = b.wrapping_add(
+                a.wrapping_add(f)
+                    .wrapping_add(K[i])
+                    .wrapping_add(m[g])
+                    .rotate_left(S[i]),
+            );
+            a = tmp;
+        }
+        a0 = a0.wrapping_add(a);
+        b0 = b0.wrapping_add(b);
+        c0 = c0.wrapping_add(c);
+        d0 = d0.wrapping_add(d);
+    }
+    [a0, b0, c0, d0]
+        .iter()
+        .flat_map(|x| x.to_le_bytes())
+        .collect()
+}
+fn __xlate_hash_digest(__algo: &str, __data: &[u8]) -> Vec<u8> {
+    match __algo {
+        "sha256" => __xlate_sha256(__data),
+        "sha512" => __xlate_sha512(__data),
+        "sha1" => __xlate_sha1(__data),
+        "md5" => __xlate_md5(__data),
+        _ => panic!("unsupported hash algorithm: {}", __algo),
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateHash {
+    algo: String,
+    data: Vec<u8>,
+    precomputed: Option<Vec<u8>>,
+}
+impl __XlateHash {
+    fn new(__algo: &str, __data: &[u8]) -> Self {
+        Self {
+            algo: __algo.to_string(),
+            data: __data.to_vec(),
+            precomputed: None,
+        }
+    }
+    fn update(&mut self, __data: &[u8]) {
+        self.data.extend_from_slice(__data);
+    }
+    fn digest(&self) -> Vec<u8> {
+        if let Some(__d) = &self.precomputed {
+            return __d.clone();
+        }
+        __xlate_hash_digest(&self.algo, &self.data)
+    }
+    fn hexdigest(&self) -> String {
+        self.digest().iter().map(|b| format!("{:02x}", b)).collect()
+    }
+}
+fn __xlate_hmac_digest(__algo: &str, __key: &[u8], __msg: &[u8]) -> Vec<u8> {
+    let __block = if __algo == "sha512" { 128 } else { 64 };
+    let mut __k = if __key.len() > __block {
+        __xlate_hash_digest(__algo, __key)
+    } else {
+        __key.to_vec()
+    };
+    __k.resize(__block, 0);
+    let __ipad: Vec<u8> = __k.iter().map(|b| b ^ 0x36).collect();
+    let __opad: Vec<u8> = __k.iter().map(|b| b ^ 0x5c).collect();
+    let mut __inner = __ipad;
+    __inner.extend_from_slice(__msg);
+    let __inner_hash = __xlate_hash_digest(__algo, &__inner);
+    let mut __outer = __opad;
+    __outer.extend_from_slice(&__inner_hash);
+    __xlate_hash_digest(__algo, &__outer)
+}
+fn __xlate_b64encode(__data: &[u8], __urlsafe: bool) -> Vec<u8> {
+    const STD: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const URL: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let __table = if __urlsafe { URL } else { STD };
+    let mut __out = Vec::new();
+    for __chunk in __data.chunks(3) {
+        let __b = [
+            __chunk[0] as u32,
+            *__chunk.get(1).unwrap_or(&0) as u32,
+            *__chunk.get(2).unwrap_or(&0) as u32,
+        ];
+        let __n = (__b[0] << 16) | (__b[1] << 8) | __b[2];
+        __out.push(__table[(__n >> 18) as usize & 63]);
+        __out.push(__table[(__n >> 12) as usize & 63]);
+        __out.push(if __chunk.len() > 1 {
+            __table[(__n >> 6) as usize & 63]
+        } else {
+            b'='
+        });
+        __out.push(if __chunk.len() > 2 {
+            __table[__n as usize & 63]
+        } else {
+            b'='
+        });
+    }
+    __out
+}
+fn __xlate_b64decode(__data: &[u8], __urlsafe: bool) -> Vec<u8> {
+    let __val = |__c: u8| -> Option<u32> {
+        match __c {
+            b'A'..=b'Z' => Some((__c - b'A') as u32),
+            b'a'..=b'z' => Some((__c - b'a' + 26) as u32),
+            b'0'..=b'9' => Some((__c - b'0' + 52) as u32),
+            b'+' | b'-' => Some(62),
+            b'/' | b'_' => Some(63),
+            _ => None,
+        }
+    };
+    let _ = __urlsafe;
+    let __clean: Vec<u8> = __data
+        .iter()
+        .copied()
+        .filter(|c| !c.is_ascii_whitespace())
+        .collect();
+    let mut __out = Vec::new();
+    for __chunk in __clean.chunks(4) {
+        let mut __vals = [0u32; 4];
+        let mut __pad = 0usize;
+        for (i, c) in __chunk.iter().enumerate() {
+            if *c == b'=' {
+                __pad += 1;
+            } else {
+                __vals[i] = __val(*c).unwrap_or(0);
+            }
+        }
+        let __n = (__vals[0] << 18) | (__vals[1] << 12) | (__vals[2] << 6) | __vals[3];
+        __out.push((__n >> 16) as u8);
+        if __pad < 2 {
+            __out.push((__n >> 8) as u8);
+        }
+        if __pad < 1 {
+            __out.push(__n as u8);
+        }
+    }
+    __out
+}
+fn __xlate_random_bytes(__n: usize) -> Vec<u8> {
+    use std::io::Read;
+    let mut __buf = vec![0u8; __n];
+    std::fs::File::open("/dev/urandom")
+        .and_then(|mut f| f.read_exact(&mut __buf))
+        .expect("failed to read /dev/urandom");
+    __buf
+}
+fn __xlate_uuid4() -> String {
+    let mut __b = __xlate_random_bytes(16);
+    __b[6] = (__b[6] & 0x0f) | 0x40;
+    __b[8] = (__b[8] & 0x3f) | 0x80;
+    format!(
+        "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
+        __b[0], __b[1], __b[2], __b[3], __b[4], __b[5], __b[6], __b[7], __b[8], __b[9], __b[10],
+        __b[11], __b[12], __b[13], __b[14], __b[15]
+    )
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -685,6 +1210,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -1938,9 +2522,10 @@ fn __xlate_assert_count_eq(
 // project import `core.general` resolved via crate::
 
 pub use crate::core::general::bg_cutout::create_bgcut_token;
+pub use crate::core::general::bg_cutout::verify_bgcut_token;
 pub use crate::core::general::bg_cutout::BgCutoutMixin;
 pub use crate::core::general::bg_cutout::BG_CUTOUT_RESULTS_NAMESPACE;
-// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text, verify_bgcut_token (tests/test_bg_cutout.py:26:0)
+// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text (tests/test_bg_cutout.py:26:0)
 
 pub const _TEST_KEY: &str = "test-bot-api-key";
 
@@ -2080,13 +2665,16 @@ impl _FakeInteraction {
             response: None,
             followup: None,
         };
-        __this.user = _FakeUser::new(serde_json::json!(user_id), "tester".to_string());
-        __this.channel = _FakeChannel::new(serde_json::json!(channel_id));
+        __this.user = _FakeUser::new(
+            serde_json::to_value(&(user_id)).unwrap(),
+            "tester".to_string(),
+        );
+        __this.channel = _FakeChannel::new(serde_json::to_value(&(channel_id)).unwrap());
         __this.guild_id = guild_id;
-        __this.response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this.response.edit_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        __this.followup = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.followup = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this.followup.send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this
     }
@@ -2248,7 +2836,7 @@ impl FlowTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Int((42) as i128),
-            __xlate_py_from_json(&harness._bgcut_last_issue),
+            __xlate_py_from_json(&(harness._bgcut_last_issue)),
             self.__base.long_message,
             None,
         );
@@ -2269,7 +2857,7 @@ impl FlowTest {
     }
     pub async fn test_start_cooldown_blocks_reissue(&mut self) {
         let mut harness = _Harness::new(());
-        harness._bgcut_last_issue[42] = serde_json::json!(__xlate_monotonic());
+        harness._bgcut_last_issue[42] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         (harness._bgcut_start(interaction)).await;
         let (mut _args, mut kwargs) = interaction.response.send_message.call_args;
@@ -2280,7 +2868,80 @@ impl FlowTest {
 
 pub const _NOW: f64 = 1700100000.0;
 
-// UNIMPLEMENTED: return type of `_record` cannot be determined uniquely from its return statements (tests/test_bg_cutout.py:221:0)
+pub fn _record(overrides: HashMap<String, Value>) -> Value {
+    let mut record = serde_json::Value::Object(
+        vec![
+            (
+                ("status").to_string(),
+                serde_json::to_value(&("pending")).unwrap(),
+            ),
+            (
+                ("user_id").to_string(),
+                serde_json::to_value(&(42)).unwrap(),
+            ),
+            (
+                ("guild_id").to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(7)).unwrap(),
+            ),
+            (
+                ("purpose").to_string(),
+                serde_json::to_value(&("emoji")).unwrap(),
+            ),
+            (
+                ("filename").to_string(),
+                serde_json::to_value(&("emoji.png")).unwrap(),
+            ),
+            (
+                ("format").to_string(),
+                serde_json::to_value(&("PNG")).unwrap(),
+            ),
+            (("width").to_string(), serde_json::to_value(&(128)).unwrap()),
+            (("height").to_string(), serde_json::to_value(&(96)).unwrap()),
+            (
+                ("out_bytes").to_string(),
+                serde_json::to_value(&(1000)).unwrap(),
+            ),
+            (
+                ("in_bytes").to_string(),
+                serde_json::to_value(&(5000)).unwrap(),
+            ),
+            (
+                ("in_width").to_string(),
+                serde_json::to_value(&(800)).unwrap(),
+            ),
+            (
+                ("in_height").to_string(),
+                serde_json::to_value(&(600)).unwrap(),
+            ),
+            (
+                ("notes").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("data_b64").to_string(),
+                serde_json::to_value(
+                    &(__xlate_bytes_decode(&__xlate_b64encode(
+                        &vec![80u8, 78u8, 71u8, 68u8, 65u8, 84u8, 65u8],
+                        false,
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("created_at").to_string(),
+                serde_json::to_value(&(_NOW - 60.0)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    record.update(overrides);
+    record
+}
 
 #[derive(Debug)]
 pub struct _FakeKv {
@@ -2341,7 +3002,28 @@ impl PostPlanTest {
         __errs
     }
     pub fn test_valid_pending_records_become_posts_in_order(&mut self) {
-        let mut records = serde_json::json!({ "b": _record(HashMap::from([("created_at".to_string(), serde_json::json!(_NOW - 10.0))])), "a": _record(HashMap::from([("created_at".to_string(), serde_json::json!(_NOW - 50.0))])) });
+        let mut records = serde_json::Value::Object(
+            vec![
+                (
+                    ("b").to_string(),
+                    (_record(HashMap::from([(
+                        "created_at".to_string(),
+                        serde_json::to_value(&(_NOW - 10.0)).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (
+                    ("a").to_string(),
+                    (_record(HashMap::from([(
+                        "created_at".to_string(),
+                        serde_json::to_value(&(_NOW - 50.0)).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let (mut posts, mut discards) = bgcut_result_post_plan(records);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2351,7 +3033,44 @@ impl PostPlanTest {
         );
     }
     pub fn test_expired_and_malformed_records_are_discarded(&mut self) {
-        let mut records = serde_json::json!({ "old": _record(HashMap::from([("created_at".to_string(), serde_json::json!(_NOW - bg_cutout.BG_CUTOUT_RESULT_TTL_SECONDS - 1.0))])), "bad": _record(HashMap::from([("data_b64".to_string(), serde_json::json!(""))])), "done": _record(HashMap::from([("status".to_string(), serde_json::json!("posted"))])), "junk": "not-a-dict", "ok": _record(HashMap::new()) });
+        let mut records = serde_json::Value::Object(
+            vec![
+                (
+                    ("old").to_string(),
+                    (_record(HashMap::from([(
+                        "created_at".to_string(),
+                        serde_json::to_value(
+                            &(_NOW - bg_cutout.BG_CUTOUT_RESULT_TTL_SECONDS - 1.0),
+                        )
+                        .unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (
+                    ("bad").to_string(),
+                    (_record(HashMap::from([(
+                        "data_b64".to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (
+                    ("done").to_string(),
+                    (_record(HashMap::from([(
+                        "status".to_string(),
+                        serde_json::to_value(&("posted")).unwrap(),
+                    )])))
+                    .clone(),
+                ),
+                (
+                    ("junk").to_string(),
+                    serde_json::to_value(&("not-a-dict")).unwrap(),
+                ),
+                (("ok").to_string(), (_record(HashMap::new())).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let (mut posts, mut discards) = bgcut_result_post_plan(records);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2491,8 +3210,10 @@ impl PollerTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.channel = _FakeChannel::new(serde_json::json!(7));
-        self.harness = _Harness::new(_FakeBot::new(serde_json::json!(self.channel)));
+        self.channel = _FakeChannel::new(serde_json::to_value(&(7)).unwrap());
+        self.harness = _Harness::new(_FakeBot::new(
+            serde_json::to_value(&(self.channel)).unwrap(),
+        ));
     }
     pub fn _install_kv<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_install_kv` has unannotated parameter `records`")
@@ -2501,7 +3222,11 @@ impl PollerTest {
         bg_cutout.set_kv_factory(());
     }
     pub async fn test_posts_result_and_deletes_record(&mut self) {
-        let mut kv = self._install_kv(serde_json::json!({ "job1": _record(HashMap::new()) }));
+        let mut kv = self._install_kv(serde_json::Value::Object(
+            vec![(("job1").to_string(), (_record(HashMap::new())).clone())]
+                .into_iter()
+                .collect(),
+        ));
         (self.harness._bgcut_post_pending_results()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
@@ -2511,34 +3236,34 @@ impl PollerTest {
         );
         let (mut _args, mut kwargs) = __xlate_index(&self.channel.sent, 0 as i64);
         __xlate_assert_in(
-            __XlatePyVal::Str("<@42>".to_string()),
+            __XlatePyVal::Str(("<@42>").to_string()),
             __xlate_py_from_json(
-                &kwargs
+                &(kwargs
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("背景透過が完了しました".to_string()),
+            __XlatePyVal::Str(("背景透過が完了しました").to_string()),
             __xlate_py_from_json(
-                &kwargs
+                &(kwargs
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
-            __XlatePyVal::Str("絵文字用".to_string()),
+            __XlatePyVal::Str(("絵文字用").to_string()),
             __xlate_py_from_json(
-                &kwargs
+                &(kwargs
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
@@ -2553,39 +3278,61 @@ impl PollerTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (kv.deleted)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(kv.records) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_broken_base64_record_is_dropped_without_posting(&mut self) {
-        let mut kv = self._install_kv(serde_json::json!({ "job1": _record(HashMap::from([("data_b64".to_string(), serde_json::json!("!!!"))])) }));
+        let mut kv = self._install_kv(serde_json::Value::Object(
+            vec![(
+                ("job1").to_string(),
+                (_record(HashMap::from([(
+                    "data_b64".to_string(),
+                    serde_json::to_value(&("!!!")).unwrap(),
+                )])))
+                .clone(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (self.harness._bgcut_post_pending_results()).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                self.channel
-                    .sent
+                (self.channel.sent)
                     .iter()
-                    .map(|__pyv_5| {
-                        let __pyt_6 = __pyv_5;
+                    .map(|__pyv_9| {
+                        let __pyt_10 = (__pyv_9);
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                &__pyt_6
-                                    .0
+                                (&__pyt_10.0)
                                     .iter()
-                                    .map(|__pyv_7| __xlate_py_from_json(__pyv_7))
+                                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                                     .collect(),
                             ),
                             __XlatePyVal::Dict(
-                                &__pyt_6
-                                    .1
+                                (&__pyt_10.1)
                                     .iter()
-                                    .map(|(__pyk_8, __pyv_9)| {
+                                    .map(|(__pyk_12, __pyv_13)| {
                                         (
-                                            __XlatePyVal::Str(__pyk_8.to_string()),
-                                            __xlate_py_from_json(__pyv_9),
+                                            __XlatePyVal::Str((__pyk_12).to_string()),
+                                            __xlate_py_from_json((__pyv_13)),
                                         )
                                     })
                                     .collect(),
@@ -2598,8 +3345,16 @@ impl PollerTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (kv.deleted)
+                    .iter()
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_send_failure_keeps_record_for_retry(&mut self) {
@@ -2607,12 +3362,32 @@ impl PollerTest {
             __xlate_raise("RuntimeError", format!("{}", "discord down"));
         }
         self.channel.send = failing_send;
-        let mut kv = self._install_kv(serde_json::json!({ "job1": _record(HashMap::new()) }));
+        let mut kv = self._install_kv(serde_json::Value::Object(
+            vec![(("job1").to_string(), (_record(HashMap::new())).clone())]
+                .into_iter()
+                .collect(),
+        ));
         (self.harness._bgcut_post_pending_results()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (kv.deleted)
+                    .iter()
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("job1").to_string()),
+            match &(kv.records) {
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2658,31 +3433,31 @@ impl RegistryTest {
     }
     pub fn test_action_registered_in_make_image_genre(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
-        let mut values = GENERAL_ACTIONS
+        let mut values = (GENERAL_ACTIONS
             .iter()
             .find(|(__k, _)| *__k == "make_image")
             .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .chars()
-            .map(|__c| __c.to_string())
-            .filter_map(|__comp_item| {
-                let (_label, v) = __comp_item.clone();
-                Some(v)
-            })
-            .collect::<Vec<_>>();
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
+        .iter()
+        .cloned()
+        .filter_map(|__comp_item| {
+            let (_label, v) = __comp_item.clone();
+            Some(v)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut labels = dict(
-            GENERAL_ACTIONS
+            (GENERAL_ACTIONS
                 .iter()
                 .find(|(__k, _)| *__k == "make_image")
                 .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-                .chars()
-                .map(|__c| __c.to_string())
-                .filter_map(|__comp_item| {
-                    let (label, v) = __comp_item.clone();
-                    Some((v, label))
-                }),
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (label, v) = __comp_item.clone();
+                Some((v, label))
+            }),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2699,7 +3474,17 @@ impl RegistryTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:bg_cutout").to_string()),
+            __XlatePyVal::Set(
+                (action_registry.AI_BLOCKED_IDS)
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_result_text_includes_purpose_and_sizes(&mut self) {
         let mut text = bgcut_result_text(_record(HashMap::new()));

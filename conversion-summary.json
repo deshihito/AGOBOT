@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "078f26a553373994cf904c4bfa8ee484b114071a",
+ "engine_commit": "d48425bb6e939fbae358c38fdb2166ef037627ad",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 207103,
- "full": 170294,
- "partial": 11658,
- "converted_nodes": 181952,
- "unsupported": 25151,
- "node_coverage_percent": 87.86,
+ "total_nodes": 244445,
+ "full": 208260,
+ "partial": 12827,
+ "converted_nodes": 221087,
+ "unsupported": 23358,
+ "node_coverage_percent": 90.44,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
@@ -22,47 +22,47 @@
  "unsupported_by_node": [
   [
    "Call",
-   10955
+   9824
   ],
   [
    "MethodCall",
-   5443
+   5308
   ],
   [
    "Function",
-   3558
+   2965
   ],
   [
    "Import",
-   2879
+   2812
   ],
   [
    "Class",
-   909
+   887
   ],
   [
    "With",
-   455
-  ],
-  [
-   "Assign",
-   287
+   433
   ],
   [
    "Try",
-   156
+   277
   ],
   [
-   "AnnAssign",
-   119
+   "Assign",
+   272
   ],
   [
    "Slice",
-   103
+   124
+  ],
+  [
+   "AnnAssign",
+   101
   ],
   [
    "JoinedStr",
-   64
+   72
   ],
   [
    "Decorator",
@@ -70,34 +70,42 @@
   ],
   [
    "Starred",
-   37
+   41
   ],
   [
-   "ListComp",
-   21
-  ],
-  [
-   "Yield",
-   18
+   "DictLit",
+   35
   ],
   [
    "AsyncWith",
-   14
+   28
   ],
   [
-   "GeneratorExp",
+   "ListComp",
+   22
+  ],
+  [
+   "Yield",
+   19
+  ],
+  [
+   "BinOp",
+   13
+  ],
+  [
+   "Delete",
    12
   ],
   [
    "Subscript",
+   11
+  ],
+  [
+   "GeneratorExp",
    10
   ],
   [
-   "DictLit",
-   10
-  ],
-  [
-   "Delete",
+   "SetComp",
    9
   ],
   [
@@ -105,12 +113,8 @@
    8
   ],
   [
-   "SetComp",
-   8
-  ],
-  [
-   "BinOp",
-   7
+   "AsyncFor",
+   6
   ],
   [
    "DictComp",
@@ -126,14 +130,10 @@
   ],
   [
    "For",
-   1
+   2
   ],
   [
    "NamedExpr",
-   1
-  ],
-  [
-   "AsyncFor",
    1
   ],
   [
@@ -148,23 +148,31 @@
  "unsupported_by_reason": [
   [
    "argument type cannot be proven for assertion comparison",
-   6807
+   5432
   ],
   [
    "keyword arguments are not supported",
-   1457
+   1423
   ],
   [
    "import `discord` has no Rust mapping",
    398
   ],
   [
+   "method `get` has no rule",
+   394
+  ],
+  [
    "`with` context manager is unsupported",
-   380
+   376
   ],
   [
    "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)",
-   317
+   322
+  ],
+  [
+   "isinstance target/class is not statically known",
+   283
   ],
   [
    "import `discord.ext` has no Rust mapping",
@@ -172,47 +180,59 @@
   ],
   [
    "assignment target is unsupported",
-   247
-  ],
-  [
-   "method `get` has no rule",
-   226
-  ],
-  [
-   "isinstance target/class is not statically known",
-   161
+   228
   ],
   [
    "unittest.mock is unsupported (mock patching requires indirection the converter does not model)",
    160
   ],
   [
-   "inheritance from discord.ui.View is not supported in v1",
-   122
+   "unknown function `getattr` (no rule; not defined in this module)",
+   133
+  ],
+  [
+   "default argument requires non-literal expression or unsupported parameter signature",
+   131
+  ],
+  [
+   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
+   124
   ],
   [
    "function `setup` has unannotated parameter(s): bot",
    119
   ],
   [
+   "inheritance from discord.ui.View is not supported in v1",
+   112
+  ],
+  [
    "inheritance from commands.Cog is not supported in v1",
    109
   ],
   [
-   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   103
+   "method `strip` has no rule",
+   98
   ],
   [
    "method `Draw` has no rule",
-   90
+   95
   ],
   [
-   "inheritance from discord.ui.Modal is not supported in v1",
-   87
+   "method `update` has no rule",
+   84
   ],
   [
    "import `numpy` has no Rust mapping",
    83
+  ],
+  [
+   "inheritance from discord.ui.Modal is not supported in v1",
+   82
+  ],
+  [
+   "method `add` has no rule",
+   82
   ],
   [
    "method `assert_awaited_once` has no rule",
@@ -223,51 +243,31 @@
    82
   ],
   [
-   "default argument requires non-literal expression or unsupported parameter signature",
-   81
-  ],
-  [
-   "method `add` has no rule",
-   81
-  ],
-  [
-   "method `clear` has no rule",
-   78
-  ],
-  [
-   "unknown function `getattr` (no rule; not defined in this module)",
-   74
-  ],
-  [
-   "method `strip` has no rule",
-   74
-  ],
-  [
    "project import `core.support.storage` has unresolved symbol(s): KVStore",
-   74
+   75
   ],
   [
    "function `callback` has unannotated parameter(s): interaction",
-   71
-  ],
-  [
-   "inheritance from discord.ui.Select is not supported in v1",
-   70
+   74
   ],
   [
    "method `new` has no rule",
-   70
-  ],
-  [
-   "method `update` has no rule",
-   69
+   73
   ],
   [
    "import `PIL` has no Rust mapping",
-   67
+   68
+  ],
+  [
+   "inheritance from discord.ui.Select is not supported in v1",
+   68
   ],
   [
    "method `text` has no rule",
+   68
+  ],
+  [
+   "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
    67
   ],
   [
@@ -276,26 +276,26 @@
   ],
   [
    "method `items` has no rule",
-   66
-  ],
-  [
-   "method `values` has no rule",
-   62
+   64
   ],
   [
    "addCleanup callable form is unsupported",
    61
   ],
   [
-   "method `convert` has no rule",
-   55
-  ],
-  [
-   "inheritance from discord.ui.Button is not supported in v1",
-   54
+   "method `values` has no rule",
+   57
   ],
   [
    "unknown function `dict` (no rule; not defined in this module)",
+   56
+  ],
+  [
+   "method `convert` has no rule",
+   56
+  ],
+  [
+   "inheritance from discord.ui.Button is not supported in v1",
    54
   ],
   [
@@ -310,100 +310,100 @@
  "worst_files": [
   {
    "file": "core/general/miq/miq_styles.py",
-   "total": 3910,
-   "full": 3456,
+   "total": 3908,
+   "full": 3460,
    "partial": 25,
-   "unsupported": 429
-  },
-  {
-   "file": "tests/test_luna_ai.py",
-   "total": 2416,
-   "full": 1908,
-   "partial": 97,
-   "unsupported": 411
-  },
-  {
-   "file": "tests/test_next_impl.py",
-   "total": 2094,
-   "full": 1573,
-   "partial": 135,
-   "unsupported": 386
+   "unsupported": 423
   },
   {
    "file": "core/general/miq/miq_cards.py",
    "total": 3324,
-   "full": 2933,
+   "full": 2934,
    "partial": 11,
-   "unsupported": 380
+   "unsupported": 379
+  },
+  {
+   "file": "tests/test_next_impl.py",
+   "total": 2253,
+   "full": 1775,
+   "partial": 137,
+   "unsupported": 341
   },
   {
    "file": "tests/test_gambling.py",
-   "total": 3063,
+   "total": 3064,
    "full": 2605,
    "partial": 167,
-   "unsupported": 291
+   "unsupported": 292
   },
   {
    "file": "tests/test_circulation.py",
-   "total": 1774,
-   "full": 1359,
-   "partial": 127,
-   "unsupported": 288
-  },
-  {
-   "file": "tests/test_miq_formats.py",
-   "total": 2702,
-   "full": 2366,
-   "partial": 73,
-   "unsupported": 263
+   "total": 1775,
+   "full": 1362,
+   "partial": 126,
+   "unsupported": 287
   },
   {
    "file": "tests/test_voice_session.py",
-   "total": 1815,
+   "total": 1820,
    "full": 1545,
-   "partial": 29,
+   "partial": 33,
+   "unsupported": 242
+  },
+  {
+   "file": "tests/test_miq_formats.py",
+   "total": 2834,
+   "full": 2518,
+   "partial": 75,
    "unsupported": 241
   },
   {
    "file": "tests/test_fine_fixes.py",
-   "total": 1361,
-   "full": 1024,
-   "partial": 117,
-   "unsupported": 220
+   "total": 1411,
+   "full": 1077,
+   "partial": 118,
+   "unsupported": 216
+  },
+  {
+   "file": "tests/test_luna_ai.py",
+   "total": 2974,
+   "full": 2664,
+   "partial": 107,
+   "unsupported": 203
   },
   {
    "file": "tests/test_workshop.py",
-   "total": 1133,
-   "full": 855,
+   "total": 1215,
+   "full": 953,
    "partial": 66,
-   "unsupported": 212
+   "unsupported": 196
   },
   {
    "file": "tests/test_items_expansion.py",
-   "total": 1340,
-   "full": 1053,
-   "partial": 89,
-   "unsupported": 198
+   "total": 1414,
+   "full": 1153,
+   "partial": 90,
+   "unsupported": 171
+  },
+  {
+   "file": "core/support/server_assist/features/luna_ai.py",
+   "total": 3189,
+   "full": 2910,
+   "partial": 111,
+   "unsupported": 168
   },
   {
    "file": "tests/test_worldbox_economy.py",
-   "total": 1186,
-   "full": 965,
-   "partial": 39,
-   "unsupported": 182
-  },
-  {
-   "file": "tests/test_safety_misc.py",
-   "total": 1104,
-   "full": 830,
-   "partial": 105,
-   "unsupported": 169
+   "total": 1355,
+   "full": 1150,
+   "partial": 38,
+   "unsupported": 167
   },
   {
    "file": "tests/test_sokunuke_rta_improvements.py",
    "total": 1169,
-   "full": 886,
-   "partial": 117,
+   "full": 896,
+   "partial": 107,
    "unsupported": 166
   },
   {
@@ -414,109 +414,109 @@
    "unsupported": 163
   },
   {
+   "file": "tests/test_safety_misc.py",
+   "total": 1136,
+   "full": 866,
+   "partial": 108,
+   "unsupported": 162
+  },
+  {
    "file": "tests/test_nurupo_rta.py",
    "total": 1194,
-   "full": 986,
-   "partial": 48,
+   "full": 985,
+   "partial": 49,
    "unsupported": 160
   },
   {
-   "file": "tests/test_command_catalog.py",
-   "total": 1231,
-   "full": 1002,
-   "partial": 70,
-   "unsupported": 159
-  },
-  {
-   "file": "tests/test_nyokki.py",
-   "total": 1155,
-   "full": 980,
-   "partial": 23,
-   "unsupported": 152
-  },
-  {
    "file": "tests/test_server_analytics.py",
-   "total": 926,
-   "full": 735,
+   "total": 915,
+   "full": 722,
    "partial": 39,
-   "unsupported": 152
+   "unsupported": 154
   },
   {
-   "file": "tests/test_board_ai.py",
-   "total": 843,
-   "full": 674,
-   "partial": 28,
-   "unsupported": 141
+   "file": "tests/test_command_catalog.py",
+   "total": 1341,
+   "full": 1112,
+   "partial": 77,
+   "unsupported": 152
   },
   {
    "file": "core/support/sns.py",
-   "total": 1088,
-   "full": 914,
+   "total": 1087,
+   "full": 909,
    "partial": 37,
-   "unsupported": 137
+   "unsupported": 141
   },
   {
-   "file": "tests/test_seizon.py",
-   "total": 1171,
-   "full": 994,
-   "partial": 40,
+   "file": "tests/test_board_ai.py",
+   "total": 908,
+   "full": 734,
+   "partial": 37,
    "unsupported": 137
   },
   {
    "file": "tests/test_support.py",
    "total": 966,
-   "full": 769,
-   "partial": 60,
+   "full": 770,
+   "partial": 59,
    "unsupported": 137
   },
   {
-   "file": "tests/test_economy_inflation_plan_a.py",
-   "total": 1115,
-   "full": 899,
-   "partial": 88,
-   "unsupported": 128
+   "file": "tests/test_seizon.py",
+   "total": 1169,
+   "full": 993,
+   "partial": 41,
+   "unsupported": 135
   },
   {
    "file": "tests/test_chess_ai.py",
-   "total": 769,
-   "full": 621,
-   "partial": 24,
-   "unsupported": 124
-  },
-  {
-   "file": "tests/test_news_notify.py",
-   "total": 853,
-   "full": 712,
-   "partial": 19,
-   "unsupported": 122
-  },
-  {
-   "file": "tests/test_items.py",
-   "total": 685,
-   "full": 514,
-   "partial": 50,
-   "unsupported": 121
-  },
-  {
-   "file": "tests/test_garden.py",
-   "total": 653,
-   "full": 514,
-   "partial": 22,
-   "unsupported": 117
+   "total": 810,
+   "full": 663,
+   "partial": 28,
+   "unsupported": 119
   },
   {
    "file": "tests/test_safety_money.py",
-   "total": 999,
-   "full": 825,
-   "partial": 57,
-   "unsupported": 117
+   "total": 1043,
+   "full": 874,
+   "partial": 59,
+   "unsupported": 110
   },
   {
    "file": "tests/test_all_commands.py",
-   "total": 858,
-   "full": 655,
-   "partial": 88,
-   "unsupported": 115
+   "total": 874,
+   "full": 676,
+   "partial": 90,
+   "unsupported": 108
+  },
+  {
+   "file": "tests/test_board_image.py",
+   "total": 583,
+   "full": 467,
+   "partial": 13,
+   "unsupported": 103
+  },
+  {
+   "file": "tests/test_economy_inflation_plan_a.py",
+   "total": 1239,
+   "full": 1036,
+   "partial": 102,
+   "unsupported": 101
+  },
+  {
+   "file": "tests/test_items.py",
+   "total": 791,
+   "full": 640,
+   "partial": 50,
+   "unsupported": 101
+  },
+  {
+   "file": "tests/test_errorhandler.py",
+   "total": 686,
+   "full": 559,
+   "partial": 27,
+   "unsupported": 100
   }
  ]
 }

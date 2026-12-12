@@ -136,7 +136,7 @@
    "src": "core/vc/music/loader.py:178:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `enqueue_track` has unannotated parameter(s): track, auto"
+   "reason": "function `enqueue_track` has unannotated parameter(s): track"
   }
  ],
  "partial_notes": [

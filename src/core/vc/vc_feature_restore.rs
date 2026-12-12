@@ -12,6 +12,10 @@
 //! 音楽スナップショットと同じく、永続化の失敗で機能自体を止めることはしない
 //! （全て握ってログだけ残す）。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -241,11 +245,7 @@ pub fn _key(guild_id: i64, feature: String) -> String {
     format!("{}:{}", (guild_id as i64), feature)
 }
 
-// UNIMPLEMENTED: function `save_feature` has unannotated parameter(s): entry (core/vc/vc_feature_restore.py:37:0)
-
-// UNIMPLEMENTED: function `update_settings` has unannotated parameter(s): settings (core/vc/vc_feature_restore.py:53:0)
-
-pub fn clear_feature(feature: String, guild_id: i64) {
+pub fn save_feature(feature: String, guild_id: i64, entry: &Value) {
     if voice_restore.is_none() {
         return;
     }
@@ -256,7 +256,10 @@ pub fn clear_feature(feature: String, guild_id: i64) {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut store = voice_restore.get_store();
-                store.set_entry(SECTION, _key(guild_id, feature), ());
+                let mut payload = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
+                // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:44:8)
+                // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:45:8)
+                store.set_entry(SECTION, _key(guild_id, feature), payload);
                 store.maybe_flush();
                 None
             }));
@@ -274,7 +277,7 @@ pub fn clear_feature(feature: String, guild_id: i64) {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
-                                    "guild {}: {} の再開用スナップショットの削除に失敗しました",
+                                    "guild {}: {} の再開用スナップショットの保存に失敗しました",
                                     guild_id, feature
                                 ));
                                 None
@@ -305,9 +308,7 @@ pub fn clear_feature(feature: String, guild_id: i64) {
     }
 }
 
-// UNIMPLEMENTED: function feature_entries: return type annotation has no Rust equivalent in v1 (core/vc/vc_feature_restore.py:84:0)
-
-pub fn flush_store() {
+pub fn update_settings(feature: String, guild_id: i64, settings: &Value) {
     if voice_restore.is_none() {
         return;
     }
@@ -317,7 +318,15 @@ pub fn flush_store() {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                voice_restore.get_store().flush();
+                let mut store = voice_restore.get_store();
+                let mut entry = store.get_entry(SECTION, _key(guild_id, feature));
+                if entry.is_none() {
+                    return Some(());
+                }
+                // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:62:8)
+                // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:63:8)
+                store.set_entry(SECTION, _key(guild_id, feature), entry);
+                store.maybe_flush();
                 None
             }));
         match __try_res_4 {
@@ -334,8 +343,8 @@ pub fn flush_store() {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
-                                    "{}",
-                                    "再開用スナップショットの保存に失敗しました"
+                                    "guild {}: {} の設定スナップショットの更新に失敗しました",
+                                    guild_id, feature
                                 ));
                                 None
                             },
@@ -365,28 +374,165 @@ pub fn flush_store() {
     }
 }
 
+pub fn clear_feature(feature: String, guild_id: i64) {
+    if voice_restore.is_none() {
+        return;
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<()> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut store = voice_restore.get_store();
+                store.set_entry(SECTION, _key(guild_id, feature), ());
+                store.maybe_flush();
+                None
+            }));
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "guild {}: {} の再開用スナップショットの削除に失敗しました",
+                                    guild_id, feature
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
+            return;
+        }
+    }
+}
+
+pub fn feature_entries(feature: String) -> HashMap<i64, Value> {
+    if voice_restore.is_none() {
+        return HashMap::new();
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (section) escape into enclosing scope (core/vc/vc_feature_restore.py:88:4)
+    let mut suffix = format!(":{}", feature);
+    let mut entries: HashMap<i64, Value> = HashMap::new();
+    for (key, value) in section.iter() {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            || !(format!("{}", key).ends_with(&suffix))
+        {
+            continue;
+        }
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/vc_feature_restore.py:98:8)
+        entries.insert(guild_id, value);
+    }
+    entries
+}
+
+pub fn flush_store() {
+    if voice_restore.is_none() {
+        return;
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<()> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                voice_restore.get_store().flush();
+                None
+            }));
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "再開用スナップショットの保存に失敗しました"
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return;
+        }
+    }
+}
+
 // UNIMPLEMENTED: function `has_humans` has unannotated parameter(s): channel (core/vc/vc_feature_restore.py:115:0)
 
-// UNIMPLEMENTED: function `resolve_user` has unannotated parameter(s): guild, snapshot (core/vc/vc_feature_restore.py:121:0)
+// UNIMPLEMENTED: function `resolve_user` has unannotated parameter(s): guild (core/vc/vc_feature_restore.py:121:0)
 
-// UNIMPLEMENTED: function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user, settings (core/vc/vc_feature_restore.py:133:0)
+// UNIMPLEMENTED: function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user (core/vc/vc_feature_restore.py:133:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<()> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // project import `core.vc` resolved via crate::
                     None
                 }));
-            match __try_res_8 {
+            match __try_res_16 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_17 = __r;
                     } else {
                     }
                 }
@@ -394,32 +540,32 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_19 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let mut voice_restore = ();
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_19 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_17 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_18 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_18 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_18 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_18 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_17 {
                 return;
             }
         }

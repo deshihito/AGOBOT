@@ -169,7 +169,7 @@ impl std::fmt::Display for QuickError {
 
 // UNIMPLEMENTED: function `_send_ephemeral` has unannotated parameter(s): interaction (core/general/quick/cog.py:87:0)
 
-// UNIMPLEMENTED: function `dispatch_action` has unannotated parameter(s): bot, interaction, spec, params (core/general/quick/cog.py:94:0)
+// UNIMPLEMENTED: function `dispatch_action` has unannotated parameter(s): bot, interaction, spec (core/general/quick/cog.py:94:0)
 
 // UNIMPLEMENTED: function `missing_required_params` has unannotated parameter(s): spec (core/general/quick/cog.py:138:0)
 

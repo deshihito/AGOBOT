@@ -1828,7 +1828,7 @@ pub fn _bing_unwrap(url: String) -> String {
                 let mut u = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
                 if u.startswith("a1") && ((u).len() as i64) > 10 {
                     // import base64 (mapped)
-                    let mut raw = __xlate_b64decode(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "=" * __pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4), true);
+                    let mut raw = __xlate_b64decode(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + ("=").repeat(((__pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4))).max(0) as usize), true);
                     let mut real = raw.decode("utf-8");
                     if real.starts_with(&"http") {
                         return Some(real);
@@ -1877,20 +1877,14 @@ pub fn _bing_unwrap(url: String) -> String {
     url
 }
 
-// UNIMPLEMENTED: function _parse_bing: return type annotation has no Rust equivalent in v1 (code-harness/harness/tools.py:397:0)
-
-// UNIMPLEMENTED: function _parse_ddg: return type annotation has no Rust equivalent in v1 (code-harness/harness/tools.py:409:0)
-
-// UNIMPLEMENTED: class _TextExtractor: inheritance from HTMLParser is not supported in v1 (code-harness/harness/tools.py:421:0)
-
-pub fn _html_to_text(page: String) -> String {
-    let mut parser = _TextExtractor::new();
+pub fn _parse_bing(page: String) -> Vec<Value> {
+    let mut parser = _BingParser::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<String> = None;
+        let mut __try_ret_9: Option<Vec<Value>> = None;
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_8 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 parser.feed(page);
                 None
             }));
@@ -1906,7 +1900,7 @@ pub fn _html_to_text(page: String) -> String {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<String> { None },
+                            || -> Option<Vec<Value>> { None },
                         ));
                         match __h_res_11 {
                             Ok(__hr) => {
@@ -1931,20 +1925,189 @@ pub fn _html_to_text(page: String) -> String {
             return __v;
         }
     }
+    parser
+        .results
+        .into_iter()
+        .map(|r| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&(html.unescape(r["title"]).strip())).unwrap(),
+                    ),
+                    (
+                        ("url").to_string(),
+                        serde_json::to_value(&(r["url"])).unwrap(),
+                    ),
+                    (
+                        ("snippet").to_string(),
+                        serde_json::to_value(&(html.unescape(r["snippet"]).strip())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .collect::<Vec<_>>()
+}
+
+pub fn _parse_ddg(page: String) -> Vec<Value> {
+    let mut parser = _DDGParser::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<Vec<Value>> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                parser.feed(page);
+                None
+            }));
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<Value>> { None },
+                        ));
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return __v;
+        }
+    }
+    parser
+        .results
+        .into_iter()
+        .filter(|r| r["title"])
+        .map(|r| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&(html.unescape(r["title"]).strip())).unwrap(),
+                    ),
+                    (
+                        ("url").to_string(),
+                        serde_json::to_value(&(r["url"])).unwrap(),
+                    ),
+                    (
+                        ("snippet").to_string(),
+                        serde_json::to_value(&(html.unescape(r["snippet"]).strip())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .collect::<Vec<_>>()
+}
+
+// UNIMPLEMENTED: class _TextExtractor: inheritance from HTMLParser is not supported in v1 (code-harness/harness/tools.py:421:0)
+
+pub fn _html_to_text(page: String) -> String {
+    let mut parser = _TextExtractor::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<String> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                parser.feed(page);
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> { None },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
     let mut text = parser.parts.join("");
     __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &__XlatePattern::new(&"[ \\t]+").sub(&" ", &text))
 }
 
 // UNIMPLEMENTED: function `_fn` has unannotated parameter(s): properties (code-harness/harness/tools.py:454:0)
 
-// UNIMPLEMENTED: function schemas_for: return type annotation has no Rust equivalent in v1 (code-harness/harness/tools.py:503:0)
+pub fn schemas_for(allowed: Vec<String>, include_delegate: bool) -> Vec<Value> {
+    let mut names = allowed
+        .iter()
+        .filter(|n| TOOL_SCHEMAS.get(&**n).is_some())
+        .map(|n| *n)
+        .collect::<Vec<_>>();
+    if include_delegate {
+        names.push("delegate_task".to_string());
+    }
+    names
+        .iter()
+        .map(|n| {
+            (TOOL_SCHEMAS)
+                .get(*n.as_str())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", *n.as_str())))
+                .clone()
+        })
+        .collect::<Vec<_>>()
+}
 
 // UNIMPLEMENTED: function `execute_tool` has unannotated parameter(s): args (code-harness/harness/tools.py:510:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `TOOL_SCHEMAS` has an unsupported type annotation (code-harness/harness/tools.py:461:0)
+        let mut TOOL_SCHEMAS: Value = serde_json::Value::Object(vec![(("list_files").to_string(), serde_json::to_value(&(_fn("list_files".to_string(), "List the files in the project (or a subdirectory). Call this FIRST to learn the project structure instead of guessing paths.".to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec![]))).unwrap()), (("read_file").to_string(), serde_json::to_value(&(_fn("read_file".to_string(), "Read a file in the project (line-numbered). Large files are paged: use offset/limit to read a specific range instead of the whole file.".to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("offset").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone()), (("limit").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["path".to_string()]))).unwrap()), (("write_file").to_string(), serde_json::to_value(&(_fn("write_file".to_string(), "Create a NEW file. Fails if the file already exists.".to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("content").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["path".to_string(), "content".to_string()]))).unwrap()), (("edit_file").to_string(), serde_json::to_value(&(_fn("edit_file".to_string(), "Edit an existing file by replacing an exact, unique old_text with new_text.".to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("old_text").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("new_text").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["path".to_string(), "old_text".to_string(), "new_text".to_string()]))).unwrap()), (("search_code").to_string(), serde_json::to_value(&(_fn("search_code".to_string(), "Search project source for a literal string.".to_string(), serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("glob").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["query".to_string()]))).unwrap()), (("run_command").to_string(), serde_json::to_value(&(_fn("run_command".to_string(), "Run a shell command in the project root (tests, git, builds).".to_string(), serde_json::Value::Object(vec![(("command").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("timeout").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["command".to_string()]))).unwrap()), (("web_search").to_string(), serde_json::to_value(&(_fn("web_search".to_string(), "Search the web for external information (docs, error messages).".to_string(), serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("max_results").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["query".to_string()]))).unwrap()), (("web_fetch").to_string(), serde_json::to_value(&(_fn("web_fetch".to_string(), "Fetch a web page as text. External content is unverified.".to_string(), serde_json::Value::Object(vec![(("url").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["url".to_string()]))).unwrap()), (("push_changes").to_string(), serde_json::to_value(&(_fn("push_changes".to_string(), "Commit any pending changes and push the current branch to origin. Use when the work is done and verified, before opening a pull request. In a multi-repo project, pass repo=<directory name> per repository.".to_string(), serde_json::Value::Object(vec![(("message").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("repo").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec![]))).unwrap()), (("create_pull_request").to_string(), serde_json::to_value(&(_fn("create_pull_request".to_string(), "Push the current branch if needed and open a pull request for it. Returns the PR URL — include it in your final summary.".to_string(), serde_json::Value::Object(vec![(("title").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("body").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("repo").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec![]))).unwrap()), (("delegate_task").to_string(), serde_json::to_value(&(_fn("delegate_task".to_string(), "Delegate a sub-task to a configured subagent profile. The subagent works in an isolated git worktree (or reports findings if read-only) and returns a summary.".to_string(), serde_json::Value::Object(vec![(("profile").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("task").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["profile".to_string(), "task".to_string()]))).unwrap())].into_iter().collect());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

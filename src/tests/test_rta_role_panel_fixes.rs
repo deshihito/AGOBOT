@@ -722,6 +722,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1980,7 +2039,7 @@ impl FakeSettingsStore {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    serde_json::json!({})
+                    serde_json::Value::Object(vec![].into_iter().collect())
                 }
             }),
         );
@@ -2005,8 +2064,8 @@ impl FakeVoiceChannel {
             connect: None,
             voice_states: serde_json::Value::Null,
         };
-        __this.connect = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
-        __this.voice_states = serde_json::json!({});
+        __this.connect = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.voice_states = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
 }
@@ -2130,26 +2189,35 @@ impl SokuNukeRtaFixTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut voice_client = __XlateNamespace::new(vec![(
             "is_connected".to_string(),
-            serde_json::json!(|| false),
+            serde_json::to_value(&(|| false)).unwrap(),
         )]);
-        let mut guild = FakeGuild::new(serde_json::json!(voice_client));
+        let mut guild = FakeGuild::new(serde_json::to_value(&(voice_client)).unwrap());
         let mut member = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(2)),
-            ("bot".to_string(), serde_json::json!(false)),
-            ("guild".to_string(), serde_json::json!(guild)),
+            ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
         ]);
         let mut state = __XlateNamespace::new(vec![
-            ("channel".to_string(), serde_json::json!(guild.channel)),
-            ("member".to_string(), serde_json::json!(member)),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(guild.channel)).unwrap(),
+            ),
+            (
+                "member".to_string(),
+                serde_json::to_value(&(member)).unwrap(),
+            ),
         ]);
-        guild.channel.voice_states[member.get_attr("id")] = serde_json::json!(state);
+        guild.channel.voice_states[member.get_attr("id")] = serde_json::to_value(&(state)).unwrap();
         guild.voice_channels.push(guild.channel);
         (SokuNukeRta(__XlateNamespace::new(vec![])).on_voice_state_update(
             member,
-            __XlateNamespace::new(vec![("channel".to_string(), serde_json::json!(()))]),
             __XlateNamespace::new(vec![(
                 "channel".to_string(),
-                serde_json::json!(guild.channel),
+                serde_json::to_value(&(())).unwrap(),
+            )]),
+            __XlateNamespace::new(vec![(
+                "channel".to_string(),
+                serde_json::to_value(&(guild.channel)).unwrap(),
             )]),
         ))
         .await;
@@ -2157,23 +2225,51 @@ impl SokuNukeRtaFixTest {
     }
     pub async fn test_leaderboard_disables_mentions(&mut self) {
         // project import `core.game.sokunuke_rta.cog` resolved via crate::
-        let mut store = FakeSettingsStore::new(
-            serde_json::json!({ "records": vec![serde_json::json!({ "user_id": "2", "elapsed": 1.5 })] }),
-        );
+        let mut store = FakeSettingsStore::new(serde_json::Value::Object(
+            vec![(
+                ("records").to_string(),
+                serde_json::to_value(
+                    &(vec![(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&("2")).unwrap(),
+                            ),
+                            (
+                                ("elapsed").to_string(),
+                                serde_json::to_value(&(1.5)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone()]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut old_store = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut interaction = __XlateNamespace::new(vec![
-            ("guild_id".to_string(), serde_json::json!(1)),
+            ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(2)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
-            ("followup".to_string(), serde_json::json!(followup)),
+            (
+                "followup".to_string(),
+                serde_json::to_value(&(followup)).unwrap(),
+            ),
         ]);
         (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
         let mut allowed = followup.get_attr("send").await_args.kwargs["allowed_mentions"];
@@ -2253,23 +2349,40 @@ impl RolePanelMentionFixTest {
         __errs
     }
     pub async fn test_panel_send_disables_role_mentions(&mut self) {
-        let mut channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        channel.set_attr("mention", serde_json::json!("<#10>"));
+        let mut channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        channel.set_attr("mention", serde_json::to_value(&("<#10>")).unwrap());
         let mut guild = FakeGuild::new(serde_json::Value::Null);
         guild.channel = channel;
         let mut parent = __XlateNamespace::new(vec![
             (
                 "settings".to_string(),
-                serde_json::json!({ "enabled": true, "roles": vec![10] }),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("enabled").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("roles").to_string(),
+                            serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()]))
+                                .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ),
-            ("panel_channel_id".to_string(), serde_json::json!(10)),
+            (
+                "panel_channel_id".to_string(),
+                serde_json::to_value(&(10)).unwrap(),
+            ),
             (
                 "can_manage".to_string(),
-                serde_json::json!(|interaction| true),
+                serde_json::to_value(&(|interaction| true)).unwrap(),
             ),
         ]);
         let mut button = RolePanelSendButton(parent);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::json!(guild)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (button.callback(interaction)).await;
         let mut allowed = channel.get_attr("send").await_args.kwargs["allowed_mentions"];
         todo!(

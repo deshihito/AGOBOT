@@ -2,9 +2,9 @@
  "source": "tests/test_bump_rta_record_ranks.py",
  "from": "python",
  "to": "rust",
- "total": 1231,
- "full": 1175,
- "partial": 19,
+ "total": 1253,
+ "full": 1192,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_record_ranks.py:20:0",
@@ -73,10 +73,34 @@
    "reason": "return type of `execute` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:87:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `rpc_calls` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_bump_rta_record_ranks.py:104:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `table` has unannotated parameter(s): name"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:107:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `rpc` has unannotated parameter(s): name, params"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:110:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_match` has unannotated parameter(s): row, filters"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:113:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_query` has unannotated parameter(s): query"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:139:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_rpc` has unannotated parameter(s): name, params"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:229:0",
@@ -277,6 +301,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:94:22",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:247:0",

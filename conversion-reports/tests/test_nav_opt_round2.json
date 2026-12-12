@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 83,
- "full": 68,
+ "full": 70,
  "partial": 3,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE"
-  },
-  {
-   "src": "tests/test_nav_opt_round2.py:16:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nav_opt_round2.py:17:8",
@@ -65,12 +59,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
-  },
-  {
-   "src": "tests/test_nav_opt_round2.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nav_opt_round2.py:42:8",

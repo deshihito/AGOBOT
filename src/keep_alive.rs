@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -970,6 +972,61 @@ impl __XlatePattern {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
     }
 }
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -1496,8 +1553,8 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("keep_alive"))
 }
 
-pub fn __global__bot() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__bot() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1563,7 +1620,9 @@ pub fn home() -> String {
     "alive".to_string()
 }
 
-// UNIMPLEMENTED: function `configure_coder` has unannotated parameter(s): bot (keep_alive.py:132:0)
+pub fn configure_coder(bot: &Value) {
+    *__global__bot().lock().unwrap() = Some(bot);
+}
 
 pub fn _authorized(expected_path: String) -> bool {
     if request.method != "POST" || request.path != expected_path {
@@ -1613,14 +1672,38 @@ pub fn _authorized(expected_path: String) -> bool {
         return false;
     }
     let mut now = __xlate_monotonic();
-    // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:161:4)
+    let __lock_0 = {
+        let __l = _nonce_lock;
+        __l.acquire();
+        __l
+    };
+    if now >= _next_nonce_cleanup {
+        for (used_nonce, expires_at) in __data__used_nonces()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            if expires_at <= now {
+                // UNIMPLEMENTED: statement Delete is not supported in v1 (keep_alive.py:165:20)
+            }
+        }
+        let mut _next_nonce_cleanup = now + 10.0;
+    }
+    if __data__used_nonces().contains_key(&nonce) {
+        return false;
+    }
+    __data__used_nonces().insert(nonce, now + (_SIGNATURE_TTL_SECONDS as f64));
+    __lock_0.release();
     true
 }
 
 pub fn _within_rate_limit(user_id: String) -> bool {
     let mut now = __xlate_monotonic();
     let mut requests = _recent_requests[user_id];
-    while requests && now - requests[0 as usize] >= (_WINDOW_SECONDS as f64) {
+    while requests && now - requests[0 as usize] >= _WINDOW_SECONDS {
         requests.popleft();
     }
     if ((requests).len() as i64) >= _MAX_REQUESTS_PER_WINDOW {
@@ -1633,11 +1716,112 @@ pub fn _within_rate_limit(user_id: String) -> bool {
 pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id: String) -> bool {
     let mut now = __xlate_monotonic();
     let mut key = (user_id, guild_id, channel_id);
-    // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:188:4)
+    let __lock_1 = {
+        let __l = _activity_rate_lock;
+        __l.acquire();
+        __l
+    };
+    let mut requests = _activity_requests[key];
+    while requests && now - requests[0 as usize] >= _WINDOW_SECONDS {
+        requests.popleft();
+    }
+    if ((requests).len() as i64) >= _ACTIVITY_MAX_REQUESTS_PER_WINDOW {
+        return false;
+    }
+    requests.append(now);
+    __lock_1.release();
     true
 }
 
-// UNIMPLEMENTED: function _fetch_activity_music_snapshot: return type annotation has no Rust equivalent in v1 (keep_alive.py:198:0)
+pub async fn _fetch_activity_music_snapshot(
+    guild_id: i64,
+    channel_id: i64,
+    user_id: i64,
+) -> Option<Value> {
+    if __global__bot().lock().unwrap().clone().is_none() {
+        return None;
+    }
+    let mut guild = __global__bot().lock().unwrap().clone().get_guild(guild_id);
+    if guild.is_none() {
+        return None;
+    }
+    let mut member = guild.get_member(user_id);
+    let mut voice = if member.is_some() {
+        getattr(member, "voice", ())
+    } else {
+        ()
+    };
+    let mut member_channel = {
+        let _ = &{
+            let _ = &voice;
+            ()
+        };
+        ()
+    };
+    if member_channel != channel_id {
+        return None;
+    }
+    let mut voice_client = getattr(guild, "voice_client", ());
+    let mut voice_channel = {
+        let _ = &{
+            let _ = &voice_client;
+            ()
+        };
+        ()
+    };
+    if voice_client.is_none() || !(voice_client.is_connected()) || voice_channel != channel_id {
+        return Some(serde_json::Value::Object(
+            vec![
+                (
+                    ("status").to_string(),
+                    serde_json::to_value(&("idle")).unwrap(),
+                ),
+                (
+                    ("serverTime").to_string(),
+                    serde_json::to_value(
+                        &(__xlate_round_f64(
+                            std::time::SystemTime::now()
+                                .duration_since(std::time::UNIX_EPOCH)
+                                .unwrap()
+                                .as_secs_f64(),
+                            Some(3),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    let mut cog = __global__bot().lock().unwrap().clone().get_cog("VoiceCog");
+    if cog.is_none() {
+        return Some(serde_json::Value::Object(
+            vec![
+                (
+                    ("status").to_string(),
+                    serde_json::to_value(&("idle")).unwrap(),
+                ),
+                (
+                    ("serverTime").to_string(),
+                    serde_json::to_value(
+                        &(__xlate_round_f64(
+                            std::time::SystemTime::now()
+                                .duration_since(std::time::UNIX_EPOCH)
+                                .unwrap()
+                                .as_secs_f64(),
+                            Some(3),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    Some(cog.activity_snapshot(guild_id))
+}
 
 #[derive(Clone, Debug)]
 pub struct _HlsFailed {
@@ -1661,15 +1845,45 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
     // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (keep_alive.py:253:4)
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<()> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-            || -> Option<()> {
-                let mut options = serde_json::json!({ "format": "bestvideo[height<=720]/best[height<=720]/best", "noplaylist": true, "quiet": true, "no_warnings": true, "socket_timeout": 10 });
+        let mut __try_ret_3: Option<()> = None;
+        let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_2 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut options = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("format").to_string(),
+                            serde_json::to_value(
+                                &("bestvideo[height<=720]/best[height<=720]/best"),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("noplaylist").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("quiet").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("no_warnings").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("socket_timeout").to_string(),
+                            serde_json::to_value(&(10)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
                 // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:265:8)
                 let (mut stream_url, mut headers) = _pick_video_source(info);
                 let mut header_value = headers
-                    .items()
+                    .as_object()
+                    .unwrap()
+                    .iter()
                     .into_iter()
                     .filter_map(|__comp_item| {
                         let (key, value) = __comp_item.clone();
@@ -1725,7 +1939,13 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     manifest.to_string_lossy().into_owned(),
                 ];
                 let mut process = subprocess.Popen(command);
-                // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:295:8)
+                let __lock_5 = {
+                    let __l = _video_lock;
+                    __l.acquire();
+                    __l
+                };
+                _hls_processes[video_id] = serde_json::to_value(&(process)).unwrap();
+                __lock_5.release();
                 // UNIMPLEMENTED: function `read_ffmpeg_errors` has unannotated parameter(s): proc (keep_alive.py:298:8)
                 Thread().start();
                 let mut deadline = __xlate_monotonic() + (_HLS_MANIFEST_WAIT_SECONDS as f64);
@@ -1760,14 +1980,19 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                         ),
                     );
                 }
-                // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:321:8)
+                let __lock_6 = {
+                    let __l = _video_lock;
+                    __l.acquire();
+                    __l
+                };
+                __data__video_status().insert(video_id, "ready");
+                __lock_6.release();
                 None
-            },
-        ));
-        match __try_res_0 {
+            }));
+        match __try_res_2 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_3 = __r;
                 } else {
                 }
             }
@@ -1775,7 +2000,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let e: String = __exc.msg.clone();
                                 let mut detail = __xlate_slice_str(
@@ -1788,30 +2013,38 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                 if process.is_some() && process.poll().is_none() {
                                     process.terminate();
                                 }
-                                // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:329:8)
+                                let __lock_8 = {
+                                    let __l = _video_lock;
+                                    __l.acquire();
+                                    __l
+                                };
+                                __data__video_status().insert(video_id, "error");
+                                __data__video_errors()
+                                    .insert(video_id, (__xlate_monotonic(), detail));
+                                __lock_8.release();
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_7 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_3 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_4 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_4 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_4 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_3 {
             return;
         }
     }
@@ -1845,7 +2078,31 @@ pub fn _hls_cleanup_worker() {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64();
-        // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:538:8)
+        let __lock_9 = {
+            let __l = _video_lock;
+            __l.acquire();
+            __l
+        };
+        for (vid, proc) in _hls_processes
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .collect::<Vec<_>>()
+        {
+            if now - __data__hls_last_access().get(&vid).cloned().unwrap_or(0)
+                <= (__data__HLS_CACHE_TTL_SECONDS() as f64)
+            {
+                continue;
+            }
+            if proc.poll().is_none() {
+                proc.terminate();
+            }
+            _hls_processes.pop(vid, ());
+            __data__video_status().remove(&vid).unwrap_or(());
+            __data__video_errors().remove(&vid).unwrap_or(());
+        }
+        __lock_9.release();
         if _HLS_CACHE_DIR.exists() {
             for d in std::fs::read_dir(&_HLS_CACHE_DIR)
                 .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
@@ -1855,13 +2112,11 @@ pub fn _hls_cleanup_worker() {
                 if d.is_dir() {
                     {
                         __xlate_install_exc_hook();
-                        let mut __try_ret_5: Option<()> = None;
-                        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-                        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let mut __try_ret_11: Option<()> = None;
+                        let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                if now - d.stat().st_mtime
-                                    > (__data__HLS_CACHE_TTL_SECONDS() as f64)
-                                {
+                                if now - d.stat().st_mtime > __data__HLS_CACHE_TTL_SECONDS() {
                                     {
                                         let _ = std::fs::remove_dir_all(&d);
                                     };
@@ -1869,10 +2124,10 @@ pub fn _hls_cleanup_worker() {
                                 None
                             },
                         ));
-                        match __try_res_4 {
+                        match __try_res_10 {
                             Ok(__r) => {
                                 if __r.is_some() {
-                                    __try_ret_5 = __r;
+                                    __try_ret_11 = __r;
                                 } else {
                                 }
                             }
@@ -1880,29 +2135,29 @@ pub fn _hls_cleanup_worker() {
                                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                     let __exc = __exc.clone();
                                     if __xlate_exc_matches(&__exc, "Exception") {
-                                        let __h_res_7 = std::panic::catch_unwind(
+                                        let __h_res_13 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                         );
-                                        match __h_res_7 {
+                                        match __h_res_13 {
                                             Ok(__hr) => {
-                                                __try_ret_5 = __hr;
+                                                __try_ret_11 = __hr;
                                             }
                                             Err(__hp) => {
-                                                __try_pend_6 = Some(__hp);
+                                                __try_pend_12 = Some(__hp);
                                             }
                                         }
                                     } else {
-                                        __try_pend_6 = Some(__payload);
+                                        __try_pend_12 = Some(__payload);
                                     }
                                 } else {
-                                    __try_pend_6 = Some(__payload);
+                                    __try_pend_12 = Some(__payload);
                                 }
                             }
                         }
-                        if let Some(__p) = __try_pend_6 {
+                        if let Some(__p) = __try_pend_12 {
                             std::panic::resume_unwind(__p);
                         }
-                        if let Some(__v) = __try_ret_5 {
+                        if let Some(__v) = __try_ret_11 {
                             return;
                         }
                     }

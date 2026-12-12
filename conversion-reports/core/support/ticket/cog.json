@@ -2,9 +2,9 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 109,
- "full": 71,
- "partial": 9,
+ "total": 666,
+ "full": 598,
+ "partial": 32,
  "unsupported": [
   {
    "src": "core/support/ticket/cog.py:11:0",
@@ -37,40 +37,88 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "core/support/ticket/cog.py:31:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_int_list` has unannotated parameter(s): value"
+   "src": "core/support/ticket/cog.py:57:40",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/ticket/cog.py:43:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize_types` has unannotated parameter(s): value"
+   "src": "core/support/ticket/cog.py:74:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
   },
   {
-   "src": "core/support/ticket/cog.py:71:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function parse_ticket_types: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/ticket/cog.py:75:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/ticket/cog.py:98:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_ticket_types` has unannotated parameter(s): types"
+   "src": "core/support/ticket/cog.py:78:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
   },
   {
-   "src": "core/support/ticket/cog.py:107:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_normalize_assignments` has unannotated parameter(s): value"
+   "src": "core/support/ticket/cog.py:78:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
   },
   {
-   "src": "core/support/ticket/cog.py:119:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_transcript` has unannotated parameter(s): messages"
+   "src": "core/support/ticket/cog.py:78:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:82:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:85:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:85:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:86:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:87:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:90:18",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/ticket/cog.py:124:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/support/ticket/cog.py:124:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
   },
   {
    "src": "core/support/ticket/cog.py:143:0",
@@ -79,16 +127,10 @@
    "reason": "function `get_ticket_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/ticket/cog.py:181:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_ticket_embed` has unannotated parameter(s): settings"
-  },
-  {
-   "src": "core/support/ticket/cog.py:205:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/ticket/cog.py:209:24",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/ticket/cog.py:226:22",
@@ -235,6 +277,120 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/ticket/cog.py:35:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:47:27",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/ticket/cog.py:48:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:52:23",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "casefold covers common full-fold mappings; rare codepoints may differ"
+  },
+  {
+   "src": "core/support/ticket/cog.py:54:23",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "casefold covers common full-fold mappings; rare codepoints may differ"
+  },
+  {
+   "src": "core/support/ticket/cog.py:57:40",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "core/support/ticket/cog.py:74:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:78:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/ticket/cog.py:85:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:90:18",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "core/support/ticket/cog.py:100:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:109:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/ticket/cog.py:110:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/ticket/cog.py:111:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:112:11",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/support/ticket/cog.py:122:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:132:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/ticket/cog.py:136:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/ticket/cog.py:209:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

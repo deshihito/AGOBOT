@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 35,
- "full": 21,
- "partial": 5,
+ "full": 20,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/panel_recovery/cog.py:39:0",
@@ -79,6 +79,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/panel_recovery/cog.py:54:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `KNOWN_ROOTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/panel_recovery/cog.py:54:14",

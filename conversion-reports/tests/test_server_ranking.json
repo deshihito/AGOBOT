@@ -2,9 +2,9 @@
  "source": "tests/test_server_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 683,
- "full": 553,
- "partial": 30,
+ "total": 787,
+ "full": 695,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_server_ranking.py:16:0",
@@ -23,222 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_snapshot` has unannotated parameter(s): days"
-  },
-  {
-   "src": "tests/test_server_ranking.py:48:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:48:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:51:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:57:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:57:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:59:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:65:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:65:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:74:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:74:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:84:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:84:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:96:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:96:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:105:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:105:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `aggregate_guild` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:123:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:123:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rows` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:126:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:127:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:130:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:130:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rows` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:132:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:135:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:135:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rows` has no rule"
   },
   {
    "src": "tests/test_server_ranking.py:137:14",
@@ -295,34 +79,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_ranking.py:148:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_ranking.py:148:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_rows` has no rule"
-  },
-  {
    "src": "tests/test_server_ranking.py:150:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paginate` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:151:8",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_ranking.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_server_ranking.py:172:8",
@@ -693,6 +453,30 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_server_ranking.py:126:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_server_ranking.py:127:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_server_ranking.py:131:57",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_server_ranking.py:132:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_server_ranking.py:201:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -741,12 +525,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_server_ranking.py:232:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_server_ranking.py:249:17",
    "node": "DictLit",
    "rule": "py-dict",
@@ -760,12 +538,6 @@
   },
   {
    "src": "tests/test_server_ranking.py:253:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:258:16",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

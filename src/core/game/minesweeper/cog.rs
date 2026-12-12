@@ -184,9 +184,10 @@ fn __xlate_chr(__n: i64) -> String {
 
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/minesweeper/cog.py:29:0)
 
+pub use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
 pub use crate::core::game::minesweeper::minesweeper::COLS;
 pub use crate::core::game::minesweeper::minesweeper::ROWS;
-// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES, MinesweeperBoard (core/game/minesweeper/cog.py:30:0)
+// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES (core/game/minesweeper/cog.py:30:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/minesweeper/cog.py:31:0)
 
@@ -206,7 +207,30 @@ pub fn coord(col: i64, row: i64) -> String {
     format!("X={}, Y={}", __xlate_chr(__xlate_ord(&"A") + col), row + 1)
 }
 
-// UNIMPLEMENTED: return type of `board_states` cannot be determined uniquely from its return statements (core/game/minesweeper/cog.py:49:0)
+pub fn board_states(board: MinesweeperBoard, reveal: bool) -> Vec<String> {
+    let mut states = vec![];
+    for r in 0..board.rows {
+        let mut row = vec![];
+        for c in 0..board.cols {
+            let mut cell = (r, c);
+            if board.opened.contains(&cell) {
+                row.push(("open", board.count_around(cell)));
+            } else if reveal && board.mines.contains(&cell) {
+                row.push(if cell == board.exploded {
+                    ("exploded", ())
+                } else {
+                    ("mine", ())
+                });
+            } else if board.flags.contains(&cell) {
+                row.push(("flag", ()));
+            } else {
+                row.push(("hidden", ()));
+            }
+        }
+        states.push(row);
+    }
+    states
+}
 
 // UNIMPLEMENTED: function `board_png` has unannotated parameter(s): selected (core/game/minesweeper/cog.py:68:0)
 

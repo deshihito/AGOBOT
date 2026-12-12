@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 106,
- "full": 69,
- "partial": 26,
+ "total": 334,
+ "full": 287,
+ "partial": 39,
  "unsupported": [
   {
    "src": "core/support/server_analytics/store.py:81:0",
@@ -31,34 +31,16 @@
    "reason": "function `server_ranking_opted_out` has unannotated parameter(s): store, guild_id"
   },
   {
-   "src": "core/support/server_analytics/store.py:154:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_day: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_analytics/store.py:173:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/server_analytics/store.py:167:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_counter` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:177:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_day` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:196:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_prune_days` has unannotated parameter(s): days"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:210:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_data` has unannotated parameter(s): raw"
+   "src": "core/support/server_analytics/store.py:201:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/server_analytics/store.py:228:0",
@@ -175,6 +157,60 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:169:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:170:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:185:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:189:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:190:28",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:190:28",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:200:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:213:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:220:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/support/server_analytics/store.py:388:0",

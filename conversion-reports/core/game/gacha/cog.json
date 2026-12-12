@@ -2,8 +2,8 @@
  "source": "core/game/gacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 155,
+ "total": 179,
+ "full": 158,
  "partial": 8,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "method `party` has no rule"
   },
   {
-   "src": "core/game/gacha/cog.py:49:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `character_line` has no rule"
-  },
-  {
    "src": "core/game/gacha/cog.py:57:12",
    "node": "MethodCall",
    "rule": null,
@@ -65,24 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pity` has no rule"
-  },
-  {
-   "src": "core/game/gacha/cog.py:74:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gacha/cog.py:74:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sort` has no rule"
-  },
-  {
-   "src": "core/game/gacha/cog.py:76:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `character_line` has no rule"
   },
   {
    "src": "core/game/gacha/cog.py:83:0",

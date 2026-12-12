@@ -742,6 +742,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2147,37 +2206,44 @@ impl RecordFormatTest {
             None,
         );
         let mut data = serde_json::from_str::<serde_json::Value>(&record).unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__xlate_py_from_json(&(data))),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str(("mode").to_string()),
+                __XlatePyVal::Str(("channelId").to_string()),
+                __XlatePyVal::Str(("updatedAt").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &data
+                &((data)
                     .get("mode")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str("channel".to_string()),
+            __XlatePyVal::Str(("channel").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &data
+                &((data)
                     .get("channelId")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channelId")))
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Str(CID.to_string()),
+            __XlatePyVal::Str((CID).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &data
+                &((data)
                     .get("updatedAt")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updatedAt")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Int((NOW_MS) as i128),
             self.__base.long_message,
@@ -2185,44 +2251,71 @@ impl RecordFormatTest {
         );
     }
     pub fn test_build_record_events_flag(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::support::worldbox::link::parse_union_events(
+                    crate::core::support::worldbox::link::build_union_settings_record(
+                        "channel".to_string(),
+                        CID,
+                        NOW_MS,
+                        None,
+                    ),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut muted = crate::core::support::worldbox::link::build_union_settings_record(
             "channel".to_string(),
             CID,
             NOW_MS,
             false,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((crate::core::support::worldbox::link::parse_union_events(muted))),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &serde_json::from_str::<serde_json::Value>(&muted)
-                    .unwrap()
+                &((serde_json::from_str::<serde_json::Value>(&muted).unwrap())
                     .get("events")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "events")))
-                    .clone(),
+                    .clone()),
             ),
-            __XlatePyVal::Bool(false),
+            __XlatePyVal::Bool((false)),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_build_record_global_and_none_have_null_channel(&mut self) {
-        for mode in ("global", "none").into_iter() {
+        for mode in {
+            let __t = (("global", "none"));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut data = serde_json::from_str::<serde_json::Value>(
                 &crate::core::support::worldbox::link::build_union_settings_record(
                     mode, CID, NOW_MS, None,
                 ),
             )
             .unwrap();
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_from_json(
+                    &((data)
+                        .get("mode")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                        .clone()),
+                ),
+                __XlatePyVal::Str((mode).to_string()),
+                self.__base.long_message,
+                None,
+            );
             {
                 let __v = __xlate_py_from_json(
-                    &data
+                    &((data)
                         .get("channelId")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channelId")))
-                        .clone(),
+                        .clone()),
                 );
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
@@ -2294,47 +2387,303 @@ impl RecordFormatTest {
         }
     }
     pub fn test_parse_web_written_record(&mut self) {
-        let mut web_record = serde_json::to_string(
-            &serde_json::json!({ "mode": "channel", "channelId": CID, "updatedAt": 42 }),
-        )
+        let mut web_record = serde_json::to_string(&serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("channelId").to_string(),
+                    serde_json::to_value(&(CID)).unwrap(),
+                ),
+                (
+                    ("updatedAt").to_string(),
+                    serde_json::to_value(&(42)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
         .unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_13 = (crate::core::support::worldbox::link::parse_union_link(web_record));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_13.0).to_string()),
+                    match (&__pyt_13.1) {
+                        Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("channel").to_string()),
+                __XlatePyVal::Str((CID).to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_17 = (crate::core::support::worldbox::link::parse_union_link(
+                    &serde_json::Value::Object(
+                        vec![
+                            (
+                                ("mode").to_string(),
+                                serde_json::to_value(&("global")).unwrap(),
+                            ),
+                            (
+                                ("channelId").to_string(),
+                                serde_json::to_value(&(())).unwrap(),
+                            ),
+                            (
+                                ("updatedAt").to_string(),
+                                serde_json::to_value(&(42)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_17.0).to_string()),
+                    match (&__pyt_17.1) {
+                        Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("global").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_parse_legacy_and_broken_records(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_21 = (crate::core::support::worldbox::link::parse_union_link(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("chatChannelId").to_string(),
+                            serde_json::to_value(&(CID)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_21.0).to_string()),
+                    match (&__pyt_21.1) {
+                        Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("channel").to_string()),
+                __XlatePyVal::Str((CID).to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_25 = (crate::core::support::worldbox::link::parse_union_link(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("chatChannelId").to_string(),
+                            serde_json::to_value(&("")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_25.0).to_string()),
+                    match (&__pyt_25.1) {
+                        Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("none").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_29 = (crate::core::support::worldbox::link::parse_union_link(
+                    &serde_json::Value::Object(
+                        vec![
+                            (
+                                ("mode").to_string(),
+                                serde_json::to_value(&("channel")).unwrap(),
+                            ),
+                            (
+                                ("channelId").to_string(),
+                                serde_json::to_value(&("x")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_29.0).to_string()),
+                    match (&__pyt_29.1) {
+                        Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("none").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_33 = (crate::core::support::worldbox::link::parse_union_link(()));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_33.0).to_string()),
+                    match (&__pyt_33.1) {
+                        Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("none").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_37 = (crate::core::support::worldbox::link::parse_union_link("not json"));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_37.0).to_string()),
+                    match (&__pyt_37.1) {
+                        Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("none").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_41 = (crate::core::support::worldbox::link::parse_union_link(12345));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_41.0).to_string()),
+                    match (&__pyt_41.1) {
+                        Some(__pyv_42) => __XlatePyVal::Str((__pyv_42).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("none").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_parse_nation_guild_ids(&mut self) {
-        let mut raw = serde_json::to_string(&serde_json::json!({ "nations": serde_json::json!({ GID: HashMap::from([("name".to_string(), "国")]), "abc": serde_json::json!({  }) }), "members": serde_json::json!({  }) })).unwrap();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut raw = serde_json::to_string(&serde_json::Value::Object(
+            vec![
+                (
+                    ("nations").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                (GID).to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("name").to_string(),
+                                        serde_json::to_value(&("国")).unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                            (
+                                ("abc").to_string(),
+                                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("members").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
+        .unwrap();
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (crate::core::support::worldbox::link::parse_nation_guild_ids(raw))
+                    .iter()
+                    .map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::Set(vec![__XlatePyVal::Str((GID).to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (crate::core::support::worldbox::link::parse_nation_guild_ids(()))
+                    .iter()
+                    .map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::Set(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (crate::core::support::worldbox::link::parse_nation_guild_ids(
+                    &serde_json::Value::Object(
+                        vec![(
+                            ("nations").to_string(),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ))
+                .iter()
+                .map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::Set(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_global_reuse_channel_id(&mut self) {
@@ -2411,14 +2760,26 @@ impl StatusFieldsTest {
     pub fn fields(&mut self, overrides: HashMap<String, Value>) -> HashMap<String, String> {
         let mut base = serde_json::Value::Object(
             vec![
-                ("mode".to_string(), serde_json::json!("none")),
-                ("channel_id".to_string(), serde_json::json!(())),
-                ("channel_name".to_string(), serde_json::json!(())),
-                ("global_channel_name".to_string(), serde_json::json!(())),
-                ("has_nation".to_string(), serde_json::json!(true)),
+                ("mode".to_string(), serde_json::to_value(&("none")).unwrap()),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    "channel_name".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    "global_channel_name".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    "has_nation".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
                 (
                     "missing_bot_permissions".to_string(),
-                    serde_json::json!(vec![]),
+                    serde_json::to_value(&(vec![])).unwrap(),
                 ),
             ]
             .into_iter()
@@ -2428,8 +2789,18 @@ impl StatusFieldsTest {
         todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").into_iter().collect::<std::collections::HashMap<_, _>>()
     }
     pub fn test_none_state(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self
+                    .fields(serde_json::Value::Object(vec![].into_iter().collect()))
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("未連携").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_channel_state_with_name(&mut self) {
@@ -2438,34 +2809,191 @@ impl StatusFieldsTest {
             ("channel_id".to_string(), CID),
             ("channel_name".to_string(), "わーるど"),
         ]));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("専用チャンネル連携中").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("#わーるど").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_channel_state_missing_channel(&mut self) {
-        let mut fields = self.fields(
-            serde_json::json!({ "mode": "channel", "channel_id": CID, "channel_name": () }),
+        let mut fields = self.fields(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(CID)).unwrap(),
+                ),
+                (
+                    ("channel_name").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("見つかりません").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_global_state(&mut self) {
         let mut fields = self.fields(HashMap::from([
             ("mode".to_string(), "global"),
             ("global_channel_name".to_string(), "ぐろーばる"),
         ]));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        fields = self.fields(serde_json::json!({ "mode": "global", "global_channel_name": () }));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("グローバルチャット流用中").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("#ぐろーばる").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        fields = self.fields(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("global")).unwrap(),
+                ),
+                (
+                    ("global_channel_name").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("見つかりません").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("状態")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_no_nation_note(&mut self) {
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("WORLD BOX の国").to_string()),
+            __XlatePyVal::Dict(
+                (self.fields(HashMap::from([("has_nation".to_string(), false)])))
+                    .iter()
+                    .map(|(__pyk_51, __pyv_52)| {
+                        (
+                            __XlatePyVal::Str((__pyk_51).to_string()),
+                            __XlatePyVal::Str((__pyv_52).to_string()),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("WORLD BOX の国").to_string()),
+            __XlatePyVal::Dict(
+                (self.fields(HashMap::from([("has_nation".to_string(), true)])))
+                    .iter()
+                    .map(|(__pyk_55, __pyv_56)| {
+                        (
+                            __XlatePyVal::Str((__pyk_55).to_string()),
+                            __XlatePyVal::Str((__pyv_56).to_string()),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_missing_permissions_field(&mut self) {
-        let mut fields = self.fields(serde_json::json!({ "mode": "channel", "channel_id": CID, "channel_name": "x", "missing_bot_permissions": vec!["メッセージを送信".to_string()] }));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut fields = self.fields(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(CID)).unwrap(),
+                ),
+                (
+                    ("channel_name").to_string(),
+                    serde_json::to_value(&("x")).unwrap(),
+                ),
+                (
+                    ("missing_bot_permissions").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::to_value(&("メッセージを送信")).unwrap()]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("メッセージを送信").to_string()),
+            __XlatePyVal::Str(
+                (fields
+                    .get("Bot の権限")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "Bot の権限")))
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2483,7 +3011,7 @@ impl FakeKV {
                     if __truthy(&__v) {
                         __v
                     } else {
-                        serde_json::json!({})
+                        serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 }),
             )
@@ -2645,11 +3173,49 @@ impl ViewTest {
         todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `settings`")
     }
     pub async fn test_load_state_reads_game_written_record(&mut self) {
-        let mut record = serde_json::to_string(
-            &serde_json::json!({ "mode": "channel", "channelId": CID, "updatedAt": 1 }),
-        )
+        let mut record = serde_json::to_string(&serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("channelId").to_string(),
+                    serde_json::to_value(&(CID)).unwrap(),
+                ),
+                (
+                    ("updatedAt").to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
         .unwrap();
-        let (mut view, mut _store, mut _guild_obj) = self._view(HashMap::from([(GID.to_string(), record)]), HashMap::from([("nations".to_string(), serde_json::to_string(&serde_json::json!({ "nations": serde_json::json!({ GID: serde_json::json!({  }) }) })).unwrap())]), ());
+        let (mut view, mut _store, mut _guild_obj) = self._view(
+            HashMap::from([(GID.to_string(), record)]),
+            HashMap::from([(
+                "nations".to_string(),
+                serde_json::to_string(&serde_json::Value::Object(
+                    vec![(
+                        ("nations").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                (GID).to_string(),
+                                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap(),
+            )]),
+            (),
+        );
         (view.load_state()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2665,9 +3231,9 @@ impl ViewTest {
             .collect::<Vec<_>>();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                values
+                (values
                     .into_iter()
-                    .any(|v| *v.contains(&"専用チャンネル連携中")),
+                    .any(|v| *v.contains(&"専用チャンネル連携中"))),
             ),
             self.__base.long_message,
             None,
@@ -2686,20 +3252,67 @@ impl ViewTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         select._values = vec![guild.channels[222222222222222222 as usize]];
         (select.callback(_interaction(true))).await;
-        let (mut mode, mut channel_id) = wl.parse_union_link(store.records[GID]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut mode, mut channel_id) =
+            crate::core::support::worldbox::link::parse_union_link(store.records[GID]);
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((mode).to_string()),
+                match &(channel_id) {
+                    Some(__pyv_58) => __XlatePyVal::Str((__pyv_58).to_string()),
+                    None => __XlatePyVal::Null,
+                },
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("channel").to_string()),
+                __XlatePyVal::Str((CID).to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_61 =
+                    (crate::core::general::circulation::worldbox_discord::parse_union_link(
+                        store.records[GID],
+                    ));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_61.0).to_string()),
+                    match (&__pyt_61.1) {
+                        Some(__pyv_62) => __XlatePyVal::Str((__pyv_62).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("channel").to_string()),
+                __XlatePyVal::Str((CID).to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_use_global_saves_global_record(&mut self) {
         let (mut view, mut store, mut _guild_obj) = self._view((), (), (444444444444444444,));
         (view.load_state()).await;
         (view.on_use_global(_interaction(true))).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_65 =
+                    (crate::core::support::worldbox::link::parse_union_link(store.records[GID]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_65.0).to_string()),
+                    match (&__pyt_65.1) {
+                        Some(__pyv_66) => __XlatePyVal::Str((__pyv_66).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("global").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_use_global_unavailable_without_globalchat_channel(&mut self) {
@@ -2719,19 +3332,53 @@ impl ViewTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        interaction.response.send_message.assert_awaited();
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited();
     }
     pub async fn test_unlink_saves_none_record(&mut self) {
-        let mut record = serde_json::to_string(
-            &serde_json::json!({ "mode": "channel", "channelId": CID, "updatedAt": 1 }),
-        )
+        let mut record = serde_json::to_string(&serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("channelId").to_string(),
+                    serde_json::to_value(&(CID)).unwrap(),
+                ),
+                (
+                    ("updatedAt").to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ))
         .unwrap();
         let (mut view, mut store, mut _guild_obj) =
             self._view(HashMap::from([(GID.to_string(), record)]), (), ());
         (view.load_state()).await;
         (view.on_unlink(_interaction(true))).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_69 =
+                    (crate::core::support::worldbox::link::parse_union_link(store.records[GID]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_69.0).to_string()),
+                    match (&__pyt_69.1) {
+                        Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("none").to_string()),
+                __XlatePyVal::Null,
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_save_requires_manage_permission(&mut self) {
@@ -2742,7 +3389,10 @@ impl ViewTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        interaction.response.send_message.assert_awaited();
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited();
     }
 }
 
@@ -2814,13 +3464,16 @@ impl DispatchTest {
         cog.bot = __XlateNamespace::new(vec![]);
         cog.show_worldbox_link_settings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut interaction = __XlateNamespace::new(vec![
-            ("guild_id".to_string(), serde_json::json!(10)),
+            ("guild_id".to_string(), serde_json::to_value(&(10)).unwrap()),
             (
                 "user".to_string(),
-                serde_json::json!(__XlateNamespace::new(vec![(
-                    "id".to_string(),
-                    serde_json::json!(7)
-                )])),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(7)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support_worldbox_link.py:271:8)

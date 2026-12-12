@@ -110,6 +110,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1400,6 +1408,11 @@ pub fn __data_TTS_ENGINES() -> &'static (String, String) {
     })
 }
 
+pub fn __data_TTS_SARASHINA_DEFAULT_VOICE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| sarashina_ai.DEFAULT_VOICE)
+}
+
 #[derive(Clone, Debug)]
 pub struct TTSError {
     pub message: String,
@@ -1451,11 +1464,11 @@ pub fn resolve_sarashina_voice(value: String) -> String {
     }
     let mut matches = sarashina_ai
         .VOICES
-        .into_iter()
-        .filter(|name| name.contains(&value))
-        .map(|name| name)
+        .iter()
+        .filter(|name| **name.contains(&value))
+        .map(|name| *name)
         .collect::<Vec<_>>();
-    if !(matches) {
+    if !(!(matches).is_empty()) {
         __xlate_raise(
             "ValueError",
             format!(
@@ -1465,9 +1478,13 @@ pub fn resolve_sarashina_voice(value: String) -> String {
         );
     }
     if ((matches).len() as i64) == 1 {
-        return matches[0 as usize];
+        return __xlate_index(&matches, 0 as i64);
     }
-    let mut listing = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|name| format!("`{}`", name)).join(", ");
+    let mut listing = __xlate_slice_vec(&matches, None, Some(25 as i64), None)
+        .iter()
+        .cloned()
+        .map(|name| format!("`{}`", name))
+        .join(", ");
     let mut more = if ((matches).len() as i64) > 25 {
         format!(" …ほか {} 件", ((matches).len() as i64) - 25)
     } else {
@@ -1512,7 +1529,10 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
     if factor != 1.0 {
         filters += vec![
             "aresample=48000".to_string(),
-            format!("asetrate={}", 48000.0 * factor),
+            format!(
+                "asetrate={}",
+                __xlate_round_f64(48000.0 * factor, None) as i64
+            ),
             "aresample=48000".to_string(),
         ];
     }
@@ -1565,19 +1585,4 @@ pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
 
 // UNIMPLEMENTED: class TTSSayModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/tts.py:609:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut TTS_SARASHINA_DEFAULT_VOICE = sarashina_ai.DEFAULT_VOICE;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

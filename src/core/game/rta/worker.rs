@@ -674,7 +674,7 @@ pub use crate::core::support::api_client::is_connection_error;
 
 pub use crate::core::game::rta::common::*;
 
-// UNIMPLEMENTED: project import `core.game.rta.clock` has unresolved symbol(s): _query_ntp_offset (core/game/rta/worker.py:19:0)
+pub use crate::core::game::rta::clock::_query_ntp_offset;
 
 pub use crate::core::game::rta::common::NTP_REFRESH_SECONDS;
 pub use crate::core::game::rta::common::RECONCILE_SECONDS;
@@ -711,7 +711,14 @@ impl WorkerMixin {
         (self._call(|| {
             self.db
                 .table("bump_rta_reminders")
-                .update(serde_json::json!({ "sent_at": discord.utils.utcnow().isoformat() }))
+                .update(serde_json::Value::Object(
+                    vec![(
+                        ("sent_at").to_string(),
+                        serde_json::to_value(&(discord.utils.utcnow().isoformat())).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
                 .is_("sent_at", "null")
                 .lt("due_at", cutoff)
                 .execute()
@@ -740,25 +747,25 @@ impl WorkerMixin {
             }
             candidates.push(rem);
         }
-        let mut newest = serde_json::json!({});
+        let mut newest = serde_json::Value::Object(vec![].into_iter().collect());
         for rem in candidates {
             let mut key = (rem.guild_id, rem.kind);
             if !newest.get(&key).is_some()
                 || rem.due_ts
-                    > newest
-                        .get(key as usize)
+                    > (newest)
+                        .get((key) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone()
                         .due_ts
             {
-                newest[key] = serde_json::json!(rem);
+                newest[key] = serde_json::to_value(&(rem)).unwrap();
             }
         }
         for rem in candidates {
-            if newest
-                .get((rem.guild_id, rem.kind) as usize)
+            if (newest)
+                .get(((rem.guild_id, rem.kind)) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })

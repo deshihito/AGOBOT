@@ -1444,7 +1444,18 @@ pub fn __data_ALTITUDE_BANDS() -> &'static (
 // UNIMPLEMENTED: function `compute_altitude` has unannotated parameter(s): records (core/game/seizon/cog.py:218:0)
 
 pub fn altitude_band(altitude: f64) -> (String, i64) {
-    for (floor, label, color) in __data_ALTITUDE_BANDS().into_iter() {
+    for (floor, label, color) in {
+        let __t = (__data_ALTITUDE_BANDS());
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+        ]
+        .into_iter()
+    } {
         if altitude >= floor {
             return (label, color);
         }

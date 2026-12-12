@@ -214,7 +214,7 @@ impl _Query {
             self.db.gate.wait(5);
         }
         if self.op.as_str() == "select" {
-            return _Result::new(serde_json::json!(found));
+            return _Result::new(serde_json::to_value(&(found)).unwrap());
         }
         if self.op.as_str() == "upsert" {
             let mut key = (self.payload["namespace"], self.payload["key"]);
@@ -224,7 +224,10 @@ impl _Query {
                 .map(|r| r)
                 .collect::<Vec<_>>()
                 + vec![dict(self.payload)];
-            return _Result::new(serde_json::json!(vec![self.payload]));
+            return _Result::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(self.payload)).unwrap()]))
+                    .unwrap(),
+            );
         }
         if self.op.as_str() == "delete" {
             self.db.rows = rows
@@ -232,7 +235,7 @@ impl _Query {
                 .filter(|r| !(self._match(r)))
                 .map(|r| r)
                 .collect::<Vec<_>>();
-            return _Result::new(serde_json::json!(vec![]));
+            return _Result::new(serde_json::to_value(&(vec![])).unwrap());
         }
         __xlate_raise("AssertionError", format!("{}", self.op));
     }
@@ -259,35 +262,43 @@ impl FakeKVSupabase {
             gate_ops: None,
             gate_started: None,
         };
-        __this.rows = Some(serde_json::json!(
-            ({
-                let __v = (rows).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    vec![]
+        __this.rows = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rows).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        vec![]
+                    }
                 }
-            }
-            .into_iter()
-            .collect::<Vec<_>>())
-        ));
+                .into_iter()
+                .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        );
         __this.error = Some(error);
         __this.calls = vec![];
         __this.gate = None;
         __this.gate_used = true;
-        __this.gate_ops = Some(serde_json::json!(()));
-        __this.gate_started = Some(serde_json::json!(threading.Event()));
+        __this.gate_ops = Some(serde_json::to_value(&(())).unwrap());
+        __this.gate_started = Some(serde_json::to_value(&(threading.Event())).unwrap());
         __this
     }
     pub fn block_next(&mut self, op: String) {
-        self.gate = Some(serde_json::json!(threading.Event()));
+        self.gate = Some(serde_json::to_value(&(threading.Event())).unwrap());
         self.gate_used = false;
-        self.gate_ops = Some(serde_json::json!(if op.as_str() == "write" {
-            ("upsert", "delete")
-        } else {
-            (op,)
-        }));
-        self.gate_started = Some(serde_json::json!(threading.Event()));
+        self.gate_ops = Some(
+            serde_json::to_value(
+                &(if op.as_str() == "write" {
+                    ("upsert", "delete")
+                } else {
+                    (op,)
+                }),
+            )
+            .unwrap(),
+        );
+        self.gate_started = Some(serde_json::to_value(&(threading.Event())).unwrap());
     }
     pub fn block_next_write(&mut self) {
         self.block_next("write".to_string());

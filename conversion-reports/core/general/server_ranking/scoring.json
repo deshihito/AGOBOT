@@ -2,9 +2,9 @@
  "source": "core/general/server_ranking/scoring.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 101,
- "partial": 1,
+ "total": 341,
+ "full": 309,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/server_ranking/scoring.py:21:0",
@@ -13,46 +13,130 @@
    "reason": "import `typing` has runtime use (Mapping) and is not erased"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_as_int` has unannotated parameter(s): value"
+   "src": "core/general/server_ranking/scoring.py:54:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:48:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_day_activity` has unannotated parameter(s): day"
+   "src": "core/general/server_ranking/scoring.py:53:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `aggregate_guild` has unannotated parameter(s): snapshot"
+   "src": "core/general/server_ranking/scoring.py:53:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:112:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_rows` has unannotated parameter(s): snapshots, opted_out"
+   "src": "core/general/server_ranking/scoring.py:56:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:145:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `paginate` has unannotated parameter(s): rows"
+   "src": "core/general/server_ranking/scoring.py:57:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `keys` has no rule"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:58:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:59:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `keys` has no rule"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:83:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:83:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:84:39",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:88:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `active_union` has an unsupported type annotation"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:89:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:91:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:97:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:103:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:123:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:129:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:133:39",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:138:20",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "core/general/server_ranking/scoring.py:153:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `find_row` has unannotated parameter(s): rows, guild_id"
+   "reason": "function `find_row` has unannotated parameter(s): guild_id"
   },
   {
    "src": "core/general/server_ranking/scoring.py:165:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `rival_info` has unannotated parameter(s): rows, guild_id"
+   "reason": "function `rival_info` has unannotated parameter(s): guild_id"
   }
  ],
  "partial_notes": [
@@ -61,6 +145,60 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:55:17",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:57:8",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:59:8",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:90:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:121:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:122:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:128:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:140:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:145:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `paginate` inferred as `(Vec<Value>, i64, i64)`"
   }
  ],
  "llm_filled": 0,

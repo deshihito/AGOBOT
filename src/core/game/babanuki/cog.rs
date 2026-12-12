@@ -13,6 +13,17 @@
 
 use serde_json::Value;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -107,6 +118,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -1012,12 +1031,12 @@ impl BabanukiGame {
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
-        __this.players = serde_json::json!({});
-        __this.hands = Some(serde_json::json!({}));
+        __this.players = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.hands = Some(serde_json::Value::Object(vec![].into_iter().collect()));
         __this.finished = vec![];
         __this.loser = None;
         __this.phase = "recruit".to_string();
-        __this.turn_index = Some(serde_json::json!(0));
+        __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.drawn = None;
         __this.last_notice = None;
         __this
@@ -1028,7 +1047,34 @@ impl BabanukiGame {
     pub fn active(&mut self) {
         todo!("UNIMPLEMENTED: method `active` return type annotation has no Rust equivalent")
     }
-    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/babanuki/cog.py:120:4)
+    pub fn current(&mut self) -> Option<Value> {
+        let mut order = {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>();
+        for k in 0..((order).len() as i64) {
+            let mut uid = __xlate_index(
+                &order,
+                __pymod(self.turn_index + k, ((order).len() as i64)) as i64,
+            );
+            if self.hands.get(uid) {
+                return Some(uid);
+            }
+        }
+        None
+    }
     pub fn target_of<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `target_of` has unannotated parameter `uid`")
     }
@@ -1039,22 +1085,36 @@ impl BabanukiGame {
         todo!("UNIMPLEMENTED: method `draw` has unannotated parameter `uid`")
     }
     pub fn _check_done(&mut self) {
-        for uid in self
-            .players
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-        {
+        for uid in {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
             if !(self.hands.get(uid)) && !self.finished.contains(&uid) {
                 self.finished.push(uid);
             }
         }
         if ((self.active()).len() as i64) <= 1 {
-            self.loser = Some(serde_json::json!(if self.active() {
-                self.active()[0 as usize]
-            } else {
-                ()
-            }));
+            self.loser = Some(
+                serde_json::to_value(
+                    &(if self.active() {
+                        self.active()[0 as usize]
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            );
             self.phase = "done".to_string();
         }
     }

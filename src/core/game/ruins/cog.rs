@@ -351,7 +351,7 @@ pub const HAZARD_TILE: &[(&str, (&str, &[i64]))] = &[
 ];
 
 pub fn path_png(game: RuinsGame) -> Vec<u8> {
-    let mut tiles: Vec<(String, (i64, i64, i64))> = Vec::new();
+    let mut tiles = vec![];
     for (kind, value) in game.path {
         if kind == "treasure" {
             tiles.push((format!("{}", value), (0, 150, 136)));
@@ -363,7 +363,8 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
                     .iter()
                     .find(|(__k, _)| *__k == value)
                     .map(|(_, __v)| *__v)
-                    .unwrap_or(("危", (120, 120, 120))),
+                    .unwrap_or(("危", (120, 120, 120)))
+                    .to_string(),
             );
         }
     }

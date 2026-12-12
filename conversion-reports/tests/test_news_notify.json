@@ -2,9 +2,9 @@
  "source": "tests/test_news_notify.py",
  "from": "python",
  "to": "rust",
- "total": 853,
- "full": 712,
- "partial": 19,
+ "total": 969,
+ "full": 848,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_news_notify.py:18:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `use_temp_settings` has unannotated parameter(s): test"
-  },
-  {
-   "src": "tests/test_news_notify.py:56:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_news_notify.py:60:8",
@@ -61,18 +55,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:85:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:99:14",
    "node": "Call",
    "rule": null,
@@ -83,60 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:105:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:114:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_news_notify.py:123:8",
@@ -200,18 +128,6 @@
   },
   {
    "src": "tests/test_news_notify.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:162:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:163:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -409,22 +325,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_news_notify.py:329:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:334:16",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_news_notify.py:335:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_news_notify.py:340:8",
@@ -439,34 +343,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:348:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_settings` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_news_notify.py:354:19",
+   "src": "tests/test_news_notify.py:350:14",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:355:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:356:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:357:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_news_notify.py:366:14",
@@ -479,18 +359,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:374:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:375:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_news_notify.py:386:8",
@@ -548,18 +416,6 @@
   },
   {
    "src": "tests/test_news_notify.py:412:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:413:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:414:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -691,24 +547,6 @@
    "reason": "method `_on_save` has no rule"
   },
   {
-   "src": "tests/test_news_notify.py:479:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `news_settings` has no rule"
-  },
-  {
-   "src": "tests/test_news_notify.py:480:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:482:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:485:8",
    "node": "Import",
    "rule": "project-import",
@@ -765,13 +603,31 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_news_notify.py:56:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_news_notify.py:69:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_news_notify.py:85:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_news_notify.py:88:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_news_notify.py:90:25",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
@@ -805,6 +661,30 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_news_notify.py:329:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_news_notify.py:335:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_news_notify.py:348:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_settings` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_news_notify.py:375:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_news_notify.py:476:35",

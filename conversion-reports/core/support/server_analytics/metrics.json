@@ -16,7 +16,7 @@
    "src": "core/support/server_analytics/metrics.py:43:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_merge_counter` has unannotated parameter(s): window"
+   "reason": "function _merge_counter: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_analytics/metrics.py:51:0",

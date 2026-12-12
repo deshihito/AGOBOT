@@ -766,6 +766,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2118,11 +2177,35 @@ impl GenreListTest {
             .find(|(__k, _)| *__k == "gvc_auto_connect")
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_auto_connect")));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((title).to_string()),
+            __XlatePyVal::Str(("グロチャ自動接続設定").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((fields)
+                    .iter()
+                    .cloned()
+                    .map(|f| ((f).0, (f).3))
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_4| {
+                    let __pyt_5 = (__pyv_4);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_5.0).to_string()),
+                        __XlatePyVal::Bool(*(&__pyt_5.1)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("name").to_string()),
+                __XlatePyVal::Bool((true)),
+            ])]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2142,7 +2225,7 @@ impl _FakeResponse {
         };
         __this.done = false;
         __this.modal = None;
-        __this.send_modal = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.send_modal = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
     pub fn is_done(&mut self) -> bool {
@@ -2179,14 +2262,23 @@ impl _FakeInteraction {
             followup: __XlateNamespace::new(),
         };
         __this.guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::json!(guild_id)),
-            ("voice_client".to_string(), serde_json::json!(())),
+            ("id".to_string(), serde_json::to_value(&(guild_id)).unwrap()),
+            (
+                "voice_client".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
         ]);
         __this.guild_id = guild_id;
-        __this.user = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(user_id))]);
-        __this.channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(55))]);
+        __this.user = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(user_id)).unwrap(),
+        )]);
+        __this.channel = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(55)).unwrap(),
+        )]);
         __this.response = _FakeResponse::new();
-        __this.followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        __this.followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         __this
     }
 }
@@ -2194,7 +2286,7 @@ impl _FakeInteraction {
 // UNIMPLEMENTED: function `_hub` has unannotated parameter(s): cogs (tests/test_vc_split_entries.py:115:0)
 
 pub fn _fake_music_cog() -> __XlateNamespace {
-    __XlateNamespace::new(vec![("_playlist_library_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_spatial_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_autoplay_panel_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_queue_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_files_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_search_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("_panel_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])
+    __XlateNamespace::new(vec![("_playlist_library_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_spatial_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_autoplay_panel_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_queue_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_files_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_search_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_panel_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
 }
 
 pub struct DispatchTest {
@@ -2331,28 +2423,53 @@ impl DispatchTest {
     pub async fn test_music_entries_route_to_music_cog(&mut self) {
         let mut music = _fake_music_cog();
         let mut hub = _hub(HashMap::from([("VoiceCog".to_string(), music)]));
-        let mut cases = serde_json::json!({ "music_playlist": music.get_attr("_playlist_library_impl"), "music_spatial": music.get_attr("_spatial_impl"), "music_autoplay": music.get_attr("_autoplay_panel_impl"), "music_queue": music.get_attr("_queue_impl"), "music_files": music.get_attr("_files_impl") });
+        let mut cases = serde_json::Value::Object(
+            vec![
+                (
+                    ("music_playlist").to_string(),
+                    (music.get_attr("_playlist_library_impl")).clone(),
+                ),
+                (
+                    ("music_spatial").to_string(),
+                    (music.get_attr("_spatial_impl")).clone(),
+                ),
+                (
+                    ("music_autoplay").to_string(),
+                    (music.get_attr("_autoplay_panel_impl")).clone(),
+                ),
+                (
+                    ("music_queue").to_string(),
+                    (music.get_attr("_queue_impl")).clone(),
+                ),
+                (
+                    ("music_files").to_string(),
+                    (music.get_attr("_files_impl")).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         for (value, r#impl) in cases.as_object().unwrap().iter() {
-            let __ut_label_1 = vec![format!(
+            let __ut_label_7 = vec![format!(
                 "value={}",
-                __xlate_py_repr(&__XlatePyVal::Str(value.to_string()))
+                __xlate_py_repr(&__XlatePyVal::Str((value).to_string()))
             )]
             .join(", ");
-            let __ut_res_0 = __xlate_catch_future(async {
+            let __ut_res_6 = __xlate_catch_future(async {
                 r#impl.reset_mock();
                 (self._dispatch(
                     hub,
                     _FakeInteraction::new(1, 10),
                     value,
-                    serde_json::json!({}),
+                    serde_json::Value::Object(vec![].into_iter().collect()),
                 ))
                 .await;
                 r#impl.assert_awaited_once();
             })
             .await;
-            if let Err((__kind, __msg)) = __ut_res_0 {
+            if let Err((__kind, __msg)) = __ut_res_6 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_1, __kind, __msg));
+                    self.__base.sub_failures.push((__ut_label_7, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -2363,18 +2480,30 @@ impl DispatchTest {
         let mut music = _fake_music_cog();
         let mut hub = _hub(HashMap::from([("VoiceCog".to_string(), music)]));
         let mut interaction = _FakeInteraction::new(1, 10);
-        (self._dispatch(hub, interaction, "music_queue", serde_json::json!({}))).await;
+        (self._dispatch(
+            hub,
+            interaction,
+            "music_queue",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_music_search_opens_selective_search_modal(&mut self) {
         let mut music = _fake_music_cog();
         let mut hub = _hub(HashMap::from([("VoiceCog".to_string(), music)]));
         let mut interaction = _FakeInteraction::new(1, 10);
-        (self._dispatch(hub, interaction, "music_search", serde_json::json!({}))).await;
+        (self._dispatch(
+            hub,
+            interaction,
+            "music_search",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         let mut modal = interaction.response.modal;
         __xlate_assert_is_instance(
-            match &modal {
-                Some(__pyv_3) => __xlate_py_from_json(__pyv_3),
+            match &(modal) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             &["MusicSearchModal"],
@@ -2392,7 +2521,7 @@ impl DispatchTest {
         );
     }
     pub async fn test_gvc_auto_connect_routes_with_room_name(&mut self) {
-        let mut global_cog = __XlateNamespace::new(vec![("_text_chat_toggle_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut global_cog = __XlateNamespace::new(vec![("_text_chat_toggle_impl".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut hub = _hub(HashMap::from([("GlobalVCCog".to_string(), global_cog)]));
         (self._dispatch(
             hub,
@@ -2427,7 +2556,10 @@ impl _FakeResponder {
             source: __XlateObject::new(),
             sent: Vec::new(),
         };
-        __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
+        __this.guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(guild_id)).unwrap(),
+        )]);
         __this.source = __XlateObject::new();
         __this.sent = vec![];
         __this
@@ -2546,7 +2678,7 @@ impl ImplLandingTest {
             self.__base.long_message,
             None,
         );
-        let mut panel = __xlate_index(&responder.sent, 0 as i64)
+        let mut panel = (__xlate_index(&responder.sent, 0 as i64))
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone()
@@ -2554,10 +2686,10 @@ impl ImplLandingTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_from_json(
-                &__xlate_index(&responder.sent, 0 as i64)
+                &((__xlate_index(&responder.sent, 0 as i64))
                     .get("ephemeral")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ephemeral")))
-                    .clone(),
+                    .clone()),
             ),
             self.__base.long_message,
             None,
@@ -2577,7 +2709,7 @@ impl ImplLandingTest {
             self.__base.long_message,
             None,
         );
-        let mut view = __xlate_index(&responder.sent, 0 as i64)
+        let mut view = (__xlate_index(&responder.sent, 0 as i64))
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone()
@@ -2585,9 +2717,9 @@ impl ImplLandingTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                view.children.into_iter().any(|c| {
+                (view.children.into_iter().any(|c| {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                }),
+                })),
             ),
             self.__base.long_message,
             None,
@@ -2599,7 +2731,10 @@ impl ImplLandingTest {
         use crate::core::vc::globalvc::manage::ManageMixin;
         // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView (tests/test_vc_split_entries.py:240:8)
         // UNIMPLEMENTED: class _Cog: inheritance from ManageMixin is not supported in v1 (tests/test_vc_split_entries.py:242:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_vc_split_entries.py:245:8)
+        rooms_mod.ROOMS.insert(
+            "split-room",
+            crate::core::vc::globalvc::rooms::RoomConfig::new(),
+        );
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_vc_split_entries.py:247:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((responder.sent).len() as i64) as i128),
@@ -2626,8 +2761,8 @@ impl ImplLandingTest {
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str("view".to_string()),
-            __xlate_py_from_json(&__xlate_index(&responder.sent, 0 as i64)),
+            __XlatePyVal::Str(("view").to_string()),
+            __xlate_py_from_json(&(__xlate_index(&responder.sent, 0 as i64))),
             self.__base.long_message,
             None,
         );
@@ -2674,10 +2809,49 @@ impl MusicPanelSpatialButtonTest {
         __errs
     }
     pub fn _fake_cog(&mut self) -> __XlateNamespace {
-        let mut state = serde_json::json!({ "speed": 1.0, "volume": 0.5, "eq": "default", "custom_eq_filter": (), "loop_mode": "off", "shuffle_enabled": false, "is_paused": false, "current_track": (), "queue": (), "autoplay_enabled": false });
+        let mut state = serde_json::Value::Object(
+            vec![
+                (("speed").to_string(), serde_json::to_value(&(1.0)).unwrap()),
+                (
+                    ("volume").to_string(),
+                    serde_json::to_value(&(0.5)).unwrap(),
+                ),
+                (
+                    ("eq").to_string(),
+                    serde_json::to_value(&("default")).unwrap(),
+                ),
+                (
+                    ("custom_eq_filter").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("loop_mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("shuffle_enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("is_paused").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("current_track").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (("queue").to_string(), serde_json::to_value(&(())).unwrap()),
+                (
+                    ("autoplay_enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __XlateNamespace::new(vec![(
             "get_state".to_string(),
-            serde_json::json!(|guild_id| state),
+            serde_json::to_value(&(|guild_id| state)).unwrap(),
         )])
     }
     pub fn test_layout_last_row_has_autoplay_and_spatial_buttons(&mut self) {

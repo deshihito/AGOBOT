@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 118,
- "full": 94,
+ "full": 95,
  "partial": 2,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `fetch_user` has unannotated parameter `uid`"
-  },
-  {
-   "src": "tests/test_user_names.py:32:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "tests/test_user_names.py:35:8",

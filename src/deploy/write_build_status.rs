@@ -12,6 +12,10 @@
 //! 入るため、タイトルは本文の先頭行を優先する。スカッシュマージ "(#123)" 形式
 //! では件名自体がタイトルになる。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -106,6 +110,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -662,6 +680,129 @@ fn __xlate_subprocess_run_uncaptured(
     }
 }
 
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -4056,7 +4197,200 @@ pub fn _git(repo: String, args: Vec<String>) -> String {
     result.stdout
 }
 
-// UNIMPLEMENTED: function collect_prs: return type annotation has no Rust equivalent in v1 (deploy/write_build_status.py:43:0)
+pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
+    let mut fmt = "%s%x1f%b%x1e";
+    let mut log = "";
+    if !(base).is_empty() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Vec<Value>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    log = _git(
+                        repo,
+                        vec![
+                            "log".to_string(),
+                            format!("--pretty=format:{}", fmt),
+                            format!("{}..{}", base, head),
+                        ],
+                    );
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<Value>> {
+                                    log = "";
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+    }
+    if !(!(log.trim().to_string()).is_empty()) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<Vec<Value>> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    log = _git(
+                        repo,
+                        vec![
+                            "log".to_string(),
+                            "-1".to_string(),
+                            format!("--pretty=format:{}", fmt),
+                            head,
+                        ],
+                    );
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<Value>> {
+                                    return Some(vec![]);
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
+    }
+    let mut prs: Vec<Value> = vec![];
+    let mut seen: HashSet<i64> = std::collections::HashSet::new();
+    for record in log
+        .split(&"")
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>()
+    {
+        record = {
+            let __chars = "\n";
+            record
+                .trim_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
+        if !(!(record.trim().to_string()).is_empty()) {
+            continue;
+        }
+        let (mut subject, _, mut body) = __xlate_partition(&record, &"", false);
+        subject = subject.trim().to_string();
+        let mut body_lines = __xlate_splitlines(&body)
+            .iter()
+            .filter(|line| !(**line.trim().to_string()).is_empty())
+            .map(|line| *line.trim().to_string())
+            .collect::<Vec<_>>();
+        let mut r#match = __data_PR_RE().search(&subject);
+        if !((r#match).is_some()) {
+            continue;
+        }
+        let mut number = __xlate_parse_int(&r#match.as_ref().unwrap().group(1));
+        if seen.contains(&number) {
+            continue;
+        }
+        {
+            seen.insert(number);
+        };
+        if {
+            let __v = (__data_MERGE_SUBJECT_RE().match_(&subject)).clone();
+            if __v.is_some() {
+                body_lines
+            } else {
+                __v
+            }
+        } {
+            let mut title = __xlate_index(&body_lines, 0 as i64);
+        } else {
+            let mut title = {
+                let __v = (__XlatePattern::new(&"\\s*\\(#\\d+\\)\\s*$")
+                    .sub(&"", &subject)
+                    .trim()
+                    .to_string())
+                .clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    subject
+                }
+            };
+        }
+        prs.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("number").to_string(),
+                    serde_json::to_value(&(number)).unwrap(),
+                ),
+                (
+                    ("title").to_string(),
+                    serde_json::to_value(&(title)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    prs
+}
 
 pub fn __py_main() -> i64 {
     let mut parser = __XlateArgParser::new(Default::default());
@@ -4095,9 +4429,9 @@ pub fn __py_main() -> i64 {
     if !(!(head).is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<i64> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_9: Option<i64> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                     head = _git(
                         args.clone().get_string("repo"),
@@ -4107,10 +4441,10 @@ pub fn __py_main() -> i64 {
                     .to_string();
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_8 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_9 = __r;
                     } else {
                     }
                 }
@@ -4118,32 +4452,32 @@ pub fn __py_main() -> i64 {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<i64> {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                     head = "";
                                     None
-                                },
-                            ));
-                            match __h_res_3 {
+                                }),
+                            );
+                            match __h_res_11 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_9 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_10 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_10 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_10 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_9 {
                 return __v;
             }
         }
@@ -4174,7 +4508,40 @@ pub fn __py_main() -> i64 {
     {
         prs = existing["prs"];
     }
-    let mut payload = serde_json::json!({ "state": args.clone().get_string("state"), "commit": head, "prs": prs, "started_at": started_at, "finished_at": if args.clone().get_string("state").as_str() == "building" { () } else { now }, "updated_at": now });
+    let mut payload = serde_json::Value::Object(
+        vec![
+            (
+                ("state").to_string(),
+                serde_json::to_value(&(args.clone().get_string("state"))).unwrap(),
+            ),
+            (
+                ("commit").to_string(),
+                serde_json::to_value(&(head)).unwrap(),
+            ),
+            (("prs").to_string(), serde_json::to_value(&(prs)).unwrap()),
+            (
+                ("started_at").to_string(),
+                serde_json::to_value(&(started_at)).unwrap(),
+            ),
+            (
+                ("finished_at").to_string(),
+                serde_json::to_value(
+                    &(if args.clone().get_string("state").as_str() == "building" {
+                        ()
+                    } else {
+                        now
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("updated_at").to_string(),
+                serde_json::to_value(&(now)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     std::fs::create_dir_all(
         &std::path::Path::new(&args.clone().get_string("path"))
             .parent()

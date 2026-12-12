@@ -6,8 +6,6 @@
 //!
 //! 実 API は叩かない（モックのみ）。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1126,6 +1124,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
                 .collect(),
         ),
     }
+}
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
 }
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
@@ -2438,7 +2495,7 @@ impl SettingsPersistenceTests {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.path = std::path::PathBuf::from(self.tmp.name()).join("tts_settings.json");
-        self._patch = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self._patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self._patch.start();
     }
     pub fn tearDown(&mut self) {
@@ -2446,8 +2503,29 @@ impl SettingsPersistenceTests {
         self.tmp.cleanup();
     }
     pub fn test_legacy_json_without_new_fields_loads_with_defaults(&mut self) {
-        std::fs::write(&self.path, &serde_json::to_string(&serde_json::json!({ "7": serde_json::json!({ "speaker": 2, "pitch": 1.5, "speed": 0.8 }) })).unwrap()).unwrap();
-        let mut cog = _cog(self.path);
+        std::fs::write(
+            &self.path,
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![(
+                    ("7").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("speaker").to_string(), serde_json::to_value(&(2)).unwrap()),
+                            (("pitch").to_string(), serde_json::to_value(&(1.5)).unwrap()),
+                            (("speed").to_string(), serde_json::to_value(&(0.8)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        )
+        .unwrap();
+        let mut cog = _cog(&self.path);
         cog._load_settings();
         let mut cfg = cog.settings[7 as usize];
         todo!(
@@ -2467,7 +2545,7 @@ impl SettingsPersistenceTests {
         );
     }
     pub fn test_new_fields_roundtrip(&mut self) {
-        let mut cog = _cog(self.path);
+        let mut cog = _cog(&self.path);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_tts_sarashina_engine.py:65:8)
         cog._save_settings();
         let mut raw = serde_json::from_str::<serde_json::Value>(
@@ -2476,33 +2554,33 @@ impl SettingsPersistenceTests {
         .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &raw.get("9")
+                &(((raw)
+                    .get("9")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "9")))
-                    .clone()
-                    .get("engine")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "engine")))
-                    .clone(),
+                    .clone())
+                .get("engine")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "engine")))
+                .clone()),
             ),
-            __XlatePyVal::Str("sarashina".to_string()),
+            __XlatePyVal::Str(("sarashina").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &raw.get("9")
+                &(((raw)
+                    .get("9")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "9")))
-                    .clone()
-                    .get("sarashina_voice")
-                    .unwrap_or_else(|| {
-                        __xlate_raise("KeyError", format!("'{}'", "sarashina_voice"))
-                    })
-                    .clone(),
+                    .clone())
+                .get("sarashina_voice")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sarashina_voice")))
+                .clone()),
             ),
-            __XlatePyVal::Str("haruka".to_string()),
+            __XlatePyVal::Str(("haruka").to_string()),
             self.__base.long_message,
             None,
         );
-        let mut cog2 = _cog(self.path);
+        let mut cog2 = _cog(&self.path);
         cog2._load_settings();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2512,8 +2590,34 @@ impl SettingsPersistenceTests {
         );
     }
     pub fn test_invalid_saved_values_fall_back(&mut self) {
-        std::fs::write(&self.path, &serde_json::to_string(&serde_json::json!({ "7": HashMap::from([("engine".to_string(), "unknown-engine"), ("sarashina_voice".to_string(), "no-such")]) })).unwrap()).unwrap();
-        let mut cog = _cog(self.path);
+        std::fs::write(
+            &self.path,
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![(
+                    ("7").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("engine").to_string(),
+                                serde_json::to_value(&("unknown-engine")).unwrap(),
+                            ),
+                            (
+                                ("sarashina_voice").to_string(),
+                                serde_json::to_value(&("no-such")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap(),
+        )
+        .unwrap();
+        let mut cog = _cog(&self.path);
         cog._load_settings();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2569,16 +2673,16 @@ impl ResolveSarashinaVoiceTests {
     }
     pub fn test_exact_match(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(resolve_sarashina_voice("haruka".to_string()).to_string()),
-            __XlatePyVal::Str("haruka".to_string()),
+            __XlatePyVal::Str((resolve_sarashina_voice("haruka".to_string())).to_string()),
+            __XlatePyVal::Str(("haruka").to_string()),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_unique_partial_match(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str(resolve_sarashina_voice("haruk".to_string()).to_string()),
-            __XlatePyVal::Str("haruka".to_string()),
+            __XlatePyVal::Str((resolve_sarashina_voice("haruk".to_string())).to_string()),
+            __XlatePyVal::Str(("haruka").to_string()),
             self.__base.long_message,
             None,
         );
@@ -2719,9 +2823,9 @@ impl ApplyConfigTests {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.path = std::path::PathBuf::from(self.tmp.name()).join("tts_settings.json");
-        self._patch = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self._patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self._patch.start();
-        self.cog = Some(serde_json::json!(_cog(self.path)));
+        self.cog = Some(serde_json::to_value(&(_cog(&self.path))).unwrap());
     }
     pub fn tearDown(&mut self) {
         self._patch.stop();
@@ -2861,12 +2965,11 @@ impl SynthesizeDispatchTests {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cog = Some(serde_json::json!(_cog(std::path::PathBuf::from(
-            "unused.json"
-        ))));
+        self.cog =
+            Some(serde_json::to_value(&(_cog(&std::path::PathBuf::from("unused.json")))).unwrap());
     }
     pub async fn test_sarashina_single_sequential_request(&mut self) {
-        let mut text = "あ" * 250;
+        let mut text = ("あ").repeat((250).max(0) as usize);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tts_sarashina_engine.py:140:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2893,7 +2996,7 @@ impl SynthesizeDispatchTests {
             let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
-                    __xlate_assert_eq(__XlatePyVal::Bytes(std::fs::read(&std::path::PathBuf::from(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"))).unwrap().clone()), __XlatePyVal::Bytes(vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8].clone()), self.__base.long_message, None);
+                    __xlate_assert_eq(__XlatePyVal::Bytes((std::fs::read(&std::path::PathBuf::from(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"))).unwrap()).clone()), __XlatePyVal::Bytes((vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]).clone()), self.__base.long_message, None);
                     todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
                     None
                 },
@@ -2925,8 +3028,8 @@ impl SynthesizeDispatchTests {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tts_sarashina_engine.py:162:8)
     }
     pub async fn test_voicevox_uses_existing_chunked_parallel_path(&mut self) {
-        let mut text = "あ。" * 60;
-        __xlate_assert_eq(__XlatePyVal::Int((((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).len() as i64)) as i128), __XlatePyVal::Int((2) as i128), self.__base.long_message, None);
+        let mut text = ("あ。").repeat((60).max(0) as usize);
+        __xlate_assert_eq(__XlatePyVal::Int(((((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         self.cog._synthesize = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut cfg = TTSSettings::new();
         let mut paths = (self.cog._synthesize_all(text, cfg)).await;
@@ -2977,7 +3080,7 @@ impl ModalTests {
         __errs
     }
     pub fn test_modal_defaults_reflect_sarashina_settings(&mut self) {
-        let mut cog = _cog(std::path::PathBuf::from("unused.json"));
+        let mut cog = _cog(&std::path::PathBuf::from("unused.json"));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_tts_sarashina_engine.py:186:8)
         let mut modal = TTSSettingsModal(cog, 7);
         todo!(

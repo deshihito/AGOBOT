@@ -18,8 +18,26 @@
 //! - 保存は core/support/usage_stats/usage_stats.py と同じ流儀: 専用 JSON（既定 data/market.json、
 //!   環境変数 MARKET_DATA_PATH で変更可）に、メモリ主体＋バッチフラッシュ。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -212,6 +230,28 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -1440,7 +1480,14 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"MARKET_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"MARKET_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 pub fn quantize_tokens(amount: f64) -> f64 {
@@ -1465,13 +1512,336 @@ impl std::fmt::Display for TradeError {
     }
 }
 
-// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/market/market.py:140:0)
+pub fn _empty_state(now: __XlateDatetime) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("rate").to_string(),
+                serde_json::to_value(&(ANCHOR_RATE)).unwrap(),
+            ),
+            (("trend").to_string(), serde_json::to_value(&(0.0)).unwrap()),
+            (
+                ("day_key").to_string(),
+                serde_json::to_value(&(now.astimezone(__data_JST()).date().isoformat())).unwrap(),
+            ),
+            (
+                ("day_open_rate").to_string(),
+                serde_json::to_value(&(ANCHOR_RATE)).unwrap(),
+            ),
+            (
+                ("pool_aga").to_string(),
+                serde_json::to_value(&(POOL_SEED_AGA)).unwrap(),
+            ),
+            (
+                ("pool_token").to_string(),
+                serde_json::to_value(&(TOTAL_TOKEN_SUPPLY)).unwrap(),
+            ),
+            (
+                ("burned_aga").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("net_flow_aga").to_string(),
+                serde_json::to_value(&(0.0)).unwrap(),
+            ),
+            (
+                ("last_news").to_string(),
+                serde_json::to_value(&("")).unwrap(),
+            ),
+            (
+                ("halt_until").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("halt_reason").to_string(),
+                serde_json::to_value(&("")).unwrap(),
+            ),
+            (
+                ("balances").to_string(),
+                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+            ),
+            (
+                ("history").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            (
+                ("started_at").to_string(),
+                serde_json::to_value(&(now.astimezone(__data_JST()).isoformat())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/market/market.py:159:0)
+pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
+    let mut state = _empty_state(now);
+    if !(raw.is_object()) {
+        return state;
+    }
+    for key in {
+        let __t = (("rate", "trend", "day_open_rate", "net_flow_aga"));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        if ((__get(&raw, key).is_i64() || __get(&raw, key).is_u64()) || __get(&raw, key).is_f64()) {
+            state[key] = serde_json::to_value(
+                &((raw)
+                    .get(key.as_str())
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                    .clone() as f64),
+            )
+            .unwrap();
+        }
+    }
+    for key in {
+        let __t = (("pool_aga", "burned_aga"));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        if ((__get(&raw, key).is_i64() || __get(&raw, key).is_u64()) || __get(&raw, key).is_f64()) {
+            state[key] = serde_json::to_value(
+                &((raw)
+                    .get(key.as_str())
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                    .clone() as i64),
+            )
+            .unwrap();
+        }
+    }
+    if ((__get(&raw, "pool_token").is_i64() || __get(&raw, "pool_token").is_u64())
+        || __get(&raw, "pool_token").is_f64())
+    {
+        state["pool_token"] = serde_json::to_value(
+            &((raw)
+                .get("pool_token")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token")))
+                .clone() as f64),
+        )
+        .unwrap();
+    }
+    for key in {
+        let __t = (("day_key", "last_news", "halt_reason", "started_at"));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        if (__get(&raw, key).is_string()) {
+            state[key] = serde_json::to_value(
+                &((raw)
+                    .get(key.as_str())
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                    .clone()),
+            )
+            .unwrap();
+        }
+    }
+    if (__get(&raw, "halt_until").is_string()) {
+        state["halt_until"] = serde_json::to_value(
+            &((raw)
+                .get("halt_until")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "halt_until")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    let mut balances = __get(&raw, "balances");
+    if (balances.is_object()) {
+        state["balances"] = serde_json::to_value(
+            &(balances
+                .as_object()
+                .unwrap()
+                .iter()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        && (v as f64) > 0.0
+                    {
+                        Some((format!("{}", k), (v as f64)))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<std::collections::HashMap<_, _>>()),
+        )
+        .unwrap();
+    }
+    let mut history = __get(&raw, "history");
+    if (history.is_array()) {
+        let mut cleaned: Vec<Value> = Vec::new();
+        for entry in {
+            let __v = (__xlate_slice_value(&history, Some(-HISTORY_KEEP as i64), None, None));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if (entry.is_object())
+                && ((__get(&entry, "rate").is_i64() || __get(&entry, "rate").is_u64())
+                    || __get(&entry, "rate").is_f64())
+            {
+                cleaned.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("t").to_string(),
+                            serde_json::to_value(
+                                &(format!("{}", {
+                                    let __v = (__get(&entry, "t")).clone();
+                                    if __truthy(&__v) {
+                                        __v
+                                    } else {
+                                        ""
+                                    }
+                                })),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("rate").to_string(),
+                            serde_json::to_value(
+                                &((entry)
+                                    .get("rate")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "rate"))
+                                    })
+                                    .clone() as f64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("volume").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "volume")).clone();
+                                    if __truthy(&__v) {
+                                        __v
+                                    } else {
+                                        0
+                                    }
+                                } as f64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            }
+        }
+        state["history"] = serde_json::to_value(&(cleaned)).unwrap();
+    }
+    let mut held = (state)
+        .get("balances")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances")))
+        .clone()
+        .as_object()
+        .unwrap()
+        .values()
+        .into_iter()
+        .sum::<i64>();
+    if ((state)
+        .get("pool_token")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token")))
+        .clone()
+        + held
+        - TOTAL_TOKEN_SUPPLY)
+        .abs()
+        > 0.01
+    {
+        state["pool_token"] =
+            serde_json::to_value(&((0.0).max(TOTAL_TOKEN_SUPPLY - held))).unwrap();
+    }
+    state["rate"] = serde_json::to_value(
+        &((RATE_MAX).min(
+            (RATE_MIN).max(
+                (state)
+                    .get("rate")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                    .clone(),
+            ),
+        )),
+    )
+    .unwrap();
+    state
+}
 
 // UNIMPLEMENTED: class MarketStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/market/market.py:202:0)
 
-// UNIMPLEMENTED: function `ohlc_buckets` has unannotated parameter(s): history (core/general/market/market.py:524:0)
+pub fn ohlc_buckets(history: Vec<Value>, hours: i64, now: Option<__XlateDatetime>) -> Vec<Value> {
+    now = {
+        let __v = (now).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __XlateDatetime::now(Some(__data_JST()))
+        }
+    };
+    let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported");
+    let mut points = vec![];
+    for entry in history {
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/market/market.py:533:8)
+        if at >= cutoff {
+            points.push((
+                at,
+                ((entry)
+                    .get("rate")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                    .clone() as f64),
+                ({
+                    let __v = (__get(&entry, "volume")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        0
+                    }
+                } as f64),
+            ));
+        }
+    }
+    let mut buckets: Vec<Value> = vec![];
+    let mut prev_close: Option<f64> = None;
+    for (at, rate, volume) in points {
+        let mut open_ = if prev_close.is_some() {
+            prev_close
+        } else {
+            rate
+        };
+        buckets.push(serde_json::Value::Object(
+            vec![
+                (("t").to_string(), serde_json::to_value(&(at)).unwrap()),
+                (
+                    ("open").to_string(),
+                    serde_json::to_value(&(open_)).unwrap(),
+                ),
+                (
+                    ("high").to_string(),
+                    serde_json::to_value(&(std::cmp::max(open_, rate))).unwrap(),
+                ),
+                (
+                    ("low").to_string(),
+                    serde_json::to_value(&(std::cmp::min(open_, rate))).unwrap(),
+                ),
+                (
+                    ("close").to_string(),
+                    serde_json::to_value(&(rate)).unwrap(),
+                ),
+                (
+                    ("volume").to_string(),
+                    serde_json::to_value(&(volume)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+        prev_close = rate;
+    }
+    buckets
+}
 
 pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
     let mut result: Vec<Option<f64>> = vec![];
@@ -1480,7 +1850,7 @@ pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
             result.push(());
         } else {
             result.push(__truediv(
-                (__xlate_slice_vec(
+                __xlate_slice_vec(
                     &values,
                     Some(i + 1 - window as i64),
                     Some(i + 1 as i64),
@@ -1488,7 +1858,7 @@ pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
                 )
                 .iter()
                 .cloned()
-                .sum::<i64>() as f64),
+                .sum::<i64>(),
                 (window as f64),
             ));
         }

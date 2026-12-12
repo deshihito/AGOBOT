@@ -2,9 +2,9 @@
  "source": "core/game/doubt/cog.py",
  "from": "python",
  "to": "rust",
- "total": 149,
- "full": 119,
- "partial": 9,
+ "total": 155,
+ "full": 125,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/doubt/cog.py:5:0",
@@ -89,12 +89,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/game/doubt/cog.py:104:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `current_player_id` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/doubt/cog.py:110:0",
@@ -187,6 +181,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/doubt/cog.py:104:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current_player_id` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

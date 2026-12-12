@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 275,
- "full": 234,
+ "full": 235,
  "partial": 9,
  "unsupported": [
   {
@@ -125,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/daifugo/cog.py:244:73",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
   },
   {
    "src": "core/game/daifugo/cog.py:250:4",

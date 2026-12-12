@@ -3587,7 +3587,10 @@ pub async fn sync_target(
 ) -> Option<PathBuf> {
     let mut path = __truediv((output_dir as f64), (format!("{}.json", target) as f64));
     let mut existing = load_json(path);
-    let mut pending = source
+    let mut pending = (source)
+        .keys()
+        .cloned()
+        .collect::<Vec<_>>()
         .into_iter()
         .filter(|key| overwrite || !existing.contains_key(&key))
         .map(|key| key)
@@ -3867,7 +3870,10 @@ pub async fn __py_main() -> i64 {
             &std::path::PathBuf::from(args.clone().get_string("output_dir"))
                 .join(&format!("{}.json", target)),
         );
-        let mut keys = source
+        let mut keys = (source)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
             .into_iter()
             .filter(|key| !existing.contains_key(&key))
             .map(|key| key)
@@ -3927,10 +3933,7 @@ pub fn main() {
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        {
-            eprintln!("{}", __xlate_block_on(__py_main()));
-            std::process::exit(1);
-        }
+        std::process::exit((__xlate_block_on(__py_main())) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

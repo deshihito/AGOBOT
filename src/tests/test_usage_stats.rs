@@ -1541,6 +1541,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2926,17 +2985,18 @@ impl UsageStatsStoreTest {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
-        let mut store = usage_stats.UsageStatsStore(path);
+        let mut store =
+            crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 3, 3600);
         store.record_command("!logs");
         store.record_command("!logs");
         __xlate_assert_false(
-            __XlatePyVal::Bool(path.exists()),
+            __XlatePyVal::Bool((path.exists())),
             self.__base.long_message,
             Some(format!("{}", "閾値未満ではファイルに書かない")),
         );
         store.record_command("!logs");
         __xlate_assert_true(
-            __XlatePyVal::Bool(path.exists()),
+            __XlatePyVal::Bool((path.exists())),
             self.__base.long_message,
             Some(format!("{}", "閾値到達でフラッシュする")),
         );
@@ -2945,19 +3005,19 @@ impl UsageStatsStoreTest {
                 .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &on_disk
+                &((on_disk)
                     .get("commands")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![(
-                __XlatePyVal::Str("!logs".to_string()),
+                __XlatePyVal::Str(("!logs").to_string()),
                 __XlatePyVal::Int((3) as i128),
             )]),
             self.__base.long_message,
             None,
         );
-        let mut loaded = usage_stats.UsageStatsStore(path);
+        let mut loaded = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2971,21 +3031,21 @@ impl UsageStatsStoreTest {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
-        let mut store = usage_stats.UsageStatsStore(path);
+        let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path);
         store.record_action("vc:music_panel");
         store.flush();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &serde_json::from_str::<serde_json::Value>(
+                &((serde_json::from_str::<serde_json::Value>(
                     &std::fs::read_to_string(&path).unwrap(),
                 )
-                .unwrap()
+                .unwrap())
                 .get("actions")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
-                .clone(),
+                .clone()),
             ),
             __XlatePyVal::Dict(vec![(
-                __XlatePyVal::Str("vc:music_panel".to_string()),
+                __XlatePyVal::Str(("vc:music_panel").to_string()),
                 __XlatePyVal::Int((1) as i128),
             )]),
             self.__base.long_message,
@@ -3009,10 +3069,10 @@ impl UsageStatsStoreTest {
                 .unwrap();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &on_disk
+                &((on_disk)
                     .get("actions")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
-                    .clone(),
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![]),
             self.__base.long_message,
@@ -3026,7 +3086,7 @@ impl UsageStatsStoreTest {
         let tmp = __td_5.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
         std::fs::write(&path, &"{not json").unwrap();
-        let mut store = usage_stats.UsageStatsStore(path);
+        let mut store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3083,28 +3143,28 @@ impl UsageStatsHelpersTest {
         ]);
         __xlate_assert_eq(
             __XlatePyVal::List(
-                crate::core::support::usage_stats::usage_stats::top_items(counts, 3)
+                (crate::core::support::usage_stats::usage_stats::top_items(counts, 3))
                     .iter()
                     .map(|__pyv_8| {
-                        let __pyt_9 = __pyv_8;
+                        let __pyt_9 = (__pyv_8);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str(&__pyt_9.0.to_string()),
-                            __XlatePyVal::Int((*&__pyt_9.1) as i128),
+                            __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_9.1)) as i128),
                         ])
                     })
                     .collect(),
             ),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("c".to_string()),
+                    __XlatePyVal::Str(("c").to_string()),
                     __XlatePyVal::Int((9) as i128),
                 ]),
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("a".to_string()),
+                    __XlatePyVal::Str(("a").to_string()),
                     __XlatePyVal::Int((5) as i128),
                 ]),
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str("b".to_string()),
+                    __XlatePyVal::Str(("b").to_string()),
                     __XlatePyVal::Int((5) as i128),
                 ]),
             ]),
@@ -3131,33 +3191,68 @@ impl UsageStatsHelpersTest {
     pub fn test_share_percent(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Float(
-                crate::core::support::usage_stats::usage_stats::share_percent(1, 4),
+                (crate::core::support::usage_stats::usage_stats::share_percent(1, 4)),
             ),
-            __XlatePyVal::Float(25.0),
+            __XlatePyVal::Float((25.0)),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Float(
-                crate::core::support::usage_stats::usage_stats::share_percent(3, 0),
+                (crate::core::support::usage_stats::usage_stats::share_percent(3, 0)),
             ),
-            __XlatePyVal::Float(0.0),
+            __XlatePyVal::Float((0.0)),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_format_top_lines(&mut self) {
-        let mut text = usage_stats.format_top_lines(HashMap::from([
-            ("!logs".to_string(), 3),
-            ("/vc".to_string(), 1),
-        ]));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut labeled =
-            usage_stats.format_top_lines(HashMap::from([("general:miq".to_string(), 2)]));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut text = crate::core::support::usage_stats::usage_stats::format_top_lines(
+            HashMap::from([("!logs".to_string(), 3), ("/vc".to_string(), 1)]),
+            10,
+            (),
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1. `!logs` — 3回 (75.0%)").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("2. `/vc` — 1回 (25.0%)").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut labeled = crate::core::support::usage_stats::usage_stats::format_top_lines(
+            HashMap::from([("general:miq".to_string(), 2)]),
+            10,
+            |key| {
+                if key == "general:miq" {
+                    "引用画像"
+                } else {
+                    ()
+                }
+            },
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("`general:miq`（引用画像） — 2回 (100.0%)").to_string()),
+            __XlatePyVal::Str((labeled).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::usage_stats::usage_stats::format_top_lines(
+                    HashMap::new(),
+                    10,
+                    (),
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("（まだ記録がありません）").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3244,14 +3339,52 @@ impl UsageStatsRegistrationTest {
         __errs
     }
     pub fn test_command_meta_registration(&mut self) {
-        let mut entry = command_meta.COMMAND_META["!usage_stats"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut entry = (command_meta.COMMAND_META)
+            .get("!usage_stats")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "!usage_stats")))
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("category")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("admin").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("hidden")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("bot_admin").to_string()),
+            __xlate_py_from_json(
+                &((entry)
+                    .get("permissions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "permissions")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("usage")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "usage")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("!usage_stats [reset]").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_cog_command_registered(&mut self) {

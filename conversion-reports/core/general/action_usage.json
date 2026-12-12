@@ -2,8 +2,8 @@
  "source": "core/general/action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 24,
- "full": 10,
+ "total": 26,
+ "full": 12,
  "partial": 6,
  "unsupported": [
   {
@@ -43,16 +43,16 @@
    "reason": "function `history_panel_specs` has unannotated parameter(s): store, registry"
   },
   {
-   "src": "core/general/action_usage.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record_safely` has unannotated parameter(s): store"
+   "src": "core/general/action_usage.py:125:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/general/action_usage.py:141:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `record_safely_in_background` has unannotated parameter(s): store"
+   "reason": "function record_safely_in_background: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [

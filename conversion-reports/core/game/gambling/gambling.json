@@ -2,46 +2,10 @@
  "source": "core/game/gambling/gambling.py",
  "from": "python",
  "to": "rust",
- "total": 204,
- "full": 183,
- "partial": 13,
+ "total": 596,
+ "full": 574,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/game/gambling/gambling.py:170:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_user: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:180:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_user` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:194:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_session` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:229:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_duel` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:257:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:261:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw"
-  },
   {
    "src": "core/game/gambling/gambling.py:294:0",
    "node": "Class",
@@ -109,6 +73,48 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:184:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:238:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:240:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:244:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:267:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:271:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:277:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/gambling/gambling.py:291:16",

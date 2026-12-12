@@ -843,16 +843,19 @@ impl ItoSession {
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.themes = themes.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(serde_json::json!(
-            ({
-                let __v = (rng).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    __XlateRandom::new_unseeded()
-                }
-            })
-        ));
+        __this.rng = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rng).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        __XlateRandom::new_unseeded()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         __this.round_index = -1;
         __this.numbers = HashMap::new();
         __this.played = vec![];

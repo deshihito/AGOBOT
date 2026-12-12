@@ -2,6 +2,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 // from __future__ import annotations (compile-time only)
 
 // import base64 (mapped)
@@ -97,10 +99,39 @@ impl std::fmt::Display for AttachmentInputError {
     }
 }
 
-// UNIMPLEMENTED: function `attachment_mime` has unannotated parameter(s): attachment (core/general/ai/ai_input.py:32:0)
+pub fn attachment_mime(attachment: &Value) -> String {
+    let mut content_type = {
+        let __v = (attachment
+            .get("content_type")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if __v {
+            __v
+        } else {
+            ""
+        }
+    }
+    .split(";", 1)[0 as usize]
+        .lower();
+    if content_type {
+        return content_type;
+    }
+    mimetypes.guess_type(
+        attachment
+            .get("filename")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&("")).unwrap()),
+    )[0 as usize]
+        || !("application/octet-stream").is_empty()
+}
 
-// UNIMPLEMENTED: function `has_image_attachment` has unannotated parameter(s): attachments (core/general/ai/ai_input.py:39:0)
+pub fn has_image_attachment(attachments: Vec<Value>) -> bool {
+    attachments
+        .iter()
+        .any(|item| attachment_mime(&*item).starts_with(&"image/"))
+}
 
-// UNIMPLEMENTED: function `build_user_content` has unannotated parameter(s): attachments (core/general/ai/ai_input.py:43:0)
+// UNIMPLEMENTED: function build_user_content: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_input.py:43:0)
 
 fn main() {}

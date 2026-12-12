@@ -2,25 +2,28 @@
  "source": "core/game/trpg/packs.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 6,
- "partial": 0,
+ "total": 344,
+ "full": 342,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/game/trpg/packs.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function get_pack: return type annotation has no Rust equivalent in v1"
-  },
+  }
+ ],
+ "partial_notes": [
   {
    "src": "core/game/trpg/packs.py:11:0",
    "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `PACKS` has an unsupported type annotation"
+   "rule": "module-data-static",
+   "reason": "module-level data `PACKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
- "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

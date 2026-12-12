@@ -2,21 +2,15 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 165,
- "partial": 17,
+ "total": 228,
+ "full": 176,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/game/shogi/cog.py:8:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT"
-  },
-  {
-   "src": "core/game/shogi/cog.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): schedule_message_delete"
   },
   {
    "src": "core/game/shogi/cog.py:12:0",
@@ -91,10 +85,10 @@
    "reason": "function _shogi_background: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/shogi/cog.py:195:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_piece_font` cannot be determined uniquely from its return statements"
+   "src": "core/game/shogi/cog.py:198:8",
+   "node": "For",
+   "rule": "py-for-else",
+   "reason": "`for ... else` is unsupported"
   },
   {
    "src": "core/game/shogi/cog.py:208:0",
@@ -289,6 +283,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/shogi/cog.py:195:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_piece_font` inferred as `Value`"
   },
   {
    "src": "core/game/shogi/cog.py:247:0",

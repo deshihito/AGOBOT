@@ -1544,6 +1544,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -2924,7 +2983,12 @@ impl ProductHelpersTest {
     }
     pub fn test_validation(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
-            shop_core.with_product(serde_json::json!({}), 1, 0, 30);
+            crate::core::general::role_shop::role_shop::with_product(
+                serde_json::Value::Object(vec![].into_iter().collect()),
+                1,
+                0,
+                30,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_0,
@@ -2935,7 +2999,12 @@ impl ProductHelpersTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            shop_core.with_product(serde_json::json!({}), 1, 100, 0);
+            crate::core::general::role_shop::role_shop::with_product(
+                serde_json::Value::Object(vec![].into_iter().collect()),
+                1,
+                100,
+                0,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2946,7 +3015,12 @@ impl ProductHelpersTest {
             None,
         );
         let __ut_res_2 = __xlate_catch(|| {
-            shop_core.with_product(serde_json::json!({}), 1, 100, 366);
+            crate::core::general::role_shop::role_shop::with_product(
+                serde_json::Value::Object(vec![].into_iter().collect()),
+                1,
+                100,
+                366,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_2,
@@ -2960,10 +3034,11 @@ impl ProductHelpersTest {
     pub fn test_cap_and_update(&mut self) {
         // UNIMPLEMENTED: annotated assignment `section` has an unsupported type annotation (tests/test_role_shop.py:149:8)
         for role_id in 1..crate::core::general::role_shop::role_shop::MAX_ITEMS_PER_GUILD + 1 {
-            let mut section = shop_core.with_product(section, role_id, 100, 30);
+            let mut section =
+                crate::core::general::role_shop::role_shop::with_product(section, role_id, 100, 30);
         }
         let __ut_res_3 = __xlate_catch(|| {
-            shop_core.with_product(section, 999, 100, 30);
+            crate::core::general::role_shop::role_shop::with_product(section, 999, 100, 30);
         });
         let _ = __xlate_check_raises(
             __ut_res_3,
@@ -2973,16 +3048,36 @@ impl ProductHelpersTest {
             self.__base.long_message,
             None,
         );
-        let mut section = shop_core.with_product(section, 1, 200, 7);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        section = shop_core.without_product(section, 1);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        let mut section =
+            crate::core::general::role_shop::role_shop::with_product(section, 1, 200, 7);
         __xlate_assert_eq(
-            __XlatePyVal::Int(((shop_core.products(section)).len() as i64) as i128),
+            __xlate_py_from_json(
+                &(crate::core::general::role_shop::role_shop::find_product(section, 1)["price"]),
+            ),
+            __XlatePyVal::Int((200) as i128),
+            self.__base.long_message,
+            None,
+        );
+        section = crate::core::general::role_shop::role_shop::without_product(section, 1);
+        {
+            let __v = match &(crate::core::general::role_shop::role_shop::find_product(section, 1))
+            {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((crate::core::general::role_shop::role_shop::products(section)).len() as i64)
+                    as i128,
+            ),
             __XlatePyVal::Int((9) as i128),
             self.__base.long_message,
             None,
@@ -3025,8 +3120,8 @@ impl GrantStoreTest {
         __errs
     }
     pub fn test_grant_extend_expire(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
         let mut store =
             shop_core.RoleShopStore(std::path::PathBuf::from(tmp).join("role_shop.json"));
         let mut until = store.grant(GID, 1, 10, 30, __data_T0());
@@ -3055,7 +3150,7 @@ impl GrantStoreTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_4.exit();
+        __td_6.exit();
     }
 }
 
@@ -3179,52 +3274,68 @@ impl RegisterAndBuyTest {
     pub fn setUp(&mut self) {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.prison_store = Some(serde_json::json!(
-            prison_core.PrisonStore(std::path::PathBuf::from(self._tmp.name()).join("prison.json"))
-        ));
+        self.prison_store = Some(
+            serde_json::to_value(
+                &(prison_core
+                    .PrisonStore(std::path::PathBuf::from(self._tmp.name()).join("prison.json"))),
+            )
+            .unwrap(),
+        );
         let mut original = prison_core._shared_store;
         prison_core._shared_store = self.prison_store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub async fn test_register_checks_bot_power(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
-        let mut guild = _Guild::new();
-        let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(5),
-        ));
-        let mut cog = _cog(tmp, _Wallet::new(serde_json::json!({})), guild);
-        let mut message = (cog.register_product(guild, role, 1000, 30)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_5.exit();
-    }
-    pub async fn test_register_checks_hierarchy(&mut self) {
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
-        let mut guild = _Guild::new();
-        let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(150),
-        ));
-        let mut cog = _cog(tmp, _Wallet::new(serde_json::json!({})), guild);
-        let mut message = (cog.register_product(guild, role, 1000, 30)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_6.exit();
-    }
-    pub async fn test_register_and_buy_flow(&mut self) {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
+        let mut guild = _Guild::new();
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
+        ));
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            guild,
+        );
+        let mut message = (cog.register_product(guild, role, 1000, 30)).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_7.exit();
+    }
+    pub async fn test_register_checks_hierarchy(&mut self) {
+        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_8.name();
+        let mut guild = _Guild::new();
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(150)).unwrap(),
+        ));
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            guild,
+        );
+        let mut message = (cog.register_product(guild, role, 1000, 30)).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_8.exit();
+    }
+    pub async fn test_register_and_buy_flow(&mut self) {
+        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_9.name();
         let mut guild = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(5),
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
-        let mut wallet = _Wallet::new(serde_json::json!({ "1": 5000 }));
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(5000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut cog = _cog(tmp, wallet, guild);
         let mut message = (cog.register_product(guild, role, 1000, 30)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3237,8 +3348,11 @@ impl RegisterAndBuyTest {
         );
         message = (cog.buy(guild, member, 10)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int((4000) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut until = cog.store.active_until(GID, 1, 10, __data_T0());
@@ -3250,22 +3364,33 @@ impl RegisterAndBuyTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int((3000) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_7.exit();
+        __td_9.exit();
     }
     pub async fn test_buy_insufficient_funds(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_10.name();
         let mut guild = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(5),
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
-        let mut cog = _cog(tmp, _Wallet::new(serde_json::json!({ "1": 100 })), guild);
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(
+                vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
+            guild,
+        );
         (cog.register_product(guild, role, 1000, 30)).await;
         let mut message = (cog.buy(guild, member, 10)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3275,31 +3400,38 @@ impl RegisterAndBuyTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        __td_8.exit();
+        __td_10.exit();
     }
     pub async fn test_buy_blocked_while_imprisoned(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_11.name();
         let mut guild = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(5),
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
-        let mut wallet = _Wallet::new(serde_json::json!({ "1": 5000 }));
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(5000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut cog = _cog(tmp, wallet, guild);
         (cog.register_product(guild, role, 1000, 30)).await;
         self.prison_store.imprison("1");
         let mut message = (cog.buy(guild, member, 10)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(wallet.balances["1"])),
+            __XlatePyVal::Int((5000) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_9.exit();
+        __td_11.exit();
     }
 }
 
@@ -3378,17 +3510,21 @@ impl SweepTest {
         __errs
     }
     pub async fn test_sweep_removes_expired_role(&mut self) {
-        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_10.name();
+        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_12.name();
         let mut guild = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(5),
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
         member.roles.push(role);
-        let mut cog = _cog(tmp, _Wallet::new(serde_json::json!({})), guild);
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            guild,
+        );
         cog.store.grant(GID, 1, 10, 30, __data_T0());
         cog.store.grant(GID, 1, 11, 30, __data_T0());
         let mut processed = (cog
@@ -3406,20 +3542,24 @@ impl SweepTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_10.exit();
+        __td_12.exit();
     }
     pub async fn test_sweep_keeps_active_grants(&mut self) {
-        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_11.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut guild = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut role = guild.add_role(_Role::new(
-            serde_json::json!(10),
-            serde_json::json!("VIP"),
-            serde_json::json!(5),
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
         ));
         let mut member = guild.add_member(_Member::new(1, false));
         member.roles.push(role);
-        let mut cog = _cog(tmp, _Wallet::new(serde_json::json!({})), guild);
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            guild,
+        );
         cog.store.grant(GID, 1, 10, 30, __data_T0());
         let mut processed = (cog
             .sweep_expired(((__data_T0()) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0)))))
@@ -3430,7 +3570,7 @@ impl SweepTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_11.exit();
+        __td_13.exit();
     }
 }
 

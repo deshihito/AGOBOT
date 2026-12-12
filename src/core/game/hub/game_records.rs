@@ -11,8 +11,143 @@
 //! ごとにまとめて書き出す。記録の失敗でゲーム本体を壊さないよう、呼び出し側では
 //! ``*_safely`` 系を使う。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -421,7 +556,14 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from((std::env::var(&"GAME_RECORDS_PATH").ok()).is_some() || _DEFAULT_PATH)
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"GAME_RECORDS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            _DEFAULT_PATH
+        }
+    })
 }
 
 pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
@@ -433,29 +575,911 @@ pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `_clean_flash` has unannotated parameter(s): raw (core/game/hub/game_records.py:47:0)
+pub fn _clean_flash(raw: &Value) -> HashMap<String, HashMap<String, HashMap<String, i64>>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut out: HashMap<String, HashMap<String, HashMap<String, i64>>> = HashMap::new();
+    for (user_id, settings) in raw.as_object().unwrap().iter() {
+        if !(settings.is_object()) {
+            continue;
+        }
+        let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
+        for (key, entry) in settings.as_object().unwrap().iter() {
+            if (entry.is_object()) {
+                cleaned[format!("{}", key)] = serde_json::to_value(
+                    &(HashMap::from([
+                        (
+                            "plays".to_string(),
+                            ({
+                                let __v = (__get(&entry, "plays")).clone();
+                                if __truthy(&__v) {
+                                    __v
+                                } else {
+                                    0
+                                }
+                            } as i64),
+                        ),
+                        (
+                            "correct".to_string(),
+                            ({
+                                let __v = (__get(&entry, "correct")).clone();
+                                if __truthy(&__v) {
+                                    __v
+                                } else {
+                                    0
+                                }
+                            } as i64),
+                        ),
+                        (
+                            "best_streak".to_string(),
+                            ({
+                                let __v = (__get(&entry, "best_streak")).clone();
+                                if __truthy(&__v) {
+                                    __v
+                                } else {
+                                    0
+                                }
+                            } as i64),
+                        ),
+                        (
+                            "streak".to_string(),
+                            ({
+                                let __v = (__get(&entry, "streak")).clone();
+                                if __truthy(&__v) {
+                                    __v
+                                } else {
+                                    0
+                                }
+                            } as i64),
+                        ),
+                    ])),
+                )
+                .unwrap();
+            }
+        }
+        out.insert(format!("{}", user_id), cleaned);
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_wordle_daily` has unannotated parameter(s): raw (core/game/hub/game_records.py:67:0)
+pub fn _clean_wordle_daily(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        return serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut out: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (date_key, users) in raw.as_object().unwrap().iter() {
+        if !(users.is_object()) {
+            continue;
+        }
+        let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
+        for (user_id, entry) in users.as_object().unwrap().iter() {
+            if (entry.is_object()) {
+                cleaned[format!("{}", user_id)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("guild_id").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "guild_id")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            0
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("attempts").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "attempts")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            0
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("won").to_string(),
+                                serde_json::to_value(&(__truthy(&__get(&entry, "won")))).unwrap(),
+                            ),
+                            (
+                                ("winning_guess").to_string(),
+                                serde_json::to_value(&(__truthy(&__get(&entry, "winning_guess"))))
+                                    .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+        out[format!("{}", date_key)] = serde_json::to_value(&(cleaned)).unwrap();
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_sweeper` has unannotated parameter(s): raw (core/game/hub/game_records.py:87:0)
+pub fn _clean_sweeper(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        return serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut out: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (user_id, difficulties) in raw.as_object().unwrap().iter() {
+        if !(difficulties.is_object()) {
+            continue;
+        }
+        let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
+        for (key, entry) in difficulties.as_object().unwrap().iter() {
+            if (entry.is_object()) {
+                let mut best = __get(&entry, "best_seconds");
+                cleaned[format!("{}", key)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("plays").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "plays")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            0
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("clears").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "clears")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            0
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("best_seconds").to_string(),
+                                serde_json::to_value(
+                                    &(if __truthy(&best) { (best as f64) } else { () }),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+        out[format!("{}", user_id)] = serde_json::to_value(&(cleaned)).unwrap();
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_highlow` has unannotated parameter(s): raw (core/game/hub/game_records.py:107:0)
+pub fn _clean_highlow(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (user_id, entry) in raw.as_object().unwrap().iter() {
+        if (entry.is_object()) {
+            out.insert(
+                format!("{}", user_id),
+                HashMap::from([
+                    (
+                        "plays".to_string(),
+                        ({
+                            let __v = (__get(&entry, "plays")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "best_streak".to_string(),
+                        ({
+                            let __v = (__get(&entry, "best_streak")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "total_correct".to_string(),
+                        ({
+                            let __v = (__get(&entry, "total_correct")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                ]),
+            );
+        }
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_g2048` has unannotated parameter(s): raw (core/game/hub/game_records.py:121:0)
+pub fn _clean_g2048(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (user_id, entry) in raw.as_object().unwrap().iter() {
+        if (entry.is_object()) {
+            out.insert(
+                format!("{}", user_id),
+                HashMap::from([
+                    (
+                        "plays".to_string(),
+                        ({
+                            let __v = (__get(&entry, "plays")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "best_score".to_string(),
+                        ({
+                            let __v = (__get(&entry, "best_score")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "best_tile".to_string(),
+                        ({
+                            let __v = (__get(&entry, "best_tile")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "clears".to_string(),
+                        ({
+                            let __v = (__get(&entry, "clears")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                ]),
+            );
+        }
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_sudoku` has unannotated parameter(s): raw (core/game/hub/game_records.py:136:0)
+pub fn _clean_sudoku(raw: &Value) -> Value {
+    if !(raw.is_object()) {
+        return serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut out: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for (user_id, difficulties) in raw.as_object().unwrap().iter() {
+        if !(difficulties.is_object()) {
+            continue;
+        }
+        let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
+        for (key, entry) in difficulties.as_object().unwrap().iter() {
+            if (entry.is_object()) {
+                let mut best = __get(&entry, "best_seconds");
+                cleaned[format!("{}", key)] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("plays").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "plays")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            0
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("clears").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "clears")).clone();
+                                        if __truthy(&__v) {
+                                            __v
+                                        } else {
+                                            0
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("best_seconds").to_string(),
+                                serde_json::to_value(
+                                    &(if __truthy(&best) { (best as f64) } else { () }),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+        out[format!("{}", user_id)] = serde_json::to_value(&(cleaned)).unwrap();
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_twochoice` has unannotated parameter(s): raw (core/game/hub/game_records.py:156:0)
+pub fn _clean_twochoice(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (user_id, entry) in raw.as_object().unwrap().iter() {
+        if (entry.is_object()) {
+            out.insert(
+                format!("{}", user_id),
+                HashMap::from([
+                    (
+                        "sessions".to_string(),
+                        ({
+                            let __v = (__get(&entry, "sessions")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "votes".to_string(),
+                        ({
+                            let __v = (__get(&entry, "votes")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "minority".to_string(),
+                        ({
+                            let __v = (__get(&entry, "minority")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                ]),
+            );
+        }
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_coop` has unannotated parameter(s): raw (core/game/hub/game_records.py:170:0)
+pub fn _clean_coop(raw: &Value, fields: Vec<String>) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (user_id, entry) in raw.as_object().unwrap().iter() {
+        if (entry.is_object()) {
+            out.insert(
+                format!("{}", user_id),
+                fields
+                    .iter()
+                    .map(|f| {
+                        (
+                            (*f).clone(),
+                            ({
+                                let __v = (__get(&entry, *f)).clone();
+                                if __truthy(&__v) {
+                                    __v
+                                } else {
+                                    0
+                                }
+                            } as i64),
+                        )
+                    })
+                    .collect::<std::collections::HashMap<_, _>>(),
+            );
+        }
+    }
+    out
+}
 
-// UNIMPLEMENTED: function `_clean_guess` has unannotated parameter(s): raw (core/game/hub/game_records.py:181:0)
+pub fn _clean_guess(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
+    if !(raw.is_object()) {
+        return HashMap::new();
+    }
+    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    for (user_id, entry) in raw.as_object().unwrap().iter() {
+        if (entry.is_object()) {
+            out.insert(
+                format!("{}", user_id),
+                HashMap::from([
+                    (
+                        "plays".to_string(),
+                        ({
+                            let __v = (__get(&entry, "plays")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "wins".to_string(),
+                        ({
+                            let __v = (__get(&entry, "wins")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "total_bet".to_string(),
+                        ({
+                            let __v = (__get(&entry, "total_bet")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                    (
+                        "net".to_string(),
+                        ({
+                            let __v = (__get(&entry, "net")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                0
+                            }
+                        } as i64),
+                    ),
+                ]),
+            );
+        }
+    }
+    out
+}
 
-// UNIMPLEMENTED: class GameRecordsStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/hub/game_records.py:196:0)
+pub struct GameRecordsStore {
+    pub _path: PathBuf,
+    pub _flush_every: i64,
+    pub _flush_interval: f64,
+    pub _lock: std::sync::Arc<__XlateLock>,
+    pub _dirty: i64,
+    pub _last_flush: f64,
+    pub _data: Value,
+}
+impl GameRecordsStore {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/hub/game_records.py:199:4)
+    pub fn _load(&self) -> Value {
+        let mut empty = serde_json::Value::Object(
+            vec![
+                (
+                    ("flash").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("guess").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("sweeper").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("wordle_daily").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("highlow").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("g2048").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("sudoku").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("nonogram").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("twochoice").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("justone").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("ito").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("hanabi").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("wirecut").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+                (
+                    ("yotsuba").to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut raw = self._read_raw();
+        if !(raw.is_object()) {
+            return empty;
+        }
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("flash").to_string(),
+                    serde_json::to_value(&(_clean_flash(__get(&raw, "flash")))).unwrap(),
+                ),
+                (
+                    ("guess").to_string(),
+                    serde_json::to_value(&(_clean_guess(__get(&raw, "guess")))).unwrap(),
+                ),
+                (
+                    ("sweeper").to_string(),
+                    (_clean_sweeper(__get(&raw, "sweeper"))).clone(),
+                ),
+                (
+                    ("wordle_daily").to_string(),
+                    (_clean_wordle_daily(__get(&raw, "wordle_daily"))).clone(),
+                ),
+                (
+                    ("highlow").to_string(),
+                    serde_json::to_value(&(_clean_highlow(__get(&raw, "highlow")))).unwrap(),
+                ),
+                (
+                    ("g2048").to_string(),
+                    serde_json::to_value(&(_clean_g2048(__get(&raw, "g2048")))).unwrap(),
+                ),
+                (
+                    ("sudoku").to_string(),
+                    (_clean_sudoku(__get(&raw, "sudoku"))).clone(),
+                ),
+                (
+                    ("nonogram").to_string(),
+                    (_clean_sudoku(__get(&raw, "nonogram"))).clone(),
+                ),
+                (
+                    ("twochoice").to_string(),
+                    serde_json::to_value(&(_clean_twochoice(__get(&raw, "twochoice")))).unwrap(),
+                ),
+                (
+                    ("justone").to_string(),
+                    serde_json::to_value(
+                        &(_clean_coop(
+                            __get(&raw, "justone"),
+                            ("plays", "best_successes", "total_successes"),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("ito").to_string(),
+                    serde_json::to_value(&(_clean_coop(__get(&raw, "ito"), ("plays", "clears"))))
+                        .unwrap(),
+                ),
+                (
+                    ("hanabi").to_string(),
+                    serde_json::to_value(
+                        &(_clean_coop(
+                            __get(&raw, "hanabi"),
+                            ("plays", "best_score", "total_score"),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("wirecut").to_string(),
+                    serde_json::to_value(
+                        &(_clean_coop(__get(&raw, "wirecut"), ("plays", "clears"))),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("yotsuba").to_string(),
+                    serde_json::to_value(
+                        &(_clean_coop(
+                            __get(&raw, "yotsuba"),
+                            ("plays", "best_score", "total_score"),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    }
+    pub fn _read_raw(&self) -> Value {
+        if self._path == _DEFAULT_PATH {
+            return crate::core::support::data_paths::load_migrated(&self._path, _STRAY_PATH, true)
+                .unwrap();
+        }
+        crate::core::support::data_paths::read_json(&self._path).unwrap()
+    }
+    pub fn flush(&self) {
+        let __lock_0 = {
+            let __l = self._lock;
+            __l.acquire();
+            __l
+        };
+        let mut payload = self._data.clone();
+        self._dirty = 0;
+        self._last_flush = __xlate_monotonic();
+        __lock_0.release();
+        {
+            match std::fs::create_dir_all(
+                &self
+                    ._path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            ) {
+                Ok(()) => (),
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        let mut tmp = self._path.with_extension(
+            format!(
+                "{}{}",
+                self._path
+                    .extension()
+                    .map(|__s| format!(".{}", __s.to_string_lossy()))
+                    .unwrap_or_default(),
+                ".tmp"
+            )
+            .trim_start_matches('.'),
+        );
+        std::fs::write(&tmp, &serde_json::to_string(&payload).unwrap()).unwrap();
+        std::fs::rename(&tmp, &self._path).unwrap();
+    }
+    pub fn _maybe_flush(&self) {
+        if self._dirty >= self._flush_every
+            || (self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval)
+        {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<()> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        self.flush();
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger()
+                                            .debug(&format!("{}", "game records flush failed"));
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return;
+                }
+            }
+        }
+    }
+    // UNIMPLEMENTED: function `record_flash` has unannotated parameter(s): user_id (core/game/hub/game_records.py:266:4)
+    // UNIMPLEMENTED: function `get_flash` has unannotated parameter(s): user_id (core/game/hub/game_records.py:288:4)
+    // UNIMPLEMENTED: function `record_guess` has unannotated parameter(s): user_id (core/game/hub/game_records.py:295:4)
+    // UNIMPLEMENTED: function `record_highlow` has unannotated parameter(s): user_id (core/game/hub/game_records.py:311:4)
+    // UNIMPLEMENTED: function `get_highlow` has unannotated parameter(s): user_id (core/game/hub/game_records.py:327:4)
+    // UNIMPLEMENTED: function `record_2048` has unannotated parameter(s): user_id (core/game/hub/game_records.py:333:4)
+    // UNIMPLEMENTED: function `get_2048` has unannotated parameter(s): user_id (core/game/hub/game_records.py:352:4)
+    // UNIMPLEMENTED: function `_record_timed` has unannotated parameter(s): user_id (core/game/hub/game_records.py:358:4)
+    // UNIMPLEMENTED: function `record_sudoku` has unannotated parameter(s): user_id (core/game/hub/game_records.py:376:4)
+    // UNIMPLEMENTED: function `get_sudoku` has unannotated parameter(s): user_id (core/game/hub/game_records.py:379:4)
+    // UNIMPLEMENTED: function `record_nonogram` has unannotated parameter(s): user_id (core/game/hub/game_records.py:384:4)
+    // UNIMPLEMENTED: function `get_nonogram` has unannotated parameter(s): user_id (core/game/hub/game_records.py:387:4)
+    // UNIMPLEMENTED: function `record_twochoice` has unannotated parameter(s): user_id (core/game/hub/game_records.py:393:4)
+    // UNIMPLEMENTED: function `get_twochoice` has unannotated parameter(s): user_id (core/game/hub/game_records.py:407:4)
+    // UNIMPLEMENTED: function `record_sweeper` has unannotated parameter(s): user_id (core/game/hub/game_records.py:413:4)
+    // UNIMPLEMENTED: function `get_sweeper` has unannotated parameter(s): user_id (core/game/hub/game_records.py:431:4)
+    // UNIMPLEMENTED: function `_daily_better` has unannotated parameter(s): new, old (core/game/hub/game_records.py:438:4)
+    // UNIMPLEMENTED: function `record_wordle_daily` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:444:4)
+    // UNIMPLEMENTED: function `wordle_daily_for` has unannotated parameter(s): guild_id (core/game/hub/game_records.py:461:4)
+    // UNIMPLEMENTED: function `get_guess` has unannotated parameter(s): user_id (core/game/hub/game_records.py:469:4)
+    // UNIMPLEMENTED: function `record_justone` has unannotated parameter(s): user_id (core/game/hub/game_records.py:475:4)
+    // UNIMPLEMENTED: function `get_justone` has unannotated parameter(s): user_id (core/game/hub/game_records.py:490:4)
+    // UNIMPLEMENTED: function `record_ito` has unannotated parameter(s): user_id (core/game/hub/game_records.py:495:4)
+    // UNIMPLEMENTED: function `get_ito` has unannotated parameter(s): user_id (core/game/hub/game_records.py:506:4)
+    // UNIMPLEMENTED: function `record_hanabi` has unannotated parameter(s): user_id (core/game/hub/game_records.py:511:4)
+    // UNIMPLEMENTED: function `get_hanabi` has unannotated parameter(s): user_id (core/game/hub/game_records.py:526:4)
+    // UNIMPLEMENTED: function `record_wirecut` has unannotated parameter(s): user_id (core/game/hub/game_records.py:532:4)
+    // UNIMPLEMENTED: function `get_wirecut` has unannotated parameter(s): user_id (core/game/hub/game_records.py:544:4)
+    // UNIMPLEMENTED: function `record_yotsuba` has unannotated parameter(s): user_id (core/game/hub/game_records.py:549:4)
+    // UNIMPLEMENTED: function `get_yotsuba` has unannotated parameter(s): user_id (core/game/hub/game_records.py:564:4)
+}
 
-// UNIMPLEMENTED: function `format_flash_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:571:0)
+pub fn format_flash_line(entry: &Value, count: i64, digits: i64, interval: f64) -> String {
+    let mut plays = ({
+        let __v = (__get(&entry, "plays")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut correct = ({
+        let __v = (__get(&entry, "correct")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut rate = if (plays != 0) {
+        __truediv((correct as f64) * 100.0, (plays as f64))
+    } else {
+        0.0
+    };
+    let mut line = format!(
+        "📊 この設定（{}個・{}桁・{}秒）の記録: {}回中{}回正解（正答率 {}%）／連続正解ベスト {}回",
+        count,
+        digits,
+        __xlate_pyformat_f64(interval, "g"),
+        plays,
+        correct,
+        __xlate_pyformat_f64(rate, ".0f"),
+        ({
+            let __v = (__get(&entry, "best_streak")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64)
+    );
+    if __truthy(&__get(&entry, "best_updated")) {
+        line.push_str(" 🎉 連続正解の自己ベスト更新！");
+    }
+    line
+}
 
-// UNIMPLEMENTED: function `format_guess_stats` has unannotated parameter(s): entry (core/game/hub/game_records.py:585:0)
+pub fn format_guess_stats(entry: &Value) -> String {
+    let mut plays = ({
+        let __v = (__get(&entry, "plays")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut wins = ({
+        let __v = (__get(&entry, "wins")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut rate = if (plays != 0) {
+        __truediv((wins as f64) * 100.0, (plays as f64))
+    } else {
+        0.0
+    };
+    format!(
+        "{}回中{}勝（勝率 {}%）／総収支 {} ago／総賭け額 {} ago",
+        plays,
+        wins,
+        __xlate_pyformat_f64(rate, ".0f"),
+        __xlate_pyformat_i64(
+            ({
+                let __v = (__get(&entry, "net")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64),
+            "+,"
+        ),
+        __xlate_pyformat_i64(
+            ({
+                let __v = (__get(&entry, "total_bet")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    0
+                }
+            } as i64),
+            ","
+        )
+    )
+}
 
 pub fn __global__shared() -> &'static std::sync::Mutex<Option<GameRecordsStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<GameRecordsStore>>> =
@@ -474,23 +1498,144 @@ pub fn shared() -> GameRecordsStore {
 
 // UNIMPLEMENTED: function `record_sweeper_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:616:0)
 
-// UNIMPLEMENTED: function `format_sweeper_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:625:0)
+pub fn format_sweeper_line(entry: &Value, difficulty_label: String) -> String {
+    let mut plays = ({
+        let __v = (__get(&entry, "plays")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut clears = ({
+        let __v = (__get(&entry, "clears")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut best = __get(&entry, "best_seconds");
+    let mut best_text = if __truthy(&best) {
+        format!("{}秒", todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"))
+    } else {
+        "―"
+    };
+    let mut line = format!(
+        "📊 {}の記録: {}回中{}回クリア／ベストタイム {}",
+        difficulty_label, plays, clears, best_text
+    );
+    if __truthy(&__get(&entry, "best_updated")) {
+        line.push_str(" 🎉 ベストタイム更新！");
+    }
+    line
+}
 
 // UNIMPLEMENTED: function `record_wordle_daily_safely` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:637:0)
 
 // UNIMPLEMENTED: function `record_highlow_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:647:0)
 
-// UNIMPLEMENTED: function `format_highlow_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:656:0)
+pub fn format_highlow_line(entry: &Value, streak: i64) -> String {
+    let mut line = format!(
+        "📊 今回: 連続{}回正解／通算 {}プレイ・連続正解ベスト {}回",
+        streak,
+        ({
+            let __v = (__get(&entry, "plays")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64),
+        ({
+            let __v = (__get(&entry, "best_streak")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64)
+    );
+    if __truthy(&__get(&entry, "best_updated")) {
+        line.push_str(" 🎉 連続正解の自己ベスト更新！");
+    }
+    line
+}
 
 // UNIMPLEMENTED: function `record_2048_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:665:0)
 
-// UNIMPLEMENTED: function `format_2048_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:673:0)
+pub fn format_2048_line(entry: &Value, score: i64, max_tile: i64) -> String {
+    let mut line = format!(
+        "📊 今回: スコア {}・最大タイル {}／ベストスコア {}・最大タイル記録 {}（{}プレイ）",
+        score,
+        max_tile,
+        ({
+            let __v = (__get(&entry, "best_score")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64),
+        ({
+            let __v = (__get(&entry, "best_tile")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64),
+        ({
+            let __v = (__get(&entry, "plays")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                0
+            }
+        } as i64)
+    );
+    if __truthy(&__get(&entry, "best_updated")) {
+        line.push_str(" 🎉 スコアの自己ベスト更新！");
+    }
+    line
+}
 
 // UNIMPLEMENTED: function `record_sudoku_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:682:0)
 
 // UNIMPLEMENTED: function `record_nonogram_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:690:0)
 
-// UNIMPLEMENTED: function `format_timed_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:698:0)
+pub fn format_timed_line(entry: &Value, label: String) -> String {
+    let mut plays = ({
+        let __v = (__get(&entry, "plays")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut clears = ({
+        let __v = (__get(&entry, "clears")).clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            0
+        }
+    } as i64);
+    let mut best = __get(&entry, "best_seconds");
+    let mut best_text = if __truthy(&best) {
+        format!("{}秒", todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"))
+    } else {
+        "―"
+    };
+    let mut line = format!(
+        "📊 {}の記録: {}回中{}回クリア／ベストタイム {}",
+        label, plays, clears, best_text
+    );
+    if __truthy(&__get(&entry, "best_updated")) {
+        line.push_str(" 🎉 ベストタイム更新！");
+    }
+    line
+}
 
 // UNIMPLEMENTED: function `record_twochoice_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:710:0)
 
@@ -507,18 +1652,31 @@ pub fn shared() -> GameRecordsStore {
 // UNIMPLEMENTED: function `record_guess_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:758:0)
 
 pub fn main() {
-    let mut _DEFAULT_PATH =
-        crate::core::support::data_paths::data_path("game_records.json".to_string());
-    let mut _STRAY_PATH = data_paths.stray_path(
-        std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .join("game_records.py"),
-        "game_records.json",
-    );
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("game_records.json".to_string());
+        let mut _STRAY_PATH = data_paths.stray_path(
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .join("game_records.py"),
+            "game_records.json",
+        );
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

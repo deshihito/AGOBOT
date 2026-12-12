@@ -659,6 +659,65 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
         ),
     }
 }
+fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
+    // Python iteration items: dict yields keys, str yields
+    // one-character strings, bytes yields ints.
+    match __v {
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
+        __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        __XlatePyVal::Bytes(__b) => __b
+            .into_iter()
+            .map(|__x| __XlatePyVal::Int(__x as i128))
+            .collect(),
+        __other => vec![__other],
+    }
+}
+fn __xlate_py_set_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __out: Vec<__XlatePyVal> = Vec::new();
+    for __item in __xlate_py_items(__v) {
+        if !__out.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
+            __out.push(__item);
+        }
+    }
+    __XlatePyVal::Set(__out)
+}
+fn __xlate_py_list_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::List(__xlate_py_items(__v))
+}
+fn __xlate_py_tuple_of(__v: __XlatePyVal) -> __XlatePyVal {
+    __XlatePyVal::Tuple(__xlate_py_items(__v))
+}
+fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
+    match __v {
+        __XlatePyVal::Dict(__pairs) => __XlatePyVal::Dict(__pairs),
+        __other => {
+            let mut __pairs: Vec<(__XlatePyVal, __XlatePyVal)> = Vec::new();
+            for __item in __xlate_py_items(__other) {
+                let __kv = __xlate_py_items(__item);
+                if __kv.len() == 2 {
+                    if let Some(__slot) = __pairs
+                        .iter_mut()
+                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
+                    {
+                        __slot.1 = __kv[1].clone();
+                    } else {
+                        __pairs.push((__kv[0].clone(), __kv[1].clone()));
+                    }
+                }
+            }
+            __XlatePyVal::Dict(__pairs)
+        }
+    }
+}
+fn __xlate_py_sorted_of(__v: __XlatePyVal) -> __XlatePyVal {
+    let mut __items = __xlate_py_items(__v);
+    __items.sort_by(|__a, __b| __xlate_py_cmp(__a, __b).unwrap_or(std::cmp::Ordering::Equal));
+    __XlatePyVal::List(__items)
+}
 fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
     let __text = match __msg {
         Some(__m) => {
@@ -1974,12 +2033,35 @@ impl Round5HubTest {
             self.__base.long_message,
             None,
         );
-        for game_id in ROUND5_GAMES.into_iter() {
+        for game_id in {
+            let __t = (ROUND5_GAMES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((game_id).to_string()),
+                __XlatePyVal::Dict(
+                    GAME_COGS
+                        .iter()
+                        .map(|__pyv_0| {
+                            (
+                                __XlatePyVal::Str((&__pyv_0.0).to_string()),
+                                __XlatePyVal::Str((&__pyv_0.1).to_string()),
+                            )
+                        })
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
@@ -1987,13 +2069,13 @@ impl Round5HubTest {
         let mut pages = game_select_pages(());
         __xlate_assert_eq(
             __XlatePyVal::List(
-                pages
+                (pages
                     .into_iter()
                     .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_1| __XlatePyVal::Int((*__pyv_1) as i128))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Int((25) as i128),
@@ -2021,13 +2103,13 @@ impl Round5HubTest {
         let mut party_pages = game_select_pages("party");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                party_pages
+                (party_pages
                     .into_iter()
                     .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_3| __XlatePyVal::Int((*__pyv_3) as i128))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((15) as i128)]),
             self.__base.long_message,
@@ -2036,13 +2118,13 @@ impl Round5HubTest {
         let mut word_pages = game_select_pages("word");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                word_pages
+                (word_pages
                     .into_iter()
                     .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|__pyv_5| __XlatePyVal::Int((*__pyv_5) as i128))
-                    .collect(),
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_6| __XlatePyVal::Int((*(__pyv_6)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((16) as i128)]),
             self.__base.long_message,
@@ -2050,16 +2132,69 @@ impl Round5HubTest {
         );
         let mut flat =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-        for game_id in ROUND5_GAMES.into_iter() {
+        for game_id in {
+            let __t = (ROUND5_GAMES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
     }
     pub fn test_ranking_known_games(&mut self) {
-        for game_id in RANKING_GAMES.into_iter() {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        for game_id in {
+            let __t = (RANKING_GAMES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            __xlate_assert_in(
+                __XlatePyVal::Str((game_id).to_string()),
+                {
+                    let __pyt_8 = (KNOWN_GAMES);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_8.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.1).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.2).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.3).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.4).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.5).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.6).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.7).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.8).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.9).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.10).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.11).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.12).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.13).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.14).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.15).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.16).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.17).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.18).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.19).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.20).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.21).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.22).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.23).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.24).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.25).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.26).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.27).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.28).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.29).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.30).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.31).to_string()),
+                        __XlatePyVal::Str((&__pyt_8.32).to_string()),
+                    ])
+                },
+                self.__base.long_message,
+                None,
             );
         }
         __xlate_assert_eq(
@@ -2077,10 +2212,13 @@ impl Round5HubTest {
                 .join("party_game_ranking_add_round5_games.sql"),
         )
         .unwrap();
-        for game_id in RANKING_GAMES.into_iter() {
+        for game_id in {
+            let __t = (RANKING_GAMES);
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
             __xlate_assert_in(
-                __XlatePyVal::Str(format!("'{}'", game_id).to_string()),
-                __XlatePyVal::Str(sql.to_string()),
+                __XlatePyVal::Str((format!("'{}'", game_id)).to_string()),
+                __XlatePyVal::Str((sql).to_string()),
                 self.__base.long_message,
                 None,
             );

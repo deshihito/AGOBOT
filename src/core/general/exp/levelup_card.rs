@@ -5,6 +5,27 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -111,6 +132,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -118,31 +147,323 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/exp/levelup_card.py:10:0)
 
+pub fn __data_THEMES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("default").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("デフォルト")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((255, 255, 255))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((44, 52, 74))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((150, 156, 170))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((228, 232, 240))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((59, 91, 255))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((127, 178, 201))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("ocean").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("オーシャン")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((233, 240, 255))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((35, 48, 84))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((120, 134, 168))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((203, 219, 250))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((37, 99, 235))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((96, 165, 250))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("sakura").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("サクラ")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((255, 241, 246))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((84, 40, 62))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((178, 130, 152))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((251, 207, 232))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((236, 72, 153))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((249, 168, 212))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("forest").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("フォレスト")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((238, 250, 242))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((36, 64, 48))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((128, 160, 140))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((204, 238, 216))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((22, 163, 74))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((134, 239, 172))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("sunset").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("サンセット")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((255, 246, 232))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((84, 52, 32))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((176, 142, 110))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((250, 224, 186))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((234, 88, 12))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((253, 186, 116))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("midnight").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("label").to_string(),
+                                serde_json::to_value(&("ミッドナイト")).unwrap(),
+                            ),
+                            (
+                                ("bg").to_string(),
+                                serde_json::to_value(&((32, 36, 48))).unwrap(),
+                            ),
+                            (
+                                ("ink").to_string(),
+                                serde_json::to_value(&((238, 241, 248))).unwrap(),
+                            ),
+                            (
+                                ("mute").to_string(),
+                                serde_json::to_value(&((150, 158, 176))).unwrap(),
+                            ),
+                            (
+                                ("line").to_string(),
+                                serde_json::to_value(&((62, 70, 90))).unwrap(),
+                            ),
+                            (
+                                ("accent").to_string(),
+                                serde_json::to_value(&((129, 160, 255))).unwrap(),
+                            ),
+                            (
+                                ("ring").to_string(),
+                                serde_json::to_value(&((96, 118, 178))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub const DEFAULT_THEME: &str = "default";
 
-// UNIMPLEMENTED: function palette: return type annotation has no Rust equivalent in v1 (core/general/exp/levelup_card.py:50:0)
+pub fn palette(theme: Option<String>) -> Value {
+    {
+        let __v = (__get(&__data_THEMES(), {
+            let __v = (theme).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                ""
+            }
+        }))
+        .clone();
+        if __truthy(&__v) {
+            __v
+        } else {
+            (__data_THEMES())
+                .get(DEFAULT_THEME)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", DEFAULT_THEME)))
+                .clone()
+        }
+    }
+}
 
 pub fn theme_label(theme: Option<String>) -> String {
-    palette(theme)["label"]
+    __str_of(
+        &(palette(theme))
+            .get("label")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
+            .clone(),
+    )
 }
 
 pub fn next_theme(current: Option<String>) -> String {
-    let mut keys = THEMES.into_iter().collect::<Vec<_>>();
+    let mut keys = {
+        let __v = (__data_THEMES());
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .collect::<Vec<_>>();
     if !keys.contains(&current) {
         return if ((keys).len() as i64) > 1 {
-            keys[1 as usize]
+            __xlate_index(&keys, 1 as i64)
         } else {
             DEFAULT_THEME
         };
     }
-    keys[__pymod(keys.index(current) + 1, ((keys).len() as i64))]
+    __str_of(&__xlate_index(
+        &keys,
+        __pymod(
+            {
+                let __v = current;
+                match keys.iter().position(|__x| __x == &__v) {
+                    Some(__p) => __p as i64,
+                    None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                }
+            } + 1,
+            ((keys).len() as i64),
+        ) as i64,
+    ))
 }
 
 pub fn get_theme(user_id: i64) -> String {
     let mut value = _store.load_local().get(format!("{}", user_id));
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         let mut theme = value.get("theme");
-        if THEMES.contains(&theme) {
+        if __data_THEMES().get(&theme).is_some() {
             return theme;
         }
     }
@@ -150,7 +471,7 @@ pub fn get_theme(user_id: i64) -> String {
 }
 
 pub async fn set_theme(user_id: i64, theme: String) -> String {
-    if !THEMES.contains(&theme) {
+    if !__data_THEMES().get(&theme).is_some() {
         theme = DEFAULT_THEME;
     }
     if theme.as_str() == DEFAULT_THEME {
@@ -171,7 +492,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _store = KVStore("levelup_card_prefs");
-        // UNIMPLEMENTED: annotated assignment `THEMES` has an unsupported type annotation (core/general/exp/levelup_card.py:15:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

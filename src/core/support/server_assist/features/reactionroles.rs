@@ -2,6 +2,27 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -96,6 +117,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2041,11 +2154,14 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
 pub use crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET;
 
+pub use crate::core::support::server_assist::can_assign_roles;
+pub use crate::core::support::server_assist::get_settings;
+pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, get_settings, update_settings (core/support/server_assist/features/reactionroles.py:12:0)
 
+pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/reactionroles.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/reactionroles.py:14:0)
 
@@ -2058,7 +2174,88 @@ pub const KEY: &str = "reactionroles";
 
 pub const MAX_MAPPINGS: i64 = 25;
 
-// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/reactionroles.py:30:0)
+pub fn settings(guild_id: i64) -> Value {
+    let mut raw = get_settings(guild_id, KEY.to_string());
+    let mut mappings: HashMap<String, i64> = HashMap::new();
+    let mut raw_mappings = __get(&raw, "mappings");
+    if (raw_mappings.is_object()) {
+        for (emoji, role_id) in raw_mappings.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/reactionroles.py:36:12)
+            let mut emoji_text = format!("{}", emoji).trim().to_string();
+            if {
+                let __v = (emoji_text).clone();
+                if !__v.is_empty() {
+                    role_int > 0
+                } else {
+                    __v
+                }
+            } {
+                mappings.insert(emoji_text, role_int);
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(&__get_or(
+                        &raw,
+                        "enabled",
+                        serde_json::to_value(&(false)).unwrap(),
+                    ))),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
+                    {
+                        __get(&raw, "channel_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("message_id").to_string(),
+                serde_json::to_value(
+                    &(if (__get(&raw, "message_id").is_i64() || __get(&raw, "message_id").is_u64())
+                    {
+                        __get(&raw, "message_id")
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("mappings").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(
+                        &mappings
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<_>>()
+                            .iter()
+                            .cloned()
+                            .collect::<Vec<_>>(),
+                        None,
+                        Some(MAX_MAPPINGS as i64),
+                        None,
+                    )
+                    .into_iter()
+                    .collect::<std::collections::HashMap<_, _>>()),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn parse_mappings(value: String) -> HashMap<String, i64> {
     let mut mappings: HashMap<String, i64> = HashMap::new();
@@ -2103,9 +2300,9 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
                     .collect::<Vec<String>>()
             }
         };
-        emoji = emoji.strip();
+        emoji = emoji.trim().to_string();
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (role_id) escape into enclosing scope (core/support/server_assist/features/reactionroles.py:62:8)
-        if !(emoji) || role_id <= 0 {
+        if !(!(emoji).is_empty()) || role_id <= 0 {
             __xlate_raise(
                 "ValueError",
                 format!("{}", "絵文字とロールIDを確認してください。"),
@@ -2125,21 +2322,288 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
     mappings
 }
 
-// UNIMPLEMENTED: function _emoji: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/reactionroles.py:74:0)
+pub fn _emoji(value: String) -> Value {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Value> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                return Some(__XlatePartialEmoji::from_str(value.clone()));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some(value);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_target_message` has unannotated parameter(s): guild, current (core/support/server_assist/features/reactionroles.py:81:0)
+pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
+    let mut channel = if __truthy(
+        &(current)
+            .get("channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+            .clone(),
+    ) {
+        guild.get_channel(
+            (current)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone(),
+        )
+    } else {
+        ()
+    };
+    if channel.is_none()
+        || (current)
+            .get("message_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
+            .clone()
+            .is_none()
+    {
+        return None;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:85:4)
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `apply_reactions` has unannotated parameter(s): guild, current (core/support/server_assist/features/reactionroles.py:91:0)
+pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
+    let mut message = (_target_message(guild, current)).await;
+    if message.is_none() {
+        return 0;
+    }
+    let mut existing = {
+        let __v = (getattr(message, "reactions", vec![])).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .iter()
+    .map(|reaction| {
+        format!("{}", {
+            let _ = &*reaction;
+            ""
+        })
+    })
+    .collect::<std::collections::HashSet<_>>();
+    let mut added = 0;
+    for emoji in {
+        let __v = (__get_or(
+            &current,
+            "mappings",
+            serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                .unwrap(),
+        ));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if existing.contains(&emoji) {
+            continue;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:100:8)
+    }
+    added
+}
 
-// UNIMPLEMENTED: function `_member` has unannotated parameter(s): guild (core/support/server_assist/features/reactionroles.py:108:0)
+pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
+    let mut member = guild.get_member(user_id);
+    if member.is_some() {
+        return Some(member);
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:112:4)
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_role_allowed` has unannotated parameter(s): guild, role (core/support/server_assist/features/reactionroles.py:118:0)
+pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
+    if role.is_none()
+        || role
+            .get("managed")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(false)).unwrap())
+    {
+        return false;
+    }
+    let mut top_role = {
+        let _ = &guild
+            .get("me")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        ()
+    };
+    if top_role.is_some() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<bool> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    if role >= top_role {
+                        return Some(false);
+                    }
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<bool> { None },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
+    }
+    true
+}
 
-// UNIMPLEMENTED: function `_toggle` has unannotated parameter(s): cog, payload (core/support/server_assist/features/reactionroles.py:131:0)
+pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
+    let mut guild = (getattr(cog.bot, "get_guild", |_id| ()))(
+        payload
+            .get("guild_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+    );
+    if guild.is_none() {
+        return;
+    }
+    let mut current = settings(guild.id);
+    if !(__truthy(
+        &(current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone(),
+    )) || (current)
+        .get("message_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
+        .clone()
+        != payload
+            .get("message_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap())
+    {
+        return;
+    }
+    if (current)
+        .get("channel_id")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+        .clone()
+        != payload
+            .get("channel_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap())
+    {
+        return;
+    }
+    let mut role_id = __get(
+        &(current)
+            .get("mappings")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mappings")))
+            .clone(),
+        format!(
+            "{}",
+            payload
+                .get("emoji")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap())
+        ),
+    );
+    if role_id.is_none() {
+        return;
+    }
+    let mut member = (_member(guild, (payload.user_id as i64))).await;
+    if member.is_none() || getattr(member, "bot", false) {
+        return;
+    }
+    let mut role = guild.get_role(role_id);
+    if !(_role_allowed(guild, role)) {
+        return;
+    }
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:149:4)
+}
 
-// UNIMPLEMENTED: function `on_raw_reaction_add` has unannotated parameter(s): cog, payload (core/support/server_assist/features/reactionroles.py:158:0)
+pub async fn on_raw_reaction_add(cog: &Value, payload: &Value) {
+    (_toggle(cog, payload, true)).await;
+}
 
-// UNIMPLEMENTED: function `on_raw_reaction_remove` has unannotated parameter(s): cog, payload (core/support/server_assist/features/reactionroles.py:162:0)
+pub async fn on_raw_reaction_remove(cog: &Value, payload: &Value) {
+    (_toggle(cog, payload, false)).await;
+}
 
 #[derive(Clone)]
 pub struct ReactionRoleMessageButton {
@@ -2151,10 +2615,10 @@ impl ReactionRoleMessageButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("対象メッセージ".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some(2);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_8 = Some("対象メッセージ".to_string());
+            let __ui_9 = 1i64;
+            let __ui_10 = Some(2);
+            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, __ui_10, None, None)
         };
         __this
     }
@@ -2234,10 +2698,12 @@ impl ReactionRoleMappingButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_3 = Some("絵文字とロール".to_string());
-            let __ui_4 = 1i64;
-            let __ui_5 = Some(2);
-            __XlateButton::new(__ui_4, __ui_3, false, None, None, None, __ui_5, None, None)
+            let __ui_11 = Some("絵文字とロール".to_string());
+            let __ui_12 = 1i64;
+            let __ui_13 = Some(2);
+            __XlateButton::new(
+                __ui_12, __ui_11, false, None, None, None, __ui_13, None, None,
+            )
         };
         __this
     }
@@ -2317,10 +2783,12 @@ impl ReactionRoleRefreshButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_6 = Some("リアクションを反映".to_string());
-            let __ui_7 = 3i64;
-            let __ui_8 = Some(2);
-            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, __ui_8, None, None)
+            let __ui_14 = Some("リアクションを反映".to_string());
+            let __ui_15 = 3i64;
+            let __ui_16 = Some(2);
+            __XlateButton::new(
+                __ui_15, __ui_14, false, None, None, None, __ui_16, None, None,
+            )
         };
         __this
     }
@@ -2398,7 +2866,9 @@ impl ReactionRoleRefreshButton {
 
 // UNIMPLEMENTED: class ReactionRoleSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/reactionroles.py:293:0)
 
-// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/reactionroles.py:329:0)
+pub fn build_view(cog: &Value, guild_id: i64) -> ReactionRoleSettingsView {
+    ReactionRoleSettingsView::new(cog, guild_id)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
